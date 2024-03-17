@@ -23,15 +23,15 @@ input:hover {
     border:none;
     outline:none;
 }
-input:focus {
-
-}
-input:focus-visible {
-}
 input::placeholder {
     text-align: center;
     font-size: xx-large;
 }
 input:placeholder-shown {
     text-align: left;
+}
+.lost-focus {
+    background: #202124;
+    border: 1px solid #5f6368;
+    outline: none;
 }
