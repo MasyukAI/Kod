@@ -18,15 +18,15 @@ input {
     text-align: center;
     max-width: 285px;
 }
-input:hover,
-input:focus {
+input:hover {
     background: #303134;
-    border: none;
-    outline: none;
+    border:none;
+    outline:none;
+}
+input:focus {
+
 }
 input:focus-visible {
-    border: none;
-    outline: none;
 }
 input::placeholder {
     text-align: center;
