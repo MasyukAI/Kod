@@ -5,7 +5,7 @@
 body {
     background: #202124;
     color: #FFFFFF;
-    font-weight:bold;
+    font-size: xx-large;
 }
 .container {
     text-align: center;
@@ -13,7 +13,7 @@ body {
 input {
     background: #202124;
     border: 1px solid #5f6368;
-    text-align: left;
+    text-align: center;
     max-width: 275px;
 }
 input:hover,
@@ -26,4 +26,9 @@ input:focus-visible {
 }
 input::placeholder {
     text-align: center;
+    color: #FFFFFF;
+    font-size: xx-large;
+}
+input:placeholder-shown {
+    text-align: left;
 }
