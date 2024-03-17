@@ -27,7 +27,6 @@ input:focus-visible {
 }
 input::placeholder {
     text-align: center;
-    color: #FFFFFF;
     font-size: xx-large;
 }
 input:placeholder-shown {
