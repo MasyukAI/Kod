@@ -6,7 +6,7 @@
                x-on:focus="isFocused = true"
                x-bind:class="{ 'lost-focus': !isFocused }"
                autocomplete="off"
-               placeholder="enter code"
+               placeholder="enter kod"
                autofocus
                maxlength="7"
                x-model="inputText"
