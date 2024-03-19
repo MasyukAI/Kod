@@ -25,7 +25,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->domain('admin.kod.test')
+            ->domain(config('filament.app_admin_url'))
             ->login()
             ->colors([
                 'primary' => Color::Amber,
