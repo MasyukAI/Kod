@@ -1,7 +1,23 @@
 <?php
 
+use App\Models\Code;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/{code?}', function ($code = "") {
-    return view('main')->with('code', $code);
+Route::get('/', function () {
+    return view('main', ['code' => '']);
+});
+
+Route::get('/@{code?}', function ($code = "") {
+    return $code;
+});
+
+Route::get('/{code?}', function ($code = '') {
+
+    $foundCode = Code::where('code', strtoupper($code))->first();
+
+    if (!$foundCode) {
+        return view('main', ['code' => strtoupper($code)]);
+    }
+
+    return redirect($foundCode->url);
 });

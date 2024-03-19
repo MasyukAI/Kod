@@ -2,36 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    background: #202124;
-    color: #FFFFFF;
-    font-size: xx-large;
-    font-weight: bold;
-}
-.container {
-    text-align: center;
-}
-input {
-    background: #202124;
-    border: 1px solid #5f6368;
-    outline: none;
-    text-align: center;
-    max-width: 285px;
-}
-input:hover {
-    background: #303134;
-    border:none;
-    outline:none;
-}
-input::placeholder {
-    text-align: center;
-    font-size: xx-large;
-}
-input:placeholder-shown {
-    text-align: left;
-}
-.lost-focus {
-    background: #202124;
-    border: 1px solid #5f6368;
-    outline: none;
-}
+/*.lost-focus {*/
+/*    background: #202124;*/
+/*    border: 1px solid #5f6368;*/
+/*    outline: none;*/
+/*}*/

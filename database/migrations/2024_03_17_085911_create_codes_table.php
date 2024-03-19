@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('code');
             $table->foreignId('action_id')->nullable();
+            $table->string('url')->nullable();
             $table->boolean('active');
             $table->timestamps();
         });

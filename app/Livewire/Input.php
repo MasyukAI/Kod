@@ -2,20 +2,37 @@
 
 namespace App\Livewire;
 
+use App\Models\Code;
 use Illuminate\Support\Facades\Redirect;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class Input extends Component
 {
-    public string $code = '';
+    #[Validate('required')]
+    public string $code;
 
     public function mount($code = ''): void
     {
-        $this->code = strtoupper($code);
+        $c = Code::where('code', $code)->first();
+
+        if ($c) {
+            Redirect::to($c->url);
+        } else {
+            $this->code = $code;
+        }
     }
 
     public function execute(): void
     {
-        Redirect::to('https://'.$this->code.'.com');
+        $this->validate();
+
+        $c = Code::where('code', $this->code)->first();
+
+        if ($c) {
+            Redirect::to($c->url);
+        } else {
+            $this->addError('code', 'The code does not exist');
+        }
     }
 }

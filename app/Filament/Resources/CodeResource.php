@@ -3,9 +3,10 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CodeResource\Pages;
-use App\Filament\Resources\CodeResource\RelationManagers;
 use App\Models\Code;
 use Filament\Forms;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -25,7 +26,9 @@ class CodeResource extends Resource
     {
         return $form
             ->schema([
-                //
+                TextInput::make('code'),
+                TextInput::make('url'),
+                Checkbox::make('active'),
             ]);
     }
 
@@ -39,7 +42,8 @@ class CodeResource extends Resource
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-x-mark')
                     ->label('Active')
-                    ->alignCenter()
+                    ->alignCenter(),
+                TextColumn::make('url')
             ])
             ->filters([
                 //
