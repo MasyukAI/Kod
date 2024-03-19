@@ -84,6 +84,4 @@ return [
     */
 
     'livewire_loading_delay' => 'none',
-
-    'app_admin_url' => env('APP_ADMIN_URL'),
 ];
