@@ -1,9 +1,19 @@
 <?php
 
-it('has homepage page', function () {
-    $response = $this->get('/sss');
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-    $response->assertStatus(200);
+uses(RefreshDatabase::class);
 
-    $response->assertSee('enter kod');
+it('can load the main page', function () {
+    $response = $this->get('/');
+
+    expect($response->status())->toBe(200)
+        ->and($response->content())->toContain('enter kod');
+});
+
+it('can load the main page with code', function () {
+    $response = $this->get('/qE4@rF');
+
+    expect($response->status())->toBe(200)
+        ->and($response->content())->toContain('qE4@rF');
 });

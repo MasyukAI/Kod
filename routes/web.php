@@ -13,6 +13,10 @@ Route::get('/@{code?}', function ($code = "") {
 
 Route::get('/{code?}', function ($code = '') {
 
+    if($code === '') {
+        return view('main', ['code' => strtoupper($code)]);
+    }
+
     $foundCode = Code::where('code', strtoupper($code))->first();
 
     if (!$foundCode) {
