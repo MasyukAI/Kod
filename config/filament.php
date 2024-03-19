@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Str;
+
 return [
 
     /*
@@ -84,4 +86,6 @@ return [
     */
 
     'livewire_loading_delay' => 'none',
+
+    'admin_domain' => 'admin.kod.test'
 ];
