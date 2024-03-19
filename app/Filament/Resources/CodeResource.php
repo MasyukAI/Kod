@@ -28,7 +28,7 @@ class CodeResource extends Resource
             ->schema([
                 TextInput::make('code'),
                 TextInput::make('url'),
-                Checkbox::make('active'),
+                Checkbox::make('active')->default(false),
             ]);
     }
 
@@ -43,7 +43,7 @@ class CodeResource extends Resource
                     ->falseIcon('heroicon-o-x-mark')
                     ->label('Active')
                     ->alignCenter(),
-                TextColumn::make('url')
+                TextColumn::make('url')->label('URL')
             ])
             ->filters([
                 //

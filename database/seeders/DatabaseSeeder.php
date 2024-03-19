@@ -14,15 +14,48 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::truncate();
 
-//        User::factory()->create([
-//            'name' => 'Saiffil Fariz',
-//            'email' => 'saiffil@maxx.my',
-//            'password' => bcrypt('1234')
-//        ]);
+        Code::truncate();
 
-        Code::factory(10)->create();
-        https://apps.apple.com/my/app/township/id781424368?mt=12
+        User::factory()->create([
+            'name' => 'Saiffil Fariz',
+            'email' => 'saiffil@maxx.my',
+            'password' => bcrypt('@Norhoneyza84')
+        ]);
+
+        Code::factory()->create([
+            'code' => 'FB',
+            'url' => 'https://www.facebook.com',
+            'active' => true
+        ]);
+
+        Code::factory()->create([
+            'code' => 'IG',
+            'url' => 'https://www.instagram.com',
+            'active' => true
+        ]);
+
+        Code::factory()->create([
+            'code' => 'TT',
+            'url' => 'https://www.tiktok.com',
+            'active' => true
+        ]);
+
+        Code::factory()->create([
+            'code' => 'LOGIN',
+            'url' => config('filament.app_admin_url').'/login',
+            'active' => true
+        ]);
+
+        Code::factory()->create([
+            'code' => 'GRAB',
+            'url' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
+            'active' => true
+        ]);
+
+        //Code::factory(10)->create();
+
+        //https://apps.apple.com/my/app/township/id781424368?mt=12
     }
 }

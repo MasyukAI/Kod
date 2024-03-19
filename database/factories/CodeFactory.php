@@ -20,7 +20,6 @@ class CodeFactory extends Factory
     {
         return [
             'code' => strtoupper(fake()->regexify('[A-Za-z0-9]{5}')),
-            'status' => true
         ];
     }
 }
