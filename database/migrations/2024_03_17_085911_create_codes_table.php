@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('codes', function (Blueprint $table) {
             $table->id();
-            $table->string('code');
-            $table->foreignId('action_id')->nullable();
+            $table->foreignId('user_id')->constrained();
+            $table->tinyText('code')->unique();
             $table->string('url')->nullable();
-            $table->boolean('active');
+            $table->boolean('active')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
