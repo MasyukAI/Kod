@@ -47,11 +47,10 @@ class QrCodeResource extends Resource
                         'lg' => '2',
                     ])
                     ->schema([
-                        TextInput::make('size')
-                            ->integer()
-                            ->minValue(100)
-                            ->maxValue(1000)
-                            ->step(50)
+                        Select::make('type')
+                            ->options([
+                                'url' => 'URL'
+                            ])
                             ->live(),
                         TextInput::make('url')->live(onBlur: true),
 
