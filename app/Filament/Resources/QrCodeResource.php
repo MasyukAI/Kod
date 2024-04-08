@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\QrCodeResource\Pages;
 use App\Filament\Resources\QrCodeResource\RelationManagers;
 use App\Infolists\Components\QrCodeEntry;
+use App\Models\Code;
 use App\Models\QrCode;
 use Filament\Forms;
 use Filament\Forms\Components\ColorPicker;
@@ -47,6 +48,11 @@ class QrCodeResource extends Resource
                         'lg' => '2',
                     ])
                     ->schema([
+                        Select::make('codes')
+                            ->options(
+                                Code::all()->pluck('code', 'id')
+                            )
+                            ->live(),
                         Select::make('type')
                             ->options([
                                 'url' => 'URL'

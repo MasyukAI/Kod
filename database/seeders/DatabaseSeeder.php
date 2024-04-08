@@ -21,53 +21,72 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('@Norhoneyza84')
         ]);
 
+        User::factory(10)->create();
+
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'FB',
-            'url' => 'https://www.facebook.com',
-            'active' => true
+            'data' => 'https://www.facebook.com',
+            'status' => true
         ]);
 
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'IG',
-            'url' => 'https://www.instagram.com',
-            'active' => true
+            'data' => 'https://www.instagram.com',
+            'status' => true
         ]);
 
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'TT',
-            'url' => 'https://www.tiktok.com',
-            'active' => true
+            'data' => 'https://www.tiktok.com',
+            'status' => true
         ]);
 
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'X',
-            'url' => 'https://www.x.com',
-            'active' => true
+            'data' => 'https://www.x.com',
+            'status' => true
         ]);
 
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'MAXXIMA',
-            'url' => 'https://www.maxxima.my',
-            'active' => true
+            'data' => 'http://www.maxxima.my',
+            'status' => true
         ]);
 
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'LOGIN',
-            'url' => config('filament.app_admin_url').'/login',
-            'active' => true
+            'data' => 'https//'.config('filament.admin_domain').'/login',
+            'status' => true
         ]);
 
         Code::factory()->create([
             'user_id' => 1,
+            'type' => 'url',
             'code' => 'GRAB',
-            'url' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
-            'active' => true
+            'data' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
+            'status' => true
         ]);
+
+        Code::factory()->create([
+            'user_id' => 1,
+            'type' => 'msg',
+            'code' => 'HONEY',
+            'data' => 'I love you!',
+            'status' => true
+        ]);
+
+        Code::factory(30)->create();
     }
 }

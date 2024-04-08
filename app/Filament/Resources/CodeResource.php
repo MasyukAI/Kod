@@ -6,6 +6,7 @@ use App\Filament\Resources\CodeResource\Pages;
 use App\Models\Code;
 use Filament\Forms;
 use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -27,7 +28,12 @@ class CodeResource extends Resource
         return $form
             ->schema([
                 TextInput::make('code'),
-                TextInput::make('url'),
+                Select::make('type')
+                    ->options([
+                        'url' => 'URL',
+                        'msg' => 'Message',
+                    ]),
+                TextInput::make('data'),
                 Checkbox::make('active')->default(false),
             ]);
     }
@@ -43,7 +49,8 @@ class CodeResource extends Resource
                     ->falseIcon('heroicon-o-x-mark')
                     ->label('Active')
                     ->alignCenter(),
-                TextColumn::make('url')->label('URL')
+                TextColumn::make('type'),
+                TextColumn::make('data'),
             ])
             ->filters([
                 //

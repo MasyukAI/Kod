@@ -24,7 +24,7 @@ class UserPanelProvider extends PanelProvider
     {
         return $panel
             ->id('user')
-            ->domain('user.kod.test')
+            ->domain('account.kod.test')
             ->login()
             ->colors([
                 'primary' => Color::Amber,

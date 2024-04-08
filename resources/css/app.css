@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/*.lost-focus {*/
-/*    background: #202124;*/
-/*    border: 1px solid #5f6368;*/
-/*    outline: none;*/
-/*}*/
+.lost-focus {
+    background: #202124;
+    border: 1px solid #5f6368;
+    outline: none;
+}

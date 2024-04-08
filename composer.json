@@ -8,12 +8,14 @@
         "php": "^8.2",
         "fahlisaputra/laravel-minify": "^1.1",
         "filament/filament": "^3.2",
+        "itsgoingd/clockwork": "^5.2",
         "laravel/framework": "^11.0",
         "laravel/octane": "^2.3",
         "laravel/tinker": "^2.9",
         "simplesoftwareio/simple-qrcode": "dev-develop"
     },
     "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.13",
         "fakerphp/faker": "^1.23",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.26",

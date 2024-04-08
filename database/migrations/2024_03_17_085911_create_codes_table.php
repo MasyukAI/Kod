@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained();
             $table->tinyText('code')->unique();
-            $table->string('url')->nullable();
-            $table->boolean('active')->default(false);
+            $table->tinyText('type')->nullable();
+            $table->string('data')->nullable();
+            $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });
