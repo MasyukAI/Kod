@@ -15,9 +15,9 @@
         @filamentStyles
         @vite('resources/css/app.css')
     </head>
-    <body class="antialiased flex items-center justify-center h-screen bg-[#202124] text-white">
+    <body class="antialiased flex items-center justify-center h-screen bg-[#202124] text-white overflow-hidden">
         {{ $slot }}
-        
+
         @filamentScripts
         @vite('resources/js/app.js')
     </body>
