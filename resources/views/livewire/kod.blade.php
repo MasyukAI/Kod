@@ -2,7 +2,7 @@
     <div class="mb-5">
         <img src="{{ asset('images/logo.svg') }}" alt="KOD" class="m-auto max-w-52"/>
     </div>
-    <div class="w-full bg-white">
+    <div class="w-full">
         <form wire:submit="search">
             <label for="code">
                 <input x-data="{ inputText: $wire.code, isFocused: true }"
