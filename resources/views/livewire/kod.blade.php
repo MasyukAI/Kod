@@ -1,6 +1,6 @@
 <div class="text-center">
     <div class="mb-5">
-        <img src="{{ asset('images/logo.svg') }}" alt="KOD" class="m-auto max-w-52"/>
+        <img src="{{ asset('images/logo.svg') }}" alt="KOD" class="m-auto max-w-40 sm:max-w-52"/>
     </div>
     <div>
         <form wire:submit="search">
