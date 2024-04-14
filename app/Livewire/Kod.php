@@ -20,7 +20,7 @@ class Kod extends Component implements HasForms
 
     public $displayClasses = 'hidden';
 
-    public string $msg = '';
+    public string $message = '';
 
     public function mount($code = ''): void
     {
@@ -32,16 +32,16 @@ class Kod extends Component implements HasForms
             $this->handle();
     }
 
-    public function openModal(): void
+    public function openMessageDialog(): void
     {
-        $this->dispatch('open-modal', id: 'msg');
+        $this->dispatch('open-modal', id: 'message-dialog');
     }
 
     public function execute($code): void
     {
         match($code->type) {
             'url' => $this->goTo($code->data),
-            'msg' => $this->message($code->data)
+            'message' => $this->message($code->data)
         };
     }
 
@@ -52,14 +52,15 @@ class Kod extends Component implements HasForms
         redirect($url);
     }
 
-    public function message($msg): void
+    public function message($message): void
     {
         // Tracking the code used to display message
 
-        $this->msg = $msg;
+        $this->message = $message;
 
         $this->displayClasses = 'inline-block';
-        $this->dispatch('open-modal', id: 'msg');
+
+        $this->openMessageDialog();
     }
 
     public function search(): void

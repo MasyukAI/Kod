@@ -18,7 +18,7 @@ class CodeFactory extends Factory
      */
     public function definition(): array
     {
-        $type = fake()->randomElement(['url', 'msg']);
+        $type = fake()->randomElement(['url', 'message']);
 
         $data = null;
         if ($type === 'url') {

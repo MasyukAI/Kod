@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
 
         Code::factory()->create([
             'user_id' => 1,
-            'type' => 'msg',
+            'type' => 'message',
             'code' => 'HONEY',
             'data' => 'I love you!',
             'status' => true

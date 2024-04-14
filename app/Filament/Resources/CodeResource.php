@@ -43,7 +43,7 @@ class CodeResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('code'),
-                IconColumn::make('active')
+                IconColumn::make('status')
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-x-mark')

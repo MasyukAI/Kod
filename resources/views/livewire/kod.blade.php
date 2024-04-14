@@ -17,6 +17,7 @@
                        maxlength="17"
                        x-model="inputText"
                        @input="inputText = inputText.trim().toUpperCase();"
+                       enterkeyhint="enter"
                        wire:model="code"
                 />
             </label>
@@ -25,8 +26,8 @@
             </div>
         </form>
     </div>
-    <x-filament::modal displayClasses="$wire.displayClasses" id="msg">
-        {{ $msg }}
+    <x-filament::modal displayClasses="$wire.displayClasses" id="message-dialog">
+        {{ $message }}
     </x-filament::modal>
     <x-filament-actions::modals />
 </div>

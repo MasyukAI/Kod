@@ -27,6 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->domain(config('filament.admin_domain'))
+            ->brandLogo(asset('images/logo.svg'))
             ->login()
             ->colors([
                 'primary' => Color::Amber,
