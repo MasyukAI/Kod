@@ -13,7 +13,7 @@
         </style>
         @vite('resources/css/app.css')
     </head>
-    <body class="antialiased flex items-center justify-center h-screen bg-[#202124] text-white overscroll-none">
+    <body class="antialiased flex items-center justify-center h-screen bg-[#202124] text-white">
         {{ $slot }}
         @vite('resources/js/app.js')
     </body>
