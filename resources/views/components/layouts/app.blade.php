@@ -11,10 +11,14 @@
                 display: none !important;
             }
         </style>
+
+        @filamentStyles
         @vite('resources/css/app.css')
     </head>
     <body class="antialiased flex items-center justify-center h-screen bg-[#202124] text-white">
         {{ $slot }}
+        
+        @filamentScripts
         @vite('resources/js/app.js')
     </body>
 </html>
