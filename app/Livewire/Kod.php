@@ -18,6 +18,8 @@ class Kod extends Component implements HasForms
     #[Validate('required')]
     public string $code;
 
+    public $displayClasses = 'hidden';
+
     public string $msg = '';
 
     public function mount($code = ''): void
@@ -56,6 +58,7 @@ class Kod extends Component implements HasForms
 
         $this->msg = $msg;
 
+        $this->displayClasses = 'inline-block';
         $this->dispatch('open-modal', id: 'msg');
     }
 

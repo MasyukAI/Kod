@@ -1,4 +1,4 @@
-<div class="items-center justify-center text-center overflow-hidden">
+<div>
     <div class="mb-5">
         <img src="{{ asset('images/logo.svg') }}" alt="KOD" class="m-auto max-w-52"/>
     </div>
@@ -25,7 +25,7 @@
             </div>
         </form>
     </div>
-    <x-filament::modal id="msg">
+    <x-filament::modal displayClasses="$wire.displayClasses" id="msg">
         {{ $msg }}
     </x-filament::modal>
     <x-filament-actions::modals />
