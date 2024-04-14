@@ -12,8 +12,8 @@
                        x-bind:class="{ 'lost-focus': !isFocused }"
                        x-model="inputText"
                        wire:model="code"
-                       name="code"
-                       class="overflow-hidden w-[90%] sm:w-full py-3 px-7 border bg-[#202124] hover:bg-[#303134] border-solid border-[#5f6368] rounded-full text-2xl sm:text-4xl placeholder:text-2xl sm:placeholder:text-4xl placeholder:text-center placeholder:text-[#9ca3af] placeholder-shown:text-left font-bold text-center outline-none hover:outline-none hover:border-none" type="text"
+                       name="kod"
+                       class="overflow-hidden w-[90%] sm:w-full py-3 px-7 border bg-[#202124] hover:bg-[#303134] border-solid border-[#5f6368] rounded-full text-2xl sm:text-4xl placeholder:text-2xl sm:placeholder:text-4xl placeholder:text-center placeholder:text-[#9ca3af] placeholder-shown:text-left font-bold text-center outline-none hover:outline-none hover:border-none"
                        autocapitalize="on"
                        autocomplete="off"
                        autocorrect="off"
@@ -23,12 +23,12 @@
                        spellcheck="false"
                        placeholder="enter kod"
                        maxlength="17"
-                       enterkeyhint="enter"
+                       enterkeyhint="go"
                        aria-label="kod"
                        aria-autocomplete="both"
                        aria-expanded="false"
                        aria-haspopup="false"
-                       value=""
+                       type="search"
                 />
             </label>
             <div>
