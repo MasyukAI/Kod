@@ -1,8 +1,8 @@
-<div class="items-center justify-center text-center">
+<div class="items-center justify-center text-center  overscroll-none">
     <div class="mb-5">
         <img src="{{ asset('images/logo.svg') }}" alt="KOD" class="m-auto max-w-52"/>
     </div>
-    <div class="mx-25">
+    <div class="mx-25  overscroll-none">
         <form wire:submit="search">
             <label for="code">
                 <input x-data="{ inputText: $wire.code, isFocused: true }"
