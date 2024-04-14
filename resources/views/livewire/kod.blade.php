@@ -1,4 +1,4 @@
-<div class="items-center justify-center text-center w-full">
+<div class="items-center justify-center text-center w-full p-10">
     <div class="mb-5">
         <img src="{{ asset('images/logo.svg') }}" alt="KOD" class="m-auto max-w-52"/>
     </div>
