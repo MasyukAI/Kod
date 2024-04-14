@@ -25,7 +25,7 @@
             </div>
         </form>
     </div>
-    <x-filament::modal id="msg" class="text-white font-bold text-6xl bg-black">
+    <x-filament::modal id="msg">
         {{ $msg }}
     </x-filament::modal>
     <x-filament-actions::modals />
