@@ -34,7 +34,7 @@ class CodeResource extends Resource
                         'msg' => 'Message',
                     ]),
                 TextInput::make('data'),
-                Checkbox::make('active')->default(false),
+                Checkbox::make('status')->default(false),
             ]);
     }
 
