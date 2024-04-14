@@ -5,11 +5,11 @@ use App\Livewire\Mention;
 use App\Models\Code;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', Kod::class);
-
 Route::get('/@{code}', Mention::class);
 
-Route::get('/{code}', Kod::class);
+Route::get('/{code?}', Kod::class);
+
+//Route::get('/{code}', Kod::class);
 
 //Route::get('/{code?}', function ($code = '') {
 //

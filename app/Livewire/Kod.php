@@ -43,7 +43,7 @@ class Kod extends Component implements HasForms
         };
     }
 
-    public function goTo($url)
+    public function goTo($url): void
     {
         // Tacking the code used as to redirect
 
