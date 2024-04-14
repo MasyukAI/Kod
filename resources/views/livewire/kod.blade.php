@@ -12,6 +12,12 @@
                        x-on:focus="isFocused = true"
                        x-bind:class="{ 'lost-focus': !isFocused }"
                        autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="on"
+                       title="enter"
+                       value=""
+                       rows="1"
+                       spellcheck="false"
                        placeholder="enter kod"
                        autofocus
                        maxlength="17"
@@ -19,6 +25,7 @@
                        @input="inputText = inputText.trim().toUpperCase();"
                        enterkeyhint="enter"
                        wire:model="code"
+                       aria-label="Search" aria-autocomplete="both" aria-expanded="false" aria-haspopup="false"
                 />
             </label>
             <div>
