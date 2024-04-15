@@ -18,7 +18,7 @@
                     :class="{ 'lost-focus': !isFocused }"
                     x-model="inputText"
                     wire:model="code"
-                    class="w-[90%] overflow-hidden rounded-full border border-solid border-[#5f6368] bg-[#202124] px-7 py-3 text-center text-2xl font-bold uppercase outline-none placeholder:text-center placeholder:text-2xl placeholder:lowercase placeholder:text-[#9ca3af] placeholder-shown:text-left hover:border-none hover:bg-[#303134] hover:outline-none sm:w-full sm:text-3xl sm:placeholder:text-3xl md:text-4xl md:placeholder:text-4xl"
+                    class="w-[90%] rounded-full border border-solid border-[#5f6368] bg-[#202124] px-7 py-3 text-center text-2xl font-bold uppercase outline-none placeholder:text-center placeholder:text-2xl placeholder:lowercase placeholder:text-[#9ca3af] placeholder-shown:text-left hover:border-none hover:bg-[#303134] hover:outline-none sm:w-full sm:text-3xl sm:placeholder:text-3xl md:text-4xl md:placeholder:text-4xl"
                     autocapitalize="on"
                     autocomplete="off"
                     autocorrect="off"
@@ -44,5 +44,4 @@
     <x-filament::modal displayClasses="$wire.displayClasses" id="message-dialog">
         {{ $message }}
     </x-filament::modal>
-    <x-filament-actions::modals />
 </div>
