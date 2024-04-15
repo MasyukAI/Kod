@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html class="h-full" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8" />
         <meta name="application-name" content="Kod" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
         <title>Kod</title>
         <style>
             [x-cloak] {
@@ -14,7 +15,7 @@
 
         @vite('resources/css/app.css')
     </head>
-    <body class="flex h-screen items-center justify-center overflow-hidden bg-[#202124] text-white antialiased">
+    <body class="flex h-full items-center justify-center overflow-hidden bg-[#202124] text-white antialiased">
         {{ $slot }}
 
         @vite('resources/js/app.js')
