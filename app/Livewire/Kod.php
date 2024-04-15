@@ -40,19 +40,19 @@ class Kod extends Component implements HasForms
     public function execute($code): void
     {
         match($code->type) {
-            'url' => $this->goTo($code->data),
-            'message' => $this->message($code->data)
+            'url' => $this->goToUrl($code->data),
+            'message' => $this->displayMessage($code->data)
         };
     }
 
-    public function goTo($url): void
+    public function goToUrl($url): void
     {
         // Tacking the code used as to redirect
 
         redirect($url);
     }
 
-    public function message($message): void
+    public function displayMessage($message): void
     {
         // Tracking the code used to display message
 
