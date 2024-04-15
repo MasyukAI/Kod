@@ -20,7 +20,7 @@
                        spellcheck="false"
                        placeholder="enter kod"
                        maxlength="17"
-                       enterkeyhint="GO"
+                       enterkeyhint="go"
                        aria-label="kod"
                        aria-autocomplete="both"
                        aria-expanded="false"
