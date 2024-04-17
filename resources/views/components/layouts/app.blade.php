@@ -13,11 +13,13 @@
             }
         </style>
 
+        @filamentStyles()
         @vite('resources/css/app.css')
     </head>
     <body class="flex h-full items-center justify-center overflow-hidden bg-[#202124] text-white antialiased">
         {{ $slot }}
 
+        @filamentScripts()
         @vite('resources/js/app.js')
     </body>
 </html>
