@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
 {
 
     /**
-     * Seed the application's database.
+     * Seed the application's valuebase.
      */
     public function run(): void
     {
@@ -21,13 +21,23 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('@Norhoneyza84')
         ]);
 
-        User::factory(10)->create();
+        User::factory(50)->create();
+
+        Code::factory()->create([
+            'user_id' => 1,
+            'type' => 'url',
+            'code' => 'X',
+            'name' => 'X',
+            'value' => 'https://www.x.com',
+            'status' => true
+        ]);
 
         Code::factory()->create([
             'user_id' => 1,
             'type' => 'url',
             'code' => 'FB',
-            'data' => 'https://www.facebook.com',
+            'name' => 'Facebook',
+            'value' => 'https://www.facebook.com',
             'status' => true
         ]);
 
@@ -35,7 +45,8 @@ class DatabaseSeeder extends Seeder
             'user_id' => 1,
             'type' => 'url',
             'code' => 'IG',
-            'data' => 'https://www.instagram.com',
+            'name' => 'Instagram',
+            'value' => 'https://www.instagram.com',
             'status' => true
         ]);
 
@@ -43,15 +54,8 @@ class DatabaseSeeder extends Seeder
             'user_id' => 1,
             'type' => 'url',
             'code' => 'TT',
-            'data' => 'https://www.tiktok.com',
-            'status' => true
-        ]);
-
-        Code::factory()->create([
-            'user_id' => 1,
-            'type' => 'url',
-            'code' => 'X',
-            'data' => 'https://www.x.com',
+            'name' => 'TikTok',
+            'value' => 'https://www.tiktok.com',
             'status' => true
         ]);
 
@@ -59,7 +63,8 @@ class DatabaseSeeder extends Seeder
             'user_id' => 1,
             'type' => 'url',
             'code' => 'MAXXIMA',
-            'data' => 'http://www.maxxima.my',
+            'name' => 'Maxxima',
+            'value' => 'http://www.maxxima.my',
             'status' => true
         ]);
 
@@ -67,7 +72,8 @@ class DatabaseSeeder extends Seeder
             'user_id' => 1,
             'type' => 'url',
             'code' => 'LOGIN',
-            'data' => 'https//'.config('filament.admin_domain').'/login',
+            'name' => 'Login Admin',
+            'value' => 'https//'.config('filament.admin_domain').'/login',
             'status' => true
         ]);
 
@@ -75,7 +81,8 @@ class DatabaseSeeder extends Seeder
             'user_id' => 1,
             'type' => 'url',
             'code' => 'GRAB',
-            'data' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
+            'name' => 'Grab App',
+            'value' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
             'status' => true
         ]);
 
@@ -83,10 +90,12 @@ class DatabaseSeeder extends Seeder
             'user_id' => 1,
             'type' => 'message',
             'code' => 'HONEY',
-            'data' => 'I love you!',
+            'name' => 'Wish for honey',
+            'description' => 'This is a message for honey',
+            'value' => 'I love you!',
             'status' => true
         ]);
 
-        Code::factory(30)->create();
+        Code::factory(50)->create();
     }
 }

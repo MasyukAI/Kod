@@ -18,20 +18,25 @@ class CodeFactory extends Factory
      */
     public function definition(): array
     {
+        $length = fake()->numberBetween(5, 17);
+
         $type = fake()->randomElement(['url', 'message']);
 
         $data = null;
         if ($type === 'url') {
-            $data = fake()->url();
+            $value = fake()->url();
         } else {
-            $data = fake()->sentence(); // or any other way you want to generate a message
+            $value = fake()->sentence();
         }
 
         return [
-            'user_id' => fake()->randomElement(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']),
-            'code' => strtoupper(fake()->regexify('[A-Za-z0-9]{5}')),
+            'user_id' => fake()->numberBetween(1, 50),
+            'code' => fake()->regexify('[A-Za-z0-9]{' . $length . '}'),
+            'name' => fake()->username(),
+            'description' => fake()->sentence(),
             'type' => $type,
-            'data' => $data,
+            'value' => $value,
+            'status' => fake()->randomElement([0,1])
         ];
     }
 }

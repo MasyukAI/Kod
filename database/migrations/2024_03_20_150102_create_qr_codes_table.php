@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreignId('code_id')->nullable();
             $table->tinyText('name');
             $table->string('description')->nullable();
-            $table->tinyText('type')->nullable();
-            $table->tinyText('data')->nullable();
+            $table->tinyText('type');
+            $table->text('value');
             $table->tinyText('format')->nullable();
             $table->unsignedSmallInteger('size')->nullable();
             $table->json('color')->nullable();
@@ -32,6 +32,7 @@ return new class extends Migration
             $table->tinyText('encoding')->nullable();
             $table->string('merge')->nullable();
             $table->string('merge_string')->nullable();
+            $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

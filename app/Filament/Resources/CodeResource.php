@@ -33,7 +33,7 @@ class CodeResource extends Resource
                         'url' => 'URL',
                         'msg' => 'Message',
                     ]),
-                TextInput::make('data'),
+                TextInput::make('value'),
                 Checkbox::make('status')->default(false),
             ]);
     }
@@ -47,10 +47,9 @@ class CodeResource extends Resource
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-x-mark')
-                    ->label('Active')
                     ->alignCenter(),
                 TextColumn::make('type'),
-                TextColumn::make('data'),
+                TextColumn::make('value'),
             ])
             ->filters([
                 //

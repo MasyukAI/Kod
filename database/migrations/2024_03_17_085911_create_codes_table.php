@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained();
             $table->tinyText('code')->unique();
+            $table->tinyText('name')->nullable();
+            $table->string('description')->nullable();
             $table->tinyText('type')->nullable();
-            $table->string('data')->nullable();
+            $table->text('value')->nullable();
             $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();

@@ -24,7 +24,7 @@ class Kod extends Component implements HasForms
 
     public function mount($code = ''): void
     {
-        $this->code = $code;
+        $this->code = str_replace(' ', '', $code);
 
         // Track the code used directly as links
 
@@ -40,8 +40,8 @@ class Kod extends Component implements HasForms
     public function execute($code): void
     {
         match($code->type) {
-            'url' => $this->goToUrl($code->data),
-            'message' => $this->displayMessage($code->data)
+            'url' => $this->goToUrl($code->value),
+            'message' => $this->displayMessage($code->value)
         };
     }
 
