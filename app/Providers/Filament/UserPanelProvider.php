@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -25,6 +26,7 @@ class UserPanelProvider extends PanelProvider
         return $panel
             ->id('user')
             ->domain('account.kod.test')
+            ->brandLogo(asset('images/logo.svg'))
             ->login()
             ->colors([
                 'primary' => Color::Amber,
@@ -49,6 +51,9 @@ class UserPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+            ])
+            ->plugins([
+                 FilamentShieldPlugin::make()
             ])
             ->authMiddleware([
                 Authenticate::class,
