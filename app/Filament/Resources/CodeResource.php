@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\CodeType;
 use App\Filament\Resources\CodeResource\Pages;
 use App\Models\Code;
-use Filament\Forms;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -13,9 +13,9 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class CodeResource extends Resource
 {
@@ -28,6 +28,8 @@ class CodeResource extends Resource
         return $form
             ->schema([
                 TextInput::make('code'),
+                TextInput::make('name'),
+                TextInput::make('description'),
                 Select::make('type')
                     ->options([
                         'url' => 'URL',
@@ -38,21 +40,57 @@ class CodeResource extends Resource
             ]);
     }
 
+    /**
+     * @throws \Exception
+     */
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                TextColumn::make('code'),
+                TextColumn::make('code')
+                    ->searchable(isIndividual: true),
+                TextColumn::make('user.name')
+                    ->searchable(isIndividual: true, isGlobal: false)
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('name')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('description')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('type')
+                    ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
+                TextColumn::make('value')
+                    ->searchable(isIndividual: true, isGlobal: false),
                 IconColumn::make('status')
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-x-mark')
-                    ->alignCenter(),
-                TextColumn::make('type'),
-                TextColumn::make('value'),
+                    ->alignCenter()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')
+                    ->formatStateUsing( function($state) {
+                        return $state->format(
+                            $state->year === now()->year
+                                ? 'd M, g:i A'
+                                : 'd M, Y, g:i A'
+                        );
+                    })
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')
+                    ->formatStateUsing( function($state) {
+                        return $state->format(
+                            $state->year === now()->year
+                                ? 'd M, g:i A'
+                                : 'd M, Y, g:i A'
+                        );
+                    })
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('type')
+                    ->options(CodeType::class)
+                    ->multiple(),
+                DateRangeFilter::make('created_at'),
+                DateRangeFilter::make('updated_at'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
