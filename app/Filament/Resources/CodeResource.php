@@ -15,13 +15,21 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class CodeResource extends Resource
 {
     protected static ?string $model = Code::class;
 
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->withoutGlobalScopes();
+    }
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    protected static ?string $recordTitleAttribute = 'code';
 
     public static function form(Form $form): Form
     {
@@ -31,10 +39,7 @@ class CodeResource extends Resource
                 TextInput::make('name'),
                 TextInput::make('description'),
                 Select::make('type')
-                    ->options([
-                        'url' => 'URL',
-                        'msg' => 'Message',
-                    ]),
+                    ->options(CodeType::class),
                 TextInput::make('value'),
                 Checkbox::make('status')->default(false),
             ]);
@@ -48,25 +53,33 @@ class CodeResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('code')
-                    ->searchable(isIndividual: true),
+                    ->sortable()
+                    ->searchable(isIndividual: true, isGlobal: false),
                 TextColumn::make('user.name')
+                    ->sortable()
                     ->searchable(isIndividual: true, isGlobal: false)
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('name')
+                    ->sortable()
+                    ->searchable(isIndividual: true, isGlobal: false)
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('description')
+                    ->searchable(isIndividual: true, isGlobal: false)
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('type')
+                    ->sortable()
                     ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
                 TextColumn::make('value')
                     ->searchable(isIndividual: true, isGlobal: false),
                 IconColumn::make('status')
+                    ->sortable()
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-x-mark')
                     ->alignCenter()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
+                    ->sortable()
                     ->formatStateUsing( function($state) {
                         return $state->format(
                             $state->year === now()->year
@@ -76,6 +89,7 @@ class CodeResource extends Resource
                     })
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->sortable()
                     ->formatStateUsing( function($state) {
                         return $state->format(
                             $state->year === now()->year
@@ -89,6 +103,11 @@ class CodeResource extends Resource
                 SelectFilter::make('type')
                     ->options(CodeType::class)
                     ->multiple(),
+                SelectFilter::make('status')
+                    ->options([
+                        1 => 'Active',
+                        0 => 'Inactive',
+                    ]),
                 DateRangeFilter::make('created_at'),
                 DateRangeFilter::make('updated_at'),
             ])

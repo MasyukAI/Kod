@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Code;
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,23 +15,23 @@ return new class extends Migration
     {
         Schema::create('qr_codes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('code_id')->nullable();
-            $table->tinyText('name');
-            $table->string('description')->nullable();
-            $table->tinyText('type');
+            $table->foreignIdFor(User::class)->constrained();
+            $table->foreignIdFor(Code::class)->nullable();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('type');
             $table->text('value');
-            $table->tinyText('format')->nullable();
+            $table->string('format')->nullable();
             $table->unsignedSmallInteger('size')->nullable();
-            $table->json('color')->nullable();
-            $table->json('bg')->nullable();
-            $table->json('gradient')->nullable();
-            $table->tinyText('eye')->nullable();
-            $table->json('eye_color')->nullable();
-            $table->tinyText('style')->nullable();
+            $table->string('color')->nullable();
+            $table->string('bg')->nullable();
+            $table->string('gradient')->nullable();
+            $table->string('eye')->nullable();
+            $table->string('eye_color')->nullable();
+            $table->string('style')->nullable();
             $table->unsignedSmallInteger('margin')->nullable();
-            $table->tinyText('error_correction')->nullable();
-            $table->tinyText('encoding')->nullable();
+            $table->string('error_correction')->nullable();
+            $table->string('encoding')->nullable();
             $table->string('merge')->nullable();
             $table->string('merge_string')->nullable();
             $table->boolean('status')->default(false);

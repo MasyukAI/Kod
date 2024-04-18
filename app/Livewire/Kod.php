@@ -3,87 +3,94 @@
 namespace App\Livewire;
 
 use App\Models\Code;
-use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
-use Filament\Notifications\Notification;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Redirect;
-use Livewire\Attributes\Validate;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
-class Kod extends Component implements HasForms
+class Kod extends Component
 {
-    use InteractsWithForms;
+    public ?Code $code = null;
 
-    #[Validate('required')]
-    public string $code;
+    public string $codeString = '';
 
-    public $displayClasses = 'hidden';
-
-    public string $message = '';
-
-    public function mount($code = ''): void
+    public function rules(): array
     {
-        $this->code = str_replace(' ', '', $code);
+        return [
+            'codeString' => 'required|min:1|max:17',
+        ];
+    }
 
+    public function mount($codeString = ''): void
+    {
         // Track the code used directly as links
 
-        if($code !== '')
-            $this->handle();
+        $this->codeString = str_replace(' ', '', $codeString);
+
+        $this->queryCode();
+
+        $this->codeString && $this->handle();
+    }
+
+    public function search(): void
+    {
+        // track the code used as search
+
+        $this->validate();
+
+        $this->handle();
+    }
+
+    protected function queryCode(): void
+    {
+        if($this->codeString !== '')
+        {
+            $this->validate();
+
+            $this->code = Code::withoutGlobalScopes()->where('code', $this->codeString)->first();
+        } else {
+            $this->code = null;
+        }
+    }
+
+    public function handle(): void
+    {
+        if ($this->code === null) {
+            $this->addError('codeString', 'The code does not exist');
+        } elseif ($this->code->status) {
+            $this->execute();
+        } else {
+            $this->addError('codeString', 'The code is not active');
+        }
+    }
+
+    public function execute(): void
+    {
+        match($this->code->type) {
+            'url' => $this->goToUrl(),
+            'message' => $this->displayMessage()
+        };
+    }
+
+    public function goToUrl(): void
+    {
+        // Tacking the code used as to redirect
+
+        redirect($this->code->value);
+    }
+
+    public function displayMessage(): void
+    {
+        // Tracking the code used to display message
+
+        $this->openMessageDialog();
+    }
+
+    public function updatedCodeString(): void
+    {
+        $this->queryCode();
     }
 
     public function openMessageDialog(): void
     {
         $this->dispatch('open-modal', id: 'message-dialog');
-    }
-
-    public function execute($code): void
-    {
-        match($code->type) {
-            'url' => $this->goToUrl($code->value),
-            'message' => $this->displayMessage($code->value)
-        };
-    }
-
-    public function goToUrl($url): void
-    {
-        // Tacking the code used as to redirect
-
-        redirect($url);
-    }
-
-    public function displayMessage($message): void
-    {
-        // Tracking the code used to display message
-
-        $this->message = $message;
-
-        $this->displayClasses = 'inline-block';
-
-        $this->openMessageDialog();
-    }
-
-    public function search(): void
-    {
-        $this->validate();
-
-        // Track code from search
-
-        $this->handle();
-    }
-
-    protected function handle(): void
-    {
-        $c = Code::where('code', $this->code)->first();
-
-        if (isset($c)) {
-            if ($c->status) {
-                $this->execute($c);
-            } else {
-                $this->addError('code', 'The code is not active');
-            }
-        } else {
-            $this->addError('code', 'The code does not exist');
-        }
     }
 }

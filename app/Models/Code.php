@@ -17,4 +17,11 @@ class Code extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope('user', function ($query) {
+            $query->where('user_id', auth()->id());
+        });
+    }
 }

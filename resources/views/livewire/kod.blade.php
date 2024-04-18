@@ -1,38 +1,49 @@
-
-    <div>
-        <form wire:submit="search">
-            <label for="code">
-                <input
-                    x-data="{ inputText: $wire.code, isFocused: true }"
-                    @blur="isFocused = false"
-                    @focus="isFocused = true"
-                    @input="inputText = inputText.trim();"
-                    :class="{ 'lost-focus': !isFocused }"
-                    x-model="inputText"
-                    wire:model="code"
-                    class="w-[90%] rounded-full border border-solid border-[#5f6368] bg-[#202124] px-7 py-3 text-center text-2xl font-bold outline-none placeholder:text-center placeholder:text-2xl placeholder:lowercase placeholder:text-[#9ca3af] placeholder-shown:text-left hover:border-none hover:bg-[#303134] hover:outline-none sm:w-full sm:text-3xl sm:placeholder:text-3xl md:text-4xl md:placeholder:text-4xl"
-                    autocomplete="off"
-                    autocorrect="off"
-                    autofocus
-                    spellcheck="false"
-                    placeholder="enter kod"
-                    maxlength="17"
-                    enterkeyhint="go"
-                    aria-label="kod"
-                    aria-autocomplete="both"
-                    aria-expanded="false"
-                    aria-haspopup="false"
-                    type="search"
-                />
-            </label>
-            <div>
-                @error('code')
-                    <span class="error">{{ $message }}</span>
-                @enderror
-            </div>
-        </form>
-        <x-filament::modal displayClasses="$wire.displayClasses" id="message-dialog">
-            {{ $message }}
-        </x-filament::modal>
-    </div>
+<div
+    x-data="{
+        inputText: $wire.codeString,
+        isFocused: true,
+        displayClasses: 'hidden'
+    }"
+    @open-modal="displayClasses = 'inline-block'"
+    @close-modal="displayClasses = 'hidden'"
+>
+    <form wire:submit="search">
+        <label for="codeString">
+            <input
+                :disabled="displayClasses === 'inline-block'"
+                @blur="isFocused = false"
+                @focus="isFocused = true"
+                @input="inputText = inputText.trim();"
+                :class="{ 'lost-focus': !isFocused }"
+                x-model="inputText"
+                wire:model.live="codeString"
+                class="w-[90%] rounded-full border border-solid border-[#5f6368] bg-[#202124] px-7 py-3 text-center text-2xl font-bold outline-none placeholder:text-center placeholder:text-2xl placeholder:lowercase placeholder:text-[#9ca3af] placeholder-shown:text-left hover:border-none hover:bg-[#303134] hover:outline-none sm:w-full sm:text-3xl sm:placeholder:text-3xl md:text-4xl md:placeholder:text-4xl"
+                autocomplete="off"
+                autocorrect="off"
+                autofocus
+                spellcheck="false"
+                placeholder="enter kod"
+                maxlength="17"
+                enterkeyhint="go"
+                aria-label="kod"
+                aria-autocomplete="both"
+                aria-expanded="false"
+                aria-haspopup="false"
+                type="search"
+            />
+        </label>
+        <div>
+            @error('codeString')
+                <span class="error">{{ $message }}</span>
+            @enderror
+        </div>
+    </form>
+    @if($code)
+        <div class="mt-3">Going to {{ $code->value }}</div>
+    @endif
+    <x-filament::modal displayClasses="displayClasses" id="message-dialog">
+        @if($code)
+            {{ $code->value }}
+        @endif
+    </x-filament::modal>
 </div>

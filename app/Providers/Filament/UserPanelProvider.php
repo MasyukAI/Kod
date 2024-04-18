@@ -26,7 +26,8 @@ class UserPanelProvider extends PanelProvider
         return $panel
             ->id('user')
             ->domain('account.kod.test')
-            ->brandLogo(asset('images/logo.svg'))
+            ->brandLogo(asset('images/logo-white.svg'))
+            ->darkModeBrandLogo(asset('images/logo-dark.svg'))
             ->login()
             ->colors([
                 'primary' => Color::Amber,
