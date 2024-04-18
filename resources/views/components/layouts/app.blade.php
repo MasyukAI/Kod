@@ -17,8 +17,17 @@
         @vite('resources/css/app.css')
     </head>
     <body class="flex h-full items-center justify-center overflow-hidden bg-[#202124] text-white antialiased">
-        {{ $slot }}
-
+        <div class="text-center">
+            <div class="mb-5">
+                <img
+                    aria-label="KOD"
+                    src="{{ asset('images/logo-dark.svg') }}"
+                    alt="KOD"
+                    class="m-auto max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
+                />
+            </div>
+            {{ $slot }}
+        </div>
         @filamentScripts()
         @vite('resources/js/app.js')
     </body>

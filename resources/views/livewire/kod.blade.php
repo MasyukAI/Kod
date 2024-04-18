@@ -1,12 +1,4 @@
-<div class="text-center">
-    <div class="mb-5">
-        <img
-            aria-label="KOD"
-            src="{{ asset('images/logo.svg') }}"
-            alt="KOD"
-            class="m-auto max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
-        />
-    </div>
+
     <div>
         <form wire:submit="search">
             <label for="code">
@@ -39,8 +31,8 @@
                 @enderror
             </div>
         </form>
+        <x-filament::modal displayClasses="$wire.displayClasses" id="message-dialog">
+            {{ $message }}
+        </x-filament::modal>
     </div>
-    <x-filament::modal displayClasses="$wire.displayClasses" id="message-dialog">
-        {{ $message }}
-    </x-filament::modal>
 </div>
