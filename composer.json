@@ -6,13 +6,19 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "bezhansalleh/filament-panel-switch": "^1.0",
+        "bezhansalleh/filament-shield": "^3.2",
         "fahlisaputra/laravel-minify": "^1.1",
         "filament/filament": "^3.2",
         "itsgoingd/clockwork": "^5.2",
         "laravel/framework": "^11.0",
         "laravel/octane": "^2.3",
         "laravel/tinker": "^2.9",
-        "simplesoftwareio/simple-qrcode": "dev-develop"
+        "malzariey/filament-daterangepicker-filter": "^2.5",
+        "simplesoftwareio/simple-qrcode": "dev-develop",
+        "spatie/browsershot": "^4.0",
+        "spatie/image": "^3.5",
+        "tightenco/parental": "^1.4"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",
