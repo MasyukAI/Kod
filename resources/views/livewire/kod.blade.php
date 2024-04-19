@@ -38,9 +38,7 @@
             @enderror
         </div>
     </form>
-    @if ($code)
-        <div class="mt-3">Going to {{ $code->value }}</div>
-    @endif
+    <div class="text-[#5f6368] text-sm mt-3 h-0">@if($code)Go to {{ $code->value }}@endif</div>
 
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
         @if ($code)
