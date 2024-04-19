@@ -86,6 +86,8 @@ class Kod extends Component
 
     public function updatedCodeString(): void
     {
+        $this->resetValidation();
+
         $this->queryCode();
     }
 
