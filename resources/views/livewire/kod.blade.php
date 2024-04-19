@@ -2,7 +2,7 @@
     x-data="{
         inputText: $wire.codeString,
         isFocused: true,
-        displayClasses: 'hidden'
+        displayClasses: 'hidden',
     }"
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden'"
@@ -16,7 +16,7 @@
                 @input="inputText = inputText.trim();"
                 :class="{ 'lost-focus': !isFocused }"
                 x-model="inputText"
-                wire:model.live="codeString"
+                wire:model.live.debounce.500ms="codeString"
                 class="w-[90%] rounded-full border border-solid border-[#5f6368] bg-[#202124] px-7 py-3 text-center text-2xl font-bold outline-none placeholder:text-center placeholder:text-2xl placeholder:lowercase placeholder:text-[#9ca3af] placeholder-shown:text-left hover:border-none hover:bg-[#303134] hover:outline-none sm:w-full sm:text-3xl sm:placeholder:text-3xl md:text-4xl md:placeholder:text-4xl"
                 autocomplete="off"
                 autocorrect="off"
@@ -38,11 +38,12 @@
             @enderror
         </div>
     </form>
-    @if($code)
+    @if ($code)
         <div class="mt-3">Going to {{ $code->value }}</div>
     @endif
+
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
-        @if($code)
+        @if ($code)
             {{ $code->value }}
         @endif
     </x-filament::modal>
