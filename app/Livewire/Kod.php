@@ -125,6 +125,12 @@ class Kod extends Component
             $parsedUrl = parse_url($this->code->value);
 
             match ($parsedUrl['host']) {
+                'www.google.com' => $this->url = 'Google',
+                'www.bing.com' => $this->url = 'Bing',
+                'www.yahoo.com' => $this->url = 'Yahoo',
+                'www.duckduckgo.com' => $this->url = 'DuckDuckGo',
+                'www.wikipedia.org' => $this->url = 'Wikipedia',
+                'www.x.com' => $this->url = 'X',
                 'www.youtube.com' => $this->url = 'YouTube',
                 'www.facebook.com' => $this->url = 'Facebook',
                 'www.instagram.com' => $this->url = 'Instagram',
