@@ -63,9 +63,9 @@
                 wire:model.live="codeString"
             />
         </label>
-        <div>
+        <div class="mt-3 h-0 select-none text-sm text-orange-700">
             @error('codeString')
-                <span class="error">{{ $message }}</span>
+                {{ $message }}
             @enderror
         </div>
     </form>
