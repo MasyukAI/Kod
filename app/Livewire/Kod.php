@@ -115,10 +115,7 @@ class Kod extends Component
 
         return view('livewire.kod', compact('invalid'));
     }
-
-    /**
-     * @return void
-     */
+    
     protected function parseUrl(): void
     {
         if ($this->code !== null && $this->code->type === 'url') {
