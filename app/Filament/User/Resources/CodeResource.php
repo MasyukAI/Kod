@@ -3,17 +3,13 @@
 namespace App\Filament\User\Resources;
 
 use App\Filament\User\Resources\CodeResource\Pages;
-use App\Filament\User\Resources\CodeResource\RelationManagers;
 use App\Models\Code;
-use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CodeResource extends Resource
 {

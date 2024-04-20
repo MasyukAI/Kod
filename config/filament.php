@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Str;
-
 return [
 
     /*
@@ -87,5 +85,5 @@ return [
 
     'livewire_loading_delay' => 'none',
 
-    'admin_domain' => env('ADMIN_DOMAIN')
+    'admin_domain' => env('ADMIN_DOMAIN'),
 ];

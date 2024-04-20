@@ -3,7 +3,8 @@
 namespace App\Livewire;
 
 use App\Models\Code;
-use Livewire\Attributes\Url;
+use Closure;
+use Illuminate\View\View;
 use Livewire\Component;
 
 class Kod extends Component
@@ -12,49 +13,50 @@ class Kod extends Component
 
     public string $codeString = '';
 
-    public function rules(): array
+    protected $submit = false;
+
+    protected function rules(): array
     {
         return [
-            'codeString' => 'required|min:1|max:17',
+            'codeString' => [
+                'required',
+                'min:1',
+                'max:17',
+                function (string $attribute, mixed $value, Closure $fail) {
+                    $this->code = Code::withoutGlobalScopes()->where('code', $value)->first();
+                },
+            ],
         ];
     }
 
     public function mount($codeString = ''): void
     {
+        $this->codeString = $this->sanitize($codeString);
+
+        if ($this->codeString !== '') {
+            $this->validate();
+        }
         // Track the code used directly as links
 
-        $this->codeString = str_replace(' ', '', $codeString);
+        $this->handle();
+    }
 
-        $this->queryCode();
-
-        $this->codeString && $this->handle();
+    protected function sanitize(string $codeString): string
+    {
+        return str_replace(' ', '', $codeString);
     }
 
     public function search(): void
     {
         // track the code used as search
 
-        $this->validate();
-
         $this->handle();
     }
 
-    protected function queryCode(): void
-    {
-        if($this->codeString !== '')
-        {
-            $this->validate();
-
-            $this->code = Code::withoutGlobalScopes()->where('code', $this->codeString)->first();
-        } else {
-            $this->code = null;
-        }
-    }
-
-    public function handle(): void
+    protected function handle(): void
     {
         if ($this->code === null) {
-            $this->addError('codeString', 'The code does not exist');
+            $this->submit = true;
         } elseif ($this->code->status) {
             $this->execute();
         } else {
@@ -62,22 +64,22 @@ class Kod extends Component
         }
     }
 
-    public function execute(): void
+    protected function execute(): void
     {
-        match($this->code->type) {
+        match ($this->code->type) {
             'url' => $this->goToUrl(),
             'message' => $this->displayMessage()
         };
     }
 
-    public function goToUrl(): void
+    protected function goToUrl(): void
     {
         // Tacking the code used as to redirect
 
         redirect($this->code->value);
     }
 
-    public function displayMessage(): void
+    protected function displayMessage(): void
     {
         // Tracking the code used to display message
 
@@ -88,11 +90,20 @@ class Kod extends Component
     {
         $this->resetValidation();
 
-        $this->queryCode();
+        if ($this->codeString !== '') {
+            $this->validate();
+        }
     }
 
-    public function openMessageDialog(): void
+    protected function openMessageDialog(): void
     {
         $this->dispatch('open-modal', id: 'message-dialog');
+    }
+
+    public function render(): View
+    {
+        $invalid = $this->code === null && $this->codeString !== '' && $this->submit === true;
+
+        return view('livewire.kod', compact('invalid'));
     }
 }

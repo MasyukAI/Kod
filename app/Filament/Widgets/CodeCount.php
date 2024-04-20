@@ -12,8 +12,8 @@ class CodeCount extends BaseWidget
     {
         return [
             Stat::make('Codes', function () {
-                return Code::withoutGlobalScopes()->count(). ' Codes';
-            })->description('Total codes count')
+                return Code::withoutGlobalScopes()->count().' Codes';
+            })->description('Total codes count'),
         ];
     }
 }

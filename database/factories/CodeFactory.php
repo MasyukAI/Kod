@@ -29,12 +29,12 @@ class CodeFactory extends Factory
 
         return [
             'user_id' => fake()->numberBetween(1, 50),
-            'code' => fake()->regexify('[A-Za-z0-9]{' . $length . '}'),
+            'code' => fake()->regexify('[A-Za-z0-9]{'.$length.'}'),
             'name' => fake()->username(),
             'description' => fake()->sentence(),
             'type' => $type,
             'value' => $value,
-            'status' => fake()->randomElement([0,1])
+            'status' => fake()->randomElement([0, 1]),
         ];
     }
 }

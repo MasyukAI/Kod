@@ -80,7 +80,7 @@ class CodeResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->sortable()
-                    ->formatStateUsing( function($state) {
+                    ->formatStateUsing(function ($state) {
                         return $state->format(
                             $state->year === now()->year
                                 ? 'd M, g:i A'
@@ -90,7 +90,7 @@ class CodeResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
                     ->sortable()
-                    ->formatStateUsing( function($state) {
+                    ->formatStateUsing(function ($state) {
                         return $state->format(
                             $state->year === now()->year
                                 ? 'd M, g:i A'

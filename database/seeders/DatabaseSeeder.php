@@ -9,7 +9,6 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-
     /**
      * Seed the application's valuebase.
      */
@@ -18,7 +17,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Saiffil Fariz',
             'email' => 'saiffil@maxx.my',
-            'password' => bcrypt('@Norhoneyza84')
+            'password' => bcrypt('@Norhoneyza84'),
         ]);
 
         User::factory(50)->create();
@@ -29,7 +28,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'X',
             'name' => 'X',
             'value' => 'https://www.x.com',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -38,7 +37,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'FB',
             'name' => 'Facebook',
             'value' => 'https://www.facebook.com',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -47,7 +46,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'IG',
             'name' => 'Instagram',
             'value' => 'https://www.instagram.com',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -56,7 +55,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'TT',
             'name' => 'TikTok',
             'value' => 'https://www.tiktok.com',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -65,7 +64,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'MAXXIMA',
             'name' => 'Maxxima',
             'value' => 'http://www.maxxima.my',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -74,7 +73,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'LOGIN',
             'name' => 'Login Admin',
             'value' => 'https//'.config('filament.admin_domain').'/login',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -83,7 +82,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'GRAB',
             'name' => 'Grab App',
             'value' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory()->create([
@@ -93,7 +92,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Wish for honey',
             'description' => 'This is a message for honey',
             'value' => 'I love you!',
-            'status' => true
+            'status' => true,
         ]);
 
         Code::factory(50)->create();

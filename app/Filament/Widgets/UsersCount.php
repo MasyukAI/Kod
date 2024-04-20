@@ -12,8 +12,8 @@ class UsersCount extends BaseWidget
     {
         return [
             Stat::make('Users', function () {
-                return User::count(). ' Users';
-            })->description('Total users count')
+                return User::count().' Users';
+            })->description('Total users count'),
         ];
     }
 }

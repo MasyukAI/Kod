@@ -3,7 +3,6 @@
 namespace App\Filament\User\Resources\CodeResource\Pages;
 
 use App\Filament\User\Resources\CodeResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateCode extends CreateRecord

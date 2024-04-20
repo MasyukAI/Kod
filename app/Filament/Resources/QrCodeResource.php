@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\QrCodeResource\Pages;
-use App\Filament\Resources\QrCodeResource\RelationManagers;
 use App\Infolists\Components\QrCodeEntry;
 use App\Models\Code;
 use App\Models\QrCode;
@@ -15,17 +14,12 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Livewire\Component as LiveWire;
-use SimpleSoftwareIO\QrCode\Generator;
 
 class QrCodeResource extends Resource
 {
@@ -55,7 +49,7 @@ class QrCodeResource extends Resource
                             ->live(),
                         Select::make('type')
                             ->options([
-                                'url' => 'URL'
+                                'url' => 'URL',
                             ])
                             ->live(),
                         TextInput::make('url')->live(onBlur: true),
@@ -123,7 +117,7 @@ class QrCodeResource extends Resource
                                 'sm' => 1,
                                 'lg' => 2,
                             ])
-                            ->visible(fn(\Filament\Forms\Get $get) => $get('hasGradient')),
+                            ->visible(fn (\Filament\Forms\Get $get) => $get('hasGradient')),
 
                         Toggle::make('hasEyeColor')
                             ->live()
@@ -157,8 +151,8 @@ class QrCodeResource extends Resource
                                 'sm' => 1,
                                 'lg' => 2,
                             ])
-                            ->visible(fn(\Filament\Forms\Get $get) => $get('hasEyeColor')),
-            ])]);
+                            ->visible(fn (\Filament\Forms\Get $get) => $get('hasEyeColor')),
+                    ])]);
     }
 
     public static function table(Table $table): Table
@@ -206,10 +200,10 @@ class QrCodeResource extends Resource
         $gen = new \SimpleSoftwareIO\QrCode\Generator;
 
         $attr = collect($component->data)->only([
-            'size', 'color', 'bg', 'gradient', 'eye', 'eye_color', 'style', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string'
+            'size', 'color', 'bg', 'gradient', 'eye', 'eye_color', 'style', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
         ])->reject(function ($value) {
-                return $value === null;
-            });
+            return $value === null;
+        });
 
         foreach ($attr as $key => $value) {
             $methodName = $key;
