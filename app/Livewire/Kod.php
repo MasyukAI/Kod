@@ -13,6 +13,8 @@ class Kod extends Component
 
     public string $codeString = '';
 
+    public string $url = '';
+
     protected $submit = false;
 
     protected function rules(): array
@@ -23,10 +25,17 @@ class Kod extends Component
                 'min:1',
                 'max:17',
                 function (string $attribute, mixed $value, Closure $fail) {
-                    $this->code = Code::withoutGlobalScopes()->where('code', $value)->first();
+                    $this->queryCode($value);
                 },
             ],
         ];
+    }
+
+    protected function queryCode($codeString) : void
+    {
+        $this->code = Code::withoutGlobalScopes()->where('code', $codeString)->first();
+
+        $this->parseUrl();
     }
 
     public function mount($codeString = ''): void
@@ -105,5 +114,52 @@ class Kod extends Component
         $invalid = $this->code === null && $this->codeString !== '' && $this->submit === true;
 
         return view('livewire.kod', compact('invalid'));
+    }
+
+    /**
+     * @return void
+     */
+    protected function parseUrl(): void
+    {
+        if ($this->code !== null && $this->code->type === 'url') {
+            $parsedUrl = parse_url($this->code->value);
+
+            match ($parsedUrl['host']) {
+                'www.youtube.com' => $this->url = 'YouTube',
+                'www.facebook.com' => $this->url = 'Facebook',
+                'www.instagram.com' => $this->url = 'Instagram',
+                'www.twitter.com' => $this->url = 'Twitter',
+                'www.tiktok.com' => $this->url = 'TikTok',
+                'www.linkedin.com' => $this->url = 'LinkedIn',
+                'www.whatsapp.com' => $this->url = 'WhatsApp',
+                'www.telegram.com' => $this->url = 'Telegram',
+                'www.discord.com' => $this->url = 'Discord',
+                'www.zoom.com' => $this->url = 'Zoom',
+                'www.meet.google.com' => $this->url = 'Google Meet',
+                'www.meet.jit.si' => $this->url = 'Jitsi Meet',
+                'www.skype.com' => $this->url = 'Skype',
+                'www.microsoft.com' => $this->url = 'Microsoft',
+                'www.apple.com' => $this->url = 'Apple',
+                'www.android.com' => $this->url = 'Android',
+                'www.github.com' => $this->url = 'GitHub',
+                'www.gitlab.com' => $this->url = 'GitLab',
+                'www.bitbucket.com' => $this->url = 'Bitbucket',
+                'www.docker.com' => $this->url = 'Docker',
+                'www.kubernetes.com' => $this->url = 'Kubernetes',
+                'www.wordpress.com' => $this->url = 'WordPress',
+                'www.shopify.com' => $this->url = 'Shopify',
+                'www.wix.com' => $this->url = 'Wix',
+                'www.squarespace.com' => $this->url = 'Squarespace',
+                'www.blogger.com' => $this->url = 'Blogger',
+                'www.tumblr.com' => $this->url = 'Tumblr',
+                'www.medium.com' => $this->url = 'Medium',
+                'www.substack.com' => $this->url = 'Substack',
+                'www.patreon.com' => $this->url = 'Patreon',
+                'www.onlyfans.com' => $this->url = 'OnlyFans',
+                'apps.apple.com' => $this->url = 'Apple App Store',
+                'play.google.com' => $this->url = 'Google Play Store',
+                default => $this->url = $parsedUrl['scheme'].'://'.$parsedUrl['host']
+            };
+        }
     }
 }

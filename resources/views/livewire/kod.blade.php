@@ -69,10 +69,10 @@
             @enderror
         </div>
     </form>
-    <div class="animate-infinite mt-3 h-0 animate-pulse select-none text-sm text-[#5f6368]">
+    <div class="animate-infinite mt-3 h-0 animate-pulse select-none text-sm text-[#CCCCCC]">
         @if ($code)
             @if ($code->type === 'url')
-                Go to {{ $code->value }}
+                Go to {{ $url }}
             @endif
         @endif
     </div>
