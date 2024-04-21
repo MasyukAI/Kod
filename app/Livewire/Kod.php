@@ -98,11 +98,13 @@ class Kod extends Component
     public function updatedCodeString(): void
     {
         $this->resetValidation();
+        $this->code = null;
 
         if ($this->codeString !== '') {
             $this->validate();
         }
     }
+
 
     protected function openMessageDialog(): void
     {
@@ -115,7 +117,7 @@ class Kod extends Component
 
         return view('livewire.kod', compact('invalid'));
     }
-    
+
     protected function parseUrl(): void
     {
         if ($this->code !== null && $this->code->type === 'url') {
