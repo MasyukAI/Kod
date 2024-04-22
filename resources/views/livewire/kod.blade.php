@@ -1,3 +1,7 @@
+@php
+    use Filament\Support\Enums\Alignment;
+@endphp
+
 @props([
     'invalid' => false,
 ])
@@ -14,6 +18,7 @@
     <form wire:submit="search">
         <label for="codeString">
             <input
+                id="codeString"
                 :disabled="displayClasses === 'inline-block'"
                 @blur="isFocused = false"
                 @focus="isFocused = true"
@@ -73,11 +78,13 @@
         @if ($code)
             @if ($code->type === 'url')
                 Go to {{ $url }}
+            @elseif ($code->type === 'message')
+                Display a message
             @endif
         @endif
     </div>
 
-    <x-filament::modal displayClasses="displayClasses" id="message-dialog">
+    <x-filament::modal alignment=Alignment::End displayClasses="displayClasses" id="message-dialog">
         @if ($code)
             {{ $code->value }}
         @endif
