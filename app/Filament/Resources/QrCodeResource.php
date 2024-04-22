@@ -109,7 +109,7 @@ class QrCodeResource extends Resource
                         Grid::make()
                             ->schema([
                                 ColorPicker::make('gradient_form')
-                                    ->lavel('Gradient Form')
+                                    ->label('Gradient Form')
                                     ->live()
                                     ->rgb()
                                     ->afterStateUpdated(function ($state, Set $set) {
