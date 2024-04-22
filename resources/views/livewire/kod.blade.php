@@ -1,7 +1,3 @@
-@php
-    use Filament\Support\Enums\Alignment;
-@endphp
-
 @props([
     'invalid' => false,
 ])
@@ -10,7 +6,7 @@
     x-data="{
         inputText: $wire.codeString,
         isFocused: true,
-        displayClasses: 'hidden',
+        displayClasses: 'hidden'
     }"
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden'"
@@ -18,7 +14,6 @@
     <form wire:submit="search">
         <label for="codeString">
             <input
-                id="codeString"
                 :disabled="displayClasses === 'inline-block'"
                 @blur="isFocused = false"
                 @focus="isFocused = true"
@@ -43,7 +38,7 @@
                     'placeholder:lowercase',
                     'placeholder:text-[#9ca3af]',
                     'placeholder-shown:text-left',
-                    'hover:border-none',
+                    'hover:border-[#303134]',
                     'hover:bg-[#303134]',
                     'hover:outline-none',
                     'sm:w-full',
@@ -74,19 +69,23 @@
             @enderror
         </div>
     </form>
-    <div class="animate-infinite mt-3 h-0 animate-pulse select-none text-sm text-[#CCCCCC]">
-        @if ($code)
-            @if ($code->type === 'url')
-                Go to {{ $url }}
-            @elseif ($code->type === 'message')
-                Display a message
-            @endif
+    <div class="animate-pulse mt-3 h-0 select-none text-sm text-[#CCCCCC]"
+         x-show="$wire.status"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-90"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-300"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-50 scale-90"
+    >
+        @if ($type === 'url')
+            Go to {{ $urlName }}
+        @elseif ($type === 'message')
+            Display a message
         @endif
     </div>
 
-    <x-filament::modal alignment=Alignment::End displayClasses="displayClasses" id="message-dialog">
-        @if ($code)
-            {{ $code->value }}
-        @endif
+    <x-filament::modal displayClasses="displayClasses" id="message-dialog">
+        {{ $message }}
     </x-filament::modal>
 </div>
