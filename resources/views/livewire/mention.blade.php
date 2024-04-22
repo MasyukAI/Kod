@@ -1,3 +1,3 @@
 <div>
-    {{ $codeString  }}
+    {{ $codeString }}
 </div>

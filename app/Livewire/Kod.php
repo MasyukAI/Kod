@@ -37,20 +37,16 @@ class Kod extends Component
         ];
     }
 
-    protected function queryCode($codeString) : void
+    protected function queryCode($codeString): void
     {
         $this->code = Code::withoutGlobalScopes()->where('code', $codeString)->first();
 
-        if($this->code)
-        {
+        if ($this->code) {
             $this->type = $this->code->type;
 
-            if($this->type === 'url')
-            {
+            if ($this->type === 'url') {
                 $this->parseUrlToName();
-            }
-            else if($this->type === 'message')
-            {
+            } elseif ($this->type === 'message') {
                 $this->message = $this->code->value;
             }
 
@@ -185,9 +181,6 @@ class Kod extends Component
         };
     }
 
-    /**
-     * @return void
-     */
     protected function resetCode(): void
     {
         $this->code = null;

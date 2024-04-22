@@ -8,7 +8,6 @@ use App\Models\Code;
 use App\Models\QrCode;
 use Filament\Forms;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
@@ -34,10 +33,10 @@ class QrCodeResource extends Resource
     {
         return $form
             ->schema([
-//                Forms\Components\Placeholder::make('generate_qr')
-//                    ->label('')
-//                    ->live()
-//                    ->content(fn (Livewire $livewire) => static::generate_qr($livewire)),
+                //                Forms\Components\Placeholder::make('generate_qr')
+                //                    ->label('')
+                //                    ->live()
+                //                    ->content(fn (Livewire $livewire) => static::generate_qr($livewire)),
                 Section::make()
                     ->id('main-card')
                     ->columns([
@@ -49,19 +48,20 @@ class QrCodeResource extends Resource
                             ->live(),
                         Select::make('code_id')
                             ->label('Code')
-                            ->options( function($state) {
-                                if($state) {
+                            ->options(function ($state) {
+                                if ($state) {
 
                                     $code = Code::find($state)->first();
 
                                     return [$code->id => $code->code];
                                 }
+
                                 return Code::whereDoesntHave('qrCode')->pluck('code', 'id');
                             })
-                            ->disabled(fn($state) => (bool) $state)
+                            ->disabled(fn ($state) => (bool) $state)
                             ->live(),
                         Select::make('type')
-                            ->hidden(function(Get $get) {
+                            ->hidden(function (Get $get) {
                                 return $get('code_id');
                             })
                             ->options([
@@ -69,7 +69,7 @@ class QrCodeResource extends Resource
                             ])
                             ->live(),
                         TextInput::make('value')
-                            ->hidden(function(Get $get) {
+                            ->hidden(function (Get $get) {
                                 return $get('code_id');
                             })
                             ->live(onBlur: true),
@@ -77,12 +77,10 @@ class QrCodeResource extends Resource
                         ColorPicker::make('color')
                             ->live()
                             ->rgb()
-                            ->afterStateUpdated(function($state, Set $set)
-                            {
-                                if($state)
-                                {
-                                    $rgb = sscanf($state, "rgb(%d, %d, %d)");
-//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                            ->afterStateUpdated(function ($state, Set $set) {
+                                if ($state) {
+                                    $rgb = sscanf($state, 'rgb(%d, %d, %d)');
+                                    //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
                                     $set('color', "$rgb[0], $rgb[1], $rgb[2]");
                                 }
                             }),
@@ -90,12 +88,10 @@ class QrCodeResource extends Resource
                         ColorPicker::make('background_color')
                             ->live()
                             ->rgb()
-                            ->afterStateUpdated(function($state, Set $set)
-                            {
-                                if($state)
-                                {
-                                    $rgb = sscanf($state, "rgb(%d, %d, %d)");
-//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                            ->afterStateUpdated(function ($state, Set $set) {
+                                if ($state) {
+                                    $rgb = sscanf($state, 'rgb(%d, %d, %d)');
+                                    //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
                                     $set('background_color', "$rgb[0], $rgb[1], $rgb[2]");
                                 }
                             }),
@@ -116,12 +112,10 @@ class QrCodeResource extends Resource
                                     ->lavel('Gradient Form')
                                     ->live()
                                     ->rgb()
-                                    ->afterStateUpdated(function($state, Set $set)
-                                    {
-                                        if($state)
-                                        {
-                                            $rgb = sscanf($state, "rgb(%d, %d, %d)");
-//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                    ->afterStateUpdated(function ($state, Set $set) {
+                                        if ($state) {
+                                            $rgb = sscanf($state, 'rgb(%d, %d, %d)');
+                                            //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
                                             $set('gradient_form', "$rgb[0], $rgb[1], $rgb[2]");
                                         }
                                     }),
@@ -129,12 +123,10 @@ class QrCodeResource extends Resource
                                 ColorPicker::make('gradient_to')
                                     ->live()
                                     ->rgb()
-                                    ->afterStateUpdated(function($state, Set $set)
-                                    {
-                                        if($state)
-                                        {
-                                            $rgb = sscanf($state, "rgb(%d, %d, %d)");
-//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                    ->afterStateUpdated(function ($state, Set $set) {
+                                        if ($state) {
+                                            $rgb = sscanf($state, 'rgb(%d, %d, %d)');
+                                            //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
                                             $set('gradient_to', "$rgb[0], $rgb[1], $rgb[2]");
                                         }
                                     }),
@@ -172,12 +164,10 @@ class QrCodeResource extends Resource
                             ColorPicker::make('eye_color_inner')
                                 ->live()
                                 ->rgb()
-                                ->afterStateUpdated(function($state, Set $set)
-                                {
-                                    if($state)
-                                    {
-                                        $rgb = sscanf($state, "rgb(%d, %d, %d)");
-//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                ->afterStateUpdated(function ($state, Set $set) {
+                                    if ($state) {
+                                        $rgb = sscanf($state, 'rgb(%d, %d, %d)');
+                                        //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
                                         $set('eye_color_inner', "$rgb[0], $rgb[1], $rgb[2]");
                                     }
                                 }),
@@ -185,12 +175,10 @@ class QrCodeResource extends Resource
                             ColorPicker::make('eye_color_outer')
                                 ->live()
                                 ->rgb()
-                                ->afterStateUpdated(function($state, Set $set)
-                                {
-                                    if($state)
-                                    {
-                                        $rgb = sscanf($state, "rgb(%d, %d, %d)");
-//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                ->afterStateUpdated(function ($state, Set $set) {
+                                    if ($state) {
+                                        $rgb = sscanf($state, 'rgb(%d, %d, %d)');
+                                        //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
                                         $set('eye_color_outer', "$rgb[0], $rgb[1], $rgb[2]");
                                     }
                                 }),
