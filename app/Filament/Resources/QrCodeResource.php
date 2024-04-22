@@ -8,12 +8,15 @@ use App\Models\Code;
 use App\Models\QrCode;
 use Filament\Forms;
 use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -31,10 +34,10 @@ class QrCodeResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Placeholder::make('generate_qr')
-                    ->label('')
-                    ->live()
-                    ->content(fn (Livewire $livewire) => static::generate_qr($livewire)),
+//                Forms\Components\Placeholder::make('generate_qr')
+//                    ->label('')
+//                    ->live()
+//                    ->content(fn (Livewire $livewire) => static::generate_qr($livewire)),
                 Section::make()
                     ->id('main-card')
                     ->columns([
@@ -42,25 +45,172 @@ class QrCodeResource extends Resource
                         'lg' => '2',
                     ])
                     ->schema([
-                        Select::make('codes')
-                            ->options(
-                                Code::all()->pluck('code', 'id')
-                            )
+                        TextInput::make('name')
+                            ->live(),
+                        Select::make('code_id')
+                            ->label('Code')
+                            ->options( function($state) {
+                                if($state) {
+
+                                    $code = Code::find($state)->first();
+
+                                    return [$code->id => $code->code];
+                                }
+                                return Code::whereDoesntHave('qrCode')->pluck('code', 'id');
+                            })
+                            ->disabled(fn($state) => (bool) $state)
                             ->live(),
                         Select::make('type')
+                            ->hidden(function(Get $get) {
+                                return $get('code_id');
+                            })
                             ->options([
                                 'url' => 'URL',
                             ])
                             ->live(),
-                        TextInput::make('url')->live(onBlur: true),
+                        TextInput::make('value')
+                            ->hidden(function(Get $get) {
+                                return $get('code_id');
+                            })
+                            ->live(onBlur: true),
 
                         ColorPicker::make('color')
                             ->live()
-                            ->rgb(),
+                            ->rgb()
+                            ->afterStateUpdated(function($state, Set $set)
+                            {
+                                if($state)
+                                {
+                                    $rgb = sscanf($state, "rgb(%d, %d, %d)");
+//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                    $set('color', "$rgb[0], $rgb[1], $rgb[2]");
+                                }
+                            }),
 
-                        ColorPicker::make('back_color')
+                        ColorPicker::make('background_color')
                             ->live()
-                            ->rgb(),
+                            ->rgb()
+                            ->afterStateUpdated(function($state, Set $set)
+                            {
+                                if($state)
+                                {
+                                    $rgb = sscanf($state, "rgb(%d, %d, %d)");
+//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                    $set('background_color', "$rgb[0], $rgb[1], $rgb[2]");
+                                }
+                            }),
+
+                        Toggle::make('is_gradient')
+                            ->label('Has Gradient')
+                            ->live()
+                            ->inline()
+                            ->columnSpan([
+                                'sm' => 1,
+                                'lg' => 2,
+                            ])
+                            ->reactive(),
+
+                        Grid::make()
+                            ->schema([
+                                ColorPicker::make('gradient_form')
+                                    ->lavel('Gradient Form')
+                                    ->live()
+                                    ->rgb()
+                                    ->afterStateUpdated(function($state, Set $set)
+                                    {
+                                        if($state)
+                                        {
+                                            $rgb = sscanf($state, "rgb(%d, %d, %d)");
+//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                            $set('gradient_form', "$rgb[0], $rgb[1], $rgb[2]");
+                                        }
+                                    }),
+
+                                ColorPicker::make('gradient_to')
+                                    ->live()
+                                    ->rgb()
+                                    ->afterStateUpdated(function($state, Set $set)
+                                    {
+                                        if($state)
+                                        {
+                                            $rgb = sscanf($state, "rgb(%d, %d, %d)");
+//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                            $set('gradient_to', "$rgb[0], $rgb[1], $rgb[2]");
+                                        }
+                                    }),
+
+                                Select::make('gradient_type')
+                                    ->live()
+                                    ->options([
+                                        'vertical' => __('Vertical'),
+                                        'horizontal' => __('Horizontal'),
+                                        'diagonal' => __('Diagonal'),
+                                        'inverse_diagonal' => __('Inverse Diagonal'),
+                                        'radial' => __('Radial'),
+                                    ]),
+                            ])
+                            ->columns([
+                                'sm' => 1,
+                                'lg' => 3,
+                            ])
+                            ->columnSpan([
+                                'sm' => 1,
+                                'lg' => 2,
+                            ])
+                            ->visible(fn (\Filament\Forms\Get $get) => $get('is_gradient')),
+
+                        Toggle::make('is_eye_color')
+                            ->label('Has Eye Color')
+                            ->live()
+                            ->inline()
+                            ->columnSpan([
+                                'sm' => 1,
+                                'lg' => 2,
+                            ]),
+
+                        Grid::make()->schema([
+                            ColorPicker::make('eye_color_inner')
+                                ->live()
+                                ->rgb()
+                                ->afterStateUpdated(function($state, Set $set)
+                                {
+                                    if($state)
+                                    {
+                                        $rgb = sscanf($state, "rgb(%d, %d, %d)");
+//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                        $set('eye_color_inner', "$rgb[0], $rgb[1], $rgb[2]");
+                                    }
+                                }),
+
+                            ColorPicker::make('eye_color_outer')
+                                ->live()
+                                ->rgb()
+                                ->afterStateUpdated(function($state, Set $set)
+                                {
+                                    if($state)
+                                    {
+                                        $rgb = sscanf($state, "rgb(%d, %d, %d)");
+//                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
+                                        $set('eye_color_outer', "$rgb[0], $rgb[1], $rgb[2]");
+                                    }
+                                }),
+
+                            Select::make('eye_style')
+                                ->live()
+                                ->options([
+                                    'square' => __('Square'),
+                                    'circle' => __('Circle'),
+                                ]),
+                        ])
+                            ->columns([
+                                'sm' => 1,
+                                'lg' => 3,
+                            ])
+                            ->columnSpan([
+                                'sm' => 1,
+                                'lg' => 2,
+                            ])
+                            ->visible(fn (\Filament\Forms\Get $get) => $get('is_eye_color')),
 
                         Select::make('margin')
                             ->live()
@@ -75,83 +225,10 @@ class QrCodeResource extends Resource
                         Select::make('style')
                             ->live()
                             ->options([
-                                'square' => __('square'),
-                                'round' => __('round'),
-                                'dot' => __('dot'),
+                                'square' => __('Square'),
+                                'round' => __('Round'),
+                                'dot' => __('Dot'),
                             ]),
-
-                        Toggle::make('hasGradient')
-                            ->live()
-                            ->inline()
-                            ->columnSpan([
-                                'sm' => 1,
-                                'lg' => 2,
-                            ])
-                            ->reactive(),
-
-                        Grid::make()
-                            ->schema([
-                                ColorPicker::make('gradient_form')
-                                    ->live()
-                                    ->rgb(),
-
-                                ColorPicker::make('gradient_to')
-                                    ->live()
-                                    ->rgb(),
-
-                                Select::make('gradient_type')
-                                    ->live()
-                                    ->options([
-                                        'vertical' => __('vertical'),
-                                        'horizontal' => __('horizontal'),
-                                        'diagonal' => __('diagonal'),
-                                        'inverse_diagonal' => __('inverse_diagonal'),
-                                        'radial' => __('radial'),
-                                    ]),
-                            ])
-                            ->columns([
-                                'sm' => 1,
-                                'lg' => 3,
-                            ])
-                            ->columnSpan([
-                                'sm' => 1,
-                                'lg' => 2,
-                            ])
-                            ->visible(fn (\Filament\Forms\Get $get) => $get('hasGradient')),
-
-                        Toggle::make('hasEyeColor')
-                            ->live()
-                            ->inline()
-                            ->columnSpan([
-                                'sm' => 1,
-                                'lg' => 2,
-                            ]),
-
-                        Grid::make()->schema([
-                            ColorPicker::make('eye_color_inner')
-                                ->live()
-                                ->rgb(),
-
-                            ColorPicker::make('eye_color_outer')
-                                ->live()
-                                ->rgb(),
-
-                            Select::make('eye_style')
-                                ->live()
-                                ->options([
-                                    'square' => __('square'),
-                                    'circle' => __('circle'),
-                                ]),
-                        ])
-                            ->columns([
-                                'sm' => 1,
-                                'lg' => 3,
-                            ])
-                            ->columnSpan([
-                                'sm' => 1,
-                                'lg' => 2,
-                            ])
-                            ->visible(fn (\Filament\Forms\Get $get) => $get('hasEyeColor')),
                     ])]);
     }
 
@@ -159,7 +236,7 @@ class QrCodeResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name'),
+                TextColumn::make('code_id'),
                 TextColumn::make('data'),
 
             ])

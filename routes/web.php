@@ -10,6 +10,14 @@ use Spatie\Browsershot\Browsershot;
 //    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
 //});
 
-Route::get('@{code}', Mention::class);
+Route::get('qr', function()
+{
+    $gen = new \SimpleSoftwareIO\QrCode\Generator();
 
-Route::get('{codeString?}', Kod::class);
+    return $gen->format('svg')->generate('hello');
+    //$gen->email('foo@bar.com')->generate();
+});
+
+Route::get('@{codeString}', Mention::class);
+
+Route::get('{codeString?}', Kod::class)->where('codeString', '.*');

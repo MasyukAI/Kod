@@ -14,4 +14,9 @@ class QrCode extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function code(): BelongsTo
+    {
+        return $this->belongsTo(Code::class);
+    }
 }
