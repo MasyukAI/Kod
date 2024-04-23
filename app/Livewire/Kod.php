@@ -52,7 +52,6 @@ class Kod extends Component
 
             $this->status = $this->code->status;
         }
-
     }
 
     public function mount($codeString = ''): void
