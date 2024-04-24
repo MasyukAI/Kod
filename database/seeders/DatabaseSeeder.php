@@ -72,7 +72,7 @@ class DatabaseSeeder extends Seeder
             'type' => 'url',
             'code' => 'LOGIN',
             'name' => 'Login Admin',
-            'value' => 'https//'.config('filament.admin_domain').'/login',
+            'value' => 'https://'.config('filament.admin_domain').'/login',
             'status' => true,
         ]);
 
