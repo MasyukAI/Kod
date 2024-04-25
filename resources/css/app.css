@@ -28,9 +28,14 @@ input[type='search']::-webkit-search-results-decoration {
     display: none;
 }
 
-.fi-modal-content {
-    @apply bg-amber-900;
-    @apply text-white;
+.fi-modal-window {
+    /* From https://css.glass */
+    /*margin-top:300px;*/
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    @apply backdrop-blur-lg;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 @keyframes shake {
@@ -60,4 +65,15 @@ input::placeholder {
     -moz-user-select: none;
     -o-user-select: none;
     user-select: none;
+}
+
+.fi-modal-close-overlay {
+    @apply bg-black;
+    @apply bg-opacity-70;
+}
+
+.fi-modal-window {
+    display: flex;
+    align-items: center; /* Vertically center items */
+    justify-content: center; /* Horizontally center items */
 }
