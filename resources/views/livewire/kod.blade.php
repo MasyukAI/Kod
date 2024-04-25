@@ -71,7 +71,7 @@
         </div>
     </form>
     <div
-        class="mt-3 h-0 animate-pulse select-none text-sm text-[#CCCCCC]"
+        class="mt-3 h-0 select-none text-sm text-[#CCCCCC]"
         x-show="$wire.status"
         x-transition:enter="transition duration-300 ease-out"
         x-transition:enter-start="scale-90 opacity-0"
