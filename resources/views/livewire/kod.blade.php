@@ -47,6 +47,7 @@
                     'md:text-4xl',
                     'md:placeholder:text-4xl',
                     'invalid' => $invalid,
+                    'valid' => $valid,
                 ])
                 autocomplete="off"
                 autocorrect="off"
@@ -86,7 +87,7 @@
         @endif
     </div>
 
-    <x-filament::modal displayClasses="displayClasses" id="message-dialog" class="">
+    <x-filament::modal displayClasses="displayClasses" id="message-dialog">
         {{ $message }}
     </x-filament::modal>
 </div>

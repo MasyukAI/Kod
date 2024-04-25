@@ -28,16 +28,6 @@ input[type='search']::-webkit-search-results-decoration {
     display: none;
 }
 
-.fi-modal-window {
-    /* From https://css.glass */
-    /*margin-top:300px;*/
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    @apply backdrop-blur-lg;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
 @keyframes shake {
     0% {
         margin-left: 0rem;
@@ -58,6 +48,11 @@ input.invalid {
     box-shadow: 0 0 0.6rem #ff0000;
 }
 
+input.valid {
+    animation: shake 0.2s ease-in-out 0s 2 !important;
+    box-shadow: 0 0 0.6rem #00ff00; /* Use #00ff00 for a nice green */
+}
+
 img,
 input::placeholder {
     -webkit-user-select: none;
@@ -67,13 +62,19 @@ input::placeholder {
     user-select: none;
 }
 
+.fi-modal-window {
+    /* From https://css.glass */
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;}
+
 .fi-modal-close-overlay {
-    @apply bg-black;
-    @apply bg-opacity-70;
+    @apply bg-[#202124] bg-opacity-80 !important;
 }
 
-.fi-modal-window {
-    display: flex;
-    align-items: center; /* Vertically center items */
-    justify-content: center; /* Horizontally center items */
+.fi-modal .relative.grid {
+    grid-template-rows: 1fr auto 1fr !important;
 }

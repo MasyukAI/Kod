@@ -129,7 +129,9 @@ class Kod extends Component
     {
         $invalid = $this->code === null && $this->codeString !== '' && $this->submit === true;
 
-        return view('livewire.kod', compact('invalid'));
+        $valid = $this->code !== null && $this->codeString !== '';
+
+        return view('livewire.kod', compact('invalid', 'valid'));
     }
 
     protected function parseUrlToName(): void
