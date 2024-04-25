@@ -86,7 +86,7 @@
         @endif
     </div>
 
-    <x-filament::modal displayClasses="displayClasses" id="message-dialog">
+    <x-filament::modal displayClasses="displayClasses" id="message-dialog" class="bg-opacity-20 backdrop-blur-md border border-opacity-30 rounded-lg shadow-lg">
         {{ $message }}
     </x-filament::modal>
 </div>
