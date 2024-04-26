@@ -50,7 +50,6 @@ input.invalid {
 
 input.valid {
     @apply animate-pulse;
-    /*animation: shake 0.2s ease-in-out 0s 2 !important;*/
     box-shadow: 0 0 0.6rem #00ff00; /* Use #00ff00 for a nice green */
 }
 
