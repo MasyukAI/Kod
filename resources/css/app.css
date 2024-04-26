@@ -48,9 +48,20 @@ input.invalid {
     box-shadow: 0 0 0.6rem #ff0000;
 }
 
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0.6rem #00ff00;
+    }
+    50% {
+        box-shadow: 0 0 0.9rem #00ff00;
+    }
+    100% {
+        box-shadow: 0 0 0.6rem #00ff00;
+    }
+}
+
 input.valid {
-    @apply animate-pulse;
-    box-shadow: 0 0 0.6rem #00ff00; /* Use #00ff00 for a nice green */
+    animation: pulse 1.5s infinite;
 }
 
 img,
