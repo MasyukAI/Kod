@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Code;
 use Closure;
 use Illuminate\View\View;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Kod extends Component
@@ -21,7 +22,7 @@ class Kod extends Component
 
     public string $message = '';
 
-    protected $submit = false;
+    public $submit = false;
 
     protected function rules(): array
     {
@@ -125,13 +126,16 @@ class Kod extends Component
         }
     }
 
-    public function render(): View
+    #[Computed()]
+    public function invalid(): bool
     {
-        $invalid = $this->code === null && $this->codeString !== '' && $this->submit === true;
+        return $this->code === null && $this->codeString !== '' && $this->submit === true;
+    }
 
-        $valid = $this->code !== null && $this->codeString !== '';
-
-        return view('livewire.kod', compact('invalid', 'valid'));
+    #[Computed()]
+    public function valid(): bool
+    {
+        return $this->code !== null && $this->codeString !== '';
     }
 
     protected function parseUrlToName(): void
@@ -182,10 +186,8 @@ class Kod extends Component
         };
     }
 
-    protected function resetCode(): void
+    public function resetCode(): void
     {
-        $this->code = null;
-        $this->status = false;
-        $this->submit = false;
+        $this->reset(['code','status','submit']);
     }
 }

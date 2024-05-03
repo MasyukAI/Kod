@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->string('type')->nullable();
-            $table->text('value')->nullable();
+            $table->string('value')->nullable();
             $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();

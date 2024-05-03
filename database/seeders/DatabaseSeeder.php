@@ -20,6 +20,24 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('1234'),
         ]);
 
+        User::factory()->create([
+            'name' => 'Umar',
+            'email' => 'umar@maxx.my',
+            'password' => bcrypt('1234'),
+        ]);
+
+        User::factory()->create([
+            'name' => 'Ezaq',
+            'email' => 'eezaq@maxx.my',
+            'password' => bcrypt('1234'),
+        ]);
+
+        User::factory()->create([
+            'name' => 'Nabil',
+            'email' => 'nabil@maxx.my',
+            'password' => bcrypt('1234'),
+        ]);
+
         User::factory(50)->create();
 
         Code::factory()->create([

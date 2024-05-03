@@ -1,4 +1,5 @@
 import './bootstrap';
+import '../css/app.css';
 
 let setVh = () => {
     let vh = window.innerHeight * 0.01;

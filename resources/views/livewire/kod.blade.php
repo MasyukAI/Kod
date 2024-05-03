@@ -1,7 +1,3 @@
-@props([
-    'invalid' => false,
-])
-
 <div
     x-data="{
         inputText: $wire.codeString,
@@ -46,8 +42,8 @@
                     'sm:placeholder:text-3xl',
                     'md:text-4xl',
                     'md:placeholder:text-4xl',
-                    'invalid' => $invalid,
-                    'valid' => $valid,
+                    'invalid' => $this->invalid,
+                    'valid' => $this->valid,
                 ])
                 autocomplete="off"
                 autocorrect="off"
