@@ -114,5 +114,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Code::factory(50)->create();
+
+        $this->call([
+            ShieldSeeder::class,
+        ]);
     }
 }
