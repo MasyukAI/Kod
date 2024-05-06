@@ -5,38 +5,44 @@ namespace Database\Seeders;
 use App\Models\Code;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
+    use WithoutModelEvents;
     /**
      * Seed the application's valuebase.
      */
     public function run(): void
     {
+        $this->call([
+            ShieldSeeder::class
+        ]);
+
         User::factory()->create([
             'name' => 'Saiffil Fariz',
             'email' => 'saiffil@maxx.my',
-            'password' => bcrypt('1234'),
-        ]);
+            'password' => bcrypt('123'),
+        ])->hasRole('super');
 
         User::factory()->create([
             'name' => 'Umar',
             'email' => 'umar@maxx.my',
-            'password' => bcrypt('1234'),
-        ]);
+            'password' => bcrypt('123'),
+        ])->hasRole('user');
 
         User::factory()->create([
             'name' => 'Ezaq',
             'email' => 'eezaq@maxx.my',
-            'password' => bcrypt('1234'),
-        ]);
+            'password' => bcrypt('123'),
+        ])->hasRole('user');
 
         User::factory()->create([
             'name' => 'Nabil',
             'email' => 'nabil@maxx.my',
-            'password' => bcrypt('1234'),
-        ]);
+            'password' => bcrypt('123'),
+        ])->hasRole('user');
 
         User::factory(50)->create();
 
@@ -109,7 +115,15 @@ class DatabaseSeeder extends Seeder
             'code' => 'HONEY',
             'name' => 'Wish for honey',
             'description' => 'This is a message for honey',
-            'value' => 'I love you!',
+            'value' => 'Main layangan di tengah taman,
+Duduk sendiri di atas tikar,
+Saling sayang bersama teman,
+Saat bermain jangan bertengkar.
+
+Buah manggis di rumpan keladi,
+Mari dibelah berpangsa-pangsa,
+Yang manis bernama budi,
+Yang indah bernama bahasa',
             'status' => true,
         ]);
 

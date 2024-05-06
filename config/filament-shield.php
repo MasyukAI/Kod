@@ -17,7 +17,7 @@ return [
         'fqcn' => 'App\\Models\\User',
     ],
 
-    'super_admin' => [
+    'super' => [
         'enabled' => true,
         'name' => 'super_admin',
         'define_via_gate' => false,
@@ -26,7 +26,7 @@ return [
 
     'panel_user' => [
         'enabled' => true,
-        'name' => 'panel_user',
+        'name' => 'user',
     ],
 
     'permission_prefixes' => [
