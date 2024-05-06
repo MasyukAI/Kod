@@ -19,6 +19,7 @@
         "simplesoftwareio/simple-qrcode": "dev-develop",
         "spatie/browsershot": "^4.0",
         "spatie/image": "^3.5",
+        "stechstudio/filament-impersonate": "^3.8",
         "tightenco/parental": "^1.4"
     },
     "require-dev": {
