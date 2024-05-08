@@ -17,7 +17,7 @@
             }
         </style>
     </head>
-    <body class="flex h-dvh items-center justify-center bg-[#202124] text-white antialiased">
+    <body class="flex h-dvh overflow-hidden items-center justify-center bg-[#202124] text-white antialiased">
         <div class="text-center">
             <div class="mb-5">
                 <img
