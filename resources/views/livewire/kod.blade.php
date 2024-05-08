@@ -1,4 +1,5 @@
 <div
+    class="self-start text-center"
     x-data="{
         inputText: $wire.codeString,
         isFocused: true,
@@ -18,6 +19,7 @@
                 x-model="inputText"
                 @class([
                     'w-[90%]',
+                    'mb-3',
                     'rounded-full',
                     'border',
                     'border-solid',
@@ -60,14 +62,14 @@
                 wire:model.live="codeString"
             />
         </label>
-        <div class="mt-3 h-0 select-none text-sm text-orange-700">
+        <div class="h-0 select-none text-sm text-orange-700">
             @error('codeString')
                 {{ $message }}
             @enderror
         </div>
     </form>
     <div
-        class="mt-3 h-0 select-none text-sm text-[#CCCCCC]"
+        class="h-0 select-none text-sm text-[#CCCCCC]"
         x-show="$wire.status"
         x-transition:enter="transition duration-300 ease-out"
         x-transition:enter-start="scale-90 opacity-0"

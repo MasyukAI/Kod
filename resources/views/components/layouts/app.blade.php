@@ -17,18 +17,16 @@
             }
         </style>
     </head>
-    <body class="flex h-dvh overflow-hidden items-center justify-center bg-[#202124] text-white antialiased">
-        <div class="text-center">
-            <div class="mb-5">
-                <img
-                    aria-label="KOD"
-                    src="{{ asset('images/logo-dark.svg') }}"
-                    alt="KOD"
-                    class="m-auto max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
-                />
-            </div>
-            {{ $slot }}
+    <body class="grid h-dvh overflow-hidden items-center justify-center bg-[#202124] text-white subpixel-antialiased">
+        <div class="self-end">
+            <img
+                aria-label="KOD"
+                src="{{ asset('images/logo-dark.svg') }}"
+                alt="KOD"
+                class="m-auto mb-5 max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
+            />
         </div>
+        {{ $slot }}
         @vite('resources/js/app.js')
     </body>
 </html>
