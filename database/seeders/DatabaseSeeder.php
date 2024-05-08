@@ -24,25 +24,25 @@ class DatabaseSeeder extends Seeder
             'name' => 'Saiffil Fariz',
             'email' => 'saiffil@maxx.my',
             'password' => bcrypt('123'),
-        ])->hasRole('super');
+        ]);
 
         User::factory()->create([
             'name' => 'Umar',
             'email' => 'umar@maxx.my',
             'password' => bcrypt('123'),
-        ])->hasRole('user');
+        ]);
 
         User::factory()->create([
             'name' => 'Ezaq',
             'email' => 'eezaq@maxx.my',
             'password' => bcrypt('123'),
-        ])->hasRole('user');
+        ]);
 
         User::factory()->create([
             'name' => 'Nabil',
             'email' => 'nabil@maxx.my',
             'password' => bcrypt('123'),
-        ])->hasRole('user');
+        ]);
 
         User::factory(50)->create();
 

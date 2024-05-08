@@ -19,14 +19,14 @@ return [
 
     'super' => [
         'enabled' => true,
-        'name' => 'super_admin',
+        'name' => 'super',
         'define_via_gate' => false,
         'intercept_gate' => 'before', // after
     ],
 
     'panel_user' => [
         'enabled' => true,
-        'name' => 'user',
+        'name' => 'koder',
     ],
 
     'permission_prefixes' => [
