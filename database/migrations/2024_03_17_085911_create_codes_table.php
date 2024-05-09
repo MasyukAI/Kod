@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('type')->nullable();
             $table->string('value')->nullable();
+            $table->string('pin')->nullable();
             $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();

@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Code;
 use Closure;
 use Illuminate\View\View;
+use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -23,6 +24,8 @@ class Kod extends Component
     public string $message = '';
 
     public $submit = false;
+
+    public $inputType = 'code';
 
     protected function rules(): array
     {
@@ -80,13 +83,25 @@ class Kod extends Component
 
     protected function handle(): void
     {
-        if ($this->code === null) {
+        if ($this->code === null)
+        {
             $this->submit = true;
         } elseif ($this->code->status) {
+            if( isset($this->code->pin))
+            {
+                $this->inputPin();
+                return;
+            }
+
             $this->execute();
         } else {
             $this->addError('codeString', 'The code is not active');
         }
+    }
+
+    public function inputPin(): void
+    {
+        $this->inputType = 'pin';
     }
 
     protected function execute(): void
@@ -137,6 +152,12 @@ class Kod extends Component
     {
         return $this->code !== null && $this->codeString !== '';
     }
+
+//    #[Computed()]
+//    public function inputType(): string
+//    {
+//        return ($this->code !== null && $this->submit === true && isset($this->code->pin)) ? 'pin' : 'code';
+//    }
 
     protected function parseUrlToName(): void
     {
