@@ -27,7 +27,7 @@
         <div @class([
                     'grid',
                     'grid-cols-6',
-                    'gap-x-1',
+                    'gap-x-1.5',
                     'invalid-pin' => $this->invalidPin
                 ])
         >
