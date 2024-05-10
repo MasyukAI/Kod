@@ -13,7 +13,7 @@
          x-data="{inputValues: []}"
     >
         <template x-if="$wire.inputType === 'pin'">
-            <div x-init="setTimeout(() => document.getElementById('code-1').focus(), 100), inputValues = []"></div>
+            <div x-init="setTimeout(() => document.getElementById('code-1').focus(), 1000), inputValues = []"></div>
         </template>
         @include('input.pin')
     </div>
