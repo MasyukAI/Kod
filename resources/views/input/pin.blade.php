@@ -1,6 +1,6 @@
 @props([
     'class' => 'text-2xl hover:text-4xl w-12 h-12 uppercase text-center text-white rounded-full border border-solid
-    border-[#5f6368] bg-[#202124] hover:border-[#303134] hover:bg-[#303134] hover:outline-none focus:outline-none'
+    border-[#5f6368] bg-[#202124]  hover:outline-none focus:outline-none'
 ])
 
 <div x-data="{
