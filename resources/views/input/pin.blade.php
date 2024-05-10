@@ -1,6 +1,6 @@
 @props([
-    'class' => 'text-2xl hover:text-4xl w-12 h-12 uppercase text-center text-white rounded-full border border-solid
-    border-[#5f6368] bg-[#202124]  hover:outline-none focus:outline-none'
+    'class' => 'text-2xl w-12 h-12 uppercase text-center text-white rounded-full border border-solid
+    border-[#5f6368] bg-[#202124] focus:outline-none'
 ])
 
 <div x-data="{
@@ -17,7 +17,6 @@
         },
         maskInput: function(event, index) {
             const input = event.target;
-            input.classList.add('filled');
             this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
         }
     }"
@@ -29,7 +28,7 @@
         <div class="grid grid-cols-6 gap-x-1">
             <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1"
                    class="{{ $class }}" x-model="inputValues[0]" x-bind:class="{ 'filled': inputValues[0] }"
-                   required x-on:input="maskInput($event, 0)" x-ref="code1" x-on:change="maskInput($event, 0)"
+                   required x-on:input="maskInput($event, 0)" x-ref="code1"
                    autofocus
                    autocomplete="off"
                    autocorrect="off"
@@ -55,11 +54,5 @@
                    required x-on:input="maskInput($event, 5)" x-ref="code6">
         </div>
         <div class="mt-2.5 text-sm text-gray-500 dark:text-gray-400">Please enter the PIN</div>
-        <span x-text="inputValues[0]"></span>
-        <span x-text="inputValues[1]"></span>
-        <span x-text="inputValues[2]"></span>
-        <span x-text="inputValues[3]"></span>
-        <span x-text="inputValues[4]"></span>
-        <span x-text="inputValues[5]"></span>
     </form>
 </div>
