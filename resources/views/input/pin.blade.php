@@ -17,7 +17,7 @@
         },
         maskInput: function(event, index) {
             const input = event.target;
-            this.$refs[`code${index + 1}`].classList.add('filled');
+            input.classList.add('filled');
             this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
         }
     }"
