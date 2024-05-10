@@ -17,14 +17,7 @@
         },
         maskInput: function(event, index, indexValues) {
             const input = event.target;
-            // Get the value entered in the input field
-    const value = input.value;
-
-    // Update the corresponding index in the inputValues array
-    indexValues[index] = value;
-
-    // Apply class binding based on the input value
-    $refs[`code${index + 1}`].classList.toggle('filled', !!value);
+            $refs[`code${index + 1}`].classList.add('filled');
             this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
         }
     }"
