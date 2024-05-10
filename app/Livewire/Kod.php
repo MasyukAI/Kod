@@ -152,7 +152,7 @@ class Kod extends Component
     #[Computed()]
     public function valid(): bool
     {
-        return $this->code !== null && $this->codeString !== '';
+        return $this->code !== null && $this->codeString !== '' && $this->pin === false;
     }
 
     protected function parseUrlToName(): void
