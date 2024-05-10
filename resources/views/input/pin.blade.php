@@ -29,7 +29,7 @@
         <div class="grid grid-cols-6 gap-x-1">
             <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1"
                    class="{{ $class }}" x-model="inputValues[0]" x-bind:class="{ 'filled': inputValues[0] }"
-                   required x-on:input="maskInput($event, 0)" x-ref="code1"
+                   required x-on:input="maskInput($event, 0)" x-ref="code1" x-on:change="maskInput($event, 0)"
                    autofocus
                    autocomplete="off"
                    autocorrect="off"
