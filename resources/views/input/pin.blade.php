@@ -26,9 +26,17 @@
     </template>
     <form>
         <div class="grid grid-cols-6 gap-x-1">
-            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1" autofocus
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1"
                    class="{{ $class }}" x-model="inputValues[0]" x-bind:class="{ 'filled': inputValues[0] }"
-                   required x-on:input="maskInput($event, 0)" x-ref="code1">
+                   required x-on:input="maskInput($event, 0)" x-ref="code1"
+                   autofocus
+                   autocomplete="off"
+                   autocorrect="off"
+                   spellcheck="false"
+                   aria-autocomplete="both"
+                   aria-expanded="false"
+                   aria-haspopup="false"
+            >
             <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-1" data-focus-input-next="code-3" id="code-2"
                    class="{{ $class }}" x-model="inputValues[1]" x-bind:class="{ 'filled': inputValues[1] }"
                    required x-on:input="maskInput($event, 1)" x-ref="code2">
