@@ -124,6 +124,7 @@ class Kod extends Component
     protected function displayMessage(): void
     {
         // Tracking the code used to display message
+        $this->inputType = 'code';
 
         $this->openMessageDialog();
     }
