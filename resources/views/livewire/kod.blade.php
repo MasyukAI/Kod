@@ -7,6 +7,7 @@
         @include('input.code')
     </div>
     <div x-show="$wire.inputType === 'pin'"
+         x-cloak
          x-transition:enter="transition ease-out duration-1000"
          x-transition:enter-start="transform opacity-0 scale-95"
          x-transition:enter-end="transform opacity-100 scale-100"
