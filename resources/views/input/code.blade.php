@@ -41,8 +41,8 @@
                         'sm:placeholder:text-3xl',
                         'md:text-4xl',
                         'md:placeholder:text-4xl',
-                        'invalid' => $this->invalid,
-                        'valid' => $this->valid,
+                        'invalid-code' => $this->invalidCode,
+                        'valid-code' => $this->validCode,
                     ])
                     autocomplete="off"
                     autocorrect="off"

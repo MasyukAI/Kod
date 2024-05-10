@@ -55,10 +55,22 @@ input[type=number] {
     }
 }
 
-input.invalid {
+input.invalid-code {
     animation: shake 0.2s ease-in-out 0s 2 !important;
     box-shadow: 0 0 0.6rem #ff0000;
     border: none;
+}
+
+@keyframes horizontal-shaking {
+    0% { transform: translateX(0) }
+    25% { transform: translateX(5px) }
+    50% { transform: translateX(-5px) }
+    75% { transform: translateX(5px) }
+    100% { transform: translateX(0) }
+}
+
+.invalid-pin {
+    animation: shake 0.2s ease-in-out 0s 2 !important;
 }
 
 @keyframes pulse {
@@ -73,7 +85,7 @@ input.invalid {
     }
 }
 
-input.valid {
+input.valid-code {
     animation: pulse 1.5s infinite;
     border: none;
 }
@@ -86,6 +98,13 @@ input[type=number] {
     -moz-user-select: none;
     -o-user-select: none;
     user-select: none;
+}
+
+input[type=number].invalid-pin-input {
+    @apply bg-red-700 !important;
+    box-shadow: 0 0 0.6rem #EF4444;
+    outline: none;
+    border: none;
 }
 
 .fi-modal-window {
@@ -107,39 +126,7 @@ input[type=number] {
 }
 
 input.filled {
-    background-color: white; /* Style when input has content */
+    background-color: white;
     caret-color: transparent;
 }
-
-/*.input-container {*/
-/*    position: relative;*/
-/*}*/
-
-/*.input-field {*/
-/*    position: absolute;*/
-/*    opacity: 0;*/
-/*    width: 100%;*/
-/*}*/
-
-/*.input-box {*/
-/*    width: calc(100% / 6);*/
-/*    height: 60px;*/
-/*    line-height: 40px;*/
-/*    text-align: center;*/
-/*    border: 1px solid #ccc;*/
-/*    border-radius: 5px;*/
-/*    display: inline-block;*/
-/*    margin: 0 2px;*/
-/*    font-size: 1.2em;*/
-/*}*/
-
-/*!* Style the first input box *!*/
-/*.input-box:first-child {*/
-/*    border-radius: 5px 0 0 5px;*/
-/*}*/
-
-/*!* Style the last input box *!*/
-/*.input-box:last-child {*/
-/*    border-radius: 0 5px 5px 0;*/
-/*}*/
 

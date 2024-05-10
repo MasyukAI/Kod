@@ -27,6 +27,8 @@ class Kod extends Component
 
     public string $inputType = 'code';
 
+    public bool | null $pinValidity = true;
+
     protected function rules(): array
     {
         return [
@@ -103,7 +105,9 @@ class Kod extends Component
 
     public function handlePin($pin): void
     {
-        $this->execute();
+        $this->pinValidity = false;
+
+        //$this->execute();
     }
 
     protected function execute(): void
@@ -148,15 +152,21 @@ class Kod extends Component
     }
 
     #[Computed()]
-    public function invalid(): bool
+    public function invalidCode(): bool
     {
         return $this->code === null && $this->codeString !== '' && $this->submit === true;
     }
 
     #[Computed()]
-    public function valid(): bool
+    public function validCode(): bool
     {
         return $this->code !== null && $this->codeString !== '' && $this->pin === false;
+    }
+
+    #[Computed()]
+    public function invalidPin(): bool
+    {
+        return !$this->pinValidity;
     }
 
     protected function parseUrlToName(): void
