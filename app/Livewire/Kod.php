@@ -4,8 +4,6 @@ namespace App\Livewire;
 
 use App\Models\Code;
 use Closure;
-use Illuminate\View\View;
-use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -19,13 +17,15 @@ class Kod extends Component
 
     public string $type = '';
 
+    public bool $pin = false;
+
     public string $urlName = '';
 
     public string $message = '';
 
     public $submit = false;
 
-    public $inputType = 'code';
+    public string $inputType = 'code';
 
     protected function rules(): array
     {
@@ -47,6 +47,7 @@ class Kod extends Component
 
         if ($this->code) {
             $this->type = $this->code->type;
+            $this->pin = !empty($this->code->pin);
 
             if ($this->type === 'url') {
                 $this->parseUrlToName();
@@ -78,6 +79,8 @@ class Kod extends Component
     {
         // track the code used as search
 
+        $this->updatedCodeString();
+
         $this->handle();
     }
 
@@ -87,21 +90,20 @@ class Kod extends Component
         {
             $this->submit = true;
         } elseif ($this->code->status) {
-            if( isset($this->code->pin))
+            if( !empty($this->code->pin))
             {
-                $this->inputPin();
+                $this->inputType = 'pin';
                 return;
             }
-
             $this->execute();
         } else {
             $this->addError('codeString', 'The code is not active');
         }
     }
 
-    public function inputPin(): void
+    public function handlePin($pin): void
     {
-        $this->inputType = 'pin';
+        $this->execute();
     }
 
     protected function execute(): void
@@ -116,7 +118,7 @@ class Kod extends Component
     {
         // Tacking the code used as to redirect
 
-        redirect($this->code->value);
+        $this->redirect($this->code->value);
     }
 
     protected function displayMessage(): void
@@ -152,12 +154,6 @@ class Kod extends Component
     {
         return $this->code !== null && $this->codeString !== '';
     }
-
-//    #[Computed()]
-//    public function inputType(): string
-//    {
-//        return ($this->code !== null && $this->submit === true && isset($this->code->pin)) ? 'pin' : 'code';
-//    }
 
     protected function parseUrlToName(): void
     {
