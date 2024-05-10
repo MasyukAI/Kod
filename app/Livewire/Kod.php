@@ -126,6 +126,8 @@ class Kod extends Component
         // Tracking the code used to display message
         $this->inputType = 'code';
 
+        $this->codeString = '';
+
         $this->openMessageDialog();
     }
 
