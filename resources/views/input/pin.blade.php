@@ -15,16 +15,16 @@
                 }
             }
         },
-        maskInput: function(event, index) {
+        maskInput: function(event, index, indexValues) {
             const input = event.target;
             // Get the value entered in the input field
     const value = input.value;
 
     // Update the corresponding index in the inputValues array
-    this.inputValues[index] = value;
+    indexValues[index] = value;
 
     // Apply class binding based on the input value
-    this.$refs[`code${index + 1}`].classList.toggle('filled', !!value);
+    $refs[`code${index + 1}`].classList.toggle('filled', !!value);
             this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
         }
     }"
@@ -36,7 +36,7 @@
         <div class="grid grid-cols-6 gap-x-1">
             <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1"
                    class="{{ $class }}" x-model="inputValues[0]" x-bind:class="{ 'filled': inputValues[0] }"
-                   required x-on:input="maskInput($event, 0)" x-ref="code1"
+                   required x-on:input="maskInput($event, 0, inputValues)" x-ref="code1"
                    autofocus
                    autocomplete="off"
                    autocorrect="off"
