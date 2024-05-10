@@ -26,22 +26,22 @@
     </template>
     <form>
         <div class="grid grid-cols-6 gap-x-1">
-            <input type="number" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1" autofocus
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1" autofocus
                    class="{{ $class }}" x-model="inputValues[0]" x-bind:class="{ 'filled': inputValues[0] }"
                    required x-on:input="maskInput($event, 0)" x-ref="code1">
-            <input type="number" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-1" data-focus-input-next="code-3" id="code-2"
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-1" data-focus-input-next="code-3" id="code-2"
                    class="{{ $class }}" x-model="inputValues[1]" x-bind:class="{ 'filled': inputValues[1] }"
                    required x-on:input="maskInput($event, 1)" x-ref="code2">
-            <input type="number" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-2" data-focus-input-next="code-4" id="code-3"
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-2" data-focus-input-next="code-4" id="code-3"
                    class="{{ $class }}" x-model="inputValues[2]" x-bind:class="{ 'filled': inputValues[2] }"
                    required x-on:input="maskInput($event, 2)" x-ref="code3">
-            <input type="number" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-3" data-focus-input-next="code-5" id="code-4"
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-3" data-focus-input-next="code-5" id="code-4"
                    class="{{ $class }}" x-model="inputValues[3]" x-bind:class="{ 'filled': inputValues[3] }"
                    required x-on:input="maskInput($event, 3)" x-ref="code4">
-            <input type="number" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-4" data-focus-input-next="code-6" id="code-5"
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-4" data-focus-input-next="code-6" id="code-5"
                    class="{{ $class }}" x-model="inputValues[4]" x-bind:class="{ 'filled': inputValues[4] }"
                    required x-on:input="maskInput($event, 4)" x-ref="code5">
-            <input type="number" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-5" id="code-6"
+            <input type="number" pattern="\d*" min="0" maxlength="1" data-focus-input-init data-focus-input-prev="code-5" id="code-6"
                    class="{{ $class }}" x-model="inputValues[5]" x-bind:class="{ 'filled': inputValues[5] }"
                    required x-on:input="maskInput($event, 5)" x-ref="code6">
         </div>
