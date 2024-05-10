@@ -52,7 +52,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'X',
             'name' => 'X',
             'value' => 'https://www.x.com',
-            'pin' => null,
+            'pin' => "123456",
             'status' => true,
         ]);
 
