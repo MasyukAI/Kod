@@ -34,7 +34,7 @@ class CodeFactory extends Factory
             'description' => fake()->sentence(),
             'type' => $type,
             'value' => $value,
-            'pin' => fake()->numberBetween(100000,999999),
+            'pin' => fake()->numberBetween(100000, 999999),
             'status' => fake()->randomElement([0, 1]),
         ];
     }

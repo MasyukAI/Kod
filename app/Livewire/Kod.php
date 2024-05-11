@@ -11,7 +11,7 @@ class Kod extends Component
 {
     public ?Code $code = null;
 
-    public string $codeString = '';
+    public string $inputCode = '';
 
     public bool $status = false;
 
@@ -27,87 +27,38 @@ class Kod extends Component
 
     public string $inputType = 'code';
 
-    public bool | null $pinValidity = true;
+    public ?bool $pinValidity = true;
 
-    protected function rules(): array
+    public function mount($inputCode = ''): void
     {
-        return [
-            'codeString' => [
-                'required',
-                'min:1',
-                'max:17',
-                function (string $attribute, mixed $value, Closure $fail) {
-                    $this->queryCode($value);
-                },
-            ],
-        ];
-    }
+        $this->inputCode = $this->sanitize($inputCode);
 
-    protected function queryCode($codeString): void
-    {
-        $this->code = Code::withoutGlobalScopes()->where('code', $codeString)->first();
-
-        if ($this->code) {
-            $this->type = $this->code->type;
-            $this->pin = !empty($this->code->pin);
-
-            if ($this->type === 'url') {
-                $this->parseUrlToName();
-            } elseif ($this->type === 'message') {
-                $this->message = $this->code->value;
-            }
-
-            $this->status = $this->code->status;
-        }
-    }
-
-    public function mount($codeString = ''): void
-    {
-        $this->codeString = $this->sanitize($codeString);
-
-        if ($this->codeString !== '') {
+        if ($this->inputCode !== '') {
             $this->validate();
             // Track the code used directly as links
             $this->handle();
         }
     }
 
-    protected function sanitize(string $codeString): string
+    protected function sanitize(string $inputCode): string
     {
-        return str_replace(' ', '', $codeString);
-    }
-
-    public function search(): void
-    {
-        // track the code used as search
-
-        $this->updatedCodeString();
-
-        $this->handle();
+        return str_replace(' ', '', $inputCode);
     }
 
     protected function handle(): void
     {
-        if ($this->code === null)
-        {
+        if ($this->code === null) {
             $this->submit = true;
         } elseif ($this->code->status) {
-            if( !empty($this->code->pin))
-            {
+            if (! empty($this->code->pin)) {
                 $this->inputType = 'pin';
+
                 return;
             }
             $this->execute();
         } else {
-            $this->addError('codeString', 'The code is not active');
+            $this->addError('inputCode', 'The code is not active');
         }
-    }
-
-    public function handlePin($pin): void
-    {
-        $this->pinValidity = false;
-
-        //$this->execute();
     }
 
     protected function execute(): void
@@ -131,7 +82,7 @@ class Kod extends Component
 
         $this->inputType = 'code';
 
-        $this->codeString = '';
+        $this->inputCode = '';
 
         $this->openMessageDialog();
     }
@@ -141,32 +92,85 @@ class Kod extends Component
         $this->dispatch('open-modal', id: 'message-dialog');
     }
 
-    public function updatedCodeString(): void
+    public function search(): void
+    {
+        // track the code used as search
+
+        $this->updatedInputCode();
+
+        $this->handle();
+    }
+
+    public function updatedInputCode(): void
     {
         $this->resetValidation();
         $this->resetCode();
 
-        if ($this->codeString !== '') {
+        if ($this->inputCode !== '') {
             $this->validate();
         }
+    }
+
+    public function resetCode(): void
+    {
+        $this->reset(['code', 'status', 'submit']);
+    }
+
+    public function handlePin($pin): void
+    {
+        //$this->pinValidity = false;
+
+        $this->execute();
     }
 
     #[Computed()]
     public function invalidCode(): bool
     {
-        return $this->code === null && $this->codeString !== '' && $this->submit === true;
+        return $this->code === null && $this->inputCode !== '' && $this->submit === true;
     }
 
     #[Computed()]
     public function validCode(): bool
     {
-        return $this->code !== null && $this->codeString !== '' && $this->pin === false;
+        return $this->code !== null && $this->inputCode !== '' && $this->pin === false;
     }
 
     #[Computed()]
     public function invalidPin(): bool
     {
-        return !$this->pinValidity;
+        return ! $this->pinValidity;
+    }
+
+    protected function rules(): array
+    {
+        return [
+            'inputCode' => [
+                'required',
+                'min:1',
+                'max:17',
+                function (string $attribute, mixed $value, Closure $fail) {
+                    $this->queryCode($value);
+                },
+            ],
+        ];
+    }
+
+    protected function queryCode($inputCode): void
+    {
+        $this->code = Code::withoutGlobalScopes()->where('code', $inputCode)->first();
+
+        if ($this->code) {
+            $this->type = $this->code->type;
+            $this->pin = ! empty($this->code->pin);
+
+            if ($this->type === 'url') {
+                $this->parseUrlToName();
+            } elseif ($this->type === 'message') {
+                $this->message = $this->code->value;
+            }
+
+            $this->status = $this->code->status;
+        }
     }
 
     protected function parseUrlToName(): void
@@ -215,10 +219,5 @@ class Kod extends Component
             'play.google.com' => $this->urlName = 'Google Play Store',
             default => $this->urlName = $parsedUrl['host']
         };
-    }
-
-    public function resetCode(): void
-    {
-        $this->reset(['code','status','submit']);
     }
 }

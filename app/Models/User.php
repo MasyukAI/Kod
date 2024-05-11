@@ -15,29 +15,35 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements FilamentUser
 {
-    use HasFactory, HasRoles, Notifiable, SoftDeletes, HasPanelShield;
+    use HasFactory, HasPanelShield, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * The attributes that should be hidden for serialization.
      *
      * @var array<int, string>
      */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden =
+
+
+        [
+            "password",
+            'remember_token',
+        ];
 
     /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
      */
-    protected function casts(): array
+    protected
+    function
+    casts(): array
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return
+            [
+                'email_verified_at' => 'datetime',
+                'password'          => 'hashed',
+            ];
     }
 
     public function canAccessPanel(Panel $panel): bool

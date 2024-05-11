@@ -3,7 +3,6 @@
 use App\Livewire\Kod;
 use App\Livewire\Mention;
 use Illuminate\Support\Facades\Route;
-use Spatie\Browsershot\Browsershot;
 
 //Route::get('shot', function()
 //{
@@ -17,6 +16,6 @@ Route::get('qr', function () {
     //$gen->email('foo@bar.com')->generate();
 });
 
-Route::get('@{codeString}', Mention::class);
+Route::get('@{inputCode}', Mention::class);
 
-Route::get('{codeString?}', Kod::class)->where('codeString', '.*');
+Route::get('{inputCode?}', Kod::class)->where('inputCode', '.*');

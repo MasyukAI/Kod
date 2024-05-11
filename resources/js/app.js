@@ -1,11 +1,21 @@
 import './bootstrap';
 import '../css/app.css';
+import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
-// let setVh = () => {
-//     let vh = window.innerHeight * 0.01;
+Alpine.data('inputCodeData', () => ({
+    inputCode: 'alssoha',
+    isFocused: true,
+    displayClasses: 'hidden',
+}));
+
+Livewire.start();
+
+// const inputCode = $refs.inputCode;
 //
-//     document.documentElement.style.setProperty('--vh', `${vh}px`);
-// };
+// inputCode.addEventListener('input', function () {
+//     const inputValue = this.value.trim();
+//     const baseUrl = 'https://abc.com/';
 //
-// window.addEventListener('load', setVh);
-// window.addEventListener('resize', setVh, { passive: true });
+//     // Update the URL in the address bar
+//     history.replaceState(null, '', baseUrl + inputValue);
+// });

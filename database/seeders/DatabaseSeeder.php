@@ -11,13 +11,14 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
+
     /**
      * Seed the application's valuebase.
      */
     public function run(): void
     {
         $this->call([
-            ShieldSeeder::class
+            ShieldSeeder::class,
         ]);
 
         User::factory()->create([
@@ -52,7 +53,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'X',
             'name' => 'X',
             'value' => 'https://www.x.com',
-            'pin' => "123456",
+            'pin' => '123456',
             'status' => true,
         ]);
 

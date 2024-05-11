@@ -9,25 +9,20 @@
             content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon">
-
+        <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon" />
         <title>Kod</title>
-        <style>
-            [x-cloak] {
-                display: none !important;
-            }
-        </style>
+        @vite('resources/js/app.js')
     </head>
-    <body class="grid h-dvh overflow-hidden items-center justify-center bg-[#202124] text-white subpixel-antialiased">
+    <body class="grid h-dvh items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased">
         <div class="self-end">
             <img
-                aria-label="KOD"
+                class="m-auto mb-5 max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
                 src="{{ asset('images/logo-dark.svg') }}"
                 alt="KOD"
-                class="m-auto mb-5 max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
+                aria-label="KOD"
             />
         </div>
         {{ $slot }}
-        @vite('resources/js/app.js')
+        @livewireScriptConfig
     </body>
 </html>
