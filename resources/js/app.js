@@ -3,7 +3,7 @@ import '../css/app.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
 Alpine.data('inputCodeData', () => ({
-    inputCode: '',
+    inputCode: Livewire.getByName('kod')[0].inputCode,
     notFocus: false,
     displayClasses: 'hidden',
 }));

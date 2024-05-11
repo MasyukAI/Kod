@@ -1,4 +1,4 @@
-<div x-data="inputCodeData">
+<div x-data="inputCodeData" x-init="$refs.inputCode.focus()">
     <form wire:submit="search">
         <label for="inputCode">
             <input
@@ -34,6 +34,7 @@
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
             x-show="$wire.status && !$wire.pin"
+            x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
             x-transition:enter-end="scale-100 opacity-100"
