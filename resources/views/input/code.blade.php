@@ -7,10 +7,10 @@
                 wire:model.live="inputCode"
                 x-ref="inputCode"
                 :disabled="displayClasses === 'inline-block'"
-                @blur="isFocused = false"
-                @focus="isFocused = true"
+                {{--                @blur="isFocused = false"--}}
+                {{--                @focus="isFocused = true"--}}
                 @input="inputCode = inputCode.trim();"
-                :class="{ 'lost-focus': !isFocused }"
+                {{--                :class="{ 'lost-focus': !isFocused }"--}}
                 @class([
                     'w-[90%]',
                     'mb-3',
