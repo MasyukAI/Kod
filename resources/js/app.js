@@ -3,8 +3,8 @@ import '../css/app.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
 Alpine.data('inputCodeData', () => ({
-    inputCode: 'alssoha',
-    // isFocused: true,
+    inputCode: '',
+    notFocus: true,
     displayClasses: 'hidden',
 }));
 

@@ -7,10 +7,10 @@
                 wire:model.live="inputCode"
                 x-ref="inputCode"
                 :disabled="displayClasses === 'inline-block'"
-                {{--                @blur="isFocused = false"--}}
-                {{--                @focus="isFocused = true"--}}
+                @blur="not-focus = true"
+                {{-- @focus="not-focus = true" --}}
                 @input="inputCode = inputCode.trim();"
-                {{--                :class="{ 'lost-focus': !isFocused }"--}}
+                :class="{ 'not-focus': notFocus }"
                 @class([
                     'w-[90%]',
                     'mb-3',
@@ -56,7 +56,7 @@
         </label>
         <div class="h-0 select-none text-sm text-orange-700">
             @error('inputCode')
-            {{ $message }}
+                {{ $message }}
             @enderror
         </div>
         <div
@@ -77,13 +77,3 @@
         </div>
     </form>
 </div>
-
-{{--@script--}}
-{{--    <script>--}}
-{{--        Alpine.data('inputCodeData', () => ({--}}
-{{--            inputCode: 'aloha',--}}
-{{--            isFocused: true,--}}
-{{--            displayClasses: 'hidden',--}}
-{{--        }));--}}
-{{--    </script>--}}
-{{--@endscript--}}
