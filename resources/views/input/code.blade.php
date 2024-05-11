@@ -1,4 +1,4 @@
-<div x-data="inputCodeData" x-init="$refs.inputCode.focus()">
+<div x-data="inputCodeData" x-init="setTimeout(() => $refs.inputCode.focus(), 1)">
     <form wire:submit="search">
         <label for="inputCode">
             <input
@@ -14,7 +14,7 @@
                 @input="inputCode = inputCode.trim();"
                 autocomplete="off"
                 autocorrect="off"
-                autofocus
+                {{-- autofocus --}}
                 spellcheck="false"
                 placeholder="enter kod"
                 maxlength="17"
