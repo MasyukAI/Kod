@@ -4,7 +4,7 @@ import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.e
 
 Alpine.data('inputCodeData', () => ({
     inputCode: '',
-    notFocus: true,
+    notFocus: false,
     displayClasses: 'hidden',
 }));
 
