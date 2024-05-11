@@ -7,8 +7,8 @@
                 wire:model.live="inputCode"
                 x-ref="inputCode"
                 :disabled="displayClasses === 'inline-block'"
-                @blur="not-focus = true"
-                @focus="not-focus = false"
+                @blur="notFocus = true"
+                {{-- @focus="notFocus = false" --}}
                 @input="inputCode = inputCode.trim();"
                 :class="{ 'not-focus': notFocus }"
                 @class([
