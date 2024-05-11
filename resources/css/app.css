@@ -14,6 +14,22 @@
     outline: none !important;
 }
 
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0.6rem #00ff00;
+    }
+    50% {
+        box-shadow: 0 0 0.9rem #00ff00;
+    }
+    100% {
+        box-shadow: 0 0 0.6rem #00ff00;
+    }
+}
+
+input.valid-code {
+    animation: pulse 1.5s infinite;
+}
+
 @keyframes shake {
     0% {
         margin-left: 0rem;
@@ -30,8 +46,7 @@
 }
 
 input.invalid-code {
-    animation: shake 0.2s ease-in-out 0s 2 !important;
-    border: none;
+    animation: shake 0.2s ease-in-out 0s 2;
     box-shadow: 0 0 0.6rem #ff0000;
 }
 
@@ -57,22 +72,6 @@ input.invalid-code {
     animation: shake 0.2s ease-in-out 0s 2 !important;
 }
 
-@keyframes pulse {
-    0% {
-        box-shadow: 0 0 0.6rem #00ff00;
-    }
-    50% {
-        box-shadow: 0 0 0.9rem #00ff00;
-    }
-    100% {
-        box-shadow: 0 0 0.6rem #00ff00;
-    }
-}
-
-input.valid-code {
-    animation: pulse 1.5s infinite;
-    border: none;
-}
 
 input[type='number'].invalid-pin-input {
     @apply bg-red-700 !important;

@@ -25,12 +25,11 @@
                 aria-haspopup="false"
             />
         </label>
-        @error('inputCode')
-            <div class="h-0 select-none text-sm text-orange-700">
+        <div class="h-0 select-none text-sm text-orange-700">
+            @error('inputCode')
                 {{ $message }}
-            </div>
-        @enderror
-
+            @enderror
+        </div>
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
             x-show="$wire.status && !$wire.pin"
