@@ -2,45 +2,16 @@
     <form wire:submit="search">
         <label for="inputCode">
             <input
-                type="search"
-                x-model="inputCode"
-                wire:model.live="inputCode"
-                x-ref="inputCode"
+                class="{{ $this->invalidCode ? 'invalid-code' : '' }} {{ $this->validCode ? 'valid-code' : '' }} mb-3 w-[90%] rounded-full border border-solid border-[#5f6368] bg-[#202124] px-7 py-3 text-center text-2xl font-bold outline-none placeholder:text-center placeholder:text-2xl placeholder:lowercase placeholder:text-[#9ca3af] placeholder-shown:text-left hover:border-[#303134] hover:bg-[#303134] hover:outline-none sm:w-full sm:text-3xl sm:placeholder:text-3xl md:text-4xl md:placeholder:text-4xl"
+                :class="{ 'not-focus': notFocus }"
                 :disabled="displayClasses === 'inline-block'"
+                type="search"
+                wire:model.live="inputCode"
+                x-model="inputCode"
+                x-ref="inputCode"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
                 @input="inputCode = inputCode.trim();"
-                :class="{ 'not-focus': notFocus }"
-                @class([
-                    'w-[90%]',
-                    'mb-3',
-                    'border',
-                    'rounded-full',
-                    'border-solid',
-                    'border-[#5f6368]',
-                    'bg-[#202124]',
-                    'px-7',
-                    'py-3',
-                    'text-center',
-                    'text-2xl',
-                    'font-bold',
-                    'outline-none',
-                    'placeholder:text-center',
-                    'placeholder:text-2xl',
-                    'placeholder:lowercase',
-                    'placeholder:text-[#9ca3af]',
-                    'placeholder-shown:text-left',
-                    'hover:border-[#303134]',
-                    'hover:bg-[#303134]',
-                    'hover:outline-none',
-                    'sm:w-full',
-                    'sm:text-3xl',
-                    'sm:placeholder:text-3xl',
-                    'md:text-4xl',
-                    'md:placeholder:text-4xl',
-                    'invalid-code' => $this->invalidCode,
-                    'valid-code' => $this->validCode,
-                ])
                 autocomplete="off"
                 autocorrect="off"
                 autofocus
@@ -54,11 +25,12 @@
                 aria-haspopup="false"
             />
         </label>
-        <div class="h-0 select-none text-sm text-orange-700">
-            @error('inputCode')
+        @error('inputCode')
+            <div class="h-0 select-none text-sm text-orange-700">
                 {{ $message }}
-            @enderror
-        </div>
+            </div>
+        @enderror
+
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
             x-show="$wire.status && !$wire.pin"
