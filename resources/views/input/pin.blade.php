@@ -25,7 +25,7 @@
                 ])
                 :class="{ 'filled': inputPins[0] }"
                 type="number"
-                pattern="\d?"
+                pattern="\d"
                 id="pin-1"
                 x-model="inputPins[0]"
                 x-ref="code1"
@@ -51,7 +51,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d?"
+                pattern="\d"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -80,7 +80,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d?"
+                pattern="\d"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -109,7 +109,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d?"
+                pattern="\d"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -138,7 +138,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d?"
+                pattern="\d"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -167,7 +167,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d?"
+                pattern="\d"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
