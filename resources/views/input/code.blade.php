@@ -61,8 +61,7 @@
         </div>
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
-            x-show="$wire.status && !$wire.pin"
-            x-cloak
+            {{-- x-show="$wire.status === true && $wire.pin === false" --}}
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
             x-transition:enter-end="scale-100 opacity-100"
@@ -70,9 +69,9 @@
             x-transition:leave-start="scale-100 opacity-100"
             x-transition:leave-end="scale-90 opacity-50"
         >
-            @if ($type === 'url')
-                Go to {{ $urlName }}
-            @elseif ($type === 'message')
+            @if ($this->code?->type === 'url')
+                Go to {{ $this->urlName }}
+            @elseif ($this->code?->type === 'message')
                 Display a message
             @endif
         </div>

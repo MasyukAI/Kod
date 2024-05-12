@@ -17,6 +17,6 @@
     </div>
 
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
-        {{ $message }}
+        {{ $this->code?->value }}
     </x-filament::modal>
 </div>
