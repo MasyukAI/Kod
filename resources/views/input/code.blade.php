@@ -1,4 +1,4 @@
-<div x-data="inputCodeData">
+<div>
     <form wire:submit="search">
         <label for="inputCode">
             <input

@@ -1,4 +1,5 @@
 <div
+    x-data="inputData"
     class="self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden'"

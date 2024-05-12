@@ -2,7 +2,7 @@
     'class' => 'h-12 w-12 select-none rounded-full border border-solid border-[#5f6368] bg-[#202124] text-center text-2xl uppercase focus:outline-none',
 ])
 
-<div x-data="inputPinData" x-init="inputPins = [], $refs.code1.readonly = false">
+<div>
     <template x-if="$wire.inputType === 'pin'">
         <div x-init="setTimeout(() => $refs.code1.focus(), 1)"></div>
     </template>

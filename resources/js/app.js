@@ -2,13 +2,17 @@ import './bootstrap';
 import '../css/app.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
-Alpine.data('inputCodeData', () => ({
-    inputCode: Livewire.getByName('kod')[0].inputCode,
-    notFocus: false,
-    displayClasses: 'hidden',
-}));
+Alpine.data('inputData', () => ({
+    init() {
+        this.inputPins = [];
+    },
 
-Alpine.data('inputPinData', () => ({
+    inputCode: Livewire.getByName('kod')[0].inputCode,
+
+    notFocus: false,
+
+    displayClasses: 'hidden',
+
     inputPins: [],
 
     currentId: 'pin-1',
@@ -26,8 +30,8 @@ Alpine.data('inputPinData', () => ({
             this.currentId = nextId;
             el.readOnly = true;
         } else {
-            el.readOnly = true;
             document.getElementById('pin-1').readOnly = false;
+            el.readOnly = true;
             this.inputPins = [];
             Livewire.getByName('kod')[0].handlePin(this.inputPins);
         }
@@ -50,10 +54,10 @@ Alpine.data('inputPinData', () => ({
                 const input = event.target;
                 const prevInput = document.getElementById(input.dataset.focusInputPrev);
                 this.inputPins[index - 1] = '';
-                this.toggleReadonly(input);
-                this.toggleReadonly(prevInput);
-                this.currentId = prevInput.id;
+                input.readonly = true;
+                prevInput.readOnly = false;
                 prevInput.focus();
+                this.currentId = prevInput.id;
             }
         }
     },
