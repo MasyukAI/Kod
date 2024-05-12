@@ -4,7 +4,11 @@
 
 <div x-data="inputPinData">
     <template x-if="$wire.inputType === 'pin'">
-        <div x-init="(inputPins = []), setTimeout(() => $refs.code1.focus(), 1)"></div>
+        <div x-init="
+            (inputPins = []),
+                ($refs.code1.readonly = false),
+                setTimeout(() => $refs.code1.focus(), 1)
+        "></div>
     </template>
     {{-- <template x-watch="inputPins" x-if="inputPins.length === 6"> --}}
     {{-- <div x-init="$wire.handlePin(inputPins)"></div> --}}
