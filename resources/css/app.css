@@ -98,6 +98,6 @@ input[type='number'].invalid-pin-input {
 }
 
 input.filled {
-    /*background-color: white;*/
-    /*caret-color: transparent;*/
+    background-color: white;
+    caret-color: transparent;
 }
