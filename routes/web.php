@@ -18,4 +18,4 @@ Route::get('qr', function () {
 
 Route::get('@{inputCode}', Mention::class);
 
-Route::get('{inputCode?}', Kod::class)->where('inputCode', '.*');
+Route::get('{inputCode?}', Kod::class);
