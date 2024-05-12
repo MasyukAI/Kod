@@ -14,9 +14,9 @@
         @vite('resources/js/app.js')
     </head>
     <body class="grid h-dvh items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased">
-        <div class="self-end">
+        <div class="mb-5 self-end">
             <img
-                class="m-auto mb-5 max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
+                class="m-auto max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
                 src="{{ asset('images/logo-dark.svg') }}"
                 alt="KOD"
                 aria-label="KOD"
