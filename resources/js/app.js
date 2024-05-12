@@ -34,6 +34,7 @@ Alpine.data('inputPinData', () => ({
             const firstInput = document.getElementById('pin-1');
             this.toggleReadonly(firstInput);
             this.inputPins = [];
+            Livewire.getByName('kod')[0].handlePin(this.inputPins);
         }
     },
 
