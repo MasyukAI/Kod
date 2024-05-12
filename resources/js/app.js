@@ -28,8 +28,13 @@ Alpine.data('inputPinData', () => ({
             this.toggleReadonly(nextInput);
             nextInput.focus();
             this.currentId = nextId;
+            this.toggleReadonly(el);
+        } else {
+            this.toggleReadonly(el);
+            const firstInput = document.getElementById('pin-1');
+            this.toggleReadonly(firstInput);
+            this.inputPins = [];
         }
-        this.toggleReadonly(el);
     },
 
     handleEvent(event) {
@@ -44,7 +49,7 @@ Alpine.data('inputPinData', () => ({
 
     handleKeydown(event, index) {
         if (this.inputPins.length !== 0) {
-            if (event.key === 'Delete' || event.keyCode === 46 || event.key === 'Backspace' || event.keyCode === 8) {
+            if (event.key === 'Delete' || event.key === 46 || event.key === 'Backspace' || event.key === 8) {
                 event.preventDefault();
                 const input = event.target;
                 const prevInput = document.getElementById(input.dataset.focusInputPrev);
