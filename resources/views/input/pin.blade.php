@@ -6,9 +6,6 @@
     <template x-if="$wire.inputType === 'pin'">
         <div x-init="setTimeout(() => $refs.code1.focus(), 1)"></div>
     </template>
-    {{-- <template x-watch="inputPins" x-if="inputPins.length === 6"> --}}
-    {{-- <div x-init="$wire.handlePin(inputPins)"></div> --}}
-    {{-- </template> --}}
     <form>
         <div
             @class([

@@ -39,7 +39,11 @@ Alpine.data('inputData', () => ({
 
     handleEvent(event) {
         event.preventDefault();
-        if (event.target.id !== this.currentId) {
+        if (this.inputPins.length === 0) {
+            const firstInput = document.getElementById('pin-1');
+            firstInput.readOnly = false;
+            firstInput.focus();
+        } else if (event.target.id !== this.currentId) {
             const currentElement = document.getElementById(this.currentId);
             if (currentElement && !currentElement.contains(document.activeElement)) {
                 currentElement.focus();
