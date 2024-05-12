@@ -18,22 +18,17 @@ Alpine.data('inputPinData', () => ({
         this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
     },
 
-    toggleReadonly(input) {
-        input.readOnly = !input.readOnly;
-    },
-
     focusNextInput(el, prevId, nextId) {
         const nextInput = document.getElementById(nextId);
         if (nextInput) {
-            this.toggleReadonly(nextInput);
+            nextInput.readOnly = true;
             nextInput.focus();
             this.currentId = nextId;
-            this.toggleReadonly(el);
+            el.readOnly = false;
         } else {
-            // this.toggleReadonly(el);
-            // const firstInput = document.getElementById('pin-1');
-            // this.toggleReadonly(firstInput);
-            // this.inputPins = [];
+            el.readOnly = true;
+            document.getElementById('pin-1').readOnly = false;
+            this.inputPins = [];
             Livewire.getByName('kod')[0].handlePin(this.inputPins);
         }
     },
