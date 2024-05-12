@@ -98,7 +98,11 @@ input[type='number'].invalid-pin-input {
 }
 
 input.filled {
-    /*background-color: white;*/
+    background-color: white;
+    color: transparent;
+}
+
+.invalid-pin {
     background-color: red;
     box-shadow: 0 0 0.6rem #ff0000;
     caret-color: transparent;

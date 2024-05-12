@@ -70,6 +70,17 @@ Alpine.data('inputData', () => ({
     },
 }));
 
+Livewire.on('resetPasscodeValidityAfterDelay', () => {
+    setTimeout(() => {
+        document.getElementById('passcode').classList.remove('invalid-passcode');
+    }, 500);
+    setTimeout(() => {
+        document.querySelectorAll('.invalid-pin').forEach((element) => {
+            element.classList.remove('invalid-pin');
+        });
+    }, 400);
+});
+
 Livewire.start();
 
 // const inputCode = $refs.inputCode;

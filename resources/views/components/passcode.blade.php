@@ -7,6 +7,7 @@
     <input
         @class([
             $class,
+            'invalid-pin' => $this->invalidPasscode,
         ])
         :class="{ 'filled': passcode[{{ $index }}] }"
         type="number"

@@ -114,7 +114,7 @@ class Kod extends Component
 
     public function handlePasscode($passcode): void
     {
-        $this->reset('inputCode');
+        //$this->reset('inputCode');
 
         //$this->inputType = 'code';
 
@@ -124,6 +124,9 @@ class Kod extends Component
             $this->execute();
         } else {
             $this->passcodeValidity = false;
+            $this->dispatch('resetPasscodeValidityAfterDelay');
+
+            return;
         }
     }
 
