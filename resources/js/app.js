@@ -8,6 +8,15 @@ Alpine.data('inputData', () => ({
             this.passcode = [];
             const firstInput = document.getElementById('pin-1');
             firstInput.focus();
+            Livewire.getByName('kod')[0].passcodeValidity = true;
+            setTimeout(() => {
+                document.getElementById('passcode').classList.remove('invalid-passcode');
+            }, 500);
+            setTimeout(() => {
+                document.querySelectorAll('.invalid-pin').forEach((element) => {
+                    element.classList.remove('invalid-pin');
+                });
+            }, 400);
         });
     },
 
@@ -71,17 +80,6 @@ Alpine.data('inputData', () => ({
         }
     },
 }));
-
-Livewire.on('resetPasscodeValidityAfterDelay', () => {
-    setTimeout(() => {
-        document.getElementById('passcode').classList.remove('invalid-passcode');
-    }, 500);
-    setTimeout(() => {
-        document.querySelectorAll('.invalid-pin').forEach((element) => {
-            element.classList.remove('invalid-pin');
-        });
-    }, 400);
-});
 
 Livewire.start();
 

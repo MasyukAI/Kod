@@ -120,13 +120,11 @@ class Kod extends Component
 
         $passcode = implode('', $passcode);
 
-        $this->dispatch('resetPasscodeValidityAfterDelay');
-
         if (Hash::check($passcode, $this->code->passcode)) {
-
             $this->execute();
         } else {
             $this->passcodeValidity = false;
+            $this->dispatch('resetPasscodeValidityAfterDelay');
 
             return;
         }
