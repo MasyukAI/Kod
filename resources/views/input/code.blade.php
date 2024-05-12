@@ -1,4 +1,13 @@
 <div>
+    <template x-if="$wire.inputType === 'code'">
+        <div
+            x-init="
+                $nextTick(() => {
+                    $refs.inputCode.focus()
+                })
+            "
+        ></div>
+    </template>
     <form wire:submit="search">
         <label for="inputCode">
             <input
@@ -61,7 +70,7 @@
         </div>
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
-            x-show="$wire.status && !$wire.pin"
+            x-show="$wire.status && !$wire.passcode"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"

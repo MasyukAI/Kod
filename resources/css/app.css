@@ -68,7 +68,7 @@ input.invalid-code {
     }
 }
 
-.invalid-pin {
+.invalid-passcode {
     animation: shake 0.2s ease-in-out 0s 2 !important;
 }
 
@@ -98,6 +98,9 @@ input[type='number'].invalid-pin-input {
 }
 
 input.filled {
-    background-color: white;
+    /*background-color: white;*/
+    background-color: red;
+    box-shadow: 0 0 0.6rem #ff0000;
     caret-color: transparent;
+    color: transparent;
 }

@@ -30,12 +30,12 @@ class CodeFactory extends Factory
         return [
             'user_id' => fake()->numberBetween(1, 50),
             'code' => fake()->regexify('[A-Za-z0-9]{'.$length.'}'),
-            'name' => fake()->username(),
+            'name' => fake()->userName(),
             'description' => fake()->sentence(),
             'type' => $type,
             'value' => $value,
-            'pin' => fake()->numberBetween(100000, 999999),
-            'status' => fake()->randomElement([0, 1]),
+            'passcode' => fake()->numberBetween(100000, 999999),
+            'status' => fake()->boolean(),
         ];
     }
 }

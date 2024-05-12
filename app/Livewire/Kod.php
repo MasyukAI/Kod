@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Code;
 use Closure;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -17,7 +18,7 @@ class Kod extends Component
 
     public string $type = '';
 
-    public bool $pin = false;
+    public bool $passcode = false;
 
     public string $urlName = '';
 
@@ -27,7 +28,7 @@ class Kod extends Component
 
     public string $inputType = 'code';
 
-    public ?bool $pinValidity = true;
+    public ?bool $passcodeValidity = true;
 
     public function mount($inputCode = ''): void
     {
@@ -50,8 +51,8 @@ class Kod extends Component
         if ($this->code === null) {
             $this->submit = true;
         } elseif ($this->code->status) {
-            if (! empty($this->code->pin)) {
-                $this->inputType = 'pin';
+            if (! empty($this->code->passcode)) {
+                $this->inputType = 'passcode';
 
                 return;
             }
@@ -111,15 +112,19 @@ class Kod extends Component
         $this->reset(['code', 'status', 'submit']);
     }
 
-    public function handlePin($pin): void
+    public function handlePasscode($passcode): void
     {
-        //$this->pinValidity = false;
-
         $this->reset('inputCode');
 
-        $this->inputType = 'code';
+        //$this->inputType = 'code';
 
-        $this->execute();
+        $passcode = implode('', $passcode);
+
+        if (Hash::check($passcode, $this->code->passcode)) {
+            $this->execute();
+        } else {
+            $this->passcodeValidity = false;
+        }
     }
 
     #[Computed()]
@@ -131,13 +136,13 @@ class Kod extends Component
     #[Computed()]
     public function validCode(): bool
     {
-        return $this->code !== null && $this->inputCode !== '' && $this->pin === false && $this->status === true;
+        return $this->code !== null && $this->inputCode !== '' && $this->passcode === false && $this->status === true;
     }
 
     #[Computed()]
-    public function invalidPin(): bool
+    public function invalidPasscode(): bool
     {
-        return ! $this->pinValidity;
+        return ! $this->passcodeValidity;
     }
 
     protected function rules(): array
@@ -160,7 +165,7 @@ class Kod extends Component
 
         if ($this->code) {
             $this->type = $this->code->type;
-            $this->pin = ! empty($this->code->pin);
+            $this->passcode = ! empty($this->code->passcode);
 
             if ($this->type === 'url') {
                 $this->parseUrlToName();

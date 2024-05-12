@@ -4,9 +4,11 @@ namespace Database\Seeders;
 
 use App\Models\Code;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
@@ -53,7 +55,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'X',
             'name' => 'X',
             'value' => 'https://www.x.com',
-            'pin' => '123456',
+            'passcode' => Hash::make('111222'),
             'status' => true,
         ]);
 
@@ -63,8 +65,8 @@ class DatabaseSeeder extends Seeder
             'code' => 'FB',
             'name' => 'Facebook',
             'value' => 'https://www.facebook.com',
-            'pin' => null,
-            'status' => true,
+            'passcode' => null,
+            'status' => false,
         ]);
 
         Code::factory()->create([
@@ -73,7 +75,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'IG',
             'name' => 'Instagram',
             'value' => 'https://www.instagram.com',
-            'pin' => null,
+            'passcode' => null,
             'status' => true,
         ]);
 
@@ -83,7 +85,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'TT',
             'name' => 'TikTok',
             'value' => 'https://www.tiktok.com',
-            'pin' => null,
+            'passcode' => null,
             'status' => true,
         ]);
 
@@ -93,8 +95,8 @@ class DatabaseSeeder extends Seeder
             'code' => 'MAXXIMA',
             'name' => 'Maxxima',
             'value' => 'http://www.maxxima.my',
-            'pin' => null,
-            'status' => true,
+            'passcode' => Hash::make('111222'),
+            'status' => false,
         ]);
 
         Code::factory()->create([
@@ -103,7 +105,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'LOGIN',
             'name' => 'Login Admin',
             'value' => 'https://'.config('filament.admin_domain').'/login',
-            'pin' => null,
+            'passcode' => null,
             'status' => true,
         ]);
 
@@ -113,7 +115,7 @@ class DatabaseSeeder extends Seeder
             'code' => 'GRAB',
             'name' => 'Grab App',
             'value' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
-            'pin' => null,
+            'passcode' => null,
             'status' => true,
         ]);
 
@@ -132,14 +134,14 @@ Buah manggis di rumpan keladi,
 Mari dibelah berpangsa-pangsa,
 Yang manis bernama budi,
 Yang indah bernama bahasa',
-            'pin' => '123456',
+            'passcode' => Hash::make('111222'),
             'status' => true,
         ]);
 
         Code::factory(25)->create();
 
         Code::factory(25)->create([
-            'pin' => null,
+            'passcode' => null,
         ]);
 
         $this->call([

@@ -4,7 +4,7 @@ import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.e
 
 Alpine.data('inputData', () => ({
     init() {
-        this.inputPins = [];
+        this.passcode = [];
     },
 
     inputCode: Livewire.getByName('kod')[0].inputCode,
@@ -13,7 +13,7 @@ Alpine.data('inputData', () => ({
 
     displayClasses: 'hidden',
 
-    inputPins: [],
+    passcode: [],
 
     currentId: 'pin-1',
 
@@ -24,22 +24,25 @@ Alpine.data('inputData', () => ({
 
     focusNextInput(el, prevId, nextId) {
         const nextInput = document.getElementById(nextId);
-        if (nextInput) {
+        if (nextInput && nextId !== 'pin-7') {
             nextInput.readOnly = false;
             nextInput.focus();
             this.currentId = nextId;
             el.readOnly = true;
         } else {
-            document.getElementById('pin-1').readOnly = false;
+            const firstInput = document.getElementById('pin-1');
+            firstInput.readOnly = false;
+            firstInput.focus();
             el.readOnly = true;
-            this.inputPins = [];
-            Livewire.getByName('kod')[0].handlePin(this.inputPins);
+            const tempPasscode = this.passcode;
+            this.passcode = [];
+            Livewire.getByName('kod')[0].handlePasscode(tempPasscode);
         }
     },
 
     handleEvent(event) {
         event.preventDefault();
-        if (this.inputPins.length === 0) {
+        if (this.passcode.length === 0) {
             const firstInput = document.getElementById('pin-1');
             firstInput.readOnly = false;
             firstInput.focus();
@@ -52,12 +55,12 @@ Alpine.data('inputData', () => ({
     },
 
     handleKeydown(event, index) {
-        if (this.inputPins.length !== 0) {
+        if (this.passcode.length !== 0) {
             if (event.key === 'Delete' || event.key === 46 || event.key === 'Backspace' || event.key === 8) {
                 event.preventDefault();
                 const input = event.target;
                 const prevInput = document.getElementById(input.dataset.focusInputPrev);
-                this.inputPins[index - 1] = '';
+                this.passcode[index - 1] = '';
                 input.readonly = true;
                 prevInput.readOnly = false;
                 prevInput.focus();
