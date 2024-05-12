@@ -1,5 +1,5 @@
 @props([
-    'class' => 'h-12 w-12 select-none rounded-full border border-solid border-[#5f6368] bg-[#202124] text-center text-2xl uppercase focus:outline-none',
+    'class' => 'h-12 w-12 select-none rounded-full border border-solid border-[#5f6368]      bg-[#202124] text-center text-2xl uppercase focus:outline-none',
     'index',
 ])
 
@@ -18,6 +18,7 @@
         @input="handleInput($event, {{ $index }})"
         @touchstart="handleEvent($event)"
         @click="handleEvent($event)"
+        @keydown="handleKeydown($event,{{ $index }})"
         data-focus-input-init
         data-focus-input-prev="pin-{{ $index }}"
         data-focus-input-next="pin-{{ $index + 2 }}"

@@ -5,6 +5,9 @@ import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.e
 Alpine.data('inputData', () => ({
     init() {
         this.passcode = [];
+        Livewire.on('resetPasscodeValidityAfterDelay', () => {
+            this.passcode = [];
+        });
     },
 
     inputCode: Livewire.getByName('kod')[0].inputCode,
@@ -34,9 +37,7 @@ Alpine.data('inputData', () => ({
             firstInput.readOnly = false;
             firstInput.focus();
             el.readOnly = true;
-            const tempPasscode = this.passcode;
-            this.passcode = [];
-            Livewire.getByName('kod')[0].handlePasscode(tempPasscode);
+            Livewire.getByName('kod')[0].handlePasscode(this.passcode);
         }
     },
 
