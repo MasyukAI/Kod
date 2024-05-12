@@ -84,11 +84,6 @@ class Kod extends Component
 
         $this->inputCode = '';
 
-        $this->openMessageDialog();
-    }
-
-    protected function openMessageDialog(): void
-    {
         $this->dispatch('open-modal', id: 'message-dialog');
     }
 
@@ -132,7 +127,7 @@ class Kod extends Component
     #[Computed()]
     public function validCode(): bool
     {
-        return $this->code !== null && $this->inputCode !== '' && $this->pin === false;
+        return $this->code !== null && $this->inputCode !== '' && $this->pin === false && $this->status === true;
     }
 
     #[Computed()]
