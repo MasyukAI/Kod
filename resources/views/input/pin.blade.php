@@ -25,13 +25,13 @@
                 ])
                 :class="{ 'filled': inputPins[0] }"
                 type="number"
-                pattern="\d"
+                pattern="\d?"
                 id="pin-1"
                 x-model="inputPins[0]"
                 x-ref="code1"
                 @input="handleInput($event, 0)"
-                {{-- @touchstart="handleEvent($event)" --}}
-                {{-- @click="handleEvent($event)" --}}
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 data-focus-input-init
                 data-focus-input-next="pin-2"
                 min="0"
@@ -51,7 +51,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d"
+                pattern="\d?"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -62,8 +62,8 @@
                 x-bind:class="{ 'filled': inputPins[1] }"
                 required
                 @input="handleInput($event, 1)"
-                {{-- @touchstart="handleEvent($event)" --}}
-                {{-- @click="handleEvent($event)" --}}
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code2"
                 autocomplete="off"
                 autocorrect="off"
@@ -80,7 +80,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d*"
+                pattern="\d?"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -91,8 +91,8 @@
                 x-bind:class="{ 'filled': inputPins[2] }"
                 required
                 @input="handleInput($event, 2)"
-                {{-- @touchstart="handleEvent($event)" --}}
-                {{-- @click="handleEvent($event)" --}}
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code3"
                 autocomplete="off"
                 autocorrect="off"
@@ -109,7 +109,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d*"
+                pattern="\d?"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -120,8 +120,8 @@
                 x-bind:class="{ 'filled': inputPins[3] }"
                 required
                 @input="handleInput($event, 3)"
-                {{-- @touchstart="handleEvent($event)" --}}
-                {{-- @click="handleEvent($event)" --}}
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code4"
                 autocomplete="off"
                 autocorrect="off"
@@ -138,7 +138,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d*"
+                pattern="\d?"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -149,8 +149,8 @@
                 x-bind:class="{ 'filled': inputPins[4] }"
                 required
                 @input="handleInput($event, 4)"
-                {{-- @touchstart="handleEvent($event)" --}}
-                {{-- @click="handleEvent($event)" --}}
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code5"
                 autocomplete="off"
                 autocorrect="off"
@@ -167,7 +167,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d*"
+                pattern="\d?"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
@@ -177,8 +177,8 @@
                 x-bind:class="{ 'filled': inputPins[5] }"
                 required
                 @input="handleInput($event, 5)"
-                {{-- @touchstart="handleEvent($event)" --}}
-                {{-- @click="handleEvent($event)" --}}
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code6"
                 autocomplete="off"
                 autocorrect="off"
