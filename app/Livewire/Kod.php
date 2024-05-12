@@ -115,6 +115,10 @@ class Kod extends Component
     {
         //$this->pinValidity = false;
 
+        $this->reset('inputCode');
+
+        $this->inputType = 'code';
+
         $this->execute();
     }
 
