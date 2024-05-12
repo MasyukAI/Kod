@@ -16,8 +16,6 @@
                 'grid-cols-6',
                 'gap-x-1.5',
             ])
-            @touchstart="handleEvent($event)"
-            @click="handleEvent($event)"
         >
             <input
                 @class([
@@ -32,6 +30,8 @@
                 x-model="inputPins[0]"
                 x-ref="code1"
                 @input="handleInput($event, 0)"
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 data-focus-input-init
                 data-focus-input-next="pin-2"
                 min="0"
@@ -61,7 +61,9 @@
                 x-model="inputPins[1]"
                 x-bind:class="{ 'filled': inputPins[1] }"
                 required
-                x-on:input="handleInput($event, 1)"
+                @input="handleInput($event, 1)"
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code2"
                 autocomplete="off"
                 autocorrect="off"
@@ -88,7 +90,9 @@
                 x-model="inputPins[2]"
                 x-bind:class="{ 'filled': inputPins[2] }"
                 required
-                x-on:input="handleInput($event, 2)"
+                @input="handleInput($event, 2)"
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code3"
                 autocomplete="off"
                 autocorrect="off"
@@ -115,7 +119,9 @@
                 x-model="inputPins[3]"
                 x-bind:class="{ 'filled': inputPins[3] }"
                 required
-                x-on:input="handleInput($event, 3)"
+                @input="handleInput($event, 3)"
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code4"
                 autocomplete="off"
                 autocorrect="off"
@@ -142,7 +148,9 @@
                 x-model="inputPins[4]"
                 x-bind:class="{ 'filled': inputPins[4] }"
                 required
-                x-on:input="handleInput($event, 4)"
+                @input="handleInput($event, 4)"
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code5"
                 autocomplete="off"
                 autocorrect="off"
@@ -168,7 +176,9 @@
                 x-model="inputPins[5]"
                 x-bind:class="{ 'filled': inputPins[5] }"
                 required
-                x-on:input="handleInput($event, 5)"
+                @input="handleInput($event, 5)"
+                @touchstart="handleEvent($event)"
+                @click="handleEvent($event)"
                 x-ref="code6"
                 autocomplete="off"
                 autocorrect="off"
