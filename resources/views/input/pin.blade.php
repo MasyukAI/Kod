@@ -6,8 +6,8 @@
     <template x-if="$wire.inputType === 'pin'">
         <div
             x-init="
-                (inputPins = []), setTimeout(() => ($refs.code1.readonly = false), 100)
-                setTimeout(() => $refs.code1.focus(), 200)
+                (inputPins = []), setTimeout(() => ($refs.code1.readonly = false), 1)
+                setTimeout(() => $refs.code1.focus(), 2)
             "
         ></div>
     </template>
