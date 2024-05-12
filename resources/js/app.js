@@ -41,6 +41,21 @@ Alpine.data('inputPinData', () => ({
             }
         }
     },
+
+    handleKeydown(event, index) {
+        if (this.inputPins.length !== 0) {
+            if (event.key === 'Delete' || event.keyCode === 46 || event.key === 'Backspace' || event.keyCode === 8) {
+                event.preventDefault();
+                const input = event.target;
+                const prevInput = document.getElementById(input.dataset.focusInputPrev);
+                this.inputPins[index - 1] = '';
+                this.toggleReadonly(input);
+                this.toggleReadonly(prevInput);
+                this.currentId = prevInput.id;
+                prevInput.focus();
+            }
+        }
+    },
 }));
 
 Livewire.start();
