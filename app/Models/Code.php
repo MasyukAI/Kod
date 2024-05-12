@@ -10,18 +10,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Code extends Model
 {
-    use HasFactory, SoftDeletes;
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
+    use HasFactory;
+    use SoftDeletes;
 
     protected static function booted(): void
     {
         static::addGlobalScope('user', function ($query) {
             $query->where('user_id', auth()->id());
         });
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function qrCode(): HasOne
