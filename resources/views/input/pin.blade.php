@@ -16,8 +16,8 @@
                 'grid-cols-6',
                 'gap-x-1.5',
             ])
-            @touchstart="handleTouch"
-            @click="handleClick"
+            @touchstart="handleEvent($event)"
+            @click="handleEvent($event)"
         >
             <input
                 @class([
