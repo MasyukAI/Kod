@@ -72,7 +72,6 @@ input.invalid-code {
     animation: shake 0.2s ease-in-out 0s 2 !important;
 }
 
-
 input[type='number'].invalid-pin-input {
     @apply bg-red-700 !important;
     border: none;
@@ -99,6 +98,6 @@ input[type='number'].invalid-pin-input {
 }
 
 input.filled {
-    background-color: white;
-    caret-color: transparent;
+    /*background-color: white;*/
+    /*caret-color: transparent;*/
 }

@@ -1,14 +1,16 @@
 /* clears the 'X' from Internet Explorer */
 input[type='search']::-ms-clear {
     display: none;
-    width: 0;
     height: 0;
+    width: 0;
 }
+
 input[type='search']::-ms-reveal {
     display: none;
-    width: 0;
     height: 0;
+    width: 0;
 }
+
 /* clears the 'X' from Chrome */
 input[type='search']::-webkit-search-decoration,
 input[type='search']::-webkit-search-cancel-button,
@@ -24,6 +26,7 @@ input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
+
 /* Firefox */
 input[type='number'] {
     -moz-appearance: textfield;
@@ -33,9 +36,9 @@ input[type='number'] {
 img,
 input::placeholder,
 input[type='number'] {
-    -webkit-user-select: none;
-    -khtml-user-select: none;
-    -moz-user-select: none;
-    -o-user-select: none;
-    user-select: none;
+    -webkit-touch-callout: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
 }
