@@ -21,10 +21,10 @@ Alpine.data('inputPinData', () => ({
     focusNextInput(el, prevId, nextId) {
         const nextInput = document.getElementById(nextId);
         if (nextInput) {
-            nextInput.readOnly = true;
+            nextInput.readOnly = false;
             nextInput.focus();
             this.currentId = nextId;
-            el.readOnly = false;
+            el.readOnly = true;
         } else {
             el.readOnly = true;
             document.getElementById('pin-1').readOnly = false;
