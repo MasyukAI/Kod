@@ -24,12 +24,12 @@ Alpine.data('inputPinData', () => ({
 
     focusNextInput(el, prevId, nextId) {
         const nextInput = document.getElementById(nextId);
-        this.toggleReadonly(el);
         if (nextInput) {
             this.toggleReadonly(nextInput);
             nextInput.focus();
             this.currentId = nextId;
         }
+        this.toggleReadonly(el);
     },
 
     handleEvent(event) {

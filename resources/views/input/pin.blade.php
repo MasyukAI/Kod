@@ -4,7 +4,7 @@
 
 <div x-data="inputPinData">
     <template x-if="$wire.inputType === 'pin'">
-        <div x-init="setTimeout(() => $refs.code1.focus(), 1)"></div>
+        <div x-init="setTimeout(() => $refs.code1.focus(), 100)"></div>
     </template>
     <template x-watch="inputPins" x-if="inputPins.length === 6">
         <div x-init="$wire.handlePin(inputPins)"></div>
@@ -51,7 +51,7 @@
                     //'valid-pin' => $this->validCode,
                 ])
                 type="number"
-                pattern="\d*"
+                pattern="\d"
                 min="0"
                 maxlength="1"
                 data-focus-input-init
