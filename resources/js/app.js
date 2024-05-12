@@ -33,6 +33,7 @@ Alpine.data('inputPinData', () => ({
     },
 
     handleEvent(event) {
+        event.preventDefault();
         if (event.target.id !== this.currentId) {
             const currentElement = document.getElementById(this.currentId);
             if (currentElement && !currentElement.contains(document.activeElement)) {
