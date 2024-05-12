@@ -32,9 +32,12 @@ Alpine.data('inputPinData', () => ({
         }
     },
 
-    handleEvent($event) {
-        if ($event.target.id !== this.currentId) {
-            document.getElementById(this.currentId).focus();
+    handleEvent(event) {
+        if (event.target.id !== this.currentId) {
+            const currentElement = document.getElementById(this.currentId);
+            if (currentElement && !currentElement.contains(document.activeElement)) {
+                currentElement.focus();
+            }
         }
     },
 }));
