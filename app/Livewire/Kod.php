@@ -3,20 +3,29 @@
 namespace App\Livewire;
 
 use App\Models\Code;
+use Closure;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Kod extends Component
 {
-    public string $inputCode = '';
+    public ?Code $code = null;
 
-    public string $inputType = 'code';
+    public string $inputCode = '';
 
     public bool $status = false;
 
+    public string $type = '';
+
     public bool $pin = false;
 
+    public string $urlName = '';
+
+    public string $message = '';
+
     public $submit = false;
+
+    public string $inputType = 'code';
 
     public ?bool $pinValidity = true;
 
@@ -71,9 +80,16 @@ class Kod extends Component
     {
         // Tracking the code used to display message
 
-        $this->dispatch('open-modal', id: 'message-dialog');
+        $this->inputType = 'code';
 
-        $this->reset(['inputType', 'inputCode']);
+        $this->inputCode = '';
+
+        $this->openMessageDialog();
+    }
+
+    protected function openMessageDialog(): void
+    {
+        $this->dispatch('open-modal', id: 'message-dialog');
     }
 
     public function search(): void
@@ -88,11 +104,16 @@ class Kod extends Component
     public function updatedInputCode(): void
     {
         $this->resetValidation();
-        $this->reset('submit');
+        $this->resetCode();
 
         if ($this->inputCode !== '') {
             $this->validate();
         }
+    }
+
+    public function resetCode(): void
+    {
+        $this->reset(['code', 'status', 'submit']);
     }
 
     public function handlePin($pin): void
@@ -108,23 +129,10 @@ class Kod extends Component
         return $this->code === null && $this->inputCode !== '' && $this->submit === true;
     }
 
-    #[Computed]
-    public function code(): ?Code
-    {
-        $code = Code::withoutGlobalScopes()->where('code', $this->inputCode)->first();
-
-        if ($code) {
-            $this->status = $code->status == 1;
-            $this->pin = ! empty($code->pin);
-        }
-
-        return $code;
-    }
-
     #[Computed()]
     public function validCode(): bool
     {
-        return $this->code !== null && $this->inputCode !== '' && empty($this->code->pin) && $this->code->status;
+        return $this->code !== null && $this->inputCode !== '' && $this->pin === false;
     }
 
     #[Computed()]
@@ -133,64 +141,6 @@ class Kod extends Component
         return ! $this->pinValidity;
     }
 
-    #[Computed()]
-    public function urlName(): string
-    {
-        $parsed_url = parse_url($this->code->value);
-
-        return match ($parsed_url['host']) {
-            'www.google.com', 'google.com' => 'Google',
-            'www.bing.com', 'bing.com' => 'Bing',
-            'www.yahoo.com', 'yahoo.com' => 'Yahoo',
-            'www.duckduckgo.com', 'duckduckgo.com' => 'DuckDuckGo',
-            'www.wikipedia.org', 'wikipedia.org' => 'Wikipedia',
-            'www.x.com', 'x.com' => 'X',
-            'www.youtube.com', 'youtube.com' => 'YouTube',
-            'www.facebook.com', 'facebook.com' => 'Facebook',
-            'www.instagram.com', 'instagram.com' => 'Instagram',
-            'www.twitter.com', 'twitter.com' => 'Twitter',
-            'www.tiktok.com', 'tiktok.com' => 'TikTok',
-            'www.linkedin.com', 'linkedin.com' => 'LinkedIn',
-            'www.whatsapp.com', 'whatsapp.com' => 'WhatsApp',
-            'www.telegram.com', 'telegram.com' => 'Telegram',
-            'www.discord.com', 'discord.com' => 'Discord',
-            'www.zoom.com', 'zoom.com' => 'Zoom',
-            'www.meet.google.com', 'meet.google.com' => 'Google Meet',
-            'www.meet.jit.si', 'meet.jit.si' => 'Jitsi Meet',
-            'www.skype.com', 'skype.com' => 'Skype',
-            'www.microsoft.com', 'microsoft.com' => 'Microsoft',
-            'www.apple.com', 'apple.com' => 'Apple',
-            'www.android.com', 'android.com' => 'Android',
-            'www.github.com', 'github.com' => 'GitHub',
-            'www.gitlab.com', 'gitlab.com' => 'GitLab',
-            'www.bitbucket.com', 'bitbucket.com' => 'Bitbucket',
-            'www.docker.com', 'docker.com' => 'Docker',
-            'www.kubernetes.com', 'kubernetes.com' => 'Kubernetes',
-            'www.wordpress.com', 'wordpress.com' => 'WordPress',
-            'www.shopify.com', 'shopify.com' => 'Shopify',
-            'www.wix.com', 'wix.com' => 'Wix',
-            'www.squarespace.com', 'squarespace.com' => 'Squarespace',
-            'www.blogger.com', 'blogger.com' => 'Blogger',
-            'www.tumblr.com', 'tumblr.com' => 'Tumblr',
-            'www.medium.com', 'medium.com' => 'Medium',
-            'www.substack.com', 'substack.com' => 'Substack',
-            'www.patreon.com', 'patreon.com' => 'Patreon',
-            'www.onlyfans.com', 'onlyfans.com' => 'OnlyFans',
-            'apps.apple.com' => 'Apple App Store',
-            'play.google.com' => 'Google Play Store',
-            default => $parsed_url['host']
-        };
-    }
-
-    //    protected function query($value): void
-    //    {
-    //        $this->inputCode = $value;
-    //
-    //        //        if ($this->code?->type === 'url') {
-    //        //            $this->parseUrlToName();
-    //        //        }
-    //    }
-
     protected function rules(): array
     {
         return [
@@ -198,10 +148,76 @@ class Kod extends Component
                 'required',
                 'min:1',
                 'max:17',
-                //                function (string $attribute, mixed $value, Closure $fail) {
-                //                    $this->query($value);
-                //                },
+                function (string $attribute, mixed $value, Closure $fail) {
+                    $this->queryCode($value);
+                },
             ],
         ];
+    }
+
+    protected function queryCode($inputCode): void
+    {
+        $this->code = Code::withoutGlobalScopes()->where('code', $inputCode)->first();
+
+        if ($this->code) {
+            $this->type = $this->code->type;
+            $this->pin = ! empty($this->code->pin);
+
+            if ($this->type === 'url') {
+                $this->parseUrlToName();
+            } elseif ($this->type === 'message') {
+                $this->message = $this->code->value;
+            }
+
+            $this->status = $this->code->status;
+        }
+    }
+
+    protected function parseUrlToName(): void
+    {
+        $parsedUrl = parse_url($this->code->value);
+
+        match ($parsedUrl['host']) {
+            'www.google.com', 'google.com' => $this->urlName = 'Google',
+            'www.bing.com', 'bing.com' => $this->urlName = 'Bing',
+            'www.yahoo.com', 'yahoo.com' => $this->urlName = 'Yahoo',
+            'www.duckduckgo.com', 'duckduckgo.com' => $this->urlName = 'DuckDuckGo',
+            'www.wikipedia.org', 'wikipedia.org' => $this->urlName = 'Wikipedia',
+            'www.x.com', 'x.com' => $this->urlName = 'X',
+            'www.youtube.com', 'youtube.com' => $this->urlName = 'YouTube',
+            'www.facebook.com', 'facebook.com' => $this->urlName = 'Facebook',
+            'www.instagram.com', 'instagram.com' => $this->urlName = 'Instagram',
+            'www.twitter.com', 'twitter.com' => $this->urlName = 'Twitter',
+            'www.tiktok.com', 'tiktok.com' => $this->urlName = 'TikTok',
+            'www.linkedin.com', 'linkedin.com' => $this->urlName = 'LinkedIn',
+            'www.whatsapp.com', 'whatsapp.com' => $this->urlName = 'WhatsApp',
+            'www.telegram.com', 'telegram.com' => $this->urlName = 'Telegram',
+            'www.discord.com', 'discord.com' => $this->urlName = 'Discord',
+            'www.zoom.com', 'zoom.com' => $this->urlName = 'Zoom',
+            'www.meet.google.com', 'meet.google.com' => $this->urlName = 'Google Meet',
+            'www.meet.jit.si', 'meet.jit.si' => $this->urlName = 'Jitsi Meet',
+            'www.skype.com', 'skype.com' => $this->urlName = 'Skype',
+            'www.microsoft.com', 'microsoft.com' => $this->urlName = 'Microsoft',
+            'www.apple.com', 'apple.com' => $this->urlName = 'Apple',
+            'www.android.com', 'android.com' => $this->urlName = 'Android',
+            'www.github.com', 'github.com' => $this->urlName = 'GitHub',
+            'www.gitlab.com', 'gitlab.com' => $this->urlName = 'GitLab',
+            'www.bitbucket.com', 'bitbucket.com' => $this->urlName = 'Bitbucket',
+            'www.docker.com', 'docker.com' => $this->urlName = 'Docker',
+            'www.kubernetes.com', 'kubernetes.com' => $this->urlName = 'Kubernetes',
+            'www.wordpress.com', 'wordpress.com' => $this->urlName = 'WordPress',
+            'www.shopify.com', 'shopify.com' => $this->urlName = 'Shopify',
+            'www.wix.com', 'wix.com' => $this->urlName = 'Wix',
+            'www.squarespace.com', 'squarespace.com' => $this->urlName = 'Squarespace',
+            'www.blogger.com', 'blogger.com' => $this->urlName = 'Blogger',
+            'www.tumblr.com', 'tumblr.com' => $this->urlName = 'Tumblr',
+            'www.medium.com', 'medium.com' => $this->urlName = 'Medium',
+            'www.substack.com', 'substack.com' => $this->urlName = 'Substack',
+            'www.patreon.com', 'patreon.com' => $this->urlName = 'Patreon',
+            'www.onlyfans.com', 'onlyfans.com' => $this->urlName = 'OnlyFans',
+            'apps.apple.com' => $this->urlName = 'Apple App Store',
+            'play.google.com' => $this->urlName = 'Google Play Store',
+            default => $this->urlName = $parsedUrl['host']
+        };
     }
 }
