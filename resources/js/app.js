@@ -11,34 +11,33 @@ Alpine.data('inputCodeData', () => ({
 Alpine.data('inputPinData', () => ({
     inputPins: [],
 
-    currentId: 'pin-1',
+    currentInput: document.getElementById('pin-1'),
 
-    handleInput: function (event, index) {
+    handleInput(event, index) {
         const input = event.target;
         this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
     },
 
-    toggleReadonly: function (input) {
+    toggleReadonly(input) {
         input.readOnly = !input.readOnly;
-        return input;
     },
 
-    focusNextInput: function (el, prevId, nextId) {
-        let nextInput = document.getElementById(nextId);
-        if (nextId) {
+    focusNextInput(el, prevId, nextId) {
+        const nextInput = document.getElementById(nextId);
+        this.toggleReadonly(el);
+        if (nextInput) {
             this.toggleReadonly(nextInput);
             nextInput.focus();
-            this.currentId = nextId;
+            this.currentInput = nextInput;
         }
-        this.toggleReadonly(el);
     },
 
-    handleClick: function (event) {
-        alert('clicked');
+    handleClick() {
+        this.currentInput.focus();
     },
 
-    handleTouch: function (event) {
-        alert('touched');
+    handleTouch() {
+        this.currentInput.focus();
     },
 }));
 

@@ -4,13 +4,7 @@
 
 <div x-data="inputPinData">
     <template x-if="$wire.inputType === 'pin'">
-        <div
-            x-init="
-                setTimeout(() => $refs.code1.focus(), 1),
-                    window.addEventListener('click', handleClick),
-                    window.addEventListener('touchstart', handleTouch)
-            "
-        ></div>
+        <div x-init="setTimeout(() => $refs.code1.focus(), 1)"></div>
     </template>
     {{-- <template x-watch="inputPins" x-if="inputPins.every((value) => value !== '') && inputPins.length === 6"> --}}
     {{-- <div x-init="$wire.handlePin(inputPins)"></div> --}}
@@ -22,6 +16,8 @@
                 'grid-cols-6',
                 'gap-x-1.5',
             ])
+            @touchstart="handleTouch"
+            @click="handleClick"
         >
             <input
                 @class([
