@@ -20,7 +20,6 @@ class CodeFactory extends Factory
 
         $type = fake()->randomElement(['url', 'message']);
 
-        $data = null;
         if ($type === 'url') {
             $value = fake()->url();
         } else {
@@ -28,9 +27,9 @@ class CodeFactory extends Factory
         }
 
         return [
-            'user_id' => fake()->numberBetween(1, 50),
+            'user_id' => UserFactory::create()->id,
             'code' => fake()->regexify('[A-Za-z0-9]{'.$length.'}'),
-            'name' => fake()->userName(),
+            'name' => fake()->name(),
             'description' => fake()->sentence(),
             'type' => $type,
             'value' => $value,
