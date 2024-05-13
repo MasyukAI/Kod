@@ -47,6 +47,7 @@
                 wire:model.live="inputCode"
                 x-model="inputCode"
                 x-ref="inputCode"
+                name="inputCode"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
                 @input="inputCode = inputCode.trim();"
