@@ -1,8 +1,8 @@
 <div
-    x-data="inputData"
+    x-data="kodData"
     class="self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden'"
+    @close-modal="displayClasses = 'hidden';window.history.pushState({}, '', '/');$nextTick(() => {$refs.inputCode.focus()})"
 >
     <div x-show="$wire.inputType === 'code'" x-cloak>
         @include('input.code')
@@ -18,6 +18,6 @@
     </div>
 
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
-        {{ $code?->value }}
+        {{ $value }}
     </x-filament::modal>
 </div>

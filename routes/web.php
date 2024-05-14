@@ -4,6 +4,7 @@ use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
 
 //Route::get('shot', function()
+
 //{
 //    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
 //});

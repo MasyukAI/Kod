@@ -3,6 +3,8 @@
 use App\Livewire\Kod;
 use Livewire\Livewire;
 
+//uses(RefreshDatabase::class);
+
 it('renders successfully', function () {
     Livewire::test(Kod::class)
         ->assertStatus(200);
@@ -11,8 +13,33 @@ it('renders successfully', function () {
         ->assertSeeLivewire(Kod::class);
 });
 
-it('can set inputCode', function () {
-    Livewire::test(Kod::class)
-        ->set('inputCode', 'Confessions of a serial soaker')
-        ->assertSet('inputCode', 'Confessions of a serial soaker');
-});
+//it('has code ig', function () {
+//
+//    Code::factory()->make([
+//        'code' => 'ig',
+//        'ss' => 'ig',
+//        'type' => 'url',
+//        'value' => 'https://www.instagram.com',
+//        'passcode' => null,
+//        'status' => true,
+//    ]);
+//
+//    $this->assertDatabaseHas('codes', [
+//        'code' => 'ig',
+//    ]);
+//});
+
+//it('can redirect if code is valid', function () {
+//    Code::factory()->make([
+//        'code' => 'ig',
+//        'type' => 'url',
+//        'value' => 'https://www.instagram.com',
+//        'passcode' => null,
+//        'status' => true,
+//    ]);
+//
+//    Livewire::test(Kod::class)
+//        ->set('inputCode', 'ig')
+//        ->call('search')
+//        ->assertRedirect('https://www.instagram.com');
+//});

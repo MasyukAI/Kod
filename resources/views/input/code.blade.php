@@ -3,7 +3,11 @@
         <div
             x-init="
                 $nextTick(() => {
+                    inputCode = ''
                     $refs.inputCode.focus()
+                    if ($wire.type === 'message' && ! $wire.is_secure) {
+                        $dispatch('open-modal', { id: 'message-dialog' })
+                    }
                 })
             "
         ></div>
@@ -47,10 +51,11 @@
                 wire:model.live="inputCode"
                 x-model="inputCode"
                 x-ref="inputCode"
+                id="inputCode"
                 name="inputCode"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
-                @input="inputCode = inputCode.trim();"
+                @input="inputCode = inputCode.trim();updateUrl()"
                 autocomplete="off"
                 autocorrect="off"
                 autofocus
@@ -58,7 +63,7 @@
                 placeholder="enter kod"
                 maxlength="17"
                 enterkeyhint="go"
-                aria-label="kod"
+                aria-label="K0D"
                 aria-autocomplete="both"
                 aria-expanded="false"
                 aria-haspopup="false"
@@ -71,7 +76,7 @@
         </div>
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
-            x-show="$wire.status && !$wire.passcode"
+            x-show="$wire.is_active && !$wire.is_secure"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"

@@ -20,8 +20,11 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('type')->nullable();
             $table->string('value')->nullable();
+            $table->boolean('is_active')->default(false);
+            $table->string('is_secure')->nullable();
             $table->string('passcode')->nullable();
-            $table->boolean('status')->default(false);
+            $table->string('password')->nullable();
+            $table->string('status')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

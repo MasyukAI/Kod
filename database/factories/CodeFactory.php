@@ -2,11 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Code>
- */
 class CodeFactory extends Factory
 {
     /**
@@ -27,14 +25,17 @@ class CodeFactory extends Factory
         }
 
         return [
-            'user_id' => UserFactory::create()->id,
+            'user_id' => User::factory()->create()->id,
             'code' => fake()->regexify('[A-Za-z0-9]{'.$length.'}'),
             'name' => fake()->name(),
             'description' => fake()->sentence(),
             'type' => $type,
             'value' => $value,
+            'is_active' => fake()->boolean(),
+            'is_secure' => fake()->randomElement(['passcode', 'password']),
             'passcode' => fake()->numberBetween(100000, 999999),
-            'status' => fake()->boolean(),
+            'password' => fake()->password(),
+            'status' => fake()->randomElement(['active', 'reviewing', 'banned']),
         ];
     }
 }

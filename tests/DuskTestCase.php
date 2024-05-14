@@ -11,6 +11,10 @@ use PHPUnit\Framework\Attributes\BeforeClass;
 
 abstract class DuskTestCase extends BaseTestCase
 {
+    protected array $tablesToTruncate = ['codes'];
+
+    protected array $connectionsToTruncate = ['sqlite'];
+
     /**
      * Prepare for Dusk test execution.
      */

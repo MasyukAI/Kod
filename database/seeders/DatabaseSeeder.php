@@ -56,7 +56,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'X',
             'value' => 'https://www.x.com',
             'passcode' => Hash::make('111222'),
-            'status' => true,
+            'is_active' => true,
+            'is_secure' => 'passcode',
         ]);
 
         Code::factory()->create([
@@ -66,7 +67,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Facebook',
             'value' => 'https://www.facebook.com',
             'passcode' => null,
-            'status' => false,
+            'is_active' => false,
+            'is_secure' => null,
         ]);
 
         Code::factory()->create([
@@ -76,7 +78,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Instagram',
             'value' => 'https://www.instagram.com',
             'passcode' => null,
-            'status' => true,
+            'is_active' => true,
+            'is_secure' => null,
         ]);
 
         Code::factory()->create([
@@ -86,7 +89,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'TikTok',
             'value' => 'https://www.tiktok.com',
             'passcode' => null,
-            'status' => true,
+            'is_active' => true,
+            'is_secure' => null,
         ]);
 
         Code::factory()->create([
@@ -96,7 +100,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Maxxima',
             'value' => 'http://www.maxxima.my',
             'passcode' => Hash::make('111222'),
-            'status' => false,
+            'is_active' => false,
+            'is_secure' => 'passcode',
         ]);
 
         Code::factory()->create([
@@ -106,7 +111,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Login Admin',
             'value' => 'https://'.config('filament.admin_domain').'/login',
             'passcode' => null,
-            'status' => true,
+            'is_active' => true,
+            'is_secure' => null,
         ]);
 
         Code::factory()->create([
@@ -116,7 +122,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Grab App',
             'value' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
             'passcode' => null,
-            'status' => true,
+            'is_active' => true,
+            'is_secure' => null,
         ]);
 
         Code::factory()->create([
@@ -135,7 +142,8 @@ Mari dibelah berpangsa-pangsa,
 Yang manis bernama budi,
 Yang indah bernama bahasa',
             'passcode' => Hash::make('111222'),
-            'status' => true,
+            'is_active' => true,
+            'is_secure' => 'passcode',
         ]);
 
         Code::factory(25)->create();

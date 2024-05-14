@@ -2,22 +2,25 @@ import './bootstrap';
 import '../css/app.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
-Alpine.data('inputData', () => ({
+Alpine.data('kodData', () => ({
     init() {
-        Livewire.on('resetPasscodeValidityAfterDelay', () => {
+        Livewire.on('resetInputPasscode', () => {
             this.passcode = [];
-            const firstInput = document.getElementById('pin-1');
-            firstInput.focus();
+            const firstInput = document.getElementById('pin1');
             Livewire.getByName('kod')[0].passcodeValidity = true;
             setTimeout(() => {
                 document.getElementById('passcode').classList.remove('invalid-passcode');
-            }, 500);
-            setTimeout(() => {
                 document.querySelectorAll('.invalid-pin').forEach((element) => {
                     element.classList.remove('invalid-pin');
                 });
-            }, 400);
+                firstInput.readOnly = false;
+                firstInput.focus();
+            }, 500);
         });
+    },
+
+    updateUrl() {
+        window.history.pushState({}, '', `/${this.inputCode}`);
     },
 
     inputCode: Livewire.getByName('kod')[0].inputCode,
@@ -28,25 +31,25 @@ Alpine.data('inputData', () => ({
 
     passcode: [],
 
-    currentId: 'pin-1',
+    currentId: 'pin1',
 
     handleInput(event, index) {
         const input = event.target;
         this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
     },
 
-    focusNextInput(el, prevId, nextId) {
+    focusNextInput(current, prevId, nextId) {
         const nextInput = document.getElementById(nextId);
-        if (nextInput && nextId !== 'pin-7') {
+        if (nextInput && nextId !== 'pin7') {
             nextInput.readOnly = false;
             nextInput.focus();
             this.currentId = nextId;
-            el.readOnly = true;
+            current.readOnly = true;
         } else {
-            const firstInput = document.getElementById('pin-1');
-            firstInput.readOnly = false;
+            //const firstInput = document.getElementById('pin1');
+            //firstInput.readOnly = false;
             // firstInput.focus();
-            el.readOnly = true;
+            current.readOnly = true;
             Livewire.getByName('kod')[0].handlePasscode(this.passcode);
         }
     },
@@ -54,7 +57,7 @@ Alpine.data('inputData', () => ({
     handleEvent(event) {
         event.preventDefault();
         if (this.passcode.length === 0) {
-            const firstInput = document.getElementById('pin-1');
+            const firstInput = document.getElementById('pin1');
             firstInput.readOnly = false;
             firstInput.focus();
         } else if (event.target.id !== this.currentId) {
@@ -82,13 +85,3 @@ Alpine.data('inputData', () => ({
 }));
 
 Livewire.start();
-
-// const inputCode = $refs.inputCode;
-//
-// inputCode.addEventListener('input', function () {
-//     const inputValue = this.value.trim();
-//     const baseUrl = 'https://abc.com/';
-//
-//     // Update the URL in the address bar
-//     history.replaceState(null, '', baseUrl + inputValue);
-// });
