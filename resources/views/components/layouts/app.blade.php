@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8" />
-        <meta name="application-name" content="Kod" />
+        <meta name="application-name" content="KOD" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta
             name="viewport"
@@ -10,7 +10,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon" />
-        <title>Kod</title>
+        <title>KOD</title>
         @vite('resources/js/app.js')
     </head>
     <body class="grid h-dvh items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased">
