@@ -19,10 +19,6 @@ Alpine.data('kodData', () => ({
         });
     },
 
-    updateUrl() {
-        window.history.pushState({}, '', `/${this.inputCode}`);
-    },
-
     inputCode: Livewire.getByName('kod')[0].inputCode,
 
     notFocus: false,

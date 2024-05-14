@@ -55,7 +55,7 @@
                 name="inputCode"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
-                @input="inputCode = inputCode.trim();updateUrl()"
+                @input="inputCode = inputCode.trim()"
                 autocomplete="off"
                 autocorrect="off"
                 autofocus

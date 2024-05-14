@@ -2,7 +2,7 @@
     x-data="kodData"
     class="self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden';window.history.pushState({}, '', '/');$nextTick(() => {$refs.inputCode.focus()})"
+    @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputCode.focus(),$wire.resetProperties(),inputCode = ''})"
 >
     <div x-show="$wire.inputType === 'code'" x-cloak>
         @include('input.code')

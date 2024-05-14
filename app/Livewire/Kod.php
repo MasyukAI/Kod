@@ -70,7 +70,7 @@ class Kod extends Component
         }
     }
 
-    private function setProperty(): void
+    protected function setProperty(): void
     {
         $this->name = $this->code->name;
         $this->description = $this->code->description;
@@ -83,7 +83,7 @@ class Kod extends Component
         $this->status = $this->code->status;
     }
 
-    protected function handleCode(): void
+    public function handleCode(): void
     {
         if ($this->code) {
             if ($this->is_active) {
@@ -129,7 +129,7 @@ class Kod extends Component
     public function updatedInputCode(): void
     {
         $this->resetValidation();
-        $this->reset('code', 'is_active', 'is_secure', 'submit');
+        $this->resetProperties();
 
         if (! empty($this->inputCode)) {
             $this->validate();
@@ -137,17 +137,9 @@ class Kod extends Component
         }
     }
 
-    public function handlePasscode($passcode): void
+    public function resetProperties(): void
     {
-        $passcode = implode('', $passcode);
-
-        if (Hash::check($passcode, $this->code->passcode)) {
-            $this->inputType = 'code';
-            $this->execute();
-        } else {
-            $this->passcodeValidity = false;
-            $this->dispatch('resetInputPasscode');
-        }
+        $this->reset('code', 'is_active', 'is_secure', 'submit');
     }
 
     #[Computed()]
@@ -166,5 +158,18 @@ class Kod extends Component
     public function invalidPasscode(): bool
     {
         return ! $this->passcodeValidity;
+    }
+
+    public function handlePasscode($passcode): void
+    {
+        $passcode = implode('', $passcode);
+
+        if (Hash::check($passcode, $this->code->passcode)) {
+            $this->inputType = 'code';
+            $this->execute();
+        } else {
+            $this->passcodeValidity = false;
+            $this->dispatch('resetInputPasscode');
+        }
     }
 }

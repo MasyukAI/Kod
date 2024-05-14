@@ -14,7 +14,27 @@ test('it will display Go to url or web name if code is valid & active & no passc
             ->waitForText('Go to TikTok', 3)
             // Assert that "Go to Instagram" text is visible
             ->assertSee('Go to TikTok')
-            ->assertSourceHas('valid-code');
+            ->assertSourceHas('valid-code')
+            ->keys('input[placeholder="enter kod"]', '{enter}')
+            ->waitUntilMissingText('Go to TikTok')
+            ->assertUrlIs('https://www.tiktok.com/explore');
+    });
+});
+
+test('it will ask for passcode & redirect if its right', function () {
+
+    $this->browse(function (Browser $browser) {
+        $browser->visit('/x')
+            ->waitForText('Enter the passcode')
+            ->assertSee('Enter the passcode')
+            ->type('input[id="pin1"]', 1)
+            ->type('input[id="pin2"]', 1)
+            ->type('input[id="pin3"]', 1)
+            ->type('input[id="pin4"]', 2)
+            ->type('input[id="pin5"]', 2)
+            ->type('input[id="pin6"]', 2)
+            ->waitUntilMissingText('Enter the passcode')
+            ->assertUrlIs('https://twitter.com/');
     });
 });
 

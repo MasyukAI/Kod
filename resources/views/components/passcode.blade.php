@@ -1,5 +1,5 @@
 @props([
-    'class' => 'h-12 w-12 select-none rounded-full border border-solid border-[#5f6368] bg-[#202124] text-center text-2xl focus:outline-none',
+    'class' => 'h-12 w-12 select-none rounded-full border border-solid border-[#5f6368] bg-[#202124] text-center text-2xl outline-none',
     'index',
 ])
 
