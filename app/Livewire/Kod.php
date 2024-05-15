@@ -66,6 +66,7 @@ class Kod extends Component
 
             if ($this->code->type === 'url') {
                 $this->urlName = Parser::urlToName($this->code->value);
+                $this->dispatch('prefetch', $this->value);
             }
         }
     }

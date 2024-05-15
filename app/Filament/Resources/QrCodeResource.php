@@ -6,7 +6,6 @@ use App\Filament\Resources\QrCodeResource\Pages;
 use App\Infolists\Components\QrCodeEntry;
 use App\Models\Code;
 use App\Models\QrCode;
-use Filament\Forms;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;
@@ -21,7 +20,6 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Livewire\Component as LiveWire;
 
 class QrCodeResource extends Resource
 {
@@ -58,7 +56,7 @@ class QrCodeResource extends Resource
 
                                 return Code::whereDoesntHave('qrCode')->pluck('code', 'id');
                             })
-                            ->disabled(fn ($state) => (bool) $state)
+//                            ->disabled(fn ($state) => (bool) $state)
                             ->live(),
                         Select::make('type')
                             ->hidden(function (Get $get) {

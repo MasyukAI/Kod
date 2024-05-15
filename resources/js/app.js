@@ -80,4 +80,11 @@ Alpine.data('kodData', () => ({
     },
 }));
 
+Livewire.on('prefetch', (url) => {
+    const prefetchLink = document.createElement('link');
+    prefetchLink.setAttribute('rel', 'prefetch');
+    prefetchLink.setAttribute('href', url);
+    document.head.appendChild(prefetchLink);
+});
+
 Livewire.start();

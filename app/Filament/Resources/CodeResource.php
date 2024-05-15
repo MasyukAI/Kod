@@ -5,9 +5,9 @@ namespace App\Filament\Resources;
 use App\Enums\CodeType;
 use App\Filament\Resources\CodeResource\Pages;
 use App\Models\Code;
-use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -22,26 +22,34 @@ class CodeResource extends Resource
 {
     protected static ?string $model = Code::class;
 
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    protected static ?string $recordTitleAttribute = 'code';
+
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()->withoutGlobalScopes();
     }
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
-    protected static ?string $recordTitleAttribute = 'code';
-
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                TextInput::make('code'),
+                TextInput::make('code')
+                    ->hint('Unique Code')
+                    ->required()
+                    ->unique('codes', 'code')
+                    ->helperText('This is the unique code that will be used to identify the code.'),
                 TextInput::make('name'),
                 TextInput::make('description'),
                 Select::make('type')
                     ->options(CodeType::class),
                 TextInput::make('value'),
-                Checkbox::make('status')->default(false),
+                TextInput::make('status'),
+                Toggle::make('is_active')->label('Active'),
+                TextInput::make('is_secure')->label('Secure'),
+                TextInput::make('passcode')->password()->revealable(),
+                TextInput::make('password')->password()->revealable(),
             ]);
     }
 
