@@ -73,13 +73,6 @@ input.invalid-code {
     animation: shake 0.2s ease-in-out 0s 2 !important;
 }
 
-input[type='number'].invalid-pin-input {
-    @apply bg-red-700 !important;
-    border: none;
-    box-shadow: 0 0 0.6rem #ef4444;
-    outline: none;
-}
-
 .fi-modal-window {
     /* From https://css.glass */
     -webkit-backdrop-filter: blur(5px) !important;
@@ -105,6 +98,7 @@ input.filled {
 
 .invalid-pin {
     background-color: red;
+    border-color: #ff0000;
     box-shadow: 0 0 0.6rem #ff0000;
     caret-color: transparent;
     color: transparent;
