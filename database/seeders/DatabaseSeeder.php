@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Code;
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -21,33 +20,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             ShieldSeeder::class,
+            UserSeeder::class,
         ]);
-
-        User::factory()->create([
-            'name' => 'Saiffil Fariz',
-            'email' => 'saiffil@maxx.my',
-            'password' => bcrypt('123'),
-        ]);
-
-        User::factory()->create([
-            'name' => 'Umar',
-            'email' => 'umar@maxx.my',
-            'password' => bcrypt('123'),
-        ]);
-
-        User::factory()->create([
-            'name' => 'Ezaq',
-            'email' => 'eezaq@maxx.my',
-            'password' => bcrypt('123'),
-        ]);
-
-        User::factory()->create([
-            'name' => 'Nabil',
-            'email' => 'nabil@maxx.my',
-            'password' => bcrypt('123'),
-        ]);
-
-        User::factory(50)->create();
 
         Code::factory()->create([
             'user_id' => 1,
