@@ -3,7 +3,6 @@
         <div
             x-init="
                 $nextTick(() => {
-                    inputCode = ''
                     $refs.inputCode.focus()
                     $wire.getDisplayMessage()
                 })
