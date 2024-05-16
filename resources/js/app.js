@@ -20,6 +20,10 @@ Alpine.data('kodData', () => ({
             this.validPasscode = true;
             setTimeout(() => {
                 Livewire.getByName('kod')[0].inputType = 'code';
+                this.validPasscode = false;
+                document.querySelectorAll('.valid-pin').forEach((element) => {
+                    element.classList.remove('valid-pin');
+                });
             }, 500);
         });
     },
