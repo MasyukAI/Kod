@@ -28,6 +28,8 @@ class Kod extends Component
 
     public ?bool $validPasscode = false;
 
+    public ?bool $validMessage = false;
+
     public ?bool $invalidPasscode = false;
 
     public function mount($inputCode = ''): void
@@ -112,7 +114,7 @@ class Kod extends Component
     public function getMessage()
     {
         if ($this->is_secure) {
-            if ($this->validPasscode) {
+            if ($this->validMessage) {
                 return $this->code?->value;
             } else {
                 return '';
@@ -157,7 +159,7 @@ class Kod extends Component
         $passcode = implode('', $passcode);
 
         if (Hash::check($passcode, $this->code->passcode)) {
-            //$this->validPasscode = true;
+            $this->validMessage = true;
             //$this->invalidPasscode = false;
             //$this->inputType = 'code';
             $this->dispatch('setValidPasscode');
