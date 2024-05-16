@@ -9,7 +9,7 @@
             $class,
             'invalid-pin' => $this->invalidPasscode,
         ])
-        :class="{ 'filled': passcode[{{ $index }}] }"
+        :class="{ 'filled': passcode[{{ $index }}], 'valid-pin': validPasscode}"
         type="number"
         pattern="\d*"
         id="pin{{ $index + 1 }}"

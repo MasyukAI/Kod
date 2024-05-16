@@ -16,7 +16,12 @@ Alpine.data('kodData', () => ({
                 firstInput.focus();
             }, 500);
         });
+        Livewire.on('setValidPasscode', () => {
+            this.validPasscode = true;
+        });
     },
+
+    validPasscode: false,
 
     inputCode: Livewire.getByName('kod')[0].inputCode,
 
@@ -41,9 +46,6 @@ Alpine.data('kodData', () => ({
             this.currentId = nextId;
             current.readOnly = true;
         } else {
-            //const firstInput = document.getElementById('pin1');
-            //firstInput.readOnly = false;
-            // firstInput.focus();
             current.readOnly = true;
             Livewire.getByName('kod')[0].handlePasscode(this.passcode);
         }

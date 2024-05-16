@@ -97,9 +97,17 @@ input.filled {
 }
 
 .invalid-pin {
-    background-color: red;
+    /*background-color: #202124;*/
     border-color: #ff0000;
     box-shadow: 0 0 0.6rem #ff0000;
+    caret-color: transparent;
+    color: transparent;
+}
+
+.valid-pin {
+    background-color: #202124 !important;
+    border-color: #00ff00;
+    box-shadow: 0 0 0.6rem #00ff00;
     caret-color: transparent;
     color: transparent;
 }

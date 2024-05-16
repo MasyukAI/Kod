@@ -5,9 +5,7 @@
                 $nextTick(() => {
                     inputCode = ''
                     $refs.inputCode.focus()
-                    if ($wire.type === 'message' && ! $wire.is_secure) {
-                        $dispatch('open-modal', { id: 'message-dialog' })
-                    }
+                    $wire.getDisplayMessage()
                 })
             "
         ></div>
@@ -85,9 +83,9 @@
             x-transition:leave-start="scale-100 opacity-100"
             x-transition:leave-end="scale-90 opacity-50"
         >
-            @if ($type === 'url')
+            @if ($code?->type === 'url')
                 Go to {{ $urlName }}
-            @elseif ($type === 'message')
+            @elseif ($code?->type === 'message')
                 Display a message
             @endif
         </div>

@@ -16,23 +16,9 @@ class Kod extends Component
     #[Validate('required|min:1|max:17')]
     public ?string $inputCode = '';
 
-    public ?string $name;
-
-    public ?string $description;
-
-    public ?string $type;
-
-    public ?string $value;
-
     public ?bool $is_active = false;
 
     public ?string $is_secure = null;
-
-    public ?string $passcode;
-
-    public ?string $password;
-
-    public ?string $status;
 
     public ?string $urlName;
 
@@ -40,7 +26,9 @@ class Kod extends Component
 
     public string $inputType = 'code';
 
-    public ?bool $passcodeValidity = true;
+    public ?bool $validPasscode = false;
+
+    public ?bool $invalidPasscode = false;
 
     public function mount($inputCode = ''): void
     {
@@ -64,24 +52,17 @@ class Kod extends Component
         if ($this->code) {
             $this->setProperty();
 
-            if ($this->code->type === 'url') {
+            if ($this->code->type === 'url' && $this->code->is_secure === null && ($this->code->is_active)) {
                 $this->urlName = Parser::urlToName($this->code->value);
-                $this->dispatch('prefetch', $this->value);
+                $this->dispatch('prefetch', $this->code->value);
             }
         }
     }
 
     protected function setProperty(): void
     {
-        $this->name = $this->code->name;
-        $this->description = $this->code->description;
-        $this->type = $this->code->type;
-        $this->value = $this->code->value;
         $this->is_active = $this->code->is_active;
         $this->is_secure = $this->code->is_secure;
-        $this->passcode = $this->code->passcode;
-        $this->password = $this->code->password;
-        $this->status = $this->code->status;
     }
 
     public function handleCode(): void
@@ -104,7 +85,7 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->type) {
+        match ($this->code->type) {
             'url' => $this->goToUrl(),
             'message' => $this->displayMessage()
         };
@@ -117,7 +98,28 @@ class Kod extends Component
 
     protected function displayMessage(): void
     {
-        $this->dispatch('open-modal', id: 'message-dialog');
+        if ($this->code?->type == 'message') {
+            $this->dispatch('open-modal', id: 'message-dialog');
+        }
+    }
+
+    public function getDisplayMessage(): void
+    {
+        $this->displayMessage();
+    }
+
+    #[Computed()]
+    public function getMessage()
+    {
+        if ($this->is_secure) {
+            if ($this->validPasscode) {
+                return $this->code?->value;
+            } else {
+                return '';
+            }
+        }
+
+        return $this->code?->value;
     }
 
     public function search(): void
@@ -130,17 +132,12 @@ class Kod extends Component
     public function updatedInputCode(): void
     {
         $this->resetValidation();
-        $this->resetProperties();
+        $this->resetExcept('inputCode');
 
         if (! empty($this->inputCode)) {
             $this->validate();
             $this->queryCode();
         }
-    }
-
-    public function resetProperties(): void
-    {
-        $this->reset('code', 'is_active', 'is_secure', 'submit');
     }
 
     #[Computed()]
@@ -155,22 +152,24 @@ class Kod extends Component
         return $this->code !== null && $this->inputCode !== '' && empty($this->is_secure) && $this->is_active === true;
     }
 
-    #[Computed()]
-    public function invalidPasscode(): bool
-    {
-        return ! $this->passcodeValidity;
-    }
-
     public function handlePasscode($passcode): void
     {
         $passcode = implode('', $passcode);
 
         if (Hash::check($passcode, $this->code->passcode)) {
-            $this->inputType = 'code';
+            $this->validPasscode = true;
+            //$this->invalidPasscode = false;
+            //$this->inputType = 'code';
+            $this->dispatch('setValidPasscode');
             $this->execute();
         } else {
-            $this->passcodeValidity = false;
+            $this->invalidPasscode = true;
             $this->dispatch('resetInputPasscode');
         }
+    }
+
+    public function resetAll(): void
+    {
+        $this->resetExcept();
     }
 }

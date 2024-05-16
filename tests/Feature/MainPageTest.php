@@ -71,10 +71,10 @@ it('will display the code is not active if it is with passcode & type url', func
 it('will show message if code is valid & active & no passcode & type message', function () {
     Code::factory()->create([
         'code' => 'honey',
-        'type' => 'msg',
+        'type' => 'message',
         'value' => 'i love you',
         'passcode' => Hash::make('111222'),
-        'is_secure' => 'passcode',
+        'is_secure' => null,
         'is_active' => true,
     ]);
 
