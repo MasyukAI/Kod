@@ -157,7 +157,7 @@ class Kod extends Component
         $passcode = implode('', $passcode);
 
         if (Hash::check($passcode, $this->code->passcode)) {
-            $this->validPasscode = true;
+            //$this->validPasscode = true;
             //$this->invalidPasscode = false;
             //$this->inputType = 'code';
             $this->dispatch('setValidPasscode');

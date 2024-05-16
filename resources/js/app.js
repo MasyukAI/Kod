@@ -18,6 +18,9 @@ Alpine.data('kodData', () => ({
         });
         Livewire.on('setValidPasscode', () => {
             this.validPasscode = true;
+            setTimeout(() => {
+                Livewire.getByName('kod')[0].inputType = 'code';
+            }, 500);
         });
     },
 
