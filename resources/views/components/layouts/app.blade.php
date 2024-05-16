@@ -17,7 +17,7 @@
         <div class="mb-5 self-end">
             <img
                 class="m-auto max-w-40 sm:max-w-44 md:max-w-48 lg:max-w-52"
-                src="{{ asset('images/kod-new.png') }}"
+                src="{{ asset('images/logo.svg') }}"
                 alt="K0D"
                 aria-label="K0D"
             />
