@@ -7,7 +7,6 @@ Alpine.data('kodData', () => ({
         Livewire.on('resetInputPasscode', () => {
             this.passcode = [];
             const firstInput = document.getElementById('pin1');
-            Livewire.getByName('kod')[0].passcodeValidity = true;
             setTimeout(() => {
                 document.getElementById('passcode').classList.remove('invalid-passcode');
                 document.querySelectorAll('.invalid-pin').forEach((element) => {
