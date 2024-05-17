@@ -111,3 +111,35 @@ input.filled {
     caret-color: transparent;
     color: transparent;
 }
+
+@font-face {
+    font-family: 'fontello';
+    src: url('./font/fontello.eot?0000');
+    src: url('./font/fontello.eot?0000#iefix') format('embedded-opentype'),
+    url('./font/fontello.woff2?0000') format('woff2'),
+    url('./font/fontello.woff?0000') format('woff'),
+    url('./font/fontello.ttf?0000') format('truetype'),
+    url('./font/fontello.svg?0000#fontello') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+input[type="password"] {
+    font-family: "fontello";
+    -webkit-font-smoothing: antialiased;
+    font-style: normal;
+    font-variant: normal;
+
+    /* For safety - reset parent styles, that can break glyph codes*/
+    font-weight: normal;
+    letter-spacing: 2px;
+
+    /* Font smoothing. That was taken from TWBS */
+    -moz-osx-font-smoothing: grayscale;
+    speak: none;
+    /* Uncomment for 3D effect */
+    text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3);
+
+    /* add spacing to better separate each image */
+    text-transform: none;
+}

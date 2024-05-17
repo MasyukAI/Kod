@@ -14,7 +14,7 @@ class Kod extends Component
     public ?Code $code = null;
 
     #[Validate('required|min:1|max:17')]
-    public ?string $inputCode = '';
+    public string $inputCode = '';
 
     public ?bool $is_active = false;
 
@@ -26,11 +26,13 @@ class Kod extends Component
 
     public string $inputType = 'code';
 
-    public ?bool $validPasscode = false;
+    public string $inputPassword = '';
 
-    public ?bool $validMessage = false;
+    public bool $validPasscode = false;
 
-    public ?bool $invalidPasscode = false;
+    public bool $validMessage = false;
+
+    public bool $invalidPasscode = false;
 
     public function mount($inputCode = ''): void
     {
