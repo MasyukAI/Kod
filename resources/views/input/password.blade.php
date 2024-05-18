@@ -26,7 +26,7 @@
                     'px-7',
                     'py-3',
                     'text-center',
-                    'text-lg',
+                    'text-base',
                     'font-bold',
                     'outline-none',
                     'placeholder:text-center',
@@ -38,10 +38,10 @@
                     'hover:bg-[#303134]',
                     'hover:outline-none',
                     'sm:w-full',
-                    'sm:text-xl',
-                    'sm:placeholder:text-xl',
-                    'md:text-2xl',
-                    'md:placeholder:text-2xl',
+                    'sm:text-lg',
+                    'sm:placeholder:text-lg',
+                    'md:text-xl',
+                    'md:placeholder:text-xl',
                 ])
                 :class="{ 'not-focus': notFocus }"
                 :disabled="displayClasses === 'inline-block'"
@@ -59,13 +59,11 @@
                 autofocus
                 spellcheck="false"
                 placeholder="enter password"
-                maxlength="17"
                 enterkeyhint="go"
                 aria-label="K0D"
                 aria-autocomplete="both"
                 aria-expanded="false"
                 aria-haspopup="false"
-                style="-webkit-text-security: square"
             />
         </label>
         <div class="h-0 select-none text-sm text-orange-700">

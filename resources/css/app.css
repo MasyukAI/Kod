@@ -132,7 +132,7 @@ input[type="password"] {
 
     /* For safety - reset parent styles, that can break glyph codes*/
     font-weight: normal;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 
     /* Font smoothing. That was taken from TWBS */
     -moz-osx-font-smoothing: grayscale;
