@@ -9,29 +9,33 @@ Alpine.data('kodData', () => ({
             this.passcode = [];
             const firstInput = document.getElementById('pin1');
             setTimeout(() => {
-                document.getElementById('passcode').classList.remove('invalid-passcode');
                 this.invalidPasscode = false;
                 firstInput.readOnly = false;
                 firstInput.focus();
-                this.inputCode = '';
             }, 500);
         });
         Livewire.on('validPasscode', () => {
             this.validPasscode = true;
             setTimeout(() => {
-                Livewire.getByName('kod')[0].inputType = 'code';
                 this.validPasscode = false;
-                document.querySelectorAll('.valid-pin').forEach((element) => {
-                    element.classList.remove('valid-pin');
-                });
+                Livewire.getByName('kod')[0].inputType = 'code';
+                this.inputCode = '';
             }, 500);
         });
         Livewire.on('invalidPassword', () => {
             this.invalidPassword = true;
+            setTimeout(() => {
+                this.invalidPassword = false;
+                this.inputPassword = '';
+            }, 750);
         });
         Livewire.on('validPassword', () => {
             this.invalidPassword = false;
             this.validPassword = true;
+            setTimeout(() => {
+                this.validPassword = false;
+                Livewire.getByName('kod')[0].inputType = 'code';
+            }, 500);
         });
     },
 
