@@ -27,7 +27,7 @@ test('visit via link, ask for passcode, enter the right passcode, then redirect'
             ->type('input[id="pin6"]', 2)
             ->assertInputValue('input[id="pin6"]', 2)
             ->waitUntilMissingText('Enter the passcode')
-            ->assertUrlIs('https://twitter.com/');
+            ->assertUrlIs('https://x.com/');
     });
 });
 
