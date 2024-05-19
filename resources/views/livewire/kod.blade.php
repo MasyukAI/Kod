@@ -3,6 +3,11 @@
     class="self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputCode.focus(),$wire.resetAll(),inputCode = ''})"
+    x-init="
+        $nextTick(() => {
+            $wire.displayMessage()
+        })
+    "
 >
     <div x-show="$wire.inputType === 'code'" x-cloak>
         @include('input.code')
@@ -27,6 +32,6 @@
     </div>
 
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
-        {{ $this->getMessage }}
+        {{ $this->getMessage() }}
     </x-filament::modal>
 </div>

@@ -5,17 +5,15 @@
                 $nextTick(() => {
                     inputPassword = ''
                     $refs.inputPassword.focus()
-                    $wire.getDisplayMessage()
+                    $wire.displayMessage()
                 })
             "
         ></div>
     </template>
-    <form wire:submit="search">
+    <form wire:submit="handlePassword">
         <label for="inputPassword">
             <input
                 @class([
-                    'invalid-code' => $this->invalidCode,
-                    'valid-code' => $this->validCode,
                     'mb-3',
                     'w-[90%]',
                     'rounded-full',
@@ -43,7 +41,7 @@
                     'md:text-xl',
                     'md:placeholder:text-xl',
                 ])
-                :class="{ 'not-focus': notFocus }"
+                :class="{ 'not-focus': notFocus, 'invalid-code': invalidPassword, 'valid-code': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
                 type="password"
                 wire:model.live="inputPassword"
@@ -57,6 +55,7 @@
                 autocomplete="off"
                 autocorrect="off"
                 autofocus
+                size="26"
                 spellcheck="false"
                 placeholder="enter password"
                 enterkeyhint="go"

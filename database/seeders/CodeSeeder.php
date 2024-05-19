@@ -55,7 +55,7 @@ class CodeSeeder extends Seeder
             'passcode' => null,
             'is_active' => true,
             'is_secure' => 'password',
-            'password' => Hash::make('maxxima'),
+            'password' => Hash::make('111222'),
         ]);
 
         Code::factory()->create([
@@ -67,7 +67,7 @@ class CodeSeeder extends Seeder
             'passcode' => null,
             'is_active' => false,
             'is_secure' => 'password',
-            'password' => Hash::make('maxxima'),
+            'password' => Hash::make('111222'),
         ]);
 
         Code::factory()->create([
@@ -125,8 +125,8 @@ Buah manggis di rumpan keladi,
 Mari dibelah berpangsa-pangsa,
 Yang manis bernama budi,
 Yang indah bernama bahasa',
-            'passcode' => Hash::make('123456'),
-            'password' => Hash::make('123456'),
+            'passcode' => Hash::make('111222'),
+            'password' => Hash::make('111222'),
             'is_active' => true,
             'is_secure' => 'password',
         ]);

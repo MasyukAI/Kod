@@ -11,15 +11,7 @@
         ></div>
     </template>
     <form>
-        <div
-            id="passcode"
-            @class([
-                'grid',
-                'grid-cols-6',
-                'gap-x-1.5',
-                'invalid-passcode' => $this->invalidPasscode,
-            ])
-        >
+        <div id="passcode" class="grid grid-cols-6 gap-x-1.5" :class="{ 'invalid-passcode': invalidPasscode }">
             <x-passcode index="0" autofocus />
             <x-passcode index="1" />
             <x-passcode index="2" />
@@ -35,7 +27,6 @@
         <div x-show="validPasscode" class="mt-2.5 select-none text-sm text-gray-500 dark:text-gray-400">
             Redirecting ...
         </div>
-
         <div x-show="!validPasscode" class="mt-2.5 select-none text-sm text-gray-500 dark:text-gray-400">
             Enter the passcode
         </div>

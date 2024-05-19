@@ -7,9 +7,8 @@
     <input
         @class([
             $class,
-            'invalid-pin' => $this->invalidPasscode,
         ])
-        :class="{ 'filled': passcode[{{ $index }}], 'valid-pin': validPasscode}"
+        :class="{ 'filled': passcode[{{ $index }}], 'valid-pin': validPasscode, 'invalid-pin': invalidPasscode }"
         type="number"
         pattern="\d*"
         id="pin{{ $index + 1 }}"

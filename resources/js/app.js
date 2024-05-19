@@ -4,20 +4,19 @@ import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.e
 
 Alpine.data('kodData', () => ({
     init() {
-        Livewire.on('resetInputPasscode', () => {
+        Livewire.on('invalidPasscode', () => {
+            this.invalidPasscode = true;
             this.passcode = [];
-            Livewire.getByName('kod')[0].inputCode = '';
             const firstInput = document.getElementById('pin1');
             setTimeout(() => {
                 document.getElementById('passcode').classList.remove('invalid-passcode');
-                document.querySelectorAll('.invalid-pin').forEach((element) => {
-                    element.classList.remove('invalid-pin');
-                });
+                this.invalidPasscode = false;
                 firstInput.readOnly = false;
                 firstInput.focus();
+                this.inputCode = '';
             }, 500);
         });
-        Livewire.on('setValidPasscode', () => {
+        Livewire.on('validPasscode', () => {
             this.validPasscode = true;
             setTimeout(() => {
                 Livewire.getByName('kod')[0].inputType = 'code';
@@ -27,11 +26,24 @@ Alpine.data('kodData', () => ({
                 });
             }, 500);
         });
+        Livewire.on('invalidPassword', () => {
+            this.invalidPassword = true;
+        });
+        Livewire.on('validPassword', () => {
+            this.invalidPassword = false;
+            this.validPassword = true;
+        });
     },
 
     inputPassword: '',
 
     validPasscode: false,
+
+    validPassword: false,
+
+    invalidPasscode: false,
+
+    invalidPassword: false,
 
     inputCode: Livewire.getByName('kod')[0].inputCode,
 

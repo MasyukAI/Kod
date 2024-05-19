@@ -16,23 +16,19 @@ class Kod extends Component
     #[Validate('required|min:1|max:17')]
     public string $inputCode = '';
 
-    public ?bool $is_active = false;
-
-    public ?string $is_secure = null;
+    public bool $actionHint = false;
 
     public ?string $urlName;
-
-    public bool $submit = false;
 
     public string $inputType = 'code';
 
     public string $inputPassword = '';
 
-    public bool $validPasscode = false;
+    protected bool $auth = false;
 
-    public bool $validMessage = false;
+    protected bool $submit = false;
 
-    public bool $invalidPasscode = false;
+    protected string $prevCode = '';
 
     public function mount($inputCode = ''): void
     {
@@ -54,8 +50,6 @@ class Kod extends Component
         $this->code = Code::withoutGlobalScopes()->where('code', $this->inputCode)->first();
 
         if ($this->code) {
-            $this->setProperty();
-
             if ($this->code->type === 'url' && $this->code->is_secure === null && ($this->code->is_active)) {
                 $this->urlName = Parser::urlToName($this->code->value);
                 $this->dispatch('prefetch', $this->code->value);
@@ -63,18 +57,12 @@ class Kod extends Component
         }
     }
 
-    protected function setProperty(): void
-    {
-        $this->is_active = $this->code->is_active;
-        $this->is_secure = $this->code->is_secure;
-    }
-
     public function handleCode(): void
     {
         if ($this->code) {
-            if ($this->is_active) {
-                if (! empty($this->is_secure)) {
-                    $this->inputType = $this->is_secure;
+            if ($this->code->is_active) {
+                if (! empty($this->code->is_secure)) {
+                    $this->inputType = $this->code->is_secure;
 
                     return;
                 }
@@ -100,23 +88,17 @@ class Kod extends Component
         $this->redirect($this->code->value);
     }
 
-    protected function displayMessage(): void
+    public function displayMessage(): void
     {
-        if ($this->code?->type == 'message') {
+        if ($this->code?->type == 'message' && $this->code?->is_active) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }
 
-    public function getDisplayMessage(): void
-    {
-        $this->displayMessage();
-    }
-
-    #[Computed()]
     public function getMessage()
     {
-        if ($this->is_secure) {
-            if ($this->validMessage) {
+        if ($this->code?->is_secure) {
+            if ($this->auth) {
                 return $this->code?->value;
             } else {
                 return '';
@@ -128,20 +110,29 @@ class Kod extends Component
 
     public function search(): void
     {
-        $this->updatedInputCode();
+        if ($this->prevCode !== $this->inputCode) {
+            $this->updatedInputCode();
+        }
 
         $this->handleCode();
     }
 
     public function updatedInputCode(): void
     {
+        $this->prevCode = $this->inputCode;
         $this->resetValidation();
         $this->resetExcept('inputCode');
 
         if (! empty($this->inputCode)) {
             $this->validate();
             $this->queryCode();
+            $this->setActionHint();
         }
+    }
+
+    protected function setActionHint(): void
+    {
+        $this->actionHint = $this->code?->is_active && ! $this->code?->is_secure;
     }
 
     #[Computed()]
@@ -153,7 +144,7 @@ class Kod extends Component
     #[Computed()]
     public function validCode(): bool
     {
-        return $this->code !== null && $this->inputCode !== '' && empty($this->is_secure) && $this->is_active === true;
+        return $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
     }
 
     public function handlePasscode($passcode): void
@@ -161,15 +152,22 @@ class Kod extends Component
         $passcode = implode('', $passcode);
 
         if (Hash::check($passcode, $this->code->passcode)) {
-            $this->validMessage = true;
-            $this->inputCode = '';
-            //$this->invalidPasscode = false;
-            //$this->inputType = 'code';
-            $this->dispatch('setValidPasscode');
+            $this->auth = true;
+            $this->dispatch('validPasscode');
             $this->execute();
         } else {
-            $this->invalidPasscode = true;
-            $this->dispatch('resetInputPasscode');
+            $this->dispatch('invalidPasscode');
+        }
+    }
+
+    public function handlePassword(): void
+    {
+        if (Hash::check($this->inputPassword, $this->code->password)) {
+            $this->auth = true;
+            $this->dispatch('validPassword');
+            $this->execute();
+        } else {
+            $this->dispatch('invalidPassword');
         }
     }
 

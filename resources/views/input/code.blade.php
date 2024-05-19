@@ -4,7 +4,6 @@
             x-init="
                 $nextTick(() => {
                     $refs.inputCode.focus()
-                    $wire.getDisplayMessage()
                 })
             "
         ></div>
@@ -73,7 +72,7 @@
         </div>
         <div
             class="h-0 select-none text-sm text-[#CCCCCC]"
-            x-show="$wire.is_active && !$wire.is_secure"
+            x-show="$wire.actionHint"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
