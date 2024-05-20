@@ -11,9 +11,9 @@
 >
     <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-3 justify-self-end">
-            @if ($this->validCode === true)
+            @if (isset($this->validCode) && $this->validCode === true)
                 <img class="h-full" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
-            @elseif ($this->invalidCode === true)
+            @elseif (isset($this->invalidCode) && $this->invalidCode === true)
                 <img class="h-full" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" />
             @else
                 <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
@@ -21,9 +21,9 @@
         </div>
         @include('input.code')
         <div class="mr-3 justify-self-start">
-            @if ($this->validCode === true)
+            @if (isset($this->validCode) && $this->validCode === true)
                 <img class="h-full" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" />
-            @elseif ($this->invalidCode === true)
+            @elseif (isset($this->invalidCode) && $this->invalidCode === true)
                 <img class="h-full" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" />
             @else
                 <img class="h-full" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
