@@ -11,23 +11,25 @@
 >
     <div class="mt-10 grid max-w-fit grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-2 justify-self-end">
-            @if ($validHint)
-                <img class="h-full max-w-fit" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
-            @elseif ($invalidHint)
-                <img class="h-full max-w-fit" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" />
-            @else
-                <img class="h-full max-w-24" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
-            @endif
+            <img class="h-full max-w-24" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
+            {{-- @if ($validHint) --}}
+            {{-- <img class="h-full max-w-fit" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" /> --}}
+            {{-- @elseif ($invalidHint) --}}
+            {{-- <img class="h-full max-w-fit" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" /> --}}
+            {{-- @else --}}
+            {{-- <img class="h-full max-w-24" src="{{ asset('images/less-than.svg') }}" alt="less-than" /> --}}
+            {{-- @endif --}}
         </div>
         @include('input.code')
         <div class="mr-2 justify-self-start">
-            @if ($validHint)
-                <img class="h-full max-w-fit" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" />
-            @elseif ($invalidHint)
-                <img class="h-full max-w-fit" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" />
-            @else
-                <img class="h-full max-w-24" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
-            @endif
+            <img class="h-full max-w-24" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
+            {{-- @if ($validHint) --}}
+            {{-- <img class="h-full max-w-fit" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" /> --}}
+            {{-- @elseif ($invalidHint) --}}
+            {{-- <img class="h-full max-w-fit" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" /> --}}
+            {{-- @else --}}
+            {{-- <img class="h-full max-w-24" src="{{ asset('images/more-than.svg') }}" alt="more-than" /> --}}
+            {{-- @endif --}}
         </div>
     </div>
 
