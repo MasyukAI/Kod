@@ -1,6 +1,6 @@
 <div
     x-data="kodData"
-    class="self-start text-center"
+    class="size-full self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputCode.focus(),$wire.resetAll(),inputCode = ''})"
     x-init="
@@ -9,7 +9,7 @@
         })
     "
 >
-    <div class="mt-10 grid w-full grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
+    <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-2 justify-self-end">
             @if ($validHint)
                 <img class="h-full max-w-fit" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
