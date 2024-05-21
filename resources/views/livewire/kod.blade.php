@@ -16,7 +16,7 @@
             @elseif ($invalidHint)
                 <img class="h-full max-w-fit" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" />
             @else
-                <img class="h-full max-w-max" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
+                <img class="h-full max-w-24" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
             @endif
         </div>
         @include('input.code')
@@ -26,7 +26,7 @@
             @elseif ($invalidHint)
                 <img class="h-full max-w-fit" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" />
             @else
-                <img class="h-full max-w-max" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
+                <img class="h-full max-w-24" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
             @endif
         </div>
     </div>
