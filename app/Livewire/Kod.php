@@ -14,7 +14,7 @@ class Kod extends Component
     public ?Code $code = null;
 
     #[Validate('required|min:1|max:17')]
-    public string $inputCode = '';
+    public string $inputCode;
 
     public bool $actionHint = false;
 
@@ -37,6 +37,8 @@ class Kod extends Component
             $this->validate();
             $this->queryCode();
             $this->handleCode();
+        } else {
+            $this->inputCode = '';
         }
     }
 
