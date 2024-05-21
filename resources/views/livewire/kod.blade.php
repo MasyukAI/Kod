@@ -21,10 +21,6 @@
         </div>
         @include('input.code')
         <div class="mr-3 justify-self-start">
-            @php
-                echo 'hi : ' . $validHint;
-            @endphp
-
             @if ($validHint)
                 <img class="h-full" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" />
             @elseif ($invalidHint)

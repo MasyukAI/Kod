@@ -23,7 +23,7 @@ class Kod extends Component
 
     public string $inputPassword = '';
 
-    public bool $validHint = true;
+    public bool $validHint = false;
 
     public bool $invalidHint = false;
 
@@ -74,7 +74,8 @@ class Kod extends Component
                 $this->addError('inputCode', 'Inactive Code');
             }
         } else {
-            $this->submit = true;
+            //            $this->submit = true;
+            $this->invalidHint = true;
         }
     }
 
@@ -142,7 +143,6 @@ class Kod extends Component
     {
         $this->actionHint = $this->code?->is_active && ! $this->code?->is_secure;
         $this->validHint = $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
-        $this->invalidHint = $this->code === null && $this->inputCode !== '' && $this->submit === true;
     }
 
     //    #[Computed()]
