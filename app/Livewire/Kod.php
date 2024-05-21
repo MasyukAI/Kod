@@ -14,7 +14,7 @@ class Kod extends Component
     public ?Code $code = null;
 
     #[Validate('required|min:1|max:17')]
-    public string $inputCode;
+    public string $inputCode = '';
 
     public bool $actionHint = false;
 
@@ -38,7 +38,7 @@ class Kod extends Component
             $this->queryCode();
             $this->handleCode();
         } else {
-            $this->inputCode = '';
+            $this->resetAll();
         }
     }
 
@@ -95,6 +95,11 @@ class Kod extends Component
         if ($this->code?->type == 'message' && $this->code?->is_active) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
+    }
+
+    public function resetAll(): void
+    {
+        $this->resetExcept();
     }
 
     public function getMessage()
@@ -171,10 +176,5 @@ class Kod extends Component
         } else {
             $this->dispatch('invalidPassword');
         }
-    }
-
-    public function resetAll(): void
-    {
-        $this->resetExcept();
     }
 }
