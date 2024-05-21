@@ -38,7 +38,7 @@ class Kod extends Component
             $this->queryCode();
             $this->handleCode();
         } else {
-            $this->resetAll();
+            $this->urlName = '';
         }
     }
 
