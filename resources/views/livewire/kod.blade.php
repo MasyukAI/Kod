@@ -11,7 +11,7 @@
 >
     <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-3 justify-self-end">
-            @if ($inputCode = '')
+            @if ($inputCode === '')
                 <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
             @endif
 
@@ -25,7 +25,7 @@
         </div>
         @include('input.code')
         <div class="mr-3 justify-self-start">
-            @if ($inputCode = '')
+            @if ($inputCode === '')
                 <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="more-than" />
             @endif
 
