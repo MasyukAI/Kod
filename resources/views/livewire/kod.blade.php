@@ -9,7 +9,7 @@
         })
     "
 >
-    <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
+    <div class="mt-10 grid w-full grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-2 justify-self-end">
             @if ($validHint)
                 <img class="h-full max-w-fit" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
