@@ -15,7 +15,7 @@
                     //                    'invalid-code' => $this->invalidCode,
                     //                    'valid-code' => $this->validCode,
                     //                    'mb-3',
-                    'w-[75%]',
+                    //                    'w-[75%]',
                     //                    'rounded-full',
                     //                    'border-b',
                     //                    'border-t',
