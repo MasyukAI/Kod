@@ -13,7 +13,9 @@
         <div class="ml-3 justify-self-end">
             @if ($inputCode = '')
                 <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
-            @elseif ($this->validCode)
+            @endif
+
+            @if ($this->validCode)
                 <img class="h-full" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
             @elseif ($this->invalidCode)
                 <img class="h-full" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" />
@@ -25,7 +27,9 @@
         <div class="mr-3 justify-self-start">
             @if ($inputCode = '')
                 <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="more-than" />
-            @elseif ($this->validCode)
+            @endif
+
+            @if ($this->validCode)
                 <img class="h-full" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" />
             @elseif ($this->invalidCode)
                 <img class="h-full" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" />
