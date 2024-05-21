@@ -24,6 +24,10 @@ class Kod extends Component
 
     public string $inputPassword = '';
 
+    public bool $validHint = false;
+
+    public bool $invalidHint = false;
+
     protected bool $auth = false;
 
     protected bool $submit = false;
@@ -37,8 +41,6 @@ class Kod extends Component
             $this->validate();
             $this->queryCode();
             $this->handleCode();
-        } else {
-            $this->urlName = '';
         }
     }
 
@@ -140,19 +142,21 @@ class Kod extends Component
     protected function setActionHint(): void
     {
         $this->actionHint = $this->code?->is_active && ! $this->code?->is_secure;
+        $this->validHint = $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
+        $this->invalidHint = $this->code === null && $this->inputCode !== '' && $this->submit === true;
     }
 
-    #[Computed()]
-    public function invalidCode(): bool
-    {
-        return $this->code === null && $this->inputCode !== '' && $this->submit === true;
-    }
-
-    #[Computed()]
-    public function validCode(): bool
-    {
-        return $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
-    }
+    //    #[Computed()]
+    //    public function invalidCode(): bool
+    //    {
+    //        return $this->code === null && $this->inputCode !== '' && $this->submit === true;
+    //    }
+    //
+    //    #[Computed()]
+    //    public function validCode(): bool
+    //    {
+    //        return $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
+    //    }
 
     public function handlePasscode($passcode): void
     {
