@@ -12,21 +12,37 @@
     <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-3 justify-self-end">
             @if ($validHint)
-                <img class="h-full" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
+                <img
+                    class="h-full max-w-[45.58px] sm:max-w-[48.83px] md:max-w-[52.09px]"
+                    src="{{ asset('images/less-than-green.svg') }}"
+                    alt="less-than-green"
+                />
             @elseif ($invalidHint)
-                <img class="h-full" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" />
+                <img
+                    class="h-full max-w-[45.58px] sm:max-w-[48.83px] md:max-w-[52.09px]"
+                    src="{{ asset('images/less-than-red.svg') }}"
+                    alt="less-than-red"
+                />
             @else
-                <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
+                <img class="h-full max-w-[52.09px]" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
             @endif
         </div>
         @include('input.code')
         <div class="mr-3 justify-self-start">
             @if ($validHint)
-                <img class="h-full" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" />
+                <img
+                    class="h-full max-w-[45.58px] sm:max-w-[48.83px] md:max-w-[52.09px]"
+                    src="{{ asset('images/more-than-green.svg') }}"
+                    alt="more-than-green"
+                />
             @elseif ($invalidHint)
-                <img class="h-full" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" />
+                <img
+                    class="h-full max-w-[45.58px] sm:max-w-[48.83px] md:max-w-[52.09px]"
+                    src="{{ asset('images/more-than-red.svg') }}"
+                    alt="more-than-red"
+                />
             @else
-                <img class="h-full" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
+                <img class="h-full max-w-[52.09px]" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
             @endif
         </div>
     </div>
