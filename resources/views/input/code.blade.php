@@ -25,6 +25,7 @@
                     'bg-[#202124]',
                     //                    'px-7',
                     'py-3',
+                    //                    'max-w-full',
                     'border-none',
                     'text-center',
                     'text-2xl',
