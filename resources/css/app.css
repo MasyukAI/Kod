@@ -146,5 +146,5 @@ input[type="password"] {
 }
 
 .grid-cols-3 {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: min-content 1fr min-content;
 }
