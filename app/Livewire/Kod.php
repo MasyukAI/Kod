@@ -23,7 +23,7 @@ class Kod extends Component
 
     public string $inputPassword = '';
 
-    public bool $validHint = false;
+    public bool $validHint = true;
 
     public bool $invalidHint = false;
 
