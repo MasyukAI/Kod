@@ -15,7 +15,9 @@
                 <img class="h-full" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" />
             @elseif ($this->invalidCode)
                 <img class="h-full" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" />
-            @else
+            @endif
+
+            @if ($actionHint === false)
                 <img class="h-full" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
             @endif
         </div>
@@ -25,7 +27,9 @@
                 <img class="h-full" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" />
             @elseif ($this->invalidCode)
                 <img class="h-full" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" />
-            @else
+            @endif
+
+            @if ($actionHint === false)
                 <img class="h-full" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
             @endif
         </div>
