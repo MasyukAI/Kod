@@ -14,7 +14,7 @@
         @vite('resources/js/app.js')
     </head>
     <body
-        class="grid h-dvh max-w-fit items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased"
+        class="grid h-dvh w-dvw max-w-fit items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased"
     >
         <div class="self-end">
             <img
