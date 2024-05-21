@@ -5,7 +5,6 @@ namespace App\Livewire;
 use App\Models\Code;
 use App\Services\Parser;
 use Illuminate\Support\Facades\Hash;
-use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
@@ -135,11 +134,11 @@ class Kod extends Component
         if (! empty($this->inputCode)) {
             $this->validate();
             $this->queryCode();
-            $this->setActionHint();
+            $this->setHint();
         }
     }
 
-    protected function setActionHint(): void
+    protected function setHint(): void
     {
         $this->actionHint = $this->code?->is_active && ! $this->code?->is_secure;
         $this->validHint = $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
