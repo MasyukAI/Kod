@@ -56,7 +56,7 @@
                 name="inputCode"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
-                @input="inputCode = inputCode.trim();handleInputCode($event)"
+                @input="inputCode = inputCode.trim()"
                 autocomplete="off"
                 autocorrect="off"
                 autofocus

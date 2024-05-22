@@ -11,25 +11,39 @@
 >
     <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
         <div class="ml-3 mr-5 justify-self-end">
-            <img class="h-full min-w-11 max-w-14" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
-            {{-- @if ($validHint) --}}
-            {{-- <img class="h-full max-w-fit" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" /> --}}
-            {{-- @elseif ($invalidHint) --}}
-            {{-- <img class="h-full max-w-fit" src="{{ asset('images/less-than-red.svg') }}" alt="less-than-red" /> --}}
-            {{-- @else --}}
-            {{-- <img class="h-full max-w-24" src="{{ asset('images/less-than.svg') }}" alt="less-than" /> --}}
-            {{-- @endif --}}
+            @if ($this->validCode)
+                <img
+                    class="h-full min-w-11 max-w-12"
+                    src="{{ asset('images/less-than-green.svg') }}"
+                    alt="less-than-green"
+                />
+            @elseif ($this->invalidCode)
+                <img
+                    class="h-full min-w-11 max-w-12"
+                    src="{{ asset('images/less-than-red.svg') }}"
+                    alt="less-than-red"
+                />
+            @else
+                <img class="h-full min-w-11 max-w-12" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
+            @endif
         </div>
         @include('input.code')
         <div class="ml-5 mr-3 justify-self-start">
-            <img class="h-full min-w-11 max-w-14" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
-            {{-- @if ($validHint) --}}
-            {{-- <img class="h-full max-w-fit" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" /> --}}
-            {{-- @elseif ($invalidHint) --}}
-            {{-- <img class="h-full max-w-fit" src="{{ asset('images/more-than-red.svg') }}" alt="more-than-red" /> --}}
-            {{-- @else --}}
-            {{-- <img class="h-full max-w-24" src="{{ asset('images/more-than.svg') }}" alt="more-than" /> --}}
-            {{-- @endif --}}
+            @if ($this->validCode)
+                <img
+                    class="h-full min-w-11 max-w-12"
+                    src="{{ asset('images/more-than-green.svg') }}"
+                    alt="more-than-green"
+                />
+            @elseif ($this->invalidCode)
+                <img
+                    class="h-full min-w-11 max-w-12"
+                    src="{{ asset('images/more-than-red.svg') }}"
+                    alt="more-than-red"
+                />
+            @else
+                <img class="h-full min-w-11 max-w-12" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
+            @endif
         </div>
     </div>
 

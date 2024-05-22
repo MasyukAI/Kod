@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Code;
 use App\Services\Parser;
 use Illuminate\Support\Facades\Hash;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
@@ -12,7 +13,7 @@ class Kod extends Component
 {
     public ?Code $code = null;
 
-    #[Validate('required|min:1|max:17')]
+    #[Validate('required|min:1')]
     public string $inputCode = '';
 
     public bool $actionHint = false;
@@ -22,10 +23,6 @@ class Kod extends Component
     public string $inputType = 'code';
 
     public string $inputPassword = '';
-
-    public bool $validHint = false;
-
-    public bool $invalidHint = false;
 
     protected bool $auth = false;
 
@@ -74,8 +71,7 @@ class Kod extends Component
                 $this->addError('inputCode', 'Inactive Code');
             }
         } else {
-            //            $this->submit = true;
-            $this->invalidHint = true;
+            $this->submit = true;
         }
     }
 
@@ -142,20 +138,19 @@ class Kod extends Component
     protected function setHint(): void
     {
         $this->actionHint = $this->code?->is_active && ! $this->code?->is_secure;
-        $this->validHint = $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
     }
 
-    //    #[Computed()]
-    //    public function invalidCode(): bool
-    //    {
-    //        return $this->code === null && $this->inputCode !== '' && $this->submit === true;
-    //    }
-    //
-    //    #[Computed()]
-    //    public function validCode(): bool
-    //    {
-    //        return $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
-    //    }
+    #[Computed()]
+    public function invalidCode(): bool
+    {
+        return $this->code === null && $this->inputCode !== '' && $this->submit === true;
+    }
+
+    #[Computed()]
+    public function validCode(): bool
+    {
+        return $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
+    }
 
     public function handlePasscode($passcode): void
     {
@@ -172,6 +167,10 @@ class Kod extends Component
 
     public function handlePassword(): void
     {
+        if ($this->inputPassword === '') {
+            return;
+        }
+
         if (Hash::check($this->inputPassword, $this->code->password)) {
             $this->auth = true;
             $this->dispatch('validPassword');
