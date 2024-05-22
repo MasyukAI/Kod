@@ -24,11 +24,11 @@
                     'px-7',
                     'py-3',
                     'text-center',
-                    'text-xl',
+                    'text-lg',
                     'font-bold',
                     'outline-none',
                     'placeholder:text-center',
-                    'placeholder:text-xl',
+                    'placeholder:text-lg',
                     'placeholder:lowercase',
                     'placeholder:text-[#9ca3af]',
                     'placeholder-shown:text-left',
@@ -36,10 +36,10 @@
                     'hover:bg-[#303134]',
                     'hover:outline-none',
                     'sm:w-full',
-                    'sm:text-2xl',
-                    'sm:placeholder:text-2xl',
-                    'md:text-3xl',
-                    'md:placeholder:text-3xl',
+                    'sm:text-xl',
+                    'sm:placeholder:text-xl',
+                    'md:text-2xl',
+                    'md:placeholder:text-2xl',
                 ])
                 :class="{ 'not-focus': notFocus, 'invalid-code': invalidPassword, 'valid-code': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
