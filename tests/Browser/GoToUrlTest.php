@@ -8,6 +8,7 @@ test('visit via link, ask for passcode, enter the right passcode, then redirect'
         $browser->visit('/x')
             ->waitForText('Enter the passcode')
             ->assertSee('Enter the passcode')
+            ->waitFor('input[id="pin1"]')
             ->assertFocused('input[id="pin1"]')
             ->type('input[id="pin1"]', 1)
             ->assertInputValue('input[id="pin1"]', 1)

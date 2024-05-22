@@ -5,7 +5,7 @@
                 $nextTick(() => {
                     inputPassword = ''
                     $refs.inputPassword.focus()
-                    $wire.displayMessage()
+                    $wire.getDisplayMessage()
                 })
             "
         ></div>
