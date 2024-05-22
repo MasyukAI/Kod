@@ -36,7 +36,7 @@
                     'placeholder:text-2xl',
                     'placeholder:lowercase',
                     'placeholder:text-[#9ca3af]',
-                    'placeholder-shown:text-left',
+                    //                    'placeholder-shown:text-left',
                     //                    'hover:border-[#303134]',
                     //                    'hover:bg-[#303134]',
                     'hover:outline-none',
