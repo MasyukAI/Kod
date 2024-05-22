@@ -14,17 +14,17 @@
         <label for="inputPassword">
             <input
                 @class([
-                    'mb-3',
                     'w-[90%]',
-                    'rounded-full',
+                    'mb-3',
                     'border',
+                    'rounded-full',
                     'border-solid',
-                    'bg-[#5f6368]',
-                    'border-[#202124]',
+                    'border-[#5f6368]',
+                    'bg-[#202124]',
                     'px-7',
                     'py-3',
                     'text-center',
-                    'text-base',
+                    'text-2xl',
                     'font-bold',
                     'outline-none',
                     'placeholder:text-center',
