@@ -13,9 +13,7 @@
         <title>K0D</title>
         @vite('resources/js/app.js')
     </head>
-    <body
-        class="grid h-dvh w-dvw items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased"
-    >
+    <body class="grid h-dvh items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased">
         <div class="self-end">
             <img
                 class="m-auto max-w-40 sm:max-w-44 md:max-w-48"
