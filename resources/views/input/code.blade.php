@@ -67,6 +67,7 @@
                 aria-label="K0D"
                 aria-autocomplete="both"
                 aria-expanded="false"
+                autofill="off"
                 aria-haspopup="false"
             />
         </label>
