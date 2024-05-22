@@ -88,11 +88,10 @@ class Kod extends Component
         $this->redirect($this->code->value);
     }
 
-    public function displayMessage(): void
+    protected function displayMessage(): void
     {
-        if ($this->code?->type == 'message' && $this->code?->is_active) {
-            $this->dispatch('open-modal', id: 'message-dialog');
-        }
+        $this->dispatch('open-modal', id: 'message-dialog');
+
     }
 
     public function resetAll(): void
@@ -177,6 +176,13 @@ class Kod extends Component
             $this->execute();
         } else {
             $this->dispatch('invalidPassword');
+        }
+    }
+
+    public function getDisplayMessage(): void
+    {
+        if ($this->code?->type == 'message' && $this->code?->is_active && ! $this->code?->is_secure) {
+            $this->dispatch('open-modal', id: 'message-dialog');
         }
     }
 }

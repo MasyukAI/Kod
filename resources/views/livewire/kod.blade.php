@@ -5,7 +5,7 @@
     @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputCode.focus(),$wire.resetAll(),inputCode = ''})"
     x-init="
         $nextTick(() => {
-            $wire.displayMessage()
+            $wire.getDisplayMessage()
         })
     "
 >

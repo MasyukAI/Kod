@@ -4,8 +4,10 @@
             x-init="
                 $nextTick(() => {
                     passcode = []
-                    $refs.pin1.readOnly = false
-                    $refs.pin1.focus()
+                    setTimeout(() => {
+                        $refs.pin1.readOnly = false
+                        $refs.pin1.focus()
+                    }, 300)
                 })
             "
         ></div>
