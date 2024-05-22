@@ -19,6 +19,7 @@
                     //                    'rounded-full',
                     //                    'border-b',
                     //                    'border-t',
+                    'w-full',
                     'border',
                     'border-solid',
                     'border-[#5f6368]',
