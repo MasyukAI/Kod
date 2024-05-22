@@ -4,8 +4,6 @@ import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.e
 
 Alpine.data('kodData', () => ({
     init() {
-        const inputCode = document.getElementById('inputCode');
-        this.inputCodeWidth = inputCode.width;
         Livewire.on('invalidPasscode', () => {
             this.invalidPasscode = true;
             this.passcode = [];
@@ -53,8 +51,6 @@ Alpine.data('kodData', () => ({
 
     inputCode: Livewire.getByName('kod')[0].inputCode,
 
-    inputCodeWidth: '',
-
     notFocus: false,
 
     displayClasses: 'hidden',
@@ -66,11 +62,6 @@ Alpine.data('kodData', () => ({
     handleInputPasscode(event, index) {
         const input = event.target;
         this.focusNextInput(input, input.dataset.focusInputPrev, input.dataset.focusInputNext);
-    },
-
-    handleInputCode(event, index) {
-        const input = event.target;
-        input.width = this.inputCodeWidth;
     },
 
     focusNextInput(current, prevId, nextId) {
