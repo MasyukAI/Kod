@@ -28,7 +28,7 @@
                     'py-3',
                     //                    'max-w-full',
                     //                    'border-none',
-                    //                    'text-center',
+                    'text-center',
                     'text-2xl',
                     'font-bold',
                     'outline-none',
@@ -40,7 +40,6 @@
                     //                    'hover:border-[#303134]',
                     //                    'hover:bg-[#303134]',
                     'hover:outline-none',
-                    //                    'sm:w-full',
                     'sm:text-3xl',
                     'sm:placeholder:text-3xl',
                     'md:text-4xl',
@@ -53,6 +52,7 @@
                 x-model="inputCode"
                 x-ref="inputCode"
                 id="inputCode"
+                size="17"
                 name="inputCode"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
