@@ -36,10 +36,10 @@
                     'hover:bg-[#303134]',
                     'hover:outline-none',
                     'sm:w-full',
-                    'sm:text-lg',
-                    'sm:placeholder:text-lg',
-                    'md:text-xl',
-                    'md:placeholder:text-xl',
+                    'sm:text-3xl',
+                    'sm:placeholder:text-3xl',
+                    'md:text-4xl',
+                    'md:placeholder:text-4xl',
                 ])
                 :class="{ 'not-focus': notFocus, 'invalid-code': invalidPassword, 'valid-code': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
