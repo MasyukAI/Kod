@@ -29,7 +29,6 @@
                     //                    'max-w-full',
                     //                    'border-none',
                     'text-center',
-                    'box-border',
                     'text-2xl',
                     'font-bold',
                     'outline-none',

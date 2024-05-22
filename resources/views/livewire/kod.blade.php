@@ -10,7 +10,7 @@
     "
 >
     <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
-        <div class="ml-5 mr-5 justify-self-end">
+        <div class="ml-3 mr-5 justify-self-end">
             <img class="h-full min-w-11 max-w-14" src="{{ asset('images/less-than.svg') }}" alt="less-than" />
             {{-- @if ($validHint) --}}
             {{-- <img class="h-full max-w-fit" src="{{ asset('images/less-than-green.svg') }}" alt="less-than-green" /> --}}
@@ -21,7 +21,7 @@
             {{-- @endif --}}
         </div>
         @include('input.code')
-        <div class="ml-5 mr-5 justify-self-start">
+        <div class="ml-5 mr-3 justify-self-start">
             <img class="h-full min-w-11 max-w-14" src="{{ asset('images/more-than.svg') }}" alt="more-than" />
             {{-- @if ($validHint) --}}
             {{-- <img class="h-full max-w-fit" src="{{ asset('images/more-than-green.svg') }}" alt="more-than-green" /> --}}
