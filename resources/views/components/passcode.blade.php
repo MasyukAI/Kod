@@ -14,7 +14,7 @@
         id="pin{{ $index + 1 }}"
         x-model="passcode[{{ $index }}]"
         x-ref="pin{{ $index + 1 }}"
-        @input="handleInput($event, {{ $index }})"
+        @input="handleInputPasscode($event, {{ $index }})"
         @touchstart="handleEvent($event)"
         @click="handleEvent($event)"
         @keydown="handleKeydown($event,{{ $index }})"
