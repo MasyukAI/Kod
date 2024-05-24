@@ -13,19 +13,19 @@
         <div class="ml-3 mr-5 justify-self-end">
             @if ($this->validCode)
                 <img
-                    class="h-full max-w-10 sm:max-w-11 md:max-w-12"
+                    class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/less-than-green.svg') }}"
                     alt="less-than-green"
                 />
             @elseif ($this->invalidCode)
                 <img
-                    class="h-full max-w-10 sm:max-w-11 md:max-w-12"
+                    class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/less-than-red.svg') }}"
                     alt="less-than-red"
                 />
             @else
                 <img
-                    class="h-full max-w-10 sm:max-w-11 md:max-w-12"
+                    class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/less-than.svg') }}"
                     alt="less-than"
                 />
@@ -35,19 +35,19 @@
         <div class="ml-5 mr-3 justify-self-start">
             @if ($this->validCode)
                 <img
-                    class="h-full max-w-10 sm:max-w-11 md:max-w-12"
+                    class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than-green.svg') }}"
                     alt="more-than-green"
                 />
             @elseif ($this->invalidCode)
                 <img
-                    class="h-full max-w-10 sm:max-w-11 md:max-w-12"
+                    class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than-red.svg') }}"
                     alt="more-than-red"
                 />
             @else
                 <img
-                    class="h-full max-w-10 sm:max-w-11 md:max-w-12"
+                    class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than.svg') }}"
                     alt="more-than"
                 />
