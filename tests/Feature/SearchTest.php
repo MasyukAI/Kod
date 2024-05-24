@@ -6,14 +6,14 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 it('will Go to intended url when code is valid, active & no passcode', function () {
-    Code::factory()->create([
-        'code' => 'ig',
-        'type' => 'url',
-        'value' => 'https://www.instagram.com',
-        'passcode' => null,
-        'is_secure' => null,
-        'is_active' => true,
-    ]);
+    Code::factory()
+        ->hasActions(1, ['type' => 'url', 'value' => 'https://www.instagram.com'])
+        ->create([
+            'code' => 'ig',
+            'passcode' => null,
+            'is_secure' => null,
+            'is_active' => true,
+        ]);
 
     $response = $this->get('/ig');
 

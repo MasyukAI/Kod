@@ -16,7 +16,7 @@
     <body class="grid h-dvh items-center justify-center overflow-hidden bg-[#202124] text-white subpixel-antialiased">
         <div class="self-end">
             <img
-                class="m-auto max-w-40 sm:max-w-44 md:max-w-48"
+                class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 src="{{ asset('images/logo.svg') }}"
                 alt="K0D"
                 aria-label="K0D"

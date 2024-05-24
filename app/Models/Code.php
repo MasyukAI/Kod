@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -12,6 +13,11 @@ class Code extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    protected $hidden = [
+        'passcode',
+        'password',
+    ];
 
     protected static function booted(): void
     {
@@ -23,6 +29,16 @@ class Code extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function action(): Model
+    {
+        return $this->actions()->where('is_active', true)->first();
+    }
+
+    public function actions(): HasMany
+    {
+        return $this->hasMany(Action::class);
     }
 
     public function qrCode(): HasOne

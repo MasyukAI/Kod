@@ -50,9 +50,9 @@ class Kod extends Component
         $this->code = Code::withoutGlobalScopes()->where('code', $this->inputCode)->first();
 
         if ($this->code) {
-            if ($this->code->type === 'url' && $this->code->is_secure === null && ($this->code->is_active)) {
-                $this->urlName = Parser::urlToName($this->code->value);
-                $this->dispatch('prefetch', $this->code->value);
+            if ($this->code->action()->type === 'url' && $this->code->is_secure === null && ($this->code->is_active)) {
+                $this->urlName = Parser::urlToName($this->code->action()->value);
+                $this->dispatch('prefetch', $this->code->action()->value);
             }
         }
     }
@@ -77,7 +77,7 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->code->type) {
+        match ($this->code->action()->type) {
             'url' => $this->goToUrl(),
             'message' => $this->displayMessage()
         };
@@ -85,7 +85,7 @@ class Kod extends Component
 
     protected function goToUrl(): void
     {
-        $this->redirect($this->code->value);
+        $this->redirect($this->code->action()->value);
     }
 
     protected function displayMessage(): void
@@ -103,13 +103,13 @@ class Kod extends Component
     {
         if ($this->code?->is_secure) {
             if ($this->auth) {
-                return $this->code?->value;
+                return $this->code?->action()->value;
             } else {
                 return '';
             }
         }
 
-        return $this->code?->value;
+        return $this->code?->action()->value;
     }
 
     public function search(): void
@@ -181,7 +181,7 @@ class Kod extends Component
 
     public function getDisplayMessage(): void
     {
-        if ($this->code?->type == 'message' && $this->code?->is_active && ! $this->code?->is_secure) {
+        if ($this->code?->action()->type == 'message' && $this->code?->is_active && ! $this->code?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }

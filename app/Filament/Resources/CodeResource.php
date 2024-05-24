@@ -4,11 +4,14 @@ namespace App\Filament\Resources;
 
 use App\Enums\CodeType;
 use App\Filament\Resources\CodeResource\Pages;
+use App\Filament\Resources\CodeResource\RelationManagers\ActionsRelationManager;
 use App\Models\Code;
+use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
@@ -16,6 +19,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Hash;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class CodeResource extends Resource
@@ -35,21 +39,31 @@ class CodeResource extends Resource
     {
         return $form
             ->schema([
-                TextInput::make('code')
-                    ->hint('Unique Code')
-                    ->required()
-                    ->unique('codes', 'code')
-                    ->helperText('This is the unique code that will be used to identify the code.'),
-                TextInput::make('name'),
-                TextInput::make('description'),
-                Select::make('type')
-                    ->options(CodeType::class),
-                TextInput::make('value'),
-                TextInput::make('status'),
+                Grid::make()
+                    ->schema([
+                        TextInput::make('name')
+                            ->required(),
+                        TextInput::make('description'),
+                        Select::make('is_secure')
+                            ->label('Security')
+                            ->options([
+                                null => 'None',
+                                'passcode' => 'Passcode',
+                                'password' => 'Password',
+                            ])
+                            ->live(),
+                        TextInput::make('passcode')
+                            ->password()
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                        TextInput::make('password')
+                            ->password()
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                    ]),
                 Toggle::make('is_active')->label('Active'),
-                TextInput::make('is_secure')->label('Secure'),
-                TextInput::make('passcode')->password()->revealable(),
-                TextInput::make('password')->password()->revealable(),
             ]);
     }
 
@@ -132,7 +146,7 @@ class CodeResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ActionsRelationManager::class,
         ];
     }
 

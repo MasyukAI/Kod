@@ -21,14 +21,14 @@ it('can load the page with invalid code', function () {
 });
 
 it('can redirect if code is valid with active status & no passcode & type url', function () {
-    Code::factory()->create([
-        'code' => 'ig',
-        'type' => 'url',
-        'value' => 'https://www.instagram.com',
-        'passcode' => null,
-        'is_secure' => null,
-        'is_active' => true,
-    ]);
+    Code::factory()
+        ->hasActions(1, ['type' => 'url', 'value' => 'https://www.instagram.com'])
+        ->create([
+            'code' => 'ig',
+            'passcode' => null,
+            'is_secure' => null,
+            'is_active' => true,
+        ]);
 
     $response = $this->get('/ig');
 
@@ -37,14 +37,14 @@ it('can redirect if code is valid with active status & no passcode & type url', 
 });
 
 it('will display the code is not active if it is and no passcode & type url', function () {
-    Code::factory()->create([
-        'code' => 'fb',
-        'type' => 'url',
-        'value' => 'https://www.facebook.com',
-        'passcode' => null,
-        'is_secure' => null,
-        'is_active' => false,
-    ]);
+    Code::factory()
+        ->hasActions(1, ['type' => 'url', 'value' => 'https://www.facebook.com'])
+        ->create([
+            'code' => 'fb',
+            'passcode' => null,
+            'is_secure' => null,
+            'is_active' => false,
+        ]);
 
     $response = $this->get('/fb');
 
@@ -53,14 +53,14 @@ it('will display the code is not active if it is and no passcode & type url', fu
 });
 
 it('will display the code is not active if it is with passcode & type url', function () {
-    Code::factory()->create([
-        'code' => 'maxxima',
-        'type' => 'url',
-        'value' => 'http://www.maxxima.my',
-        'passcode' => Hash::make('111222'),
-        'is_secure' => 'passcode',
-        'is_active' => false,
-    ]);
+    Code::factory()
+        ->hasActions(1, ['type' => 'url', 'value' => 'http://www.maxxima.my'])
+        ->create([
+            'code' => 'maxxima',
+            'passcode' => Hash::make('111222'),
+            'is_secure' => 'passcode',
+            'is_active' => false,
+        ]);
 
     $response = $this->get('/maxxima');
 
@@ -69,14 +69,13 @@ it('will display the code is not active if it is with passcode & type url', func
 });
 
 it('will show message if code is valid & active & no passcode & type message', function () {
-    Code::factory()->create([
-        'code' => 'honey',
-        'type' => 'message',
-        'value' => 'i love you',
-        'passcode' => Hash::make('111222'),
-        'is_secure' => null,
-        'is_active' => true,
-    ]);
+    Code::factory()
+        ->hasActions(1, ['type' => 'message', 'value' => 'i love you'])
+        ->create([
+            'code' => 'honey',
+            'is_secure' => null,
+            'is_active' => true,
+        ]);
 
     $response = $this->get('/honey');
 

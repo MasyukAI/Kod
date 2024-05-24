@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\CodeResource\Pages;
 
 use App\Filament\Resources\CodeResource;
-use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
 class EditCode extends EditRecord
@@ -13,7 +12,7 @@ class EditCode extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            //Actions\DeleteAction::make(),
         ];
     }
 }

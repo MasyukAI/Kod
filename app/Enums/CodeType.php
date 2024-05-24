@@ -8,14 +8,14 @@ enum CodeType: string implements HasLabel
 {
     case URL = 'url';
     case MESSAGE = 'message';
-    case WHATSAPP = 'whatsapp';
+    //    case WHATSAPP = 'whatsapp';
 
     public static function fromValue($value): CodeType
     {
         return match ($value) {
             'url' => self::URL,
             'message' => self::MESSAGE,
-            'whatsapp' => self::WHATSAPP,
+            //            'whatsapp' => self::WHATSAPP,
         };
     }
 
@@ -24,7 +24,7 @@ enum CodeType: string implements HasLabel
         return match ($this) {
             self::URL => 'URL',
             self::MESSAGE, => 'Message',
-            self::WHATSAPP => 'WhatsApp',
+            //            self::WHATSAPP => 'WhatsApp',
         };
     }
 }
