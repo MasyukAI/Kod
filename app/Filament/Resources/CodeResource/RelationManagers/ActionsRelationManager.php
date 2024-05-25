@@ -3,13 +3,17 @@
 namespace App\Filament\Resources\CodeResource\RelationManagers;
 
 use App\Enums\CodeType;
+use App\Models\Action;
+use App\Models\Code;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Livewire\Component as Livewire;
 
 class ActionsRelationManager extends RelationManager
 {
@@ -37,13 +41,36 @@ class ActionsRelationManager extends RelationManager
                     ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
                 Tables\Columns\TextColumn::make('value'),
                 Tables\Columns\ToggleColumn::make('is_active')
-                    ->label('Active'),
+                    ->label('Active')
+                    ->beforeStateUpdated(function (Model $record) {
+                        if (! $record->is_active) {
+                            $action = Action::where('code_id', $record->code_id)
+                                ->where('is_active', true)
+                                ->first();
+
+                            if (! empty($action) && $record->id !== $action?->id) {
+                                $action->is_active = false;
+                                $action->save();
+                            }
+                        }
+                    })
+                    ->afterStateUpdated(function (Model $record, Livewire $livewire) {
+                        $action = Action::where('code_id', $record->code_id)
+                            ->where('is_active', true)
+                            ->first();
+
+                        if (empty($action)) {
+                            Code::find($record->code_id)->update(['is_active' => false]);
+                            $livewire->dispatch('deactivateCode');
+                        }
+                    }),
             ])
             ->filters([
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->headerActions([
-                Tables\Actions\CreateAction::make(),
+                Tables\Actions\CreateAction::make()
+                    ->label('Add New Action'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

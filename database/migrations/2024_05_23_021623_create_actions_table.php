@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Code;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('actions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('code_id')->constrained();
+            $table->foreignIdFor(Code::class)->constrained();
             $table->string('type');
             $table->text('value')->nullable();
             $table->boolean('is_active')->default(false);

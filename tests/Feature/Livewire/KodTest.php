@@ -1,9 +1,10 @@
 <?php
 
 use App\Livewire\Kod;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 
-//uses(RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 it('renders successfully', function () {
     Livewire::test(Kod::class)

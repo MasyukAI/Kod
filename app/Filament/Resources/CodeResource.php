@@ -5,8 +5,11 @@ namespace App\Filament\Resources;
 use App\Enums\CodeType;
 use App\Filament\Resources\CodeResource\Pages;
 use App\Filament\Resources\CodeResource\RelationManagers\ActionsRelationManager;
+use App\Models\Action;
 use App\Models\Code;
+use Closure;
 use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -19,8 +22,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
+use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
 class CodeResource extends Resource
 {
@@ -41,9 +46,16 @@ class CodeResource extends Resource
             ->schema([
                 Grid::make()
                     ->schema([
-                        TextInput::make('name')
-                            ->required(),
-                        TextInput::make('description'),
+                        Grid::make()
+                            ->columns(2)
+                            ->schema([
+                                TextInput::make('name')
+                                    ->columns(1)
+                                    ->required(),
+                                RichEditor::make('description')
+                                    ->columns(1)
+                                    ->columnStart(1),
+                            ]),
                         Select::make('is_secure')
                             ->label('Security')
                             ->options([
@@ -53,17 +65,38 @@ class CodeResource extends Resource
                             ])
                             ->live(),
                         TextInput::make('passcode')
+                            ->required()
                             ->password()
+                            ->revealable()
+                            ->rules('numeric|digits:6')
+                            ->mask('999999')
+                            ->hint('Enter a 6-digit passcode')
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
+                            ->required()
                             ->password()
+                            ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
-                Toggle::make('is_active')->label('Active'),
+                Toggle::make('is_active')
+                    ->label('Active')
+                    ->rules([
+                        fn (Model $record): Closure => function (string $attribute, $value, Closure $fail) use ($record) {
+                            if ($value) {
+                                $action = Action::where('code_id', $record->id)
+                                    ->where('is_active', true)
+                                    ->first();
+
+                                if (empty($action)) {
+                                    $fail('To activate this code, the associated action needs to be active as well.');
+                                }
+                            }
+                        },
+                    ]),
             ]);
     }
 
@@ -147,6 +180,7 @@ class CodeResource extends Resource
     {
         return [
             ActionsRelationManager::class,
+            AuditsRelationManager::class,
         ];
     }
 

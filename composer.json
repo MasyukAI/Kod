@@ -20,6 +20,7 @@
         "spatie/browsershot": "^4.0",
         "spatie/image": "^3.5",
         "stechstudio/filament-impersonate": "^3.8",
+        "tapp/filament-auditing": "^3.0",
         "tightenco/parental": "^1.4"
     },
     "require-dev": {
