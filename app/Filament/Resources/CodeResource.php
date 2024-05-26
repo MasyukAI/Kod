@@ -124,9 +124,9 @@ class CodeResource extends Resource
                 TextColumn::make('type')
                     ->sortable()
                     ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
-                TextColumn::make('value')
-                    ->searchable(isIndividual: true, isGlobal: false),
-                IconColumn::make('status')
+                //                TextColumn::make('action.value')
+                //                    ->searchable(isIndividual: true, isGlobal: false),
+                IconColumn::make('is_active')
                     ->sortable()
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')

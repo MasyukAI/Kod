@@ -7,6 +7,7 @@ use App\Models\Action;
 use App\Models\Code;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -22,13 +23,30 @@ class ActionsRelationManager extends RelationManager
     public function form(Form $form): Form
     {
         return $form
+            ->columns(1)
             ->schema([
                 Forms\Components\Select::make('type')
                     ->required()
+                    ->live()
                     ->options(CodeType::class),
+                Forms\Components\RichEditor::make('value')
+                    ->required()
+                    ->visible(fn (Get $get) => $get('type') === 'message'),
                 Forms\Components\TextInput::make('value')
                     ->required()
-                    ->maxLength(255),
+                    ->visible(fn (Get $get) => $get('type') === 'url'),
+                Forms\Components\Toggle::make('is_active')
+                    ->label('Active')
+                    ->before(function (Livewire $livewire, $state) {
+                        $action = Action::where('code_id', $livewire->ownerRecord->id)
+                            ->where('is_active', true)
+                            ->first();
+
+                        if ($action && $state) {
+                            $action->is_active = false;
+                            $action->save();
+                        }
+                    }),
             ]);
     }
 
@@ -48,7 +66,7 @@ class ActionsRelationManager extends RelationManager
                                 ->where('is_active', true)
                                 ->first();
 
-                            if (! empty($action) && $record->id !== $action?->id) {
+                            if (! empty($action)) {
                                 $action->is_active = false;
                                 $action->save();
                             }
