@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -37,19 +36,6 @@ class Code extends Model implements Auditable
     public function qrCode(): HasOne
     {
         return $this->hasOne(QrCode::class);
-    }
-
-    protected function type(): Attribute
-    {
-        $action = $this->action();
-
-        return Attribute::make(
-            get: function () {
-                $action = $this->action();
-
-                return $action?->type ?? null;
-            },
-        );
     }
 
     public function action(): ?Model

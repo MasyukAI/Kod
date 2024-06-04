@@ -94,9 +94,9 @@
         x-transition:leave-start="scale-100 opacity-100"
         x-transition:leave-end="scale-90 opacity-50"
     >
-        @if ($code?->action()->type === 'url')
+        @if ($code?->action()?->type === 'url')
             Go to {{ $urlName }}
-        @elseif ($code?->action()->type === 'message')
+        @elseif ($code?->action()?->type === 'message')
             Display a message
         @endif
     </div>

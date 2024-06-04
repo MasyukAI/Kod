@@ -179,7 +179,7 @@ class CodeSeeder extends Seeder
                 'passcode' => null,
                 'password' => null,
                 'is_active' => true,
-                'is_secure' => 'password',
+                'is_secure' => null,
             ]);
 
         Code::factory()

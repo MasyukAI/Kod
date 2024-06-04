@@ -15,6 +15,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
@@ -23,6 +24,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Hash;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
@@ -45,18 +47,17 @@ class CodeResource extends Resource
         return $form
             ->schema([
                 Grid::make()
+                    ->columns(2)
                     ->schema([
-                        Grid::make()
-                            ->columns(2)
-                            ->schema([
-                                TextInput::make('name')
-                                    ->columns(1)
-                                    ->required(),
-                                RichEditor::make('description')
-                                    ->columns(1)
-                                    ->columnStart(1),
-                            ]),
+                        TextInput::make('name')
+                            ->columns(1)
+                            ->required(),
+                        RichEditor::make('description')
+                            ->columns(1)
+                            ->columnStart(1),
                         Select::make('is_secure')
+                            ->columns(1)
+                            ->columnStart(1)
                             ->label('Security')
                             ->options([
                                 null => 'None',
@@ -65,6 +66,8 @@ class CodeResource extends Resource
                             ])
                             ->live(),
                         TextInput::make('passcode')
+                            ->columns(1)
+                            ->columnStart(1)
                             ->required()
                             ->password()
                             ->revealable()
@@ -75,6 +78,8 @@ class CodeResource extends Resource
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
+                            ->columns(1)
+                            ->columnStart(1)
                             ->required()
                             ->password()
                             ->revealable()
@@ -85,7 +90,7 @@ class CodeResource extends Resource
                 Toggle::make('is_active')
                     ->label('Active')
                     ->rules([
-                        fn (Model $record): Closure => function (string $attribute, $value, Closure $fail) use ($record) {
+                        fn (Model $record, Set $set): Closure => function (string $attribute, $value, Closure $fail) use ($record, $set) {
                             if ($value) {
                                 $action = Action::where('code_id', $record->id)
                                     ->where('is_active', true)
@@ -93,6 +98,7 @@ class CodeResource extends Resource
 
                                 if (empty($action)) {
                                     $fail('To activate this code, the associated action needs to be active as well.');
+                                    $set('is_active', false);
                                 }
                             }
                         },
@@ -100,12 +106,15 @@ class CodeResource extends Resource
             ]);
     }
 
-    /**
-     * @throws \Exception
-     */
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(function (Builder $query) {
+                $query->leftjoin('actions', function (JoinClause $join) {
+                    $join->on('actions.code_id', '=', 'codes.id')
+                        ->where('actions.is_active', true);
+                })->select('codes.*', 'actions.type as type', 'actions.value as value');
+            })
             ->columns([
                 TextColumn::make('code')
                     ->sortable()
@@ -124,9 +133,11 @@ class CodeResource extends Resource
                 TextColumn::make('type')
                     ->sortable()
                     ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
-                //                TextColumn::make('action.value')
-                //                    ->searchable(isIndividual: true, isGlobal: false),
+                TextColumn::make('value')
+                    ->searchable(isIndividual: true, isGlobal: false)
+                    ->wrap(),
                 IconColumn::make('is_active')
+                    ->label('Active')
                     ->sortable()
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
