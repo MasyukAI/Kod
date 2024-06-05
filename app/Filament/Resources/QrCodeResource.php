@@ -77,25 +77,11 @@ class QrCodeResource extends Resource
 
                         ColorPicker::make('color')
                             ->live()
-                            ->rgb()
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                if ($state) {
-                                    $rgb = sscanf($state, 'rgb(%d, %d, %d)');
-                                    //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
-                                    $set('color', "$rgb[0], $rgb[1], $rgb[2]");
-                                }
-                            }),
+                            ->rgb(),
 
-                        ColorPicker::make('background_color')
+                        ColorPicker::make('backgroundColor')
                             ->live()
-                            ->rgb()
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                if ($state) {
-                                    $rgb = sscanf($state, 'rgb(%d, %d, %d)');
-                                    //                                    $state = "$rgb[0], $rgb[1], $rgb[2]";
-                                    $set('background_color', "$rgb[0], $rgb[1], $rgb[2]");
-                                }
-                            }),
+                            ->rgb(),
 
                         Toggle::make('is_gradient')
                             ->label('Has Gradient')
@@ -225,22 +211,26 @@ class QrCodeResource extends Resource
     {
         $gen = new \SimpleSoftwareIO\QrCode\Generator;
 
-        //        $attr = collect($component->data)->only([
-        //            'size', 'color', 'bg', 'gradient', 'eye', 'eye_color', 'style', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
-        //        ])->reject(function ($value) {
-        //            return $value === null;
-        //        });
-        //
-        //        foreach ($attr as $key => $value) {
-        //            $methodName = $key;
-        //            if (method_exists($gen, $methodName)) {
-        //                $gen = $gen->$methodName($value);
-        //            }
-        //        }
+        $attr = collect($component->data)->only([
+            'color', 'backgroundColor', 'gradient', 'eye', 'eye_color', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
+        ])->reject(function ($value) {
+            return $value === null;
+        });
 
-        //dd();
+        foreach ($attr as $key => $value) {
+            $methodName = $key;
+            if (method_exists($gen, $methodName)) {
+                if ($methodName === 'color' || $methodName === 'backgroundColor' || $methodName === 'gradient' || $methodName === 'eye_color') {
+                    $rgb = sscanf($value, 'rgb(%d, %d, %d)');
+                    //                    dd($rgb);
+                    $gen = $gen->$methodName($rgb[0], $rgb[1], $rgb[2]);
+                } else {
+                    $gen = $gen->$methodName($value);
+                }
+            }
+        }
 
-        return $gen->generate(config('app.url').'/'.$record->code?->code);
+        return $gen->size(200)->generate(config('app.url').'/'.$record->code?->code);
     }
 
     public static function table(Table $table): Table
