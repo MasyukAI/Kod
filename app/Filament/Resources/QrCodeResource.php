@@ -6,6 +6,7 @@ use App\Filament\Resources\QrCodeResource\Pages;
 use App\Infolists\Components\QrCodeEntry;
 use App\Models\Code;
 use App\Models\QrCode;
+use Filament\Forms;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;
@@ -20,6 +21,8 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
+use Livewire\Component as Livewire;
 
 class QrCodeResource extends Resource
 {
@@ -31,10 +34,10 @@ class QrCodeResource extends Resource
     {
         return $form
             ->schema([
-                //                Forms\Components\Placeholder::make('generate_qr')
-                //                    ->label('')
-                //                    ->live()
-                //                    ->content(fn (Livewire $livewire) => static::generate_qr($livewire)),
+                Forms\Components\Placeholder::make('generate_qr')
+                    ->label('')
+                    ->live()
+                    ->content(fn (Livewire $livewire, Model $record) => static::generate_qr($livewire, $record)),
                 Section::make()
                     ->id('main-card')
                     ->columns([
@@ -218,6 +221,28 @@ class QrCodeResource extends Resource
                     ])]);
     }
 
+    public static function generate_qr($component, $record)
+    {
+        $gen = new \SimpleSoftwareIO\QrCode\Generator;
+
+        //        $attr = collect($component->data)->only([
+        //            'size', 'color', 'bg', 'gradient', 'eye', 'eye_color', 'style', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
+        //        ])->reject(function ($value) {
+        //            return $value === null;
+        //        });
+        //
+        //        foreach ($attr as $key => $value) {
+        //            $methodName = $key;
+        //            if (method_exists($gen, $methodName)) {
+        //                $gen = $gen->$methodName($value);
+        //            }
+        //        }
+
+        //dd();
+
+        return $gen->generate(config('app.url').'/'.$record->code?->code);
+    }
+
     public static function table(Table $table): Table
     {
         return $table
@@ -256,25 +281,5 @@ class QrCodeResource extends Resource
             //'view' => Pages\ViewQrCode::route('/{record}'),
             'edit' => Pages\EditQrCode::route('/{record}/edit'),
         ];
-    }
-
-    public static function generate_qr($component)
-    {
-        $gen = new \SimpleSoftwareIO\QrCode\Generator;
-
-        $attr = collect($component->data)->only([
-            'size', 'color', 'bg', 'gradient', 'eye', 'eye_color', 'style', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
-        ])->reject(function ($value) {
-            return $value === null;
-        });
-
-        foreach ($attr as $key => $value) {
-            $methodName = $key;
-            if (method_exists($gen, $methodName)) {
-                $gen = $gen->$methodName($value);
-            }
-        }
-
-        return $gen->generate('SOMETHING');
     }
 }

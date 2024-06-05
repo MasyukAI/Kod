@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('codes', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->constrained();
+            $table->foreignIdFor(User::class);
             $table->string('code')->unique();
             $table->string('name')->nullable();
             $table->text('description')->nullable();

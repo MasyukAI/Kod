@@ -15,9 +15,9 @@ return new class extends Migration
     {
         Schema::create('qr_codes', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->constrained();
+            $table->foreignIdFor(User::class);
             $table->foreignIdFor(Code::class)->nullable();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->string('type')->nullable();
             $table->text('value')->nullable();
@@ -48,7 +48,6 @@ return new class extends Migration
             $table->string('phone_number')->nullable();
             $table->string('sms')->nullable();
             $table->string('wifi')->nullable();
-            $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });
