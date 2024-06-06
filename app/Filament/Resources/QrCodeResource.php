@@ -37,7 +37,7 @@ class QrCodeResource extends Resource
                 Forms\Components\Placeholder::make('generate_qr')
                     ->label('')
                     ->live()
-                    ->content(fn (Livewire $livewire, Model $record) => static::generate_qr($livewire, $record)),
+                    ->content(fn (Livewire $livewire, ?Model $record) => static::generate_qr($livewire, $record)),
                 Section::make()
                     ->id('main-card')
                     ->columns([
@@ -230,7 +230,7 @@ class QrCodeResource extends Resource
             }
         }
 
-        return $gen->size(200)->generate(config('app.url').'/'.$record->code?->code);
+        return $gen->size(200)->generate(config('app.url').'/'.$record?->code?->code);
     }
 
     public static function table(Table $table): Table
