@@ -170,7 +170,7 @@ class QrCodeResource extends Resource
                                     }
                                 }),
 
-                            Select::make('eye_style')
+                            Select::make('eye')
                                 ->live()
                                 ->options([
                                     'square' => __('Square'),
@@ -212,7 +212,7 @@ class QrCodeResource extends Resource
         $gen = new \SimpleSoftwareIO\QrCode\Generator;
 
         $attr = collect($component->data)->only([
-            'color', 'backgroundColor', 'gradient', 'eye', 'eye_color', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
+            'style', 'color', 'backgroundColor', 'gradient', 'eye', 'eye_color', 'margin', 'error_correction', 'encoding', 'merge', 'merge_string',
         ])->reject(function ($value) {
             return $value === null;
         });
@@ -238,7 +238,7 @@ class QrCodeResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('code_id'),
-                TextColumn::make('data'),
+                TextColumn::make('code.code'),
 
             ])
             ->filters([

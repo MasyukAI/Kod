@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('format')->default('svg');
             $table->unsignedSmallInteger('size')->nullable();
             $table->string('color')->nullable();
-            $table->string('background_color')->nullable();
+            $table->string('backgroundColor')->nullable();
             $table->string('is_gradient')->nullable();
             $table->string('gradientFrom')->nullable();
             $table->string('gradientTo')->nullable();
@@ -36,7 +36,7 @@ return new class extends Migration
             $table->string('style')->nullable();
             $table->string('eye')->nullable();
             $table->unsignedSmallInteger('margin')->nullable();
-            $table->string('error_correction')->nullable();
+            $table->string('errorCorrection')->nullable();
             $table->string('encoding')->nullable();
             $table->string('merge')->nullable();
             $table->string('merge_filepath')->nullable();
