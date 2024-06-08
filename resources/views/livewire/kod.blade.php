@@ -10,7 +10,16 @@
     "
 >
     <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
-        <div class="ml-3 mr-5 justify-self-end">
+        <div
+            class="ml-3 mr-5 justify-self-end"
+            x-cloak
+            x-transition:enter="transition duration-300 ease-out"
+            x-transition:enter-start="scale-90 opacity-0"
+            x-transition:enter-end="scale-100 opacity-100"
+            x-transition:leave="transition duration-300 ease-in"
+            x-transition:leave-start="scale-100 opacity-100"
+            x-transition:leave-end="scale-90 opacity-50"
+        >
             @if ($this->validCode)
                 <img
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
@@ -32,7 +41,16 @@
             @endif
         </div>
         @include('input.code')
-        <div class="ml-5 mr-3 justify-self-start">
+        <div
+            class="ml-5 mr-3 justify-self-start"
+            x-cloak
+            x-transition:enter="transition duration-300 ease-out"
+            x-transition:enter-start="scale-90 opacity-0"
+            x-transition:enter-end="scale-100 opacity-100"
+            x-transition:leave="transition duration-300 ease-in"
+            x-transition:leave-start="scale-100 opacity-100"
+            x-transition:leave-end="scale-90 opacity-50"
+        >
             @if ($this->validCode)
                 <img
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"

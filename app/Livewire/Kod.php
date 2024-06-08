@@ -181,7 +181,7 @@ class Kod extends Component
 
     public function getDisplayMessage(): void
     {
-        if ($this->code?->action()?->type == 'message' && $this->code?->is_active && ! $this->code?->is_secure) {
+        if ($this->code?->action()?->type === 'message' && $this->code?->is_active && ! $this->code?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }

@@ -24,8 +24,8 @@ class UserPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         return $panel
-            ->id('app')
-            ->domain('app.kod.test')
+            ->id('account')
+            ->domain(config('filament.user_domain'))
             ->brandLogo(asset('images/logo-white.svg'))
             ->darkModeBrandLogo(asset('images/logo-dark.svg'))
             ->login()
