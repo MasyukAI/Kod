@@ -18,7 +18,7 @@ class Kod extends Component
 
     public bool $actionHint = false;
 
-    public ?string $urlName;
+    public ?string $hostName;
 
     public string $inputType = 'code';
 
@@ -35,8 +35,8 @@ class Kod extends Component
         if (! empty($inputCode)) {
             $this->inputCode = $this->sanitize($inputCode);
             $this->validate();
-            $this->queryCode();
-            $this->handleCode();
+            $this->query();
+            $this->handle();
         }
     }
 
@@ -45,19 +45,19 @@ class Kod extends Component
         return str_replace(' ', '', $inputCode);
     }
 
-    protected function queryCode(): void
+    protected function query(): void
     {
         $this->code = Code::withoutGlobalScopes()->where('code', $this->inputCode)->first();
 
         if ($this->code) {
-            if ($this->code->action()?->type === 'url' && $this->code->is_secure === null && ($this->code->is_active)) {
-                $this->urlName = Parser::urlToName($this->code->action()->value);
+            if ($this->code->action()?->type === 'url' && $this->code->is_secure === null && $this->code->is_active) {
+                $this->hostName = Parser::urlToHost($this->code->action()->value);
                 $this->dispatch('prefetch', $this->code->action()->value);
             }
         }
     }
 
-    public function handleCode(): void
+    public function handle(): void
     {
         if ($this->code) {
             if ($this->code->is_active) {
@@ -118,7 +118,7 @@ class Kod extends Component
             $this->updatedInputCode();
         }
 
-        $this->handleCode();
+        $this->handle();
     }
 
     public function updatedInputCode(): void
@@ -129,7 +129,7 @@ class Kod extends Component
 
         if (! empty($this->inputCode)) {
             $this->validate();
-            $this->queryCode();
+            $this->query();
             $this->setHint();
         }
     }

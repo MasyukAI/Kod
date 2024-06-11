@@ -18,4 +18,5 @@ use Illuminate\Support\Facades\Route;
 //
 //Route::get('@{inputCode}', Mention::class);
 
+// This is the main route to handle codes
 Route::get('{inputCode?}', Kod::class);

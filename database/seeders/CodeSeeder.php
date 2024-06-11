@@ -59,6 +59,20 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
+                'value' => 'https://'.config('filament.user_domain').'/login',
+            ])
+            ->create([
+                'user_id' => 1,
+                'code' => 'user',
+                'name' => 'Account',
+                'passcode' => null,
+                'is_active' => true,
+                'is_secure' => null,
+            ]);
+
+        Code::factory()
+            ->hasActions(1, [
+                'type' => 'url',
                 'value' => 'https://www.tiktok.com',
             ])
             ->create([

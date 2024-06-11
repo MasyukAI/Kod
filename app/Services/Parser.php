@@ -4,7 +4,7 @@ namespace App\Services;
 
 class Parser
 {
-    public static function urlToName($value): string
+    public static function urlToHost($value): string
     {
         return match (parse_url($value)['host']) {
             'www.google.com', 'google.com' => 'Google',

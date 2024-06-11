@@ -113,7 +113,7 @@
         x-transition:leave-end="scale-90 opacity-50"
     >
         @if ($code?->action()?->type === 'url')
-            Go to {{ $urlName }}
+            Go to {{ $hostName }}
         @elseif ($code?->action()?->type === 'message')
             Display a message
         @endif
