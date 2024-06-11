@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
 
 class ActionsRelationManager extends RelationManager
@@ -34,6 +35,7 @@ class ActionsRelationManager extends RelationManager
                     ->visible(fn (Get $get) => $get('type') === 'message'),
                 Forms\Components\TextInput::make('value')
                     ->required()
+                    ->prefix('https://')
                     ->visible(fn (Get $get) => $get('type') === 'url'),
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')
@@ -88,7 +90,14 @@ class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Add New Action'),
+                    ->label('Add New Action')
+                    ->mutateFormDataUsing(function (array $data): array {
+                        if ($data['type'] === 'url') {
+                            $data['value'] = Str::start($data['value'], 'https://');
+                        }
+
+                        return $data;
+                    }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
@@ -106,5 +115,12 @@ class ActionsRelationManager extends RelationManager
             ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]));
+    }
+
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        dd($data);
+
+        return $data;
     }
 }

@@ -58,7 +58,8 @@ class CodeResource extends Resource
                     ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
                 TextColumn::make('value')
                     ->searchable(isIndividual: true, isGlobal: false)
-                    ->wrap(),
+                    ->wrap()
+                    ->html(),
                 IconColumn::make('is_active')
                     ->label('Active')
                     ->sortable()
