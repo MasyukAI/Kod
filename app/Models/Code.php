@@ -4,8 +4,8 @@ namespace App\Models;
 
 use Closure;
 use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Get;
@@ -45,12 +45,13 @@ class Code extends Model implements Auditable
                     RichEditor::make('description')
                         ->columns(1)
                         ->columnStart(1),
-                    Select::make('is_secure')
+                    Radio::make('is_secure')
                         ->columns(1)
                         ->columnStart(1)
                         ->label('Security')
+                        ->inline()
                         ->options([
-                            null => 'None',
+                            0 => 'None',
                             'passcode' => 'Passcode',
                             'password' => 'Password',
                         ])

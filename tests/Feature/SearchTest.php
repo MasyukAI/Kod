@@ -11,7 +11,7 @@ it('will Go to intended url when code is valid, active & no passcode', function 
         ->create([
             'code' => 'ig',
             'passcode' => null,
-            'is_secure' => null,
+            'is_secure' => 0,
             'is_active' => true,
         ]);
 

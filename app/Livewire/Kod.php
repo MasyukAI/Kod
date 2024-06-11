@@ -50,7 +50,7 @@ class Kod extends Component
         $this->code = Code::withoutGlobalScopes()->where('code', $this->inputCode)->first();
 
         if ($this->code) {
-            if ($this->code->action()?->type === 'url' && $this->code->is_secure === null && $this->code->is_active) {
+            if ($this->code->action()?->type === 'url' && ! $this->code->is_secure && $this->code->is_active) {
                 $this->hostName = Parser::urlToHost($this->code->action()->value);
                 $this->dispatch('prefetch', $this->code->action()->value);
             }
@@ -61,7 +61,7 @@ class Kod extends Component
     {
         if ($this->code) {
             if ($this->code->is_active) {
-                if (! empty($this->code->is_secure)) {
+                if ($this->code->is_secure) {
                     $this->inputType = $this->code->is_secure;
 
                     return;
@@ -148,7 +148,7 @@ class Kod extends Component
     #[Computed()]
     public function validCode(): bool
     {
-        return $this->code !== null && $this->inputCode !== '' && empty($this->code->is_secure) && $this->code->is_active;
+        return $this->code !== null && $this->inputCode !== '' && ! $this->code?->is_secure && $this->code?->is_active;
     }
 
     public function handlePasscode($passcode): void

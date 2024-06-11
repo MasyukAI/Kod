@@ -26,7 +26,7 @@ it('can redirect if code is valid with active status & no passcode & type url', 
         ->create([
             'code' => 'ig',
             'passcode' => null,
-            'is_secure' => null,
+            'is_secure' => 0,
             'is_active' => true,
         ]);
 
@@ -42,7 +42,7 @@ it('will display the code is not active if it is and no passcode & type url', fu
         ->create([
             'code' => 'fb',
             'passcode' => null,
-            'is_secure' => null,
+            'is_secure' => 0,
             'is_active' => false,
         ]);
 
@@ -73,7 +73,7 @@ it('will show message if code is valid & active & no passcode & type message', f
         ->hasActions(1, ['type' => 'message', 'value' => 'i love you'])
         ->create([
             'code' => 'honey',
-            'is_secure' => null,
+            'is_secure' => 0,
             'is_active' => true,
         ]);
 

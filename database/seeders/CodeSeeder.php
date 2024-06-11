@@ -39,7 +39,7 @@ class CodeSeeder extends Seeder
                 'name' => 'Facebook',
                 'passcode' => null,
                 'is_active' => false,
-                'is_secure' => null,
+                'is_secure' => 0,
             ]);
 
         Code::factory()
@@ -53,7 +53,7 @@ class CodeSeeder extends Seeder
                 'name' => 'Instagram',
                 'passcode' => null,
                 'is_active' => true,
-                'is_secure' => null,
+                'is_secure' => 0,
             ]);
 
         Code::factory()
@@ -67,7 +67,7 @@ class CodeSeeder extends Seeder
                 'name' => 'Account',
                 'passcode' => null,
                 'is_active' => true,
-                'is_secure' => null,
+                'is_secure' => 0,
             ]);
 
         Code::factory()
@@ -111,7 +111,7 @@ class CodeSeeder extends Seeder
                 'name' => 'Login Admin',
                 'passcode' => null,
                 'is_active' => true,
-                'is_secure' => null,
+                'is_secure' => 0,
             ]);
 
         Code::factory()
@@ -125,7 +125,7 @@ class CodeSeeder extends Seeder
                 'name' => 'Grab App',
                 'passcode' => null,
                 'is_active' => true,
-                'is_secure' => null,
+                'is_secure' => 0,
             ]);
 
         Code::factory()
@@ -193,7 +193,7 @@ class CodeSeeder extends Seeder
                 'passcode' => null,
                 'password' => null,
                 'is_active' => true,
-                'is_secure' => null,
+                'is_secure' => 0,
             ]);
 
         Code::factory()

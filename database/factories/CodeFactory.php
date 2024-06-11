@@ -22,7 +22,7 @@ class CodeFactory extends Factory
             'name' => fake()->name(),
             'description' => fake()->sentence(),
             'is_active' => fake()->boolean(),
-            'is_secure' => null,
+            'is_secure' => 0,
             'passcode' => null,
             'password' => null,
             'status' => fake()->randomElement(['active', 'reviewing', 'banned']),

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(false);
-            $table->string('is_secure')->nullable();
+            $table->string('is_secure')->default(0);
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
             $table->string('status')->nullable();
