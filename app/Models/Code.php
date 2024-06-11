@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CodeType;
 use Closure;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Radio;
@@ -10,6 +11,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Hash;
+use Livewire\Component;
 use OwenIt\Auditing\Contracts\Auditable;
 
 class Code extends Model implements Auditable
@@ -30,7 +34,7 @@ class Code extends Model implements Auditable
         'password',
     ];
 
-    public static function getForm(): array
+    public static function getFormSchema(): array
     {
         return [
             Grid::make()
@@ -96,6 +100,65 @@ class Code extends Model implements Auditable
                     },
                 ])
                 ->visibleOn(['view', 'edit']),
+        ];
+    }
+
+    public static function getTableColumns(): array
+    {
+        return [
+            TextColumn::make('code')
+                ->sortable()
+                ->searchable(isIndividual: true, isGlobal: false),
+            TextColumn::make('user.name')
+                ->sortable()
+                ->searchable(isIndividual: true, isGlobal: false)
+                ->toggleable(isToggledHiddenByDefault: true)
+                ->visible(fn (Component $livewire): bool => $livewire->getName() == 'app.filament.resources.code-resource.pages.list-codes'),
+            TextColumn::make('name')
+                ->sortable()
+                ->searchable(isIndividual: true, isGlobal: false)
+                ->toggleable(isToggledHiddenByDefault: true),
+            TextColumn::make('description')
+                ->searchable(isIndividual: true, isGlobal: false)
+                ->toggleable(isToggledHiddenByDefault: true),
+            TextColumn::make('type')
+                ->sortable()
+                ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
+            TextColumn::make('value')
+                ->searchable(isIndividual: true, isGlobal: false)
+                ->wrap()
+                ->html(),
+            ToggleColumn::make('is_active')
+                ->label('Active')
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true)
+                ->disabled(function (Model $record) {
+                    $action = Action::where('code_id', $record->id)
+                        ->where('is_active', true)
+                        ->first();
+
+                    return empty($action);
+                }),
+            TextColumn::make('created_at')
+                ->sortable()
+                ->formatStateUsing(function ($state) {
+                    return $state->format(
+                        $state->year === now()->year
+                            ? 'd M, g:i A'
+                            : 'd M, Y, g:i A'
+                    );
+                })
+                ->toggleable(isToggledHiddenByDefault: true),
+            TextColumn::make('updated_at')
+                ->sortable()
+                ->formatStateUsing(function ($state) {
+                    return $state->format(
+                        $state->year === now()->year
+                            ? 'd M, g:i A'
+                            : 'd M, Y, g:i A'
+                    );
+                })
+                ->toggleable(isToggledHiddenByDefault: true),
         ];
     }
 

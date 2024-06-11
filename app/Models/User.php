@@ -15,36 +15,17 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements FilamentUser
 {
-    use HasFactory, HasPanelShield, HasRoles, Notifiable, SoftDeletes;
+    use HasFactory;
+    use HasPanelShield;
+    use HasRoles;
+    use Notifiable;
+    use SoftDeletes;
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden =
-
-
         [
-            "password",
+            'password',
             'remember_token',
         ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected
-    function
-    casts(): array
-    {
-        return
-            [
-                'email_verified_at' => 'datetime',
-                'password'          => 'hashed',
-            ];
-    }
 
     public function canAccessPanel(Panel $panel): bool
     {
@@ -59,5 +40,14 @@ class User extends Authenticatable implements FilamentUser
     public function qrCodes(): HasMany
     {
         return $this->hasMany(QrCode::class);
+    }
+
+    protected function casts(): array
+    {
+        return
+            [
+                'email_verified_at' => 'datetime',
+                'password' => 'hashed',
+            ];
     }
 }

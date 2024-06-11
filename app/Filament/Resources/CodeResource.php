@@ -9,8 +9,6 @@ use App\Models\Code;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,7 +32,7 @@ class CodeResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->schema(Code::getForm());
+            ->schema(Code::getFormSchema());
     }
 
     public static function table(Table $table): Table
@@ -46,57 +44,7 @@ class CodeResource extends Resource
                         ->where('actions.is_active', true);
                 })->select('codes.*', 'actions.type as type', 'actions.value as value');
             })
-            ->columns([
-                TextColumn::make('code')
-                    ->sortable()
-                    ->searchable(isIndividual: true, isGlobal: false),
-                TextColumn::make('user.name')
-                    ->sortable()
-                    ->searchable(isIndividual: true, isGlobal: false)
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('name')
-                    ->sortable()
-                    ->searchable(isIndividual: true, isGlobal: false)
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('description')
-                    ->searchable(isIndividual: true, isGlobal: false)
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('type')
-                    ->sortable()
-                    ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
-                TextColumn::make('value')
-                    ->searchable(isIndividual: true, isGlobal: false)
-                    ->wrap()
-                    ->html(),
-                IconColumn::make('is_active')
-                    ->label('Active')
-                    ->sortable()
-                    ->boolean()
-                    ->trueIcon('heroicon-o-check-circle')
-                    ->falseIcon('heroicon-o-x-mark')
-                    ->alignCenter()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('created_at')
-                    ->sortable()
-                    ->formatStateUsing(function ($state) {
-                        return $state->format(
-                            $state->year === now()->year
-                                ? 'd M, g:i A'
-                                : 'd M, Y, g:i A'
-                        );
-                    })
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->sortable()
-                    ->formatStateUsing(function ($state) {
-                        return $state->format(
-                            $state->year === now()->year
-                                ? 'd M, g:i A'
-                                : 'd M, Y, g:i A'
-                        );
-                    })
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
+            ->columns(Code::getTableColumns())
             ->filters([
                 SelectFilter::make('type')
                     ->options(CodeType::class)
