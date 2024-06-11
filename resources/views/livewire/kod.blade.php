@@ -120,6 +120,6 @@
     </div>
 
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
-        {{ $this->getMessage() }}
+        {!! $this->getMessage() !!}
     </x-filament::modal>
 </div>

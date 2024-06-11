@@ -57,7 +57,7 @@ class ActionsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\TextColumn::make('type')
                     ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
-                Tables\Columns\TextColumn::make('value'),
+                Tables\Columns\TextColumn::make('value')->html(),
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->label('Active')
                     ->beforeStateUpdated(function (Model $record) {

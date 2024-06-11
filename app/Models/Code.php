@@ -55,6 +55,7 @@ class Code extends Model implements Auditable
                             'passcode' => 'Passcode',
                             'password' => 'Password',
                         ])
+                        ->default(0)
                         ->live(),
                     TextInput::make('passcode')
                         ->columns(1)
