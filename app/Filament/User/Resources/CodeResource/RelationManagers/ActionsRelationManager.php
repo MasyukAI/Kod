@@ -29,7 +29,8 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\Select::make('type')
                     ->required()
                     ->live()
-                    ->options(CodeType::class),
+                    ->options(CodeType::class)
+                    ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
                     ->required()
                     ->visible(fn (Get $get) => $get('type') === 'message'),
@@ -59,7 +60,16 @@ class ActionsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\TextColumn::make('type')
                     ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
-                Tables\Columns\TextColumn::make('value')->html(),
+                Tables\Columns\TextColumn::make('value')
+                    ->formatStateUsing(function (Model $record, $state) {
+                        if ($record->type == 'url') {
+                            return Str::start($state, 'https://');
+                        } else {
+                            return $state;
+                        }
+                    })
+                    ->html()
+                    ->wrap(),
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->label('Active')
                     ->beforeStateUpdated(function (Model $record) {
@@ -90,17 +100,20 @@ class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Add New Action')
-                    ->mutateFormDataUsing(function (array $data): array {
-                        if ($data['type'] === 'url') {
-                            $data['value'] = Str::start($data['value'], 'https://');
-                        }
-
-                        return $data;
-                    }),
+                    ->label('Add New Action'),
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->after(function (Model $record, Livewire $livewire) {
+                        $action = Action::where('code_id', $record->code_id)
+                            ->where('is_active', true)
+                            ->first();
+
+                        if (empty($action)) {
+                            Code::find($record->code_id)->update(['is_active' => false]);
+                            $livewire->dispatch('deactivateCode');
+                        }
+                    }),
                 Tables\Actions\DeleteAction::make(),
                 Tables\Actions\ForceDeleteAction::make(),
                 Tables\Actions\RestoreAction::make(),
@@ -115,12 +128,5 @@ class ActionsRelationManager extends RelationManager
             ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]));
-    }
-
-    protected function mutateFormDataBeforeCreate(array $data): array
-    {
-        dd($data);
-
-        return $data;
     }
 }

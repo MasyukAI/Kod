@@ -64,6 +64,7 @@ class UserPanelProvider extends PanelProvider
             ])
             ->maxContentWidth('full')
             ->topNavigation()
+            ->unsavedChangesAlerts()
             ->spa();
     }
 

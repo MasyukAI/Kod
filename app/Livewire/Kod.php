@@ -85,7 +85,7 @@ class Kod extends Component
 
     protected function goToUrl(): void
     {
-        $this->redirect($this->code->action()->value);
+        $this->redirect('https://'.$this->code->action()->value);
     }
 
     protected function displayMessage(): void

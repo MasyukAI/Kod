@@ -60,6 +60,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->maxContentWidth('full')
             ->topNavigation()
+            ->unsavedChangesAlerts()
             ->spa();
     }
 

@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use OwenIt\Auditing\Contracts\Auditable;
 
@@ -127,11 +128,17 @@ class Code extends Model implements Auditable
             TextColumn::make('value')
                 ->searchable(isIndividual: true, isGlobal: false)
                 ->wrap()
+                ->formatStateUsing(function (Model $record, $state) {
+                    if ($record->type == 'url') {
+                        return Str::start($state, 'https://');
+                    } else {
+                        return $state;
+                    }
+                })
                 ->html(),
             ToggleColumn::make('is_active')
                 ->label('Active')
                 ->sortable()
-                ->toggleable(isToggledHiddenByDefault: true)
                 ->disabled(function (Model $record) {
                     $action = Action::where('code_id', $record->id)
                         ->where('is_active', true)

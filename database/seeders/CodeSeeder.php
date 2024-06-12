@@ -17,7 +17,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://www.x.com',
+                'value' => 'www.x.com',
             ])
             ->create([
                 'user_id' => 1,
@@ -31,7 +31,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://www.facebook.com',
+                'value' => 'www.facebook.com',
             ])
             ->create([
                 'user_id' => 1,
@@ -45,7 +45,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://www.instagram.com',
+                'value' => 'www.instagram.com',
             ])
             ->create([
                 'user_id' => 1,
@@ -59,7 +59,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://'.config('filament.user_domain').'/login',
+                'value' => config('filament.user_domain').'/login',
             ])
             ->create([
                 'user_id' => 1,
@@ -73,7 +73,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://www.tiktok.com',
+                'value' => 'www.tiktok.com',
             ])
             ->create([
                 'user_id' => 1,
@@ -88,7 +88,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'http://www.maxxima.my',
+                'value' => 'www.maxxima.my',
             ])
             ->create([
                 'user_id' => 1,
@@ -103,7 +103,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://'.config('filament.admin_domain').'/login',
+                'value' => config('filament.admin_domain').'/login',
             ])
             ->create([
                 'user_id' => 1,
@@ -117,7 +117,7 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => 'https://apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
+                'value' => 'apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
             ])
             ->create([
                 'user_id' => 1,
