@@ -21,7 +21,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'X',
+                'code' => 'x',
                 'name' => 'X',
                 'passcode' => Hash::make('111222'),
                 'is_active' => true,
@@ -35,7 +35,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'FB',
+                'code' => 'fb',
                 'name' => 'Facebook',
                 'passcode' => null,
                 'is_active' => false,
@@ -49,7 +49,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'IG',
+                'code' => 'ig',
                 'name' => 'Instagram',
                 'passcode' => null,
                 'is_active' => true,
@@ -77,7 +77,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'TT',
+                'code' => 'tt',
                 'name' => 'TikTok',
                 'passcode' => null,
                 'is_active' => true,
@@ -92,7 +92,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'MAXXIMA',
+                'code' => 'maxxima',
                 'name' => 'Maxxima',
                 'passcode' => null,
                 'is_active' => false,
@@ -107,7 +107,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'LOGIN',
+                'code' => 'login',
                 'name' => 'Login Admin',
                 'passcode' => null,
                 'is_active' => true,
@@ -121,7 +121,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'GRAB',
+                'code' => 'grab',
                 'name' => 'Grab App',
                 'passcode' => null,
                 'is_active' => true,
@@ -142,7 +142,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'HONEY',
+                'code' => 'honey',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
@@ -164,7 +164,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'AYAH',
+                'code' => 'ayah',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
@@ -187,7 +187,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'BONDA',
+                'code' => 'bonda',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => null,
@@ -210,7 +210,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'AMMAR',
+                'code' => 'ammar',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => null,
