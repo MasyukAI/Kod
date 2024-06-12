@@ -11,11 +11,6 @@ class EditCode extends EditRecord
 {
     protected static string $resource = CodeResource::class;
 
-    public function getName()
-    {
-        return 'asd';
-    }
-
     #[On('deactivateCode')]
     public function refresh(): void
     {
