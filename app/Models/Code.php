@@ -3,14 +3,12 @@
 namespace App\Models;
 
 use App\Enums\CodeType;
-use Closure;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -86,20 +84,42 @@ class Code extends Model implements Auditable
                 ]),
             Toggle::make('is_active')
                 ->label('Active')
-                ->rules([
-                    fn (Model $record, Set $set): Closure => function (string $attribute, $value, Closure $fail) use ($record, $set) {
-                        if ($value) {
-                            $action = Action::where('code_id', $record->id)
-                                ->where('is_active', true)
-                                ->first();
+                ->disabled(function (Model $record) {
+                    $action = Action::where('code_id', $record->id)
+                        ->where('is_active', true)
+                        ->first();
 
-                            if (empty($action)) {
-                                $fail('To activate this code, the associated action needs to be active as well.');
-                                $set('is_active', false);
-                            }
-                        }
-                    },
-                ])
+                    if (empty($action)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                })
+                ->hint(function (Model $record) {
+                    $action = Action::where('code_id', $record->id)
+                        ->where('is_active', true)
+                        ->first();
+
+                    if (empty($action)) {
+                        return 'Please activate the associated action.';
+                    } else {
+                        return null;
+                    }
+                })
+//                ->rules([
+//                    fn (Model $record, Set $set): Closure => function (string $attribute, $value, Closure $fail) use ($record, $set) {
+//                        if ($value) {
+//                            $action = Action::where('code_id', $record->id)
+//                                ->where('is_active', true)
+//                                ->first();
+//
+//                            if (empty($action)) {
+//                                $fail('To activate this code, the associated action needs to be active as well.');
+//                                $set('is_active', false);
+//                            }
+//                        }
+//                    },
+//                ])
                 ->visibleOn(['view', 'edit']),
         ];
     }
