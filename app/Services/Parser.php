@@ -6,7 +6,7 @@ class Parser
 {
     public static function urlToHost($value): string
     {
-        return match (parse_url($value)['host']) {
+        return match (parse_url('https://'.$value)['host']) {
             'www.google.com', 'google.com' => 'Google',
             'www.bing.com', 'bing.com' => 'Bing',
             'www.yahoo.com', 'yahoo.com' => 'Yahoo',
