@@ -110,8 +110,9 @@ class ActionsRelationManager extends RelationManager
 
                         if (empty($action)) {
                             Code::find($record->code_id)->update(['is_active' => false]);
-                            $livewire->dispatch('deactivateCode');
                         }
+
+                        $livewire->dispatch('refreshCode');
                     }),
                 Tables\Actions\DeleteAction::make(),
                 Tables\Actions\ForceDeleteAction::make(),

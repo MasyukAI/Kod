@@ -40,7 +40,8 @@ class Code extends Model implements Auditable
                 ->columns(2)
                 ->schema([
                     TextInput::make('code')
-                        ->required(),
+                        ->required()
+                        ->visibleOn('create'),
                     TextInput::make('name')
                         ->columns(1)
                         ->columnStart(1)
