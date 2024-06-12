@@ -29,13 +29,15 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\Select::make('type')
                     ->required()
                     ->live()
-                    ->options(CodeType::class),
+                    ->options(CodeType::class)
+                    ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
                     ->disableToolbarButtons(['attachFiles'])
                     ->required()
                     ->visible(fn (Get $get) => $get('type') === 'message'),
                 Forms\Components\TextInput::make('value')
                     ->required()
+                    ->prefix('https://')
                     ->visible(fn (Get $get) => $get('type') === 'url'),
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')

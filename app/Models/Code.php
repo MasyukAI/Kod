@@ -103,7 +103,7 @@ class Code extends Model implements Auditable
                         ->first();
 
                     if (empty($action)) {
-                        return 'Please activate the associated action.';
+                        return 'Please activate the associated action to activate this code.';
                     } else {
                         return null;
                     }
