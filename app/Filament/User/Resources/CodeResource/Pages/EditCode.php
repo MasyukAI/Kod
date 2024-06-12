@@ -11,7 +11,7 @@ class EditCode extends EditRecord
 {
     protected static string $resource = CodeResource::class;
 
-    #[On('deactivateCode')]
+    #[On('refreshCode')]
     public function refresh(): void
     {
         $this->refreshFormData([

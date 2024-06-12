@@ -63,7 +63,7 @@ class Code extends Model implements Auditable
                     TextInput::make('passcode')
                         ->columns(1)
                         ->columnStart(1)
-                        ->required()
+                        ->required(fn (Model $record): bool => $record->is_secure !== 'passcode')
                         ->password()
                         ->revealable()
                         ->rules('numeric|digits:6')
@@ -75,7 +75,7 @@ class Code extends Model implements Auditable
                     TextInput::make('password')
                         ->columns(1)
                         ->columnStart(1)
-                        ->required()
+                        ->required(fn (Model $record): bool => $record->is_secure !== 'password')
                         ->password()
                         ->revealable()
                         ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
@@ -106,6 +106,7 @@ class Code extends Model implements Auditable
                         return null;
                     }
                 })
+                ->hintColor('primary')
 //                ->rules([
 //                    fn (Model $record, Set $set): Closure => function (string $attribute, $value, Closure $fail) use ($record, $set) {
 //                        if ($value) {
