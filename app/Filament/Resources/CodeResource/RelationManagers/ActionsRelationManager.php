@@ -31,6 +31,7 @@ class ActionsRelationManager extends RelationManager
                     ->live()
                     ->options(CodeType::class),
                 Forms\Components\RichEditor::make('value')
+                    ->disableToolbarButtons(['attachFiles'])
                     ->required()
                     ->visible(fn (Get $get) => $get('type') === 'message'),
                 Forms\Components\TextInput::make('value')
