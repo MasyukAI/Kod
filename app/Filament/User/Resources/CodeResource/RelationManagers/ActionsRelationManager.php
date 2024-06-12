@@ -102,7 +102,19 @@ class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Add New Action'),
+                    ->label('Add New Action')
+                    ->createAnother(false)
+                    ->after(function (Model $record, Livewire $livewire) {
+                        $action = Action::where('code_id', $record->code_id)
+                            ->where('is_active', true)
+                            ->first();
+
+                        if (empty($action)) {
+                            Code::find($record->code_id)->update(['is_active' => false]);
+                        }
+
+                        $livewire->dispatch('refreshCode');
+                    }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
