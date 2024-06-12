@@ -46,7 +46,7 @@ class Parser
             'www.onlyfans.com', 'onlyfans.com' => 'OnlyFans',
             'apps.apple.com' => 'Apple App Store',
             'play.google.com' => 'Google Play Store',
-            default => parse_url($value)['host']
+            default => parse_url('https://'.$value)['host']
         };
     }
 }
