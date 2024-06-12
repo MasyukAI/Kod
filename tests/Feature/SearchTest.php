@@ -7,7 +7,7 @@ uses(RefreshDatabase::class);
 
 it('will Go to intended url when code is valid, active & no passcode', function () {
     Code::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'https://www.instagram.com'])
+        ->hasActions(1, ['type' => 'url', 'value' => 'www.instagram.com'])
         ->create([
             'code' => 'ig',
             'passcode' => null,

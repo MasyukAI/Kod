@@ -22,7 +22,7 @@ it('can load the page with invalid code', function () {
 
 it('can redirect if code is valid with active status & no passcode & type url', function () {
     Code::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'https://www.instagram.com'])
+        ->hasActions(1, ['type' => 'url', 'value' => 'www.instagram.com'])
         ->create([
             'code' => 'ig',
             'passcode' => null,
@@ -38,7 +38,7 @@ it('can redirect if code is valid with active status & no passcode & type url', 
 
 it('will display the code is not active if it is and no passcode & type url', function () {
     Code::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'https://www.facebook.com'])
+        ->hasActions(1, ['type' => 'url', 'value' => 'www.facebook.com'])
         ->create([
             'code' => 'fb',
             'passcode' => null,
@@ -54,7 +54,7 @@ it('will display the code is not active if it is and no passcode & type url', fu
 
 it('will display the code is not active if it is with passcode & type url', function () {
     Code::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'http://www.maxxima.my'])
+        ->hasActions(1, ['type' => 'url', 'value' => 'www.maxxima.my'])
         ->create([
             'code' => 'maxxima',
             'passcode' => Hash::make('111222'),
