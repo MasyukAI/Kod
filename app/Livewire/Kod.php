@@ -47,7 +47,7 @@ class Kod extends Component
 
     protected function query(): void
     {
-        $this->code = Code::withoutGlobalScopes()->where('code', $this->inputCode)->first();
+        $this->code = Code::withoutGlobalScopes(['user'])->where('code', $this->inputCode)->first();
 
         if ($this->code) {
             if ($this->code->action()?->type === 'url' && ! $this->code->is_secure && $this->code->is_active) {
