@@ -47,7 +47,7 @@ class Code extends Model implements Auditable
                         ->columnStart(1)
                         ->required(),
                     RichEditor::make('description')
-                        ->disableToolbarButtons(['attachFiles'])
+                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
                         ->columns(1)
                         ->columnStart(1),
                     Radio::make('is_secure')

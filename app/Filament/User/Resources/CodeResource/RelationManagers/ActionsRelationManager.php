@@ -41,8 +41,8 @@ class ActionsRelationManager extends RelationManager
                     ->visible(fn (Get $get) => $get('type') === 'url'),
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')
-                    ->before(function (Livewire $livewire, $state) {
-                        $action = Action::where('code_id', $livewire->ownerRecord->id)
+                    ->before(function ($state) {
+                        $action = Action::where('code_id', $this->ownerRecord->id)
                             ->where('is_active', true)
                             ->first();
 
@@ -57,7 +57,6 @@ class ActionsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->recordTitleAttribute('type')
             ->columns([
                 Tables\Columns\TextColumn::make('type')
                     ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
@@ -118,6 +117,7 @@ class ActionsRelationManager extends RelationManager
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
+                    ->modalHeading(fn (Model $record) => 'Edit '.CodeType::fromValue($record->type)->getLabel())
                     ->after(function (Model $record, Livewire $livewire) {
                         $action = Action::where('code_id', $record->code_id)
                             ->where('is_active', true)
