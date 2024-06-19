@@ -116,7 +116,9 @@ class CodeResource extends Resource
                                 return empty($action);
                             }),
                         Tables\Columns\ViewColumn::make('edit')
-                            ->view('tables.columns.edit-row'),
+                            ->view('tables.columns.edit-row')
+                            ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'
+                                .$record->id.'/edit'),
                     ]),
                 ]),
 

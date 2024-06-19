@@ -87,5 +87,5 @@ return [
 
     'admin_domain' => env('ADMIN_DOMAIN'),
 
-    'user_domain' => env('USER_DOMAIN'),
+    'account_domain' => env('ACCOUNT_DOMAIN'),
 ];
