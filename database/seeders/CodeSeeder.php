@@ -107,7 +107,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'login',
+                'code' => 'admin',
                 'name' => 'Login Admin',
                 'passcode' => null,
                 'is_active' => true,

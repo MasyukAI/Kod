@@ -62,42 +62,39 @@ class CodeResource extends Resource
                             ->copyableState(fn ($state) => '< '.$state.' >')
                             ->copyable()
                             ->copyMessage('KOD copied')
-                            ->searchable(isIndividual: true, isGlobal: false)
+                            ->searchable()
                             ->icon('heroicon-s-check-badge')
                             ->iconPosition(IconPosition::After)
                             ->iconColor('primary')
                             ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
-                        //            TextColumn::make('user.name')
-                        //                ->sortable()
-                        //                ->searchable(isIndividual: true, isGlobal: false)
-                        //                ->toggleable(isToggledHiddenByDefault: true)
-                        //                ->visible(fn (Component $livewire): bool => $livewire->getName() == 'app.filament.resources.code-resource.pages.list-codes'),
-                        //            TextColumn::make('name')
-                        //                ->sortable()
-                        //                ->searchable(isIndividual: true, isGlobal: false)
-                        //                ->toggleable(isToggledHiddenByDefault: true),
-                        //            TextColumn::make('description')
-                        //                ->searchable(isIndividual: true, isGlobal: false)
-                        //                ->toggleable(isToggledHiddenByDefault: true),
-                        TextColumn::make('kodUrl')
-                            ->tooltip("Click to copy this KOD's shortlink")
-                            ->color('primary')
+                        TextColumn::make('name')
+                            ->sortable()
+                            ->searchable()
+                            ->toggleable(isToggledHiddenByDefault: true),
+                        //                        TextColumn::make('description')
+                        //                            ->searchable(isIndividual: true, isGlobal: false)
+                        //                            ->toggleable(isToggledHiddenByDefault: true),
+                        TextColumn::make('link')
+                            ->tooltip("Click to copy this KOD's link")
+//                            ->prefix('Link : ')
                             ->weight(FontWeight::SemiBold)
                             ->copyable()
-                            ->copyMessage("KOD's shortlink copied")
-                            ->copyableState(fn ($state) => 'https://'.$state),
+                            ->copyMessage("KOD's link copied")
+                            ->copyableState(fn ($state) => 'https://'.$state)
+                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="text-primary-400">'.$state.'</span>')),
                         TextColumn::make('type')
+                            ->prefix('Type : ')
                             ->sortable()
                             ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
                         TextColumn::make('value')
-                            ->searchable(isIndividual: true, isGlobal: false)
-                            ->formatStateUsing(function (Model $record, $state) {
-                                if ($record->type == 'url') {
-                                    return Str::start($state, 'https://');
-                                } else {
-                                    return $state;
-                                }
-                            })
+                            ->searchable()
+//                            ->formatStateUsing(function (Model $record, $state) {
+//                                if ($record->type == 'url') {
+//                                    return Str::start($state, 'https://');
+//                                } else {
+//                                    return $state;
+//                                }
+//                            })
                             ->url(function (Model $record, $state) {
                                 if ($record->type == 'url') {
                                     return Str::start($state, 'https://');
@@ -110,10 +107,10 @@ class CodeResource extends Resource
                             ->html(),
                         ViewColumn::make('analytic')
                             ->view('tables.columns.analytic'),
+
                     ]),
 
                     Stack::make([
-
                         ToggleSizeable::make('is_active')
                             ->label('Active')
                             ->sortable()
@@ -129,7 +126,8 @@ class CodeResource extends Resource
                             ->view('tables.columns.edit-row')
                             ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
                     ])->alignment(Alignment::End)->space(3),
-                ]),
+
+                ])->from('md'),
 
             ])
             ->contentGrid([

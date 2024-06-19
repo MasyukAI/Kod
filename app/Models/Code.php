@@ -150,7 +150,7 @@ class Code extends Model implements Auditable
         return $this->hasMany(Action::class);
     }
 
-    protected function kodUrl(): Attribute
+    protected function link(): Attribute
     {
         return Attribute::make(
             get: fn (mixed $value, array $attributes) => 'kod.my/'.$attributes['code'],
