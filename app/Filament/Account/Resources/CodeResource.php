@@ -17,6 +17,7 @@ use Filament\Tables;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -105,9 +106,12 @@ class CodeResource extends Resource
                                 }
                             })
                             ->openUrlInNewTab()
-                            ->lineClamp(1)
+                            ->lineClamp(2)
                             ->html(),
+                        ViewColumn::make('analytic')
+                            ->view('tables.columns.analytic'),
                     ]),
+
                     Stack::make([
 
                         ToggleSizeable::make('is_active')
@@ -120,7 +124,7 @@ class CodeResource extends Resource
 
                                 return empty($action);
                             })->grow(false),
-                        Tables\Columns\ViewColumn::make('edit')
+                        ViewColumn::make('edit')
                             ->grow(false)
                             ->view('tables.columns.edit-row')
                             ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
