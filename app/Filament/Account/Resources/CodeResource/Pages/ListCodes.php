@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\User\Resources\CodeResource\Pages;
+namespace App\Filament\Account\Resources\CodeResource\Pages;
 
-use App\Filament\User\Resources\CodeResource;
+use App\Filament\Account\Resources\CodeResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 

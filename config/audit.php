@@ -17,10 +17,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | User Morph prefix & Guards
+    | Account Morph prefix & Guards
     |--------------------------------------------------------------------------
     |
-    | Define the morph prefix and authentication guards for the User resolver.
+    | Define the morph prefix and authentication guards for the Account resolver.
     |
     */
 
@@ -38,7 +38,7 @@ return [
     | Audit Resolvers
     |--------------------------------------------------------------------------
     |
-    | Define the IP Address, User Agent and URL resolver implementations.
+    | Define the IP Address, Account Agent and URL resolver implementations.
     |
     */
     'resolvers' => [

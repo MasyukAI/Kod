@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\User\Resources\CodeResource\RelationManagers;
+namespace App\Filament\Account\Resources\CodeResource\RelationManagers;
 
 use App\Enums\CodeType;
 use App\Models\Action;

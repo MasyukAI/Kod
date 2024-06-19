@@ -5,14 +5,24 @@ namespace App\Filament\Resources;
 use App\Enums\CodeType;
 use App\Filament\Resources\CodeResource\Pages;
 use App\Filament\Resources\CodeResource\RelationManagers\ActionsRelationManager;
+use App\Models\Action;
 use App\Models\Code;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\FontWeight;
+use Filament\Support\Enums\IconPosition;
 use Filament\Tables;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
@@ -44,7 +54,84 @@ class CodeResource extends Resource
                         ->where('actions.is_active', true);
                 })->select('codes.*', 'actions.type as type', 'actions.value as value');
             })
-            ->columns(Code::getTableColumns())
+            ->columns([
+                Split::make([
+                    Stack::make([
+                        TextColumn::make('code')
+                            ->sortable()
+                            ->searchable(isIndividual: true, isGlobal: false)
+                            ->icon('heroicon-s-check-badge')
+                            ->iconPosition(IconPosition::After)
+                            ->iconColor('kod')
+                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
+                        //            TextColumn::make('user.name')
+                        //                ->sortable()
+                        //                ->searchable(isIndividual: true, isGlobal: false)
+                        //                ->toggleable(isToggledHiddenByDefault: true)
+                        //                ->visible(fn (Component $livewire): bool => $livewire->getName() == 'app.filament.resources.code-resource.pages.list-codes'),
+                        //            TextColumn::make('name')
+                        //                ->sortable()
+                        //                ->searchable(isIndividual: true, isGlobal: false)
+                        //                ->toggleable(isToggledHiddenByDefault: true),
+                        //            TextColumn::make('description')
+                        //                ->searchable(isIndividual: true, isGlobal: false)
+                        //                ->toggleable(isToggledHiddenByDefault: true),
+                        TextColumn::make('kodUrl')
+                            ->color('kod')
+                            ->weight(FontWeight::SemiBold),
+                        TextColumn::make('type')
+                            ->sortable()
+                            ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
+                        TextColumn::make('value')
+                            ->searchable(isIndividual: true, isGlobal: false)
+                            ->wrap()
+                            ->formatStateUsing(function (Model $record, $state) {
+                                if ($record->type == 'url') {
+                                    return Str::start($state, 'https://');
+                                } else {
+                                    return $state;
+                                }
+                            })
+                            ->html(),
+                    ]),
+
+                    Stack::make([
+
+                        ToggleColumn::make('is_active')
+                            ->label('Active')
+                            ->sortable()
+                            ->disabled(function (Model $record) {
+                                $action = Action::where('code_id', $record->id)
+                                    ->where('is_active', true)
+                                    ->first();
+
+                                return empty($action);
+                            }),
+
+                    ]),
+                ]),
+
+                TextColumn::make('created_at')
+                    ->sortable()
+                    ->formatStateUsing(function ($state) {
+                        return $state->format(
+                            $state->year === now()->year
+                                ? 'd M, g:i A'
+                                : 'd M, Y, g:i A'
+                        );
+                    })
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')
+                    ->sortable()
+                    ->formatStateUsing(function ($state) {
+                        return $state->format(
+                            $state->year === now()->year
+                                ? 'd M, g:i A'
+                                : 'd M, Y, g:i A'
+                        );
+                    })
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
             ->filters([
                 SelectFilter::make('type')
                     ->options(CodeType::class)

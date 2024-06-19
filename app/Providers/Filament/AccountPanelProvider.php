@@ -18,7 +18,7 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
-class UserPanelProvider extends PanelProvider
+class AccountPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
@@ -32,12 +32,12 @@ class UserPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Purple,
             ])
-            ->discoverResources(in: app_path('Filament/User/Resources'), for: 'App\\Filament\\User\\Resources')
-            ->discoverPages(in: app_path('Filament/User/Pages'), for: 'App\\Filament\\User\\Pages')
+            ->discoverResources(in: app_path('Filament/Account/Resources'), for: 'App\\Filament\\Account\\Resources')
+            ->discoverPages(in: app_path('Filament/Account/Pages'), for: 'App\\Filament\\Account\\Pages')
             ->pages([
                 Pages\Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/User/Widgets'), for: 'App\\Filament\\User\\Widgets')
+            ->discoverWidgets(in: app_path('Filament/Account/Widgets'), for: 'App\\Filament\\Account\\Widgets')
             ->widgets([
 
             ])
@@ -61,14 +61,7 @@ class UserPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->topNavigation()
             ->unsavedChangesAlerts()
+            ->viteTheme('resources/css/filament/account/theme.css')
             ->spa();
     }
-
-    //    public function register(): void
-    //    {
-    //        parent::register();
-    //        FilamentView::registerRenderHook('panels::body.end',
-    //            fn (): string => Blade::render("@vite('resources/js/app.js')"));
-    //
-    //    }
 }

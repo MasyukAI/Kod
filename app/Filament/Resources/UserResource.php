@@ -150,7 +150,7 @@ class UserResource extends Resource
                             ->colors(['success'])
                             ->listWithLineBreaks(),
                         TextEntry::make('system')
-                            ->formatStateUsing(fn ($state): string => ($state === 'MY') ? 'Malaysia' : 'Super User'),
+                            ->formatStateUsing(fn ($state): string => ($state === 'MY') ? 'Malaysia' : 'Super Account'),
                     ]),
                 ])->from('md'),
             ]);
