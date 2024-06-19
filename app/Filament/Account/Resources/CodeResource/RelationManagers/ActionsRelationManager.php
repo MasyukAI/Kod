@@ -60,13 +60,6 @@ class ActionsRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('type')
                     ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
                 Tables\Columns\TextColumn::make('value')
-//                    ->formatStateUsing(function (Model $record, $state) {
-//                        if ($record->type == 'url') {
-//                            return Str::start($state, 'https://');
-//                        } else {
-//                            return $state;
-//                        }
-//                    })
                     ->html()
                     ->lineClamp(2)
                     ->wrap(),
