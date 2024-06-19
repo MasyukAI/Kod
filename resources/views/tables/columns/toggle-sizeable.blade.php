@@ -113,14 +113,14 @@
                     }}'
             "
             @class([
-                "relative inline-flex h-12 w-24 shrink-0 cursor-pointer rounded-full border-2 border-transparent outline-none transition-colors duration-200 ease-in-out",
+                "relative inline-flex h-10 w-20 shrink-0 cursor-pointer rounded-full border-2 border-transparent outline-none transition-colors duration-200 ease-in-out",
                 "pointer-events-none opacity-70" => $isDisabled,
             ])
         >
             <span
-                class="pointer-events-none relative inline-block h-11 w-11 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
+                class="pointer-events-none relative inline-block h-9 w-9 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
                 x-bind:class="{
-                    'translate-x-12 rtl:-translate-x-12': state,
+                    'translate-x-10 rtl:-translate-x-10': state,
                     'translate-x-0': ! state,
                 }"
             >
