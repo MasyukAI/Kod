@@ -59,11 +59,11 @@ class CodeSeeder extends Seeder
         Code::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => config('filament.user_domain').'/login',
+                'value' => config('filament.account_domain').'/login',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'user',
+                'code' => 'account',
                 'name' => 'Account',
                 'passcode' => null,
                 'is_active' => true,

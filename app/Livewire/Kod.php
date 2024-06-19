@@ -52,7 +52,7 @@ class Kod extends Component
         if ($this->code) {
             if ($this->code->action()?->type === 'url' && ! $this->code->is_secure && $this->code->is_active) {
                 $this->hostName = Parser::urlToHost($this->code->action()->value);
-                $this->dispatch('prefetch', $this->code->action()->value);
+                $this->dispatch('prefetch', 'https://'.$this->code->action()->value);
             }
         }
     }
