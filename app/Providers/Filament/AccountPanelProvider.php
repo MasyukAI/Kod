@@ -24,7 +24,7 @@ class AccountPanelProvider extends PanelProvider
     {
         return $panel
             ->id('account')
-            ->domain(config('filament.account_domain'))
+            ->domain(config('filament.user_domain'))
             ->brandLogo(asset('images/logo.svg'))
             ->darkModeBrandLogo(asset('images/dark_mode_logo.svg'))
             ->favicon(asset('images/favicon.ico'))
