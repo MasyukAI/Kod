@@ -10,6 +10,7 @@ use App\Models\Code;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconPosition;
 use Filament\Tables;
@@ -53,6 +54,9 @@ class CodeResource extends Resource
                 Split::make([
                     Stack::make([
                         TextColumn::make('code')
+                            ->tooltip('Click to copy this KOD')
+                            ->size(TextColumn\TextColumnSize::Large)
+                            ->weight(FontWeight::Black)
                             ->sortable()
                             ->copyableState(fn ($state) => '< '.$state.' >')
                             ->copyable()
@@ -60,8 +64,8 @@ class CodeResource extends Resource
                             ->searchable(isIndividual: true, isGlobal: false)
                             ->icon('heroicon-s-check-badge')
                             ->iconPosition(IconPosition::After)
-                            ->iconColor('kod')
-                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: large;">&lt; '.$state.' &gt;</strong>')),
+                            ->iconColor('primary')
+                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
                         //            TextColumn::make('user.name')
                         //                ->sortable()
                         //                ->searchable(isIndividual: true, isGlobal: false)
@@ -75,17 +79,17 @@ class CodeResource extends Resource
                         //                ->searchable(isIndividual: true, isGlobal: false)
                         //                ->toggleable(isToggledHiddenByDefault: true),
                         TextColumn::make('kodUrl')
-                            ->color('kod')
+                            ->tooltip("Click to copy this KOD's shortlink")
+                            ->color('primary')
                             ->weight(FontWeight::SemiBold)
                             ->copyable()
-                            ->copyMessage('KOD shortlink copied')
+                            ->copyMessage("KOD's shortlink copied")
                             ->copyableState(fn ($state) => 'https://'.$state),
                         TextColumn::make('type')
                             ->sortable()
                             ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
                         TextColumn::make('value')
                             ->searchable(isIndividual: true, isGlobal: false)
-                            ->wrap()
                             ->formatStateUsing(function (Model $record, $state) {
                                 if ($record->type == 'url') {
                                     return Str::start($state, 'https://');
@@ -101,6 +105,7 @@ class CodeResource extends Resource
                                 }
                             })
                             ->openUrlInNewTab()
+                            ->lineClamp(1)
                             ->html(),
                     ]),
                     Stack::make([
@@ -114,12 +119,18 @@ class CodeResource extends Resource
                                     ->first();
 
                                 return empty($action);
-                            }),
+                            })->grow(false),
                         Tables\Columns\ViewColumn::make('edit')
-                            ->view('tables.columns.edit-row'),
-                    ]),
+                            ->grow(false)
+                            ->view('tables.columns.edit-row')
+                            ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
+                    ])->alignment(Alignment::End)->space(3),
                 ]),
 
+            ])
+            ->contentGrid([
+                'xl' => 2,
+                '2xl' => 3,
             ])
             ->filters([
                 SelectFilter::make('type')
@@ -140,7 +151,8 @@ class CodeResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->extremePaginationLinks();
     }
 
     public static function getRelations(): array

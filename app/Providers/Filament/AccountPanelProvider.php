@@ -60,7 +60,7 @@ class AccountPanelProvider extends PanelProvider
             ])
             ->maxContentWidth('full')
             ->topNavigation()
-            ->unsavedChangesAlerts()
+            ->breadcrumbs(false)
             ->viteTheme('resources/css/filament/account/theme.css')
             ->spa();
     }
