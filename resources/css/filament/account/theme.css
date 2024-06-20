@@ -3,12 +3,16 @@
 @config 'tailwind.config.js';
 
 .codes-grid {
-    padding: 20px 10px;
+    padding: 20px 10px 0px 10px;
 }
 
 .codes-grid div {
     align-items: center;
     grid-template-columns: 1fr;
+}
+
+.codes-grid-content {
+    margin-bottom: 20px;
 }
 
 .codes-grid-footer div {
@@ -37,6 +41,10 @@
 
     .codes-edit-button {
         grid-template-columns: auto auto !important;
+    }
+
+    .codes-grid-content {
+        margin-bottom: 0px;
     }
 }
 

@@ -53,81 +53,82 @@ class CodeResource extends Resource
                 Grid::make([
                     'default' => 1,
                     'md' => 2,
-                ])->extraAttributes(['class' => 'codes-grid'])->schema([
-                    Stack::make([
-                        TextColumn::make('code')
-                            ->tooltip('Click to copy this KOD')
-                            ->size(TextColumn\TextColumnSize::Large)
-                            ->weight(FontWeight::Black)
-                            ->sortable()
-                            ->copyableState(fn ($state) => '< '.$state.' >')
-                            ->copyable()
-                            ->copyMessage('KOD copied')
-                            ->searchable()
-                            ->icon('heroicon-s-check-badge')
-                            ->iconPosition(IconPosition::After)
-                            ->iconColor('primary')
-                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
-                        TextColumn::make('name')
-                            ->sortable()
-                            ->searchable()
-                            ->toggleable(isToggledHiddenByDefault: true),
-                        //                        TextColumn::make('description')
-                        //                            ->searchable(isIndividual: true, isGlobal: false)
-                        //                            ->toggleable(isToggledHiddenByDefault: true),
-                        TextColumn::make('link')
-                            ->tooltip("Click to copy this KOD's link")
-//                            ->prefix('Link : ')
-                            ->weight(FontWeight::SemiBold)
-                            ->copyable()
-                            ->copyMessage("KOD's link copied")
-                            ->copyableState(fn ($state) => 'https://'.$state)
-                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="text-primary-400">'.$state.'</span>')),
-                        TextColumn::make('type')
-                            ->prefix('Type : ')
-                            ->sortable()
-                            ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
-                        TextColumn::make('value')
-                            ->searchable()
-                            ->url(function (Model $record, $state) {
-                                if ($record->type == 'url') {
-                                    return Str::start($state, 'https://');
-                                } else {
-                                    return null;
-                                }
-                            })
-                            ->openUrlInNewTab()
-                            ->lineClamp(2)
-                            ->html(),
-                        ViewColumn::make('analytic')
-                            ->view('tables.columns.analytic'),
-
-                    ]),
-                    Grid::make([])->extraAttributes(['class' => 'codes-grid-footer'])
-                        ->schema([
-                            //                        Stack::make([
-
-                            ViewColumn::make('edit')
-//                                -rowStart(2)
-                                ->grow(false)
-                                ->view('tables.columns.edit-row')
-                                ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
-                            //                        ])->alignment(Alignment::End)->space(3),
-                            ToggleSizeable::make('is_active')
-//                                ->columnStart(1)
-                                ->grow(false)
-                                ->label('Active')
+                ])->extraAttributes(['class' => 'codes-grid'])
+                    ->schema([
+                        Stack::make([
+                            TextColumn::make('code')
+                                ->tooltip('Click to copy this KOD')
+                                ->size(TextColumn\TextColumnSize::Large)
+                                ->weight(FontWeight::Black)
                                 ->sortable()
-                                ->disabled(function (Model $record) {
-                                    $action = Action::where('code_id', $record->id)
-                                        ->where('is_active', true)
-                                        ->first();
+                                ->copyableState(fn ($state) => '< '.$state.' >')
+                                ->copyable()
+                                ->copyMessage('KOD copied')
+                                ->searchable()
+                                ->icon('heroicon-s-check-badge')
+                                ->iconPosition(IconPosition::After)
+                                ->iconColor('primary')
+                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
+                            TextColumn::make('name')
+                                ->sortable()
+                                ->searchable()
+                                ->toggleable(isToggledHiddenByDefault: true),
+                            //                        TextColumn::make('description')
+                            //                            ->searchable(isIndividual: true, isGlobal: false)
+                            //                            ->toggleable(isToggledHiddenByDefault: true),
+                            TextColumn::make('link')
+                                ->tooltip("Click to copy this KOD's link")
+//                            ->prefix('Link : ')
+                                ->weight(FontWeight::SemiBold)
+                                ->copyable()
+                                ->copyMessage("KOD's link copied")
+                                ->copyableState(fn ($state) => 'https://'.$state)
+                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="text-primary-400">'.$state.'</span>')),
+                            TextColumn::make('type')
+                                ->prefix('Type : ')
+                                ->sortable()
+                                ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
+                            TextColumn::make('value')
+                                ->searchable()
+                                ->url(function (Model $record, $state) {
+                                    if ($record->type == 'url') {
+                                        return Str::start($state, 'https://');
+                                    } else {
+                                        return null;
+                                    }
+                                })
+                                ->openUrlInNewTab()
+                                ->lineClamp(2)
+                                ->html(),
+                            ViewColumn::make('analytic')
+                                ->view('tables.columns.analytic'),
 
-                                    return empty($action);
-                                }),
+                        ])->extraAttributes(['class' => 'codes-grid-content']),
+                        Grid::make([])->extraAttributes(['class' => 'codes-grid-footer'])
+                            ->schema([
+                                //                        Stack::make([
 
-                        ]),
-                ]),
+                                ViewColumn::make('edit')
+//                                -rowStart(2)
+                                    ->grow(false)
+                                    ->view('tables.columns.edit-row')
+                                    ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
+                                //                        ])->alignment(Alignment::End)->space(3),
+                                ToggleSizeable::make('is_active')
+//                                ->columnStart(1)
+                                    ->grow(false)
+                                    ->label('Active')
+                                    ->sortable()
+                                    ->disabled(function (Model $record) {
+                                        $action = Action::where('code_id', $record->id)
+                                            ->where('is_active', true)
+                                            ->first();
+
+                                        return empty($action);
+                                    }),
+
+                            ]),
+                    ]),
             ])
             ->contentGrid([
                 '2xl' => 2,
