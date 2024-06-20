@@ -71,8 +71,7 @@ class CodeResource extends Resource
                                 ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
                             TextColumn::make('name')
                                 ->sortable()
-                                ->searchable()
-                                ->toggleable(isToggledHiddenByDefault: true),
+                                ->searchable(),
                             //                        TextColumn::make('description')
                             //                            ->searchable(isIndividual: true, isGlobal: false)
                             //                            ->toggleable(isToggledHiddenByDefault: true),

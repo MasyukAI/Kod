@@ -12,7 +12,19 @@
 }
 
 .codes-grid-content {
-    margin-bottom: 20px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.codes-grid-content::after {
+    background-color: dimgrey; /* Color of the shiny line */
+    bottom: -20px;
+    content: '';
+    height: 1px; /* Adjust height as needed */
+    left: 50%; /* Adjusts the left position to center the line */
+    position: absolute;
+    transform: translateX(-50%); /* Centers the line horizontally */
+    width: 100%; /* Adjust the width of the line */
 }
 
 .codes-grid-footer div {
@@ -45,6 +57,10 @@
 
     .codes-grid-content {
         margin-bottom: 0px;
+    }
+
+    .codes-grid-content::after {
+        display: none;
     }
 }
 
