@@ -13,7 +13,7 @@ class EditCode extends EditRecord
 
     public function getTitle(): string|Htmlable
     {
-        return 'Edit <'.$this->getRecord()->code.'>';
+        return 'Edit < '.$this->getRecord()->code.' >';
     }
 
     #[On('refreshCode')]
