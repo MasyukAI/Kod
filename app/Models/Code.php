@@ -42,6 +42,15 @@ class Code extends Model implements Auditable
                         ->columns(1)
                         ->columnStart(1)
                         ->required(),
+                    //                    Fieldset::make('Label')
+                    //                        ->label(null)
+                    //                        ->columnStart(2)
+                    //                        ->schema([
+                    //                            Placeholder::make('created')
+                    //                                ->content(fn ($record): string => $record->created_at->toFormattedDateString()),
+                    //                            Placeholder::make('updated')
+                    //                                ->content(fn ($record): string => $record->updated_at->toFormattedDateString()),
+                    //                        ]),
                     RichEditor::make('description')
                         ->disableToolbarButtons(['attachFiles', 'codeBlock'])
                         ->columns(1)

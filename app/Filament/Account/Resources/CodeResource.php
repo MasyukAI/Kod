@@ -10,11 +10,10 @@ use App\Models\Code;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconPosition;
 use Filament\Tables;
-use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ViewColumn;
@@ -42,7 +41,6 @@ class CodeResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-//            ->actionsPosition(ActionsPosition::BeforeCells)
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
@@ -52,7 +50,10 @@ class CodeResource extends Resource
                 })->select('codes.*', 'actions.type as type', 'actions.value as value');
             })
             ->columns([
-                Split::make([
+                Grid::make([
+                    'default' => 1,
+                    'md' => 2,
+                ])->extraAttributes(['class' => 'codes-grid'])->schema([
                     Stack::make([
                         TextColumn::make('code')
                             ->tooltip('Click to copy this KOD')
@@ -88,13 +89,6 @@ class CodeResource extends Resource
                             ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
                         TextColumn::make('value')
                             ->searchable()
-//                            ->formatStateUsing(function (Model $record, $state) {
-//                                if ($record->type == 'url') {
-//                                    return Str::start($state, 'https://');
-//                                } else {
-//                                    return $state;
-//                                }
-//                            })
                             ->url(function (Model $record, $state) {
                                 if ($record->type == 'url') {
                                     return Str::start($state, 'https://');
@@ -109,30 +103,35 @@ class CodeResource extends Resource
                             ->view('tables.columns.analytic'),
 
                     ]),
+                    Grid::make([])->extraAttributes(['class' => 'codes-grid-footer'])
+                        ->schema([
+                            //                        Stack::make([
 
-                    Stack::make([
-                        ToggleSizeable::make('is_active')
-                            ->label('Active')
-                            ->sortable()
-                            ->disabled(function (Model $record) {
-                                $action = Action::where('code_id', $record->id)
-                                    ->where('is_active', true)
-                                    ->first();
+                            ViewColumn::make('edit')
+//                                -rowStart(2)
+                                ->grow(false)
+                                ->view('tables.columns.edit-row')
+                                ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
+                            //                        ])->alignment(Alignment::End)->space(3),
+                            ToggleSizeable::make('is_active')
+//                                ->columnStart(1)
+                                ->grow(false)
+                                ->label('Active')
+                                ->sortable()
+                                ->disabled(function (Model $record) {
+                                    $action = Action::where('code_id', $record->id)
+                                        ->where('is_active', true)
+                                        ->first();
 
-                                return empty($action);
-                            })->grow(false),
-                        ViewColumn::make('edit')
-                            ->grow(false)
-                            ->view('tables.columns.edit-row')
-                            ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
-                    ])->alignment(Alignment::End)->space(3),
+                                    return empty($action);
+                                }),
 
-                ])->from('md'),
-
+                        ]),
+                ]),
             ])
             ->contentGrid([
-                'xl' => 2,
-                '2xl' => 3,
+                '2xl' => 2,
+                '4xl' => 3,
             ])
             ->filters([
                 SelectFilter::make('type')

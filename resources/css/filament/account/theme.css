@@ -5,3 +5,45 @@
 .fi-ta-split {
     padding: 20px 10px;
 }
+
+
+@media (min-width: 768px) {
+
+
+    .codes-grid-footer > div > div:first-child {
+        grid-row-end: 3;
+    }
+}
+
+.codes-grid div {
+    align-items: center;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .codes-grid div {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+.codes-grid-footer div {
+    align-items: center;
+    column-gap: 0.5rem;
+    grid-template-columns: 1fr auto;
+}
+
+.codes-grid-footer .fi-ta-col-wrp a {
+    justify-content: end;
+}
+
+@media (min-width: 768px) {
+    .codes-grid-footer div {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .codes-edit-button {
+        grid-template-columns: auto auto !important;
+    }
+}
+
