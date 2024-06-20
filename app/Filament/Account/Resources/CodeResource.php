@@ -137,7 +137,7 @@ class CodeResource extends Resource
                 SelectFilter::make('type')
                     ->options(CodeType::class)
                     ->multiple(),
-                SelectFilter::make('status')
+                SelectFilter::make('action.status')
                     ->options([
                         1 => 'Active',
                         0 => 'Inactive',
@@ -153,6 +153,8 @@ class CodeResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
+            ->paginated([20, 50, 100])
+            ->defaultPaginationPageOption(20)
             ->extremePaginationLinks();
     }
 
