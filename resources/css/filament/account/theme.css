@@ -2,28 +2,13 @@
 
 @config 'tailwind.config.js';
 
-.fi-ta-split {
+.codes-grid {
     padding: 20px 10px;
-}
-
-
-@media (min-width: 768px) {
-
-
-    .codes-grid-footer > div > div:first-child {
-        grid-row-end: 3;
-    }
 }
 
 .codes-grid div {
     align-items: center;
     grid-template-columns: 1fr;
-}
-
-@media (min-width: 768px) {
-    .codes-grid div {
-        grid-template-columns: 1fr auto;
-    }
 }
 
 .codes-grid-footer div {
@@ -37,9 +22,17 @@
 }
 
 @media (min-width: 768px) {
+    .codes-grid div {
+        grid-template-columns: 1fr auto;
+    }
+
     .codes-grid-footer div {
         grid-template-columns: 1fr;
         grid-template-rows: auto auto;
+    }
+
+    .codes-grid-footer > div > div:first-child {
+        grid-row-end: 3;
     }
 
     .codes-edit-button {
