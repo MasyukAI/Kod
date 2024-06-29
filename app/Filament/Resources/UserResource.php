@@ -56,10 +56,6 @@ class UserResource extends Resource
                             ->multiple()
                             ->relationship('roles', 'name')
                             ->preload(),
-                        Select::make('system')
-                            ->required()
-                            ->options(['MY' => 'Malaysia'])
-                            ->default('MY'),
                     ])->columns(2),
             ]);
     }
