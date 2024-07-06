@@ -38,7 +38,13 @@
 }
 
 .kod-style {
-    font-size: large;
+    font-size: x-large;
+    @apply break-all;
+}
+
+.kod-link-style {
+    @apply text-primary-400;
+    @apply break-all;
 }
 
 @media (min-width: 768px) {
@@ -65,10 +71,6 @@
 
     .codes-grid-content::after {
         display: none;
-    }
-
-    .kod-style {
-        font-size: x-large;
     }
 }
 

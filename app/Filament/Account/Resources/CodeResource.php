@@ -58,6 +58,7 @@ class CodeResource extends Resource
                             TextColumn::make('code')
                                 ->tooltip('Click to copy this KOD')
 //                                ->size(TextColumn\TextColumnSize::Large)
+
                                 ->weight(FontWeight::Black)
                                 ->sortable()
                                 ->copyableState(fn ($state) => '< '.$state.' >')
@@ -68,9 +69,9 @@ class CodeResource extends Resource
                                 ->iconPosition(IconPosition::After)
                                 ->iconColor('primary')
                                 ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="kod-style">&lt; '.$state.' &gt;</span>')),
-                            TextColumn::make('name')
-                                ->sortable()
-                                ->searchable(),
+                            //                            TextColumn::make('name')
+                            //                                ->sortable()
+                            //                                ->searchable(),
                             //                        TextColumn::make('description')
                             //                            ->searchable(isIndividual: true, isGlobal: false)
                             //                            ->toggleable(isToggledHiddenByDefault: true),
@@ -81,7 +82,7 @@ class CodeResource extends Resource
                                 ->copyable()
                                 ->copyMessage("KOD's link copied")
                                 ->copyableState(fn ($state) => 'https://'.$state)
-                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="text-primary-400">'.$state.'</span>')),
+                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('type')
                                 ->sortable()
                                 ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
