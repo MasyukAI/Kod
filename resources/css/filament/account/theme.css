@@ -37,6 +37,10 @@
     justify-content: end;
 }
 
+.kod-style {
+    font-size: large;
+}
+
 @media (min-width: 768px) {
     .codes-grid div {
         grid-template-columns: 1fr auto;
@@ -61,6 +65,10 @@
 
     .codes-grid-content::after {
         display: none;
+    }
+
+    .kod-style {
+        font-size: x-large;
     }
 }
 

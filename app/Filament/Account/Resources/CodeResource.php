@@ -12,7 +12,6 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconPosition;
-use Filament\Tables;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
@@ -58,7 +57,7 @@ class CodeResource extends Resource
                         Stack::make([
                             TextColumn::make('code')
                                 ->tooltip('Click to copy this KOD')
-                                ->size(TextColumn\TextColumnSize::Large)
+//                                ->size(TextColumn\TextColumnSize::Large)
                                 ->weight(FontWeight::Black)
                                 ->sortable()
                                 ->copyableState(fn ($state) => '< '.$state.' >')
@@ -68,7 +67,7 @@ class CodeResource extends Resource
                                 ->icon('heroicon-s-check-badge')
                                 ->iconPosition(IconPosition::After)
                                 ->iconColor('primary')
-                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<strong style="font-size: x-large;">&lt; '.$state.' &gt;</strong>')),
+                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="kod-style">&lt; '.$state.' &gt;</span>')),
                             TextColumn::make('name')
                                 ->sortable()
                                 ->searchable(),
@@ -84,7 +83,6 @@ class CodeResource extends Resource
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="text-primary-400">'.$state.'</span>')),
                             TextColumn::make('type')
-                                ->prefix('Type : ')
                                 ->sortable()
                                 ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
                             TextColumn::make('value')
@@ -105,14 +103,12 @@ class CodeResource extends Resource
                         ])->extraAttributes(['class' => 'codes-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'codes-grid-footer'])
                             ->schema([
-                                //                        Stack::make([
 
                                 ViewColumn::make('edit')
-//                                -rowStart(2)
+                                    // can i make this opened in a modal?
                                     ->grow(false)
                                     ->view('tables.columns.edit-row')
                                     ->url(fn ($record) => 'https://'.config('filament.account_domain').'/codes/'.$record->id.'/edit'),
-                                //                        ])->alignment(Alignment::End)->space(3),
                                 ToggleSizeable::make('is_active')
 //                                ->columnStart(1)
                                     ->grow(false)
@@ -131,7 +127,7 @@ class CodeResource extends Resource
             ])
             ->contentGrid([
                 '2xl' => 2,
-                '4xl' => 3,
+                '3xl' => 3,
             ])
             ->filters([
                 SelectFilter::make('type')
@@ -149,9 +145,9 @@ class CodeResource extends Resource
                 //                Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+                //                Tables\Actions\BulkActionGroup::make([
+                //                    Tables\Actions\DeleteBulkAction::make(),
+                //                ]),
             ])
             ->paginated([20, 50, 100])
             ->defaultPaginationPageOption(20)
