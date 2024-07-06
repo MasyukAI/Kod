@@ -38,7 +38,7 @@
 }
 
 .kod-style {
-    font-size: x-large;
+    font-size: large;
     @apply break-all;
 }
 
@@ -71,6 +71,11 @@
 
     .codes-grid-content::after {
         display: none;
+    }
+
+    .kod-style {
+        font-size: x-large;
+        @apply break-all;
     }
 }
 
