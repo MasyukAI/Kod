@@ -60,6 +60,7 @@ class ActionsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\Layout\Split::make([
                     Tables\Columns\TextColumn::make('type')
+                        ->sortable()
                         ->grow(false)
                         ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
                     Tables\Columns\TextColumn::make('value')
