@@ -105,6 +105,7 @@ class CodeResource extends Resource
                                         return null;
                                     }
                                 })
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>'))
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),

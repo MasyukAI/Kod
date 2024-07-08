@@ -51,6 +51,10 @@
     @apply italic
 }
 
+.kod-value-style {
+    @apply break-all;
+}
+
 @media (min-width: 768px) {
     .codes-grid div {
         grid-template-columns: 1fr auto;
