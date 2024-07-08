@@ -11,8 +11,9 @@ use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\FontWeight;
-use Filament\Support\Enums\IconPosition;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
+use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ViewColumn;
@@ -55,37 +56,46 @@ class CodeResource extends Resource
                 ])->extraAttributes(['class' => 'codes-grid'])
                     ->schema([
                         Stack::make([
-                            TextColumn::make('code')
-                                ->tooltip('Click to copy this KOD')
+                            Split::make([
+                                TextColumn::make('code')
+                                    ->tooltip('Click to copy this KOD')
+                                    ->grow(false)
 //                                ->size(TextColumn\TextColumnSize::Large)
-
-                                ->weight(FontWeight::Black)
-                                ->sortable()
-                                ->copyableState(fn ($state) => '< '.$state.' >')
-                                ->copyable()
-                                ->copyMessage('KOD copied')
-                                ->searchable()
-                                ->icon('heroicon-s-check-badge')
-                                ->iconPosition(IconPosition::After)
-                                ->iconColor('primary')
-                                ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="kod-style">&lt; '.$state.' &gt;</span>')),
-                            //                            TextColumn::make('name')
-                            //                                ->sortable()
-                            //                                ->searchable(),
-                            //                        TextColumn::make('description')
-                            //                            ->searchable(isIndividual: true, isGlobal: false)
-                            //                            ->toggleable(isToggledHiddenByDefault: true),
+                                    ->lineClamp(1)
+                                    ->weight(FontWeight::Black)
+                                    ->sortable()
+                                    ->copyableState(fn ($state) => '< '.$state.' >')
+                                    ->copyable()
+                                    ->copyMessage('KOD copied')
+                                    ->searchable()
+//                                    ->icon('heroicon-c-check-badge')
+//                                    ->iconPosition(IconPosition::After)
+//                                    ->iconColor('primary')
+                                    ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="kod-style">&lt; '.$state.' &gt;</span>')),
+                                //                            TextColumn::make('name')
+                                //                                ->sortable()
+                                //                                ->searchable(),
+                                //                        TextColumn::make('description')
+                                //                            ->searchable(isIndividual: true, isGlobal: false)
+                                //                            ->toggleable(isToggledHiddenByDefault: true),
+                                IconColumn::make('is_paid')
+                                    ->icon(function (Model $record) {
+                                        return $record->is_paid ? 'heroicon-c-check-badge' : 'heroicon-c-check-badge';
+                                    })
+                                    ->color('primary'),
+                            ]),
                             TextColumn::make('link')
                                 ->tooltip("Click to copy this KOD's link")
 //                            ->prefix('Link : ')
                                 ->weight(FontWeight::SemiBold)
                                 ->copyable()
                                 ->copyMessage("KOD's link copied")
+                                ->lineClamp(1)
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn (string $state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('type')
                                 ->sortable()
-                                ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.CodeType::fromValue($state)->getLabel().'</span>')),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function (Model $record, $state) {
@@ -96,7 +106,7 @@ class CodeResource extends Resource
                                     }
                                 })
                                 ->openUrlInNewTab()
-                                ->lineClamp(2)
+                                ->lineClamp(1)
                                 ->html(),
                             ViewColumn::make('analytic')
                                 ->view('tables.columns.analytic'),
