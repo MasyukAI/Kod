@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\HtmlString;
 use Livewire\Component as Livewire;
 
 class ActionsRelationManager extends RelationManager
@@ -63,7 +64,8 @@ class ActionsRelationManager extends RelationManager
                     Tables\Columns\TextColumn::make('value')
                         ->html()
                         ->lineClamp(1)
-                        ->wrap(),
+                        ->wrap()
+                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                     Tables\Columns\ToggleColumn::make('is_active')
                         ->label('Active')
                         ->beforeStateUpdated(function (Model $record) {
