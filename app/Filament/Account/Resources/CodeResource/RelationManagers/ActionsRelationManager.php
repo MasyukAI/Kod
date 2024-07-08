@@ -60,6 +60,7 @@ class ActionsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\Layout\Split::make([
                     Tables\Columns\TextColumn::make('type')
+                        ->grow(false)
                         ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
                     Tables\Columns\TextColumn::make('value')
                         ->html()
@@ -67,6 +68,7 @@ class ActionsRelationManager extends RelationManager
                         ->wrap()
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                     Tables\Columns\ToggleColumn::make('is_active')
+                        ->grow(false)
                         ->label('Active')
                         ->beforeStateUpdated(function (Model $record) {
                             if (! $record->is_active) {
