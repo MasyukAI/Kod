@@ -62,7 +62,7 @@ class ActionsRelationManager extends RelationManager
                     Tables\Columns\TextColumn::make('type')
                         ->sortable()
                         ->grow(false)
-                        ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
+                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.CodeType::fromValue($state)->getLabel().'</span>')),
                     Tables\Columns\TextColumn::make('value')
                         ->html()
                         ->lineClamp(1)
@@ -98,7 +98,7 @@ class ActionsRelationManager extends RelationManager
 
             ])
             ->filters([
-                Tables\Filters\TrashedFilter::make(),
+                //                Tables\Filters\TrashedFilter::make(),
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
