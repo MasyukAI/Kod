@@ -57,37 +57,40 @@ class ActionsRelationManager extends RelationManager
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('type')
-                    ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
-                Tables\Columns\TextColumn::make('value')
-                    ->html()
-                    ->lineClamp(2)
-                    ->wrap(),
-                Tables\Columns\ToggleColumn::make('is_active')
-                    ->label('Active')
-                    ->beforeStateUpdated(function (Model $record) {
-                        if (! $record->is_active) {
+                Tables\Columns\Layout\Split::make([
+                    Tables\Columns\TextColumn::make('type')
+                        ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
+                    Tables\Columns\TextColumn::make('value')
+                        ->html()
+                        ->lineClamp(1)
+                        ->wrap(),
+                    Tables\Columns\ToggleColumn::make('is_active')
+                        ->label('Active')
+                        ->beforeStateUpdated(function (Model $record) {
+                            if (! $record->is_active) {
+                                $action = Action::where('code_id', $record->code_id)
+                                    ->where('is_active', true)
+                                    ->first();
+
+                                if (! empty($action)) {
+                                    $action->is_active = false;
+                                    $action->save();
+                                }
+                            }
+                        })
+                        ->afterStateUpdated(function (Model $record, Livewire $livewire) {
                             $action = Action::where('code_id', $record->code_id)
                                 ->where('is_active', true)
                                 ->first();
 
-                            if (! empty($action)) {
-                                $action->is_active = false;
-                                $action->save();
+                            if (empty($action)) {
+                                Code::find($record->code_id)->update(['is_active' => false]);
                             }
-                        }
-                    })
-                    ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                        $action = Action::where('code_id', $record->code_id)
-                            ->where('is_active', true)
-                            ->first();
 
-                        if (empty($action)) {
-                            Code::find($record->code_id)->update(['is_active' => false]);
-                        }
+                            $livewire->dispatch('refreshCode');
+                        }),
+                ]),
 
-                        $livewire->dispatch('refreshCode');
-                    }),
             ])
             ->filters([
                 Tables\Filters\TrashedFilter::make(),
@@ -127,11 +130,11 @@ class ActionsRelationManager extends RelationManager
                 Tables\Actions\RestoreAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                    Tables\Actions\RestoreBulkAction::make(),
-                    Tables\Actions\ForceDeleteBulkAction::make(),
-                ]),
+                //                Tables\Actions\BulkActionGroup::make([
+                //                    Tables\Actions\DeleteBulkAction::make(),
+                //                    Tables\Actions\RestoreBulkAction::make(),
+                //                    Tables\Actions\ForceDeleteBulkAction::make(),
+                //                ]),
             ])
             ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
                 SoftDeletingScope::class,
