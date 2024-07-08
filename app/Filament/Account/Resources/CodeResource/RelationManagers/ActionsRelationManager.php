@@ -89,7 +89,7 @@ class ActionsRelationManager extends RelationManager
 
                             $livewire->dispatch('refreshCode');
                         }),
-                ]),
+                ])->from('sm'),
 
             ])
             ->filters([
