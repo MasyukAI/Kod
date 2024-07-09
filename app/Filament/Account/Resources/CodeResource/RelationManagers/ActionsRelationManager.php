@@ -97,6 +97,10 @@ class ActionsRelationManager extends RelationManager
                 ])->from('sm'),
 
             ])
+            ->contentGrid([
+                '2xl' => 2,
+                '3xl' => 3,
+            ])
             ->filters([
                 //                Tables\Filters\TrashedFilter::make(),
             ])
