@@ -41,6 +41,7 @@ class CodeResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultSort('is_active', 'desc')
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
