@@ -42,6 +42,10 @@
     @apply break-all;
 }
 
+.kod-heading-style {
+    @apply break-all;
+}
+
 .kod-link-style {
     @apply text-primary-400;
     @apply break-all;

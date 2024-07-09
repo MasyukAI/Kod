@@ -5,6 +5,7 @@ namespace App\Filament\Account\Resources\CodeResource\Pages;
 use App\Filament\Account\Resources\CodeResource;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 
 class EditCode extends EditRecord
@@ -13,7 +14,7 @@ class EditCode extends EditRecord
 
     public function getTitle(): string|Htmlable
     {
-        return 'Edit < '.$this->getRecord()->code.' >';
+        return new HtmlString('Edit < <span class="kod-heading-style">'.$this->getRecord()->code.'</span> >');
     }
 
     #[On('refreshCode')]
