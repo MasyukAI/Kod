@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -42,12 +43,16 @@ class Code extends Model implements Auditable
                         ->postfix('kod')
                         ->live()
                         ->visibleOn('create'),
-                    Placeholder::make('previewkod')
-                        ->label('Preview')
-                        ->columns(1)
+                    Fieldset::make('Preview')
+                        ->columnSpan(1)
                         ->columnStart(1)
-                        ->visible(fn (Get $get) => $get('code') !== null && $get('code') !== '')
-                        ->content(fn (Get $get) => new HtmlString('< '.$get('code').'kod ><br />kod.my/'.$get('code').'kod')),
+                        ->visible(fn (Get $get, string $operation) => $get('code') !== null && $get('code') !== '' && $operation === 'create')
+                        ->schema([
+                            Placeholder::make('previewkod')
+                                ->label('')
+                                ->visible(fn (Get $get, string $operation) => $get('code') !== null && $get('code') !== '' && $operation === 'create')
+                                ->content(fn (Get $get) => new HtmlString('< '.$get('code').'kod ><br />kod.my/'.$get('code').'kod')),
+                        ]),
                     TextInput::make('name')
                         ->columns(1)
                         ->columnStart(1)
