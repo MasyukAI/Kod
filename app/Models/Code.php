@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\HtmlString;
 use OwenIt\Auditing\Contracts\Auditable;
 
 class Code extends Model implements Auditable
@@ -37,7 +39,15 @@ class Code extends Model implements Auditable
                 ->schema([
                     TextInput::make('code')
                         ->required()
+                        ->postfix('kod')
+                        ->live()
                         ->visibleOn('create'),
+                    Placeholder::make('previewkod')
+                        ->label('Preview')
+                        ->columns(1)
+                        ->columnStart(1)
+                        ->visible(fn (Get $get) => $get('code') !== null && $get('code') !== '')
+                        ->content(fn (Get $get) => new HtmlString('< '.$get('code').'kod ><br />kod.my/'.$get('code').'kod')),
                     TextInput::make('name')
                         ->columns(1)
                         ->columnStart(1)
