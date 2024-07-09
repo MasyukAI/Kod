@@ -12,6 +12,7 @@
         <label for="inputCode">
             <input
                 @class([
+                    'lowercase',
                     'w-full',
                     'bg-[#202124]',
                     'py-3',
