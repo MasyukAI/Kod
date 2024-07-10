@@ -39,6 +39,7 @@ class Code extends Model implements Auditable
                 ->columns(2)
                 ->schema([
                     TextInput::make('code')
+                        ->extraInputAttributes(['class' => 'lowercase'])
                         ->required()
                         ->postfix('kod')
                         ->live()
@@ -51,7 +52,7 @@ class Code extends Model implements Auditable
                             Placeholder::make('previewkod')
                                 ->label('')
                                 ->visible(fn (Get $get, string $operation) => $get('code') !== null && $get('code') !== '' && $operation === 'create')
-                                ->content(fn (Get $get) => new HtmlString('< '.$get('code').'kod ><br />kod.my/'.$get('code').'kod')),
+                                ->content(fn (Get $get) => new HtmlString('<span class="kod-value-style">< '.$get('code').'kod ><br />kod.my/'.$get('code').'kod</span>')),
                         ]),
                     TextInput::make('name')
                         ->columns(1)
