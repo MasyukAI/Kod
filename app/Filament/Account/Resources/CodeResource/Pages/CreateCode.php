@@ -15,6 +15,8 @@ class CreateCode extends CreateRecord
     {
         $data['user_id'] = auth()->id();
 
+        $data['code'] = $data['code'].'kod';
+
         return $data;
     }
 }
