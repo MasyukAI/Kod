@@ -2,21 +2,21 @@
 
 @config 'tailwind.config.js';
 
-.codes-grid {
+.kods-grid {
     padding: 20px 10px 0px 10px;
 }
 
-.codes-grid div {
+.kods-grid div {
     align-items: center;
     grid-template-columns: 1fr;
 }
 
-.codes-grid-content {
+.kods-grid-content {
     margin-bottom: 30px;
     position: relative;
 }
 
-.codes-grid-content::after {
+.kods-grid-content::after {
     background-color: dimgrey; /* Color of the shiny line */
     bottom: -20px;
     content: '';
@@ -27,13 +27,13 @@
     width: 100%; /* Adjust the width of the line */
 }
 
-.codes-grid-footer div {
+.kods-grid-footer div {
     align-items: center;
     column-gap: 0.5rem;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
 }
 
-.codes-grid-footer .fi-ta-col-wrp a {
+.kods-grid-footer .fi-ta-col-wrp a {
     justify-content: end;
 }
 
@@ -60,28 +60,33 @@
 }
 
 @media (min-width: 768px) {
-    .codes-grid div {
+    .kods-grid div {
         grid-template-columns: 1fr auto;
     }
 
-    .codes-grid-footer div {
+    .kods-grid-footer div {
         grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
+        grid-template-rows: auto auto auto;
+        justify-items: center;
     }
 
-    .codes-grid-footer > div > div:first-child {
+    .kods-grid-footer > div > div:nth-child(2) {
         grid-row-end: 3;
     }
 
-    .codes-edit-button {
+    .kods-grid-footer > div > div:first-child {
+        grid-row-end: 4;
+    }
+
+    .kods-edit-button {
         grid-template-columns: auto auto !important;
     }
 
-    .codes-grid-content {
+    .kods-grid-content {
         margin-bottom: 0px;
     }
 
-    .codes-grid-content::after {
+    .kods-grid-content::after {
         display: none;
     }
 

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -21,7 +20,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use OwenIt\Auditing\Contracts\Auditable;
 
-class Code extends Model implements Auditable
+class Kod extends Model implements Auditable
 {
     use HasFactory;
     use \OwenIt\Auditing\Auditable;
@@ -38,42 +37,34 @@ class Code extends Model implements Auditable
             Grid::make()
                 ->columns(2)
                 ->schema([
-                    TextInput::make('code')
-                        ->extraInputAttributes(['class' => 'lowercase'])
+                    TextInput::make('kod')
+                        ->columns(1)
+                        ->autofocus()
                         ->required()
-                        ->postfix('kod')
+                        ->prefix(fn () => self::parentId() ? self::parentKod().' /' : '', isInline: true)
+                        ->postfix(fn () => self::parentId() ? '' : 'kod', isInline: true)
                         ->live()
                         ->visibleOn('create'),
-                    Fieldset::make('Preview')
-                        ->columnSpan(1)
+                    Placeholder::make('previewkod')
+                        ->label('Preview')
+                        ->columns(1)
                         ->columnStart(1)
-                        ->visible(fn (Get $get, string $operation) => $get('code') !== null && $get('code') !== '' && $operation === 'create')
-                        ->schema([
-                            Placeholder::make('previewkod')
-                                ->label('')
-                                ->visible(fn (Get $get, string $operation) => $get('code') !== null && $get('code') !== '' && $operation === 'create')
-                                ->content(fn (Get $get) => new HtmlString('<span class="kod-value-style">< '.$get('code').'kod ><br />kod.my/'.$get('code').'kod</span>')),
-                        ]),
+                        ->visible(fn (Get $get, $operation) => $get('kod') !== null && $get('kod') !== '' && $operation === 'create')
+                        ->content(function (Get $get) {
+                            if (self::parentId()) {
+                                return new HtmlString('<span class="kod-value-style">< '.self::parentKod().'/'.$get('kod').' ><br />kod.my/'.self::parentKod().'/'.$get('kod').'</span>');
+                            }
+
+                            return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />kod.my/'.$get('kod').'kod</span>');
+                        }),
                     TextInput::make('name')
                         ->columns(1)
-                        ->columnStart(1)
-                        ->required(),
-                    //                    Fieldset::make('Label')
-                    //                        ->label(null)
-                    //                        ->columnStart(2)
-                    //                        ->schema([
-                    //                            Placeholder::make('created')
-                    //                                ->content(fn ($record): string => $record->created_at->toFormattedDateString()),
-                    //                            Placeholder::make('updated')
-                    //                                ->content(fn ($record): string => $record->updated_at->toFormattedDateString()),
-                    //                        ]),
+                        ->columnStart(1),
                     RichEditor::make('description')
                         ->disableToolbarButtons(['attachFiles', 'codeBlock'])
-                        ->columns(1)
-                        ->columnStart(1),
+                        ->columnSpanFull(),
                     Radio::make('is_secure')
-                        ->columns(1)
-                        ->columnStart(1)
+                        ->columnSpanFull()
                         ->label('Security')
                         ->inline()
                         ->options([
@@ -84,8 +75,7 @@ class Code extends Model implements Auditable
                         ->default(0)
                         ->live(),
                     TextInput::make('passcode')
-                        ->columns(1)
-                        ->columnStart(1)
+                        ->columnSpanFull()
                         ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
                         ->password()
                         ->revealable()
@@ -96,8 +86,7 @@ class Code extends Model implements Auditable
                         ->dehydrated(fn (?string $state): bool => filled($state))
                         ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                     TextInput::make('password')
-                        ->columns(1)
-                        ->columnStart(1)
+                        ->columnSpanFull()
                         ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
                         ->password()
                         ->revealable()
@@ -108,44 +97,48 @@ class Code extends Model implements Auditable
             Toggle::make('is_active')
                 ->label('Active')
                 ->disabled(function (Model $record) {
-                    $action = Action::where('code_id', $record->id)
-                        ->where('is_active', true)
-                        ->first();
-
-                    if (empty($action)) {
+                    if (empty($record->action())) {
                         return true;
                     } else {
                         return false;
                     }
                 })
-                ->hint(function (Model $record) {
-                    $action = Action::where('code_id', $record->id)
-                        ->where('is_active', true)
-                        ->first();
-
-                    if (empty($action)) {
-                        return 'Please activate the associated action to activate this code.';
+                ->hint(function ($record) {
+                    if (empty($record->action())) {
+                        return 'Please activate the associated action to activate this kod.';
                     } else {
                         return null;
                     }
                 })
                 ->hintColor('primary')
-//                ->rules([
-//                    fn (Model $record, Set $set): Closure => function (string $attribute, $value, Closure $fail) use ($record, $set) {
-//                        if ($value) {
-//                            $action = Action::where('code_id', $record->id)
-//                                ->where('is_active', true)
-//                                ->first();
-//
-//                            if (empty($action)) {
-//                                $fail('To activate this code, the associated action needs to be active as well.');
-//                                $set('is_active', false);
-//                            }
-//                        }
-//                    },
-//                ])
                 ->visibleOn(['view', 'edit']),
         ];
+    }
+
+    public static function parentId(): ?string
+    {
+        $referer = request()->header('referer');
+
+        if (str_contains($referer, 'subs')) {
+            return explode('/', trim(parse_url($referer, PHP_URL_PATH), '/'))[1];
+        }
+
+        return null;
+    }
+
+    public static function parentKod(): ?string
+    {
+        return self::find(self::parentId())->kod;
+    }
+
+    public function action(): ?Model
+    {
+        return $this->actions()->where('is_active', true)->first();
+    }
+
+    public function actions(): HasMany
+    {
+        return $this->hasMany(Action::class);
     }
 
     protected static function booted(): void
@@ -165,20 +158,20 @@ class Code extends Model implements Auditable
         return $this->hasOne(QrCode::class);
     }
 
-    public function action(): ?Model
+    public function subKods(): HasMany
     {
-        return $this->actions()->where('is_active', true)->first();
+        return $this->hasMany(SubKod::class, 'parent_id');
     }
 
-    public function actions(): HasMany
+    public function primary(): HasOne
     {
-        return $this->hasMany(Action::class);
+        return $this->hasOne(Kod::class, 'id', 'parent_id');
     }
 
     protected function link(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => 'kod.my/'.$attributes['code'],
+            get: fn (mixed $value, array $attributes) => 'kod.my/'.($this->parent_id ? $this->primary->kod.'/' : '').$attributes['kod'],
         );
     }
 }

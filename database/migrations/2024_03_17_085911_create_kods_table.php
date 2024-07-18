@@ -12,20 +12,25 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('codes', function (Blueprint $table) {
+        Schema::create('kods', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class);
-            $table->string('code')->unique();
+            $table->foreignId('parent_id')->nullable()->constrained('kods');
+            $table->string('kod')->unique();
+            $table->string('subkod')->nullable();
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(false);
             $table->string('is_secure')->default(0);
-            $table->boolean('is_paid')->default(false);
+            $table->boolean('is_premium')->default(false);
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
+            $table->string('countries')->nullable();
             $table->string('status')->nullable();
             $table->timestamps();
             $table->softDeletes();
+
+            $table->unique(['parent_id', 'kod']);
         });
     }
 
@@ -34,6 +39,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('codes');
+        Schema::dropIfExists('kods');
     }
 };

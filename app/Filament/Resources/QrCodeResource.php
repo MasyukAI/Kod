@@ -4,7 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\QrCodeResource\Pages;
 use App\Infolists\Components\QrCodeEntry;
-use App\Models\Code;
+use App\Models\Kod;
 use App\Models\QrCode;
 use Filament\Forms;
 use Filament\Forms\Components\ColorPicker;
@@ -47,23 +47,23 @@ class QrCodeResource extends Resource
                     ->schema([
                         TextInput::make('name')
                             ->live(),
-                        Select::make('code_id')
-                            ->label('Code')
+                        Select::make('kod_id')
+                            ->label('Kod')
                             ->options(function ($state) {
                                 if ($state) {
 
-                                    $code = Code::find($state)->first();
+                                    $kod = Kod::find($state)->first();
 
-                                    return [$code->id => $code->code];
+                                    return [$kod->id => $kod->kod];
                                 }
 
-                                return Code::whereDoesntHave('qrCode')->pluck('code', 'id');
+                                return Kod::whereDoesntHave('qrCode')->pluck('code', 'id');
                             })
 //                            ->disabled(fn ($state) => (bool) $state)
                             ->live(),
                         Select::make('type')
                             ->hidden(function (Get $get) {
-                                return $get('code_id');
+                                return $get('kod_id');
                             })
                             ->options([
                                 'url' => 'URL',
@@ -71,7 +71,7 @@ class QrCodeResource extends Resource
                             ->live(),
                         TextInput::make('value')
                             ->hidden(function (Get $get) {
-                                return $get('code_id');
+                                return $get('kod_id');
                             })
                             ->live(onBlur: true),
 
@@ -237,8 +237,8 @@ class QrCodeResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('code_id'),
-                TextColumn::make('code.code'),
+                TextColumn::make('kod_id'),
+                TextColumn::make('kod.kod'),
 
             ])
             ->filters([

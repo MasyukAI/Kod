@@ -1,21 +1,19 @@
 <?php
 
-namespace App\Filament\Account\Resources\CodeResource\Pages;
+namespace App\Filament\Resources\KodResource\Pages;
 
-use App\Filament\Account\Resources\CodeResource;
+use App\Filament\Resources\KodResource;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateCode extends CreateRecord
+class CreateKod extends CreateRecord
 {
-    protected static string $resource = CodeResource::class;
+    protected static string $resource = KodResource::class;
 
     protected static bool $canCreateAnother = false;
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
-
-        $data['code'] = $data['code'].'kod';
 
         return $data;
     }

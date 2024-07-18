@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Filament\Resources\CodeResource\RelationManagers;
+namespace App\Filament\Resources\KodResource\RelationManagers;
 
-use App\Enums\CodeType;
+use App\Enums\KodType;
 use App\Models\Action;
-use App\Models\Code;
+use App\Models\Kod;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -29,7 +29,7 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\Select::make('type')
                     ->required()
                     ->live()
-                    ->options(CodeType::class)
+                    ->options(KodType::class)
                     ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
                     ->disableToolbarButtons(['attachFiles'])
@@ -42,7 +42,7 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')
                     ->before(function ($state) {
-                        $action = Action::where('code_id', $this->ownerRecord->id)
+                        $action = Action::where('kod_id', $this->ownerRecord->id)
                             ->where('is_active', true)
                             ->first();
 
@@ -60,7 +60,7 @@ class ActionsRelationManager extends RelationManager
             ->recordTitleAttribute('type')
             ->columns([
                 Tables\Columns\TextColumn::make('type')
-                    ->formatStateUsing(fn (string $state) => CodeType::fromValue($state)->getLabel()),
+                    ->formatStateUsing(fn (string $state) => KodType::fromValue($state)->getLabel()),
                 Tables\Columns\TextColumn::make('value')
                     ->formatStateUsing(function (Model $record, $state) {
                         if ($record->type == 'url') {
@@ -75,7 +75,7 @@ class ActionsRelationManager extends RelationManager
                     ->label('Active')
                     ->beforeStateUpdated(function (Model $record) {
                         if (! $record->is_active) {
-                            $action = Action::where('code_id', $record->code_id)
+                            $action = Action::where('kod_id', $record->kod_id)
                                 ->where('is_active', true)
                                 ->first();
 
@@ -86,15 +86,15 @@ class ActionsRelationManager extends RelationManager
                         }
                     })
                     ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                        $action = Action::where('code_id', $record->code_id)
+                        $action = Action::where('kod_id', $record->kod_id)
                             ->where('is_active', true)
                             ->first();
 
                         if (empty($action)) {
-                            Code::find($record->code_id)->update(['is_active' => false]);
+                            Kod::find($record->kod_id)->update(['is_active' => false]);
                         }
 
-                        $livewire->dispatch('refreshCode');
+                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->filters([
@@ -105,30 +105,30 @@ class ActionsRelationManager extends RelationManager
                     ->label('Add New Action')
                     ->createAnother(false)
                     ->after(function (Model $record, Livewire $livewire) {
-                        $action = Action::where('code_id', $record->code_id)
+                        $action = Action::where('kod_id', $record->kod_id)
                             ->where('is_active', true)
                             ->first();
 
                         if (empty($action)) {
-                            Code::find($record->code_id)->update(['is_active' => false]);
+                            Kod::find($record->kod_id)->update(['is_active' => false]);
                         }
 
-                        $livewire->dispatch('refreshCode');
+                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
-                    ->modalHeading(fn (Model $record) => 'Edit '.CodeType::fromValue($record->type)->getLabel())
+                    ->modalHeading(fn (Model $record) => 'Edit '.KodType::fromValue($record->type)->getLabel())
                     ->after(function (Model $record, Livewire $livewire) {
-                        $action = Action::where('code_id', $record->code_id)
+                        $action = Action::where('kod_id', $record->kod_id)
                             ->where('is_active', true)
                             ->first();
 
                         if (empty($action)) {
-                            Code::find($record->code_id)->update(['is_active' => false]);
+                            Kod::find($record->kod_id)->update(['is_active' => false]);
                         }
 
-                        $livewire->dispatch('refreshCode');
+                        $livewire->dispatch('refreshKod');
                     }),
                 Tables\Actions\DeleteAction::make(),
                 Tables\Actions\ForceDeleteAction::make(),

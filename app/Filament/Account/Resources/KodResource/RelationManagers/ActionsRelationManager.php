@@ -1,19 +1,15 @@
 <?php
 
-namespace App\Filament\Account\Resources\CodeResource\RelationManagers;
+namespace App\Filament\Account\Resources\KodResource\RelationManagers;
 
-use App\Enums\CodeType;
-use App\Models\Action;
-use App\Models\Code;
+use App\Enums\KodType;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\HtmlString;
 use Livewire\Component as Livewire;
 
@@ -29,7 +25,7 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\Select::make('type')
                     ->required()
                     ->live()
-                    ->options(CodeType::class)
+                    ->options(KodType::class)
                     ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
                     ->disableToolbarButtons(['attachFiles'])
@@ -42,13 +38,10 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')
                     ->before(function ($state) {
-                        $action = Action::where('code_id', $this->ownerRecord->id)
-                            ->where('is_active', true)
-                            ->first();
-
-                        if ($action && $state) {
-                            $action->is_active = false;
-                            $action->save();
+                        if ($state) {
+                            if ($this->getOwnerRecord()->action()) {
+                                $this->getOwnerRecord()->action()->update(['is_active' => false]);
+                            }
                         }
                     }),
             ]);
@@ -57,13 +50,12 @@ class ActionsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->defaultSort('is_active', 'desc')
             ->columns([
                 Tables\Columns\Layout\Split::make([
                     Tables\Columns\TextColumn::make('type')
                         ->sortable()
                         ->grow(false)
-                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.CodeType::fromValue($state)->getLabel().'</span>')),
+                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                     Tables\Columns\TextColumn::make('value')
                         ->html()
                         ->lineClamp(1)
@@ -72,28 +64,18 @@ class ActionsRelationManager extends RelationManager
                     Tables\Columns\ToggleColumn::make('is_active')
                         ->grow(false)
                         ->label('Active')
-                        ->beforeStateUpdated(function (Model $record) {
+                        ->beforeStateUpdated(function ($record) {
                             if (! $record->is_active) {
-                                $action = Action::where('code_id', $record->code_id)
-                                    ->where('is_active', true)
-                                    ->first();
-
-                                if (! empty($action)) {
-                                    $action->is_active = false;
-                                    $action->save();
+                                if ($this->getOwnerRecord()->action()) {
+                                    $this->getOwnerRecord()->action()->update(['is_active' => false]);
                                 }
                             }
                         })
                         ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                            $action = Action::where('code_id', $record->code_id)
-                                ->where('is_active', true)
-                                ->first();
-
-                            if (empty($action)) {
-                                Code::find($record->code_id)->update(['is_active' => false]);
+                            if (empty($this->getOwnerRecord()->action())) {
+                                $this->getOwnerRecord()->update(['is_active' => false]);
                             }
-
-                            $livewire->dispatch('refreshCode');
+                            $livewire->dispatch('refreshKod');
                         }),
                 ])->from('sm'),
 
@@ -106,36 +88,30 @@ class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Add New Action')
+                    ->icon('heroicon-m-plus')
+                    ->modalHeading('Create Action')
+                    ->label('Create Action')
                     ->createAnother(false)
                     ->after(function (Model $record, Livewire $livewire) {
-                        $action = Action::where('code_id', $record->code_id)
-                            ->where('is_active', true)
-                            ->first();
-
-                        if (empty($action)) {
-                            Code::find($record->code_id)->update(['is_active' => false]);
+                        if (empty($this->getOwnerRecord()->action())) {
+                            $this->getOwnerRecord()->update(['is_active' => false]);
                         }
-
-                        $livewire->dispatch('refreshCode');
+                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
-                    ->modalHeading(fn (Model $record) => 'Edit '.CodeType::fromValue($record->type)->getLabel())
-                    ->after(function (Model $record, Livewire $livewire) {
-                        $action = Action::where('code_id', $record->code_id)
-                            ->where('is_active', true)
-                            ->first();
-
-                        if (empty($action)) {
-                            Code::find($record->code_id)->update(['is_active' => false]);
+                    ->modalHeading(fn ($record) => 'Edit '.KodType::fromValue($record->type)->getLabel())
+                    ->after(function ($record, Livewire $livewire) {
+                        if (! $record->is_active) {
+                            if (empty($this->getOwnerRecord()->action())) {
+                                $this->getOwnerRecord()->update(['is_active' => false]);
+                            }
                         }
-
-                        $livewire->dispatch('refreshCode');
+                        $livewire->dispatch('refreshKod');
                     }),
                 Tables\Actions\DeleteAction::make(),
-                Tables\Actions\ForceDeleteAction::make(),
+                //                Tables\Actions\ForceDeleteAction::make(),
                 Tables\Actions\RestoreAction::make(),
             ])
             ->bulkActions([
@@ -145,8 +121,16 @@ class ActionsRelationManager extends RelationManager
                 //                    Tables\Actions\ForceDeleteBulkAction::make(),
                 //                ]),
             ])
-            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]));
+//            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
+//                SoftDeletingScope::class,
+//            ]))
+            ->emptyStateHeading('No action yet')
+            ->emptyStateDescription('Create an action to start using your Kod')
+            ->emptyStateActions([
+                Tables\Actions\Action::make('create')
+                    ->label('Create Action')
+                    ->icon('heroicon-m-plus')
+                    ->button(),
+            ]);
     }
 }

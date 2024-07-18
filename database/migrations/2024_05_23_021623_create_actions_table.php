@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Code;
+use App\Models\Kod;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,9 +14,10 @@ return new class extends Migration
     {
         Schema::create('actions', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Code::class)->constrained();
+            $table->foreignIdFor(Kod::class)->constrained();
             $table->string('type');
             $table->text('value')->nullable();
+            $table->string('regions')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();
             $table->softDeletes();

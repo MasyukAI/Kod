@@ -62,7 +62,8 @@ class AccountPanelProvider extends PanelProvider
             ->topNavigation()
             ->breadcrumbs(false)
             ->viteTheme('resources/css/filament/account/theme.css')
-            ->unsavedChangesAlerts()
+//            ->unsavedChangesAlerts()
+
             ->spa();
     }
 }

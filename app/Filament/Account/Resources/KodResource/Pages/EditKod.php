@@ -1,23 +1,23 @@
 <?php
 
-namespace App\Filament\Account\Resources\CodeResource\Pages;
+namespace App\Filament\Account\Resources\KodResource\Pages;
 
-use App\Filament\Account\Resources\CodeResource;
+use App\Filament\Account\Resources\KodResource;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 
-class EditCode extends EditRecord
+class EditKod extends EditRecord
 {
-    protected static string $resource = CodeResource::class;
+    protected static string $resource = KodResource::class;
 
     public function getTitle(): string|Htmlable
     {
-        return new HtmlString('Edit < <span class="kod-heading-style">'.$this->getRecord()->code.'</span> >');
+        return new HtmlString('Edit < <span class="kod-heading-style">'.($this->getRecord()->parent_id ? $this->getRecord()->primary->kod.'/' : '').$this->getRecord()->kod.'</span> >');
     }
 
-    #[On('refreshCode')]
+    #[On('refreshKod')]
     public function refresh(): void
     {
         $this->refreshFormData([

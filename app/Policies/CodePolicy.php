@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\Code;
+use App\Models\Kod;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -21,7 +21,7 @@ class CodePolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Code $code): bool
+    public function view(User $user, Kod $code): bool
     {
         return $user->can('view_code');
     }
@@ -37,7 +37,7 @@ class CodePolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Code $code): bool
+    public function update(User $user, Kod $code): bool
     {
         return $user->can('update_code');
     }
@@ -45,7 +45,7 @@ class CodePolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, Code $code): bool
+    public function delete(User $user, Kod $code): bool
     {
         return $user->can('delete_code');
     }
@@ -61,7 +61,7 @@ class CodePolicy
     /**
      * Determine whether the user can permanently delete.
      */
-    public function forceDelete(User $user, Code $code): bool
+    public function forceDelete(User $user, Kod $code): bool
     {
         return $user->can('force_delete_code');
     }
@@ -77,7 +77,7 @@ class CodePolicy
     /**
      * Determine whether the user can restore.
      */
-    public function restore(User $user, Code $code): bool
+    public function restore(User $user, Kod $code): bool
     {
         return $user->can('restore_code');
     }
@@ -93,7 +93,7 @@ class CodePolicy
     /**
      * Determine whether the user can replicate.
      */
-    public function replicate(User $user, Code $code): bool
+    public function replicate(User $user, Kod $code): bool
     {
         return $user->can('replicate_code');
     }

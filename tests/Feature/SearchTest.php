@@ -1,15 +1,15 @@
 <?php
 
-use App\Models\Code;
+use App\Models\Kod;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('will Go to intended url when code is valid, active & no passcode', function () {
-    Code::factory()
+it('will Go to intended url when kod is valid, active & no passcode', function () {
+    Kod::factory()
         ->hasActions(1, ['type' => 'url', 'value' => 'www.instagram.com'])
         ->create([
-            'code' => 'ig',
+            'kod' => 'ig',
             'passcode' => null,
             'is_secure' => 0,
             'is_active' => true,
@@ -22,7 +22,7 @@ it('will Go to intended url when code is valid, active & no passcode', function 
 });
 //
 //it('will display the code is not active if it is and no passcode & type url', function () {
-//    Code::factory()->create([
+//    Kod::factory()->create([
 //        'code' => 'fb',
 //        'type' => 'url',
 //        'value' => 'https://www.facebook.com',
@@ -37,7 +37,7 @@ it('will Go to intended url when code is valid, active & no passcode', function 
 //});
 //
 //it('will display the code is not active if it is with passcode & type url', function () {
-//    Code::factory()->create([
+//    Kod::factory()->create([
 //        'code' => 'fb',
 //        'type' => 'url',
 //        'value' => 'https://www.facebook.com',
@@ -52,7 +52,7 @@ it('will Go to intended url when code is valid, active & no passcode', function 
 //});
 //
 //it('will ask for passcode if the code is valid, active & has passcode & type url', function () {
-//    Code::factory()->create([
+//    Kod::factory()->create([
 //        'code' => 'fb',
 //        'type' => 'url',
 //        'value' => 'https://www.facebook.com',

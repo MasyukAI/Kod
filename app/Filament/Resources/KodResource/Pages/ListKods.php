@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Filament\Resources\CodeResource\Pages;
+namespace App\Filament\Resources\KodResource\Pages;
 
-use App\Filament\Resources\CodeResource;
+use App\Filament\Resources\KodResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
-class ListCodes extends ListRecords
+class ListKods extends ListRecords
 {
-    protected static string $resource = CodeResource::class;
+    protected static string $resource = KodResource::class;
 
     protected function getHeaderActions(): array
     {

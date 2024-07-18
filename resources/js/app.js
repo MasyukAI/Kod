@@ -18,8 +18,8 @@ Alpine.data('kodData', () => ({
             this.validPasscode = true;
             setTimeout(() => {
                 this.validPasscode = false;
-                Livewire.getByName('kod')[0].inputType = 'code';
-                this.inputCode = '';
+                Livewire.getByName('kod')[0].inputType = 'kod';
+                this.inputKod = '';
             }, 500);
         });
         Livewire.on('invalidPassword', () => {
@@ -34,7 +34,7 @@ Alpine.data('kodData', () => ({
             this.validPassword = true;
             setTimeout(() => {
                 this.validPassword = false;
-                Livewire.getByName('kod')[0].inputType = 'code';
+                Livewire.getByName('kod')[0].inputType = 'kod';
             }, 500);
         });
     },
@@ -49,7 +49,7 @@ Alpine.data('kodData', () => ({
 
     invalidPassword: false,
 
-    inputCode: Livewire.getByName('kod')[0].inputCode,
+    inputKod: Livewire.getByName('kod')[0].inputKod,
 
     notFocus: false,
 

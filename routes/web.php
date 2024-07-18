@@ -3,6 +3,8 @@
 use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
 
+//use App\Livewire\SubKod;
+
 //Route::get('shot', function()
 
 //{
@@ -16,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 //    //$gen->email('foo@bar.com')->generate();
 //});
 //
-//Route::get('@{inputCode}', Mention::class);
+//Route::get('@{inputKod}', Mention::class);
 
 // This is the main route to handle codes
-Route::get('{inputCode?}', Kod::class);
+Route::get('{inputKod?}', Kod::class);

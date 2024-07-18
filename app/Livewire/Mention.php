@@ -6,11 +6,11 @@ use Livewire\Component;
 
 class Mention extends Component
 {
-    public string $inputCode;
+    public string $inputKod;
 
-    public function mount($inputCode = ''): void
+    public function mount($inputKod = ''): void
     {
-        $this->inputCode = $inputCode;
+        $this->inputKod = $inputKod;
     }
 
     public function render()

@@ -18,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
         Model::unguard();
 
         Relation::morphMap([
-            'code' => 'App\Models\Code',
+            'kod' => 'App\Models\Kod',
         ]);
 
         FilamentColor::register([

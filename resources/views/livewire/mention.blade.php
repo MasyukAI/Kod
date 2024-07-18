@@ -1,3 +1,3 @@
 <div>
-    {{ $inputCode }}
+    {{ $inputKod }}
 </div>

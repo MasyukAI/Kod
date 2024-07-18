@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Filament\Resources\CodeResource\Pages;
+namespace App\Filament\Resources\KodResource\Pages;
 
-use App\Filament\Resources\CodeResource;
+use App\Filament\Resources\KodResource;
 use Filament\Resources\Pages\EditRecord;
 use Livewire\Attributes\On;
 
-class EditCode extends EditRecord
+class EditKod extends EditRecord
 {
-    protected static string $resource = CodeResource::class;
+    protected static string $resource = KodResource::class;
 
-    #[On('refreshCode')]
+    #[On('refreshKod')]
     public function refresh(): void
     {
         $this->refreshFormData([

@@ -32,9 +32,9 @@ class User extends Authenticatable implements FilamentUser
         return true;
     }
 
-    public function codes(): HasMany
+    public function kod(): HasMany
     {
-        return $this->hasMany(Code::class);
+        return $this->hasMany(Kod::class);
     }
 
     public function qrCodes(): HasMany

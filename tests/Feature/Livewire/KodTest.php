@@ -16,7 +16,7 @@ it('renders successfully', function () {
 
 //it('has code ig', function () {
 //
-//    Code::factory()->make([
+//    Kod::factory()->make([
 //        'code' => 'ig',
 //        'ss' => 'ig',
 //        'type' => 'url',
@@ -31,7 +31,7 @@ it('renders successfully', function () {
 //});
 
 //it('can redirect if code is valid', function () {
-//    Code::factory()->make([
+//    Kod::factory()->make([
 //        'code' => 'ig',
 //        'type' => 'url',
 //        'value' => 'https://www.instagram.com',
@@ -40,7 +40,7 @@ it('renders successfully', function () {
 //    ]);
 //
 //    Livewire::test(Kod::class)
-//        ->set('inputCode', 'ig')
+//        ->set('inputKod', 'ig')
 //        ->call('search')
 //        ->assertRedirect('https://www.instagram.com');
 //});

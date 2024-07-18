@@ -2,7 +2,7 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Code;
+use App\Models\Kod;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -12,7 +12,7 @@ class CodeCount extends BaseWidget
     {
         return [
             Stat::make('Codes', function () {
-                return Code::withoutGlobalScopes()->count().' Codes';
+                return Kod::withoutGlobalScopes()->count().' Codes';
             })->description('Total codes count'),
         ];
     }

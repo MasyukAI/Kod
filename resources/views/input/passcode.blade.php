@@ -22,7 +22,7 @@
             <x-passcode index="5" />
         </div>
         <div class="h-0 select-none text-sm text-orange-700">
-            @error('inputCode')
+            @error('inputKod')
                 {{ $message }}
             @enderror
         </div>

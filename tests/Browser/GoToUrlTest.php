@@ -65,7 +65,7 @@ test('it will display nothing if code is valid & active with passcode', function
     });
 });
 
-it('will ask for passcode if the code is valid, active & has passcode & type url', function () {
+it('will ask for passcode if the kod is valid, active & has passcode & type url', function () {
 
     $this->browse(function (Browser $browser) {
         $browser->visit('/x')

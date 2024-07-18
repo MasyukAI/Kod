@@ -1,15 +1,15 @@
 <div>
-    <template x-if="$wire.inputType === 'code'">
+    <template x-if="$wire.inputType === 'kod'">
         <div
             x-init="
                 $nextTick(() => {
-                    $refs.inputCode.focus()
+                    $refs.inputKod.focus()
                 })
             "
         ></div>
     </template>
     <form wire:submit="search">
-        <label for="inputCode">
+        <label for="inputKod">
             <input
                 @class([
                     'lowercase',
@@ -34,15 +34,15 @@
                 :class="{ 'not-focus': notFocus }"
                 :disabled="displayClasses === 'inline-block'"
                 type="search"
-                wire:model.live="inputCode"
-                x-model="inputCode"
-                x-ref="inputCode"
-                id="inputCode"
+                wire:model.live="inputKod"
+                x-model="inputKod"
+                x-ref="inputKod"
+                id="inputKod"
                 size="17"
-                name="inputCode"
+                name="inputKod"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
-                @input="inputCode = inputCode.trim()"
+                @input="inputKod = inputKod.trim()"
                 autocomplete="off"
                 autocorrect="off"
                 autofocus

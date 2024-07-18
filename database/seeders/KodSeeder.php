@@ -3,81 +3,81 @@
 namespace Database\Seeders;
 
 use App\Models\Action;
-use App\Models\Code;
+use App\Models\Kod;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-class CodeSeeder extends Seeder
+class KodSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => 'www.x.com',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'x',
+                'kod' => 'x',
                 'name' => 'X',
                 'passcode' => Hash::make('111222'),
                 'is_active' => true,
                 'is_secure' => 'passcode',
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => 'www.facebook.com',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'fb',
+                'kod' => 'fb',
                 'name' => 'Facebook',
                 'passcode' => null,
                 'is_active' => false,
                 'is_secure' => 0,
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => 'www.instagram.com',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'ig',
+                'kod' => 'ig',
                 'name' => 'Instagram',
                 'passcode' => null,
                 'is_active' => true,
                 'is_secure' => 0,
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => config('filament.account_domain').'/login',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'account',
+                'kod' => 'account',
                 'name' => 'Account',
                 'passcode' => null,
                 'is_active' => true,
                 'is_secure' => 0,
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => 'www.tiktok.com',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'tt',
+                'kod' => 'tt',
                 'name' => 'TikTok',
                 'passcode' => null,
                 'is_active' => true,
@@ -85,14 +85,14 @@ class CodeSeeder extends Seeder
                 'password' => Hash::make('111222'),
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => 'www.maxxima.my',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'maxxima',
+                'kod' => 'maxxima',
                 'name' => 'Maxxima',
                 'passcode' => null,
                 'is_active' => false,
@@ -100,35 +100,35 @@ class CodeSeeder extends Seeder
                 'password' => Hash::make('111222'),
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => config('filament.admin_domain').'/login',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'admin',
+                'kod' => 'admin',
                 'name' => 'Login Admin',
                 'passcode' => null,
                 'is_active' => true,
                 'is_secure' => 0,
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
                 'value' => 'apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'grab',
+                'kod' => 'grab',
                 'name' => 'Grab App',
                 'passcode' => null,
                 'is_active' => true,
                 'is_secure' => 0,
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'message',
                 'value' => 'Main layangan di tengah taman,
@@ -142,7 +142,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'honey',
+                'kod' => 'honey',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
@@ -150,7 +150,7 @@ class CodeSeeder extends Seeder
                 'is_secure' => 'passcode',
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'message',
                 'value' => 'Main layangan di tengah taman,
@@ -164,7 +164,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'ayah',
+                'kod' => 'ayah',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
@@ -173,7 +173,7 @@ class CodeSeeder extends Seeder
                 'is_secure' => 'password',
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'message',
                 'value' => 'Main layangan di tengah taman,
@@ -187,7 +187,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'bonda',
+                'kod' => 'bonda',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => null,
@@ -196,7 +196,7 @@ class CodeSeeder extends Seeder
                 'is_secure' => 0,
             ]);
 
-        Code::factory()
+        Kod::factory()
             ->hasActions(1, [
                 'type' => 'message',
                 'value' => 'Main layangan di tengah taman,
@@ -210,7 +210,7 @@ class CodeSeeder extends Seeder
             ])
             ->create([
                 'user_id' => 1,
-                'code' => 'ammar',
+                'kod' => 'ammar',
                 'name' => 'Wish for honey',
                 'description' => 'This is a message for honey',
                 'passcode' => null,
@@ -219,11 +219,11 @@ class CodeSeeder extends Seeder
                 'is_secure' => 'password',
             ]);
 
-        Code::factory(25)
+        Kod::factory(25)
             ->has(Action::factory()->count(1))
             ->create();
 
-        Code::factory(25)
+        Kod::factory(25)
             ->has(Action::factory()->count(1))
             ->create([
                 'passcode' => null,

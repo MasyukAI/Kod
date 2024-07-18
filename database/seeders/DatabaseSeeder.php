@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ShieldSeeder::class,
             UserSeeder::class,
-            CodeSeeder::class,
+            KodSeeder::class,
         ]);
     }
 }

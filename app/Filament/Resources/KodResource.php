@@ -2,11 +2,11 @@
 
 namespace App\Filament\Resources;
 
-use App\Enums\CodeType;
-use App\Filament\Resources\CodeResource\Pages;
-use App\Filament\Resources\CodeResource\RelationManagers\ActionsRelationManager;
+use App\Enums\KodType;
+use App\Filament\Resources\KodResource\Pages;
+use App\Filament\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Models\Action;
-use App\Models\Code;
+use App\Models\Kod;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -22,13 +22,13 @@ use Livewire\Component;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
-class CodeResource extends Resource
+class KodResource extends Resource
 {
-    protected static ?string $model = Code::class;
+    protected static ?string $model = Kod::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $recordTitleAttribute = 'code';
+    protected static ?string $recordTitleAttribute = 'kod';
 
     public static function getEloquentQuery(): Builder
     {
@@ -38,7 +38,7 @@ class CodeResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->schema(Code::getFormSchema());
+            ->schema(Kod::getFormSchema());
     }
 
     public static function table(Table $table): Table
@@ -46,19 +46,19 @@ class CodeResource extends Resource
         return $table
             ->modifyQueryUsing(function (Builder $query) {
                 $query->leftjoin('actions', function (JoinClause $join) {
-                    $join->on('actions.code_id', '=', 'codes.id')
+                    $join->on('actions.kod_id', '=', 'kods.id')
                         ->where('actions.is_active', true);
-                })->select('codes.*', 'actions.type as type', 'actions.value as value');
+                })->select('kods.*', 'actions.type as type', 'actions.value as value');
             })
             ->columns([
-                TextColumn::make('code')
+                TextColumn::make('kod')
                     ->sortable()
                     ->searchable(isIndividual: true, isGlobal: false),
                 TextColumn::make('user.name')
                     ->sortable()
                     ->searchable(isIndividual: true, isGlobal: false)
                     ->toggleable(isToggledHiddenByDefault: true)
-                    ->visible(fn (Component $livewire): bool => $livewire->getName() == 'app.filament.resources.code-resource.pages.list-codes'),
+                    ->visible(fn (Component $livewire): bool => $livewire->getName() == 'app.filament.resources.kod-resource.pages.list-kods'),
                 TextColumn::make('name')
                     ->sortable()
                     ->searchable(isIndividual: true, isGlobal: false)
@@ -68,7 +68,7 @@ class CodeResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('type')
                     ->sortable()
-                    ->formatStateUsing(fn ($state) => CodeType::fromValue($state)->getLabel()),
+                    ->formatStateUsing(fn ($state) => KodType::fromValue($state)->getLabel()),
                 TextColumn::make('value')
                     ->searchable(isIndividual: true, isGlobal: false)
                     ->wrap()
@@ -85,7 +85,7 @@ class CodeResource extends Resource
                     ->label('Active')
                     ->sortable()
                     ->disabled(function (Model $record) {
-                        $action = Action::where('code_id', $record->id)
+                        $action = Action::where('kod_id', $record->id)
                             ->where('is_active', true)
                             ->first();
 
@@ -115,7 +115,7 @@ class CodeResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('type')
-                    ->options(CodeType::class)
+                    ->options(KodType::class)
                     ->multiple(),
                 SelectFilter::make('is_active')
                     ->options([
@@ -146,9 +146,9 @@ class CodeResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListCodes::route('/'),
-            'create' => Pages\CreateCode::route('/create'),
-            'edit' => Pages\EditCode::route('/{record}/edit'),
+            'index' => Pages\ListKods::route('/'),
+            'create' => Pages\CreateKod::route('/create'),
+            'edit' => Pages\EditKod::route('/{record}/edit'),
         ];
     }
 }

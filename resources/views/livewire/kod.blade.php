@@ -2,14 +2,14 @@
     x-data="kodData"
     class="size-full self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputCode.focus(),$wire.resetAll(),inputCode = ''})"
+    @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputKod.focus(),$wire.resetAll(),inputKod = ''})"
     x-init="
         $nextTick(() => {
             $wire.getDisplayMessage()
         })
     "
 >
-    <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'code'" x-cloak>
+    <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
         <div
             class="ml-3 mr-5 justify-self-end"
             x-cloak
@@ -20,13 +20,13 @@
             x-transition:leave-start="scale-100 opacity-100"
             x-transition:leave-end="scale-90 opacity-50"
         >
-            @if ($this->validCode)
+            @if ($this->validKod)
                 <img
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/less-than-green.svg') }}"
                     alt="less-than-green"
                 />
-            @elseif ($this->invalidCode)
+            @elseif ($this->invalidKod)
                 <img
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/less-than-red.svg') }}"
@@ -40,7 +40,7 @@
                 />
             @endif
         </div>
-        @include('input.code')
+        @include('input.kod')
         <div
             class="ml-5 mr-3 justify-self-start"
             x-cloak
@@ -51,13 +51,13 @@
             x-transition:leave-start="scale-100 opacity-100"
             x-transition:leave-end="scale-90 opacity-50"
         >
-            @if ($this->validCode)
+            @if ($this->validKod)
                 <img
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than-green.svg') }}"
                     alt="more-than-green"
                 />
-            @elseif ($this->invalidCode)
+            @elseif ($this->invalidKod)
                 <img
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than-red.svg') }}"
@@ -96,7 +96,7 @@
     </div>
 
     <div class="col-start-2 mt-3 h-0 select-none text-sm text-orange-700">
-        @error('inputCode')
+        @error('inputKod')
             {{ $message }}
         @enderror
     </div>
@@ -112,9 +112,9 @@
         x-transition:leave-start="scale-100 opacity-100"
         x-transition:leave-end="scale-90 opacity-50"
     >
-        @if ($code?->action()?->type === 'url')
+        @if ($kod?->action()?->type === 'url')
             Go to {{ $hostName }}
-        @elseif ($code?->action()?->type === 'message')
+        @elseif ($kod?->action()?->type === 'message')
             Display a message
         @endif
     </div>

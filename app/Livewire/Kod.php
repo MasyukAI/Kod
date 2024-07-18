@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\Code;
+use App\Models\Kod as KodModel;
 use App\Services\Parser;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Attributes\Computed;
@@ -11,16 +11,16 @@ use Livewire\Component;
 
 class Kod extends Component
 {
-    public ?Code $code = null;
+    public ?KodModel $kod = null;
 
     #[Validate('required|min:1')]
-    public string $inputCode = '';
+    public string $inputKod = '';
 
     public bool $actionHint = false;
 
     public ?string $hostName;
 
-    public string $inputType = 'code';
+    public string $inputType = 'kod';
 
     public string $inputPassword = '';
 
@@ -28,47 +28,47 @@ class Kod extends Component
 
     protected bool $submit = false;
 
-    protected string $prevCode = '';
+    protected string $prevKod = '';
 
-    public function mount($inputCode = ''): void
+    public function mount($inputKod = ''): void
     {
-        if (! empty($inputCode)) {
-            $this->inputCode = $this->sanitize($inputCode);
+        if (! empty($inputKod)) {
+            $this->inputKod = $this->sanitize($inputKod);
             $this->validate();
             $this->query();
             $this->handle();
         }
     }
 
-    protected function sanitize(string $inputCode): string
+    protected function sanitize(string $inputKod): string
     {
-        return str_replace(' ', '', $inputCode);
+        return str_replace(' ', '', $inputKod);
     }
 
     protected function query(): void
     {
-        $this->code = Code::withoutGlobalScopes(['user'])->where('code', $this->inputCode)->first();
+        $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->first();
 
-        if ($this->code) {
-            if ($this->code->action()?->type === 'url' && ! $this->code->is_secure && $this->code->is_active) {
-                $this->hostName = Parser::urlToHost($this->code->action()->value);
-                $this->dispatch('prefetch', 'https://'.$this->code->action()->value);
+        if ($this->kod) {
+            if ($this->kod->action()?->type === 'url' && ! $this->kod->is_secure && $this->kod->is_active) {
+                $this->hostName = Parser::urlToHost($this->kod->action()->value);
+                $this->dispatch('prefetch', 'https://'.$this->kod->action()->value);
             }
         }
     }
 
     public function handle(): void
     {
-        if ($this->code) {
-            if ($this->code->is_active) {
-                if ($this->code->is_secure) {
-                    $this->inputType = $this->code->is_secure;
+        if ($this->kod) {
+            if ($this->kod->is_active) {
+                if ($this->kod->is_secure) {
+                    $this->inputType = $this->kod->is_secure;
 
                     return;
                 }
                 $this->execute();
             } else {
-                $this->addError('inputCode', 'Inactive Code');
+                $this->addError('inputKod', 'Inactive Kod');
             }
         } else {
             $this->submit = true;
@@ -77,7 +77,7 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->code->action()?->type) {
+        match ($this->kod->action()?->type) {
             'url' => $this->goToUrl(),
             'message' => $this->displayMessage()
         };
@@ -85,7 +85,7 @@ class Kod extends Component
 
     protected function goToUrl(): void
     {
-        $this->redirect('https://'.$this->code->action()->value);
+        $this->redirect('https://'.$this->kod->action()->value);
     }
 
     protected function displayMessage(): void
@@ -101,33 +101,33 @@ class Kod extends Component
 
     public function getMessage()
     {
-        if ($this->code?->is_secure) {
+        if ($this->kod?->is_secure) {
             if ($this->auth) {
-                return $this->code?->action()->value;
+                return $this->kod?->action()->value;
             } else {
                 return '';
             }
         }
 
-        return $this->code?->action()?->value;
+        return $this->kod?->action()?->value;
     }
 
     public function search(): void
     {
-        if ($this->prevCode !== $this->inputCode) {
-            $this->updatedInputCode();
+        if ($this->prevKod !== $this->inputKod) {
+            $this->updatedInputKod();
         }
 
         $this->handle();
     }
 
-    public function updatedInputCode(): void
+    public function updatedInputKod(): void
     {
-        $this->prevCode = $this->inputCode;
+        $this->prevKod = $this->inputKod;
         $this->resetValidation();
-        $this->resetExcept('inputCode');
+        $this->resetExcept('inputKod');
 
-        if (! empty($this->inputCode)) {
+        if (! empty($this->inputKod)) {
             $this->validate();
             $this->query();
             $this->setHint();
@@ -136,26 +136,26 @@ class Kod extends Component
 
     protected function setHint(): void
     {
-        $this->actionHint = $this->code?->is_active && ! $this->code?->is_secure;
+        $this->actionHint = $this->kod?->is_active && ! $this->kod?->is_secure;
     }
 
     #[Computed()]
-    public function invalidCode(): bool
+    public function invalidKod(): bool
     {
-        return $this->code === null && $this->inputCode !== '' && $this->submit === true;
+        return $this->kod === null && $this->inputKod !== '' && $this->submit === true;
     }
 
     #[Computed()]
-    public function validCode(): bool
+    public function validKod(): bool
     {
-        return $this->code !== null && $this->inputCode !== '' && ! $this->code?->is_secure && $this->code?->is_active;
+        return $this->kod !== null && $this->inputKod !== '' && ! $this->kod?->is_secure && $this->kod?->is_active;
     }
 
     public function handlePasscode($passcode): void
     {
         $passcode = implode('', $passcode);
 
-        if (Hash::check($passcode, $this->code->passcode)) {
+        if (Hash::check($passcode, $this->kod->passcode)) {
             $this->auth = true;
             $this->dispatch('validPasscode');
             $this->execute();
@@ -170,7 +170,7 @@ class Kod extends Component
             return;
         }
 
-        if (Hash::check($this->inputPassword, $this->code->password)) {
+        if (Hash::check($this->inputPassword, $this->kod->password)) {
             $this->auth = true;
             $this->dispatch('validPassword');
             $this->execute();
@@ -181,7 +181,7 @@ class Kod extends Component
 
     public function getDisplayMessage(): void
     {
-        if ($this->code?->action()?->type === 'message' && $this->code?->is_active && ! $this->code?->is_secure) {
+        if ($this->kod?->action()?->type === 'message' && $this->kod?->is_active && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }
