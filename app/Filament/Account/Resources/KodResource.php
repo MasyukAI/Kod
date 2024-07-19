@@ -18,6 +18,7 @@ use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Pages\SubNavigationPosition;
+use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\IconColumn;
@@ -48,7 +49,7 @@ class KodResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
+    protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
     public static function getRecordTitle(?Model $record): string|null|Htmlable
     {
@@ -236,14 +237,15 @@ class KodResource extends Resource
         ];
     }
 
-    //    public static function getRecordSubNavigation(Page $page): array
-    //    {
-    //        return $page->generateNavigationItems([
-    //            ViewKod::class,
-    //            EditKod::class,
-    //            ManageActions::class,
-    //        ]);
-    //    }
+    public static function getRecordSubNavigation(Page $page): array
+    {
+        return $page->generateNavigationItems([
+            ManageActions::class,
+            ViewKod::class,
+            EditKod::class,
+
+        ]);
+    }
 
     public static function getRelations(): array
     {

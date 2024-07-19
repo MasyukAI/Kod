@@ -41,7 +41,7 @@ class Kod extends Model implements Auditable
                         ->required()
                         ->prefix(fn () => self::parentId() ? self::parentKod().' /' : '', isInline: true)
                         ->postfix(fn () => self::parentId() ? '' : 'kod', isInline: true)
-                        ->live()
+                        ->live(onBlur: true)
                         ->visibleOn('create'),
                     Placeholder::make('previewkod')
                         ->label('Preview')
