@@ -5,6 +5,7 @@ namespace App\Models;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -58,13 +59,13 @@ class Kod extends Model implements Auditable
                     TextInput::make('name')
                         ->columns(1)
                         ->columnStart(1),
-                    //                    RichEditor::make('description')
-                    //                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
-                    //                        ->columnSpanFull(),
+                    RichEditor::make('description')
+                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
+                        ->columnSpanFull(),
                     Radio::make('is_secure')
                         ->columnSpanFull()
                         ->label('Security')
-
+                        ->inline()
                         ->options([
                             0 => 'None',
                             'passcode' => 'Passcode',

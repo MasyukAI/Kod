@@ -3,10 +3,9 @@
 namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
-use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
-class ViewKod extends ViewRecord
+class KodAction extends ViewRecord
 {
     protected static string $resource = KodResource::class;
 
@@ -14,7 +13,7 @@ class ViewKod extends ViewRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > ';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Actions';
     }
 
     public function getRecordTitle(): string
@@ -25,7 +24,7 @@ class ViewKod extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            EditAction::make()->modalHeading('Edit Kod'),
+            //            EditAction::make()->modalHeading('Edit Kod'),
             //            Action::make('Maxximizer')
             //                ->label('Maxximizer')
             //                ->url(fn ($record): string => route('maxximizer-login', ['id' => $record->f_code]))

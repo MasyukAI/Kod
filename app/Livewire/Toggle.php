@@ -39,7 +39,7 @@ class Toggle extends Component implements HasForms
     {
         return $form
             ->schema([
-                Fieldset::make('Action Setup')
+                Fieldset::make('Setup')
                     ->columns(1)
                     ->schema([
                         Placeholder::make('placeholder')
@@ -54,6 +54,7 @@ class Toggle extends Component implements HasForms
                         \Filament\Forms\Components\Toggle::make('is_active')
                             ->label('Active')
                             ->onColor('success')
+                            ->offColor('danger')
 //                            ->inlineLabel()
                             ->live()
                             ->afterStateUpdated(fn () => $this->toggleRecord())
@@ -63,15 +64,17 @@ class Toggle extends Component implements HasForms
                                 } else {
                                     return false;
                                 }
-                            })
+                            }),
+                        Placeholder::make('hint')
+                            ->hiddenLabel()
+                            ->hintColor('primary')
                             ->hint(function () {
                                 if (empty($this->record->action())) {
                                     return 'Activate an action to activate this kod';
                                 } else {
                                     return null;
                                 }
-                            })
-                            ->hintColor('primary'),
+                            }),
 
                     ]),
             ]);

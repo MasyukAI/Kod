@@ -3,6 +3,7 @@
 namespace App\Filament\Account\Resources;
 
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
+use App\Filament\Account\Resources\SubKodResource\Pages\ListSubKods;
 use App\Models\SubKod;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -31,6 +32,13 @@ class SubKodResource extends Resource
     public static function table(Table $table): Table
     {
         return KodResource::table($table);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListSubKods::route('/'),
+        ];
     }
 
     public static function getRelations(): array

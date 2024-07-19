@@ -8,6 +8,7 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
+use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
@@ -20,7 +21,7 @@ class ActionsRelationManager extends RelationManager
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
 
-        return class_basename($pageClass) === 'ViewKod';
+        return class_basename($pageClass) === 'KodAction';
     }
 
     public function isReadOnly(): bool
@@ -31,22 +32,29 @@ class ActionsRelationManager extends RelationManager
     public function form(Form $form): Form
     {
         return $form
-            ->columns(1)
+            ->columns(2)
             ->schema([
                 Forms\Components\Select::make('type')
+                    ->columns(1)
                     ->required()
+                    ->markAsRequired(false)
                     ->live()
                     ->options(KodType::class)
                     ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
+                    ->columnSpanFull()
+                    ->markAsRequired(false)
                     ->disableToolbarButtons(['attachFiles'])
                     ->required()
                     ->visible(fn (Get $get) => $get('type') === 'message'),
                 Forms\Components\TextInput::make('value')
+                    ->columnSpanFull()
+                    ->markAsRequired(false)
                     ->required()
                     ->prefix('https://')
                     ->visible(fn (Get $get) => $get('type') === 'url'),
                 Forms\Components\Toggle::make('is_active')
+                    ->columnStart(1)
                     ->label('Active')
                     ->before(function ($state) {
                         if ($state) {
@@ -62,17 +70,19 @@ class ActionsRelationManager extends RelationManager
     {
         return $table
             ->columns([
-                Tables\Columns\Layout\Split::make([
+                Split::make([
                     Tables\Columns\TextColumn::make('type')
                         ->sortable()
                         ->grow(false)
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                     Tables\Columns\TextColumn::make('value')
                         ->html()
+                        ->searchable()
                         ->lineClamp(1)
                         ->wrap()
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                     Tables\Columns\ToggleColumn::make('is_active')
+                        ->sortable()
                         ->grow(false)
                         ->label('Active')
                         ->beforeStateUpdated(function ($record) {
@@ -95,6 +105,8 @@ class ActionsRelationManager extends RelationManager
                 'sm' => 1,
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('type')
+                    ->options(KodType::class),
                 //                Tables\Filters\TrashedFilter::make(),
             ])
             ->headerActions([

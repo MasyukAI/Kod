@@ -4,9 +4,10 @@ namespace App\Filament\Account\Resources;
 
 use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource\Pages\EditKod;
+use App\Filament\Account\Resources\KodResource\Pages\KodAction;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageActions;
-use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
+use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
 use App\Livewire\Toggle;
@@ -87,7 +88,7 @@ class KodResource extends Resource
                                     ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-style">&lt; '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' &gt;</span>')),
                                 IconColumn::make('is_premium')
                                     ->icon(function ($record) {
-                                        return $record->is_premium ? 'heroicon-c-check-badge' : 'heroicon-o-x-circle';
+                                        return $record->is_premium ? 'heroicon-c-check-badge' : null;
                                     })
                                     ->color('primary'),
                             ]),
@@ -115,14 +116,14 @@ class KodResource extends Resource
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
-                            ViewColumn::make('analytic')
-                                ->view('tables.columns.analytic'),
+                            //                            ViewColumn::make('analytic')
+                            //                                ->view('tables.columns.analytic'),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ViewColumn::make('view')
+                                ViewColumn::make('config')
                                     ->grow(false)
-                                    ->view('tables.columns.view-row')
+                                    ->view('tables.columns.config-row')
 //                                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record->id]))
                                     ->url(function ($record) {
                                         //                                        if ($record->parent_id) {
@@ -132,18 +133,20 @@ class KodResource extends Resource
                                         //                                            ]);
                                         //                                        }
 
-                                        return static::getUrl('view', ['record' => $record->id]);
+                                        return static::getUrl('actions', ['record' => $record->id]);
                                     }),
-                                ViewColumn::make('subkod')
-                                    ->hidden(fn ($record) => $record?->parent_id != null)
-                                    ->grow(false)
-                                    ->view('tables.columns.subkod-row')
-                                    ->url(fn ($record): string => static::getUrl('subs.index', [
-                                        'parent' => $record->id,
-                                    ])),
+                                //                                ViewColumn::make('subkod')
+                                //                                    ->hidden(fn ($record) => $record?->parent_id != null)
+                                //                                    ->grow(false)
+                                //                                    ->view('tables.columns.subkod-row')
+                                //                                    ->url(fn ($record): string => static::getUrl('subs', [
+                                //                                        'parent' => $record->id,
+                                //                                    ])),
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active')
+                                    ->onColor('success')
+                                    ->offColor('danger')
                                     ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
 
@@ -226,13 +229,14 @@ class KodResource extends Resource
     {
         return [
             'index' => ListKods::route('/'),
-            'view' => ViewKod::route('/{record}'),
+            'view' => ListKods::route('/{record}'),
+            'actions' => KodAction::route('/{record}/actions'),
             //            'create' => Pages\CreateKod::route('/create'),
             'edit' => EditKod::route('/{record}/edit'),
-            'subs.index' => ListKods::route('/{parent}/subs'),
+            //            'subs.index' => ListKods::route('/{parent}/subs'),
             //            'subs.create' => Pages\CreateSub::route('/{parent}/subs/create'),
             'subs.edit' => EditSubKod::route('/{parent}/subs/{record}/edit'),
-            'actions' => ManageActions::route('/{record}/actions'),
+            'subs' => ManageSubKods::route('/{record}/subs'),
         ];
     }
 
@@ -240,9 +244,9 @@ class KodResource extends Resource
     {
         return $page->generateNavigationItems([
             //            ManageActions::class,
-            ViewKod::class,
+            KodAction::class,
             EditKod::class,
-
+            ManageSubKods::class,
         ]);
     }
 
