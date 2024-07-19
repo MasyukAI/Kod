@@ -2,10 +2,14 @@
 
 namespace App\Livewire;
 
+use App\Enums\KodType;
+use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -35,26 +39,41 @@ class Toggle extends Component implements HasForms
     {
         return $form
             ->schema([
-                \Filament\Forms\Components\Toggle::make('is_active')
-                    ->label('Active')
-                    ->inlineLabel()
-                    ->live()
-                    ->afterStateUpdated(fn () => $this->toggleRecord())
-                    ->disabled(function () {
-                        if (empty($this->record->action())) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    })
-                    ->hint(function () {
-                        if (empty($this->record->action())) {
-                            return 'Please activate the associated action to activate this kod.';
-                        } else {
-                            return null;
-                        }
-                    })
-                    ->hintColor('primary'),
+                Fieldset::make('Action Setup')
+                    ->columns(1)
+                    ->schema([
+                        Placeholder::make('placeholder')
+                            ->hiddenLabel()
+                            ->content(function () {
+                                if ($this->record->action()) {
+                                    return new HtmlString(KodType::fromValue($this->record->action()->type)->getLabel().' : '.$this->record->action()->value);
+                                } else {
+                                    return 'No action has been setup for this kod';
+                                }
+                            }),
+                        \Filament\Forms\Components\Toggle::make('is_active')
+                            ->label('Active')
+                            ->onColor('success')
+//                            ->inlineLabel()
+                            ->live()
+                            ->afterStateUpdated(fn () => $this->toggleRecord())
+                            ->disabled(function () {
+                                if (empty($this->record->action())) {
+                                    return true;
+                                } else {
+                                    return false;
+                                }
+                            })
+                            ->hint(function () {
+                                if (empty($this->record->action())) {
+                                    return 'Activate an action to activate this kod';
+                                } else {
+                                    return null;
+                                }
+                            })
+                            ->hintColor('primary'),
+
+                    ]),
             ]);
     }
 

@@ -10,6 +10,8 @@ class ViewKod extends ViewRecord
 {
     protected static string $resource = KodResource::class;
 
+    protected static ?string $navigationLabel = 'Actions';
+
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > ';

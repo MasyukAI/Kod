@@ -37,6 +37,9 @@ class ManageActions extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
+            ->header(view('tables.kod-action-header', [
+                'heading' => 'Clients',
+            ]))
             ->recordTitleAttribute('value')
             ->columns([
                 Tables\Columns\TextColumn::make('value'),

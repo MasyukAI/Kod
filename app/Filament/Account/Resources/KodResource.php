@@ -15,7 +15,6 @@ use App\Tables\Columns\ToggleSizeable;
 use Filament\Facades\Filament;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Livewire;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Pages\SubNavigationPosition;
 use Filament\Resources\Pages\Page;
@@ -203,17 +202,17 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                TextEntry::make('name')
-                    ->inlineLabel()
-                    ->visible(fn ($record) => (bool) $record->name),
-                TextEntry::make('description')
-                    ->inlineLabel()
-                    ->visible(fn ($record) => (bool) $record->description),
-                TextEntry::make('is_secure')
-                    ->label('Security')
-                    ->inlineLabel()
-                    ->formatStateUsing(fn ($record) => $record->is_secure ? ucfirst($record->is_secure) : 'None'),
-                Livewire::make(Toggle::class),
+                //                TextEntry::make('name')
+                //                    ->inlineLabel()
+                //                    ->visible(fn ($record) => (bool) $record->name),
+                //                TextEntry::make('description')
+                //                    ->inlineLabel()
+                //                    ->visible(fn ($record) => (bool) $record->description),
+                //                TextEntry::make('is_secure')
+                //                    ->label('Security')
+                //                    ->inlineLabel()
+                //                    ->formatStateUsing(fn ($record) => $record->is_secure ? ucfirst($record->is_secure) : 'None'),
+                Livewire::make(Toggle::class)->columnSpanFull(),
             ]);
     }
 
@@ -240,7 +239,7 @@ class KodResource extends Resource
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
-            ManageActions::class,
+            //            ManageActions::class,
             ViewKod::class,
             EditKod::class,
 
