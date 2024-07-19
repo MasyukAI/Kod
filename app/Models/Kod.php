@@ -5,9 +5,7 @@ namespace App\Models;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Get;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -60,13 +58,13 @@ class Kod extends Model implements Auditable
                     TextInput::make('name')
                         ->columns(1)
                         ->columnStart(1),
-                    RichEditor::make('description')
-                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
-                        ->columnSpanFull(),
+                    //                    RichEditor::make('description')
+                    //                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
+                    //                        ->columnSpanFull(),
                     Radio::make('is_secure')
                         ->columnSpanFull()
                         ->label('Security')
-                        ->inline()
+
                         ->options([
                             0 => 'None',
                             'passcode' => 'Passcode',
@@ -75,7 +73,8 @@ class Kod extends Model implements Auditable
                         ->default(0)
                         ->live(),
                     TextInput::make('passcode')
-                        ->columnSpanFull()
+                        ->columns(1)
+                        ->columnStart(1)
                         ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
                         ->password()
                         ->revealable()
@@ -86,7 +85,8 @@ class Kod extends Model implements Auditable
                         ->dehydrated(fn (?string $state): bool => filled($state))
                         ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                     TextInput::make('password')
-                        ->columnSpanFull()
+                        ->columns(1)
+                        ->columnStart(1)
                         ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
                         ->password()
                         ->revealable()
@@ -94,24 +94,24 @@ class Kod extends Model implements Auditable
                         ->dehydrated(fn (?string $state): bool => filled($state))
                         ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                 ]),
-            Toggle::make('is_active')
-                ->label('Active')
-                ->disabled(function (Model $record) {
-                    if (empty($record->action())) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                })
-                ->hint(function ($record) {
-                    if (empty($record->action())) {
-                        return 'Please activate the associated action to activate this kod.';
-                    } else {
-                        return null;
-                    }
-                })
-                ->hintColor('primary')
-                ->visibleOn(['view', 'edit']),
+            //            Toggle::make('is_active')
+            //                ->label('Active')
+            //                ->disabled(function (Model $record) {
+            //                    if (empty($record->action())) {
+            //                        return true;
+            //                    } else {
+            //                        return false;
+            //                    }
+            //                })
+            //                ->hint(function ($record) {
+            //                    if (empty($record->action())) {
+            //                        return 'Please activate the associated action to activate this kod.';
+            //                    } else {
+            //                        return null;
+            //                    }
+            //                })
+            //                ->hintColor('primary')
+            //                ->visibleOn(['view', 'edit']),
         ];
     }
 
@@ -131,6 +131,13 @@ class Kod extends Model implements Auditable
         return self::find(self::parentId())->kod;
     }
 
+    protected static function booted(): void
+    {
+        static::addGlobalScope('user', function ($query) {
+            $query->where('user_id', auth()->id());
+        });
+    }
+
     public function action(): ?Model
     {
         return $this->actions()->where('is_active', true)->first();
@@ -139,13 +146,6 @@ class Kod extends Model implements Auditable
     public function actions(): HasMany
     {
         return $this->hasMany(Action::class);
-    }
-
-    protected static function booted(): void
-    {
-        static::addGlobalScope('user', function ($query) {
-            $query->where('user_id', auth()->id());
-        });
     }
 
     public function user(): BelongsTo

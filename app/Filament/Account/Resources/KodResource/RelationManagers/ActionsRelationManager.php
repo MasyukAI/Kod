@@ -17,6 +17,17 @@ class ActionsRelationManager extends RelationManager
 {
     protected static string $relationship = 'actions';
 
+    public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
+    {
+
+        return class_basename($pageClass) === 'ViewKod';
+    }
+
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public function form(Form $form): Form
     {
         return $form

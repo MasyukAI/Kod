@@ -3,7 +3,6 @@
 namespace App\Filament\Traits;
 
 use Exception;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
@@ -68,13 +67,13 @@ trait HasParentResource
             ->afterLast('.');
     }
 
-    protected function applyFiltersToTableQuery(Builder $query): Builder
-    {
-        // Apply any filters before the parent relationship key is applied.
-        $query = parent::applyFiltersToTableQuery($query);
-
-        return $query->where($this->getParentRelationshipKey(), $this->parent->getKey());
-    }
+    //    protected function applyFiltersToTableQuery(Builder $query): Builder
+    //    {
+    //        // Apply any filters before the parent relationship key is applied.
+    //        $query = parent::applyFiltersToTableQuery($query);
+    //
+    //        return $query->where($this->getParentRelationshipKey(), $this->parent->getKey());
+    //    }
 
     public function getParentRelationshipKey(): string
     {

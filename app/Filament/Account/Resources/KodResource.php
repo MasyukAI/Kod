@@ -5,13 +5,19 @@ namespace App\Filament\Account\Resources;
 use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource\Pages\EditKod;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
+use App\Filament\Account\Resources\KodResource\Pages\ManageActions;
+use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
-use App\Filament\Account\Resources\SubKodResource\Pages\ListSubKods;
+use App\Livewire\Toggle;
 use App\Models\Kod;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Facades\Filament;
 use Filament\Forms\Form;
+use Filament\Infolists\Components\Livewire;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Infolist;
+use Filament\Pages\SubNavigationPosition;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\IconColumn;
@@ -34,19 +40,19 @@ use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class KodResource extends Resource
 {
+    public static string $parentResource = KodResource::class;
+
     protected static ?string $model = Kod::class;
 
+    protected static ?string $navigationLabel = 'My Kods';
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
 
     public static function getRecordTitle(?Model $record): string|null|Htmlable
     {
         return $record->kod;
-    }
-
-    public static function form(Form $form): Form
-    {
-        return $form
-            ->schema(Kod::getFormSchema());
     }
 
     public static function table(Table $table): Table
@@ -114,19 +120,19 @@ class KodResource extends Resource
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ViewColumn::make('edit')
+                                ViewColumn::make('view')
                                     ->grow(false)
-                                    ->view('tables.columns.edit-row')
+                                    ->view('tables.columns.view-row')
 //                                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record->id]))
                                     ->url(function ($record) {
-                                        if ($record->parent_id) {
-                                            return static::getUrl('subs.edit', [
-                                                'parent' => $record->parent_id,
-                                                'record' => $record->id,
-                                            ]);
-                                        }
+                                        //                                        if ($record->parent_id) {
+                                        //                                            return static::getUrl('subs.edit', [
+                                        //                                                'parent' => $record->parent_id,
+                                        //                                                'record' => $record->id,
+                                        //                                            ]);
+                                        //                                        }
 
-                                        return static::getUrl('edit', ['record' => $record->id]);
+                                        return static::getUrl('view', ['record' => $record->id]);
                                     }),
                                 ViewColumn::make('subkod')
                                     ->hidden(fn ($record) => $record?->parent_id != null)
@@ -192,17 +198,52 @@ class KodResource extends Resource
         return route($routeFullName, $parameters, $isAbsolute);
     }
 
+    public static function infolist(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                TextEntry::make('name')
+                    ->inlineLabel()
+                    ->visible(fn ($record) => (bool) $record->name),
+                TextEntry::make('description')
+                    ->inlineLabel()
+                    ->visible(fn ($record) => (bool) $record->description),
+                TextEntry::make('is_secure')
+                    ->label('Security')
+                    ->inlineLabel()
+                    ->formatStateUsing(fn ($record) => $record->is_secure ? ucfirst($record->is_secure) : 'None'),
+                Livewire::make(Toggle::class),
+            ]);
+    }
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema(Kod::getFormSchema());
+    }
+
     public static function getPages(): array
     {
         return [
             'index' => ListKods::route('/'),
+            'view' => ViewKod::route('/{record}'),
             //            'create' => Pages\CreateKod::route('/create'),
             'edit' => EditKod::route('/{record}/edit'),
-            'subs.index' => ListSubKods::route('/{parent}/subs'),
+            'subs.index' => ListKods::route('/{parent}/subs'),
             //            'subs.create' => Pages\CreateSub::route('/{parent}/subs/create'),
             'subs.edit' => EditSubKod::route('/{parent}/subs/{record}/edit'),
+            'actions' => ManageActions::route('/{record}/actions'),
         ];
     }
+
+    //    public static function getRecordSubNavigation(Page $page): array
+    //    {
+    //        return $page->generateNavigationItems([
+    //            ViewKod::class,
+    //            EditKod::class,
+    //            ManageActions::class,
+    //        ]);
+    //    }
 
     public static function getRelations(): array
     {
