@@ -72,17 +72,17 @@ class ActionsRelationManager extends RelationManager
             ->columns([
                 Split::make([
                     Tables\Columns\TextColumn::make('type')
-                        ->sortable()
+//                        ->sortable()
                         ->grow(false)
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                     Tables\Columns\TextColumn::make('value')
                         ->html()
-                        ->searchable()
+//                        ->searchable()
                         ->lineClamp(1)
                         ->wrap()
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                     Tables\Columns\ToggleColumn::make('is_active')
-                        ->sortable()
+//                        ->sortable()
                         ->grow(false)
                         ->label('Active')
                         ->beforeStateUpdated(function ($record) {
@@ -105,8 +105,8 @@ class ActionsRelationManager extends RelationManager
                 'sm' => 1,
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('type')
-                    ->options(KodType::class),
+                //                Tables\Filters\SelectFilter::make('type')
+                //                    ->options(KodType::class),
                 //                Tables\Filters\TrashedFilter::make(),
             ])
             ->headerActions([

@@ -6,13 +6,13 @@ use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource\Pages\EditKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
-use App\Filament\Account\Resources\KodResource\Pages\ManageActions;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
 use App\Livewire\Toggle;
 use App\Models\Kod;
 use App\Tables\Columns\ToggleSizeable;
+use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Facades\Filament;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Livewire;
@@ -102,6 +102,7 @@ class KodResource extends Resource
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('type')
+                                ->label('Action Type')
                                 ->sortable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                             TextColumn::make('value')
@@ -125,31 +126,14 @@ class KodResource extends Resource
                                 ViewColumn::make('config')
                                     ->grow(false)
                                     ->view('tables.columns.config-row')
-//                                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record->id]))
                                     ->url(function ($record) {
-                                        //                                        if ($record->parent_id) {
-                                        //                                            return static::getUrl('subs.edit', [
-                                        //                                                'parent' => $record->parent_id,
-                                        //                                                'record' => $record->id,
-                                        //                                            ]);
-                                        //                                        }
-
                                         return route('filament.account.resources.kods.actions', [
                                             'record' => $record->id,
                                         ]);
                                     }),
-                                //                                ViewColumn::make('subkod')
-                                //                                    ->hidden(fn ($record) => $record?->parent_id != null)
-                                //                                    ->grow(false)
-                                //                                    ->view('tables.columns.subkod-row')
-                                //                                    ->url(fn ($record): string => static::getUrl('subs', [
-                                //                                        'parent' => $record->id,
-                                //                                    ])),
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
-                                    ->label('Active')
-                                    ->onColor('success')
-                                    ->offColor('danger')
+                                    ->label('Active Status')
                                     ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
 
@@ -208,6 +192,13 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
+                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+                //                    ->linkBlank(),
                 //                TextEntry::make('name')
                 //                    ->inlineLabel()
                 //                    ->visible(fn ($record) => (bool) $record->name),

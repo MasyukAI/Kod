@@ -29,7 +29,7 @@
 
 .kods-grid-footer div {
     align-items: center;
-    column-gap: 0.5rem;
+    /*column-gap: 0.5rem;*/
     grid-template-columns: 1fr auto auto;
 }
 
@@ -78,7 +78,7 @@
         grid-row-end: 4;
     }
 
-    .kods-edit-button {
+    .kods-config-button {
         grid-template-columns: auto auto !important;
     }
 
