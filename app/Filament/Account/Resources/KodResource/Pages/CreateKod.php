@@ -16,10 +16,10 @@ class CreateKod extends CreateRecord
         return [
             CreateAction::make()
                 ->icon('heroicon-m-plus')
-                ->label('Create Kod')
-                ->modalHeading('Create Kod')
+                ->label('Create Kodd')
+                ->modalHeading('Create Kosd')
                 ->createAnother(false)
-                ->successRedirectUrl(fn (Model $record): string => route('filament.account.resources.kods.view', [
+                ->successRedirectUrl(fn (Model $record): string => route('filament.account.resources.kods.actions', [
                     'record' => $record->id,
                 ]))
                 ->mutateFormDataUsing(function (array $data): array {

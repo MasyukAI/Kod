@@ -10,6 +10,7 @@ use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
@@ -128,15 +129,17 @@ class ManageSubKods extends ManageRelatedRecords
                                     ->view('tables.columns.config-row')
 //                                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record->id]))
                                     ->url(function ($record) {
-                                        return 'https://www.yahoo.com';
+                                        //                                        return 'https://www.yahoo.com';
                                         //                                        if ($record->parent_id) {
                                         //                                            return static::getUrl('subs.edit', [
                                         //                                                'parent' => $record->parent_id,
                                         //                                                'record' => $record->id,
                                         //                                            ]);
                                         //                                        }
-
-                                        return static::getUrl('actions', ['record' => $record->id]);
+                                        return route('filament.account.resources.kods.actions', [
+                                            'record' => $record->id,
+                                        ]);
+                                        //                                        return static::getUrl('actions', ['record' => $record->id]);
                                     }),
                                 //                                ViewColumn::make('subkod')
                                 //                                    ->hidden(fn ($record) => $record?->parent_id != null)
@@ -162,11 +165,10 @@ class ManageSubKods extends ManageRelatedRecords
             ])
             ->filters([
                 SelectFilter::make('type')
-                    ->options(KodType::class)
-                    ->multiple(),
-                TernaryFilter::make('is_active'),
-                TernaryFilter::make('is_secure'),
-                TernaryFilter::make('is_premium'),
+                    ->options(KodType::class),
+                TernaryFilter::make('is_active')->label('Active'),
+                TernaryFilter::make('is_secure')->label('Security'),
+                TernaryFilter::make('is_premium')->label('Premium'),
                 SelectFilter::make('action.status')
                     ->options([
                         1 => 'Active',
@@ -178,6 +180,23 @@ class ManageSubKods extends ManageRelatedRecords
             ])
             ->actions([
                 //                Tables\Actions\EditAction::make(),
+            ])
+            ->headerActions([
+                CreateAction::make()
+                    ->icon('heroicon-m-plus')
+                    ->label('Create Sub Kod')
+                    ->modalHeading('Create Sub Kod')
+                    ->createAnother(false)
+                    ->successRedirectUrl(fn ($record): string => route('filament.account.resources.kods.actions', [
+                        'record' => $record->id,
+                    ]))
+                    ->mutateFormDataUsing(function (array $data): array {
+                        $data['parent_id'] = $this->getRecord()->id;
+                        $data['user_id'] = auth()->id();
+                        $data['subkod'] = $this->getRecord()->kod.'/'.$data['kod'];
+
+                        return $data;
+                    }),
             ])
             ->bulkActions([
                 //                Tables\Actions\BulkActionGroup::make([
@@ -194,6 +213,7 @@ class ManageSubKods extends ManageRelatedRecords
         return $form
             ->schema([
                 Forms\Components\TextInput::make('kod')
+                    ->unique()
                     ->required()
                     ->maxLength(255),
             ]);

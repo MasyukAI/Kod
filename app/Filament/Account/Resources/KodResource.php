@@ -62,10 +62,11 @@ class KodResource extends Resource
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
-                $query->leftjoin('actions', function (JoinClause $join) {
-                    $join->on('actions.kod_id', '=', 'kods.id')
-                        ->where('actions.is_active', true);
-                })->select('kods.*', 'actions.type as type', 'actions.value as value', 'actions.is_active as action_active');
+                $query->where('parent_id', null)
+                    ->leftJoin('actions', function (JoinClause $join) {
+                        $join->on('actions.kod_id', '=', 'kods.id')
+                            ->where('actions.is_active', true);
+                    })->select('kods.*', 'actions.type as type', 'actions.value as value', 'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -133,7 +134,9 @@ class KodResource extends Resource
                                         //                                            ]);
                                         //                                        }
 
-                                        return static::getUrl('actions', ['record' => $record->id]);
+                                        return route('filament.account.resources.kods.actions', [
+                                            'record' => $record->id,
+                                        ]);
                                     }),
                                 //                                ViewColumn::make('subkod')
                                 //                                    ->hidden(fn ($record) => $record?->parent_id != null)

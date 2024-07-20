@@ -37,6 +37,7 @@ class Kod extends Model implements Auditable
                 ->columns(2)
                 ->schema([
                     TextInput::make('kod')
+                        ->unique()
                         ->columns(1)
                         ->autofocus()
                         ->required()

@@ -8,7 +8,6 @@ use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 
 class ListKods extends ListRecords
 {
@@ -29,7 +28,7 @@ class ListKods extends ListRecords
                 ->label('Create Kod')
                 ->modalHeading('Create Kod')
                 ->createAnother(false)
-                ->successRedirectUrl(fn (Model $record): string => route('filament.account.resources.kods.view', [
+                ->successRedirectUrl(fn ($record): string => route('filament.account.resources.kods.actions', [
                     'record' => $record->id,
                 ]))
                 ->mutateFormDataUsing(function (array $data): array {
@@ -42,12 +41,12 @@ class ListKods extends ListRecords
         ];
     }
 
-    protected function getTableQuery(): ?Builder
-    {
-        if ($this->parent) {
-            return static::getResource()::getEloquentQuery()->where('parent_id', $this->parent->id);
-        }
-
-        return static::getResource()::getEloquentQuery()->where('parent_id', null);
-    }
+    //    protected function getTableQuery(): ?Builder
+    //    {
+    //        //        if ($this->parent) {
+    //        //            return static::getResource()::getEloquentQuery()->where('parent_id', $this->parent->id);
+    //        //        }
+    //
+    //        return static::getResource()::getEloquentQuery()->where('parent_id', null);
+    //    }
 }
