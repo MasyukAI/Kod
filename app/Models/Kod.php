@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Closure;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -37,13 +38,18 @@ class Kod extends Model implements Auditable
                 ->columns(2)
                 ->schema([
                     TextInput::make('kod')
-                        ->unique()
+                        ->rules([
+                            fn (): Closure => function (string $attribute, $value, Closure $fail) {
+                                if (Kod::where('kod', $value.'kod')->where('parent_id')->exists()) {
+                                    $fail('The kod has already been taken.');
+                                }
+                            },
+                        ])
                         ->columns(1)
                         ->autofocus()
                         ->required()
-                        ->prefix(fn () => self::parentId() ? self::parentKod().' /' : '', isInline: true)
-                        ->postfix(fn () => self::parentId() ? '' : 'kod', isInline: true)
-                        ->live(onBlur: true)
+                        ->postfix('kod', isInline: true)
+                        ->live(debounce: 500)
                         ->visibleOn('create'),
                     Placeholder::make('previewkod')
                         ->label('Preview')
@@ -51,10 +57,6 @@ class Kod extends Model implements Auditable
                         ->columnStart(1)
                         ->visible(fn (Get $get, $operation) => $get('kod') !== null && $get('kod') !== '' && $operation === 'create')
                         ->content(function (Get $get) {
-                            if (self::parentId()) {
-                                return new HtmlString('<span class="kod-value-style">< '.self::parentKod().'/'.$get('kod').' ><br />kod.my/'.self::parentKod().'/'.$get('kod').'</span>');
-                            }
-
                             return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />kod.my/'.$get('kod').'kod</span>');
                         }),
                     TextInput::make('name')
@@ -96,41 +98,7 @@ class Kod extends Model implements Auditable
                         ->dehydrated(fn (?string $state): bool => filled($state))
                         ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                 ]),
-            //            Toggle::make('is_active')
-            //                ->label('Active')
-            //                ->disabled(function (Model $record) {
-            //                    if (empty($record->action())) {
-            //                        return true;
-            //                    } else {
-            //                        return false;
-            //                    }
-            //                })
-            //                ->hint(function ($record) {
-            //                    if (empty($record->action())) {
-            //                        return 'Please activate the associated action to activate this kod.';
-            //                    } else {
-            //                        return null;
-            //                    }
-            //                })
-            //                ->hintColor('primary')
-            //                ->visibleOn(['view', 'edit']),
         ];
-    }
-
-    public static function parentId(): ?string
-    {
-        $referer = request()->header('referer');
-
-        if (str_contains($referer, 'subs')) {
-            return explode('/', trim(parse_url($referer, PHP_URL_PATH), '/'))[1];
-        }
-
-        return null;
-    }
-
-    public static function parentKod(): ?string
-    {
-        return self::find(self::parentId())->kod;
     }
 
     protected static function booted(): void

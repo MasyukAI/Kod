@@ -30,7 +30,12 @@ class AccountPanelProvider extends PanelProvider
             ->favicon(asset('images/favicon.ico'))
             ->login()
             ->colors([
-                'primary' => Color::Purple,
+                //                'danger' => Color::Red,
+                'gray' => Color::Emerald,
+                //                'info' => Color::Blue,
+                'primary' => Color::Lime,
+                //                'success' => Color::Green,
+                //                'warning' => Color::Amber,
             ])
             ->discoverResources(in: app_path('Filament/Account/Resources'), for: 'App\\Filament\\Account\\Resources')
             ->discoverPages(in: app_path('Filament/Account/Pages'), for: 'App\\Filament\\Account\\Pages')

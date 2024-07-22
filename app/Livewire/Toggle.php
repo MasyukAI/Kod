@@ -53,7 +53,6 @@ class Toggle extends Component implements HasForms
                             }),
                         \Filament\Forms\Components\Toggle::make('is_active')
                             ->label('Active')
-//                            ->inlineLabel()
                             ->live()
                             ->afterStateUpdated(fn () => $this->toggleRecord())
                             ->disabled(function () {

@@ -7,6 +7,7 @@ use App\Filament\Account\Resources\KodResource\Pages\EditKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
+use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
 use App\Livewire\Toggle;
@@ -41,8 +42,6 @@ use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class KodResource extends Resource
 {
-    public static string $parentResource = KodResource::class;
-
     protected static ?string $model = Kod::class;
 
     protected static ?string $navigationLabel = 'My Kods';
@@ -50,11 +49,6 @@ class KodResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
-
-    public static function getRecordTitle(?Model $record): string|null|Htmlable
-    {
-        return $record->kod;
-    }
 
     public static function table(Table $table): Table
     {
@@ -173,6 +167,77 @@ class KodResource extends Resource
             ->extremePaginationLinks();
     }
 
+    public static function infolist(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
+                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+                //                    ->linkBlank(),
+                //                TextEntry::make('name')
+                //                    ->inlineLabel()
+                //                    ->visible(fn () => dd($record)),
+                //                                    ->visible(fn ($record) => (bool) $record->name),
+                //                TextEntry::make('description')
+                //                    ->inlineLabel()
+                //                    ->visible(fn ($record) => (bool) $record->description),
+                //                TextEntry::make('is_secure')
+                //                    ->label('Security')
+                //                    ->inlineLabel()
+                //                    ->formatStateUsing(fn ($record) => $record->is_secure ? ucfirst($record->is_secure) : 'None'),
+                Livewire::make(Toggle::class)
+                    ->columnSpanFull(),
+            ]);
+    }
+
+    public static function overview(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
+                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+            ]);
+    }
+
+    public static function getRecordTitle(?Model $record): string|null|Htmlable
+    {
+        return $record->kod;
+    }
+
+    public static function getRecordSubNavigation(Page $page): array
+    {
+        return $page->generateNavigationItems([
+            //            ManageActions::class,
+            KodAction::class,
+            EditKod::class,
+            ManageSubKods::class,
+            ViewKod::class,
+        ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListKods::route('/'),
+            'view' => ViewKod::route('/{record}'),
+            'actions' => KodAction::route('/{record}/actions'),
+            //            'create' => Pages\CreateKod::route('/create'),
+            'edit' => EditKod::route('/{record}/edit'),
+            //            'subs.index' => ListKods::route('/{parent}/subs'),
+            //            'subs.create' => Pages\CreateSub::route('/{parent}/subs/create'),
+            'subs.edit' => EditSubKod::route('/{parent}/subs/{record}/edit'),
+            'subs' => ManageSubKods::route('/{record}/subs'),
+        ];
+    }
+
     public static function getUrl(string $name = 'index', array $parameters = [], bool $isAbsolute = true, ?string $panel = null, ?Model $tenant = null): string
     {
         $parameters['tenant'] ??= ($tenant ?? Filament::getTenant());
@@ -188,66 +253,16 @@ class KodResource extends Resource
         return route($routeFullName, $parameters, $isAbsolute);
     }
 
-    public static function infolist(Infolist $infolist): Infolist
+    public static function getRelations(): array
     {
-        return $infolist
-            ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
-                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
-                //                    ->linkBlank(),
-                //                TextEntry::make('name')
-                //                    ->inlineLabel()
-                //                    ->visible(fn ($record) => (bool) $record->name),
-                //                TextEntry::make('description')
-                //                    ->inlineLabel()
-                //                    ->visible(fn ($record) => (bool) $record->description),
-                //                TextEntry::make('is_secure')
-                //                    ->label('Security')
-                //                    ->inlineLabel()
-                //                    ->formatStateUsing(fn ($record) => $record->is_secure ? ucfirst($record->is_secure) : 'None'),
-                Livewire::make(Toggle::class)->columnSpanFull(),
-            ]);
+        return [
+            ActionsRelationManager::class,
+        ];
     }
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema(Kod::getFormSchema());
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => ListKods::route('/'),
-            'view' => ListKods::route('/{record}'),
-            'actions' => KodAction::route('/{record}/actions'),
-            //            'create' => Pages\CreateKod::route('/create'),
-            'edit' => EditKod::route('/{record}/edit'),
-            //            'subs.index' => ListKods::route('/{parent}/subs'),
-            //            'subs.create' => Pages\CreateSub::route('/{parent}/subs/create'),
-            'subs.edit' => EditSubKod::route('/{parent}/subs/{record}/edit'),
-            'subs' => ManageSubKods::route('/{record}/subs'),
-        ];
-    }
-
-    public static function getRecordSubNavigation(Page $page): array
-    {
-        return $page->generateNavigationItems([
-            //            ManageActions::class,
-            KodAction::class,
-            EditKod::class,
-            ManageSubKods::class,
-        ]);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            ActionsRelationManager::class,
-        ];
     }
 }

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(User::class);
             $table->foreignId('parent_id')->nullable()->constrained('kods');
-            $table->string('kod')->unique();
+            $table->string('kod');
             $table->string('subkod')->nullable();
             $table->string('name')->nullable();
             $table->text('description')->nullable();

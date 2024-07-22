@@ -6,8 +6,12 @@ use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource;
 use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
 use App\Tables\Columns\ToggleSizeable;
-use Filament\Forms;
+use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Actions\CreateAction;
@@ -21,9 +25,12 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Unique;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class ManageSubKods extends ManageRelatedRecords
@@ -210,12 +217,67 @@ class ManageSubKods extends ManageRelatedRecords
 
     public function form(Form $form): Form
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('kod')
-                    ->unique()
-                    ->required()
-                    ->maxLength(255),
-            ]);
+        return $form->schema([
+            \Filament\Forms\Components\Grid::make()
+                ->columns(2)
+                ->schema([
+                    TextInput::make('kod')
+                        ->unique(modifyRuleUsing: function (Unique $rule) {
+                            return $rule->where('parent_id', $this->getRecord()->id);
+                        })
+                        ->columns(1)
+                        ->autofocus()
+                        ->required()
+                        ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
+                        ->live(onBlur: true)
+                        ->visibleOn('create'),
+                    Placeholder::make('previewkod')
+                        ->label('Preview')
+                        ->columns(1)
+                        ->columnStart(1)
+                        ->visible(fn (Get $get, $operation) => $get('kod') !== null && $get('kod') !== '' && $operation === 'create')
+                        ->content(function (Get $get) {
+                            return new HtmlString('<span class="kod-value-style">< '.$this->getRecord()->kod.'/'.$get('kod').' ><br />kod.my/'.$this->getRecord()->kod.'/'.$get('kod').'</span>');
+                        }),
+                    TextInput::make('name')
+                        ->columns(1)
+                        ->columnStart(1),
+                    RichEditor::make('description')
+                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
+                        ->columnSpanFull(),
+                    Radio::make('is_secure')
+                        ->columnSpanFull()
+                        ->label('Security')
+                        ->inline()
+                        ->options([
+                            0 => 'None',
+                            'passcode' => 'Passcode',
+                            'password' => 'Password',
+                        ])
+                        ->default(0)
+                        ->live(),
+                    TextInput::make('passcode')
+                        ->columns(1)
+                        ->columnStart(1)
+                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                        ->password()
+                        ->revealable()
+                        ->rules('numeric|digits:6')
+                        ->mask('999999')
+                        ->hint('Enter a 6-digit passcode')
+                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                        ->dehydrated(fn (?string $state): bool => filled($state))
+                        ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                    TextInput::make('password')
+                        ->columns(1)
+                        ->columnStart(1)
+                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                        ->password()
+                        ->revealable()
+                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                        ->dehydrated(fn (?string $state): bool => filled($state))
+                        ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                ]),
+        ]);
     }
 }
