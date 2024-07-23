@@ -4,7 +4,9 @@ namespace App\Filament\Account\Resources;
 
 use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource\Pages\EditKod;
+use App\Filament\Account\Resources\KodResource\Pages\InsightsKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
+use App\Filament\Account\Resources\KodResource\Pages\LinksKod;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
 use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
@@ -207,6 +209,32 @@ class KodResource extends Resource
             ]);
     }
 
+    public static function links(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
+                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+            ]);
+    }
+
+    public static function insights(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
+                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+            ]);
+    }
+
     public static function getRecordTitle(?Model $record): string|null|Htmlable
     {
         return $record->kod;
@@ -218,6 +246,8 @@ class KodResource extends Resource
             KodAction::class,
             EditKod::class,
             ManageSubKods::class,
+            LinksKod::class,
+            InsightsKod::class,
             ViewKod::class,
         ]);
     }
@@ -228,6 +258,8 @@ class KodResource extends Resource
             'index' => ListKods::route('/'),
             'view' => ViewKod::route('/{record}'),
             'actions' => KodAction::route('/{record}/actions'),
+            'insights' => InsightsKod::route('/{record}/insights'),
+            'links' => LinksKod::route('/{record}/links'),
             //            'create' => Pages\CreateKod::route('/create'),
             'edit' => EditKod::route('/{record}/edit'),
             //            'subs.index' => ListKods::route('/{parent}/subs'),
