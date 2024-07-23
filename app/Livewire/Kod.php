@@ -34,27 +34,26 @@ class Kod extends Component
 
     protected string $prevKod = '';
 
-    public function subKod($inputKod, $inputSubKod): void
+    public function mount($inputKod = null, $inputSubKod = null): void
     {
-        $this->first = $this->sanitize($inputKod);
-        $this->second = $this->sanitize($inputSubKod);
+        if ($inputKod) {
+            if ($inputSubKod) {
+                $this->first = $this->sanitize($inputKod);
+                $this->second = $this->sanitize($inputSubKod);
+                $this->inputKod = $this->first.'/'.$this->second;
+            } else {
+                $this->inputKod = $this->sanitize($inputKod);
+            }
 
-        $this->mount($this->first.'/'.$this->second);
+            $this->validate();
+            $this->query();
+            $this->handle();
+        }
     }
 
     protected function sanitize(string $inputKod): string
     {
         return str_replace(' ', '', $inputKod);
-    }
-
-    public function mount($inputKod = ''): void
-    {
-        if (! empty($inputKod)) {
-            $this->inputKod = $this->sanitize($inputKod);
-            $this->validate();
-            $this->query();
-            $this->handle();
-        }
     }
 
     protected function query(): void
@@ -82,6 +81,7 @@ class Kod extends Component
 
                     return;
                 }
+
                 $this->execute();
             } else {
                 $this->addError('inputKod', 'Inactive Kod');
@@ -108,13 +108,6 @@ class Kod extends Component
     {
         $this->dispatch('open-modal', id: 'message-dialog');
 
-    }
-
-    public function rules()
-    {
-        return [
-            'inputKod' => 'required|min:1',
-        ];
     }
 
     public function resetAll(): void

@@ -19,7 +19,11 @@ use Illuminate\Support\Facades\Route;
 //});
 //
 //Route::get('@{inputKod}', Mention::class);
-
 // This is the main route to handle codes
-Route::get('{inputKod}/{inputSubKod}', [Kod::class, 'subKod']);
-Route::get('{inputKod?}', Kod::class);
+//Route::get('{inputKod}/{inputSubKod}', function ($inputKod, $inputSubKod) {
+//    $combined = $inputKod.'/'.$inputSubKod;
+//
+//    return app()->call(Kod::class, ['inputKod' => $combined], 'mount');
+//});
+//Route::get('{inputKod}/{inputSubKod}', SubKod::class);
+Route::get('{inputKod?}/{inputSubKod?}', Kod::class);
