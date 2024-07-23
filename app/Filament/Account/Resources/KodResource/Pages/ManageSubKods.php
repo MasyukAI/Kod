@@ -91,6 +91,7 @@ class ManageSubKods extends ManageRelatedRecords
                         Stack::make([
                             Split::make([
                                 TextColumn::make('kod')
+                                    ->label('Sub Kod')
                                     ->tooltip('Click to copy this KOD')
                                     ->grow(false)
                                     ->lineClamp(1)
@@ -116,6 +117,7 @@ class ManageSubKods extends ManageRelatedRecords
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('type')
+                                ->label('Action Type')
                                 ->sortable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                             TextColumn::make('value')
@@ -162,7 +164,7 @@ class ManageSubKods extends ManageRelatedRecords
                                 //                                    ])),
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
-                                    ->label('Active')
+                                    ->label('Active Status')
                                     ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
 

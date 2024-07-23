@@ -27,3 +27,7 @@ use Illuminate\Support\Facades\Route;
 //});
 //Route::get('{inputKod}/{inputSubKod}', SubKod::class);
 Route::get('{inputKod?}/{inputSubKod?}', Kod::class);
+
+Route::fallback(function () {
+    return redirect('/');
+});
