@@ -52,10 +52,11 @@ class Kod extends Component
     protected function query(): void
     {
         if ($this->first && $this->second) {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])
-                ->where('kod', $this->second)
-                ->where('parent_id', KodModel::withoutGlobalScopes(['user'])->where('kod', $this->first)->where('parent_id')->value('id'))
-                ->first();
+            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('subkod', $this->inputKod)->first();
+            //            $this->kod = KodModel::withoutGlobalScopes(['user'])
+            //                ->where('kod', $this->second)
+            //                ->where('parent_id', KodModel::withoutGlobalScopes(['user'])->where('kod', $this->first)->where('parent_id')->value('id'))
+            //                ->first();
         } else {
             $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->where('parent_id')->first();
         }
