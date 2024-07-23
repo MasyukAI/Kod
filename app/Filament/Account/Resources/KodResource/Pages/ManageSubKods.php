@@ -4,7 +4,6 @@ namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource;
-use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -49,21 +48,6 @@ class ManageSubKods extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Sub Kods';
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => ListKods::route('/'),
-            'view' => ListKods::route('/{record}'),
-            'actions' => KodAction::route('/{record}/actions'),
-            //            'create' => Pages\CreateKod::route('/create'),
-            'edit' => EditKod::route('/{record}/edit'),
-            //            'subs.index' => ListKods::route('/{parent}/subs'),
-            //            'subs.create' => Pages\CreateSub::route('/{parent}/subs/create'),
-            'subs.edit' => EditSubKod::route('/{parent}/subs/{record}/edit'),
-            'subs' => ManageSubKods::route('/{record}/subs'),
-        ];
     }
 
     public function getTitle(): string
@@ -138,30 +122,14 @@ class ManageSubKods extends ManageRelatedRecords
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ViewColumn::make('view')
+                                ViewColumn::make('actions')
                                     ->grow(false)
-                                    ->view('tables.columns.config-row')
-//                                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record->id]))
+                                    ->view('tables.columns.actions-row')
                                     ->url(function ($record) {
-                                        //                                        return 'https://www.yahoo.com';
-                                        //                                        if ($record->parent_id) {
-                                        //                                            return static::getUrl('subs.edit', [
-                                        //                                                'parent' => $record->parent_id,
-                                        //                                                'record' => $record->id,
-                                        //                                            ]);
-                                        //                                        }
                                         return route('filament.account.resources.kods.actions', [
                                             'record' => $record->id,
                                         ]);
-                                        //                                        return static::getUrl('actions', ['record' => $record->id]);
                                     }),
-                                //                                ViewColumn::make('subkod')
-                                //                                    ->hidden(fn ($record) => $record?->parent_id != null)
-                                //                                    ->grow(false)
-                                //                                    ->view('tables.columns.subkod-row')
-                                //                                    ->url(fn ($record): string => static::getUrl('subs', [
-                                //                                        'parent' => $record->id,
-                                //                                    ])),
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')

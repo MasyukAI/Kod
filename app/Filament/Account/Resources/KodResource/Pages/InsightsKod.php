@@ -3,11 +3,14 @@
 namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
+use App\Filament\Account\Traits\BackToMain;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 
 class InsightsKod extends ViewRecord
 {
+    use BackToMain;
+
     protected static string $resource = KodResource::class;
 
     protected static ?string $navigationLabel = 'Insights';
@@ -25,16 +28,5 @@ class InsightsKod extends ViewRecord
     public function getRecordTitle(): string
     {
         return $this->record->kod;
-    }
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            //            EditAction::make()->modalHeading('Edit Kod'),
-            //            Action::make('Maxximizer')
-            //                ->label('Maxximizer')
-            //                ->url(fn ($record): string => route('maxximizer-login', ['id' => $record->f_code]))
-            //                ->openUrlInNewTab(),
-        ];
     }
 }

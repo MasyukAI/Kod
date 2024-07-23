@@ -130,7 +130,7 @@ class Kod extends Model implements Auditable
 
     public function subKods(): HasMany
     {
-        return $this->hasMany(SubKod::class, 'parent_id');
+        return $this->hasMany(Kod::class, 'parent_id');
     }
 
     public function primary(): HasOne

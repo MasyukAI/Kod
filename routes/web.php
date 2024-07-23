@@ -26,6 +26,9 @@ use Illuminate\Support\Facades\Route;
 //    return app()->call(Kod::class, ['inputKod' => $combined], 'mount');
 //});
 //Route::get('{inputKod}/{inputSubKod}', SubKod::class);
+
+//Route::get('@{inputKod?}', Mention::class);
+
 Route::get('{inputKod?}/{inputSubKod?}', Kod::class);
 
 Route::fallback(function () {

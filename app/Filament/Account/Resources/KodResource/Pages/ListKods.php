@@ -3,7 +3,6 @@
 namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
-use App\Filament\Traits\HasParentResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Contracts\Pagination\Paginator;
@@ -11,8 +10,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ListKods extends ListRecords
 {
-    use HasParentResource;
-
     protected static string $resource = KodResource::class;
 
     protected function paginateTableQuery(Builder $query): Paginator
@@ -40,13 +37,4 @@ class ListKods extends ListRecords
                 }),
         ];
     }
-
-    //    protected function getTableQuery(): ?Builder
-    //    {
-    //        //        if ($this->parent) {
-    //        //            return static::getResource()::getEloquentQuery()->where('parent_id', $this->parent->id);
-    //        //        }
-    //
-    //        return static::getResource()::getEloquentQuery()->where('parent_id', null);
-    //    }
 }

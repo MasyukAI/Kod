@@ -11,12 +11,10 @@ use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
 use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Filament\Account\Resources\SubKodResource\Pages\EditSubKod;
 use App\Livewire\Toggle;
 use App\Models\Kod;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
-use Filament\Facades\Filament;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
@@ -37,7 +35,6 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
@@ -58,7 +55,7 @@ class KodResource extends Resource
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
-                $query->where('parent_id', null)
+                $query->where('parent_id')
                     ->leftJoin('actions', function (JoinClause $join) {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true);
@@ -119,9 +116,17 @@ class KodResource extends Resource
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ViewColumn::make('config')
+                                ViewColumn::make('subkods')
                                     ->grow(false)
-                                    ->view('tables.columns.config-row')
+                                    ->view('tables.columns.subkods-row')
+                                    ->url(function ($record) {
+                                        return route('filament.account.resources.kods.subs', [
+                                            'record' => $record->id,
+                                        ]);
+                                    }),
+                                ViewColumn::make('actions')
+                                    ->grow(false)
+                                    ->view('tables.columns.actions-row')
                                     ->url(function ($record) {
                                         return route('filament.account.resources.kods.actions', [
                                             'record' => $record->id,
@@ -180,17 +185,6 @@ class KodResource extends Resource
                 //                    ->link('https://filamentphp.com')
                 //                    ->linkLabel('Read more!'),
                 //                    ->linkBlank(),
-                //                TextEntry::make('name')
-                //                    ->inlineLabel()
-                //                    ->visible(fn () => dd($record)),
-                //                                    ->visible(fn ($record) => (bool) $record->name),
-                //                TextEntry::make('description')
-                //                    ->inlineLabel()
-                //                    ->visible(fn ($record) => (bool) $record->description),
-                //                TextEntry::make('is_secure')
-                //                    ->label('Security')
-                //                    ->inlineLabel()
-                //                    ->formatStateUsing(fn ($record) => $record->is_secure ? ucfirst($record->is_secure) : 'None'),
                 Livewire::make(Toggle::class)
                     ->columnSpanFull(),
             ]);
@@ -243,8 +237,8 @@ class KodResource extends Resource
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
-            KodAction::class,
             EditKod::class,
+            KodAction::class,
             ManageSubKods::class,
             LinksKod::class,
             InsightsKod::class,
@@ -260,28 +254,9 @@ class KodResource extends Resource
             'actions' => KodAction::route('/{record}/actions'),
             'insights' => InsightsKod::route('/{record}/insights'),
             'links' => LinksKod::route('/{record}/links'),
-            //            'create' => Pages\CreateKod::route('/create'),
             'edit' => EditKod::route('/{record}/edit'),
-            //            'subs.index' => ListKods::route('/{parent}/subs'),
-            //            'subs.create' => Pages\CreateSub::route('/{parent}/subs/create'),
-            'subs.edit' => EditSubKod::route('/{parent}/subs/{record}/edit'),
             'subs' => ManageSubKods::route('/{record}/subs'),
         ];
-    }
-
-    public static function getUrl(string $name = 'index', array $parameters = [], bool $isAbsolute = true, ?string $panel = null, ?Model $tenant = null): string
-    {
-        $parameters['tenant'] ??= ($tenant ?? Filament::getTenant());
-
-        $routeBaseName = static::getRouteBaseName(panel: $panel);
-        $routeFullName = "{$routeBaseName}.{$name}";
-        $routePath = Route::getRoutes()->getByName($routeFullName)->uri();
-
-        if (str($routePath)->contains('{parent}')) {
-            $parameters['parent'] ??= (request()->route('parent') ?? request()->input('parent'));
-        }
-
-        return route($routeFullName, $parameters, $isAbsolute);
     }
 
     public static function getRelations(): array
