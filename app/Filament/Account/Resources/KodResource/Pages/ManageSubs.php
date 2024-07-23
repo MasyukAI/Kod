@@ -32,11 +32,11 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Unique;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
-class ManageSubKods extends ManageRelatedRecords
+class ManageSubs extends ManageRelatedRecords
 {
     protected static string $resource = KodResource::class;
 
-    protected static string $relationship = 'subKods';
+    protected static string $relationship = 'subs';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
@@ -47,12 +47,12 @@ class ManageSubKods extends ManageRelatedRecords
 
     public static function getNavigationLabel(): string
     {
-        return 'Sub Kods';
+        return 'Subs';
     }
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Sub Kods';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Subs';
     }
 
     public function table(Table $table): Table

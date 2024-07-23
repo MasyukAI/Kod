@@ -14,6 +14,8 @@ class EditKod extends EditRecord
 
     protected static string $resource = KodResource::class;
 
+    protected static ?string $navigationLabel = 'Edit';
+
     public function getTitle(): string|Htmlable
     {
         return new HtmlString('Edit < <span class="kod-heading-style">'.($this->getRecord()->parent_id ? $this->getRecord()->primary->kod.'/' : '').$this->getRecord()->kod.'</span> >');

@@ -9,7 +9,7 @@ use App\Filament\Account\Resources\KodResource\Pages\InsightsKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
 use App\Filament\Account\Resources\KodResource\Pages\LinksKod;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
-use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
+use App\Filament\Account\Resources\KodResource\Pages\ManageSubs;
 use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Livewire\ToggleActiveKod;
@@ -248,7 +248,7 @@ class KodResource extends Resource
         return $page->generateNavigationItems([
             EditKod::class,
             KodAction::class,
-            ManageSubKods::class,
+            ManageSubs::class,
             LinksKod::class,
             AnalyticsKod::class,
             InsightsKod::class,
@@ -266,7 +266,7 @@ class KodResource extends Resource
             'insights' => InsightsKod::route('/{record}/insights'),
             'links' => LinksKod::route('/{record}/links'),
             'edit' => EditKod::route('/{record}/edit'),
-            'subs' => ManageSubKods::route('/{record}/subs'),
+            'subs' => ManageSubs::route('/{record}/subs'),
         ];
     }
 
