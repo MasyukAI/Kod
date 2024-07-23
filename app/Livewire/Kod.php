@@ -34,6 +34,19 @@ class Kod extends Component
 
     protected string $prevKod = '';
 
+    public function subKod($inputKod, $inputSubKod): void
+    {
+        $this->first = $this->sanitize($inputKod);
+        $this->second = $this->sanitize($inputSubKod);
+
+        $this->mount($this->first.'/'.$this->second);
+    }
+
+    protected function sanitize(string $inputKod): string
+    {
+        return str_replace(' ', '', $inputKod);
+    }
+
     public function mount($inputKod = ''): void
     {
         if (! empty($inputKod)) {
@@ -44,19 +57,10 @@ class Kod extends Component
         }
     }
 
-    protected function sanitize(string $inputKod): string
-    {
-        return str_replace(' ', '', $inputKod);
-    }
-
     protected function query(): void
     {
         if ($this->first && $this->second) {
             $this->kod = KodModel::withoutGlobalScopes(['user'])->where('subkod', $this->inputKod)->first();
-            //            $this->kod = KodModel::withoutGlobalScopes(['user'])
-            //                ->where('kod', $this->second)
-            //                ->where('parent_id', KodModel::withoutGlobalScopes(['user'])->where('kod', $this->first)->where('parent_id')->value('id'))
-            //                ->first();
         } else {
             $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->where('parent_id')->first();
         }
@@ -104,6 +108,13 @@ class Kod extends Component
     {
         $this->dispatch('open-modal', id: 'message-dialog');
 
+    }
+
+    public function rules()
+    {
+        return [
+            'inputKod' => 'required|min:1',
+        ];
     }
 
     public function resetAll(): void

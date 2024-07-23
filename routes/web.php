@@ -21,4 +21,5 @@ use Illuminate\Support\Facades\Route;
 //Route::get('@{inputKod}', Mention::class);
 
 // This is the main route to handle codes
+Route::get('{inputKod}/{inputSubKod}', [Kod::class, 'subKod']);
 Route::get('{inputKod?}', Kod::class);
