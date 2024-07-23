@@ -54,10 +54,10 @@ class Kod extends Component
         if ($this->first && $this->second) {
             $this->kod = KodModel::withoutGlobalScopes(['user'])
                 ->where('kod', $this->second)
-                ->where('parent_id', KodModel::withoutGlobalScopes(['user'])->where('kod', $this->first)->value('id'))
+                ->where('parent_id', KodModel::withoutGlobalScopes(['user'])->where('kod', $this->first)->where('parent_id')->value('id'))
                 ->first();
         } else {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->first();
+            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->where('parent_id')->first();
         }
 
         if ($this->kod) {
