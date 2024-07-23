@@ -171,12 +171,12 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
-                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
+                //                SimpleAlert::make('alert')
+                //                    ->warning()
+                //                    ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
+                //                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                //                    ->link('https://filamentphp.com')
+                //                    ->linkLabel('Read more!'),
                 //                    ->linkBlank(),
                 //                TextEntry::make('name')
                 //                    ->inlineLabel()
@@ -215,7 +215,6 @@ class KodResource extends Resource
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
-            //            ManageActions::class,
             KodAction::class,
             EditKod::class,
             ManageSubKods::class,

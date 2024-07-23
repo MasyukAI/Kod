@@ -24,6 +24,10 @@ class Kod extends Component
 
     public string $inputPassword = '';
 
+    protected ?string $first = null;
+
+    protected ?string $second = null;
+
     protected bool $auth = false;
 
     protected bool $submit = false;
@@ -47,7 +51,14 @@ class Kod extends Component
 
     protected function query(): void
     {
-        $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->first();
+        if ($this->first && $this->second) {
+            $this->kod = KodModel::withoutGlobalScopes(['user'])
+                ->where('kod', $this->second)
+                ->where('parent_id', KodModel::withoutGlobalScopes(['user'])->where('kod', $this->first)->value('id'))
+                ->first();
+        } else {
+            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->first();
+        }
 
         if ($this->kod) {
             if ($this->kod->action()?->type === 'url' && ! $this->kod->is_secure && $this->kod->is_active) {
@@ -128,6 +139,12 @@ class Kod extends Component
         $this->resetExcept('inputKod');
 
         if (! empty($this->inputKod)) {
+            if (str_contains($this->inputKod, '/')) {
+                [$first, $second] = explode('/', $this->inputKod);
+                $this->first = $this->sanitize($first);
+                $this->second = $this->sanitize($second);
+            }
+
             $this->validate();
             $this->query();
             $this->setHint();

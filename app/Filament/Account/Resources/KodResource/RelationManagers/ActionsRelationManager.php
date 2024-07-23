@@ -20,7 +20,6 @@ class ActionsRelationManager extends RelationManager
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
-
         return class_basename($pageClass) === 'KodAction';
     }
 

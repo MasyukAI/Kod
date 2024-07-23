@@ -41,6 +41,11 @@ class ManageSubKods extends ManageRelatedRecords
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    public static function shouldRegisterNavigation(array $parameters = []): bool
+    {
+        return $parameters['record']->parent_id === null;
+    }
+
     public static function getNavigationLabel(): string
     {
         return 'Sub Kods';
@@ -158,8 +163,6 @@ class ManageSubKods extends ManageRelatedRecords
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active')
-                                    ->onColor('success')
-                                    ->offColor('danger')
                                     ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
 

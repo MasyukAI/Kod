@@ -31,9 +31,9 @@ class AccountPanelProvider extends PanelProvider
             ->login()
             ->colors([
                 //                'danger' => Color::Red,
-                'gray' => Color::Emerald,
+                'gray' => Color::Gray,
                 //                'info' => Color::Blue,
-                'primary' => Color::Lime,
+                'primary' => Color::Purple,
                 //                'success' => Color::Green,
                 //                'warning' => Color::Amber,
             ])
