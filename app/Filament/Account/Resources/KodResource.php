@@ -19,6 +19,7 @@ use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Livewire;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Pages\SubNavigationPosition;
 use Filament\Resources\Pages\Page;
@@ -194,12 +195,8 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
-                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
+                TextEntry::make('updated_at'),
+                TextEntry::make('created_at'),
             ]);
     }
 

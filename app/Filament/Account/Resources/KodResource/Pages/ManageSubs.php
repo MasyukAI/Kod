@@ -221,7 +221,7 @@ class ManageSubs extends ManageRelatedRecords
                     Radio::make('is_secure')
                         ->columnSpanFull()
                         ->label('Security')
-                        ->inline()
+                        ->inlineLabel()
                         ->options([
                             0 => 'None',
                             'passcode' => 'Passcode',
