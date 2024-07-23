@@ -3,6 +3,7 @@
 namespace App\Filament\Account\Resources;
 
 use App\Enums\KodType;
+use App\Filament\Account\Resources\KodResource\Pages\AnalyticsKod;
 use App\Filament\Account\Resources\KodResource\Pages\EditKod;
 use App\Filament\Account\Resources\KodResource\Pages\InsightsKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
@@ -11,10 +12,11 @@ use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubKods;
 use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Livewire\Toggle;
+use App\Livewire\ToggleActiveKod;
 use App\Models\Kod;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
@@ -111,8 +113,13 @@ class KodResource extends Resource
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
-                            //                            ViewColumn::make('analytic')
-                            //                                ->view('tables.columns.analytic'),
+                            ViewColumn::make('analytic')
+                                ->view('tables.columns.analytic')
+                                ->url(function ($record) {
+                                    return route('filament.account.resources.kods.analytics', [
+                                        'record' => $record->id,
+                                    ]);
+                                }),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
@@ -174,18 +181,11 @@ class KodResource extends Resource
             ->extremePaginationLinks();
     }
 
-    public static function infolist(Infolist $infolist): Infolist
+    public static function actions(Infolist $infolist): Infolist
     {
         return $infolist
             ->schema([
-                //                SimpleAlert::make('alert')
-                //                    ->warning()
-                //                    ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
-                //                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                //                    ->link('https://filamentphp.com')
-                //                    ->linkLabel('Read more!'),
-                //                    ->linkBlank(),
-                Livewire::make(Toggle::class)
+                Livewire::make(ToggleActiveKod::class)
                     ->columnSpanFull(),
             ]);
     }
@@ -203,16 +203,25 @@ class KodResource extends Resource
             ]);
     }
 
-    public static function links(Infolist $infolist): Infolist
+    public static function links(Form $form): Form
     {
-        return $infolist
+        return $form
             ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
-                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
+                TextInput::make('facebook')
+                    ->inlinelabel()
+                    ->prefix('https://facebook.com/'),
+                TextInput::make('instagram')
+                    ->columnStart(1)
+                    ->inlinelabel()
+                    ->prefix('https://instagram.com/'),
+                TextInput::make('tiktok')
+                    ->columnStart(1)
+                    ->inlinelabel()
+                    ->prefix('https://www.tiktok.com/@'),
+                TextInput::make('x')
+                    ->columnStart(1)
+                    ->inlinelabel()
+                    ->prefix('https://x.com/'),
             ]);
     }
 
@@ -241,6 +250,7 @@ class KodResource extends Resource
             KodAction::class,
             ManageSubKods::class,
             LinksKod::class,
+            AnalyticsKod::class,
             InsightsKod::class,
             ViewKod::class,
         ]);
@@ -252,6 +262,7 @@ class KodResource extends Resource
             'index' => ListKods::route('/'),
             'view' => ViewKod::route('/{record}'),
             'actions' => KodAction::route('/{record}/actions'),
+            'analytics' => AnalyticsKod::route('/{record}/analytics'),
             'insights' => InsightsKod::route('/{record}/insights'),
             'links' => LinksKod::route('/{record}/links'),
             'edit' => EditKod::route('/{record}/edit'),

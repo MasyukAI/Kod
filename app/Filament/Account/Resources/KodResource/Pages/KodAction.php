@@ -4,6 +4,7 @@ namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
 use App\Filament\Account\Traits\BackToMain;
+use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 
 class KodAction extends ViewRecord
@@ -22,5 +23,10 @@ class KodAction extends ViewRecord
     public function getRecordTitle(): string
     {
         return $this->record->kod;
+    }
+
+    public function infolist(Infolist $infolist): Infolist
+    {
+        return static::getResource()::actions($infolist);
     }
 }

@@ -64,11 +64,12 @@ class Kod extends Model implements Auditable
                         ->columnStart(1),
                     RichEditor::make('description')
                         ->disableToolbarButtons(['attachFiles', 'codeBlock'])
-                        ->columnSpanFull(),
+                        ->columnStart(1)
+                        ->columnSpan(1),
                     Radio::make('is_secure')
                         ->columnSpanFull()
                         ->label('Security')
-                        ->inline()
+                        ->inlineLabel()
                         ->options([
                             0 => 'None',
                             'passcode' => 'Passcode',

@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Enums\KodType;
+use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -13,7 +14,7 @@ use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-class Toggle extends Component implements HasForms
+class ToggleActiveKod extends Component implements HasForms
 {
     use InteractsWithForms;
 
@@ -40,19 +41,20 @@ class Toggle extends Component implements HasForms
         return $form
             ->schema([
                 Fieldset::make('Setup')
-                    ->columns(1)
+                    ->columns(2)
                     ->schema([
                         Placeholder::make('placeholder')
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action()) {
-                                    return new HtmlString(KodType::fromValue($this->record->action()->type)->getLabel().' : '.$this->record->action()->value);
+                                    return new HtmlString(KodType::fromValue($this->record->action()->type)->getLabel().' : <span class="kod-value-style">'.$this->record->action()->value.'</span>');
                                 } else {
                                     return 'No action has been setup for this kod';
                                 }
                             }),
                         \Filament\Forms\Components\Toggle::make('is_active')
                             ->label('Active')
+                            ->columnStart(1)
                             ->onColor('success')
                             ->live()
                             ->afterStateUpdated(fn () => $this->toggleRecord())
@@ -63,16 +65,13 @@ class Toggle extends Component implements HasForms
                                     return false;
                                 }
                             }),
-                        Placeholder::make('hint')
-                            ->hiddenLabel()
-                            ->hintColor('primary')
-                            ->hint(function () {
-                                if (empty($this->record->action())) {
-                                    return 'Activate an action to activate this kod';
-                                } else {
-                                    return null;
-                                }
-                            }),
+                        SimpleAlert::make('alert')
+                            ->warning()
+                            ->columnStart(1)
+                            ->visible(fn () => $this->record->action() ? false : true)
+//                            ->color('purple')
+//                            ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
+                            ->description('Activate an action to activate this kod'),
 
                     ]),
             ]);
