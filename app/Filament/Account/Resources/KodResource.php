@@ -10,6 +10,7 @@ use App\Filament\Account\Resources\KodResource\Pages\KodAction;
 use App\Filament\Account\Resources\KodResource\Pages\LinksKod;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubs;
+use App\Filament\Account\Resources\KodResource\Pages\QrKod;
 use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Livewire\ToggleActiveKod;
@@ -195,6 +196,9 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
+                TextEntry::make('kod')
+                    ->formatStateUsing(fn ($state) => '< '.$state.' >'),
+                TextEntry::make('actions'),
                 TextEntry::make('updated_at'),
                 TextEntry::make('created_at'),
             ]);
@@ -245,11 +249,13 @@ class KodResource extends Resource
         return $page->generateNavigationItems([
             EditKod::class,
             KodAction::class,
-            ManageSubs::class,
+            QrKod::class,
             LinksKod::class,
             AnalyticsKod::class,
             InsightsKod::class,
+            ManageSubs::class,
             ViewKod::class,
+
         ]);
     }
 
@@ -264,6 +270,7 @@ class KodResource extends Resource
             'links' => LinksKod::route('/{record}/links'),
             'edit' => EditKod::route('/{record}/edit'),
             'subs' => ManageSubs::route('/{record}/subs'),
+            'qr' => QrKod::route('/{record}/qr'),
         ];
     }
 
