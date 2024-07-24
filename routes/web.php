@@ -1,7 +1,6 @@
 <?php
 
 use App\Livewire\Kod;
-use App\Livewire\Search;
 use Illuminate\Support\Facades\Route;
 
 //use App\Livewire\SubKod;
@@ -29,8 +28,6 @@ use Illuminate\Support\Facades\Route;
 //Route::get('{inputKod}/{inputSubKod}', SubKod::class);
 
 //Route::get('@{inputKod?}', Mention::class);
-
-Route::get('search', Search::class);
 
 Route::get('{inputKod?}/{inputSubKod?}', Kod::class);
 
