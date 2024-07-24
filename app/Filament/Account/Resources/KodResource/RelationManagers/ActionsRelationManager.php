@@ -76,7 +76,7 @@ class ActionsRelationManager extends RelationManager
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                     Tables\Columns\TextColumn::make('value')
                         ->html()
-//                        ->searchable()
+                        ->searchable()
                         ->lineClamp(1)
                         ->wrap()
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),

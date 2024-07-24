@@ -66,11 +66,11 @@ class ToggleActiveKod extends Component implements HasForms
                                 }
                             }),
                         SimpleAlert::make('alert')
-                            ->warning()
+                            ->success()
                             ->columnStart(1)
                             ->visible(fn () => $this->record->action() ? false : true)
-//                            ->color('purple')
-//                            ->title(new HtmlString('<strong>Hoorraayy! Your request has been approved! 🎉</strong>'))
+                            ->link('https://www.youtube.com')
+                            ->linkBlank('https://www.youtube.com')
                             ->description('Activate an action to activate this kod'),
 
                     ]),
