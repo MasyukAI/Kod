@@ -40,7 +40,7 @@ class Kod extends Model implements Auditable
                     TextInput::make('kod')
                         ->rules([
                             fn (): Closure => function (string $attribute, $value, Closure $fail) {
-                                if (Kod::where('kod', $value.'kod')->where('parent_id')->exists()) {
+                                if (Kod::withoutGlobalScopes(['user'])->where('kod', $value.'kod')->where('parent_id')->exists()) {
                                     $fail('The kod has already been taken.');
                                 }
                             },
