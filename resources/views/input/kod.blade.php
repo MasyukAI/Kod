@@ -14,7 +14,8 @@
                 @class([
                     'lowercase',
                     'w-full',
-                    'bg-[#202124]',
+                    'bg-black',
+                    //                    'bg-[#202124]',
                     'py-3',
                     'border-none',
                     'text-center',
