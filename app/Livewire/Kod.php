@@ -65,7 +65,8 @@ class Kod extends Component
         }
 
         if ($this->kod) {
-            if ($this->kod->action()?->type === 'url' && ! $this->kod->is_secure && $this->kod->is_active) {
+            //            if ($this->kod->action()?->type === 'url' && ! $this->kod->is_secure && $this->kod->is_active) {
+            if ($this->kod->action()?->type === 'url' && $this->kod->is_active) {
                 $this->hostName = Parser::urlToHost($this->kod->action()->value);
                 $this->dispatch('prefetch', 'https://'.$this->kod->action()->value);
             }
@@ -158,7 +159,8 @@ class Kod extends Component
 
     protected function setHint(): void
     {
-        $this->actionHint = $this->kod?->is_active && ! $this->kod?->is_secure;
+        //        $this->actionHint = $this->kod?->is_active && ! $this->kod?->is_secure;
+        $this->actionHint = (bool) $this->kod?->is_active;
     }
 
     #[Computed()]
@@ -170,7 +172,9 @@ class Kod extends Component
     #[Computed()]
     public function validKod(): bool
     {
-        return $this->kod !== null && $this->inputKod !== '' && ! $this->kod?->is_secure && $this->kod?->is_active;
+        return $this->kod !== null && $this->inputKod !== '' && $this->kod?->is_active;
+        //        return $this->kod !== null && $this->inputKod !== '' && ! $this->kod?->is_secure && $this->kod?->is_active;
+
     }
 
     public function handlePasscode($passcode): void

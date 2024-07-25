@@ -15,12 +15,14 @@
             <input
                 @class([
                     'w-[90%]',
+                    '-mt-0.5',
                     'mb-3',
                     'border',
                     'rounded-full',
                     'border-solid',
                     'border-[#5f6368]',
-                    'bg-[#202124]',
+                    'bg-black',
+                    //                    'bg-[#202124]',
                     'px-7',
                     'py-3',
                     'text-center',
@@ -32,16 +34,17 @@
                     'placeholder:lowercase',
                     'placeholder:text-[#9ca3af]',
                     'placeholder-shown:text-left',
-                    'hover:border-[#303134]',
-                    'hover:bg-[#303134]',
-                    'hover:outline-none',
+                    //                    'hover:border-[#303134]',
+                    //                    'hover:bg-[#202124]',
+                    //                    'hover:bg-[#303134]',
+                    //                    'hover:outline-none',
                     'sm:w-full',
                     'sm:text-xl',
                     'sm:placeholder:text-xl',
                     'md:text-2xl',
                     'md:placeholder:text-2xl',
                 ])
-                :class="{ 'not-focus': notFocus, 'invalid-code': invalidPassword, 'valid-code': validPassword }"
+                :class="{ 'not-focus': notFocus, 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
                 type="password"
                 wire:model.live="inputPassword"

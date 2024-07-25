@@ -26,10 +26,10 @@
                 {{ $message }}
             @enderror
         </div>
-        <div x-show="validPasscode" class="mt-2.5 select-none text-sm text-gray-500 dark:text-gray-400">
+        <div x-show="validPasscode" class="mt-2 select-none text-sm text-gray-500 dark:text-gray-400">
             Redirecting ...
         </div>
-        <div x-show="!validPasscode" class="mt-2.5 select-none text-sm text-gray-500 dark:text-gray-400">
+        <div x-show="!validPasscode" class="mt-2 select-none text-sm text-gray-500 dark:text-gray-400">
             Enter the passcode
         </div>
     </form>
