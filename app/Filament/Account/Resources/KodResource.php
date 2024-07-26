@@ -142,6 +142,7 @@ class KodResource extends Resource
                                         ]);
                                     }),
                                 ToggleSizeable::make('is_active')
+                                    ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable kod' : '')
                                     ->grow(false)
                                     ->label('Active Status')
                                     ->sortable()

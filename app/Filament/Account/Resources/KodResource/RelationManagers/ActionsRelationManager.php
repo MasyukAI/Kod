@@ -99,7 +99,6 @@ class ActionsRelationManager extends RelationManager
                         Tables\Columns\ToggleColumn::make('is_active')
 //                        ->sortable()
                             ->alignEnd()
-                            ->verticallyAlignCenter()
                             ->label('Active')
                             ->beforeStateUpdated(function ($record) {
                                 if (! $record->is_active) {
