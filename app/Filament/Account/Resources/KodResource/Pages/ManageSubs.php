@@ -173,7 +173,7 @@ class ManageSubs extends ManageRelatedRecords
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->getRecord()->id;
                         $data['user_id'] = auth()->id();
-                        $data['subkod'] = $this->getRecord()->kod.'/'.$data['kod'];
+                        $data['subs'] = $this->getRecord()->kod.'/'.$data['kod'];
 
                         return $data;
                     }),
