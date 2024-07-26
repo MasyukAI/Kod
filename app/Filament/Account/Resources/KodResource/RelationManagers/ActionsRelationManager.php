@@ -80,7 +80,7 @@ class ActionsRelationManager extends RelationManager
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="underline">'.$state.'</span>'))
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="font-bold">'.$state.'</span>'))
                                 ->grow(false),
                             Split::make([
                                 Tables\Columns\TextColumn::make('type')

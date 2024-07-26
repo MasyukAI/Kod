@@ -47,7 +47,12 @@ class ToggleActiveKod extends Component implements HasForms
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action()) {
-                                    return new HtmlString(KodType::fromValue($this->record->action()->type)->getLabel().' : <span class="kod-value-style">'.$this->record->action()->value.'</span>');
+                                    $action = KodType::fromValue($this->record->action()->type)->getLabel().' : <span class="kod-value-style">'.$this->record->action()->value.'</span>';
+
+                                    $name = $this->record->action()->name;
+
+                                    return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
+
                                 } else {
                                     return 'No action has been setup for this kod';
                                 }
