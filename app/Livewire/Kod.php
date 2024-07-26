@@ -59,7 +59,7 @@ class Kod extends Component
     protected function query(): void
     {
         if ($this->first && $this->second) {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('subkod', $this->inputKod)->first();
+            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('subs', $this->inputKod)->first();
         } else {
             $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->where('parent_id')->first();
         }
