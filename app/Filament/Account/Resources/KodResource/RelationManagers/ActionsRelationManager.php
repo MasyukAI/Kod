@@ -8,7 +8,9 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
+use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
@@ -33,7 +35,9 @@ class ActionsRelationManager extends RelationManager
         return $form
             ->columns(2)
             ->schema([
+                Forms\Components\TextInput::make('name'),
                 Forms\Components\Select::make('type')
+                    ->columnStart(1)
                     ->columns(1)
                     ->required()
                     ->markAsRequired(false)
@@ -69,36 +73,48 @@ class ActionsRelationManager extends RelationManager
     {
         return $table
             ->columns([
-                Split::make([
-                    Tables\Columns\TextColumn::make('type')
-//                        ->sortable()
-                        ->grow(false)
-                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
-                    Tables\Columns\TextColumn::make('value')
-                        ->html()
-                        ->searchable()
-                        ->lineClamp(1)
-                        ->wrap()
-                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
-                    Tables\Columns\ToggleColumn::make('is_active')
-//                        ->sortable()
-                        ->grow(false)
-                        ->label('Active')
-                        ->beforeStateUpdated(function ($record) {
-                            if (! $record->is_active) {
-                                if ($this->getOwnerRecord()->action()) {
-                                    $this->getOwnerRecord()->action()->update(['is_active' => false]);
-                                }
-                            }
-                        })
-                        ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                            if (empty($this->getOwnerRecord()->action())) {
-                                $this->getOwnerRecord()->update(['is_active' => false]);
-                            }
-                            $livewire->dispatch('refreshKod');
-                        }),
-                ])->from('sm'),
+                Grid::make([
+                    'default' => 1,
+                    'md' => 2,
+                ])
+                    ->schema([
+                        Stack::make([
+                            Tables\Columns\TextColumn::make('name')
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="underline">'.$state.'</span>'))
+                                ->grow(false),
+                            Split::make([
+                                Tables\Columns\TextColumn::make('type')
+                                    ->columnStart(1)
+                                    ->grow(false)
+                                    ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
+                                Tables\Columns\TextColumn::make('value')
+                                    ->html()
+                                    ->searchable()
+                                    ->lineClamp(1)
+                                    ->wrap()
+                                    ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                            ])->from('sm'),
 
+                        ]),
+                        Tables\Columns\ToggleColumn::make('is_active')
+//                        ->sortable()
+                            ->alignEnd()
+                            ->verticallyAlignCenter()
+                            ->label('Active')
+                            ->beforeStateUpdated(function ($record) {
+                                if (! $record->is_active) {
+                                    if ($this->getOwnerRecord()->action()) {
+                                        $this->getOwnerRecord()->action()->update(['is_active' => false]);
+                                    }
+                                }
+                            })
+                            ->afterStateUpdated(function (Model $record, Livewire $livewire) {
+                                if (empty($this->getOwnerRecord()->action())) {
+                                    $this->getOwnerRecord()->update(['is_active' => false]);
+                                }
+                                $livewire->dispatch('refreshKod');
+                            }),
+                    ]),
             ])
             ->contentGrid([
                 'sm' => 1,

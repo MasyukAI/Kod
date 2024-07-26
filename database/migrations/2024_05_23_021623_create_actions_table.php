@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('actions', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Kod::class)->constrained();
+            $table->string('name')->nullable();
             $table->string('type');
             $table->text('value')->nullable();
             $table->string('regions')->nullable();
