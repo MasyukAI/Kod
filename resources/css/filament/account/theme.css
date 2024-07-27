@@ -41,6 +41,11 @@
     justify-content: end;
 }
 
+#tippy-6 {
+    @apply font-extrabold text-red-700 !important;
+}
+
+
 .kod-style {
     font-size: large;
     @apply break-all;
