@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
 
         FilamentColor::register([
             //            'kod' => Color::hex('#9333E9'),
-            'kod' => Color::hex('#9333ea'),
+            'kod' => Color::hex('#2d6a4f'),
 
         ]);
     }

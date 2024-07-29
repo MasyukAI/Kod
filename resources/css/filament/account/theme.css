@@ -3,7 +3,7 @@
 @config 'tailwind.config.js';
 
 .kods-grid {
-    padding: 0px 10px 0px 10px;
+    @apply pl-2.5 pb-1;
 }
 
 .kods-grid div {
@@ -14,10 +14,6 @@
 .kods-grid-content {
     margin-bottom: 30px;
     position: relative;
-}
-
-.filament-simple-alert {
-    @apply bg-red-100 text-red-800 border-red-400;
 }
 
 .kods-grid-content::after {
@@ -32,19 +28,13 @@
 }
 
 .kods-grid-footer div {
-    align-items: center;
-    /*column-gap: 0.5rem;*/
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: auto;
+    justify-self: end;
 }
 
 .kods-grid-footer .fi-ta-col-wrp a {
     justify-content: end;
 }
-
-#tippy-6 {
-    @apply font-extrabold text-red-700 !important;
-}
-
 
 .kod-style {
     font-size: large;
@@ -73,24 +63,6 @@
         grid-template-columns: 1fr auto;
     }
 
-    .kods-grid-footer div {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto;
-        justify-items: center;
-    }
-
-    .kods-grid-footer > div > div:nth-child(2) {
-        grid-row-end: 3;
-    }
-
-    .kods-grid-footer > div > div:first-child {
-        grid-row-end: 4;
-    }
-
-    .kods-config-button {
-        grid-template-columns: auto auto !important;
-    }
-
     .kods-grid-content {
         margin-bottom: 0px;
     }
@@ -106,13 +78,7 @@
 }
 
 .fi-ta-record,
-    /*.fi-ta-header-toolbar,*/
-.fi-ta-header-ctn
-    /*.fi-ta-content,*/
-    /*.fi-ta-content > div:first-child,*/
-    /*.fi-ta-content-grid,*/
-
-{
+.fi-ta-header-ctn {
     @apply bg-black !important;
 }
 
@@ -120,18 +86,36 @@
 .fi-ta-content,
 .fi-ta-header-toolbar,
 .fi-pagination,
-.fi-ta-content-grid {
-    @apply bg-[#172621] !important;
+.fi-ta-content-grid,
+.fi-simple-main {
+    @apply bg-[#081c15] !important;
 }
 
 .fi-ta-content > div:first-child {
-    @apply bg-[#2A4038] !important;
+    @apply bg-[#1b4332] !important;
 }
 
-.fi-ta,
-    /*.fi-ta-ctn,*/
-    /*.fi-ta-content,*/
-.fi-ta-header-ctn {
-    @apply border-none border-0 outline-none outline-0 dark:ring-black !important;
+.mykods .fi-ta-actions {
+    @apply justify-end !important;
+}
+
+.mykods .flex.w-full.flex-col.gap-y-3.py-4 {
+    @apply gap-y-0 !important;
+}
+
+.mykods .fi-dropdown-trigger button.fi-btn {
+    @apply gap-0 !important;
+}
+
+.fi-dropdown-panel {
+    @apply bg-[#2d6a4f] !important;
+}
+
+.filament-simple-alert {
+    @apply bg-red-100 text-red-800 border-red-400;
+}
+
+#tippy-6 {
+    @apply font-extrabold text-red-700 !important;
 }
 

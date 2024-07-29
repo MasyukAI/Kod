@@ -59,6 +59,7 @@ class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->recordClasses('mykods')
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
@@ -91,6 +92,7 @@ class KodResource extends Resource
                                     ->icon(function ($record) {
                                         return $record->is_premium ? 'heroicon-c-check-badge' : null;
                                     })
+                                    ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
                             TextColumn::make('link')
@@ -128,28 +130,6 @@ class KodResource extends Resource
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                //                                Livewire::make(KodMenu::class)
-                                //                                    ->columnSpanFull(),
-
-                                //                                ViewColumn::make('subkods')
-                                //                                    ->grow(false)
-                                //                                    ->view('tables.columns.subkods-row')
-                                //                                    ->url(function ($record) {
-                                //                                        return route('filament.account.resources.kods.subs', [
-                                //                                            'record' => $record->id,
-                                //                                        ]);
-                                //                                    }),
-                                //                                ViewColumn::make('menu')
-                                //                                    ->grow(false)
-                                //                                    ->view('tables.columns.menu'),
-                                //                                ViewColumn::make('actions')
-                                //                                    ->grow(false)
-                                //                                    ->view('tables.columns.actions-row')
-                                //                                    ->url(function ($record) {
-                                //                                        return route('filament.account.resources.kods.actions', [
-                                //                                            'record' => $record->id,
-                                //                                        ]);
-                                //                                    }),
                                 ToggleSizeable::make('is_active')
                                     ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable kod' : '')
                                     ->grow(false)
@@ -180,6 +160,7 @@ class KodResource extends Resource
                     ->withIndicator(),
                 DateRangeFilter::make('kods.updated_at'),
             ])
+            ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
                 ActionGroup::make([
                     Action::make('view'),
@@ -188,16 +169,10 @@ class KodResource extends Resource
                 ])
 
                     ->label('')
-//                    ->iconButton()
                     ->icon('heroicon-m-ellipsis-horizontal')
-                    ->size(ActionSize::Small)
-                    ->color('primary')
+                    ->size(ActionSize::ExtraSmall)
+                    ->color('kod')
                     ->button(),
-            ], position: ActionsPosition::BeforeColumns)
-            ->bulkActions([
-                //                Tables\Actions\BulkActionGroup::make([
-                //                    Tables\Actions\DeleteBulkAction::make(),
-                //                ]),
             ])
             ->paginated([20, 50, 100])
             ->defaultPaginationPageOption(20)
