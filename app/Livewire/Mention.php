@@ -2,18 +2,24 @@
 
 namespace App\Livewire;
 
+use App\Models\Kod;
+use Illuminate\View\View;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 class Mention extends Component
 {
     public string $inputKod;
 
-    public function mount($inputKod = ''): void
+    public Kod $kod;
+
+    public function mount($inputKod): void
     {
-        $this->inputKod = $inputKod;
+        $this->kod = Kod::where('kod', $inputKod)->first();
     }
 
-    public function render()
+    #[Layout('components.layouts.links')]
+    public function render(): View
     {
         return view('livewire.mention');
     }

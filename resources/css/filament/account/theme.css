@@ -82,6 +82,7 @@
 .fi-ta-record,
 .fi-sidebar,
 .fi-sidebar-header,
+.fi-modal-window,
 .fi-ta-header-ctn {
     @apply bg-black !important;
 }
@@ -121,8 +122,12 @@
     @apply ml-2.5 !important;
 }
 
-.filament-simple-alert {
+.action-disabled .filament-simple-alert {
     @apply bg-red-700 !important;
+}
+
+.kod-disabled .filament-simple-alert {
+    @apply bg-yellow-700 !important;
 }
 
 #tippy-6 {
