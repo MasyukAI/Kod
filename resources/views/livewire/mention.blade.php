@@ -18,7 +18,7 @@
                 <input type="hidden" value="creator-page" id="page-type">
                 <img class="display-image m-auto" data-src="assets/images/logo.png" src="assets/images/logo.png"
                      alt="[Your photo alt]" />
-                <h2 class="page-title page-text-color page-text-font mt-16 text-center">Your name</h2>
+                <h2 class="page-title page-text-color page-text-font mt-16 text-center">{{ $kod->name }}</h2>
 
                 <div class="mt-24">
                     <div class="page-item-wrap relative">

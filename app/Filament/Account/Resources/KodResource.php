@@ -160,20 +160,20 @@ class KodResource extends Resource
                         ->label('QR')
                         ->url(fn ($record) => route('filament.account.resources.kods.qr', ['record' => $record->id])),
                     Action::make('subs')
-                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.account.resources.kods.subs', ['record' => $record->id])),
                     Action::make('links')
-                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.account.resources.kods.links', ['record' => $record->id])),
                     Action::make('actions')
                         ->url(fn ($record) => route('filament.account.resources.kods.actions', ['record' => $record->id])),
                     Action::make('insights')
-                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.account.resources.kods.insights', ['record' => $record->id])),
                     Action::make('analytics')
-                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.account.resources.kods.analytics', ['record' => $record->id])),
                     ActionGroup::make([
                         Action::make('edit')
                             ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
                         Action::make('overview')
-                            ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                            ->url(fn ($record) => route('filament.account.resources.kods.overview', ['record' => $record->id])),
                     ])->dropdown(false),
                 ])
                     ->dropdownPlacement('bottom-end')
@@ -267,7 +267,7 @@ class KodResource extends Resource
     {
         return [
             'index' => ListKods::route('/'),
-            'view' => ViewKod::route('/{record}'),
+            'overview' => ViewKod::route('/{record}'),
             'actions' => KodAction::route('/{record}/actions'),
             'analytics' => AnalyticsKod::route('/{record}/analytics'),
             'insights' => InsightsKod::route('/{record}/insights'),

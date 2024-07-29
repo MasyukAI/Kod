@@ -19,7 +19,6 @@ use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -122,14 +121,6 @@ class ManageSubs extends ManageRelatedRecords
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ViewColumn::make('actions')
-                                    ->grow(false)
-                                    ->view('tables.columns.actions-row')
-                                    ->url(function ($record) {
-                                        return route('filament.account.resources.kods.actions', [
-                                            'record' => $record->id,
-                                        ]);
-                                    }),
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')
