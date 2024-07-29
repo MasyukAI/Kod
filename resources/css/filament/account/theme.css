@@ -80,6 +80,8 @@
 .fi-simple-main,
 .fi-topbar nav,
 .fi-ta-record,
+.fi-sidebar,
+.fi-sidebar-header,
 .fi-ta-header-ctn {
     @apply bg-black !important;
 }
@@ -88,7 +90,7 @@
 .fi-ta-header-toolbar,
 .fi-pagination,
 .fi-ta-content-grid,
-.fi-sidebar {
+.fi-dropdown-panel {
     @apply bg-[#081c15] !important;
 }
 
@@ -106,10 +108,6 @@
 
 .mykods .fi-dropdown-trigger button.fi-btn {
     @apply gap-0 !important;
-}
-
-.fi-dropdown-panel {
-    @apply bg-[#2d6a4f] !important;
 }
 
 .filament-simple-alert {
