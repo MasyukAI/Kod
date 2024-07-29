@@ -20,7 +20,7 @@
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 src="{{ asset('images/logo_green.png') }}"
-                {{-- src="{{ asset('images/dark_mode_logo.svg') }}" --}}
+                {{-- src="{{ asset('images/dark_mode_logo_green.svg') }}" --}}
                 alt="K0D"
                 aria-label="K0D"
             />
