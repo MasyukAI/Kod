@@ -3,7 +3,7 @@
 @config 'tailwind.config.js';
 
 .kods-grid {
-    @apply pl-2.5 pb-1;
+    @apply pl-2.5 pr-2 pb-1;
 }
 
 .kods-grid div {
