@@ -174,7 +174,7 @@ class KodResource extends Resource
                     Action::make('overview')
                         ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
                 ])
-                    ->dropdownPlacement('bottom-start')
+                    ->dropdownPlacement('bottom-end')
                     ->label('')
                     ->icon('heroicon-m-ellipsis-horizontal')
                     ->size(ActionSize::ExtraLarge)
