@@ -156,9 +156,23 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
                 ActionGroup::make([
-                    Action::make('view'),
-                    Action::make('edit'),
-                    Action::make('delete'),
+                    Action::make('edit')
+                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                    Action::make('actions')
+                        ->url(fn ($record) => route('filament.account.resources.kods.actions', ['record' => $record->id])),
+                    Action::make('qr')
+                        ->label('QR')
+                        ->url(fn ($record) => route('filament.account.resources.kods.qr', ['record' => $record->id])),
+                    Action::make('links')
+                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                    Action::make('analytics')
+                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                    Action::make('insights')
+                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                    Action::make('subs')
+                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                    Action::make('overview')
+                        ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
                 ])
 
                     ->label('')
