@@ -72,11 +72,12 @@ class ActionsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
+            ->recordClasses('actions-action')
             ->columns([
                 Grid::make([
                     'default' => 1,
                     'md' => 2,
-                ])->extraAttributes(['class' => 'kods-grid action-grid'])
+                ])->extraAttributes(['class' => 'kods-grid'])
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
@@ -92,8 +93,7 @@ class ActionsRelationManager extends RelationManager
                                     ->lineClamp(1)
                                     ->wrap()
                                     ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
-                            ])->from('sm'),
-
+                            ]),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([

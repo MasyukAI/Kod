@@ -89,9 +89,12 @@
 .fi-ta-content,
 .fi-ta-header-toolbar,
 .fi-pagination,
-.fi-ta-content-grid,
-.fi-dropdown-panel {
+.fi-ta-content-grid {
     @apply bg-[#081c15] !important;
+}
+
+.fi-dropdown-panel {
+    @apply bg-[#1b4332] !important;
 }
 
 .fi-ta-content > div:first-child {
@@ -114,8 +117,12 @@
     @apply content-center !important;
 }
 
+.actions-action .fi-ta-actions {
+    @apply ml-2.5 !important;
+}
+
 .filament-simple-alert {
-    @apply bg-red-100 text-red-800 border-red-400;
+    @apply bg-red-700 !important;
 }
 
 #tippy-6 {

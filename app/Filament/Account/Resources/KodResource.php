@@ -251,13 +251,13 @@ class KodResource extends Resource
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
-            EditKod::class,
-            KodAction::class,
             QrKod::class,
-            LinksKod::class,
-            AnalyticsKod::class,
-            InsightsKod::class,
             ManageSubs::class,
+            LinksKod::class,
+            KodAction::class,
+            InsightsKod::class,
+            AnalyticsKod::class,
+            EditKod::class,
             ViewKod::class,
 
         ]);
