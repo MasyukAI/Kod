@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Closure;
+use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -34,8 +35,10 @@ class Kod extends Model implements Auditable
     public static function getFormSchema(): array
     {
         return [
-            Grid::make()
-                ->columns(2)
+            Grid::make([
+                'default' => 1,
+                'md' => 2,
+            ])
                 ->schema([
                     TextInput::make('kod')
                         ->rules([
@@ -63,41 +66,46 @@ class Kod extends Model implements Auditable
                         ->columns(1)
                         ->columnStart(1),
                     RichEditor::make('description')
-                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
-                        ->columnSpanFull()
+//                        ->disableToolbarButtons(['attachFiles', 'codeBlock', 'undo', 'redo'])
+                        ->columnSpan(2)
                         ->columnStart(1),
-                    Radio::make('is_secure')
-                        ->columnSpanFull()
-                        ->label('Security')
-                        ->inlinelabel()
-                        ->options([
-                            0 => 'None',
-                            'passcode' => 'Passcode',
-                            'password' => 'Password',
-                        ])
-                        ->default(0)
-                        ->live(),
-                    TextInput::make('passcode')
-                        ->columns(1)
+                    Fieldset::make('Security')
+                        ->columnSpan(2)
                         ->columnStart(1)
-                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
-                        ->password()
-                        ->revealable()
-                        ->rules('numeric|digits:6')
-                        ->mask('999999')
-                        ->hint('Enter a 6-digit passcode')
-                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                        ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
-                    TextInput::make('password')
-                        ->columns(1)
-                        ->columnStart(1)
-                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
-                        ->password()
-                        ->revealable()
-                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                        ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                        ->schema([
+                            Radio::make('is_secure')
+                                ->columnSpanFull()
+                                ->hiddenLabel()
+                                ->inline()
+                                ->options([
+                                    0 => 'None',
+                                    'passcode' => 'Passcode',
+                                    'password' => 'Password',
+                                ])
+                                ->default(0)
+                                ->live(),
+                            TextInput::make('passcode')
+                                ->columnSpan(2)
+                                ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                                ->password()
+                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep the current passcode')
+                                ->revealable()
+                                ->rules('numeric|digits:6')
+                                ->mask('999999')
+                                ->hint('Enter a 6-digit passcode')
+                                ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                                ->dehydrated(fn (?string $state): bool => filled($state))
+                                ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                            TextInput::make('password')
+                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep the current password')
+                                ->columnSpan(2)
+                                ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                                ->password()
+                                ->revealable()
+                                ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                                ->dehydrated(fn (?string $state): bool => filled($state))
+                                ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                        ]),
                 ]),
         ];
     }

@@ -19,7 +19,7 @@
 
             .cls-1 {
             animation: pulse2 1.5s infinite alternate;
-            fill: #0f0;
+            fill: #33cc33;
             }
         </style>
     </defs>

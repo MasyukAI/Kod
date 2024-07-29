@@ -110,6 +110,10 @@
     @apply gap-0 !important;
 }
 
+.action-grid .grid > div:nth-child(2) {
+    @apply content-center !important;
+}
+
 .filament-simple-alert {
     @apply bg-red-100 text-red-800 border-red-400;
 }

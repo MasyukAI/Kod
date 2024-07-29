@@ -76,12 +76,11 @@ class ActionsRelationManager extends RelationManager
                 Grid::make([
                     'default' => 1,
                     'md' => 2,
-                ])
+                ])->extraAttributes(['class' => 'kods-grid action-grid'])
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="font-bold">'.$state.'</span>'))
-                                ->grow(false),
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="font-bold">'.$state.'</span>')),
                             Split::make([
                                 Tables\Columns\TextColumn::make('type')
                                     ->columnStart(1)
@@ -95,24 +94,26 @@ class ActionsRelationManager extends RelationManager
                                     ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             ])->from('sm'),
 
-                        ]),
-                        Tables\Columns\ToggleColumn::make('is_active')
-//                        ->sortable()
-                            ->alignEnd()
-                            ->label('Active')
-                            ->beforeStateUpdated(function ($record) {
-                                if (! $record->is_active) {
-                                    if ($this->getOwnerRecord()->action()) {
-                                        $this->getOwnerRecord()->action()->update(['is_active' => false]);
-                                    }
-                                }
-                            })
-                            ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                                if (empty($this->getOwnerRecord()->action())) {
-                                    $this->getOwnerRecord()->update(['is_active' => false]);
-                                }
-                                $livewire->dispatch('refreshKod');
-                            }),
+                        ])->extraAttributes(['class' => 'kods-grid-content']),
+                        Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
+                            ->schema([
+                                Tables\Columns\ToggleColumn::make('is_active')
+                                    ->alignEnd()
+                                    ->label('Active')
+                                    ->beforeStateUpdated(function ($record) {
+                                        if (! $record->is_active) {
+                                            if ($this->getOwnerRecord()->action()) {
+                                                $this->getOwnerRecord()->action()->update(['is_active' => false]);
+                                            }
+                                        }
+                                    })
+                                    ->afterStateUpdated(function (Model $record, Livewire $livewire) {
+                                        if (empty($this->getOwnerRecord()->action())) {
+                                            $this->getOwnerRecord()->update(['is_active' => false]);
+                                        }
+                                        $livewire->dispatch('refreshKod');
+                                    }),
+                            ]),
                     ]),
             ])
             ->contentGrid([

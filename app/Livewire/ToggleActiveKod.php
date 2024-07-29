@@ -41,9 +41,10 @@ class ToggleActiveKod extends Component implements HasForms
         return $form
             ->schema([
                 Fieldset::make('Setup')
-                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
                         Placeholder::make('placeholder')
+                            ->columnSpanFull()
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action()) {
