@@ -77,17 +77,18 @@
     }
 }
 
+.fi-simple-main,
+.fi-topbar nav,
 .fi-ta-record,
 .fi-ta-header-ctn {
     @apply bg-black !important;
 }
 
-.fi-topbar nav,
 .fi-ta-content,
 .fi-ta-header-toolbar,
 .fi-pagination,
 .fi-ta-content-grid,
-.fi-simple-main {
+.fi-sidebar {
     @apply bg-[#081c15] !important;
 }
 

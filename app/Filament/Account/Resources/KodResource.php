@@ -120,13 +120,6 @@ class KodResource extends Resource
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
-                            //                            ViewColumn::make('analytic')
-                            //                                ->view('tables.columns.analytic')
-                            //                                ->url(function ($record) {
-                            //                                    return route('filament.account.resources.kods.analytics', [
-                            //                                        'record' => $record->id,
-                            //                                    ]);
-                            //                                }),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([

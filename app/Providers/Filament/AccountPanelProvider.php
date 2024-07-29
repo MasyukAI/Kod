@@ -27,12 +27,14 @@ class AccountPanelProvider extends PanelProvider
             ->id('account')
             ->domain(config('filament.account_domain'))
             ->brandLogo(asset('images/logo.svg'))
+            ->brandLogoHeight('2.5rem')
+            ->darkMode(true, true)
             ->darkModeBrandLogo(asset('images/logo_green.png'))
             ->favicon(asset('images/favicon.ico'))
             ->login(Login::class)
             ->colors([
                 //                'danger' => Color::Red,
-                'gray' => '#000000',
+                'gray' => '#081c15',
 
                 //                'info' => Color::Red,
                 'primary' => Color::Green,
