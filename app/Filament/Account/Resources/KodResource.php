@@ -164,8 +164,7 @@ class KodResource extends Resource
                     ->label('')
                     ->icon('heroicon-m-ellipsis-horizontal')
                     ->size(ActionSize::ExtraSmall)
-                    ->color('kod')
-                    ->button(),
+                    ->color('kod'),
             ])
             ->paginated([20, 50, 100])
             ->defaultPaginationPageOption(20)
