@@ -25,13 +25,16 @@ use Filament\Infolists\Infolist;
 use Filament\Pages\SubNavigationPosition;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Actions\Action;
+use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ViewColumn;
+use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -115,32 +118,38 @@ class KodResource extends Resource
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
-                            ViewColumn::make('analytic')
-                                ->view('tables.columns.analytic')
-                                ->url(function ($record) {
-                                    return route('filament.account.resources.kods.analytics', [
-                                        'record' => $record->id,
-                                    ]);
-                                }),
+                            //                            ViewColumn::make('analytic')
+                            //                                ->view('tables.columns.analytic')
+                            //                                ->url(function ($record) {
+                            //                                    return route('filament.account.resources.kods.analytics', [
+                            //                                        'record' => $record->id,
+                            //                                    ]);
+                            //                                }),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ViewColumn::make('subkods')
-                                    ->grow(false)
-                                    ->view('tables.columns.subkods-row')
-                                    ->url(function ($record) {
-                                        return route('filament.account.resources.kods.subs', [
-                                            'record' => $record->id,
-                                        ]);
-                                    }),
-                                ViewColumn::make('actions')
-                                    ->grow(false)
-                                    ->view('tables.columns.actions-row')
-                                    ->url(function ($record) {
-                                        return route('filament.account.resources.kods.actions', [
-                                            'record' => $record->id,
-                                        ]);
-                                    }),
+                                //                                Livewire::make(KodMenu::class)
+                                //                                    ->columnSpanFull(),
+
+                                //                                ViewColumn::make('subkods')
+                                //                                    ->grow(false)
+                                //                                    ->view('tables.columns.subkods-row')
+                                //                                    ->url(function ($record) {
+                                //                                        return route('filament.account.resources.kods.subs', [
+                                //                                            'record' => $record->id,
+                                //                                        ]);
+                                //                                    }),
+                                //                                ViewColumn::make('menu')
+                                //                                    ->grow(false)
+                                //                                    ->view('tables.columns.menu'),
+                                //                                ViewColumn::make('actions')
+                                //                                    ->grow(false)
+                                //                                    ->view('tables.columns.actions-row')
+                                //                                    ->url(function ($record) {
+                                //                                        return route('filament.account.resources.kods.actions', [
+                                //                                            'record' => $record->id,
+                                //                                        ]);
+                                //                                    }),
                                 ToggleSizeable::make('is_active')
                                     ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable kod' : '')
                                     ->grow(false)
@@ -172,8 +181,19 @@ class KodResource extends Resource
                 DateRangeFilter::make('kods.updated_at'),
             ])
             ->actions([
-                //                Tables\Actions\EditAction::make(),
-            ])
+                ActionGroup::make([
+                    Action::make('view'),
+                    Action::make('edit'),
+                    Action::make('delete'),
+                ])
+
+                    ->label('')
+//                    ->iconButton()
+                    ->icon('heroicon-m-ellipsis-horizontal')
+                    ->size(ActionSize::Small)
+                    ->color('primary')
+                    ->button(),
+            ], position: ActionsPosition::BeforeColumns)
             ->bulkActions([
                 //                Tables\Actions\BulkActionGroup::make([
                 //                    Tables\Actions\DeleteBulkAction::make(),
@@ -211,11 +231,11 @@ class KodResource extends Resource
             ->schema([
                 TextInput::make('facebook')
                     ->inlinelabel()
-                    ->prefix('https://facebook.com/'),
+                    ->prefix('https://www.facebook.com/'),
                 TextInput::make('instagram')
                     ->columnStart(1)
                     ->inlinelabel()
-                    ->prefix('https://instagram.com/'),
+                    ->prefix('https://www.instagram.com/'),
                 TextInput::make('tiktok')
                     ->columnStart(1)
                     ->inlinelabel()

@@ -3,7 +3,7 @@
 @config 'tailwind.config.js';
 
 .kods-grid {
-    padding: 20px 10px 0px 10px;
+    padding: 0px 10px 0px 10px;
 }
 
 .kods-grid div {
@@ -103,5 +103,35 @@
         font-size: x-large;
         @apply break-all;
     }
+}
+
+.fi-ta-record,
+    /*.fi-ta-header-toolbar,*/
+.fi-ta-header-ctn
+    /*.fi-ta-content,*/
+    /*.fi-ta-content > div:first-child,*/
+    /*.fi-ta-content-grid,*/
+
+{
+    @apply bg-black !important;
+}
+
+.fi-topbar nav,
+.fi-ta-content,
+.fi-ta-header-toolbar,
+.fi-pagination,
+.fi-ta-content-grid {
+    @apply bg-[#172621] !important;
+}
+
+.fi-ta-content > div:first-child {
+    @apply bg-[#2A4038] !important;
+}
+
+.fi-ta,
+    /*.fi-ta-ctn,*/
+    /*.fi-ta-content,*/
+.fi-ta-header-ctn {
+    @apply border-none border-0 outline-none outline-0 dark:ring-black !important;
 }
 

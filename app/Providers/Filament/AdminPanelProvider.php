@@ -27,7 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->domain(config('filament.admin_domain'))
             ->brandLogo(asset('images/logo.svg'))
-            ->darkModeBrandLogo(asset('images/dark_mode_logo.svg'))
+            ->darkModeBrandLogo(asset('images/dark_mode_logo_green.svg'))
             ->favicon(asset('images/favicon.ico'))
             ->login()
             ->colors([

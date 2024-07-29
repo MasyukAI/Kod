@@ -23,6 +23,8 @@ class Search extends Page implements HasForms
 
     public $search;
 
+    protected ?string $heading = '';
+
     public function form(Form $form): Form
     {
         return $form
