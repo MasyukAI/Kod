@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Hash;
@@ -119,16 +120,6 @@ class Kod extends Model implements Auditable
         });
     }
 
-    public function action(): ?Model
-    {
-        return $this->actions()->active()->first();
-    }
-
-    public function actions(): HasMany
-    {
-        return $this->hasMany(Action::class);
-    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -144,9 +135,41 @@ class Kod extends Model implements Auditable
         return $this->hasMany(Kod::class, 'parent_id');
     }
 
+    public function facebook(): HasOne
+    {
+        return $this->hasOne(Kod::class, 'parent_id')->where('kod', 'fb');
+    }
+
+    public function facebookAction(): HasOne
+    {
+        return $this->hasOne(Action::class)->where('name', 'facebook');
+    }
+
+    public function action(): ?Model
+    {
+        return $this->actions()->active()->first();
+    }
+
+    public function actions(): HasMany
+    {
+        return $this->hasMany(Action::class);
+    }
+
     public function primary(): HasOne
     {
         return $this->hasOne(Kod::class, 'id', 'parent_id');
+    }
+
+    public function links(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Action::class,    // Target model
+            Kod::class,       // Intermediate model
+            'parent_id',      // Foreign key on the intermediate model (Kod in this case)
+            'kod_id',         // Foreign key on the target model (Action)
+            'id',             // Local key on the primary model (Kod)
+            'id'              // Local key on the intermediate model (Kod)
+        );
     }
 
     protected function link(): Attribute

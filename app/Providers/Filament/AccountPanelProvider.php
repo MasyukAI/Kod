@@ -28,8 +28,8 @@ class AccountPanelProvider extends PanelProvider
             ->brandLogo(asset('images/logo.svg'))
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
-            ->darkModeBrandLogo(asset('images/green-logo.png'))
-            ->favicon(asset('images/favicon.ico'))
+            ->darkModeBrandLogo(asset('images/main-green-logo.png'))
+            ->favicon(asset('images/favgreen.ico'))
             ->login(Login::class)
             ->colors([
                 //                'danger' => Color::Red,

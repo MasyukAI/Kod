@@ -9,7 +9,7 @@
             content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon" />
+        <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
         <title>K0D</title>
         @vite('resources/js/app.js')
     </head>
@@ -19,7 +19,7 @@
         <div class="self-end">
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
-                src="{{ asset('images/green-logo.png') }}"
+                src="{{ asset('images/main-green-logo.png') }}"
                 {{-- src="{{ asset('images/dark_mode_logo_green.svg') }}" --}}
                 alt="K0D"
                 aria-label="K0D"

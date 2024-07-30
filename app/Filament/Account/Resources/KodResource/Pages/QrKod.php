@@ -3,10 +3,10 @@
 namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
-use Filament\Forms\Form;
-use Filament\Resources\Pages\EditRecord;
+use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
 
-class QrKod extends EditRecord
+class QrKod extends ViewRecord
 {
     protected static string $resource = KodResource::class;
 
@@ -19,12 +19,12 @@ class QrKod extends EditRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Overview';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > QR';
     }
 
-    public function form(Form $form): Form
+    public function infolist(Infolist $infolist): Infolist
     {
-        return static::getResource()::links($form);
+        return static::getResource()::qr($infolist);
     }
 
     public function getRecordTitle(): string

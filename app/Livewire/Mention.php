@@ -17,11 +17,15 @@ class Mention extends Component
 
     public function mount($inputKod): void
     {
-        //        $this->kod = Kod::withoutGlobalScopes(['user'])->where('subs', $inputKod)->with('first();
+        //        $this->kod = Kod::withoutGlobalScopes(['user'])->where('kod', $inputKod)->with('links')->first();
 
+        $this->kod = Kod::withoutGlobalScopes(['user'])->where('kod', $inputKod)->first();
+        dd($this->kod->facebookAction);
+
+        dd($this->kod->links[0]['name']);
     }
 
-    #[Layout('components.layouts.links')]
+    #[Layout('components.layouts.mention')]
     public function render(): View
     {
         return view('livewire.mention');

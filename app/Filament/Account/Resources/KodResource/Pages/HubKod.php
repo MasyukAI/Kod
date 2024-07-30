@@ -3,14 +3,14 @@
 namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
-use Filament\Forms\Form;
-use Filament\Resources\Pages\EditRecord;
+use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
 
-class LinksKod extends EditRecord
+class HubKod extends ViewRecord
 {
     protected static string $resource = KodResource::class;
 
-    protected static ?string $navigationLabel = 'Links';
+    protected static ?string $navigationLabel = 'Hub';
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
@@ -19,12 +19,12 @@ class LinksKod extends EditRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Overview';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Hub';
     }
 
-    public function form(Form $form): Form
+    public function infolist(Infolist $infolist): Infolist
     {
-        return static::getResource()::links($form);
+        return static::getResource()::hub($infolist);
     }
 
     public function getRecordTitle(): string

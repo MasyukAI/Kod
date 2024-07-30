@@ -5,19 +5,20 @@ namespace App\Filament\Account\Resources;
 use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource\Pages\AnalyticsKod;
 use App\Filament\Account\Resources\KodResource\Pages\EditKod;
+use App\Filament\Account\Resources\KodResource\Pages\HubKod;
 use App\Filament\Account\Resources\KodResource\Pages\InsightsKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
-use App\Filament\Account\Resources\KodResource\Pages\LinksKod;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubs;
 use App\Filament\Account\Resources\KodResource\Pages\QrKod;
 use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
+use App\Livewire\Hub;
+use App\Livewire\Qr;
 use App\Livewire\ToggleActiveKod;
 use App\Models\Kod;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Components\TextEntry;
@@ -159,10 +160,10 @@ class KodResource extends Resource
                     Action::make('qr')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.account.resources.kods.qr', ['record' => $record->id])),
+                    Action::make('hub')
+                        ->url(fn ($record) => route('filament.account.resources.kods.hub', ['record' => $record->id])),
                     Action::make('subs')
                         ->url(fn ($record) => route('filament.account.resources.kods.subs', ['record' => $record->id])),
-                    Action::make('links')
-                        ->url(fn ($record) => route('filament.account.resources.kods.links', ['record' => $record->id])),
                     Action::make('actions')
                         ->url(fn ($record) => route('filament.account.resources.kods.actions', ['record' => $record->id])),
                     Action::make('insights')
@@ -208,25 +209,21 @@ class KodResource extends Resource
             ]);
     }
 
-    public static function links(Form $form): Form
+    public static function hub(Infolist $infolist): Infolist
     {
-        return $form
+        return $infolist
             ->schema([
-                TextInput::make('facebook')
-                    ->inlinelabel()
-                    ->prefix('https://www.facebook.com/'),
-                TextInput::make('instagram')
-                    ->columnStart(1)
-                    ->inlinelabel()
-                    ->prefix('https://www.instagram.com/'),
-                TextInput::make('tiktok')
-                    ->columnStart(1)
-                    ->inlinelabel()
-                    ->prefix('https://www.tiktok.com/@'),
-                TextInput::make('x')
-                    ->columnStart(1)
-                    ->inlinelabel()
-                    ->prefix('https://x.com/'),
+                Livewire::make(Hub::class)
+                    ->columnSpanFull(),
+            ]);
+    }
+
+    public static function qr(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                Livewire::make(Qr::class)
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -252,8 +249,8 @@ class KodResource extends Resource
     {
         return $page->generateNavigationItems([
             QrKod::class,
+            HubKod::class,
             ManageSubs::class,
-            LinksKod::class,
             KodAction::class,
             InsightsKod::class,
             AnalyticsKod::class,
@@ -271,7 +268,7 @@ class KodResource extends Resource
             'actions' => KodAction::route('/{record}/actions'),
             'analytics' => AnalyticsKod::route('/{record}/analytics'),
             'insights' => InsightsKod::route('/{record}/insights'),
-            'links' => LinksKod::route('/{record}/links'),
+            'hub' => HubKod::route('/{record}/hub'),
             'edit' => EditKod::route('/{record}/edit'),
             'subs' => ManageSubs::route('/{record}/subs'),
             'qr' => QrKod::route('/{record}/qr'),

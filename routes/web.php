@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('@{inputKod}', Mention::class);
 
-Route::get('{inputKod?}/{inputSubKod?}', Kod::class);
+Route::get('{inputKod?}/{inputSub?}', Kod::class);
 
 Route::fallback(function () {
     return redirect('/');

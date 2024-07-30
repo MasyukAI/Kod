@@ -34,12 +34,12 @@ class Kod extends Component
 
     protected string $prevKod = '';
 
-    public function mount($inputKod = null, $inputSubKod = null): void
+    public function mount($inputKod = null, $inputSub = null): void
     {
         if ($inputKod) {
-            if ($inputSubKod) {
+            if ($inputSub) {
                 $this->first = $this->sanitize($inputKod);
-                $this->second = $this->sanitize($inputSubKod);
+                $this->second = $this->sanitize($inputSub);
                 $this->inputKod = $this->first.'/'.$this->second;
             } else {
                 $this->inputKod = $this->sanitize($inputKod);
@@ -59,7 +59,7 @@ class Kod extends Component
     protected function query(): void
     {
         if ($this->first && $this->second) {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('subs', $this->inputKod)->first();
+            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('sub', $this->inputKod)->first();
         } else {
             $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->where('parent_id')->first();
         }
