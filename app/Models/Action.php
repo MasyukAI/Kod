@@ -10,4 +10,9 @@ class Action extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 }

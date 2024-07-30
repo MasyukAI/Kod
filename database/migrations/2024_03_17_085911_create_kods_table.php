@@ -31,6 +31,10 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->unique(['parent_id', 'kod']);
+
+            $table->index(['kod']);
+            $table->index(['subs']);
+            $table->index(['is_active']);
         });
     }
 

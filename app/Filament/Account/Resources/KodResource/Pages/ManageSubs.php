@@ -12,13 +12,17 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Resources\Pages\ManageRelatedRecords;
+use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Actions\Action;
+use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -57,6 +61,7 @@ class ManageSubs extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
+            ->recordClasses('subs')
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
@@ -149,8 +154,34 @@ class ManageSubs extends ManageRelatedRecords
                     ->withIndicator(),
                 DateRangeFilter::make('kods.updated_at'),
             ])
+            ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
-                //                Tables\Actions\EditAction::make(),
+                ActionGroup::make([
+                    Action::make('qr')
+                        ->label('QR')
+                        ->url(fn ($record) => route('filament.account.resources.kods.qr', ['record' => $record->id])),
+                    Action::make('subs')
+                        ->url(fn ($record) => route('filament.account.resources.kods.subs', ['record' => $record->id])),
+                    Action::make('links')
+                        ->url(fn ($record) => route('filament.account.resources.kods.links', ['record' => $record->id])),
+                    Action::make('actions')
+                        ->url(fn ($record) => route('filament.account.resources.kods.actions', ['record' => $record->id])),
+                    Action::make('insights')
+                        ->url(fn ($record) => route('filament.account.resources.kods.insights', ['record' => $record->id])),
+                    Action::make('analytics')
+                        ->url(fn ($record) => route('filament.account.resources.kods.analytics', ['record' => $record->id])),
+                    ActionGroup::make([
+                        Action::make('edit')
+                            ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        Action::make('overview')
+                            ->url(fn ($record) => route('filament.account.resources.kods.overview', ['record' => $record->id])),
+                    ])->dropdown(false),
+                ])
+                    ->dropdownPlacement('bottom-end')
+                    ->label('')
+                    ->icon('heroicon-m-ellipsis-horizontal')
+                    ->size(ActionSize::ExtraLarge)
+                    ->color('kod'),
             ])
             ->headerActions([
                 CreateAction::make()
@@ -193,7 +224,7 @@ class ManageSubs extends ManageRelatedRecords
                         ->autofocus()
                         ->required()
                         ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
-                        ->live(onBlur: true)
+                        ->live(debounce: 500)
                         ->visibleOn('create'),
                     Placeholder::make('previewkod')
                         ->label('Preview')

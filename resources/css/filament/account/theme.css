@@ -102,15 +102,18 @@
     @apply bg-[#1b4332] !important;
 }
 
-.mykods .fi-ta-actions {
+.mykods .fi-ta-actions,
+.subs .fi-ta-actions {
     @apply justify-end !important;
 }
 
-.mykods .flex.w-full.flex-col.gap-y-3.py-4 {
+.mykods .flex.w-full.flex-col.gap-y-3.py-4,
+.subs .flex.w-full.flex-col.gap-y-3.py-4 {
     @apply gap-y-0 !important;
 }
 
-.mykods .fi-dropdown-trigger button.fi-btn {
+.mykods .fi-dropdown-trigger button.fi-btn,
+.subs .fi-dropdown-trigger button.fi-btn {
     @apply gap-0 !important;
 }
 

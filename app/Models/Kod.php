@@ -113,13 +113,15 @@ class Kod extends Model implements Auditable
     protected static function booted(): void
     {
         static::addGlobalScope('user', function ($query) {
-            $query->where('user_id', auth()->id());
+            if (auth()->check()) {
+                $query->where('user_id', auth()->id());
+            }
         });
     }
 
     public function action(): ?Model
     {
-        return $this->actions()->where('is_active', true)->first();
+        return $this->actions()->active()->first();
     }
 
     public function actions(): HasMany

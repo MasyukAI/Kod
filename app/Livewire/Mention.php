@@ -17,9 +17,8 @@ class Mention extends Component
 
     public function mount($inputKod): void
     {
-        $this->kod = Kod::where('kod', $inputKod)->first();
+        //        $this->kod = Kod::withoutGlobalScopes(['user'])->where('subs', $inputKod)->with('first();
 
-        $this->fb = $this->kod->subs()->where('kod', 'fb')->first()->action()->value;
     }
 
     #[Layout('components.layouts.links')]

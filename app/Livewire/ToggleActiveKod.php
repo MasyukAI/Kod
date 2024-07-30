@@ -76,7 +76,7 @@ class ToggleActiveKod extends Component implements HasForms
                             ->warning()
                             ->columnStart(1)
                             ->visible(fn () => $this->record->action() ? false : true)
-                            ->description('Activate an action below to enable kod'),
+                            ->description('Activate an action below'),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
