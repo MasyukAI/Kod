@@ -13,9 +13,13 @@ class Mention extends Component
 
     public Kod $kod;
 
+    public $fb;
+
     public function mount($inputKod): void
     {
         $this->kod = Kod::where('kod', $inputKod)->first();
+
+        $this->fb = $this->kod->subs()->where('kod', 'fb')->first()->action()->value;
     }
 
     #[Layout('components.layouts.links')]

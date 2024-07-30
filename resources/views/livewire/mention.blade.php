@@ -77,7 +77,8 @@
                     </div>
                     <div class="page-item-wrap relative">
                         <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="[Link]" data-id="261685"
+                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="{{ 'https://'.$fb }}"
+                           data-id="261685"
                            data-type="page_item">
                             <img class="link-each-image" data-src="assets/images/facebook.png"
                                  src="assets/images/facebook.png" alt="Facebook @ [User]" />
