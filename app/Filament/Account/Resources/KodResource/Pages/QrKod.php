@@ -12,11 +12,6 @@ class QrKod extends ViewRecord
 
     protected static ?string $navigationLabel = 'QR';
 
-    public static function shouldRegisterNavigation(array $parameters = []): bool
-    {
-        return $parameters['record']->parent_id === null;
-    }
-
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > QR';

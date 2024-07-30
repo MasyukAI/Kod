@@ -162,7 +162,7 @@ class ManageSubs extends ManageRelatedRecords
                         ->url(fn ($record) => route('filament.account.resources.kods.qr', ['record' => $record->id])),
                     Action::make('hub')
                         ->hidden(fn ($record): bool => (bool) $record->parent_id)
-                        ->url(fn ($record) => route('filament.account.resources.kods.links', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.account.resources.kods.hub', ['record' => $record->id])),
                     Action::make('subs')
                         ->hidden(fn ($record): bool => (bool) $record->parent_id)
                         ->url(fn ($record) => route('filament.account.resources.kods.subs', ['record' => $record->id])),
