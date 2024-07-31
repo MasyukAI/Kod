@@ -42,9 +42,10 @@ class Qr extends Component implements HasForms
                     ->schema([
                         TextInput::make('size')
                             ->default(300)
+                            ->minValue(100)
                             ->label('Size')
-                            ->live()
-                            ->type('number'),
+                            ->integer()
+                            ->live(),
                         ColorPicker::make('color')
                             ->live()
                             ->rgb(),
@@ -176,6 +177,47 @@ class Qr extends Component implements HasForms
                             ->step(1)
                             ->live()
                             ->default(1),
+
+                        Select::make('errorCorrection')
+                            ->live()
+                            ->options([
+                                'L' => '7%',
+                                'M' => '15%',
+                                'Q' => '25%',
+                                'H' => '30%',
+                            ]),
+
+                        Select::make('encoding')
+                            ->live()
+                            ->options([
+                                'ASCII' => 'ASCII',
+                                'EUC-KR' => 'EUC-KR',
+                                'GBK' => 'GBK',
+                                'ISO-8859-1' => 'ISO-8859-1',
+                                'ISO-8859-2' => 'ISO-8859-2',
+                                'ISO-8859-3' => 'ISO-8859-3',
+                                'ISO-8859-4' => 'ISO-8859-4',
+                                'ISO-8859-5' => 'ISO-8859-5',
+                                'ISO-8859-6' => 'ISO-8859-6',
+                                'ISO-8859-7' => 'ISO-8859-7',
+                                'ISO-8859-8' => 'ISO-8859-8',
+                                'ISO-8859-9' => 'ISO-8859-9',
+                                'ISO-8859-10' => 'ISO-8859-10',
+                                'ISO-8859-11' => 'ISO-8859-11',
+                                'ISO-8859-12' => 'ISO-8859-12',
+                                'ISO-8859-13' => 'ISO-8859-13',
+                                'ISO-8859-14' => 'ISO-8859-14',
+                                'ISO-8859-15' => 'ISO-8859-15',
+                                'ISO-8859-16' => 'ISO-8859-16',
+                                'SHIFT-JIS' => 'SHIFT-JIS',
+                                'UTF-16BE' => 'UTF-16BE',
+                                'UTF-8' => 'UTF-8',
+                                'WINDOWS-1250' => 'WINDOWS-1250',
+                                'WINDOWS-1251' => 'WINDOWS-1251',
+                                'WINDOWS-1252' => 'WINDOWS-1252',
+                                'WINDOWS-1256' => 'WINDOWS-1256',
+
+                            ]),
                     ])])->statePath('data');
     }
 
@@ -239,6 +281,14 @@ class Qr extends Component implements HasForms
 
         if ($this->data['margin']) {
             $gen->margin($this->data['margin']);
+        }
+
+        if ($this->data['errorCorrection']) {
+            $gen->errorCorrection($this->data['errorCorrection']);
+        }
+
+        if ($this->data['encoding']) {
+            $gen->encoding($this->data['encoding']);
         }
 
         return $gen->size($this->data['size'])->generate($this->link());

@@ -33,7 +33,7 @@ return new class extends Migration
             $table->unique(['parent_id', 'kod']);
 
             $table->index(['kod']);
-            $table->index(['subs']);
+            $table->index(['sub']);
             $table->index(['is_active']);
         });
     }
