@@ -114,19 +114,28 @@ class Qr extends Component implements HasForms
                             ]),
 
                         Grid::make()->schema([
-                            ColorPicker::make('eye_color_inner')
+                            ColorPicker::make('eye_color_inner_0')
                                 ->live()
                                 ->rgb(),
 
-                            ColorPicker::make('eye_color_outer')
+                            ColorPicker::make('eye_color_outer_0')
                                 ->live()
                                 ->rgb(),
-                            Select::make('eye')
+                            ColorPicker::make('eye_color_inner_1')
                                 ->live()
-                                ->options([
-                                    'square' => __('Square'),
-                                    'circle' => __('Circle'),
-                                ]),
+                                ->rgb(),
+
+                            ColorPicker::make('eye_color_outer_1')
+                                ->live()
+                                ->rgb(),
+                            ColorPicker::make('eye_color_inner_2')
+                                ->live()
+                                ->rgb(),
+
+                            ColorPicker::make('eye_color_outer_2')
+                                ->live()
+                                ->rgb(),
+
                         ])
                             ->columns([
                                 'sm' => 1,
@@ -137,6 +146,13 @@ class Qr extends Component implements HasForms
                                 'lg' => 2,
                             ])
                             ->visible(fn (\Filament\Forms\Get $get) => $get('is_eye_color')),
+
+                        Select::make('eye')
+                            ->live()
+                            ->options([
+                                'square' => __('Square'),
+                                'circle' => __('Circle'),
+                            ]),
 
                         Select::make('margin')
                             ->live()
@@ -155,6 +171,13 @@ class Qr extends Component implements HasForms
                                 'round' => __('Round'),
                                 'dot' => __('Dot'),
                             ]),
+                        TextInput::make('style-size')
+                            ->numeric()
+                            ->minValue(0.1)
+                            ->maxValue(0.9)
+                            ->step(0.1)
+                            ->live()
+                            ->default(0.5),
                     ])])->statePath('data');
     }
 
@@ -173,9 +196,47 @@ class Qr extends Component implements HasForms
         }
 
         if ($this->data['gradient_from'] && $this->data['gradient_to']) {
-            $rgd_from = sscanf($this->data['gradient_from'], 'rgb(%d, %d, %d)');
+            $rgb_from = sscanf($this->data['gradient_from'], 'rgb(%d, %d, %d)');
             $rgb_to = sscanf($this->data['gradient_to'], 'rgb(%d, %d, %d)');
-            $gen->gradient($rgd_from[0], $rgd_from[1], $rgd_from[2], $rgb_to[0], $rgb_to[1], $rgb_to[2], $this->data['gradient_type']);
+            $gen->gradient($rgb_from[0], $rgb_from[1], $rgb_from[2], $rgb_to[0], $rgb_to[1], $rgb_to[2], $this->data['gradient_type']);
+        }
+
+        if ($this->data['eye_color_inner_0']) {
+            $rgb_inner = sscanf($this->data['eye_color_inner_0'], 'rgb(%d, %d, %d)');
+            if ($this->data['eye_color_outer_0']) {
+                $rgb_outer = sscanf($this->data['eye_color_outer_0'], 'rgb(%d, %d, %d)');
+            } else {
+                $rgb_outer = sscanf('rgb(0,0,0)', 'rgb(%d, %d, %d)');
+            }
+            $gen->eyeColor(0, $rgb_inner[0], $rgb_inner[1], $rgb_inner[2], $rgb_outer[0], $rgb_outer[1], $rgb_outer[2]);
+        }
+
+        if ($this->data['eye_color_inner_1']) {
+            $rgb_inner = sscanf($this->data['eye_color_inner_1'], 'rgb(%d, %d, %d)');
+            if ($this->data['eye_color_outer_1']) {
+                $rgb_outer = sscanf($this->data['eye_color_outer_1'], 'rgb(%d, %d, %d)');
+            } else {
+                $rgb_outer = sscanf('rgb(0,0,0)', 'rgb(%d, %d, %d)');
+            }
+            $gen->eyeColor(1, $rgb_inner[0], $rgb_inner[1], $rgb_inner[2], $rgb_outer[0], $rgb_outer[1], $rgb_outer[2]);
+        }
+
+        if ($this->data['eye_color_inner_2']) {
+            $rgb_inner = sscanf($this->data['eye_color_inner_2'], 'rgb(%d, %d, %d)');
+            if ($this->data['eye_color_outer_2']) {
+                $rgb_outer = sscanf($this->data['eye_color_outer_2'], 'rgb(%d, %d, %d)');
+            } else {
+                $rgb_outer = sscanf('rgb(0,0,0)', 'rgb(%d, %d, %d)');
+            }
+            $gen->eyeColor(2, $rgb_inner[0], $rgb_inner[1], $rgb_inner[2], $rgb_outer[0], $rgb_outer[1], $rgb_outer[2]);
+        }
+
+        if ($this->data['style']) {
+            $gen->style($this->data['style'], $this->data['style-size']);
+        }
+
+        if ($this->data['eye']) {
+            $gen->eye($this->data['eye']);
         }
 
         return $gen->size($this->data['size'])->generate($this->link());
