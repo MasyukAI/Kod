@@ -41,7 +41,7 @@ class Qr extends Component implements HasForms
                     ])
                     ->schema([
                         TextInput::make('size')
-                            ->default(200)
+                            ->default(300)
                             ->label('Size')
                             ->live()
                             ->type('number'),
@@ -154,16 +154,6 @@ class Qr extends Component implements HasForms
                                 'circle' => __('Circle'),
                             ]),
 
-                        Select::make('margin')
-                            ->live()
-                            ->options([
-                                '0' => '0',
-                                '1' => '1',
-                                '3' => '3',
-                                '7' => '7',
-                                '9' => '9',
-                            ]),
-
                         Select::make('style')
                             ->live()
                             ->options([
@@ -178,6 +168,14 @@ class Qr extends Component implements HasForms
                             ->step(0.1)
                             ->live()
                             ->default(0.5),
+
+                        TextInput::make('margin')
+                            ->integer()
+                            ->minValue(0)
+                            ->maxValue(100)
+                            ->step(1)
+                            ->live()
+                            ->default(1),
                     ])])->statePath('data');
     }
 
@@ -237,6 +235,10 @@ class Qr extends Component implements HasForms
 
         if ($this->data['eye']) {
             $gen->eye($this->data['eye']);
+        }
+
+        if ($this->data['margin']) {
+            $gen->margin($this->data['margin']);
         }
 
         return $gen->size($this->data['size'])->generate($this->link());
