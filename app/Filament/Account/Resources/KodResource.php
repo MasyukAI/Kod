@@ -10,8 +10,8 @@ use App\Filament\Account\Resources\KodResource\Pages\InsightsKod;
 use App\Filament\Account\Resources\KodResource\Pages\KodAction;
 use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubs;
+use App\Filament\Account\Resources\KodResource\Pages\OverviewKod;
 use App\Filament\Account\Resources\KodResource\Pages\QrKod;
-use App\Filament\Account\Resources\KodResource\Pages\ViewKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Livewire\Hub;
 use App\Livewire\Qr;
@@ -255,7 +255,7 @@ class KodResource extends Resource
             InsightsKod::class,
             AnalyticsKod::class,
             EditKod::class,
-            ViewKod::class,
+            OverviewKod::class,
 
         ]);
     }
@@ -264,7 +264,7 @@ class KodResource extends Resource
     {
         return [
             'index' => ListKods::route('/'),
-            'overview' => ViewKod::route('/{record}'),
+            'overview' => OverviewKod::route('/{record}'),
             'actions' => KodAction::route('/{record}/actions'),
             'analytics' => AnalyticsKod::route('/{record}/analytics'),
             'insights' => InsightsKod::route('/{record}/insights'),

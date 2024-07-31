@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Hash;
@@ -86,10 +85,11 @@ class Kod extends Model implements Auditable
                                 ->default(0)
                                 ->live(),
                             TextInput::make('passcode')
+                                ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
                                 ->columnSpan(2)
                                 ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
                                 ->password()
-                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep the current passcode')
+                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
                                 ->revealable()
                                 ->rules('numeric|digits:6')
                                 ->mask('999999')
@@ -98,7 +98,8 @@ class Kod extends Model implements Auditable
                                 ->dehydrated(fn (?string $state): bool => filled($state))
                                 ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                             TextInput::make('password')
-                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep the current password')
+                                ->extraFieldWrapperAttributes(['class' => 'password-field'])
+                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
                                 ->columnSpan(2)
                                 ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
                                 ->password()
@@ -158,18 +159,6 @@ class Kod extends Model implements Auditable
     public function primary(): HasOne
     {
         return $this->hasOne(Kod::class, 'id', 'parent_id');
-    }
-
-    public function links(): HasManyThrough
-    {
-        return $this->hasManyThrough(
-            Action::class,    // Target model
-            Kod::class,       // Intermediate model
-            'parent_id',      // Foreign key on the intermediate model (Kod in this case)
-            'kod_id',         // Foreign key on the target model (Action)
-            'id',             // Local key on the primary model (Kod)
-            'id'              // Local key on the intermediate model (Kod)
-        );
     }
 
     protected function link(): Attribute

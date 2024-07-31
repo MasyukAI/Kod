@@ -14,7 +14,7 @@ class QrKod extends ViewRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > QR';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > QR' : '< '.$this->getRecord()->kod.' > QR';
     }
 
     public function infolist(Infolist $infolist): Infolist

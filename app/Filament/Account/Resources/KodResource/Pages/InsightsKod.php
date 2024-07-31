@@ -17,7 +17,7 @@ class InsightsKod extends ViewRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Insights';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > Insights' : '< '.$this->getRecord()->kod.' > Insights';
     }
 
     public function infolist(Infolist $infolist): Infolist

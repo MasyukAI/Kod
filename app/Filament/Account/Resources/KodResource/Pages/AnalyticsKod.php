@@ -17,7 +17,7 @@ class AnalyticsKod extends ViewRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Analytics';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > Analytics' : '< '.$this->getRecord()->kod.' > Analytics';
     }
 
     public function infolist(Infolist $infolist): Infolist

@@ -75,6 +75,11 @@
         font-size: x-large;
         @apply break-all;
     }
+
+    .password-field .fi-input,
+    .passcode-field .fi-input {
+        @apply placeholder:text-sm !important;
+    }
 }
 
 .fi-simple-main,
@@ -83,6 +88,7 @@
 .fi-sidebar,
 .fi-sidebar-header,
 .fi-modal-window,
+.fi-section-content-ctn,
 .fi-ta-header-ctn {
     @apply bg-black !important;
 }
@@ -123,6 +129,11 @@
 
 .actions-action .fi-ta-actions {
     @apply ml-2.5 !important;
+}
+
+.password-field .fi-input,
+.passcode-field .fi-input {
+    @apply placeholder:text-xs !important;
 }
 
 .action-disabled .filament-simple-alert {
