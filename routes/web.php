@@ -40,7 +40,13 @@ Route::domain('account.kod.my')->group(function () {
     });
 
     Route::get('/example', function () {
-        return 'This is an example route on the subdomain.';
+        $module = 'imagick'; // Change this to the module you want to check
+
+        if (extension_loaded($module)) {
+            echo "$module is loaded!";
+        } else {
+            echo "$module is not loaded.";
+        }
     });
 });
 
@@ -48,7 +54,7 @@ Route::get('imagick', function () {
     $module = 'imagick'; // Change this to the module you want to check
 
     if (extension_loaded($module)) {
-        echo "$module is loaded!";
+        echo "$module is loadedd!";
     } else {
         echo "$module is not loaded.";
     }
