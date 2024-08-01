@@ -305,8 +305,8 @@ class Qr extends Component implements HasForms
                             ->step(0.05)
                             ->default(0.25)
                             ->afterStateUpdated(function ($state, Set $set) {
-                                if ($state < 0.1 || $state > 0.9) {
-                                    $set('margin', 0.5);
+                                if ($state < 0.05 || $state > 0.5) {
+                                    $set('merge-percentage', 0.25);
                                 }
                             }),
 
