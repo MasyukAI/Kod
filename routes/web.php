@@ -40,6 +40,9 @@ Route::domain('account.kod.my')->group(function () {
     });
 
     Route::get('/example', function () {
+        ini_set('display_errors', 1);
+        ini_set('display_startup_errors', 1);
+        error_reporting(E_ALL);
         $module = 'imagick'; // Change this to the module you want to check
 
         if (extension_loaded($module)) {
