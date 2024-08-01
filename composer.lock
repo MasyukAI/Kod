@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bf59e23c56f48e973868f761cd4010d0",
+    "content-hash": "4a8fd2595f940622dacdeb8161ef4a04",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -74,16 +74,16 @@
         },
         {
             "name": "bacon/bacon-qr-code",
-            "version": "dev-main",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sairiz/BaconQrCode.git",
-                "reference": "bd73effd67cc8db6ba7b9f21437e0a05020d895f"
+                "url": "https://github.com/Bacon/BaconQrCode.git",
+                "reference": "510de6eca6248d77d31b339d62437cc995e2fb41"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/BaconQrCode/zipball/bd73effd67cc8db6ba7b9f21437e0a05020d895f",
-                "reference": "bd73effd67cc8db6ba7b9f21437e0a05020d895f",
+                "url": "https://api.github.com/repos/Bacon/BaconQrCode/zipball/510de6eca6248d77d31b339d62437cc995e2fb41",
+                "reference": "510de6eca6248d77d31b339d62437cc995e2fb41",
                 "shasum": ""
             },
             "require": {
@@ -100,24 +100,13 @@
             "suggest": {
                 "ext-imagick": "to generate QR code images"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
                     "BaconQrCode\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "BaconQrCodeTest\\": "test/"
-                }
-            },
-            "archive": {
-                "exclude": [
-                    "/test",
-                    "/phpunit.xml.dist"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-2-Clause"
             ],
@@ -132,9 +121,10 @@
             "description": "BaconQrCode is a QR code generator for PHP.",
             "homepage": "https://github.com/Bacon/BaconQrCode",
             "support": {
-                "source": "https://github.com/sairiz/BaconQrCode/tree/main"
+                "issues": "https://github.com/Bacon/BaconQrCode/issues",
+                "source": "https://github.com/Bacon/BaconQrCode/tree/v3.0.0"
             },
-            "time": "2024-08-01T09:13:35+00:00"
+            "time": "2024-04-18T11:16:25+00:00"
         },
         {
             "name": "bezhansalleh/filament-panel-switch",
@@ -5825,16 +5815,16 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/sairiz/simple-qrcode.git",
-                "reference": "dd39ca9bedbdc8a8dbaa8bb75ceec8a0323aaa32"
+                "reference": "73411685c0377c5e84d13cb166ce305748540409"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/dd39ca9bedbdc8a8dbaa8bb75ceec8a0323aaa32",
-                "reference": "dd39ca9bedbdc8a8dbaa8bb75ceec8a0323aaa32",
+                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/73411685c0377c5e84d13cb166ce305748540409",
+                "reference": "73411685c0377c5e84d13cb166ce305748540409",
                 "shasum": ""
             },
             "require": {
-                "bacon/bacon-qr-code": "dev-main",
+                "bacon/bacon-qr-code": "^2.0|^3.0",
                 "ext-gd": "*",
                 "php": ">=7.2|^8.1"
             },
@@ -5889,7 +5879,7 @@
             "support": {
                 "source": "https://github.com/sairiz/simple-qrcode/tree/develop"
             },
-            "time": "2024-08-01T09:18:39+00:00"
+            "time": "2024-08-01T19:35:38+00:00"
         },
         {
             "name": "spatie/browsershot",
@@ -13004,8 +12994,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "simplesoftwareio/simple-qrcode": 20,
-        "bacon/bacon-qr-code": 20
+        "simplesoftwareio/simple-qrcode": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
