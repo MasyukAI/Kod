@@ -47,6 +47,7 @@ class Qr extends Component implements HasForms
                             ->default(300)
                             ->minValue(200)
                             ->maxValue(500)
+                            ->hint('200 - 500')
                             ->label('Size')
                             ->step(1)
                             ->integer()
@@ -61,6 +62,7 @@ class Qr extends Component implements HasForms
                             ->integer()
                             ->minValue(0)
                             ->maxValue(3)
+                            ->hint('0 - 3')
                             ->step(1)
                             ->live()
                             ->default(1)
@@ -95,6 +97,7 @@ class Qr extends Component implements HasForms
                             ->numeric()
                             ->minValue(0.1)
                             ->maxValue(0.9)
+                            ->hint('0.1 - 0.9')
                             ->step(0.1)
                             ->live()
                             ->default(0.5),
@@ -109,7 +112,7 @@ class Qr extends Component implements HasForms
                                 }
                             }),
                         TextInput::make('color-alpha')
-                            ->label('QR Color Transparency')
+                            ->label('QR Color Opacity')
                             ->postfix('%')
                             ->integer()
                             ->minValue(1)
@@ -131,7 +134,7 @@ class Qr extends Component implements HasForms
                                 }
                             }),
                         TextInput::make('backgroundColor-alpha')
-                            ->label('Background Color Transparency')
+                            ->label('Background Color Opacity')
                             ->integer()
                             ->minValue(1)
                             ->maxValue(100)
@@ -278,6 +281,8 @@ class Qr extends Component implements HasForms
                             ->visible(fn (Get $get) => $get('is_eye_color')),
 
                         TextInput::make('merge')
+                            ->label('Center Image')
+                            ->prefix('https://')
                             ->live(),
                         TextInput::make('merge-percentage')
                             ->numeric()
