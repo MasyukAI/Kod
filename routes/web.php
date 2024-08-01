@@ -27,6 +27,33 @@ use Illuminate\Support\Facades\Route;
 //    return app()->call(Kod::class, ['inputKod' => $combined], 'mount');
 //});
 //Route::get('{inputKod}/{inputSubKod}', SubKod::class);
+
+Route::domain('account.kod.my')->group(function () {
+    Route::get('/imagick', function () {
+        $module = 'imagick'; // Change this to the module you want to check
+
+        if (extension_loaded($module)) {
+            echo "$module is loaded!";
+        } else {
+            echo "$module is not loaded.";
+        }
+    });
+
+    Route::get('/example', function () {
+        return 'This is an example route on the subdomain.';
+    });
+});
+
+Route::get('imagick', function () {
+    $module = 'imagick'; // Change this to the module you want to check
+
+    if (extension_loaded($module)) {
+        echo "$module is loaded!";
+    } else {
+        echo "$module is not loaded.";
+    }
+});
+
 Route::get('infophp', fn () => phpinfo());
 
 Route::get('@{inputKod}', Mention::class);
