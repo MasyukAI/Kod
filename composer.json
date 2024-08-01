@@ -22,7 +22,6 @@
         "malzariey/filament-daterangepicker-filter": "^2.5",
         "owen-it/laravel-auditing": "^13.6",
         "simplesoftwareio/simple-qrcode": "dev-develop",
-        "bacon/bacon-qr-code": "dev-main",
         "spatie/browsershot": "^4.0",
         "spatie/image": "^3.5",
         "stechstudio/filament-impersonate": "^3.8",
@@ -45,10 +44,6 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/baconqrcode"
         }
     ],
     "autoload": {
