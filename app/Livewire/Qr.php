@@ -100,7 +100,12 @@ class Qr extends Component implements HasForms
                             ->hint('0.1 - 0.9')
                             ->step(0.1)
                             ->live()
-                            ->default(0.5),
+                            ->default(0.5)
+                            ->afterStateUpdated(function ($state, Set $set) {
+                                if ($state < 0.1 || $state > 0.9) {
+                                    $set('margin', 0.5);
+                                }
+                            }),
                         ColorPicker::make('color')
                             ->label('QR Color')
                             ->live()
@@ -282,15 +287,28 @@ class Qr extends Component implements HasForms
 
                         TextInput::make('merge')
                             ->label('Center Image')
-                            ->prefix('https://')
-                            ->live(),
+                            ->placeholder('e.g https://yourdomain/yourimage.png|jpg etc')
+                            ->hint('Full image URL')
+                            ->afterStateUpdated(function ($state, Set $set) {
+                                if (! $this->isValidImageUrl('https://'.$state)) {
+                                    $set('merge', null);
+                                }
+                            })
+                            ->live(onBlur: true),
                         TextInput::make('merge-percentage')
+                            ->label('Center Image Size')
                             ->numeric()
                             ->live()
+                            ->hint('0.05 - 0.5')
                             ->minValue(0.05)
                             ->maxValue(0.5)
                             ->step(0.05)
-                            ->default(0.25),
+                            ->default(0.25)
+                            ->afterStateUpdated(function ($state, Set $set) {
+                                if ($state < 0.1 || $state > 0.9) {
+                                    $set('margin', 0.5);
+                                }
+                            }),
 
                         Select::make('encoding')
                             ->live()
@@ -363,6 +381,47 @@ class Qr extends Component implements HasForms
         return null;
     }
 
+    /**
+     * Validate if a URL points to an image.
+     *
+     * @param  string  $url  The URL to validate.
+     * @return bool True if the URL is valid and points to an image, false otherwise.
+     */
+    protected function isValidImageUrl($url)
+    {
+        // Check if the URL is a valid format
+        if (! filter_var($url, FILTER_VALIDATE_URL)) {
+            return false;
+        }
+
+        // Check if the URL points to an image by checking the file extension
+        $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+        $urlPath = parse_url($url, PHP_URL_PATH);
+        $pathInfo = pathinfo($urlPath);
+        $extension = strtolower($pathInfo['extension'] ?? '');
+
+        if (! in_array($extension, $imageExtensions)) {
+            return false;
+        }
+
+        // Check if the URL returns an image by fetching the headers
+        $headers = @get_headers($url);
+        if ($headers && strpos($headers[0], '200')) {
+            $contentType = null;
+            foreach ($headers as $header) {
+                if (stripos($header, 'Content-Type:') === 0) {
+                    $contentType = trim(substr($header, 13));
+                    break;
+                }
+            }
+
+            // Validate that the content type is an image
+            return $contentType && strpos($contentType, 'image/') === 0;
+        }
+
+        return false;
+    }
+
     public function qr()
     {
         $gen = (new Generator)->format('png')->size($this->data['size']);
@@ -422,7 +481,7 @@ class Qr extends Component implements HasForms
         }
 
         if ($this->data['merge']) {
-            $gen->merge($this->data['merge'], $this->data['merge-percentage']);
+            $gen->merge($this->data['merge'], $this->data['merge-percentage'], true);
         } else {
             $gen->merge('/public/images/kod.png', $this->data['merge-percentage']);
         }
