@@ -290,7 +290,7 @@ class Qr extends Component implements HasForms
                             ->placeholder('e.g https://yourdomain/yourimage.png|jpg etc')
                             ->hint('Full image URL')
                             ->afterStateUpdated(function ($state, Set $set) {
-                                if (! $this->isValidImageUrl('https://'.$state)) {
+                                if (! $this->isValidImageUrl($state)) {
                                     $set('merge', null);
                                 }
                             })
