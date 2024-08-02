@@ -163,7 +163,11 @@ class Qr extends Component implements HasForms
                             ->columnSpan([
                                 'sm' => 1,
                                 'lg' => 2,
-                            ]),
+                            ])->afterStateUpdated(function ($state, Get $get, Set $set) {
+                                if ($state) {
+                                    $set('color', null);
+                                }
+                            }),
 
                         Fieldset::make('Gradient')
                             ->schema([
