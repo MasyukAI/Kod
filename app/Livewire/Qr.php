@@ -1,7 +1,5 @@
 <?php
 
-/** @noinspection PhpNewClassMissingParameterListInspection */
-
 namespace App\Livewire;
 
 use Filament\Forms\Components\ColorPicker;
@@ -28,9 +26,15 @@ class Qr extends Component implements HasForms
 
     public ?array $data = [];
 
-    public function mount(\App\Models\Qr $qr): void
+    public function mount(): void
     {
-        $this->form->fill($qr->find($this->record->id)->toArray());
+        $data = \App\Models\Qr::where('kod_id', $this->record->id)->first();
+
+        if ($data) {
+            $this->form->fill($data->toArray());
+        } else {
+            $this->form->fill();
+        }
     }
 
     public function form(Form $form): Form
