@@ -166,6 +166,10 @@ class Qr extends Component implements HasForms
                             ])->afterStateUpdated(function ($state, Get $get, Set $set) {
                                 if ($state) {
                                     $set('color', null);
+                                } else {
+                                    $set('gradient_from', null);
+                                    $set('gradient_to', null);
+                                    $set('gradient_type', null);
                                 }
                             }),
 
