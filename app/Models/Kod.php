@@ -128,7 +128,7 @@ class Kod extends Model implements Auditable
 
     public function qrCode(): HasOne
     {
-        return $this->hasOne(QrCode::class);
+        return $this->hasOne(Qr::class);
     }
 
     public function subs(): HasMany

@@ -39,7 +39,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function qrCodes(): HasMany
     {
-        return $this->hasMany(QrCode::class);
+        return $this->hasMany(Qr::class);
     }
 
     protected function casts(): array

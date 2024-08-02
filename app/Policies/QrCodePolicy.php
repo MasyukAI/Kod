@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\QrCode;
+use App\Models\Qr;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -21,7 +21,7 @@ class QrCodePolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, QrCode $qrCode): bool
+    public function view(User $user, Qr $qrCode): bool
     {
         return $user->can('view_qr::code');
     }
@@ -37,7 +37,7 @@ class QrCodePolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, QrCode $qrCode): bool
+    public function update(User $user, Qr $qrCode): bool
     {
         return $user->can('update_qr::code');
     }
@@ -45,7 +45,7 @@ class QrCodePolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, QrCode $qrCode): bool
+    public function delete(User $user, Qr $qrCode): bool
     {
         return $user->can('delete_qr::code');
     }
@@ -61,7 +61,7 @@ class QrCodePolicy
     /**
      * Determine whether the user can permanently delete.
      */
-    public function forceDelete(User $user, QrCode $qrCode): bool
+    public function forceDelete(User $user, Qr $qrCode): bool
     {
         return $user->can('force_delete_qr::code');
     }
@@ -77,7 +77,7 @@ class QrCodePolicy
     /**
      * Determine whether the user can restore.
      */
-    public function restore(User $user, QrCode $qrCode): bool
+    public function restore(User $user, Qr $qrCode): bool
     {
         return $user->can('restore_qr::code');
     }
@@ -93,7 +93,7 @@ class QrCodePolicy
     /**
      * Determine whether the user can replicate.
      */
-    public function replicate(User $user, QrCode $qrCode): bool
+    public function replicate(User $user, Qr $qrCode): bool
     {
         return $user->can('replicate_qr::code');
     }

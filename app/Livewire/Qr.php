@@ -28,9 +28,9 @@ class Qr extends Component implements HasForms
 
     public ?array $data = [];
 
-    public function mount()
+    public function mount(\App\Models\Qr $qr): void
     {
-        $this->form->fill();
+        $this->form->fill($qr->find($this->record->id)->toArray());
     }
 
     public function form(Form $form): Form
@@ -90,7 +90,7 @@ class Qr extends Component implements HasForms
                                 'round' => __('Round'),
                                 'dot' => __('Dot'),
                             ]),
-                        TextInput::make('style-size')
+                        TextInput::make('style_size')
                             ->label('Body Style Size')
                             ->numeric()
                             ->minValue(0.1)
@@ -101,7 +101,7 @@ class Qr extends Component implements HasForms
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state < 0.1 || $state > 0.9) {
-                                    $set('style-size', $old);
+                                    $set('style_size', $old);
                                 }
                             }),
                         ColorPicker::make('color')
@@ -122,40 +122,14 @@ class Qr extends Component implements HasForms
                                     $set('eye_color_outer_2', $state);
                                 }
                             }),
-                        //                        TextInput::make('color-alpha')
-                        //                            ->label('QR Color Opacity')
-                        //                            ->postfix('%')
-                        //                            ->integer()
-                        //                            ->minValue(1)
-                        //                            ->maxValue(100)
-                        //                            ->live()
-                        //                            ->default(100)
-                        //                            ->afterStateUpdated(function ($state, Set $set) {
-                        //                                if ($state < 1 || $state > 100) {
-                        //                                    $set('color-alpha', 100);
-                        //                                }
-                        //                            }),
-                        ColorPicker::make('backgroundColor')
+                        ColorPicker::make('background_color')
                             ->live()
                             ->rgb()
                             ->afterStateUpdated(function ($state, Set $set) {
                                 if (is_null($this->parseRgb($state))) {
-                                    $set('backgroundColor', null);
+                                    $set('background_color', null);
                                 }
                             }),
-                        //                        TextInput::make('backgroundColor-alpha')
-                        //                            ->label('Background Color Opacity')
-                        //                            ->integer()
-                        //                            ->minValue(1)
-                        //                            ->maxValue(100)
-                        //                            ->live()
-                        //                            ->postfix('%')
-                        //                            ->afterStateUpdated(function ($state, Set $set) {
-                        //                                if ($state < 1 || $state > 100) {
-                        //                                    $set('backgroundColor-alpha', 100);
-                        //                                }
-                        //                            })
-                        //                            ->default(100),
                         Toggle::make('is_gradient')
                             ->label('Has Gradient')
                             ->live()
@@ -311,7 +285,7 @@ class Qr extends Component implements HasForms
                                 }
                             })
                             ->live(onBlur: true),
-                        TextInput::make('merge-percentage')
+                        TextInput::make('merge_percentage')
                             ->label('Center Image Size')
                             ->numeric()
                             ->live()
@@ -322,7 +296,7 @@ class Qr extends Component implements HasForms
                             ->placeholder(0.25)
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state < 0.05 || $state > 0.5) {
-                                    $set('merge-percentage', $old);
+                                    $set('merge_percentage', $old);
                                 }
                             }),
 
@@ -357,7 +331,7 @@ class Qr extends Component implements HasForms
                                 'WINDOWS-1256' => 'WINDOWS-1256',
                             ]),
 
-                        Select::make('errorCorrection')
+                        Select::make('error_correction')
                             ->label('Correction')
                             ->live()
                             ->options([
@@ -368,7 +342,7 @@ class Qr extends Component implements HasForms
                             ]),
                     ]),
 
-            ])->statePath('data');
+            ])->statePath('data')->model(Qr::class);
     }
 
     protected function parseRgb($input)
@@ -438,6 +412,19 @@ class Qr extends Component implements HasForms
         return false;
     }
 
+    public function clear(): void
+    {
+        $this->form->fill();
+    }
+
+    public function save()
+    {
+        \App\Models\Qr::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            $this->form->getState()
+        );
+    }
+
     public function qr()
     {
         $gen = (new Generator)->format('png')->size($this->data['size'] ? $this->data['size'] : 300);
@@ -447,8 +434,8 @@ class Qr extends Component implements HasForms
             $gen->color($rgb[0], $rgb[1], $rgb[2]);
         }
 
-        if ($this->data['backgroundColor']) {
-            $rgb = sscanf($this->data['backgroundColor'], 'rgb(%d, %d, %d)');
+        if ($this->data['background_color']) {
+            $rgb = sscanf($this->data['background_color'], 'rgb(%d, %d, %d)');
             $gen->backgroundColor($rgb[0], $rgb[1], $rgb[2]);
         }
 
@@ -502,7 +489,7 @@ class Qr extends Component implements HasForms
         }
 
         if ($this->data['style']) {
-            $gen->style($this->data['style'], $this->data['style-size'] ? $this->data['style-size'] : 0.5);
+            $gen->style($this->data['style'], $this->data['style_size'] ? $this->data['style_size'] : 0.5);
         }
 
         if ($this->data['eye']) {
@@ -513,8 +500,8 @@ class Qr extends Component implements HasForms
             $gen->margin($this->data['margin'] ? $this->data['margin'] : 1);
         }
 
-        if ($this->data['errorCorrection']) {
-            $gen->errorCorrection($this->data['errorCorrection']);
+        if ($this->data['error_correction']) {
+            $gen->errorCorrection($this->data['error_correction']);
         }
 
         if ($this->data['encoding']) {
@@ -522,9 +509,9 @@ class Qr extends Component implements HasForms
         }
 
         if ($this->data['merge']) {
-            $gen->merge($this->data['merge'], $this->data['merge-percentage'] ? $this->data['merge-percentage'] : 0.25, true);
+            $gen->merge($this->data['merge'], $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
         } else {
-            $gen->merge('/public/images/kod.png', $this->data['merge-percentage'] ? $this->data['merge-percentage'] : 0.25);
+            $gen->merge('/public/images/kod.png', $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
         }
 
         return $gen->generate($this->link());
