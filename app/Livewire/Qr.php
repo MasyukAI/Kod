@@ -116,19 +116,19 @@ class Qr extends Component implements HasForms
                                     $set('color', 'rgb(0,0,0)');
                                 }
                             }),
-                        TextInput::make('color-alpha')
-                            ->label('QR Color Opacity')
-                            ->postfix('%')
-                            ->integer()
-                            ->minValue(1)
-                            ->maxValue(100)
-                            ->live()
-                            ->default(100)
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                if ($state < 1 || $state > 100) {
-                                    $set('color-alpha', 100);
-                                }
-                            }),
+                        //                        TextInput::make('color-alpha')
+                        //                            ->label('QR Color Opacity')
+                        //                            ->postfix('%')
+                        //                            ->integer()
+                        //                            ->minValue(1)
+                        //                            ->maxValue(100)
+                        //                            ->live()
+                        //                            ->default(100)
+                        //                            ->afterStateUpdated(function ($state, Set $set) {
+                        //                                if ($state < 1 || $state > 100) {
+                        //                                    $set('color-alpha', 100);
+                        //                                }
+                        //                            }),
                         ColorPicker::make('backgroundColor')
                             ->live()
                             ->rgb()
@@ -138,19 +138,19 @@ class Qr extends Component implements HasForms
                                     $set('color', 'rgb(255, 255, 255)');
                                 }
                             }),
-                        TextInput::make('backgroundColor-alpha')
-                            ->label('Background Color Opacity')
-                            ->integer()
-                            ->minValue(1)
-                            ->maxValue(100)
-                            ->live()
-                            ->postfix('%')
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                if ($state < 1 || $state > 100) {
-                                    $set('backgroundColor-alpha', 100);
-                                }
-                            })
-                            ->default(100),
+                        //                        TextInput::make('backgroundColor-alpha')
+                        //                            ->label('Background Color Opacity')
+                        //                            ->integer()
+                        //                            ->minValue(1)
+                        //                            ->maxValue(100)
+                        //                            ->live()
+                        //                            ->postfix('%')
+                        //                            ->afterStateUpdated(function ($state, Set $set) {
+                        //                                if ($state < 1 || $state > 100) {
+                        //                                    $set('backgroundColor-alpha', 100);
+                        //                                }
+                        //                            })
+                        //                            ->default(100),
                         Toggle::make('is_gradient')
                             ->label('Has Gradient')
                             ->live()
@@ -428,12 +428,12 @@ class Qr extends Component implements HasForms
 
         if ($this->data['color']) {
             $rgb = sscanf($this->data['color'], 'rgb(%d, %d, %d)');
-            $gen->color($rgb[0], $rgb[1], $rgb[2], $this->data['color-alpha']);
+            $gen->color($rgb[0], $rgb[1], $rgb[2]);
         }
 
         if ($this->data['backgroundColor']) {
             $rgb = sscanf($this->data['backgroundColor'], 'rgb(%d, %d, %d)');
-            $gen->backgroundColor($rgb[0], $rgb[1], $rgb[2], $this->data['backgroundColor-alpha']);
+            $gen->backgroundColor($rgb[0], $rgb[1], $rgb[2]);
         }
 
         if ($this->data['gradient_from'] && $this->data['gradient_to'] && $this->data['gradient_type']) {
