@@ -518,7 +518,7 @@ class Qr extends Component implements HasForms
         }
 
         if ($this->data['merge']) {
-            $gen->merge($this->data['merge'], $this->data['merge-percentage'], true);
+            $gen->merge($this->data['merge'], $this->data['merge-percentage'] ? $this->data['merge-percentage'] : 0.25, true);
         } else {
             $gen->merge('/public/images/kod.png', $this->data['merge-percentage'] ? $this->data['merge-percentage'] : 0.25);
         }
