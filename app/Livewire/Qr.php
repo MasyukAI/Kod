@@ -498,7 +498,7 @@ class Qr extends Component implements HasForms
         }
 
         // Check if the URL points to an image by checking the file extension
-        $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+        $imageExtensions = ['jpeg', 'jpg', 'png', 'gif', 'tiff', 'tif', 'bmp', 'ico', 'pdf', 'svg', 'psd', 'webp', 'heic', 'heif', 'cr2', 'nef', 'dng'];
         $urlPath = parse_url($url, PHP_URL_PATH);
         $pathInfo = pathinfo($urlPath);
         $extension = strtolower($pathInfo['extension'] ?? '');
@@ -549,27 +549,5 @@ class Qr extends Component implements HasForms
     public function create()
     {
         dd($this->form->getState());
-    }
-
-    protected function parseRgb($input): bool
-    {
-        // Define the regular expression pattern for the RGB format
-        $pattern = '/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/';
-
-        // Perform the regex match
-        if (preg_match($pattern, $input, $matches)) {
-            // Extract the RGB values from the matches
-            $r = (int) $matches[1];
-            $g = (int) $matches[2];
-            $b = (int) $matches[3];
-
-            // Check if the values are within the valid range
-            if ($r >= 0 && $r <= 255 && $g >= 0 && $g <= 255 && $b >= 0 && $b <= 255) {
-                return true;
-            }
-        }
-
-        // Return null if the format is invalid
-        return false;
     }
 }
