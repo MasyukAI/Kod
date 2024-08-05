@@ -86,6 +86,12 @@
     grid-template-columns: auto !important;
 }
 
+@media (min-width: 640px) {
+    .qr-right .fi-fo-component-ctn {
+        grid-template-columns: auto auto !important;
+    }
+}
+
 @media (min-width: 768px) {
     .kods-grid div {
         grid-template-columns: 1fr auto;
@@ -116,7 +122,7 @@
 
 @media (min-width: 1024px) {
     .qr-right .fi-fo-component-ctn {
-        grid-template-columns: auto !important;
+        grid-template-columns: auto auto !important;
     }
 }
 

@@ -126,13 +126,12 @@ class Qr extends Component implements HasForms
                             }),
                         ColorPicker::make('color')
                             ->label('QR Color')
-                            ->rgb()
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Get $get, Set $set): void {
                                 if ($state == '') {
                                     $state = null;
                                     $set('color', null);
-                                } elseif (! $this->parseRgb($state)) {
+                                } elseif (! $this->isValidHexColor($state)) {
                                     $state = $old;
                                     $set('color', $old);
                                 }
@@ -148,12 +147,11 @@ class Qr extends Component implements HasForms
                             }),
                         ColorPicker::make('background_color')
                             ->live()
-                            ->rgb()
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state == '') {
                                     $state = null;
                                     $set('background_color', null);
-                                } elseif (! $this->parseRgb($state)) {
+                                } elseif (! $this->isValidHexColor($state)) {
                                     $state = $old;
                                     $set('background_color', $old);
                                 }
@@ -180,9 +178,8 @@ class Qr extends Component implements HasForms
                                 ColorPicker::make('gradient_from')
                                     ->label('From')
                                     ->live()
-                                    ->rgb()
                                     ->afterStateUpdated(function ($state, Set $set) {
-                                        if (is_null($this->parseRgb($state))) {
+                                        if (is_null($this->isValidHexColor($state))) {
                                             $set('color', null);
                                         }
                                     }),
@@ -190,9 +187,8 @@ class Qr extends Component implements HasForms
                                 ColorPicker::make('gradient_to')
                                     ->label('To')
                                     ->live()
-                                    ->rgb()
                                     ->afterStateUpdated(function ($state, Set $set) {
-                                        if (is_null($this->parseRgb($state))) {
+                                        if (is_null($this->isValidHexColor($state))) {
                                             $set('color', null);
                                         }
                                     }),
@@ -240,54 +236,48 @@ class Qr extends Component implements HasForms
                             ColorPicker::make('eye_color_inner_0')
                                 ->label('Top Left (Inner)')
                                 ->live()
-                                ->rgb()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->parseRgb($state))) {
+                                    if (is_null($this->isValidHexColor($state))) {
                                         $set('eye_color_inner_0', $old);
                                     }
                                 }),
                             ColorPicker::make('eye_color_outer_0')
                                 ->label('Top Left (Outer)')
                                 ->live()
-                                ->rgb()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->parseRgb($state))) {
+                                    if (is_null($this->isValidHexColor($state))) {
                                         $set('eye_color_outer_0', $old);
                                     }
                                 }),
                             ColorPicker::make('eye_color_inner_1')
                                 ->label('Top Right (Inner)')
                                 ->live()
-                                ->rgb()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->parseRgb($state))) {
+                                    if (is_null($this->isValidHexColor($state))) {
                                         $set('eye_color_inner_1', $old);
                                     }
                                 }),
                             ColorPicker::make('eye_color_outer_1')
                                 ->label('Top Right (Outer)')
                                 ->live()
-                                ->rgb()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->parseRgb($state))) {
+                                    if (is_null($this->isValidHexColor($state))) {
                                         $set('eye_color_outer_1', $old);
                                     }
                                 }),
                             ColorPicker::make('eye_color_inner_2')
                                 ->label('Bottom Left (Inner)')
                                 ->live()
-                                ->rgb()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->parseRgb($state))) {
+                                    if (is_null($this->isValidHexColor($state))) {
                                         $set('eye_color_inner_2', $old);
                                     }
                                 }),
                             ColorPicker::make('eye_color_outer_2')
                                 ->label('Bottom Left (Outer)')
                                 ->live()
-                                ->rgb()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->parseRgb($state))) {
+                                    if (is_null($this->isValidHexColor($state))) {
                                         $set('eye_color_outer_2', $old);
                                     }
                                 }),
@@ -304,6 +294,7 @@ class Qr extends Component implements HasForms
 
                         TextInput::make('merge')
                             ->label('Center Image')
+                            ->columnSpanFull()
                             ->placeholder('e.g https://yourdomain/yourimage.png|jpg etc')
                             ->hint('Full image URL')
                             ->afterStateUpdated(function ($state, Set $set) {
@@ -377,61 +368,60 @@ class Qr extends Component implements HasForms
         $gen = (new Generator)->format('png')->size($this->data['size'] ? $this->data['size'] : 300);
 
         if ($this->data['color']) {
-            $rgb = sscanf($this->data['color'], 'rgb(%d, %d, %d)');
-            $gen->color($rgb[0], $rgb[1], $rgb[2]);
+            $rgb = $this->hexToRgb($this->data['color']);
+            $gen->color($rgb['r'], $rgb['g'], $rgb['b']);
         }
 
         if ($this->data['background_color']) {
-            $rgb = sscanf($this->data['background_color'], 'rgb(%d, %d, %d)');
-            $gen->backgroundColor($rgb[0], $rgb[1], $rgb[2]);
+            $rgb = $this->hexToRgb($this->data['background_color']);
+            $gen->backgroundColor($rgb['r'], $rgb['g'], $rgb['b']);
         }
 
         if ($this->data['gradient_from'] && $this->data['gradient_to'] && $this->data['gradient_type']) {
-            $rgb_from = sscanf($this->data['gradient_from'], 'rgb(%d, %d, %d)');
-            $rgb_to = sscanf($this->data['gradient_to'], 'rgb(%d, %d, %d)');
-            $gen->gradient($rgb_from[0], $rgb_from[1], $rgb_from[2], $rgb_to[0], $rgb_to[1], $rgb_to[2], $this->data['gradient_type']);
+            $rgb_from = $this->hexToRgb($this->data['gradient_from']);
+            $rgb_to = $this->hexToRgb($this->data['gradient_to']);
+            $gen->gradient($rgb_from['r'], $rgb_from['g'], $rgb_from['b'], $rgb_to['r'], $rgb_to['g'], $rgb_to['b'], $this->data['gradient_type']);
         }
 
         if ($this->data['eye_color_inner_0'] || $this->data['eye_color_outer_0']) {
-
             if ($this->data['eye_color_inner_0'] && $this->data['eye_color_outer_0']) {
-                $rgb_inner = sscanf($this->data['eye_color_inner_0'], 'rgb(%d, %d, %d)');
-                $rgb_outer = sscanf($this->data['eye_color_outer_0'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(0, $rgb_outer[0], $rgb_outer[1], $rgb_outer[2], $rgb_inner[0], $rgb_inner[1], $rgb_inner[2]);
+                $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_0']);
+                $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_0']);
+                $gen->eyeColor(0, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
             } elseif ($this->data['eye_color_inner_0']) {
-                $rgb_inner = sscanf($this->data['eye_color_inner_0'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(0, 0, 0, 0, $rgb_inner[0], $rgb_inner[1], $rgb_inner[2]);
+                $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_0']);
+                $gen->eyeColor(0, 0, 0, 0, $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
             } elseif ($this->data['eye_color_outer_0']) {
-                $rgb_outer = sscanf($this->data['eye_color_outer_0'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(0, $rgb_outer[0], $rgb_outer[1], $rgb_outer[2], 0, 0, 0);
+                $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_0']);
+                $gen->eyeColor(0, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], 0, 0, 0);
             }
         }
 
         if ($this->data['eye_color_inner_1'] || $this->data['eye_color_outer_1']) {
             if ($this->data['eye_color_inner_1'] && $this->data['eye_color_outer_1']) {
-                $rgb_inner = sscanf($this->data['eye_color_inner_1'], 'rgb(%d, %d, %d)');
-                $rgb_outer = sscanf($this->data['eye_color_outer_1'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(1, $rgb_outer[0], $rgb_outer[1], $rgb_outer[2], $rgb_inner[0], $rgb_inner[1], $rgb_inner[2]);
+                $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_1']);
+                $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_1']);
+                $gen->eyeColor(1, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
             } elseif ($this->data['eye_color_inner_1']) {
-                $rgb_inner = sscanf($this->data['eye_color_inner_1'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(1, 0, 0, 0, $rgb_inner[0], $rgb_inner[1], $rgb_inner[2]);
+                $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_1']);
+                $gen->eyeColor(1, 0, 0, 0, $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
             } elseif ($this->data['eye_color_outer_1']) {
-                $rgb_outer = sscanf($this->data['eye_color_outer_1'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(1, $rgb_outer[0], $rgb_outer[1], $rgb_outer[2], 0, 0, 0);
+                $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_1']);
+                $gen->eyeColor(1, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], 0, 0, 0);
             }
         }
 
         if ($this->data['eye_color_inner_2'] || $this->data['eye_color_outer_2']) {
             if ($this->data['eye_color_inner_2'] && $this->data['eye_color_outer_2']) {
-                $rgb_inner = sscanf($this->data['eye_color_inner_2'], 'rgb(%d, %d, %d)');
-                $rgb_outer = sscanf($this->data['eye_color_outer_2'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(2, $rgb_outer[0], $rgb_outer[1], $rgb_outer[2], $rgb_inner[0], $rgb_inner[1], $rgb_inner[2]);
+                $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_2']);
+                $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_2']);
+                $gen->eyeColor(2, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
             } elseif ($this->data['eye_color_inner_2']) {
-                $rgb_inner = sscanf($this->data['eye_color_inner_2'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(2, 0, 0, 0, $rgb_inner[0], $rgb_inner[1], $rgb_inner[2]);
+                $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_2']);
+                $gen->eyeColor(2, 0, 0, 0, $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
             } elseif ($this->data['eye_color_outer_2']) {
-                $rgb_outer = sscanf($this->data['eye_color_outer_2'], 'rgb(%d, %d, %d)');
-                $gen->eyeColor(2, $rgb_outer[0], $rgb_outer[1], $rgb_outer[2], 0, 0, 0);
+                $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_2']);
+                $gen->eyeColor(2, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], 0, 0, 0);
             }
         }
 
@@ -464,6 +454,21 @@ class Qr extends Component implements HasForms
         return $gen->generate($this->link());
     }
 
+    protected function hexToRgb($hex)
+    {
+        $hex = ltrim($hex, '#');
+
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [
+            'r' => $r,
+            'g' => $g,
+            'b' => $b,
+        ];
+    }
+
     protected function link()
     {
         $path = $this->record->parent_id ? $this->record->sub : $this->record->kod;
@@ -471,26 +476,12 @@ class Qr extends Component implements HasForms
         return config('app.url').'/'.$path;
     }
 
-    protected function parseRgb($input): bool
+    protected function isValidHexColor($hex)
     {
-        // Define the regular expression pattern for the RGB format
-        $pattern = '/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/';
+        // Regular expression to match 6-character hex color format
+        $hexColorRegex = '/^#([0-9A-Fa-f]{6})$/';
 
-        // Perform the regex match
-        if (preg_match($pattern, $input, $matches)) {
-            // Extract the RGB values from the matches
-            $r = (int) $matches[1];
-            $g = (int) $matches[2];
-            $b = (int) $matches[3];
-
-            // Check if the values are within the valid range
-            if ($r >= 0 && $r <= 255 && $g >= 0 && $g <= 255 && $b >= 0 && $b <= 255) {
-                return true;
-            }
-        }
-
-        // Return null if the format is invalid
-        return false;
+        return preg_match($hexColorRegex, $hex) === 1;
     }
 
     /**
@@ -558,5 +549,27 @@ class Qr extends Component implements HasForms
     public function create()
     {
         dd($this->form->getState());
+    }
+
+    protected function parseRgb($input): bool
+    {
+        // Define the regular expression pattern for the RGB format
+        $pattern = '/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/';
+
+        // Perform the regex match
+        if (preg_match($pattern, $input, $matches)) {
+            // Extract the RGB values from the matches
+            $r = (int) $matches[1];
+            $g = (int) $matches[2];
+            $b = (int) $matches[3];
+
+            // Check if the values are within the valid range
+            if ($r >= 0 && $r <= 255 && $g >= 0 && $g <= 255 && $b >= 0 && $b <= 255) {
+                return true;
+            }
+        }
+
+        // Return null if the format is invalid
+        return false;
     }
 }
