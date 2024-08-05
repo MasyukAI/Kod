@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
@@ -19,13 +21,15 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Notifications\Notification;
+use Filament\Support\Colors\Color;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
 use Livewire\Component;
 use SimpleSoftwareIO\QrCode\Generator;
 
-class Qr extends Component implements HasForms
+class Qr extends Component implements HasActions, HasForms
 {
+    use InteractsWithActions;
     use InteractsWithForms;
 
     public Model $record;
@@ -52,19 +56,16 @@ class Qr extends Component implements HasForms
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
                         Actions::make([
-                            Action::make('star')
-                                ->icon('heroicon-m-star')
+                            Action::make('save')
                                 ->requiresConfirmation()
-                                ->action(function (Star $star) {
-                                    $star();
-                                }),
-                            Action::make('resetStars')
-                                ->icon('heroicon-m-x-mark')
-                                ->color('danger')
+                                ->modalDescription('Are you sure you want to save these changes?')
+                                ->color('primary')
+                                ->action(fn () => $this->save()),
+                            Action::make('clear')
+                                ->color(Color::Red)
                                 ->requiresConfirmation()
-                                ->action(function (ResetStars $resetStars) {
-                                    $resetStars();
-                                }),
+                                ->modalDescription('Are you sure you want to clear these changes?')
+                                ->action(fn () => $this->clear()),
                         ]),
                     ])->extraAttributes(['class' => 'qr-left'])->grow(false),
                     Section::make([
@@ -118,12 +119,7 @@ class Qr extends Component implements HasForms
                                 '0.8' => '8',
                                 '0.9' => '9',
                             ])
-                            ->live()
-                            ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state < 0.1 || $state > 0.9) {
-                                    $set('style_size', $old);
-                                }
-                            }),
+                            ->live(),
                         ColorPicker::make('color')
                             ->label('QR Color')
                             ->live()
@@ -162,7 +158,7 @@ class Qr extends Component implements HasForms
                             ->inline()
                             ->columnSpan([
                                 'sm' => 1,
-                                'lg' => 2,
+                                //                                'lg' => 2,
                             ])->afterStateUpdated(function ($state, Get $get, Set $set) {
                                 if ($state) {
                                     $set('color', null);
@@ -206,11 +202,8 @@ class Qr extends Component implements HasForms
                             ])
                             ->columns([
                                 'default' => 3,
-                                'md' => 3,
-                            ])
-                            ->columnSpan([
-                                'default' => 2,
-                            ])
+                                'sm' => 3,
+                            ])->columnSpanFull()
                             ->visible(fn (Get $get) => $get('is_gradient')),
 
                         Toggle::make('is_eye_color')
@@ -219,7 +212,7 @@ class Qr extends Component implements HasForms
                             ->inline()
                             ->columnSpan([
                                 'sm' => 1,
-                                'lg' => 2,
+                                //                                'lg' => 2,
                             ])
                             ->afterStateUpdated(function ($state, Get $get, Set $set) {
                                 if (! $state) {
@@ -283,13 +276,9 @@ class Qr extends Component implements HasForms
                                 }),
                         ])
                             ->columns([
-                                'sm' => 1,
-                                'lg' => 3,
-                            ])
-                            ->columnSpan([
-                                'sm' => 1,
-                                'lg' => 2,
-                            ])
+                                'default' => 1,
+                                '2' => 3,
+                            ])->columnSpanFull()
                             ->visible(fn (Get $get) => $get('is_eye_color')),
 
                         TextInput::make('merge')
@@ -433,9 +422,7 @@ class Qr extends Component implements HasForms
             $gen->eye($this->data['eye']);
         }
 
-        if ($this->data['margin']) {
-            $gen->margin($this->data['margin']);
-        }
+        $gen->margin($this->data['margin'] ? $this->data['margin'] : 1);
 
         if ($this->data['error_correction']) {
             $gen->errorCorrection($this->data['error_correction']);
@@ -476,6 +463,27 @@ class Qr extends Component implements HasForms
         return config('app.url').'/'.$path;
     }
 
+    public function save()
+    {
+        \App\Models\Qr::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            $this->form->getState()
+        );
+
+        Notification::make()
+            ->title('Saved successfully')
+            ->icon('heroicon-o-document-text')
+            ->body('Changes to QR settings have been saved.')
+            ->iconColor('success')
+            ->color('success')
+            ->send();
+    }
+
+    public function clear(): void
+    {
+        $this->form->fill();
+    }
+
     protected function isValidHexColor($hex)
     {
         // Regular expression to match 6-character hex color format
@@ -490,7 +498,7 @@ class Qr extends Component implements HasForms
      * @param  string  $url  The URL to validate.
      * @return bool True if the URL is valid and points to an image, false otherwise.
      */
-    protected function isValidImageUrl($url)
+    protected function isValidImageUrl($url): bool
     {
         // Check if the URL is a valid format
         if (! filter_var($url, FILTER_VALIDATE_URL)) {
@@ -519,35 +527,9 @@ class Qr extends Component implements HasForms
             }
 
             // Validate that the content type is an image
-            return $contentType && strpos($contentType, 'image/') === 0;
+            return $contentType && str_starts_with($contentType, 'image/');
         }
 
         return false;
-    }
-
-    public function clear(): void
-    {
-        $this->form->fill();
-    }
-
-    public function save()
-    {
-        \App\Models\Qr::updateOrCreate(
-            ['kod_id' => $this->record->id],
-            $this->form->getState()
-        );
-
-        Notification::make()
-            ->title('Saved successfully')
-            ->icon('heroicon-o-document-text')
-            ->body('Changes to QR settings have been saved.')
-            ->iconColor('success')
-            ->color('success')
-            ->send();
-    }
-
-    public function create()
-    {
-        dd($this->form->getState());
     }
 }

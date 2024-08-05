@@ -3,8 +3,5 @@
         {{ $this->form }}
     </form>
 
-    <div class="mt-10 flex">
-        <button wire:click="save" class="rounded-md bg-blue-500 px-4 py-2 text-white">Save</button>
-        <button wire:click="clear" class="ml-5 rounded-md bg-red-500 px-4 py-2 text-white">Clear</button>
-    </div>
+    <x-filament-actions::modals />
 </div>
