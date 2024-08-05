@@ -58,6 +58,34 @@
     @apply break-all;
 }
 
+/*.qr-main .fi-fo-component-ctn {*/
+/*    grid-template-columns: auto !important;*/
+/*}*/
+
+
+/*@media (min-width: 640px) {*/
+/*    .qr-main .qr-right .fi-fo-component-ctn {*/
+/*        grid-template-columns: auto auto !important;*/
+/*    }*/
+/*}*/
+
+/*.qr-left .fi-fo-split {*/
+/*    @apply flex-col !important;*/
+/*}*/
+
+/*.qr-right .fi-fo-component-ctn {*/
+/*    grid-template-columns: auto !important;*/
+/*}*/
+
+.qr-left .fi-fo-component-ctn {
+    grid-template-columns: auto !important;
+    justify-items: center;
+}
+
+.qr-right .fi-fo-component-ctn {
+    grid-template-columns: auto !important;
+}
+
 @media (min-width: 768px) {
     .kods-grid div {
         grid-template-columns: 1fr auto;
@@ -80,6 +108,49 @@
     .passcode-field .fi-input {
         @apply placeholder:text-sm !important;
     }
+
+    /*.qr-main .qr-right .fi-fo-component-ctn {*/
+    /*    grid-template-columns: auto !important;*/
+    /*}*/
+}
+
+@media (min-width: 1024px) {
+    .qr-right .fi-fo-component-ctn {
+        grid-template-columns: auto !important;
+    }
+}
+
+/*@media (min-width: 768px) {*/
+/*    .qr-main .qr-right .fi-fo-component-ctn {*/
+/*        grid-template-columns: auto auto !important;*/
+/*    }*/
+/*}*/
+
+/*@media (min-width: 1024px) {*/
+/*    .qr-main .fi-fo-component-ctn {*/
+/*        grid-template-columns: auto 1fr !important;*/
+/*    }*/
+
+/*    .qr-main .qr-right .grid.fi-fo-component-ctn {*/
+/*        !*display: block !important;*!*/
+/*        !*grid-template-columns: repeat(1, 1fr) !important;*!*/
+/*        grid-template-columns: auto !important;*/
+/*    }*/
+
+/*    !*.qr-main .qr-right .grid.fi-fo-component-ctn .fi-fo-field-wrp {*!*/
+/*    !*    display: grid !important;*!*/
+/*    !*    @apply gap-6 !important;*!*/
+/*    !*}*!*/
+/*    !*.qr-main .qr-right .fi-fo-component-ctn div {*!*/
+/*    !*    margin: 1.5rem;*!*/
+/*    !*}*!*/
+/*}*/
+
+@media (min-width: 1280px) {
+    /*.qr-main .qr-right .fi-fo-component-ctn {*/
+    /*    display: grid !important;*/
+    /*    grid-template-columns: auto auto !important;*/
+    /*}*/
 }
 
 .fi-simple-main,

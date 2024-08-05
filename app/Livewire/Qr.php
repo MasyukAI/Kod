@@ -2,11 +2,15 @@
 
 namespace App\Livewire;
 
+use Filament\Forms\Components\Actions;
+use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Fieldset;
-use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Split;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -14,7 +18,9 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 use Livewire\Component;
 use SimpleSoftwareIO\QrCode\Generator;
 
@@ -28,53 +34,58 @@ class Qr extends Component implements HasForms
 
     public function mount(): void
     {
-        $data = \App\Models\Qr::where('kod_id', $this->record->id)->first();
+        $data = \App\Models\Qr::firstOrNew(['kod_id' => $this->record->id]);
 
-        if ($data) {
-            $this->form->fill($data->toArray());
-        } else {
-            $this->form->fill();
-        }
+        $this->form->fill($data->toArray());
     }
 
     public function form(Form $form): Form
     {
         return $form
+            ->extraAttributes(['class' => 'qr-main'])
             ->schema([
-                Grid::make()
-                    ->columns([
-                        'default' => '1',
-                        'lg' => '2',
-                    ])
-                    ->schema([
-                        TextInput::make('size')
-                            ->placeholder(300)
-                            ->minValue(200)
-                            ->maxValue(500)
-                            ->hint('200 - 500')
-                            ->label('Size')
-                            ->step(1)
-                            ->integer()
-                            ->live(debounce: 500)
-                            ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state < 200 || $state > 500) {
-                                    $set('size', $old);
-                                }
+                Split::make([
+                    Section::make([
+                        Placeholder::make('qr')
+                            ->hiddenLabel()
+                            ->content(function () {
+                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
-                        TextInput::make('margin')
+                        Actions::make([
+                            Action::make('star')
+                                ->icon('heroicon-m-star')
+                                ->requiresConfirmation()
+                                ->action(function (Star $star) {
+                                    $star();
+                                }),
+                            Action::make('resetStars')
+                                ->icon('heroicon-m-x-mark')
+                                ->color('danger')
+                                ->requiresConfirmation()
+                                ->action(function (ResetStars $resetStars) {
+                                    $resetStars();
+                                }),
+                        ]),
+                    ])->extraAttributes(['class' => 'qr-left'])->grow(false),
+                    Section::make([
+                        Select::make('size')
+                            ->options([
+                                '200' => 'Very Small',
+                                '250' => 'Small',
+                                '300' => 'Medium',
+                                '350' => 'Large',
+                                '400' => 'Very Large',
+                            ])
+                            ->live(debounce: 500),
+                        Select::make('margin')
                             ->label('Outer Margin')
-                            ->integer()
-                            ->placeholder(1)
-                            ->minValue(0)
-                            ->maxValue(3)
-                            ->hint('0 - 3')
-                            ->step(1)
-                            ->live(debounce: 500)
-                            ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state < 0 || $state > 3) {
-                                    $set('margin', $old);
-                                }
-                            }),
+                            ->options([
+                                '0' => 'None',
+                                '1' => 'Small',
+                                '2' => 'Medium',
+                                '3' => 'Large',
+                            ])
+                            ->live(debounce: 500),
                         Radio::make('eye')
                             ->label('Eye Style')
                             ->live()
@@ -94,14 +105,19 @@ class Qr extends Component implements HasForms
                                 'round' => __('Round'),
                                 'dot' => __('Dot'),
                             ]),
-                        TextInput::make('style_size')
+                        Select::make('style_size')
                             ->label('Body Style Size')
-                            ->numeric()
-                            ->minValue(0.1)
-                            ->maxValue(0.9)
-                            ->placeholder(0.5)
-                            ->hint('0.1 - 0.9')
-                            ->step(0.1)
+                            ->options([
+                                '0.1' => '1',
+                                '0.2' => '2',
+                                '0.3' => '3',
+                                '0.4' => '4',
+                                '0.5' => '5',
+                                '0.6' => '6',
+                                '0.7' => '7',
+                                '0.8' => '8',
+                                '0.9' => '9',
+                            ])
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state < 0.1 || $state > 0.9) {
@@ -111,9 +127,12 @@ class Qr extends Component implements HasForms
                         ColorPicker::make('color')
                             ->label('QR Color')
                             ->live()
-                            ->rgb()
-                            ->afterStateUpdated(function ($state, $old, Get $get, Set $set) {
-                                if (is_null($this->parseRgb($state))) {
+                            ->afterStateUpdated(function ($state, $old, Get $get, Set $set): void {
+                                if ($state == '') {
+                                    $state = null;
+                                    $set('color', null);
+                                } elseif (! $this->parseRgb($state)) {
+                                    $state = $old;
                                     $set('color', $old);
                                 }
 
@@ -129,9 +148,13 @@ class Qr extends Component implements HasForms
                         ColorPicker::make('background_color')
                             ->live()
                             ->rgb()
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                if (is_null($this->parseRgb($state))) {
+                            ->afterStateUpdated(function ($state, $old, Set $set) {
+                                if ($state == '') {
+                                    $state = null;
                                     $set('background_color', null);
+                                } elseif (! $this->parseRgb($state)) {
+                                    $state = $old;
+                                    $set('background_color', $old);
                                 }
                             }),
                         Toggle::make('is_gradient')
@@ -185,12 +208,11 @@ class Qr extends Component implements HasForms
                                     ]),
                             ])
                             ->columns([
-                                'sm' => 1,
-                                'lg' => 3,
+                                'default' => 3,
+                                'md' => 3,
                             ])
                             ->columnSpan([
-                                'sm' => 1,
-                                'lg' => 2,
+                                'default' => 2,
                             ])
                             ->visible(fn (Get $get) => $get('is_gradient')),
 
@@ -289,20 +311,18 @@ class Qr extends Component implements HasForms
                                 }
                             })
                             ->live(onBlur: true),
-                        TextInput::make('merge_percentage')
+                        Select::make('merge_percentage')
                             ->label('Center Image Size')
-                            ->numeric()
-                            ->live()
-                            ->hint('0.05 - 0.5')
-                            ->minValue(0.05)
-                            ->maxValue(0.5)
-                            ->step(0.05)
-                            ->placeholder(0.25)
-                            ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state < 0.05 || $state > 0.5) {
-                                    $set('merge_percentage', $old);
-                                }
-                            }),
+                            ->options([
+                                '0.1' => 'Extra Small',
+                                '0.15' => 'Very Small',
+                                '0.2' => 'Small',
+                                '0.25' => 'Medium',
+                                '0.3' => 'Large',
+                                '0.35' => 'Very Large',
+                                '0.4' => 'Extra Large',
+                            ])
+                            ->live(),
 
                         Select::make('encoding')
                             ->live()
@@ -344,89 +364,11 @@ class Qr extends Component implements HasForms
                                 'Q' => '25%',
                                 'H' => '30%',
                             ]),
-                    ]),
+                    ])->extraAttributes(['class' => 'qr-right']),
+
+                ])->from('lg')->columnSpanFull(),
 
             ])->statePath('data')->model(Qr::class);
-    }
-
-    protected function parseRgb($input)
-    {
-        // Define the regular expression pattern for the RGB format
-        $pattern = '/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/';
-
-        // Perform the regex match
-        if (preg_match($pattern, $input, $matches)) {
-            // Extract the RGB values from the matches
-            $r = (int) $matches[1];
-            $g = (int) $matches[2];
-            $b = (int) $matches[3];
-
-            // Check if the values are within the valid range
-            if ($r >= 0 && $r <= 255 && $g >= 0 && $g <= 255 && $b >= 0 && $b <= 255) {
-                return [
-                    'r' => $r,
-                    'g' => $g,
-                    'b' => $b,
-                ];
-            }
-        }
-
-        // Return null if the format is invalid
-        return null;
-    }
-
-    /**
-     * Validate if a URL points to an image.
-     *
-     * @param  string  $url  The URL to validate.
-     * @return bool True if the URL is valid and points to an image, false otherwise.
-     */
-    protected function isValidImageUrl($url)
-    {
-        // Check if the URL is a valid format
-        if (! filter_var($url, FILTER_VALIDATE_URL)) {
-            return false;
-        }
-
-        // Check if the URL points to an image by checking the file extension
-        $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
-        $urlPath = parse_url($url, PHP_URL_PATH);
-        $pathInfo = pathinfo($urlPath);
-        $extension = strtolower($pathInfo['extension'] ?? '');
-
-        if (! in_array($extension, $imageExtensions)) {
-            return false;
-        }
-
-        // Check if the URL returns an image by fetching the headers
-        $headers = @get_headers($url);
-        if ($headers && strpos($headers[0], '200')) {
-            $contentType = null;
-            foreach ($headers as $header) {
-                if (stripos($header, 'Content-Type:') === 0) {
-                    $contentType = trim(substr($header, 13));
-                    break;
-                }
-            }
-
-            // Validate that the content type is an image
-            return $contentType && strpos($contentType, 'image/') === 0;
-        }
-
-        return false;
-    }
-
-    public function clear(): void
-    {
-        $this->form->fill();
-    }
-
-    public function save()
-    {
-        \App\Models\Qr::updateOrCreate(
-            ['kod_id' => $this->record->id],
-            $this->form->getState()
-        );
     }
 
     public function qr()
@@ -501,7 +443,7 @@ class Qr extends Component implements HasForms
         }
 
         if ($this->data['margin']) {
-            $gen->margin($this->data['margin'] ? $this->data['margin'] : 1);
+            $gen->margin($this->data['margin']);
         }
 
         if ($this->data['error_correction']) {
@@ -526,6 +468,90 @@ class Qr extends Component implements HasForms
         $path = $this->record->parent_id ? $this->record->sub : $this->record->kod;
 
         return config('app.url').'/'.$path;
+    }
+
+    protected function parseRgb($input): bool
+    {
+        // Define the regular expression pattern for the RGB format
+        $pattern = '/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/';
+
+        // Perform the regex match
+        if (preg_match($pattern, $input, $matches)) {
+            // Extract the RGB values from the matches
+            $r = (int) $matches[1];
+            $g = (int) $matches[2];
+            $b = (int) $matches[3];
+
+            // Check if the values are within the valid range
+            if ($r >= 0 && $r <= 255 && $g >= 0 && $g <= 255 && $b >= 0 && $b <= 255) {
+                return true;
+            }
+        }
+
+        // Return null if the format is invalid
+        return false;
+    }
+
+    /**
+     * Validate if a URL points to an image.
+     *
+     * @param  string  $url  The URL to validate.
+     * @return bool True if the URL is valid and points to an image, false otherwise.
+     */
+    protected function isValidImageUrl($url)
+    {
+        // Check if the URL is a valid format
+        if (! filter_var($url, FILTER_VALIDATE_URL)) {
+            return false;
+        }
+
+        // Check if the URL points to an image by checking the file extension
+        $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+        $urlPath = parse_url($url, PHP_URL_PATH);
+        $pathInfo = pathinfo($urlPath);
+        $extension = strtolower($pathInfo['extension'] ?? '');
+
+        if (! in_array($extension, $imageExtensions)) {
+            return false;
+        }
+
+        // Check if the URL returns an image by fetching the headers
+        $headers = @get_headers($url);
+        if ($headers && strpos($headers[0], '200')) {
+            $contentType = null;
+            foreach ($headers as $header) {
+                if (stripos($header, 'Content-Type:') === 0) {
+                    $contentType = trim(substr($header, 13));
+                    break;
+                }
+            }
+
+            // Validate that the content type is an image
+            return $contentType && strpos($contentType, 'image/') === 0;
+        }
+
+        return false;
+    }
+
+    public function clear(): void
+    {
+        $this->form->fill();
+    }
+
+    public function save()
+    {
+        \App\Models\Qr::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            $this->form->getState()
+        );
+
+        Notification::make()
+            ->title('Saved successfully')
+            ->icon('heroicon-o-document-text')
+            ->body('Changes to QR settings have been saved.')
+            ->iconColor('success')
+            ->color('success')
+            ->send();
     }
 
     public function create()

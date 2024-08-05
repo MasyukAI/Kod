@@ -3,11 +3,14 @@
 namespace App\Filament\Account\Resources\KodResource\Pages;
 
 use App\Filament\Account\Resources\KodResource;
+use App\Filament\Account\Traits\BackToMain;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 
 class QrKod extends ViewRecord
 {
+    use BackToMain;
+
     protected static string $resource = KodResource::class;
 
     protected static ?string $navigationLabel = 'QR';
