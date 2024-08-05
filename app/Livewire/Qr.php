@@ -126,6 +126,7 @@ class Qr extends Component implements HasForms
                             }),
                         ColorPicker::make('color')
                             ->label('QR Color')
+                            ->rgb()
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Get $get, Set $set): void {
                                 if ($state == '') {
