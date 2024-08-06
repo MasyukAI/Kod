@@ -172,7 +172,7 @@
 
 .password-field .fi-input,
 .passcode-field .fi-input {
-    @apply placeholder:text-xs !important;
+    @apply md:placeholder:text-sm placeholder:text-xs !important;
 }
 
 .action-disabled .filament-simple-alert {

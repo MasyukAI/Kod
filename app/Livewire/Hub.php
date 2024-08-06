@@ -2,21 +2,32 @@
 
 namespace App\Livewire;
 
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
+use App\Models\Kod;
+use Illuminate\View\View;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-class Hub extends Component implements HasForms
+class Hub extends Component
 {
-    use InteractsWithForms;
+    public string $inputKod;
 
-    public function form(Form $form): Form
+    public Kod $kod;
+
+    public $fb;
+
+    public function mount($inputKod): void
     {
-        return $form
-            ->schema([
-                TextInput::make('facebook'),
-            ]);
+        //        $this->kod = Kod::withoutGlobalScopes(['user'])->where('kod', $inputKod)->with('links')->first();
+
+        $this->kod = Kod::withoutGlobalScopes(['user'])->where('kod', $inputKod)->first();
+        dd($this->kod->facebookAction);
+
+        dd($this->kod->links[0]['name']);
+    }
+
+    #[Layout('components.layouts.mention')]
+    public function render(): View
+    {
+        return view('livewire.hub');
     }
 }

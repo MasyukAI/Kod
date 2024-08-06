@@ -5,6 +5,7 @@ namespace App\Filament\Account\Resources\KodResource\Pages;
 use App\Enums\KodType;
 use App\Filament\Account\Resources\KodResource;
 use App\Tables\Columns\ToggleSizeable;
+use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
@@ -55,12 +56,19 @@ class ManageSubs extends ManageRelatedRecords
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Subs';
+        return '< '.$this->getRecord()->kod.' > Subs';
     }
 
     public function table(Table $table): Table
     {
         return $table
+            ->emptyStateDescription('Create a Sub to get started')
+            ->emptyStateHeading('No Sub yet')
+            ->emptyStateActions([
+                CreateAction::make()
+                    ->label('Create Sub')
+                    ->icon('heroicon-m-plus'),
+            ])
             ->recordClasses('subs')
             ->recordUrl(null)
             ->recordAction(null)
@@ -175,6 +183,8 @@ class ManageSubs extends ManageRelatedRecords
                     ActionGroup::make([
                         Action::make('edit')
                             ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        Action::make('share')
+                            ->url(fn ($record) => route('filament.account.resources.kods.share', ['record' => $record->id])),
                         Action::make('overview')
                             ->url(fn ($record) => route('filament.account.resources.kods.overview', ['record' => $record->id])),
                     ])->dropdown(false),
@@ -188,8 +198,8 @@ class ManageSubs extends ManageRelatedRecords
             ->headerActions([
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
-                    ->label('Create Sub Kod')
-                    ->modalHeading('Create Sub Kod')
+                    ->label('Create Sub')
+                    ->modalHeading('Create Sub')
                     ->createAnother(false)
                     ->successRedirectUrl(fn ($record): string => route('filament.account.resources.kods.actions', [
                         'record' => $record->id,
@@ -232,7 +242,7 @@ class ManageSubs extends ManageRelatedRecords
                         ->label('Preview')
                         ->columns(1)
                         ->columnStart(1)
-                        ->visible(fn (Get $get, $operation) => $get('kod') !== null && $get('kod') !== '' && $operation === 'create')
+                        ->visible(fn ($operation) => $operation === 'create')
                         ->content(function (Get $get) {
                             return new HtmlString('<span class="kod-value-style">< '.$this->getRecord()->kod.'/'.$get('kod').' ><br />kod.my/'.$this->getRecord()->kod.'/'.$get('kod').'</span>');
                         }),
@@ -242,38 +252,43 @@ class ManageSubs extends ManageRelatedRecords
                     RichEditor::make('description')
                         ->disableToolbarButtons(['attachFiles', 'codeBlock'])
                         ->columnSpanFull(),
-                    Radio::make('is_secure')
-                        ->columnSpanFull()
-                        ->label('Security')
-                        ->inlineLabel()
-                        ->options([
-                            0 => 'None',
-                            'passcode' => 'Passcode',
-                            'password' => 'Password',
-                        ])
-                        ->default(0)
-                        ->live(),
-                    TextInput::make('passcode')
-                        ->columns(1)
+                    Fieldset::make('Security')
+                        ->columnSpan(2)
                         ->columnStart(1)
-                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
-                        ->password()
-                        ->revealable()
-                        ->rules('numeric|digits:6')
-                        ->mask('999999')
-                        ->hint('Enter a 6-digit passcode')
-                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                        ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
-                    TextInput::make('password')
-                        ->columns(1)
-                        ->columnStart(1)
-                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
-                        ->password()
-                        ->revealable()
-                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                        ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                        ->schema([
+                            Radio::make('is_secure')
+                                ->columnSpanFull()
+                                ->hiddenLabel()
+                                ->inline()
+                                ->options([
+                                    0 => 'None',
+                                    'passcode' => 'Passcode',
+                                    'password' => 'Password',
+                                ])
+                                ->default(0)
+                                ->live(),
+                            TextInput::make('passcode')
+                                ->columns(1)
+                                ->columnStart(1)
+                                ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                                ->password()
+                                ->revealable()
+                                ->rules('numeric|digits:6')
+                                ->mask('999999')
+                                ->hint('Enter a 6-digit passcode')
+                                ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                                ->dehydrated(fn (?string $state): bool => filled($state))
+                                ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                            TextInput::make('password')
+                                ->columns(1)
+                                ->columnStart(1)
+                                ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                                ->password()
+                                ->revealable()
+                                ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                                ->dehydrated(fn (?string $state): bool => filled($state))
+                                ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                        ]),
                 ]),
         ]);
     }

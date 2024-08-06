@@ -2,9 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Models\Kod as KodModel;
+use App\Models\Qr;
 use Cache;
-use Filament\Actions\Concerns\InteractsWithActions;
-use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
@@ -28,9 +28,8 @@ use Illuminate\Support\HtmlString;
 use Livewire\Component;
 use SimpleSoftwareIO\QrCode\Generator;
 
-class Qr extends Component implements HasActions, HasForms
+class QrKod extends Component implements HasForms
 {
-    use InteractsWithActions;
     use InteractsWithForms;
 
     public Model $record;
@@ -39,11 +38,11 @@ class Qr extends Component implements HasActions, HasForms
 
     public function mount(): void
     {
-        $data = \App\Models\Qr::firstOrNew(['kod_id' => $this->record->id]);
+        $data = Qr::firstOrNew(['kod_id' => $this->record->id]);
 
         if (! $data->id) {
             $data = Cache::remember('default-color', 60 * 60, function () {
-                return \App\Models\Kod::withoutGlobalScopes(['user'])->where('sub', 'QR/matrix')->first()->qr;
+                return KodModel::withoutGlobalScopes(['user'])->where('sub', 'QR/matrix')->first()->qr;
             });
             $data['qr_template'] = $data->id;
         }
@@ -67,7 +66,7 @@ class Qr extends Component implements HasActions, HasForms
                             ->label('QR Template')
                             ->options(function () {
                                 $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                                    return \App\Models\Kod::withoutGlobalScopes(['user'])
+                                    return KodModel::withoutGlobalScopes(['user'])
                                         ->where('parent_id', config('services.qr.color_id'))
                                         ->where('is_active', true)
                                         ->with('qr')
@@ -84,7 +83,7 @@ class Qr extends Component implements HasActions, HasForms
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state) {
                                     $fillable = Cache::remember('qr_coloring_'.$state, 60 * 60, function () use ($state) {
-                                        $data = \App\Models\Qr::find($state);
+                                        $data = Qr::find($state);
                                         $data['qr_template'] = $state;
 
                                         return $data;
@@ -389,7 +388,7 @@ class Qr extends Component implements HasActions, HasForms
 
                 ])->from('lg')->columnSpanFull(),
 
-            ])->statePath('data')->model(Qr::class);
+            ])->statePath('data')->model(QrKod::class);
     }
 
     public function qr()
@@ -511,7 +510,7 @@ class Qr extends Component implements HasActions, HasForms
     {
         $data = $this->form->getState();
         unset($data['qr_template']);
-        \App\Models\Qr::updateOrCreate(
+        Qr::updateOrCreate(
             ['kod_id' => $this->record->id],
             $data
         );
@@ -577,15 +576,5 @@ class Qr extends Component implements HasActions, HasForms
         }
 
         return false;
-    }
-
-    protected function getQrColor()
-    {
-        return $this->getQrKod();
-    }
-
-    protected function getQrKod()
-    {
-        return \App\Models\Kod::withoutGlobalScopes(['user'])->where('parent_id', 73)->with('qr')->get();
     }
 }

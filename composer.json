@@ -26,7 +26,8 @@
         "spatie/image": "^3.5",
         "stechstudio/filament-impersonate": "^3.8",
         "tapp/filament-auditing": "^3.0",
-        "tightenco/parental": "^1.4"
+        "tightenco/parental": "^1.4",
+        "ysfkaya/filament-phone-input": "^2.3"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",

@@ -19,7 +19,7 @@ class HubKod extends ViewRecord
 
     public function getTitle(): string
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->primary->kod.'/'.$this->getRecord()->kod.' > ' : '< '.$this->getRecord()->kod.' > Hub';
+        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > ' : '< '.$this->getRecord()->kod.' > Hub';
     }
 
     public function infolist(Infolist $infolist): Infolist

@@ -1,14 +1,14 @@
 <?php
 
+use App\Livewire\Hub;
 use App\Livewire\Kod;
-use App\Livewire\Mention;
 use Illuminate\Support\Facades\Route;
 
 //{
 //    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
 //});
 
-Route::get('@{inputKod}', Mention::class);
+Route::get('@{inputKod}', Hub::class);
 
 Route::get('{inputKod?}/{inputSub?}', Kod::class);
 

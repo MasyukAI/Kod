@@ -164,7 +164,9 @@ class ActionsRelationManager extends RelationManager
 //                SoftDeletingScope::class,
 //            ]))
             ->emptyStateHeading('No action yet')
-            ->emptyStateDescription('Create an action to start using your Kod')
+            ->emptyStateDescription(function () {
+                return $this->ownerRecord->parent_id ? 'Create an action to start using your Sub' : 'Create an action to start using your Kod';
+            })
             ->emptyStateActions([
                 Tables\Actions\Action::make('create')
                     ->label('Create Action')

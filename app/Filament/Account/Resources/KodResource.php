@@ -12,9 +12,10 @@ use App\Filament\Account\Resources\KodResource\Pages\ListKods;
 use App\Filament\Account\Resources\KodResource\Pages\ManageSubs;
 use App\Filament\Account\Resources\KodResource\Pages\OverviewKod;
 use App\Filament\Account\Resources\KodResource\Pages\QrKod;
+use App\Filament\Account\Resources\KodResource\Pages\ShareKod;
 use App\Filament\Account\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Livewire\Hub;
-use App\Livewire\Qr;
+use App\Livewire\HubKod as HubKodComponent;
+use App\Livewire\QrKod as QrKodComponent;
 use App\Livewire\ToggleActiveKod;
 use App\Models\Kod;
 use App\Tables\Columns\ToggleSizeable;
@@ -30,6 +31,7 @@ use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ActionGroup;
+use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
@@ -60,6 +62,13 @@ class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->emptyStateDescription('Create a Kod to get started')
+            ->emptyStateHeading('No Kod yet')
+            ->emptyStateActions([
+                CreateAction::make()
+                    ->label('Create Kod')
+                    ->icon('heroicon-m-plus'),
+            ])
             ->recordClasses('mykods')
             ->recordUrl(null)
             ->recordAction(null)
@@ -173,6 +182,8 @@ class KodResource extends Resource
                     ActionGroup::make([
                         Action::make('edit')
                             ->url(fn ($record) => route('filament.account.resources.kods.edit', ['record' => $record->id])),
+                        Action::make('share')
+                            ->url(fn ($record) => route('filament.account.resources.kods.share', ['record' => $record->id])),
                         Action::make('overview')
                             ->url(fn ($record) => route('filament.account.resources.kods.overview', ['record' => $record->id])),
                     ])->dropdown(false),
@@ -213,16 +224,23 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                Livewire::make(Hub::class)
-                    ->columnSpanFull(),
-            ]);
+                Livewire::make(HubKodComponent::class),
+            ])->columns(1);
     }
 
     public static function qr(Infolist $infolist): Infolist
     {
         return $infolist
             ->schema([
-                Livewire::make(Qr::class),
+                Livewire::make(QrKodComponent::class),
+            ])->columns(1);
+    }
+
+    public static function share(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                Livewire::make(QrKodComponent::class),
             ])->columns(1);
     }
 
@@ -254,8 +272,8 @@ class KodResource extends Resource
             InsightsKod::class,
             AnalyticsKod::class,
             EditKod::class,
+            ShareKod::class,
             OverviewKod::class,
-
         ]);
     }
 
@@ -271,6 +289,7 @@ class KodResource extends Resource
             'edit' => EditKod::route('/{record}/edit'),
             'subs' => ManageSubs::route('/{record}/subs'),
             'qr' => QrKod::route('/{record}/qr'),
+            'share' => ShareKod::route('/{record}/share'),
         ];
     }
 

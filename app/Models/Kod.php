@@ -58,7 +58,7 @@ class Kod extends Model implements Auditable
                         ->label('Preview')
                         ->columns(1)
                         ->columnStart(1)
-                        ->visible(fn (Get $get, $operation) => $get('kod') !== null && $get('kod') !== '' && $operation === 'create')
+                        ->visible(fn ($operation) => $operation === 'create')
                         ->content(function (Get $get) {
                             return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />kod.my/'.$get('kod').'kod</span>');
                         }),
