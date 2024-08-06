@@ -108,7 +108,6 @@ class Kod extends Component
     protected function displayMessage(): void
     {
         $this->dispatch('open-modal', id: 'message-dialog');
-
     }
 
     public function resetAll(): void

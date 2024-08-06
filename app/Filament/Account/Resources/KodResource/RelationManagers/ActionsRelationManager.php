@@ -111,6 +111,7 @@ class ActionsRelationManager extends RelationManager
                                         if (empty($this->getOwnerRecord()->action())) {
                                             $this->getOwnerRecord()->update(['is_active' => false]);
                                         }
+                                        //                                        $livewire->dispatch('open-modal', id: 'action');
                                         $livewire->dispatch('refreshKod');
                                     }),
                             ]),
