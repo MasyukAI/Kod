@@ -73,6 +73,7 @@ class Qr extends Component implements HasActions, HasForms
                                     }
                                 });
                             })
+                            ->default(78)
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state) {
                                     $fillable = Cache::remember('qr_coloring_'.$state, 5, function () use ($state) {
@@ -454,7 +455,11 @@ class Qr extends Component implements HasActions, HasForms
             $gen->eye($this->data['eye']);
         }
 
-        $gen->margin(isset($this->data['margin']) ? $this->data['margin'] : 1);
+        $gen->margin(
+            isset($this->data['margin']) && is_numeric($this->data['margin'])
+                ? $this->data['margin']
+                : 1
+        );
 
         if ($this->data['error_correction']) {
             $gen->errorCorrection($this->data['error_correction']);
