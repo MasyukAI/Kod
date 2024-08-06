@@ -62,6 +62,8 @@ class Qr extends Component implements HasActions, HasForms
                                     ->with('qr')
                                     ->get();
 
+                                dd($kod);
+
                                 return $kod->mapWithKeys(function ($item) {
                                     return [$item->qr->id => $item->kod];
                                 });
