@@ -97,13 +97,13 @@ class Qr extends Component implements HasActions, HasForms
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
-                                ->modalDescription('Are you sure you want to save these changes?')
+                                ->modalDescription('Are you sure you want to save these settings?')
                                 ->color('primary')
                                 ->action(fn () => $this->save()),
                             Action::make('clear')
                                 ->color(Color::Red)
                                 ->requiresConfirmation()
-                                ->modalDescription('Are you sure you want to clear these changes?')
+                                ->modalDescription('Are you sure you want to clear these settings?')
                                 ->action(fn () => $this->clear()),
                         ]),
                     ])->extraAttributes(['class' => 'qr-left'])->grow(false),
