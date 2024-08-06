@@ -55,7 +55,8 @@ class Qr extends Component implements HasActions, HasForms
                             ->content(function () {
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
-                        Select::make('color_template')
+                        Select::make('qr_template')
+                            ->label('QR Template')
                             ->options(function () {
                                 $kod = \App\Models\Kod::withoutGlobalScopes(['user'])
                                     ->where('parent_id', config('services.qr.color_id'))
