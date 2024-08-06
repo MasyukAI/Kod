@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Cache;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\Actions;
@@ -58,19 +59,31 @@ class Qr extends Component implements HasActions, HasForms
                         Select::make('qr_template')
                             ->label('QR Template')
                             ->options(function () {
-                                $kod = \App\Models\Kod::withoutGlobalScopes(['user'])
-                                    ->where('parent_id', config('services.qr.color_id'))
-                                    ->with('qr')
-                                    ->get();
+                                $kod = Cache::remember('qr_coloring', 5, function () {
+                                    return \App\Models\Kod::withoutGlobalScopes(['user'])
+                                        ->where('parent_id', config('services.qr.color_id'))
+                                        ->where('is_active', true)
+                                        ->with('qr')
+                                        ->get();
+                                });
 
                                 return $kod->mapWithKeys(function ($item) {
-                                    return [$item->qr->id => $item->kod];
+                                    if ($item->qr) {
+                                        return [$item->qr->id => $item->kod];
+                                    }
                                 });
                             })
                             ->afterStateUpdated(function ($state, $old, Set $set) {
-                                $data = \App\Models\Qr::find($state);
-                                $data['qr_template'] = $state;
-                                $this->form->fill($data->toArray());
+                                if ($state) {
+                                    $fillable = Cache::remember('qr_coloring_'.$state, 5, function () use ($state) {
+                                        $data = \App\Models\Qr::find($state);
+                                        $data['qr_template'] = $state;
+
+                                        return $data;
+                                    });
+
+                                    $this->form->fill($fillable->toArray());
+                                }
                             })
                             ->live(),
                         Actions::make([
@@ -188,6 +201,7 @@ class Qr extends Component implements HasActions, HasForms
                             }),
 
                         Fieldset::make('Gradient')
+                            ->extraAttributes(['class' => 'gradient'])
                             ->schema([
                                 ColorPicker::make('gradient_from')
                                     ->label('From')
@@ -440,7 +454,7 @@ class Qr extends Component implements HasActions, HasForms
             $gen->eye($this->data['eye']);
         }
 
-        $gen->margin($this->data['margin'] ? $this->data['margin'] : 1);
+        $gen->margin(isset($this->data['margin']) ? $this->data['margin'] : 1);
 
         if ($this->data['error_correction']) {
             $gen->errorCorrection($this->data['error_correction']);

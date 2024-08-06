@@ -222,9 +222,8 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                Livewire::make(Qr::class)
-                    ->columnSpanFull(),
-            ]);
+                Livewire::make(Qr::class),
+            ])->columns(1);
     }
 
     public static function insights(Infolist $infolist): Infolist
