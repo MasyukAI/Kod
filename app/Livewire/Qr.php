@@ -41,6 +41,10 @@ class Qr extends Component implements HasActions, HasForms
     {
         $data = \App\Models\Qr::firstOrNew(['kod_id' => $this->record->id]);
 
+        if (! $data->id) {
+            $data = \App\Models\Kod::withoutGlobalScopes(['user'])->where('sub', 'QR/matrix')->first()->qr;
+        }
+
         $this->form->fill($data->toArray());
     }
 
