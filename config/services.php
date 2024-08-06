@@ -31,8 +31,4 @@ return [
         ],
     ],
 
-    'qr' => [
-        'color_id' => env('QR_COLOR_ID'),
-    ],
-
 ];

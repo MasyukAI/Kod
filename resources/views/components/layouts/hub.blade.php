@@ -9,10 +9,9 @@
             content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon" />
-        <link href="assets/css/style.css" rel="stylesheet" />
+        <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
         <title>K0D</title>
-        {{-- @vite('resources/js/app.js') --}}
+        @vite('resources/js/hub.js')
     </head>
     <body class="">
         {{ $slot }}

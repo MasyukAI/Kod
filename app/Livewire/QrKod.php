@@ -67,7 +67,7 @@ class QrKod extends Component implements HasForms
                             ->options(function () {
                                 $kod = Cache::remember('qr_coloring', 60 * 60, function () {
                                     return KodModel::withoutGlobalScopes(['user'])
-                                        ->where('parent_id', config('services.qr.color_id'))
+                                        ->where('parent_id', config('filament.qr_color_id'))
                                         ->where('is_active', true)
                                         ->with('qr')
                                         ->get();

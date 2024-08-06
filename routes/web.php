@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\Route;
 //    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
 //});
 
+Route::get('location', function () {
+    dd(request());
+
+    return request()->ip();
+});
+
 Route::get('@{inputKod}', Hub::class);
 
 Route::get('{inputKod?}/{inputSub?}', Kod::class);
