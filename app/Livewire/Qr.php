@@ -55,6 +55,24 @@ class Qr extends Component implements HasActions, HasForms
                             ->content(function () {
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
+                        Select::make('color_template')
+                            ->options(function () {
+                                $kod = \App\Models\Kod::withoutGlobalScopes(['user'])
+                                    ->where('parent_id', env('QR_COLOR_ID'))
+                                    ->with('qr')
+                                    ->get();
+
+                                return $kod->mapWithKeys(function ($item) {
+                                    return [$item->qr->id => $item->kod];
+                                });
+                            })
+                            ->afterStateUpdated(function ($state, Set $set) {
+                                $tempState = $state;
+                                $data = \App\Models\Qr::find($state);
+                                $this->form->fill($data->toArray());
+                                $set('color_template', $tempState);
+                            })
+                            ->live(),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
@@ -531,5 +549,15 @@ class Qr extends Component implements HasActions, HasForms
         }
 
         return false;
+    }
+
+    protected function getQrColor()
+    {
+        return $this->getQrKod();
+    }
+
+    protected function getQrKod()
+    {
+        return \App\Models\Kod::withoutGlobalScopes(['user'])->where('parent_id', 73)->with('qr')->get();
     }
 }

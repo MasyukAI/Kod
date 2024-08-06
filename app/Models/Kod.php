@@ -126,7 +126,7 @@ class Kod extends Model implements Auditable
         return $this->belongsTo(User::class);
     }
 
-    public function qrCode(): HasOne
+    public function qr(): HasOne
     {
         return $this->hasOne(Qr::class);
     }
