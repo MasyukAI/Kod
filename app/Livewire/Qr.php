@@ -42,7 +42,9 @@ class Qr extends Component implements HasActions, HasForms
         $data = \App\Models\Qr::firstOrNew(['kod_id' => $this->record->id]);
 
         if (! $data->id) {
-            $data = \App\Models\Kod::withoutGlobalScopes(['user'])->where('sub', 'QR/matrix')->first()->qr;
+            $data = Cache::remember('default-color', 60 * 60, function () {
+                return \App\Models\Kod::withoutGlobalScopes(['user'])->where('sub', 'QR/matrix')->first()->qr;
+            });
             $data['qr_template'] = $data->id;
         }
 
@@ -64,7 +66,7 @@ class Qr extends Component implements HasActions, HasForms
                         Select::make('qr_template')
                             ->label('QR Template')
                             ->options(function () {
-                                $kod = Cache::remember('qr_coloring', 5, function () {
+                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
                                     return \App\Models\Kod::withoutGlobalScopes(['user'])
                                         ->where('parent_id', config('services.qr.color_id'))
                                         ->where('is_active', true)
@@ -81,7 +83,7 @@ class Qr extends Component implements HasActions, HasForms
                             ->default(78)
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state) {
-                                    $fillable = Cache::remember('qr_coloring_'.$state, 5, function () use ($state) {
+                                    $fillable = Cache::remember('qr_coloring_'.$state, 60 * 60, function () use ($state) {
                                         $data = \App\Models\Qr::find($state);
                                         $data['qr_template'] = $state;
 
