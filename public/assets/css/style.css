@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 body, html {
-    background-color: #191d2b;
+    background-color: #000000;
     margin: 0;
     overscroll-behavior: none;
     padding: 0;
