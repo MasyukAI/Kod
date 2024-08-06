@@ -58,11 +58,9 @@ class Qr extends Component implements HasActions, HasForms
                         Select::make('color_template')
                             ->options(function () {
                                 $kod = \App\Models\Kod::withoutGlobalScopes(['user'])
-                                    ->where('parent_id', env('QR_COLOR_ID'))
+                                    ->where('parent_id', config('services.qr.color_id'))
                                     ->with('qr')
                                     ->get();
-
-                                dd($kod);
 
                                 return $kod->mapWithKeys(function ($item) {
                                     return [$item->qr->id => $item->kod];

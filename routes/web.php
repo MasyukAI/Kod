@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/color', function () {
 
     $kod = App\Models\Kod::withoutGlobalScopes(['user'])
-        ->where('parent_id', env('QR_COLOR_ID'))
+        ->where('parent_id', config('services.qr.color_id'))
         ->with('qr')
         ->get();
 
