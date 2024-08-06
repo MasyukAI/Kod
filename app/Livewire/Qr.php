@@ -67,11 +67,10 @@ class Qr extends Component implements HasActions, HasForms
                                     return [$item->qr->id => $item->kod];
                                 });
                             })
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                $tempState = $state;
+                            ->afterStateUpdated(function ($state, $old, Set $set) {
                                 $data = \App\Models\Qr::find($state);
+                                $data['qr_template'] = $state;
                                 $this->form->fill($data->toArray());
-                                $set('color_template', $tempState);
                             })
                             ->live(),
                         Actions::make([
@@ -484,9 +483,11 @@ class Qr extends Component implements HasActions, HasForms
 
     public function save()
     {
+        $data = $this->form->getState();
+        unset($data['qr_template']);
         \App\Models\Qr::updateOrCreate(
             ['kod_id' => $this->record->id],
-            $this->form->getState()
+            $data
         );
 
         Notification::make()
