@@ -45,12 +45,13 @@ class KodResource extends Resource
     {
         return $table
             ->modifyQueryUsing(function (Builder $query) {
-                $query->leftjoin('actions', function (JoinClause $join) {
+                $query->leftJoin('actions', function (JoinClause $join) {
                     $join->on('actions.kod_id', '=', 'kods.id')
                         ->where('actions.is_active', true);
-                })->select('kods.*', 'actions.type as type', 'actions.value as value');
+                })->select('kods.*', 'actions.type as type', 'actions.value as value', 'actions.is_active as action_active');
             })
             ->columns([
+                TextColumn::make('user_id'),
                 TextColumn::make('kod')
                     ->sortable()
                     ->searchable(isIndividual: true, isGlobal: false),

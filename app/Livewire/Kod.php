@@ -16,13 +16,13 @@ class Kod extends Component
     #[Validate('required|min:1')]
     public string $inputKod = '';
 
-    public bool $actionHint = false;
-
     public ?string $hostName;
 
     public string $inputType = 'kod';
 
     public string $inputPassword = '';
+
+    public bool $actionHint = false;
 
     protected ?string $first = null;
 
@@ -152,13 +152,12 @@ class Kod extends Component
 
             $this->validate();
             $this->query();
-            $this->setHint();
+            $this->setActionHint();
         }
     }
 
-    protected function setHint(): void
+    protected function setActionHint(): void
     {
-        //        $this->actionHint = $this->kod?->is_active && ! $this->kod?->is_secure;
         $this->actionHint = (bool) $this->kod?->is_active;
     }
 

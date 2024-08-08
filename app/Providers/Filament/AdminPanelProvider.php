@@ -9,7 +9,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -27,11 +26,14 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->domain(config('filament.admin_domain'))
             ->brandLogo(asset('images/logo.svg'))
-            ->darkModeBrandLogo(asset('images/dark_mode_logo_green.svg'))
-            ->favicon(asset('images/favicon.ico'))
+            ->brandLogoHeight('2.5rem')
+            ->darkMode(true, true)
+            ->darkModeBrandLogo(asset('images/main-green-logo.png'))
+            ->favicon(asset('images/favgreen.ico'))
             ->login()
             ->colors([
-                'primary' => Color::Purple,
+                'gray' => '#081c15',
+                'primary' => '#33cc33',
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
@@ -60,6 +62,7 @@ class AdminPanelProvider extends PanelProvider
             ->topNavigation()
             ->breadcrumbs(false)
             ->unsavedChangesAlerts()
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->spa();
     }
 
