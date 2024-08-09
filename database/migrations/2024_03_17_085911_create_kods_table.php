@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('kod');
             $table->string('sub')->nullable();
             $table->string('name')->nullable();
-            $table->text('description')->nullable();
+            $table->text('desc')->nullable();
             $table->boolean('is_active')->default(false);
             $table->string('is_secure')->default(0);
             $table->boolean('is_premium')->default(false);

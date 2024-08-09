@@ -69,11 +69,11 @@ class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->emptyStateDescription('Create a K0D to get started')
-            ->emptyStateHeading('No K0D yet')
+            ->emptyStateDescription('Create a <> to get started')
+            ->emptyStateHeading('No <> yet')
             ->emptyStateActions([
                 CreateAction::make()
-                    ->label('Create K0D')
+                    ->label('Create <>')
                     ->icon('heroicon-m-plus'),
             ])
             ->recordClasses('mykods')
@@ -95,14 +95,14 @@ class KodResource extends Resource
                         Stack::make([
                             Split::make([
                                 TextColumn::make('kod')
-                                    ->tooltip('Click to copy this K0D')
+                                    ->tooltip('Click to copy this <>')
                                     ->grow(false)
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
                                     ->sortable()
                                     ->copyableState(fn ($state, $record) => '< '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' >')
                                     ->copyable()
-                                    ->copyMessage('K0D copied')
+                                    ->copyMessage('<> copied')
                                     ->searchable()
                                     ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-style">&lt; '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' &gt;</span>')),
                                 IconColumn::make('is_premium')
@@ -113,10 +113,10 @@ class KodResource extends Resource
                                     ->color('primary'),
                             ]),
                             TextColumn::make('link')
-                                ->tooltip("Click to copy this K0D's link")
+                                ->tooltip('Click to copy this <> link')
                                 ->weight(FontWeight::SemiBold)
                                 ->copyable()
-                                ->copyMessage("K0D's link copied")
+                                ->copyMessage('<> link copied')
                                 ->lineClamp(1)
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
@@ -141,7 +141,7 @@ class KodResource extends Resource
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
                                 ToggleSizeable::make('is_active')
-                                    ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable K0D' : '')
+                                    ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
                                     ->sortable()
@@ -335,8 +335,8 @@ class KodResource extends Resource
                         TextInput::make('name')
                             ->columns(1)
                             ->columnStart(1),
-                        RichEditor::make('description')
-//                        ->disableToolbarButtons(['attachFiles', 'codeBlock', 'undo', 'redo'])
+                        RichEditor::make('desc')
+                            ->label('Description')
                             ->columnSpan(2)
                             ->columnStart(1),
                         Fieldset::make('Security')

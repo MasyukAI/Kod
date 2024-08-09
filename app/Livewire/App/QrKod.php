@@ -63,7 +63,7 @@ class QrKod extends Component implements HasForms
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
                         Select::make('qr_template')
-                            ->label('QR Template')
+                            ->label('Template')
                             ->options(function () {
                                 $kod = Cache::remember('qr_coloring', 60 * 60, function () {
                                     return KodModel::withoutGlobalScopes(['user'])
@@ -115,7 +115,7 @@ class QrKod extends Component implements HasForms
                                 '350' => 'Large',
                                 '400' => 'Very Large',
                             ])
-                            ->placeholder('Select Size')
+                            ->placeholder(null)
                             ->live(debounce: 500),
                         Select::make('margin')
                             ->label('Outer Margin')
@@ -125,7 +125,7 @@ class QrKod extends Component implements HasForms
                                 '2' => 'Medium',
                                 '3' => 'Large',
                             ])
-                            ->placeholder('Select Margin')
+                            ->placeholder(null)
                             ->live(debounce: 500),
                         Radio::make('eye')
                             ->label('Eye Style')
@@ -147,6 +147,7 @@ class QrKod extends Component implements HasForms
                                 'dot' => __('Dot'),
                             ]),
                         Select::make('style_size')
+                            ->placeholder(null)
                             ->label('Body Style Size')
                             ->options([
                                 '0.1' => '1',
@@ -325,7 +326,7 @@ class QrKod extends Component implements HasForms
                         TextInput::make('merge')
                             ->label('Center Image')
                             ->columnSpanFull()
-                            ->placeholder('e.g https://yourdomain/yourimage.png|jpg etc')
+                            ->placeholder('e.g https://domain/image.png|jpg etc')
                             ->hint('Full image URL')
                             ->afterStateUpdated(function ($state, Set $set) {
                                 if (! $this->isValidImageUrl($state)) {
@@ -334,6 +335,7 @@ class QrKod extends Component implements HasForms
                             })
                             ->live(onBlur: true),
                         Select::make('merge_percentage')
+                            ->placeholder(null)
                             ->label('Center Image Size')
                             ->options([
                                 '0.1' => 'Extra Small',
@@ -347,6 +349,7 @@ class QrKod extends Component implements HasForms
                             ->live(),
 
                         Select::make('encoding')
+                            ->placeholder(null)
                             ->live()
                             ->options([
                                 'ASCII' => 'ASCII',
@@ -378,6 +381,7 @@ class QrKod extends Component implements HasForms
                             ]),
 
                         Select::make('error_correction')
+                            ->placeholder(null)
                             ->label('Correction')
                             ->live()
                             ->options([

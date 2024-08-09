@@ -250,8 +250,8 @@ class Subs extends ManageRelatedRecords
                     TextInput::make('name')
                         ->columns(1)
                         ->columnStart(1),
-                    RichEditor::make('description')
-                        ->disableToolbarButtons(['attachFiles', 'codeBlock'])
+                    RichEditor::make('desc')
+                        ->label('Description')
                         ->columnSpanFull(),
                     Fieldset::make('Security')
                         ->columnSpan(2)

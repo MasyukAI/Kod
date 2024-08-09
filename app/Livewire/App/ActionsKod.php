@@ -55,7 +55,7 @@ class ActionsKod extends Component implements HasForms
                                     return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
 
                                 } else {
-                                    return 'No action has been setup for this kod';
+                                    return 'No action has been setup for < '.$this->record->kod.' >';
                                 }
                             }),
                         \Filament\Forms\Components\Toggle::make('is_active')
