@@ -1,5 +1,7 @@
 <?php
 
+/** @noinspection PhpLackOfCohesionInspection */
+
 namespace App\Livewire;
 
 use App\Models\Kod as KodModel;

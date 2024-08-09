@@ -2,23 +2,14 @@
 
 namespace App\Models;
 
-use Closure;
-use Filament\Forms\Components\Fieldset;
-use Filament\Forms\Components\Grid;
-use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\Radio;
-use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Get;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\HtmlString;
 use OwenIt\Auditing\Contracts\Auditable;
 
 class Kod extends Model implements Auditable
@@ -31,86 +22,6 @@ class Kod extends Model implements Auditable
         'passcode',
         'password',
     ];
-
-    public static function getFormSchema(): array
-    {
-        return [
-            Grid::make([
-                'default' => 1,
-                'md' => 2,
-            ])
-                ->schema([
-                    TextInput::make('kod')
-                        ->rules([
-                            fn (): Closure => function (string $attribute, $value, Closure $fail) {
-                                if (Kod::withoutGlobalScopes(['user'])->where('kod', $value.'kod')->where('parent_id')->exists()) {
-                                    $fail('The kod has already been taken.');
-                                }
-                            },
-                        ])
-                        ->columns(1)
-                        ->autofocus()
-                        ->required()
-                        ->postfix('kod', isInline: true)
-                        ->live(debounce: 500)
-                        ->visibleOn('create'),
-                    Placeholder::make('previewkod')
-                        ->label('Preview')
-                        ->columns(1)
-                        ->columnStart(1)
-                        ->visible(fn ($operation) => $operation === 'create')
-                        ->content(function (Get $get) {
-                            return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />kod.my/'.$get('kod').'kod</span>');
-                        }),
-                    TextInput::make('name')
-                        ->columns(1)
-                        ->columnStart(1),
-                    RichEditor::make('description')
-//                        ->disableToolbarButtons(['attachFiles', 'codeBlock', 'undo', 'redo'])
-                        ->columnSpan(2)
-                        ->columnStart(1),
-                    Fieldset::make('Security')
-                        ->columnSpan(2)
-                        ->columnStart(1)
-                        ->schema([
-                            Radio::make('is_secure')
-                                ->columnSpanFull()
-                                ->hiddenLabel()
-                                ->inline()
-                                ->options([
-                                    0 => 'None',
-                                    'passcode' => 'Passcode',
-                                    'password' => 'Password',
-                                ])
-                                ->default(0)
-                                ->live(),
-                            TextInput::make('passcode')
-                                ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
-                                ->columnSpan(2)
-                                ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
-                                ->password()
-                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
-                                ->revealable()
-                                ->rules('numeric|digits:6')
-                                ->mask('999999')
-                                ->hint('Enter a 6-digit passcode')
-                                ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                                ->dehydrated(fn (?string $state): bool => filled($state))
-                                ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
-                            TextInput::make('password')
-                                ->extraFieldWrapperAttributes(['class' => 'password-field'])
-                                ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
-                                ->columnSpan(2)
-                                ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
-                                ->password()
-                                ->revealable()
-                                ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                                ->dehydrated(fn (?string $state): bool => filled($state))
-                                ->visible(fn (Get $get) => $get('is_secure') === 'password'),
-                        ]),
-                ]),
-        ];
-    }
 
     protected static function booted(): void
     {
@@ -156,9 +67,19 @@ class Kod extends Model implements Auditable
         return $this->hasMany(Action::class);
     }
 
-    public function primary(): HasOne
+    public function primary(): BelongsTo
     {
-        return $this->hasOne(Kod::class, 'id', 'parent_id');
+        return $this->belongsTo(Kod::class, 'parent_id');
+    }
+
+    public function hub(): BelongsToMany
+    {
+        return $this->belongsToMany(Kod::class, 'hubs', 'kod_id', 'sub_id');
+    }
+
+    public function kods(): HasMany
+    {
+        return $this->hasMany(Kod::class, 'parent_id');
     }
 
     protected function link(): Attribute

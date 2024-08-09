@@ -87,7 +87,7 @@ return [
 
     'admin_domain' => env('ADMIN_DOMAIN'),
 
-    'account_domain' => env('ACCOUNT_DOMAIN'),
+    'app_domain' => env('APP_DOMAIN'),
 
     'qr_color_id' => env('QR_COLOR_ID'),
 ];

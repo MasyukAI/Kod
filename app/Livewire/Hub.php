@@ -4,10 +4,10 @@ namespace App\Livewire;
 
 use App\Models\Kod;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+#[Layout('components.layouts.hub')]
 class Hub extends Component
 {
     public string $inputKod;
@@ -31,11 +31,5 @@ class Hub extends Component
             $this->hub[$sub['kod']] = $sub;
 
         });
-    }
-
-    #[Layout('components.layouts.hub')]
-    public function render(): View
-    {
-        return view('livewire.hub');
     }
 }

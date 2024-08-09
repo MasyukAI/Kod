@@ -59,12 +59,12 @@ class KodSeeder extends Seeder
         Kod::factory()
             ->hasActions(1, [
                 'type' => 'url',
-                'value' => config('filament.account_domain').'/login',
+                'value' => config('filament.app_domain').'/login',
             ])
             ->create([
                 'user_id' => 1,
-                'kod' => 'account',
-                'name' => 'Account',
+                'kod' => 'app',
+                'name' => 'App',
                 'passcode' => null,
                 'is_active' => true,
                 'is_secure' => 0,
