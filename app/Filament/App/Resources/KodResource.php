@@ -176,10 +176,11 @@ class KodResource extends Resource
                     Action::make('qr')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
+                    Action::make('subs')
+                        ->label('</>')
+                        ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
                     Action::make('hub')
                         ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
-                    Action::make('subs')
-                        ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
                     Action::make('actions')
                         ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
                     Action::make('insights')
