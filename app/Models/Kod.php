@@ -42,6 +42,11 @@ class Kod extends Model implements Auditable
         return $this->hasOne(Qr::class);
     }
 
+    public function activeSubs()
+    {
+        return $this->subs()->where('is_active', true);
+    }
+
     public function subs(): HasMany
     {
         return $this->hasMany(Kod::class, 'parent_id');

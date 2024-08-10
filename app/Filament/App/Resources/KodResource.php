@@ -112,6 +112,7 @@ class KodResource extends Resource
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
+                            TextColumn::make('name'),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
                                 ->weight(FontWeight::SemiBold)
@@ -173,14 +174,14 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
                 ActionGroup::make([
+                    Action::make('@')
+                        ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
                     Action::make('qr')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
                     Action::make('subs')
                         ->label('</>')
                         ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
-                    Action::make('hub')
-                        ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
                     Action::make('actions')
                         ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
                     Action::make('insights')
@@ -265,9 +266,9 @@ class KodResource extends Resource
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
+            Hub::class,
             Qr::class,
             Subs::class,
-            Hub::class,
             Actions::class,
             Insights::class,
             Analytics::class,
@@ -333,6 +334,7 @@ class KodResource extends Resource
                                 return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />kod.my/'.$get('kod').'kod</span>');
                             }),
                         TextInput::make('name')
+                            ->required()
                             ->columns(1)
                             ->columnStart(1),
                         RichEditor::make('desc')

@@ -3,10 +3,13 @@
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
+use App\Models\Kod;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\AttachAction;
 use Filament\Tables\Actions\CreateAction;
+use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
@@ -14,6 +17,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\HtmlString;
 
 class Hub extends ManageRelatedRecords
 {
@@ -30,7 +34,7 @@ class Hub extends ManageRelatedRecords
 
     public static function getNavigationLabel(): string
     {
-        return 'Hub';
+        return '@';
     }
 
     public function getTitle(): string
@@ -122,26 +126,49 @@ class Hub extends ManageRelatedRecords
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
+                DetachAction::make(),
             ])
             ->headerActions([
                 AttachAction::make()
+                    ->label('Attach </>')
+                    ->modalHeading('Attach </>')
+                    ->recordSelectSearchColumns(['kod', 'name'])
                     ->preloadRecordSelect()
+                    ->multiple()
                     ->attachAnother(false)
-                    ->recordSelectSearchColumns(['kod'])
-                    ->recordSelectOptionsQuery(function (Builder $query) {
-                        // Get the IDs of sub kods that are related to the current kod using the hub relationship
+                    ->recordSelect(function (Select $select) {
                         $hubIds = $this->record->hub()->pluck('id');
 
-                        // Query the kods table where parent_id matches but exclude the ids found in hub
+                        return $select->placeholder(fn () => new HtmlString('Select </>'))
+                            ->searchable()
+                            ->getSearchResultsUsing(function (string $search) {
+                                $hubIds = $this->record->hub()->pluck('id');
+                                $kods = Kod::where('parent_id', $this->record->id)
+                                    ->where('is_active', true)
+                                    ->when(! empty($search), function ($query) use ($search) {
+                                        $query->whereAny(['kod', 'name'], 'like', '%'.$search.'%');
+                                    })
+                                    ->whereNotIn('id', $hubIds)
+                                    ->get();
+
+                                return $kods->mapWithKeys(function ($kod) {
+                                    return [$kod->getKey() => '< '.$kod->sub.' > - '.$kod->name];
+                                })->toArray();
+                            })
+                            ->options([
+                                $this->record->activeSubs->whereNotIn('id', $hubIds)->mapWithKeys(function ($item) {
+                                    return [$item->id => '< '.$item->sub.' > - '.$item->name];
+                                })->toArray(),
+                            ]);
+                    })
+                    ->recordSelectOptionsQuery(function (Builder $query) {
+                        $hubIds = $this->record->hub()->pluck('id');
                         $query->where('parent_id', $this->record->id)
+                            ->where('is_active', true)
                             ->whereNotIn('id', $hubIds);
                     }),
             ])
-            ->bulkActions([
-                //                Tables\Actions\BulkActionGroup::make([
-                //                    Tables\Actions\DeleteBulkAction::make(),
-                //                ]),
-            ])
+            ->bulkActions([])
             ->paginated([20, 50, 100])
             ->defaultPaginationPageOption(20)
             ->extremePaginationLinks();

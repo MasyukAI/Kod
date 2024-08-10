@@ -104,6 +104,7 @@ class Subs extends ManageRelatedRecords
                                     })
                                     ->color('primary'),
                             ]),
+                            TextColumn::make('name'),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)
@@ -248,6 +249,7 @@ class Subs extends ManageRelatedRecords
                             return new HtmlString('<span class="kod-value-style">< '.$this->getRecord()->kod.'/'.$get('kod').' ><br />kod.my/'.$this->getRecord()->kod.'/'.$get('kod').'</span>');
                         }),
                     TextInput::make('name')
+                        ->required()
                         ->columns(1)
                         ->columnStart(1),
                     RichEditor::make('desc')

@@ -3,33 +3,25 @@
 namespace App\Livewire;
 
 use App\Models\Kod;
-use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 #[Layout('components.layouts.hub')]
 class Hub extends Component
 {
-    public string $inputKod;
-
     public Kod $kod;
 
-    public Model $record;
+    public $subs;
 
-    public $fb;
-
-    public array $hub;
+    protected string $inputKod;
 
     public function mount($inputKod): void
     {
-        //        $this->kod = Kod::withoutGlobalScopes(['user'])->where('kod', $inputKod)->with('links')->first();
+        $this->kod = Kod::withoutGlobalScopes(['user'])
+            ->where('kod', $inputKod)->first();
 
-        $this->kod = Kod::withoutGlobalScopes(['user'])->where('kod', $inputKod)->first();
+        $this->subs = $this->kod->hub()->with('actions')->get();
 
-        $this->kod->subs->each(function ($sub) {
-
-            $this->hub[$sub['kod']] = $sub;
-
-        });
+        //        dd($this->sub);
     }
 }

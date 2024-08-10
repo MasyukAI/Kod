@@ -77,21 +77,25 @@ class Kod extends Component
 
     public function handle(): void
     {
-        if ($this->kod) {
-            if ($this->kod->is_active) {
-                if ($this->kod->is_secure) {
-                    $this->inputType = $this->kod->is_secure;
-
-                    return;
-                }
-
-                $this->execute();
-            } else {
-                $this->addError('inputKod', 'Inactive Kod');
-            }
-        } else {
+        if (! $this->kod) {
             $this->submit = true;
+
+            return;
         }
+
+        if (! $this->kod->is_active) {
+            $this->addError('inputKod', 'Inactive Kod');
+
+            return;
+        }
+
+        if ($this->kod->is_secure) {
+            $this->inputType = $this->kod->is_secure;
+
+            return;
+        }
+
+        $this->execute();
     }
 
     protected function execute(): void

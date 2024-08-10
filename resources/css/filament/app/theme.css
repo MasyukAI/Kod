@@ -187,3 +187,11 @@
     @apply font-extrabold text-red-700 !important;
 }
 
+.choices__input.choices__input--cloned {
+    @apply placeholder:text-white placeholder:text-opacity-50 !important;
+}
+
+.choices__group {
+    @apply hidden !important;
+}
+

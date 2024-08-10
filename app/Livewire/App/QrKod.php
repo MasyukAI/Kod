@@ -234,6 +234,7 @@ class QrKod extends Component implements HasForms
                                 Select::make('gradient_type')
                                     ->live()
                                     ->label('Type')
+                                    ->placeholder(null)
                                     ->options([
                                         'vertical' => __('Vertical'),
                                         'horizontal' => __('Horizontal'),

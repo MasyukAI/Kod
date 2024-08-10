@@ -22,42 +22,9 @@
                 < {{ $kod->name }} >
             </h1>
 
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a
-                    target="_blank"
-                    class="page-item-each flex-both-center py-10"
-                    href="{{ config('app.url') . '/' . $this->kod->kod . '/ig' }}"
-                    data-id="261685"
-                    data-type="page_item"
-                >
-                    <img
-                        class="link-each-image"
-                        data-src="assets/images/instagram.png"
-                        src="assets/images/instagram.png"
-                        alt="Instagram @ [User]"
-                    />
-                    <span class="item-title text-center">Instagram < {{ $this->kod->kod . '/ig' }} ></span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a
-                    target="_blank"
-                    class="page-item-each flex-both-center py-10"
-                    href="{{ config('app.url') . '/' . $this->kod->kod . '/fb' }}"
-                    data-id="261685"
-                    data-type="page_item"
-                >
-                    <img
-                        class="link-each-image"
-                        data-src="assets/images/facebook.png"
-                        src="assets/images/facebook.png"
-                        alt="Facebook @ [User]"
-                    />
-                    <span class="item-title text-center">Facebook < {{ $this->kod->kod . '/fb' }} ></span>
-                </a>
-            </div>
+            @foreach ($subs as $sub)
+                <x-hub-link :sub="$sub" />
+            @endforeach
         </div>
     </div>
 </div>
