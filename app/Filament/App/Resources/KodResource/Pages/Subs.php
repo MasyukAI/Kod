@@ -197,6 +197,9 @@ class Subs extends ManageRelatedRecords
                     ->color('kod'),
             ])
             ->headerActions([
+                Action::make('social_media')
+                    ->label('Add </>')
+                    ->icon('heroicon-m-plus'),
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label('Create </>')

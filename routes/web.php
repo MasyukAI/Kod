@@ -9,9 +9,10 @@ use Illuminate\Support\Facades\Route;
 //});
 
 Route::get('location', function () {
-    dd(request());
+    $stateName = \App\Models\SocialMedia::whereAbbr('NY')->first()->name;
 
-    return request()->ip();
+    return $stateName;
+
 });
 
 Route::get('@{inputKod}', Hub::class);
