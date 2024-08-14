@@ -209,7 +209,11 @@ input:-webkit-autofill:active {
     @apply font-extrabold text-red-700 !important;
 }
 
-.choices__input.choices__input--cloned {
-    @apply placeholder:text-white placeholder:text-opacity-50 !important;
+.subs-preset .choices__placeholder.choices__item {
+    @apply text-white text-opacity-70 !important;
+}
+
+.subs-preset .choices__input.choices__input--cloned {
+    @apply placeholder:text-slate-400 !important;
 }
 

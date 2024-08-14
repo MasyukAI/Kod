@@ -14,4 +14,9 @@ class Preset extends Model
     {
         return $this->belongsTo(ActionType::class);
     }
+
+    public function type(): BelongsTo
+    {
+        return $this->belongsTo(ActionType::class, 'action_type_id');
+    }
 }

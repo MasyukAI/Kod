@@ -4,6 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Enums\KodType;
 use App\Filament\App\Resources\KodResource;
+use App\Models\Kod;
 use App\Models\Preset;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Components\Fieldset;
@@ -48,6 +49,8 @@ class Subs extends ManageRelatedRecords
 
     protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
 
+    protected ?Preset $preset = null;
+
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
         return $parameters['record']->parent_id === null;
@@ -62,7 +65,7 @@ class Subs extends ManageRelatedRecords
     {
         $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
 
-        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 align-middle"> Subs</span><x-untitledui-code-snippet-02 class="w-10 h-10" /></span>'));
+        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="hidden sm:block mr-2 align-middle"> Subs</span><x-untitledui-code-snippet-02 class="w-10 h-10" /></span>'));
         //        return '< '.$this->getRecord()->kod.' > Subs </>';
     }
 
@@ -93,7 +96,7 @@ class Subs extends ManageRelatedRecords
                         ->leftJoin('action_types', function (JoinClause $join) {
                             $join->on('actions.action_type_id', '=', 'action_types.id');
                         });
-                })->select('kods.*', 'action_types.key as type', 'actions.value as value', 'actions.is_active as action_active');
+                })->select('kods.*', 'action_types.action as action_type', 'actions.value as value', 'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -103,8 +106,7 @@ class Subs extends ManageRelatedRecords
                     ->schema([
                         Stack::make([
                             Split::make([
-                                TextColumn::make('kod')
-                                    ->label('</>')
+                                TextColumn::make('sub')
                                     ->tooltip('Click to copy this </>')
                                     ->grow(false)
                                     ->lineClamp(1)
@@ -114,11 +116,20 @@ class Subs extends ManageRelatedRecords
                                     ->copyable()
                                     ->copyMessage('</> copied')
                                     ->searchable()
-                                    ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-style">&lt; '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' &gt;</span>')),
+                                    ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="kod-style inline-flex items-center text-2xl">
+                                                <x-gmdi-chevron-left-r class="w-8 h-8" />
+                                                <span class="align-middle">{{ $state }}</span>
+                                                <x-gmdi-chevron-right-r class="w-8 h-8" />
+                                            </span>', ['state' => $state]
+                                        ))
+                                    ),
                                 IconColumn::make('is_premium')
                                     ->icon(function ($record) {
                                         return $record->is_premium ? 'heroicon-c-check-badge' : null;
                                     })
+                                    ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name'),
@@ -130,10 +141,10 @@ class Subs extends ManageRelatedRecords
                                 ->lineClamp(1)
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
-                            TextColumn::make('type')
+                            TextColumn::make('action_type')
                                 ->label('Action Type')
                                 ->sortable()
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
@@ -229,27 +240,51 @@ class Subs extends ManageRelatedRecords
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus')
                     ->form([
-                        Select::make('preset')
+                        Select::make('preset_id')
                             ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Preset Sub</span></span>')))
                             ->preload()
                             ->live()
+                            ->required()
                             ->searchable()
                             ->columnSpan(1)
                             ->options(Preset::all()->mapWithKeys(function ($item) {
                                 return [$item->id => $item->name.' < '.$this->getRecord()->kod.'/'.$item->sub.' >'];
-                            })->toArray()),
-                        TextInput::make('value')
-                            ->label(function (Get $get) {
-                                if ($get('preset')) {
-                                    return Preset::find($get('preset'))->actionType->name;
-                                }
-                            })
-                            ->prefix(function (Get $get) {
-                                if ($get('preset')) {
-                                    return 'https://'.Preset::find($get('preset'))->prefix;
-                                }
+                            })->toArray())
+                            ->afterStateUpdated(function ($state) {
+                                $this->preset = Preset::find($state);
                             }),
-                    ]),
+                        TextInput::make('value')
+                            ->required()
+                            ->visible(fn (Get $get) => $get('preset_id'))
+                            ->label(fn () => $this->preset?->type->action)
+                            ->prefix(fn () => $this->preset?->type->protocol.$this->preset?->prefix, isInline: true),
+                    ])
+                    ->action(function (array $data): void {
+                        $preset = Preset::find($data['preset_id']);
+                        $record = $this->getRecord();
+                        $userId = auth()->id();
+                        $value = $data['value'];
+
+                        $data = array_merge($data, [
+                            'kod' => $preset->sub,
+                            'name' => $preset->name,
+                            'parent_id' => $record->id,
+                            'user_id' => $userId,
+                            'sub' => "{$record->kod}/{$preset->sub}",
+                            'is_active' => true,
+                        ]);
+
+                        unset($data['value']);
+
+                        $kod = Kod::create($data);
+
+                        $kod->actions()->create([
+                            'action_type_id' => $preset->action_type_id,
+                            'name' => $preset->name,
+                            'value' => $preset->prefix.$value,
+                            'is_active' => true,
+                        ]);
+                    }),
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))

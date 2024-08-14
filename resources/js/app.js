@@ -1,6 +1,12 @@
 import './bootstrap';
 import '../css/app.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
+import tippy, { followCursor } from 'tippy.js';
+
+tippy('.fi-ta-col-wrp', {
+    followCursor: true,
+    plugins: [followCursor],
+});
 
 Alpine.data('kodData', () => ({
     init() {

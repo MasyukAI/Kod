@@ -24,6 +24,10 @@ class ActionsRelationManager extends RelationManager
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
+        if ($ownerRecord->preset_id) {
+            return false;
+        }
+
         return class_basename($pageClass) === 'Actions';
     }
 
@@ -134,6 +138,7 @@ class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
+                    ->hidden(fn () => $this->getOwnerRecord()->preset_id)
                     ->icon('heroicon-m-plus')
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
