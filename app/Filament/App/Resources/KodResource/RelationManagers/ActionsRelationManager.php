@@ -90,7 +90,7 @@ class ActionsRelationManager extends RelationManager
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="font-bold">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('action')
                                 ->columnStart(1)
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="italic">'.$state.'</span>')),
