@@ -76,7 +76,7 @@ class ActionsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->heading(fn () => new HtmlString('<span class="hidden sm:block">Actions</span>'))
+            ->heading(null)
             ->recordClasses('actions-action')
             ->modifyQueryUsing(function (Builder $query) {
                 $query->leftJoin('action_types', function (JoinClause $join) {
