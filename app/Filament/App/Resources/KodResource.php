@@ -144,7 +144,8 @@ class KodResource extends Resource
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('type')
                                 ->label('Action Type')
-                                ->sortable(),
+                                ->sortable()
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
