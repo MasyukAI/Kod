@@ -16,7 +16,7 @@ class Edit extends EditRecord
 
     protected static ?string $navigationLabel = 'Edit';
 
-    protected static ?string $navigationIcon = 'eos-edit';
+    protected static ?string $navigationIcon = 'far-edit';
 
     public function getTitle(): string|Htmlable
     {

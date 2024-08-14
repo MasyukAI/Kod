@@ -13,21 +13,21 @@ class ActionTypeSeeder extends Seeder
             ->create([
                 'key' => 'url',
                 'protocol' => 'http://',
-                'action' => 'Open a URL',
+                'action' => 'Open URL',
             ]);
 
         ActionType::factory()
             ->create([
                 'key' => 'url',
                 'protocol' => 'https://',
-                'action' => 'Open a URL (Secure)',
+                'action' => 'Open Secure URL',
             ]);
 
         ActionType::factory()
             ->create([
                 'key' => 'modal',
                 'protocol' => 'filament-message',
-                'action' => 'Display a message',
+                'action' => 'Display Message',
             ]);
     }
 }

@@ -38,6 +38,7 @@ use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Actions\CreateAction;
+use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
@@ -105,7 +106,7 @@ class KodResource extends Resource
                             ->leftJoin('action_types', function (JoinClause $join) {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
-                    })->select('kods.*', 'action_types.key as type', 'actions.value as value', 'actions.is_active as action_active');
+                    })->select('kods.*', 'action_types.action as action_type', 'actions.value as value', 'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -125,7 +126,15 @@ class KodResource extends Resource
                                     ->copyable()
                                     ->copyMessage('<> copied')
                                     ->searchable()
-                                    ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-style">&lt; '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' &gt;</span>')),
+                                    ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="inline-flex items-center text-2xl">
+                                                <x-gmdi-chevron-left-r class="w-8 h-8" />
+                                                <span class="align-middle">{{ $state }}</span>
+                                                <x-gmdi-chevron-right-r class="w-8 h-8" />
+                                            </span>', ['state' => $state]
+                                        ))
+                                    ),
                                 IconColumn::make('is_premium')
                                     ->icon(function ($record) {
                                         return $record->is_premium ? 'heroicon-c-check-badge' : null;
@@ -142,10 +151,9 @@ class KodResource extends Resource
                                 ->lineClamp(1)
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
-                            TextColumn::make('type')
-                                ->label('Action Type')
+                            TextColumn::make('action_type')
                                 ->sortable()
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
@@ -193,10 +201,31 @@ class KodResource extends Resource
                 DateRangeFilter::make('kods.updated_at'),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
+            ->headerActions([
+                CreateAction::make()
+                    ->icon('heroicon-m-plus')
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
+                    ->extraModalWindowAttributes([
+                        'class' => 'kods-create',
+                    ])
+                    ->createAnother(false)
+                    ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
+                        'record' => $record->id,
+                    ]))
+                    ->mutateFormDataUsing(function (array $data): array {
+                        $data['user_id'] = auth()->id();
+
+                        $data['kod'] = $data['kod'].'kod';
+
+                        return $data;
+                    }),
+            ])
+            ->headerActionsPosition(HeaderActionsPosition::Adaptive)
             ->actions([
                 ActionGroup::make([
                     Action::make('actions')
-                        ->icon('mdi-keyboard-return')
+                        ->icon('bi-arrow-return-left')
                         ->color('whiteish')
                         ->label('Actions')
                         ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
@@ -211,7 +240,7 @@ class KodResource extends Resource
                         ->label('Hub')
                         ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
                     Action::make('edit')
-                        ->icon('eos-edit')
+                        ->icon('far-edit')
                         ->color('whiteish')
                         ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
                     Action::make('qr')
@@ -232,7 +261,7 @@ class KodResource extends Resource
                         ->color('whiteish')
                         ->url(fn ($record) => route('filament.app.resources.kods.analytics', ['record' => $record->id])),
                     Action::make('overview')
-                        ->icon('heroicon-s-eye')
+                        ->icon('bi-eye')
                         ->color('whiteish')
                         ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
                 ])
@@ -368,9 +397,18 @@ class KodResource extends Resource
                     ->columns(1)
                     ->columnStart(1)
                     ->visible(fn ($operation) => $operation === 'create')
-                    ->content(function (Get $get) {
-                        return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />'.config('filament.domain').'/'.$get('kod').'kod</span>');
-                    }),
+                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-xl">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle">{{ $content }}</span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/'.$get('kod').'kod</span>',
+                            [
+                                'content' => $get('kod').'kod',
+                            ]
+                        )
+                    )),
                 TextInput::make('name')
                     ->label('Name')
                     ->required()
@@ -387,7 +425,6 @@ class KodResource extends Resource
                         Select::make('is_secure')
                             ->columnSpan(2)
                             ->label('Type')
-//                            ->inline()
                             ->options([
                                 0 => 'None',
                                 'passcode' => 'Passcode',

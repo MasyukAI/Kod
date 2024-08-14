@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App;
 
-use App\Enums\KodType;
 use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
@@ -10,6 +9,7 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -48,14 +48,21 @@ class ActionsKod extends Component implements HasForms
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action()) {
-                                    $action = new HtmlString('<span class="inline-flex items-center">'.KodType::fromValue($this->record->action()->type->key)->getLabel().' : <span class="ml-1 kod-value-style">'.$this->record->action()->value.'</span></span>');
+                                    $action = new HtmlString('<span class="italic">'.$this->record->action()->type->action.'</span><br><span class="kod-value-style">'.$this->record->action()->value.'</span>');
 
                                     $name = $this->record->action()->name;
 
                                     return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
 
                                 } else {
-                                    return new HtmlString('<span class="text-lg">No action has been setup for < '.$this->record->kod.' ></span>');
+                                    return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">No action</span><x-eos-keyboard-return class="w-4 h-4" />
+                                        <span class="ml-1 align-middle">has been setup yet :</span></span><span class="block h-4"></span>'.
+                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">1. Create an action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
+                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">2. Activate the action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
+                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">3. Activate this kod</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'
+                                    ));
+
+                                    //                                    return new HtmlString('<span class="text-lg">No action has been setup yet :<br/><br/>1. Create an action<br/>2. Activate the action<br/>3. Enable </span>');
                                 }
                             }),
                         \Filament\Forms\Components\Toggle::make('is_active')
@@ -76,7 +83,7 @@ class ActionsKod extends Component implements HasForms
                             ->warning()
                             ->columnStart(1)
                             ->visible(fn () => $this->record->action() ? false : true)
-                            ->description('Activate an action below'),
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
@@ -92,7 +99,7 @@ class ActionsKod extends Component implements HasForms
 
                                 return false;
                             })
-                            ->description('Caution : Enable your Kod'),
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Don\'t forget to activate your </span><x-untitledui-code-snippet class="mr-1 w-5 h-5" />here</span>'))),
                     ]),
             ]);
     }

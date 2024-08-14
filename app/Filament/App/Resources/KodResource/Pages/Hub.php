@@ -25,7 +25,7 @@ class Hub extends ManageRelatedRecords
 
     protected static string $relationship = 'hub';
 
-    protected static ?string $navigationIcon = 'heroicon-c-at-symbol';
+    protected static ?string $navigationIcon = 'phosphor-at-bold';
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {

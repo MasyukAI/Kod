@@ -18,13 +18,13 @@ class Actions extends ViewRecord
 
     protected static ?string $navigationLabel = 'Actions';
 
-    protected static ?string $navigationIcon = 'mdi-keyboard-return';
+    protected static ?string $navigationIcon = 'eos-keyboard-return';
 
     public function getTitle(): string|Htmlable
     {
         $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
 
-        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 align-middle"> Actions</span><x-mdi-keyboard-return class="w-10 h-10" /></span>'));
+        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 align-middle"> Actions</span><x-eos-keyboard-return class="w-10 h-10" /></span>'));
     }
 
     public function getRecordTitle(): string

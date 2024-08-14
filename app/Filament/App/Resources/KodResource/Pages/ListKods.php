@@ -3,7 +3,6 @@
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
-use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Contracts\Support\Htmlable;
@@ -27,25 +26,6 @@ class ListKods extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            Actions\CreateAction::make()
-                ->icon('heroicon-m-plus')
-                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
-                ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
-                ->extraModalWindowAttributes([
-                    'class' => 'kods-create',
-                ])
-                ->createAnother(false)
-                ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
-                    'record' => $record->id,
-                ]))
-                ->mutateFormDataUsing(function (array $data): array {
-                    $data['user_id'] = auth()->id();
-
-                    $data['kod'] = $data['kod'].'kod';
-
-                    return $data;
-                }),
-        ];
+        return [];
     }
 }

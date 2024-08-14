@@ -15,7 +15,7 @@ class Overview extends ViewRecord
 
     protected static ?string $navigationLabel = 'Overview';
 
-    protected static ?string $navigationIcon = 'heroicon-s-eye';
+    protected static ?string $navigationIcon = 'bi-eye';
 
     public function getTitle(): string
     {
