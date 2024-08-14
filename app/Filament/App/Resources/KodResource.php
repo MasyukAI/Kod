@@ -128,7 +128,7 @@ class KodResource extends Resource
                                     ->searchable()
                                     ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
                                         Blade::render('
-                                            <span class="inline-flex items-center text-2xl">
+                                            <span class="kod-style inline-flex items-center text-2xl">
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
                                                 <span class="align-middle">{{ $state }}</span>
                                                 <x-gmdi-chevron-right-r class="w-8 h-8" />
