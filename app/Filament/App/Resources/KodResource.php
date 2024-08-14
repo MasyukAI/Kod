@@ -142,7 +142,8 @@ class KodResource extends Resource
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
-                            TextColumn::make('name'),
+                            TextColumn::make('name')
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
                                 ->weight(FontWeight::SemiBold)
