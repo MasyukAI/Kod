@@ -24,7 +24,7 @@ class Actions extends ViewRecord
     {
         $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
 
-        return new HtmlString(Blade::render('<span class="kod-style inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 hidden sm:block align-middle"> Actions</span><x-eos-keyboard-return class="w-10 h-10" /></span>'));
+        return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 hidden sm:block align-middle"> Actions</span><x-eos-keyboard-return class="w-10 h-10" /></span>'));
     }
 
     public function getRecordTitle(): string
