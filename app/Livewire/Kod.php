@@ -67,7 +67,7 @@ class Kod extends Component
         } else {
             $this->kod = KodModel::withoutGlobalScopes(['user'])
                 ->where('kod', $this->inputKod)
-                ->where('parent_id')  // Fix for where('parent_id') which was missing a condition
+                ->where('parent_id')
                 ->first();
         }
 
