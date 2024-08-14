@@ -22,8 +22,8 @@ use Closure;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -51,6 +51,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -60,20 +61,37 @@ class KodResource extends Resource
 {
     protected static ?string $model = Kod::class;
 
-    protected static ?string $navigationLabel = '<>';
+    protected static ?string $navigationLabel = 'Kods';
 
-    //    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'untitledui-code-snippet';
 
     protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
     public static function table(Table $table): Table
     {
         return $table
-            ->emptyStateDescription('Create a <> to get started')
-            ->emptyStateHeading('No <> yet')
+            ->emptyStateIcon('untitledui-code-snippet')
+            ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-untitledui-code-snippet class="w-4 h-4" />
+                <span class="ml-1 align-middle">to get started</span></span>')))
+            ->emptyStateHeading('')
             ->emptyStateActions([
                 CreateAction::make()
-                    ->label('Create <>')
+                    ->createAnother(false)
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
+                    ->extraModalWindowAttributes([
+                        'class' => 'kods-create',
+                    ])
+                    ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
+                        'record' => $record->id,
+                    ]))
+                    ->mutateFormDataUsing(function (array $data): array {
+                        $data['user_id'] = auth()->id();
+
+                        $data['kod'] = $data['kod'].'kod';
+
+                        return $data;
+                    })
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus'),
             ])
             ->recordClasses('mykods')
@@ -83,8 +101,11 @@ class KodResource extends Resource
                 $query->where('parent_id')
                     ->leftJoin('actions', function (JoinClause $join) {
                         $join->on('actions.kod_id', '=', 'kods.id')
-                            ->where('actions.is_active', true);
-                    })->select('kods.*', 'actions.type as type', 'actions.value as value', 'actions.is_active as action_active');
+                            ->where('actions.is_active', true)
+                            ->leftJoin('action_types', function (JoinClause $join) {
+                                $join->on('actions.action_type_id', '=', 'action_types.id');
+                            });
+                    })->select('kods.*', 'action_types.key as type', 'actions.value as value', 'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -123,8 +144,7 @@ class KodResource extends Resource
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('type')
                                 ->label('Action Type')
-                                ->sortable()
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
+                                ->sortable(),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
@@ -174,28 +194,46 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
                 ActionGroup::make([
-                    Action::make('@')
+                    Action::make('actions')
+                        ->icon('mdi-keyboard-return')
+                        ->color('whiteish')
+                        ->label('Actions')
+                        ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
+                    Action::make('subs')
+                        ->color('whiteish')
+                        ->icon('untitledui-code-snippet-02')
+                        ->label('Subs')
+                        ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
+                    Action::make('hub')
+                        ->color('whiteish')
+                        ->icon('heroicon-c-at-symbol')
+                        ->label('Hub')
                         ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
+                    Action::make('edit')
+                        ->icon('eos-edit')
+                        ->color('whiteish')
+                        ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
                     Action::make('qr')
+                        ->icon('solar-qr-code-outline')
+                        ->color('whiteish')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
-                    Action::make('subs')
-                        ->label('</>')
-                        ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
-                    Action::make('actions')
-                        ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
+                    Action::make('share')
+                        ->color('whiteish')
+                        ->icon('phosphor-share-network-bold')
+                        ->url(fn ($record) => route('filament.app.resources.kods.share', ['record' => $record->id])),
                     Action::make('insights')
+                        ->icon('carbon-ibm-aiops-insights')
+                        ->color('whiteish')
                         ->url(fn ($record) => route('filament.app.resources.kods.insights', ['record' => $record->id])),
                     Action::make('analytics')
+                        ->icon('majestic-analytics-plus-line')
+                        ->color('whiteish')
                         ->url(fn ($record) => route('filament.app.resources.kods.analytics', ['record' => $record->id])),
-                    ActionGroup::make([
-                        Action::make('edit')
-                            ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
-                        Action::make('share')
-                            ->url(fn ($record) => route('filament.app.resources.kods.share', ['record' => $record->id])),
-                        Action::make('overview')
-                            ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
-                    ])->dropdown(false),
+                    Action::make('overview')
+                        ->icon('heroicon-s-eye')
+                        ->color('whiteish')
+                        ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
                 ])
                     ->dropdownPlacement('bottom-end')
                     ->label('')
@@ -266,15 +304,16 @@ class KodResource extends Resource
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
-            Hub::class,
-            Qr::class,
-            Subs::class,
             Actions::class,
+            Subs::class,
+            Hub::class,
+            Edit::class,
+            Qr::class,
+            Share::class,
             Insights::class,
             Analytics::class,
-            Edit::class,
-            Share::class,
             Overview::class,
+
         ]);
     }
 
@@ -304,82 +343,80 @@ class KodResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
+            ->extraAttributes(['class' => 'kods-create'])
             ->schema([
-                \Filament\Forms\Components\Grid::make([
-                    'default' => 1,
-                    'md' => 2,
-                ])
+                TextInput::make('kod')
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
+                    ->rules([
+                        fn (): Closure => function (string $attribute, $value, Closure $fail) {
+                            if (Kod::withoutGlobalScopes(['user'])->where('kod', $value.'kod')->where('parent_id')->exists()) {
+                                $fail('The kod has already been taken.');
+                            }
+                        },
+                    ])
+                    ->autofocus()
+                    ->required()
+                    ->postfix('kod', isInline: true)
+                    ->live(debounce: 500)
+                    ->columnSpan(1)
+                    ->columnSpanFull(fn ($operation) => $operation === 'create')
+                    ->visibleOn('create'),
+                Placeholder::make('previewkod')
+                    ->columnSpanFull()
+                    ->label('Preview')
+                    ->columns(1)
+                    ->columnStart(1)
+                    ->visible(fn ($operation) => $operation === 'create')
+                    ->content(function (Get $get) {
+                        return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />'.config('filament.domain').'/'.$get('kod').'kod</span>');
+                    }),
+                TextInput::make('name')
+                    ->label('Name')
+                    ->required()
+                    ->columnSpan(fn ($operation) => $operation === 'create' ? 2 : 1),
+                RichEditor::make('desc')
+                    ->hiddenOn('create')
+                    ->label('Description')
+                    ->columnSpan(2)
+                    ->columnStart(1),
+                Fieldset::make('Security')
+                    ->hiddenOn('create')
+                    ->columnSpan(1)
                     ->schema([
-                        TextInput::make('kod')
-                            ->label('<>')
-                            ->rules([
-                                fn (): Closure => function (string $attribute, $value, Closure $fail) {
-                                    if (Kod::withoutGlobalScopes(['user'])->where('kod', $value.'kod')->where('parent_id')->exists()) {
-                                        $fail('The kod has already been taken.');
-                                    }
-                                },
+                        Select::make('is_secure')
+                            ->columnSpan(2)
+                            ->label('Type')
+//                            ->inline()
+                            ->options([
+                                0 => 'None',
+                                'passcode' => 'Passcode',
+                                'password' => 'Password',
                             ])
-                            ->columns(1)
-                            ->autofocus()
-                            ->required()
-                            ->postfix('kod', isInline: true)
-                            ->live(debounce: 500)
-                            ->visibleOn('create'),
-                        Placeholder::make('previewkod')
-                            ->label('Preview')
-                            ->columns(1)
-                            ->columnStart(1)
-                            ->visible(fn ($operation) => $operation === 'create')
-                            ->content(function (Get $get) {
-                                return new HtmlString('<span class="kod-value-style">< '.$get('kod').'kod ><br />kod.my/'.$get('kod').'kod</span>');
-                            }),
-                        TextInput::make('name')
-                            ->required()
-                            ->columns(1)
-                            ->columnStart(1),
-                        RichEditor::make('desc')
-                            ->label('Description')
+                            ->default(0)
+                            ->live(),
+                        TextInput::make('passcode')
+                            ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
                             ->columnSpan(2)
-                            ->columnStart(1),
-                        Fieldset::make('Security')
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->password()
+                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                            ->revealable()
+                            ->rules('numeric|digits:6')
+                            ->mask('999999')
+                            ->hint('Enter a 6-digit number')
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                        TextInput::make('password')
+                            ->extraFieldWrapperAttributes(['class' => 'password-field'])
+                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
                             ->columnSpan(2)
-                            ->columnStart(1)
-                            ->schema([
-                                Radio::make('is_secure')
-                                    ->columnSpanFull()
-                                    ->hiddenLabel()
-                                    ->inline()
-                                    ->options([
-                                        0 => 'None',
-                                        'passcode' => 'Passcode',
-                                        'password' => 'Password',
-                                    ])
-                                    ->default(0)
-                                    ->live(),
-                                TextInput::make('passcode')
-                                    ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
-                                    ->columnSpan(2)
-                                    ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
-                                    ->password()
-                                    ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
-                                    ->revealable()
-                                    ->rules('numeric|digits:6')
-                                    ->mask('999999')
-                                    ->hint('Enter a 6-digit passcode')
-                                    ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                                    ->dehydrated(fn (?string $state): bool => filled($state))
-                                    ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
-                                TextInput::make('password')
-                                    ->extraFieldWrapperAttributes(['class' => 'password-field'])
-                                    ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
-                                    ->columnSpan(2)
-                                    ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
-                                    ->password()
-                                    ->revealable()
-                                    ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                                    ->dehydrated(fn (?string $state): bool => filled($state))
-                                    ->visible(fn (Get $get) => $get('is_secure') === 'password'),
-                            ]),
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->password()
+                            ->revealable()
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
             ]);
     }

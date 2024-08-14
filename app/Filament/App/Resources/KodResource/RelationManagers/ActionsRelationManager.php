@@ -3,6 +3,7 @@
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
 use App\Enums\KodType;
+use App\Models\Action;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -12,7 +13,10 @@ use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Livewire\Component as Livewire;
 
@@ -33,32 +37,34 @@ class ActionsRelationManager extends RelationManager
     public function form(Form $form): Form
     {
         return $form
-            ->columns(2)
             ->schema([
-                Forms\Components\TextInput::make('name'),
-                Forms\Components\Select::make('type')
-                    ->columnStart(1)
-                    ->columns(1)
+                Forms\Components\Select::make('action_type_id')
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-mdi-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span>')))
+                    ->columnSpan(1)
                     ->required()
-                    ->markAsRequired(false)
                     ->live()
-                    ->options(KodType::class)
+                    ->relationship('type', 'action')
                     ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
+                    ->label('Message')
                     ->columnSpanFull()
-                    ->markAsRequired(false)
                     ->disableToolbarButtons(['attachFiles'])
                     ->required()
-                    ->visible(fn (Get $get) => $get('type') === 'message'),
+                    ->visible(fn (Get $get) => $get('action_type_id') == 3),
                 Forms\Components\TextInput::make('value')
+                    ->label('URL')
                     ->columnSpanFull()
-                    ->markAsRequired(false)
                     ->required()
-                    ->prefix('https://')
-                    ->visible(fn (Get $get) => $get('type') === 'url'),
+                    ->prefix(fn (Get $get) => $get('action_type_id') == 1 ? 'http://' : 'https://')
+                    ->visible(fn (Get $get) => $get('action_type_id') == 1 || $get('action_type_id') == 2),
+                Forms\Components\TextInput::make('name')
+                    ->columnSpan(1)
+                    ->columnStart(1)
+                    ->label('Name'),
                 Forms\Components\Toggle::make('is_active')
                     ->columnStart(1)
                     ->label('Active')
+                    ->default(true)
                     ->before(function ($state) {
                         if ($state) {
                             if ($this->getOwnerRecord()->action()) {
@@ -66,13 +72,18 @@ class ActionsRelationManager extends RelationManager
                             }
                         }
                     }),
-            ]);
+            ])->model(Action::class);
     }
 
     public function table(Table $table): Table
     {
         return $table
             ->recordClasses('actions-action')
+            ->modifyQueryUsing(function (Builder $query) {
+                $query->leftJoin('action_types', function (JoinClause $join) {
+                    $join->on('actions.action_type_id', '=', 'action_types.id');
+                })->select('actions.*', 'action_types.key as type');
+            })
             ->columns([
                 Grid::make([
                     'default' => 1,
@@ -86,7 +97,7 @@ class ActionsRelationManager extends RelationManager
                                 Tables\Columns\TextColumn::make('type')
                                     ->columnStart(1)
                                     ->grow(false)
-                                    ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.KodType::fromValue($state)->getLabel().'</span>')),
+                                    ->formatStateUsing(fn ($state) => KodType::fromValue($state)->getLabel()),
                                 Tables\Columns\TextColumn::make('value')
                                     ->html()
                                     ->searchable()
@@ -128,8 +139,8 @@ class ActionsRelationManager extends RelationManager
             ->headerActions([
                 Tables\Actions\CreateAction::make()
                     ->icon('heroicon-m-plus')
-                    ->modalHeading('Create Action')
-                    ->label('Create Action')
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-mdi-keyboard-return class="w-5 h-5" /></span>')))
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-mdi-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
                     ->after(function (Model $record, Livewire $livewire) {
                         if (empty($this->getOwnerRecord()->action())) {
@@ -140,7 +151,7 @@ class ActionsRelationManager extends RelationManager
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
-                    ->modalHeading(fn ($record) => 'Edit '.KodType::fromValue($record->type)->getLabel())
+                    ->modalHeading(fn ($record) => 'Edit '.dd($record->type))
                     ->after(function ($record, Livewire $livewire) {
                         if (! $record->is_active) {
                             if (empty($this->getOwnerRecord()->action())) {
@@ -154,24 +165,34 @@ class ActionsRelationManager extends RelationManager
                 Tables\Actions\RestoreAction::make(),
             ])
             ->bulkActions([
-                //                Tables\Actions\BulkActionGroup::make([
-                //                    Tables\Actions\DeleteBulkAction::make(),
-                //                    Tables\Actions\RestoreBulkAction::make(),
-                //                    Tables\Actions\ForceDeleteBulkAction::make(),
-                //                ]),
             ])
 //            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
 //                SoftDeletingScope::class,
 //            ]))
-            ->emptyStateHeading('No action yet')
+            ->emptyStateHeading('')
+            ->emptyStateIcon('mdi-keyboard-return')
             ->emptyStateDescription(function () {
-                return $this->ownerRecord->parent_id ? 'Create an action to start using your Sub' : 'Create an action to start using your Kod';
+                return $this->ownerRecord->parent_id
+                    ? new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-mdi-keyboard-return class="w-4 h-4" />
+                <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet-02 class="w-4 h-4" /></span>'))
+                    : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-mdi-keyboard-return class="w-4 h-4" />
+                <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'));
             })
             ->emptyStateActions([
-                Tables\Actions\Action::make('create')
-                    ->label('Create Action')
+                Tables\Actions\CreateAction::make('create')
                     ->icon('heroicon-m-plus')
-                    ->button(),
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-mdi-keyboard-return class="w-5 h-5" /></span>')))
+                    ->extraModalWindowAttributes([
+                        'class' => 'kods-create',
+                    ])
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-mdi-keyboard-return class="w-5 h-5" /></span>')))
+                    ->createAnother(false)
+                    ->after(function (Model $record, Livewire $livewire) {
+                        if (empty($this->getOwnerRecord()->action())) {
+                            $this->getOwnerRecord()->update(['is_active' => false]);
+                        }
+                        $livewire->dispatch('refreshKod');
+                    }),
             ]);
     }
 }

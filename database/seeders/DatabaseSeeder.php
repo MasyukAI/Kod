@@ -19,6 +19,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ShieldSeeder::class,
             UserSeeder::class,
+            ActionTypeSeeder::class,
+            PresetSeeder::class,
             KodSeeder::class,
         ]);
     }

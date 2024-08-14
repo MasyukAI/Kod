@@ -15,6 +15,8 @@ class Qr extends ViewRecord
 
     protected static ?string $navigationLabel = 'QR';
 
+    protected static ?string $navigationIcon = 'solar-qr-code-outline';
+
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > QR' : '< '.$this->getRecord()->kod.' > QR';

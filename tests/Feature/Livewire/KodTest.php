@@ -19,7 +19,7 @@ it('renders successfully', function () {
 //    Kod::factory()->make([
 //        'code' => 'ig',
 //        'ss' => 'ig',
-//        'type' => 'url',
+//        'action_type_id' => 2,
 //        'value' => 'https://www.instagram.com',
 //        'passcode' => null,
 //        'status' => true,
@@ -33,7 +33,7 @@ it('renders successfully', function () {
 //it('can redirect if code is valid', function () {
 //    Kod::factory()->make([
 //        'code' => 'ig',
-//        'type' => 'url',
+//        'action_type_id' => 2,
 //        'value' => 'https://www.instagram.com',
 //        'passcode' => null,
 //        'status' => true,

@@ -15,7 +15,7 @@ class Search extends Page implements HasForms
 {
     use InteractsWithForms;
 
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static ?string $navigationIcon = 'lucide-search-code';
 
     protected static string $view = 'filament.app.pages.search';
 

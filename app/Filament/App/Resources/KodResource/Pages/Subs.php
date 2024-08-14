@@ -4,11 +4,13 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Enums\KodType;
 use App\Filament\App\Resources\KodResource;
+use App\Models\Preset;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -27,9 +29,11 @@ use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -42,7 +46,7 @@ class Subs extends ManageRelatedRecords
 
     protected static string $relationship = 'subs';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
@@ -51,22 +55,32 @@ class Subs extends ManageRelatedRecords
 
     public static function getNavigationLabel(): string
     {
-        return '</>';
+        return 'Subs';
     }
 
-    public function getTitle(): string
+    public function getTitle(): string|Htmlable
     {
-        return '< '.$this->getRecord()->kod.' > </>';
+        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+
+        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 align-middle"> Subs</span><x-untitledui-code-snippet-02 class="w-10 h-10" /></span>'));
+        //        return '< '.$this->getRecord()->kod.' > Subs </>';
     }
 
     public function table(Table $table): Table
     {
         return $table
-            ->emptyStateDescription('Create a </> to get started')
-            ->emptyStateHeading('No </> yet')
+            ->emptyStateIcon('untitledui-code-snippet-02')
+            ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-untitledui-code-snippet-02 class="w-4 h-4" />
+                <span class="ml-1 align-middle">to get started</span></span>')))
+            ->emptyStateHeading('')
             ->emptyStateActions([
                 CreateAction::make()
-                    ->label('Create </>')
+                    ->createAnother(false)
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
+                    ->extraModalWindowAttributes([
+                        'class' => 'kods-create',
+                    ])
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus'),
             ])
             ->recordClasses('subs')
@@ -75,8 +89,11 @@ class Subs extends ManageRelatedRecords
             ->modifyQueryUsing(function (Builder $query) {
                 $query->leftjoin('actions', function (JoinClause $join) {
                     $join->on('actions.kod_id', '=', 'kods.id')
-                        ->where('actions.is_active', true);
-                })->select('kods.*', 'actions.type as type', 'actions.value as value', 'actions.is_active as action_active');
+                        ->where('actions.is_active', true)
+                        ->leftJoin('action_types', function (JoinClause $join) {
+                            $join->on('actions.action_type_id', '=', 'action_types.id');
+                        });
+                })->select('kods.*', 'action_types.key as type', 'actions.value as value', 'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -197,13 +214,42 @@ class Subs extends ManageRelatedRecords
                     ->color('kod'),
             ])
             ->headerActions([
-                Action::make('social_media')
-                    ->label('Add </>')
-                    ->icon('heroicon-m-plus'),
+                Action::make('preset')
+                    ->extraModalWindowAttributes([
+                        'class' => 'subs-preset',
+                    ])
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
+                    ->icon('heroicon-m-plus')
+                    ->form([
+                        Select::make('preset')
+                            ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Preset Sub</span></span>')))
+                            ->preload()
+                            ->live()
+                            ->searchable()
+                            ->columnSpan(1)
+                            ->options(Preset::all()->mapWithKeys(function ($item) {
+                                return [$item->id => $item->name.' < '.$this->getRecord()->kod.'/'.$item->sub.' >'];
+                            })->toArray()),
+                        TextInput::make('value')
+                            ->label(function (Get $get) {
+                                if ($get('preset')) {
+                                    return Preset::find($get('preset'))->actionType->name;
+                                }
+                            })
+                            ->prefix(function (Get $get) {
+                                if ($get('preset')) {
+                                    return 'https://'.Preset::find($get('preset'))->prefix;
+                                }
+                            }),
+                    ]),
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
-                    ->label('Create </>')
-                    ->modalHeading('Create </>')
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
+                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
+                    ->extraModalWindowAttributes([
+                        'class' => 'kods-create',
+                    ])
                     ->createAnother(false)
                     ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
                         'record' => $record->id,
@@ -233,11 +279,11 @@ class Subs extends ManageRelatedRecords
                 ->columns(2)
                 ->schema([
                     TextInput::make('kod')
-                        ->label('</>')
+                        ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
+                        ->columnSpanFull()
                         ->unique(modifyRuleUsing: function (Unique $rule) {
                             return $rule->where('parent_id', $this->getRecord()->id);
                         })
-                        ->columns(1)
                         ->autofocus()
                         ->required()
                         ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
@@ -245,20 +291,21 @@ class Subs extends ManageRelatedRecords
                         ->visibleOn('create'),
                     Placeholder::make('previewkod')
                         ->label('Preview')
-                        ->columns(1)
-                        ->columnStart(1)
+                        ->columnSpanFull()
                         ->visible(fn ($operation) => $operation === 'create')
                         ->content(function (Get $get) {
                             return new HtmlString('<span class="kod-value-style">< '.$this->getRecord()->kod.'/'.$get('kod').' ><br />kod.my/'.$this->getRecord()->kod.'/'.$get('kod').'</span>');
                         }),
                     TextInput::make('name')
+                        ->label('Name')
                         ->required()
-                        ->columns(1)
-                        ->columnStart(1),
+                        ->columnSpanFull(),
                     RichEditor::make('desc')
+                        ->hiddenOn('create')
                         ->label('Description')
                         ->columnSpanFull(),
                     Fieldset::make('Security')
+                        ->hiddenOn('create')
                         ->columnSpan(2)
                         ->columnStart(1)
                         ->schema([

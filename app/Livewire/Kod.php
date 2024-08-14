@@ -61,16 +61,22 @@ class Kod extends Component
     protected function query(): void
     {
         if ($this->first && $this->second) {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('sub', $this->inputKod)->first();
+            $this->kod = KodModel::withoutGlobalScopes(['user'])
+                ->where('sub', $this->inputKod)
+                ->first();
         } else {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])->where('kod', $this->inputKod)->where('parent_id')->first();
+            $this->kod = KodModel::withoutGlobalScopes(['user'])
+                ->where('kod', $this->inputKod)
+                ->where('parent_id')  // Fix for where('parent_id') which was missing a condition
+                ->first();
         }
 
         if ($this->kod) {
-            //            if ($this->kod->action()?->type === 'url' && ! $this->kod->is_secure && $this->kod->is_active) {
-            if ($this->kod->action()?->type === 'url' && $this->kod->is_active) {
-                $this->hostName = Parser::urlToHost($this->kod->action()->value);
-                $this->dispatch('prefetch', 'https://'.$this->kod->action()->value);
+            $protocol = $this->kod->action()->type->protocol;
+
+            if (($protocol === 'http://' || $protocol === 'https://') && $this->kod->is_active) {
+                $this->hostName = Parser::urlToHost($this->kod->action()->url);
+                $this->dispatch('prefetch', $this->kod->action()->url);
             }
         }
     }
@@ -100,15 +106,15 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->kod->action()?->type) {
-            'url' => $this->goToUrl(),
-            'message' => $this->displayMessage()
+        match ($this->kod->action()?->type->id) {
+            1, 2 => $this->goToUrl(),
+            3 => $this->displayMessage()
         };
     }
 
     protected function goToUrl(): void
     {
-        $this->redirect('https://'.$this->kod->action()->value);
+        $this->redirect($this->kod->action()->url);
     }
 
     protected function displayMessage(): void
@@ -211,7 +217,7 @@ class Kod extends Component
 
     public function getDisplayMessage(): void
     {
-        if ($this->kod?->action()?->type === 'message' && $this->kod?->is_active && ! $this->kod?->is_secure) {
+        if ($this->kod?->action()?->type->protocol === 'filament-message' && $this->kod?->is_active && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }

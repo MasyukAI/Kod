@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ActionType;
 use App\Models\Kod;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -14,16 +15,15 @@ return new class extends Migration
     {
         Schema::create('actions', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Kod::class)->constrained();
+            $table->foreignIdFor(ActionType::class)->nullable()->constrained('action_types');
+            $table->foreignIdFor(Kod::class)->constrained('kods');
             $table->string('name')->nullable();
-            $table->string('type');
             $table->text('value')->nullable();
             $table->string('regions')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index('type');
             $table->index('is_active');
         });
     }

@@ -183,15 +183,33 @@
     @apply bg-yellow-700 !important;
 }
 
+.fi-modal-window.kods-create {
+    @apply max-w-sm !important;
+}
+
+.fi-modal-window.subs-preset {
+    @apply max-w-lg !important;
+}
+
+sup.text-danger-600.font-medium {
+    @apply ml-1 !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-background-clip: text;
+    box-shadow: inset 0 0 20px 20px #23232329;
+    -webkit-text-fill-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
 #tippy-6 {
     @apply font-extrabold text-red-700 !important;
 }
 
 .choices__input.choices__input--cloned {
     @apply placeholder:text-white placeholder:text-opacity-50 !important;
-}
-
-.choices__group {
-    @apply hidden !important;
 }
 

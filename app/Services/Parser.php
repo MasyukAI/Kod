@@ -6,7 +6,7 @@ class Parser
 {
     public static function urlToHost($value): string
     {
-        return match (parse_url('https://'.$value)['host']) {
+        return match (parse_url($value)['host']) {
             'www.google.com', 'google.com' => 'Google',
             'www.bing.com', 'bing.com' => 'Bing',
             'www.yahoo.com', 'yahoo.com' => 'Yahoo',
@@ -46,7 +46,7 @@ class Parser
             'www.onlyfans.com', 'onlyfans.com' => 'OnlyFans',
             'apps.apple.com' => 'Apple App Store',
             'play.google.com' => 'Google Play Store',
-            default => parse_url('https://'.$value)['host']
+            default => parse_url($value)['host']
         };
     }
 }

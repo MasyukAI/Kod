@@ -16,6 +16,8 @@ class Edit extends EditRecord
 
     protected static ?string $navigationLabel = 'Edit';
 
+    protected static ?string $navigationIcon = 'eos-edit';
+
     public function getTitle(): string|Htmlable
     {
         return new HtmlString('Edit < <span class="kod-heading-style">'.($this->getRecord()->parent_id ? $this->getRecord()->primary->kod.'/' : '').$this->getRecord()->kod.'</span> >');

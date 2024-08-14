@@ -64,7 +64,10 @@ class Kod extends Model implements Auditable
 
     public function action(): ?Model
     {
-        return $this->actions()->active()->first();
+        return $this->actions()
+            ->with('type') // Eager load the 'type' relationship
+            ->active() // Apply the 'active' scope
+            ->first(); // Get the first result
     }
 
     public function actions(): HasMany
@@ -90,7 +93,7 @@ class Kod extends Model implements Auditable
     protected function link(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => 'kod.my/'.($this->parent_id ? $this->primary->kod.'/' : '').$attributes['kod'],
+            get: fn (mixed $value, array $attributes) => config('filament.domain').'/'.($this->parent_id ? $this->primary->kod.'/' : '').$attributes['kod'],
         );
     }
 }

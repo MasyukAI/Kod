@@ -6,6 +6,9 @@ use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\HtmlString;
 
 class Actions extends ViewRecord
 {
@@ -15,9 +18,13 @@ class Actions extends ViewRecord
 
     protected static ?string $navigationLabel = 'Actions';
 
-    public function getTitle(): string
+    protected static ?string $navigationIcon = 'mdi-keyboard-return';
+
+    public function getTitle(): string|Htmlable
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > Actions' : '< '.$this->getRecord()->kod.' > Actions';
+        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+
+        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="mr-2 align-middle"> Actions</span><x-mdi-keyboard-return class="w-10 h-10" /></span>'));
     }
 
     public function getRecordTitle(): string

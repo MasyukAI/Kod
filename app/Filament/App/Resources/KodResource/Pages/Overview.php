@@ -15,6 +15,8 @@ class Overview extends ViewRecord
 
     protected static ?string $navigationLabel = 'Overview';
 
+    protected static ?string $navigationIcon = 'heroicon-s-eye';
+
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > Overview' : '< '.$this->getRecord()->kod.' > Overview';

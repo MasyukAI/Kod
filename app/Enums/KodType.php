@@ -14,7 +14,7 @@ enum KodType: string implements HasLabel
     {
         return match ($value) {
             'url' => self::URL,
-            'message' => self::MESSAGE,
+            'modal' => self::MESSAGE,
             //            'whatsapp' => self::WHATSAPP,
         };
     }

@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Admin\Pages\Auth\Login;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -56,6 +57,13 @@ class AppPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentShieldPlugin::make(),
+                FilamentDeveloperLoginsPlugin::make()
+                    ->switchable(false)
+                    ->enabled(app()->environment('local'))
+                    ->users([
+                        'Admin' => 'saiffil@maxx.my',
+                        'User' => 'saiffil@maxx.my',
+                    ]),
             ])
             ->authMiddleware([
                 Authenticate::class,

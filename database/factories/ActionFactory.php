@@ -16,16 +16,16 @@ class ActionFactory extends Factory
      */
     public function definition(): array
     {
-        $type = fake()->randomElement(['url', 'message']);
+        $type = fake()->randomElement([1, 2, 3]);
 
-        if ($type === 'url') {
+        if ($type === 1 || $type === 2) {
             $value = fake()->url();
         } else {
             $value = fake()->sentence();
         }
 
         return [
-            'type' => $type,
+            'action_type_id' => $type,
             'value' => $value,
             'is_active' => true,
         ];

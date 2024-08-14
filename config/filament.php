@@ -85,6 +85,8 @@ return [
 
     'livewire_loading_delay' => 'none',
 
+    'domain' => env('DOMAIN'),
+
     'admin_domain' => env('ADMIN_DOMAIN'),
 
     'app_domain' => env('APP_DOMAIN'),

@@ -16,7 +16,7 @@ class KodSeeder extends Seeder
     {
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => 'www.x.com',
             ])
             ->create([
@@ -30,7 +30,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => 'www.facebook.com',
             ])
             ->create([
@@ -44,7 +44,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => 'www.instagram.com',
             ])
             ->create([
@@ -58,7 +58,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => config('filament.app_domain').'/login',
             ])
             ->create([
@@ -72,7 +72,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => 'www.tiktok.com',
             ])
             ->create([
@@ -87,7 +87,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => 'www.maxxima.my',
             ])
             ->create([
@@ -102,7 +102,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => config('filament.admin_domain').'/login',
             ])
             ->create([
@@ -116,7 +116,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'url',
+                'action_type_id' => 2,
                 'value' => 'apps.apple.com/us/app/grab-taxi-ride-food-delivery/id647268330',
             ])
             ->create([
@@ -130,7 +130,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'message',
+                'action_type_id' => 3,
                 'value' => 'Main layangan di tengah taman,
         Duduk sendiri di atas tikar,
         Saling sayang bersama teman,
@@ -144,7 +144,7 @@ class KodSeeder extends Seeder
                 'user_id' => 1,
                 'kod' => 'honey',
                 'name' => 'Wish for honey',
-                'description' => 'This is a message for honey',
+                'desc' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
                 'is_active' => true,
                 'is_secure' => 'passcode',
@@ -152,7 +152,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'message',
+                'action_type_id' => 3,
                 'value' => 'Main layangan di tengah taman,
         Duduk sendiri di atas tikar,
         Saling sayang bersama teman,
@@ -166,7 +166,7 @@ class KodSeeder extends Seeder
                 'user_id' => 1,
                 'kod' => 'ayah',
                 'name' => 'Wish for honey',
-                'description' => 'This is a message for honey',
+                'desc' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
                 'password' => Hash::make('111222'),
                 'is_active' => true,
@@ -175,7 +175,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'message',
+                'action_type_id' => 3,
                 'value' => 'Main layangan di tengah taman,
         Duduk sendiri di atas tikar,
         Saling sayang bersama teman,
@@ -189,7 +189,7 @@ class KodSeeder extends Seeder
                 'user_id' => 1,
                 'kod' => 'bonda',
                 'name' => 'Wish for honey',
-                'description' => 'This is a message for honey',
+                'desc' => 'This is a message for honey',
                 'passcode' => null,
                 'password' => null,
                 'is_active' => true,
@@ -198,7 +198,7 @@ class KodSeeder extends Seeder
 
         Kod::factory()
             ->hasActions(1, [
-                'type' => 'message',
+                'action_type_id' => 3,
                 'value' => 'Main layangan di tengah taman,
         Duduk sendiri di atas tikar,
         Saling sayang bersama teman,
@@ -212,7 +212,7 @@ class KodSeeder extends Seeder
                 'user_id' => 1,
                 'kod' => 'ammar',
                 'name' => 'Wish for honey',
-                'description' => 'This is a message for honey',
+                'desc' => 'This is a message for honey',
                 'passcode' => null,
                 'password' => null,
                 'is_active' => false,

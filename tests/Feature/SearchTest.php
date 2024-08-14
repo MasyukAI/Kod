@@ -1,13 +1,24 @@
 <?php
 
+use App\Models\ActionType;
 use App\Models\Kod;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
 it('will Go to intended url when kod is valid, active & no passcode', function () {
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL',
+        'protocol' => 'http://',
+    ]);
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL (Secure)',
+        'protocol' => 'https://',
+    ]);
     Kod::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'www.instagram.com'])
+        ->hasActions(1, ['action_type_id' => 2, 'value' => 'www.instagram.com'])
         ->create([
             'kod' => 'ig',
             'passcode' => null,
@@ -24,7 +35,7 @@ it('will Go to intended url when kod is valid, active & no passcode', function (
 //it('will display the code is not active if it is and no passcode & type url', function () {
 //    Kod::factory()->create([
 //        'code' => 'fb',
-//        'type' => 'url',
+//        'action_type_id' => 2,
 //        'value' => 'https://www.facebook.com',
 //        'passcode' => null,
 //        'status' => false,
@@ -39,7 +50,7 @@ it('will Go to intended url when kod is valid, active & no passcode', function (
 //it('will display the code is not active if it is with passcode & type url', function () {
 //    Kod::factory()->create([
 //        'code' => 'fb',
-//        'type' => 'url',
+//        'action_type_id' => 2,
 //        'value' => 'https://www.facebook.com',
 //        'passcode' => 123456,
 //        'status' => false,
@@ -54,7 +65,7 @@ it('will Go to intended url when kod is valid, active & no passcode', function (
 //it('will ask for passcode if the code is valid, active & has passcode & type url', function () {
 //    Kod::factory()->create([
 //        'code' => 'fb',
-//        'type' => 'url',
+//        'action_type_id' => 2,
 //        'value' => 'https://www.facebook.com',
 //        'passcode' => 123456,
 //        'status' => true,

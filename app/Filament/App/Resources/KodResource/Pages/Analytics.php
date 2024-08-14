@@ -15,6 +15,8 @@ class Analytics extends ViewRecord
 
     protected static ?string $navigationLabel = 'Analytics';
 
+    protected static ?string $navigationIcon = 'majestic-analytics-plus-line';
+
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > Analytics' : '< '.$this->getRecord()->kod.' > Analytics';

@@ -112,9 +112,9 @@
         x-transition:leave-start="scale-100 opacity-100"
         x-transition:leave-end="scale-90 opacity-50"
     >
-        @if ($kod?->action()?->type === 'url')
+        @if ($kod?->action()?->type->protocol === 'http://' || $kod?->action()?->type->protocol === 'https://')
             Go to {{ $hostName }}
-        @elseif ($kod?->action()?->type === 'message')
+        @elseif ($kod?->action()?->type->protocol === 'filament-message')
             Display a message
         @endif
     </div>

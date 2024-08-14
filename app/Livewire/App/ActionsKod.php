@@ -48,14 +48,14 @@ class ActionsKod extends Component implements HasForms
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action()) {
-                                    $action = KodType::fromValue($this->record->action()->type)->getLabel().' : <span class="kod-value-style">'.$this->record->action()->value.'</span>';
+                                    $action = new HtmlString('<span class="inline-flex items-center">'.KodType::fromValue($this->record->action()->type->key)->getLabel().' : <span class="ml-1 kod-value-style">'.$this->record->action()->value.'</span></span>');
 
                                     $name = $this->record->action()->name;
 
                                     return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
 
                                 } else {
-                                    return 'No action has been setup for < '.$this->record->kod.' >';
+                                    return new HtmlString('<span class="text-lg">No action has been setup for < '.$this->record->kod.' ></span>');
                                 }
                             }),
                         \Filament\Forms\Components\Toggle::make('is_active')
@@ -92,7 +92,7 @@ class ActionsKod extends Component implements HasForms
 
                                 return false;
                             })
-                            ->description('Caution : Your kod is disabled'),
+                            ->description('Caution : Enable your Kod'),
                     ]),
             ]);
     }

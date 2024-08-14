@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 //});
 
 Route::get('location', function () {
-    $stateName = \App\Models\SocialMedia::whereAbbr('NY')->first()->name;
+    $stateName = \App\Models\SocialMedia::all()->pluck('name', 'id')->toArray();
 
     return $stateName;
 

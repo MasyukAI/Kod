@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Preset;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -16,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(User::class);
             $table->foreignId('parent_id')->nullable()->constrained('kods');
+            $table->foreignIdFor(Preset::class)->nullable()->constrained();
             $table->string('kod');
             $table->string('sub')->nullable();
             $table->string('name')->nullable();
@@ -23,6 +25,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(false);
             $table->string('is_secure')->default(0);
             $table->boolean('is_premium')->default(false);
+            $table->boolean('is_social')->default(false);
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
             $table->string('countries')->nullable();

@@ -10,7 +10,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
-        <title>Hub @ <></title>
+        <title>@ Hub</title>
         @vite('resources/js/hub.js')
     </head>
     <body>

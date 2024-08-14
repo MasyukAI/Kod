@@ -25,7 +25,7 @@ class Hub extends ManageRelatedRecords
 
     protected static string $relationship = 'hub';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-c-at-symbol';
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
@@ -34,12 +34,12 @@ class Hub extends ManageRelatedRecords
 
     public static function getNavigationLabel(): string
     {
-        return '@';
+        return 'Hub';
     }
 
     public function getTitle(): string
     {
-        return '< '.$this->getRecord()->kod.' > Hub';
+        return '< '.$this->getRecord()->kod.' > Hub @';
     }
 
     public function table(Table $table): Table
@@ -152,14 +152,14 @@ class Hub extends ManageRelatedRecords
                                     ->get();
 
                                 return $kods->mapWithKeys(function ($kod) {
-                                    return [$kod->getKey() => '< '.$kod->sub.' > - '.$kod->name];
+                                    return [$kod->getKey() => $kod->name.' < '.$kod->sub.' >'];
                                 })->toArray();
                             })
-                            ->options([
+                            ->options(
                                 $this->record->activeSubs->whereNotIn('id', $hubIds)->mapWithKeys(function ($item) {
-                                    return [$item->id => '< '.$item->sub.' > - '.$item->name];
-                                })->toArray(),
-                            ]);
+                                    return [$item->id => $item->name.' < '.$item->sub.' > '];
+                                })->toArray()
+                            );
                     })
                     ->recordSelectOptionsQuery(function (Builder $query) {
                         $hubIds = $this->record->hub()->pluck('id');

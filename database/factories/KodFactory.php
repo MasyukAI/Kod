@@ -20,7 +20,7 @@ class KodFactory extends Factory
             'user_id' => User::factory()->create()->id,
             'kod' => fake()->regexify('[A-Za-z0-9]{'.$length.'}'),
             'name' => fake()->name(),
-            'description' => fake()->sentence(),
+            'desc' => fake()->sentence(),
             'is_active' => fake()->boolean(),
             'is_secure' => 0,
             'passcode' => null,

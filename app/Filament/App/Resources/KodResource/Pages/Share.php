@@ -15,6 +15,8 @@ class Share extends ViewRecord
 
     protected static ?string $navigationLabel = 'Share';
 
+    protected static ?string $navigationIcon = 'phosphor-share-network-bold';
+
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? 'Share < '.$this->getRecord()->sub.' >' : 'Share < '.$this->getRecord()->kod.' >';

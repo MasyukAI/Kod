@@ -15,6 +15,8 @@ class Insights extends ViewRecord
 
     protected static ?string $navigationLabel = 'Insights';
 
+    protected static ?string $navigationIcon = 'carbon-ibm-aiops-insights';
+
     public function getTitle(): string
     {
         return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > Insights' : '< '.$this->getRecord()->kod.' > Insights';

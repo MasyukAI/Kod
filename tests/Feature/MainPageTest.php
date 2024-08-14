@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ActionType;
 use App\Models\Kod;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -21,8 +22,18 @@ it('can load the page with invalid kod', function () {
 });
 
 it('can redirect if kod is valid with active status & no passcode & type url', function () {
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL',
+        'protocol' => 'http://',
+    ]);
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL (Secure)',
+        'protocol' => 'https://',
+    ]);
     Kod::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'www.instagram.com'])
+        ->hasActions(1, ['action_type_id' => 2, 'value' => 'www.instagram.com'])
         ->create([
             'kod' => 'ig',
             'passcode' => null,
@@ -37,8 +48,18 @@ it('can redirect if kod is valid with active status & no passcode & type url', f
 });
 
 it('will display the kod is not active if it is and no passcode & type url', function () {
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL',
+        'protocol' => 'http://',
+    ]);
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL (Secure)',
+        'protocol' => 'https://',
+    ]);
     Kod::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'www.facebook.com'])
+        ->hasActions(1, ['action_type_id' => 2, 'value' => 'www.facebook.com'])
         ->create([
             'kod' => 'fb',
             'passcode' => null,
@@ -53,8 +74,18 @@ it('will display the kod is not active if it is and no passcode & type url', fun
 });
 
 it('will display the kod is not active if it is with passcode & type url', function () {
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL',
+        'protocol' => 'http://',
+    ]);
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL (Secure)',
+        'protocol' => 'https://',
+    ]);
     Kod::factory()
-        ->hasActions(1, ['type' => 'url', 'value' => 'www.maxxima.my'])
+        ->hasActions(1, ['action_type_id' => 2, 'value' => 'www.maxxima.my'])
         ->create([
             'kod' => 'maxxima',
             'passcode' => Hash::make('111222'),
@@ -69,8 +100,22 @@ it('will display the kod is not active if it is with passcode & type url', funct
 });
 
 it('will show message if code is valid & active & no passcode & type message', function () {
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL',
+        'protocol' => 'http://',
+    ]);
+    ActionType::factory()->create([
+        'key' => 'url',
+        'action' => 'Open a URL (Secure)',
+        'protocol' => 'https://',
+    ]);
+    ActionType::factory()->create([
+        'key' => 'Message',
+        'action' => 'Display a message',
+    ]);
     Kod::factory()
-        ->hasActions(1, ['type' => 'message', 'value' => 'i love you'])
+        ->hasActions(1, ['action_type_id' => 3, 'value' => 'i love you'])
         ->create([
             'kod' => 'honey',
             'is_secure' => 0,
