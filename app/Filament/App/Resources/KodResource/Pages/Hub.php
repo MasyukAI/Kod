@@ -8,7 +8,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\AttachAction;
-use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
@@ -16,7 +15,9 @@ use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 
 class Hub extends ManageRelatedRecords
@@ -37,22 +38,24 @@ class Hub extends ManageRelatedRecords
         return 'Hub';
     }
 
-    public function getTitle(): string
+    public function getTitle(): string|Htmlable
     {
-        return '< '.$this->getRecord()->kod.' > Hub @';
+        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+
+        return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <span class="mr-2 hidden sm:block align-middle"> Hub</span>
+            <x-phosphor-at-bold class="w-7 h-7" /></span>'));
     }
 
     public function table(Table $table): Table
     {
         return $table
             ->recordTitleAttribute('kod')
-            ->emptyStateDescription('Create a Sub to get started')
+            ->emptyStateIcon('untitledui-code-snippet-02')
+            ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
+                <span class="ml-1 align-middle">to get started</span></span>')))
             ->emptyStateHeading('No Sub yet')
-            ->emptyStateActions([
-                CreateAction::make()
-                    ->label('Create Sub')
-                    ->icon('heroicon-m-plus'),
-            ])
             ->columns([
                 Grid::make([
                     'default' => 1,
@@ -118,10 +121,6 @@ class Hub extends ManageRelatedRecords
                         //                            ]),
                     ]),
             ])
-            ->contentGrid([
-                '2xl' => 2,
-                '3xl' => 3,
-            ])
             ->filters([
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
@@ -134,7 +133,6 @@ class Hub extends ManageRelatedRecords
                     ->modalHeading('Attach </>')
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->preloadRecordSelect()
-                    ->multiple()
                     ->attachAnother(false)
                     ->recordSelect(function (Select $select) {
                         $hubIds = $this->record->hub()->pluck('id');

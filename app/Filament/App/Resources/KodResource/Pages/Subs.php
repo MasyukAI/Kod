@@ -65,8 +65,10 @@ class Subs extends ManageRelatedRecords
     {
         $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
 
-        return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-2">< '.$kod.' ></span><span class="hidden sm:block mr-2 align-middle"> Subs</span><x-untitledui-code-snippet-02 class="w-10 h-10" /></span>'));
-        //        return '< '.$this->getRecord()->kod.' > Subs </>';
+        return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <span class="mr-2 hidden sm:block align-middle"> Subs</span>
+            <x-untitledui-code-snippet-02 class="w-8 h-8" /></span>'));
     }
 
     public function table(Table $table): Table
