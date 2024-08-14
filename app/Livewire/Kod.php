@@ -72,7 +72,7 @@ class Kod extends Component
         }
 
         if ($this->kod) {
-            $protocol = $this->kod->action()->type->protocol;
+            $protocol = $this->kod->action()?->type->protocol;
 
             if (($protocol === 'http://' || $protocol === 'https://') && $this->kod->is_active) {
                 $this->hostName = Parser::urlToHost($this->kod->action()->url);
