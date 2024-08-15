@@ -51,6 +51,7 @@ class Hub extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
+            ->reorderable('order_column')
             ->recordTitleAttribute('kod')
             ->emptyStateIcon('untitledui-code-snippet-02')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
@@ -117,7 +118,6 @@ class Hub extends ManageRelatedRecords
                         //                                    ->label('Active Status')
                         //                                    ->sortable()
                         //                                    ->disabled(fn ($record) => $record->action_active == 0),
-                        //
                         //                            ]),
                     ]),
             ])
@@ -166,10 +166,8 @@ class Hub extends ManageRelatedRecords
                             ->whereNotIn('id', $hubIds);
                     }),
             ])
-            ->bulkActions([])
-            ->paginated([20, 50, 100])
-            ->defaultPaginationPageOption(20)
-            ->extremePaginationLinks();
+            ->defaultSort('order_column', 'asc')
+            ->bulkActions([]);
     }
 
     public function form(Form $form): Form

@@ -38,6 +38,7 @@
         "saade/blade-iconsax": "^1.2",
         "simplesoftwareio/simple-qrcode": "dev-develop",
         "spatie/browsershot": "^4.0",
+        "spatie/eloquent-sortable": "^4.4",
         "spatie/image": "^3.5",
         "stechstudio/filament-impersonate": "^3.8",
         "tapp/filament-auditing": "^3.0",
