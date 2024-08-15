@@ -147,6 +147,7 @@ class QrKod extends Component implements HasForms
                                 'dot' => __('Dot'),
                             ]),
                         Select::make('style_size')
+                            ->columnStart(1)
                             ->placeholder(null)
                             ->label('Body Style Size')
                             ->options([
@@ -162,6 +163,7 @@ class QrKod extends Component implements HasForms
                             ])
                             ->live(),
                         ColorPicker::make('color')
+                            ->columnStart(1)
                             ->label('QR Color')
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Get $get, Set $set): void {
