@@ -237,7 +237,7 @@ class Subs extends ManageRelatedRecords
                 Action::make('preset')
                     ->extraModalWindowAttributes([
                         'class' => 'subs-preset',
-                    ])
+                    ])->modalSubmitActionLabel('Add')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus')

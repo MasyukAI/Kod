@@ -73,7 +73,6 @@ class Hub extends ManageRelatedRecords
             ->headerActions([
                 AttachAction::make()
                     ->color('primary')
-                    ->multiple()
                     ->extraModalWindowAttributes([
                         'class' => 'attach-sub',
                     ])
@@ -81,7 +80,6 @@ class Hub extends ManageRelatedRecords
                     ->modalHeading('Attach </>')
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->preloadRecordSelect()
-                    ->attachAnother(false)
                     ->recordSelect(function (Select $select) {
                         $hubIds = $this->record->hub()->pluck('id');
 
