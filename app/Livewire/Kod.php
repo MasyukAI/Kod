@@ -106,9 +106,9 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->kod->action()?->type->id) {
-            1, 2 => $this->goToUrl(),
-            3 => $this->displayMessage()
+        match ($this->kod->action()?->type->key) {
+            'url' => $this->goToUrl(),
+            'modal' => $this->displayMessage()
         };
     }
 
