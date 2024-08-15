@@ -90,6 +90,13 @@ class Kod extends Model implements Auditable
         return $this->hasMany(Kod::class, 'parent_id');
     }
 
+    protected function url(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => config('app.url').'/'.($this->parent_id ? $this->primary->kod.'/' : '').$attributes['kod'],
+        );
+    }
+
     protected function link(): Attribute
     {
         return Attribute::make(

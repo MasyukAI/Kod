@@ -19,7 +19,7 @@
                 alt="KOD"
             />
             <h1 class="page-text-color page-text-font mt-16 text-center text-2xl font-extrabold">
-                < {{ $kod->name }} >
+                <a href="{{ $kod->url }}" target="_blank">< {{ $kod->kod }} ></a>
             </h1>
 
             @foreach ($subs as $sub)
