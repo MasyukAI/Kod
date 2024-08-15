@@ -67,8 +67,7 @@ class Subs extends ManageRelatedRecords
 
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
-            <span class="mr-2 hidden sm:block align-middle"> Subs</span>
-            <x-untitledui-code-snippet-02 class="w-8 h-8" /></span>'));
+            <span class="mr-2 hidden sm:block align-middle">Subs</span></span>'));
     }
 
     public function table(Table $table): Table
@@ -134,7 +133,8 @@ class Subs extends ManageRelatedRecords
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
-                            TextColumn::make('name'),
+                            TextColumn::make('name')
+                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)

@@ -6,6 +6,8 @@ use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\HtmlString;
 
 class Qr extends ViewRecord
 {
@@ -17,9 +19,13 @@ class Qr extends ViewRecord
 
     protected static ?string $navigationIcon = 'solar-qr-code-outline';
 
-    public function getTitle(): string
+    public function getTitle(): HtmlString
     {
-        return $this->getRecord()->parent_id ? '< '.$this->getRecord()->sub.' > QR' : '< '.$this->getRecord()->kod.' > QR';
+        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+
+        return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <span class="mr-2 hidden sm:block align-middle">QR</span></span>'));
     }
 
     public function infolist(Infolist $infolist): Infolist

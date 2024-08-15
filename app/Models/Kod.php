@@ -82,7 +82,9 @@ class Kod extends Model implements Auditable
 
     public function hub(): BelongsToMany
     {
-        return $this->belongsToMany(Kod::class, 'hubs', 'kod_id', 'sub_id')->withPivot('order_column');
+        return $this->belongsToMany(Kod::class, 'hubs', 'kod_id', 'sub_id', 'id', 'id')
+            ->withPivot('order_column')
+            ->using(Hub::class);
     }
 
     public function kods(): HasMany

@@ -6,8 +6,10 @@ use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ManageRelatedRecords;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
 use Filament\Tables\Actions\DetachAction;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
@@ -39,14 +41,12 @@ class Hub extends ManageRelatedRecords
 
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
-            <span class="mr-2 hidden sm:block align-middle"> Hub</span>
-            <x-phosphor-at-bold class="w-7 h-7" /></span>'));
+            <span class="mr-2 hidden sm:block align-middle">Hub</span></span>'));
     }
 
     public function table(Table $table): Table
     {
         return $table
-            ->striped()
             ->reorderable('order_column')
             ->recordTitleAttribute('kod')
             ->emptyStateHeading('')
@@ -54,21 +54,32 @@ class Hub extends ManageRelatedRecords
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->columns([
-                TextColumn::make('name'),
-                TextColumn::make('sub')
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Subs</span></span>')))
-                    ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
-                        Blade::render('
-                                            <span class="kod-style inline-flex items-center text-2xl">
+                Stack::make([
+                    TextColumn::make('name')
+                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                    TextColumn::make('sub')
+                        ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="ml-2.5 w-5 h-5" /><span class="ml-1 align-middle">Subs</span></span>')))
+                        ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
+                            Blade::render('
+                                            <span class="kod-style inline-flex items-center">
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
                                                 <span class="align-middle">{{ $state }}</span>
                                                 <x-gmdi-chevron-right-r class="w-8 h-8" />
                                             </span>', ['state' => $state]
-                        ))
-                    ),
+                            ))
+                        ),
+                ]),
+
             ])
             ->actions([
-                DetachAction::make(),
+                Action::make('Up')
+                    ->icon('heroicon-o-arrow-up')
+                    ->action(fn ($record) => $record->pivot->moveOrderUp()),
+                Action::make('Down')
+                    ->icon('heroicon-o-arrow-down')
+                    ->action(fn ($record) => $record->pivot->moveOrderDown()),
+                DetachAction::make()
+                    ->modalDescription('Are you sure you want to detach this record?'),
             ])
             ->headerActions([
                 AttachAction::make()

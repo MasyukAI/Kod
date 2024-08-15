@@ -219,3 +219,11 @@ input:-webkit-autofill:active {
     @apply placeholder:text-slate-400 !important;
 }
 
+.attach-sub .choices__item.choices__item--selectable {
+    @apply break-all !important;
+}
+
+.fi-modal-heading {
+    @apply break-all  !important;
+}
+

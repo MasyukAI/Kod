@@ -6,6 +6,7 @@ use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 
 class Edit extends EditRecord
@@ -20,6 +21,10 @@ class Edit extends EditRecord
 
     public function getTitle(): string|Htmlable
     {
-        return new HtmlString('Edit < <span class="kod-heading-style">'.($this->getRecord()->parent_id ? $this->getRecord()->primary->kod.'/' : '').$this->getRecord()->kod.'</span> >');
+        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+
+        return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <span class="mr-2 hidden sm:block align-middle">Edit</span></span>'));
     }
 }

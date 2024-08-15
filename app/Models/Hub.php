@@ -3,16 +3,41 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Support\Facades\DB;
+use Spatie\EloquentSortable\Sortable;
+use Spatie\EloquentSortable\SortableTrait;
 
-class Hub extends Pivot
+class Hub extends Pivot implements Sortable
 {
-    public function kod()
+    use SortableTrait;
+
+    public $timestamps = false;
+
+    protected $table = 'hubs';
+
+    public function save(array $options = [])
     {
-        return $this->belongsTo(Kod::class, 'kod_id');
+        if ($this->exists) {
+            return $this->updateExistingPivot();
+        } else {
+            return $this->insertNewPivot();
+        }
     }
 
-    //    public function buildSortQuery()
-    //    {
-    //        return static::query()->where('kod_id', $this->user_id);
-    //    }
+    protected function updateExistingPivot()
+    {
+        return DB::table($this->table)
+            ->where('kod_id', $this->kod_id)
+            ->where('sub_id', $this->sub_id)
+            ->update(['order_column' => $this->order_column]);
+    }
+
+    protected function insertNewPivot()
+    {
+        return DB::table($this->table)->insert([
+            'kod_id' => $this->kod_id,
+            'sub_id' => $this->sub_id,
+            'order_column' => $this->order_column,
+        ]);
+    }
 }

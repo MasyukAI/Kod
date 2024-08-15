@@ -43,7 +43,7 @@ class ActionsRelationManager extends RelationManager
         return $form
             ->schema([
                 Forms\Components\Select::make('action_type_id')
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span>')))
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
                     ->columnSpan(1)
                     ->required()
                     ->live()
