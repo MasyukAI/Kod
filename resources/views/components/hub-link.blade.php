@@ -8,7 +8,6 @@
         target="_blank"
         class="page-item-each flex-both-center py-10"
         href="{{ config('app.url') . '/' . $sub->sub }}"
-        data-id="261685"
         data-type="page_item"
     >
         <img

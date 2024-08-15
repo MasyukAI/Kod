@@ -106,14 +106,21 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->kod->action()?->type->key) {
-            'url' => $this->goToUrl(),
-            'modal' => $this->displayMessage()
+        match ($this->kod->action()?->type->protocol) {
+            'http://', 'https://' => $this->goToUrl(),
+            'facetime:' => $this->goToProtocol(),
+            'filament-message' => $this->displayMessage()
         };
     }
 
     protected function goToUrl(): void
     {
+        $this->redirect($this->kod->action()->url);
+    }
+
+    protected function goToProtocol(): void
+    {
+        //        $this->dispatch('facetime');
         $this->redirect($this->kod->action()->url);
     }
 
