@@ -13,8 +13,8 @@
     >
         <img
             class="link-each-image"
-            data-src="assets/images/instagram.png"
-            src="assets/images/instagram.png"
+            data-src="assets/images/{{ $sub->name }}.svg"
+            src="assets/images/{{ $sub->name }}.svg"
             alt="{{ $sub->name }}"
         />
         <span class="item-title text-center">{{ $sub->name }} < {{ $sub->sub }} ></span>
