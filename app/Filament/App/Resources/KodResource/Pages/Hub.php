@@ -49,6 +49,7 @@ class Hub extends ManageRelatedRecords
             ->striped()
             ->reorderable('order_column')
             ->recordTitleAttribute('kod')
+            ->emptyStateHeading('')
             ->emptyStateIcon('untitledui-code-snippet-02')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
                 <span class="ml-1 align-middle">to get started</span></span>')))

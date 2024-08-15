@@ -107,26 +107,26 @@ class QrKod extends Component implements HasForms
                         ]),
                     ])->extraAttributes(['class' => 'qr-left'])->grow(false),
                     Section::make([
-                        Select::make('size')
-                            ->options([
-                                '200' => 'Very Small',
-                                '250' => 'Small',
-                                '300' => 'Medium',
-                                '350' => 'Large',
-                                '400' => 'Very Large',
-                            ])
-                            ->placeholder(null)
-                            ->live(debounce: 500),
-                        Select::make('margin')
-                            ->label('Outer Margin')
-                            ->options([
-                                '0' => 'None',
-                                '1' => 'Small',
-                                '2' => 'Medium',
-                                '3' => 'Large',
-                            ])
-                            ->placeholder(null)
-                            ->live(debounce: 500),
+                        //                        Select::make('size')
+                        //                            ->options([
+                        //                                '200' => 'Very Small',
+                        //                                '250' => 'Small',
+                        //                                '300' => 'Medium',
+                        //                                '350' => 'Large',
+                        //                                '400' => 'Very Large',
+                        //                            ])
+                        //                            ->placeholder(null)
+                        //                            ->live(debounce: 500),
+                        //                        Select::make('margin')
+                        //                            ->label('Outer Margin')
+                        //                            ->options([
+                        //                                '0' => 'None',
+                        //                                '1' => 'Small',
+                        //                                '2' => 'Medium',
+                        //                                '3' => 'Large',
+                        //                            ])
+                        //                            ->placeholder(null)
+                        //                            ->live(debounce: 500),
                         Radio::make('eye')
                             ->label('Eye Style')
                             ->live()
@@ -349,48 +349,48 @@ class QrKod extends Component implements HasForms
                             ])
                             ->live(),
 
-                        Select::make('encoding')
-                            ->placeholder(null)
-                            ->live()
-                            ->options([
-                                'ASCII' => 'ASCII',
-                                'EUC-KR' => 'EUC-KR',
-                                'GBK' => 'GBK',
-                                'ISO-8859-1' => 'ISO-8859-1',
-                                'ISO-8859-2' => 'ISO-8859-2',
-                                'ISO-8859-3' => 'ISO-8859-3',
-                                'ISO-8859-4' => 'ISO-8859-4',
-                                'ISO-8859-5' => 'ISO-8859-5',
-                                'ISO-8859-6' => 'ISO-8859-6',
-                                'ISO-8859-7' => 'ISO-8859-7',
-                                'ISO-8859-8' => 'ISO-8859-8',
-                                'ISO-8859-9' => 'ISO-8859-9',
-                                'ISO-8859-10' => 'ISO-8859-10',
-                                'ISO-8859-11' => 'ISO-8859-11',
-                                //                                'ISO-8859-12' => 'ISO-8859-12',
-                                'ISO-8859-13' => 'ISO-8859-13',
-                                'ISO-8859-14' => 'ISO-8859-14',
-                                'ISO-8859-15' => 'ISO-8859-15',
-                                'ISO-8859-16' => 'ISO-8859-16',
-                                'SHIFT-JIS' => 'SHIFT-JIS',
-                                'UTF-16BE' => 'UTF-16BE',
-                                'UTF-8' => 'UTF-8',
-                                'WINDOWS-1250' => 'WINDOWS-1250',
-                                'WINDOWS-1251' => 'WINDOWS-1251',
-                                'WINDOWS-1252' => 'WINDOWS-1252',
-                                'WINDOWS-1256' => 'WINDOWS-1256',
-                            ]),
+                        //                        Select::make('encoding')
+                        //                            ->placeholder(null)
+                        //                            ->live()
+                        //                            ->options([
+                        //                                'ASCII' => 'ASCII',
+                        //                                'EUC-KR' => 'EUC-KR',
+                        //                                'GBK' => 'GBK',
+                        //                                'ISO-8859-1' => 'ISO-8859-1',
+                        //                                'ISO-8859-2' => 'ISO-8859-2',
+                        //                                'ISO-8859-3' => 'ISO-8859-3',
+                        //                                'ISO-8859-4' => 'ISO-8859-4',
+                        //                                'ISO-8859-5' => 'ISO-8859-5',
+                        //                                'ISO-8859-6' => 'ISO-8859-6',
+                        //                                'ISO-8859-7' => 'ISO-8859-7',
+                        //                                'ISO-8859-8' => 'ISO-8859-8',
+                        //                                'ISO-8859-9' => 'ISO-8859-9',
+                        //                                'ISO-8859-10' => 'ISO-8859-10',
+                        //                                'ISO-8859-11' => 'ISO-8859-11',
+                        //                                //                                'ISO-8859-12' => 'ISO-8859-12',
+                        //                                'ISO-8859-13' => 'ISO-8859-13',
+                        //                                'ISO-8859-14' => 'ISO-8859-14',
+                        //                                'ISO-8859-15' => 'ISO-8859-15',
+                        //                                'ISO-8859-16' => 'ISO-8859-16',
+                        //                                'SHIFT-JIS' => 'SHIFT-JIS',
+                        //                                'UTF-16BE' => 'UTF-16BE',
+                        //                                'UTF-8' => 'UTF-8',
+                        //                                'WINDOWS-1250' => 'WINDOWS-1250',
+                        //                                'WINDOWS-1251' => 'WINDOWS-1251',
+                        //                                'WINDOWS-1252' => 'WINDOWS-1252',
+                        //                                'WINDOWS-1256' => 'WINDOWS-1256',
+                        //                            ]),
 
-                        Select::make('error_correction')
-                            ->placeholder(null)
-                            ->label('Correction')
-                            ->live()
-                            ->options([
-                                'L' => '7%',
-                                'M' => '15%',
-                                'Q' => '25%',
-                                'H' => '30%',
-                            ]),
+                        //                        Select::make('error_correction')
+                        //                            ->placeholder(null)
+                        //                            ->label('Correction')
+                        //                            ->live()
+                        //                            ->options([
+                        //                                'L' => '7%',
+                        //                                'M' => '15%',
+                        //                                'Q' => '25%',
+                        //                                'H' => '30%',
+                        //                            ]),
                     ])->extraAttributes(['class' => 'qr-right']),
 
                 ])->from('lg')->columnSpanFull(),
@@ -400,7 +400,9 @@ class QrKod extends Component implements HasForms
 
     public function qr()
     {
-        $gen = (new Generator)->format('png')->size($this->data['size'] ? $this->data['size'] : 300);
+        //        $gen = (new Generator)->format('png')->size($this->data['size'] ? $this->data['size'] : 300);
+
+        $gen = (new Generator)->format('png')->size(300);
 
         if ($this->data['color']) {
             $rgb = $this->hexToRgb($this->data['color']);
@@ -474,13 +476,15 @@ class QrKod extends Component implements HasForms
                 : 1
         );
 
-        if ($this->data['error_correction']) {
-            $gen->errorCorrection($this->data['error_correction']);
-        }
+        //        if ($this->data['error_correction']) {
+        //            $gen->errorCorrection($this->data['error_correction']);
+        //        }
 
-        if ($this->data['encoding']) {
-            $gen->encoding($this->data['encoding']);
-        }
+        $gen->errorCorrection('H');
+
+        //        if ($this->data['encoding']) {
+        //            $gen->encoding($this->data['encoding']);
+        //        }
 
         if ($this->data['merge']) {
             $gen->merge($this->data['merge'], $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
