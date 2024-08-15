@@ -3,6 +3,7 @@
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
 use App\Models\Action;
+use App\Models\ActionType;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
 
 class ActionsRelationManager extends RelationManager
@@ -45,7 +47,7 @@ class ActionsRelationManager extends RelationManager
                     ->columnSpan(1)
                     ->required()
                     ->live()
-                    ->relationship('type', 'action')
+                    ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
                     ->hiddenOn('edit'),
                 Forms\Components\RichEditor::make('value')
                     ->label('Message')
@@ -57,8 +59,21 @@ class ActionsRelationManager extends RelationManager
                     ->label('URL')
                     ->columnSpanFull()
                     ->required()
-                    ->prefix(fn (Get $get) => $get('action_type_id') == 1 ? 'http://' : 'https://', isInline: true)
-                    ->visible(fn (Get $get) => $get('action_type_id') == 1 || $get('action_type_id') == 2),
+                    ->prefix(fn (Get $get) => ActionType::find($get('action_type_id'))->protocol, isInline: true)
+                    ->visible(function (Get $get) {
+                        $protocol = ActionType::find($get('action_type_id'))?->protocol;
+
+                        return Str::startsWith($protocol, 'http');
+                    }),
+                Forms\Components\TextInput::make('value')
+                    ->label('Email OR Phone')
+                    ->columnSpanFull()
+                    ->required()
+                    ->visible(function (Get $get) {
+                        $protocol = ActionType::find($get('action_type_id'))?->protocol;
+
+                        return Str::startsWith($protocol, 'facetime');
+                    }),
                 Forms\Components\TextInput::make('name')
                     ->columnSpan(1)
                     ->columnStart(1)
