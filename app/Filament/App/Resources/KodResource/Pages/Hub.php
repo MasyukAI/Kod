@@ -56,7 +56,7 @@ class Hub extends ManageRelatedRecords
             ->columns([
                 TextColumn::make('name'),
                 TextColumn::make('sub')
-                    ->label('Subs')
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Subs</span></span>')))
                     ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
                         Blade::render('
                                             <span class="kod-style inline-flex items-center text-2xl">
@@ -73,6 +73,10 @@ class Hub extends ManageRelatedRecords
             ->headerActions([
                 AttachAction::make()
                     ->color('primary')
+                    ->multiple()
+                    ->extraModalWindowAttributes([
+                        'class' => 'attach-sub',
+                    ])
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->recordSelectSearchColumns(['kod', 'name'])
@@ -110,11 +114,7 @@ class Hub extends ManageRelatedRecords
                             ->whereNotIn('id', $hubIds);
                     }),
             ])
-            ->bulkActions([
-                //                Tables\Actions\BulkActionGroup::make([
-                //                    Tables\Actions\DeleteBulkAction::make(),
-                //                ]),
-            ])
+            ->defaultSort('order_column', 'asc')
             ->paginated(false);
     }
 }
