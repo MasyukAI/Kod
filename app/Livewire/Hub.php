@@ -20,7 +20,11 @@ class Hub extends Component
         $this->kod = Kod::withoutGlobalScopes(['user'])
             ->where('kod', $inputKod)->first();
 
-        $this->subs = $this->kod->hub()->with('actions')->get();
+        $this->subs = $this->kod->hub()
+            ->with('actions')
+            ->whereIsActive(true)
+            ->orderBy('order_column', 'asc') // Replace 'column_name' with your actual column name
+            ->get();
 
         //        dd($this->sub);
     }

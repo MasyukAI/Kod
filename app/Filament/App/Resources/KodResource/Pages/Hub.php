@@ -46,6 +46,7 @@ class Hub extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
+            ->striped()
             ->reorderable('order_column')
             ->recordTitleAttribute('kod')
             ->emptyStateIcon('untitledui-code-snippet-02')
@@ -53,7 +54,18 @@ class Hub extends ManageRelatedRecords
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->emptyStateHeading('No Sub yet')
             ->columns([
-                TextColumn::make('kod'),
+                TextColumn::make('name'),
+                TextColumn::make('sub')
+                    ->label('Subs')
+                    ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
+                        Blade::render('
+                                            <span class="kod-style inline-flex items-center text-2xl">
+                                                <x-gmdi-chevron-left-r class="w-8 h-8" />
+                                                <span class="align-middle">{{ $state }}</span>
+                                                <x-gmdi-chevron-right-r class="w-8 h-8" />
+                                            </span>', ['state' => $state]
+                        ))
+                    ),
             ])
             ->actions([
                 DetachAction::make(),
@@ -103,8 +115,6 @@ class Hub extends ManageRelatedRecords
                 //                    Tables\Actions\DeleteBulkAction::make(),
                 //                ]),
             ])
-            ->paginated([20, 50, 100])
-            ->defaultPaginationPageOption(20)
-            ->extremePaginationLinks();
+            ->paginated(false);
     }
 }
