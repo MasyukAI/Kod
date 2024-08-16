@@ -116,6 +116,8 @@
             Go to {{ $hostName }}
         @elseif ($kod?->action()?->type->protocol === 'filament-message')
             Display a message
+        @else
+            {{ $kod?->action()?->type->action }}
         @endif
     </div>
 
