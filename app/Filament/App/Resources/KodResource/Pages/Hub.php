@@ -47,7 +47,7 @@ class Hub extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
-            ->reorderable('order_column')
+            ->reorderable('sort')
             ->recordTitleAttribute('kod')
             ->emptyStateHeading('')
             ->emptyStateIcon('untitledui-code-snippet-02')
@@ -73,10 +73,14 @@ class Hub extends ManageRelatedRecords
             ])
             ->actions([
                 Action::make('Up')
-                    ->icon('heroicon-o-arrow-up')
+                    ->hidden(fn ($record) => $record->pivot->isFirstInOrder())
+                    ->hiddenLabel()
+                    ->icon('bxs-up-arrow')
                     ->action(fn ($record) => $record->pivot->moveOrderUp()),
                 Action::make('Down')
-                    ->icon('heroicon-o-arrow-down')
+                    ->hidden(fn ($record) => $record->pivot->isLastInOrder())
+                    ->hiddenLabel()
+                    ->icon('bxs-down-arrow')
                     ->action(fn ($record) => $record->pivot->moveOrderDown()),
                 DetachAction::make()
                     ->modalDescription('Are you sure you want to detach this record?'),
@@ -87,17 +91,18 @@ class Hub extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'attach-sub',
                     ])
+                    ->attachAnother(false)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->preloadRecordSelect()
                     ->recordSelect(function (Select $select) {
-                        $hubIds = $this->record->hub()->pluck('id');
+                        $hubIds = $this->record->hub()->pluck('sub_id');
 
                         return $select->placeholder(fn () => new HtmlString('Select </>'))
                             ->searchable()
                             ->getSearchResultsUsing(function (string $search) {
-                                $hubIds = $this->record->hub()->pluck('id');
+                                $hubIds = $this->record->hub()->pluck('sub_id');
                                 $kods = Kod::where('parent_id', $this->record->id)
                                     ->where('is_active', true)
                                     ->when(! empty($search), function ($query) use ($search) {
@@ -117,13 +122,13 @@ class Hub extends ManageRelatedRecords
                             );
                     })
                     ->recordSelectOptionsQuery(function (Builder $query) {
-                        $hubIds = $this->record->hub()->pluck('id');
+                        $hubIds = $this->record->hub()->pluck('sub_id');
                         $query->where('parent_id', $this->record->id)
                             ->where('is_active', true)
                             ->whereNotIn('id', $hubIds);
                     }),
             ])
-            ->defaultSort('order_column', 'asc')
+            ->defaultSort('sort', 'asc')
             ->paginated(false);
     }
 }
