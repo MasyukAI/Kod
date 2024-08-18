@@ -12,11 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('hubs', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('kod_id')->constrained('kods');
             $table->foreignId('sub_id')->constrained('kods');
             $table->unsignedSmallInteger('sort')->nullable();
-
-            $table->primary(['kod_id', 'sub_id']);
         });
     }
 
