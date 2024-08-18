@@ -4,7 +4,7 @@ return [
     /*
      * Which column will be used as the order column.
      */
-    'order_column_name' => 'order_column',
+    'order_column_name' => 'sort',
 
     /*
      * Define if the models should sort when creating.
@@ -16,5 +16,5 @@ return [
      * Define if the timestamps should be ignored when sorting.
      * When true, updated_at will not be updated when using setNewOrder
      */
-    'ignore_timestamps' => false,
+    'ignore_timestamps' => true,
 ];
