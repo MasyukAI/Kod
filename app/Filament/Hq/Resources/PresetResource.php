@@ -8,6 +8,7 @@ use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 
 class PresetResource extends Resource
@@ -42,6 +43,12 @@ class PresetResource extends Resource
                 Tables\Columns\TextColumn::make('actionType.id')
                     ->numeric()
                     ->sortable(),
+                ImageColumn::make('Image')
+                    ->defaultImageUrl(function ($record) {
+                        $name = strtolower($record->name);
+
+                        return config('app.url').'/assets/images/'.$name.'.svg';
+                    }),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('sub')
