@@ -120,8 +120,7 @@ class Kod extends Component
 
     protected function goToProtocol(): void
     {
-        //        $this->dispatch('facetime');
-        $this->redirect($this->kod->action()->url);
+        //        $this->redirect($this->kod->action()->url);
     }
 
     protected function displayMessage(): void
@@ -227,5 +226,16 @@ class Kod extends Component
         if ($this->kod?->action()?->type->protocol === 'filament-message' && $this->kod?->is_active && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
+    }
+
+    public function render()
+    {
+        $layout = $this->kod?->action()?->type?->protocol == 'facetime:' ? 'components.layouts.ft' : 'components.layouts.app';
+
+        // Provide a fallback layout in case of null
+        $layout = $layout ?? 'components.layouts.app';
+
+        return view('livewire.kod')
+            ->layout($layout);
     }
 }
