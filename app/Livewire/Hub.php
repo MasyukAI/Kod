@@ -27,7 +27,7 @@ class Hub extends Component
         $this->subs = $this->kod->hub()
             ->with('actions')
             ->whereIsActive(true)
-            ->orderBy('order_column', 'asc') // Replace 'column_name' with your actual column name
+            ->orderBy('sort', 'asc') // Replace 'column_name' with your actual column name
             ->get();
     }
 }
