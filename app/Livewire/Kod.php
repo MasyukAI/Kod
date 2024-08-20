@@ -120,7 +120,7 @@ class Kod extends Component
 
     protected function goToProtocol(): void
     {
-        //        $this->redirect($this->kod->action()->url);
+        $this->redirect($this->kod->action()->url);
     }
 
     protected function displayMessage(): void
