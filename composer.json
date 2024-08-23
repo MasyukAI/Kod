@@ -27,7 +27,7 @@
         "filament/filament": "^3.2",
         "filament/spatie-laravel-google-fonts-plugin": "^3.2",
         "itsgoingd/clockwork": "^5.2",
-        "laravel/framework": "^11.0",
+        "laravel/framework": "^11.9",
         "laravel/octane": "^2.3",
         "laravel/tinker": "^2.9",
         "mallardduck/blade-boxicons": "^2.4",
@@ -56,8 +56,7 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
         "pestphp/pest": "^2.34",
-        "pestphp/pest-plugin-laravel": "^2.3",
-        "spatie/laravel-ignition": "^2.4"
+        "pestphp/pest-plugin-laravel": "^2.3"
     },
     "repositories": [
         {
