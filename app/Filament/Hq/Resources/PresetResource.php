@@ -45,7 +45,7 @@ class PresetResource extends Resource
                     ->sortable(),
                 ImageColumn::make('Image')
                     ->defaultImageUrl(function ($record) {
-                        $name = strtolower($record->name);
+                        $name = strtolower(str_replace(' ', '', $record->name));
 
                         return config('app.url').'/assets/images/'.$name.'.svg';
                     }),
