@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
+use PostHog\PostHog;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,6 +24,13 @@ class AppServiceProvider extends ServiceProvider
         Relation::morphMap([
             'kod' => 'App\Models\Kod',
         ]);
+
+        PostHog::init(
+            'phc_ezgklWdscnBRgTzwZexqwR2i3nGCR7mMQZglJ5VCBwR',
+            [
+                'host' => 'https://us.i.posthog.com',
+            ]
+        );
     }
 
     /**

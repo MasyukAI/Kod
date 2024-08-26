@@ -37,6 +37,7 @@
         "owen-it/laravel-auditing": "^13.6",
         "owenvoke/blade-fontawesome": "^2.6",
         "postare/blade-mdi": "^1.0",
+        "posthog/posthog-php": "^3.3",
         "saade/blade-iconsax": "^1.2",
         "simplesoftwareio/simple-qrcode": "dev-develop",
         "spatie/browsershot": "^4.0",
