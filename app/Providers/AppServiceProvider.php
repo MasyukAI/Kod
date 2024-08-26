@@ -68,7 +68,7 @@ class AppServiceProvider extends ServiceProvider
                 g.async = true; g.src = u + \'matomo.js\'; s.parentNode.insertBefore(g, s);
               })();
             </script>
-            <noscript><p><img referrerpolicy="no-referrer-when-downgrade" src="//{{ config(\'tracking.atom_url\') }}/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+            <noscript><p><img referrerpolicy="no-referrer-when-downgrade" src="{{ config(\'tracking.atom_url\') }}/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
         ');
             }
         );
