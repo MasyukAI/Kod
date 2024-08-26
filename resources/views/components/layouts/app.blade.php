@@ -17,8 +17,12 @@
             src="{{ config('tracking.imam_url') }}"
             data-website-id="41909376-53e1-4b75-94b4-883420b48968"
         ></script>
+        <!-- Matomo -->
         <script>
             var _paq = (window._paq = window._paq || []);
+            _paq.push(['setDocumentTitle', document.domain + '/' + document.title]);
+            _paq.push(['setCookieDomain', '*.kod.to']);
+            _paq.push(['setDomains', ['*.kod.to']]);
             _paq.push(['trackPageView']);
             _paq.push(['enableLinkTracking']);
             (function () {
@@ -33,6 +37,16 @@
                 s.parentNode.insertBefore(g, s);
             })();
         </script>
+        <noscript>
+            <p>
+                <img
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="{{ config('tracking.atom_url') }}/matomo.php?idsite=1&amp;rec=1"
+                    style="border: 0"
+                    alt=""
+                />
+            </p>
+        </noscript>
     </head>
     <body
         class="[#202124] grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
