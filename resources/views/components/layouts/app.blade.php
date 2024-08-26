@@ -12,6 +12,27 @@
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
         <title>Kod <></title>
         @vite('resources/js/app.js')
+        <script
+            defer
+            src="{{ config('tracking.imam_url') }}"
+            data-website-id="41909376-53e1-4b75-94b4-883420b48968"
+        ></script>
+        <script>
+            var _paq = (window._paq = window._paq || []);
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function () {
+                var u = '{{ config('tracking.atom_url') }}/';
+                _paq.push(['setTrackerUrl', u + 'matomo.php']);
+                _paq.push(['setSiteId', '1']);
+                var d = document,
+                    g = d.createElement('script'),
+                    s = d.getElementsByTagName('script')[0];
+                g.async = true;
+                g.src = u + 'matomo.js';
+                s.parentNode.insertBefore(g, s);
+            })();
+        </script>
     </head>
     <body
         class="[#202124] grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
