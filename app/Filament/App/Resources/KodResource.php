@@ -352,7 +352,7 @@ class KodResource extends Resource
     {
         return [
             'index' => ListKods::route('/'),
-            'overview' => Overview::route('/{record}'),
+            'overview' => Overview::route('/{record}/overview'),
             'actions' => Actions::route('/{record}/actions'),
             'analytics' => Analytics::route('/{record}/analytics'),
             'insights' => Insights::route('/{record}/insights'),

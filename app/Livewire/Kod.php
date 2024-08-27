@@ -72,6 +72,9 @@ class Kod extends Component
         }
 
         if ($this->kod) {
+            // Run tracker
+            $this->dispatch('umamiTracker', $this->kod->kod);
+
             $protocol = $this->kod->action()?->type->protocol;
 
             if (($protocol === 'http://' || $protocol === 'https://') && $this->kod->is_active) {

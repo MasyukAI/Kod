@@ -40,6 +40,10 @@ Alpine.data('kodData', () => ({
         Livewire.on('facetime', (url) => {
             window.location.href = url;
         });
+        Livewire.on('umamiTracker', (kod) => {
+            umami.track('correct-kod', { name: kod, id: 123 });
+            _paq.push(['trackEvent', 'Code Usage', 'Action Triggered', 'Code: ' + kod]);
+        });
     },
 
     inputPassword: '',
