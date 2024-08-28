@@ -374,9 +374,10 @@ class KodResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->extraAttributes(['class' => 'kods-create'])
+            ->extraAttributes(['class' => 'kods-create', 'x-data' => '{ kod: "" }'])
             ->schema([
                 TextInput::make('kod')
+                    ->extraAlpineAttributes(['x-model' => 'kod', '@input' => 'kod = kod.replace(/[^A-Za-z0-9~._-]/g, "")'])
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
                     ->rules([
                         fn (): Closure => function (string $attribute, $value, Closure $fail) {
@@ -388,7 +389,8 @@ class KodResource extends Resource
                     ->autofocus()
                     ->required()
                     ->postfix('kod', isInline: true)
-                    ->live(debounce: 500)
+//                    ->live(debounce: 500)
+                    ->maxLength(30)
                     ->columnSpan(1)
                     ->columnSpanFull(fn ($operation) => $operation === 'create')
                     ->visibleOn('create'),
@@ -402,7 +404,7 @@ class KodResource extends Resource
                         Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-xl">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle">{{ $content }}</span>
+                                                <span x-text="kod" class="align-middle"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br /><span class="kod-value-style">'.config('filament.domain').'/'.$get('kod').'kod</span>',
                             [
