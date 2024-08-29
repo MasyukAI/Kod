@@ -421,10 +421,7 @@ class KodResource extends Resource
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                 <span x-text="kodPreview" class="align-middle"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>',
-                            [
-                                'content' => $get('kod').'kod',
-                            ]
+                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
                         )
                     )),
                 TextInput::make('name')

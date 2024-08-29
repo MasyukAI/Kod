@@ -6,6 +6,7 @@ use App\Enums\KodType;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Models\Preset;
+use App\Rules\CreateSub;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
@@ -38,7 +39,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Unique;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class Subs extends ManageRelatedRecords
@@ -320,26 +320,36 @@ class Subs extends ManageRelatedRecords
     {
         return $form->schema([
             \Filament\Forms\Components\Grid::make()
+                ->extraAttributes(['class' => 'kods-create', 'x-data' => 'createSub'])
                 ->columns(2)
                 ->schema([
                     TextInput::make('kod')
+                        ->extraAlpineAttributes([
+                            'x-model' => 'kod',
+                            '@input' => 'sanitizeKod',
+                        ])
                         ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
                         ->columnSpanFull()
-                        ->unique(modifyRuleUsing: function (Unique $rule) {
-                            return $rule->where('parent_id', $this->getRecord()->id);
-                        })
+                        ->rules(fn () => [new CreateSub($this->getRecord()->id)])
                         ->autofocus()
                         ->required()
+                        ->maxLength(33)
+                        ->hint('A-Za-z0-9~_-.')
                         ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
-                        ->live(debounce: 500)
                         ->visibleOn('create'),
-                    Placeholder::make('previewkod')
+                    Placeholder::make('previewKod')
                         ->label('Preview')
                         ->columnSpanFull()
                         ->visible(fn ($operation) => $operation === 'create')
-                        ->content(function (Get $get) {
-                            return new HtmlString('<span class="kod-value-style">< '.$this->getRecord()->kod.'/'.$get('kod').' ><br />kod.my/'.$this->getRecord()->kod.'/'.$get('kod').'</span>');
-                        }),
+                        ->content(fn (Get $get): HtmlString => new HtmlString(
+                            Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-xl">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle">'.$this->getRecord()->kod.'/</span><span x-text="kod" class="align-middle"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/'.$this->getRecord()->kod.'/<span x-text="kod"></span></span>'
+                            )
+                        )),
                     TextInput::make('name')
                         ->label('Name')
                         ->required()

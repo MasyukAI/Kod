@@ -18,15 +18,15 @@ class CreateKod implements ValidationRule
         $kod = ($this->affix === 'postfix') ? $value.'kod' : 'kod'.$value;
 
         if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
-            $fail('The Kod has already been taken.');
+            $fail('This Kod has already been taken.');
         }
 
-        if (strlen($value) < 5 || strlen($value) > 33) {
+        if (strlen($value) < 5 || strlen($value) > 30) {
             $fail('The Kod must be between 5 and 30 characters.');
         }
 
         if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', $value)) {
-            $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and ., and must be between 5 and 33 characters.');
+            $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and .');
         }
     }
 }
