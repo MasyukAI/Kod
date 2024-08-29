@@ -11,7 +11,7 @@ class TestController extends Controller
     {
 
         //Try query the geolocation information of 8.8.8.8 IP address
-        $records = IP2LocationLaravel::get('113.211.210.81', 'bin');
+        $records = IP2LocationLaravel::get('175.137.153.97', 'bin');
 
         echo 'IP Number             : '.$records['ipNumber'].'<br>';
         echo 'IP Version            : '.$records['ipVersion'].'<br>';

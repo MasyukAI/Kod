@@ -28,7 +28,8 @@
                 s.parentNode.insertBefore(g, s);
             })();
         </script>
-        @vite('resources/js/app.js')
+        @livewireStyles
+        @vite('resources/js/kod.js')
     </head>
     <body
         class="[#202124] grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"

@@ -17,11 +17,12 @@ use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManag
 use App\Livewire\App\ActionsKod;
 use App\Livewire\App\QrKod as QrKodComponent;
 use App\Models\Kod;
+use App\Rules\CreateKod;
 use App\Tables\Columns\ToggleSizeable;
-use Closure;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -217,7 +218,9 @@ class KodResource extends Resource
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['user_id'] = auth()->id();
 
-                        $data['kod'] = $data['kod'].'kod';
+                        $data['kod'] = $data['affix'] === 'postfix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
+
+                        unset($data['affix']);
 
                         return $data;
                     }),
@@ -374,39 +377,51 @@ class KodResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->extraAttributes(['class' => 'kods-create', 'x-data' => '{ kod: "" }'])
+            ->extraAttributes(['class' => 'kods-create', 'x-data' => 'createKod'])
             ->schema([
                 TextInput::make('kod')
-                    ->extraAlpineAttributes(['x-model' => 'kod', '@input' => 'kod = kod.replace(/[^A-Za-z0-9~._-]/g, "")'])
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
-                    ->rules([
-                        fn (): Closure => function (string $attribute, $value, Closure $fail) {
-                            if (Kod::withoutGlobalScopes(['user'])->where('kod', $value.'kod')->where('parent_id')->exists()) {
-                                $fail('The kod has already been taken.');
-                            }
-                        },
+                    ->extraAlpineAttributes([
+                        'x-model' => 'kod',
+                        '@input' => 'sanitizeKod',
                     ])
+                    ->hint('A-Za-z0-9~_-.')
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
+                    ->rules(fn (Get $get) => new CreateKod($get('affix')))
                     ->autofocus()
                     ->required()
-                    ->postfix('kod', isInline: true)
-//                    ->live(debounce: 500)
+                    ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
+                    ->postfix(fn (Get $get) => $get('affix') == 'postfix' ? 'kod' : '', isInline: true)
                     ->maxLength(30)
                     ->columnSpan(1)
                     ->columnSpanFull(fn ($operation) => $operation === 'create')
+                    ->visibleOn('create'),
+                Radio::make('affix')
+                    ->extraInputAttributes(['x-model' => 'affix', '@change' => 'refreshKodPreview'])
+                    ->label('Affix (kod)')
+                    ->inlineLabel()
+                    ->inline()
+                    ->options([
+                        'prefix' => 'Prefix',
+                        'postfix' => 'Postfix',
+                    ])
+                    ->live()
+                    ->required()
+                    ->default('prefix')
+                    ->columnSpan(2)
                     ->visibleOn('create'),
                 Placeholder::make('previewkod')
                     ->columnSpanFull()
                     ->label('Preview')
                     ->columns(1)
                     ->columnStart(1)
-                    ->visible(fn ($operation) => $operation === 'create')
+                    ->visibleOn('create')
                     ->content(fn (Get $get): HtmlString => new HtmlString(
                         Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-xl">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span x-text="kod" class="align-middle"></span>
+                                                <span x-text="kodPreview" class="align-middle"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/'.$get('kod').'kod</span>',
+                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>',
                             [
                                 'content' => $get('kod').'kod',
                             ]

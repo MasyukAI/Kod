@@ -11,7 +11,7 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
         <title>Kod <></title>
-        @vite('resources/js/app.js')
+        @vite('resources/js/kod.js')
     </head>
     <body>
         <script>
