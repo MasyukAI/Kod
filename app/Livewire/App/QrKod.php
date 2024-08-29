@@ -60,7 +60,7 @@ class QrKod extends Component implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->content(function () {
-                                return new HtmlString('<img loading="lazy" src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
+                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
                         Select::make('qr_template')
                             ->label('Template')
