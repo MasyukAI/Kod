@@ -20,6 +20,7 @@ use App\Models\Kod;
 use App\Rules\CreateKod;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
+use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -209,6 +210,7 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
+                    ->modalSubmitAction(fn (StaticAction $action) => $action->color(fn () => self::$kodAvailability ? 'success' : 'gray'))
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
@@ -391,6 +393,7 @@ class KodResource extends Resource
                     ])
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
+                        ->color(fn (Get $get) => $get('kod') == '' ? 'secondary' : 'primary')
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $state): void {
                             if (strlen($state) < 5 || strlen($state) > 30) {
