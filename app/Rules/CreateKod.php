@@ -15,7 +15,7 @@ class CreateKod implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $kod = ($this->affix === 'postfix') ? $value.'kod' : 'kod'.$value;
+        $kod = ($this->affix === 'suffix') ? $value.'kod' : 'kod'.$value;
 
         if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
             $fail('This Kod has already been taken.');

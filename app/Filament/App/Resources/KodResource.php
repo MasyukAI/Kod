@@ -81,6 +81,7 @@ class KodResource extends Resource
             ->emptyStateHeading('')
             ->emptyStateActions([
                 CreateAction::make()
+                    ->modalSubmitAction(fn () => self::$kodAvailability === null ? false : (self::$kodAvailability ? null : false))
                     ->createAnother(false)
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->extraModalWindowAttributes([
@@ -95,6 +96,7 @@ class KodResource extends Resource
                         $data['kod'] = $data['affix'] === 'postfix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         unset($data['affix']);
+                        unset($data['availability']);
 
                         return $data;
                     })
@@ -211,15 +213,6 @@ class KodResource extends Resource
             ->headerActions([
                 CreateAction::make()
                     ->modalSubmitAction(fn () => self::$kodAvailability === null ? false : (self::$kodAvailability ? null : false))
-//                    ->extraModalFooterActions([
-//                        Action::make('close')
-//                            ->close(),
-//                        Action::make('save')
-//                            ->requiresConfirmation()
-//                            ->action(function (array $data) {
-//                                dd($data);
-//                            }),
-//                    ])
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
@@ -236,6 +229,7 @@ class KodResource extends Resource
                         $data['kod'] = $data['affix'] === 'postfix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         unset($data['affix']);
+                        unset($data['availability']);
 
                         return $data;
                     }),
@@ -398,6 +392,7 @@ class KodResource extends Resource
                     ->extraAlpineAttributes([
                         'x-model' => 'kod',
                         '@input' => 'sanitizeKod',
+                        ':class' => 'affix === "suffix" ? "text-right" : ""',
                     ])
 //                    ->hint('A-Za-z0-9~_-.')
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
