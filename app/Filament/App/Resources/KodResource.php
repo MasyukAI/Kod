@@ -21,7 +21,6 @@ use App\Rules\CreateKod;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
-use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
@@ -81,7 +80,6 @@ class KodResource extends Resource
             ->emptyStateHeading('')
             ->emptyStateActions([
                 CreateAction::make()
-                    ->modalSubmitAction(fn () => self::$kodAvailability == null ? false : (self::$kodAvailability ? null : false))
                     ->createAnother(false)
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->extraModalWindowAttributes([
@@ -96,7 +94,6 @@ class KodResource extends Resource
                         $data['kod'] = $data['affix'] === 'postfix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         unset($data['affix']);
-                        unset($data['availability']);
 
                         return $data;
                     })
@@ -212,7 +209,6 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->modalSubmitAction(fn () => self::$kodAvailability == null ? false : (self::$kodAvailability ? null : false))
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
@@ -229,7 +225,6 @@ class KodResource extends Resource
                         $data['kod'] = $data['affix'] === 'postfix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         unset($data['affix']);
-                        unset($data['availability']);
 
                         return $data;
                     }),
@@ -394,11 +389,15 @@ class KodResource extends Resource
                         '@input' => 'sanitizeKod',
                         ':class' => 'affix === "suffix" && "text-right"',
                     ])
-//                    ->hint('A-Za-z0-9~_-.')
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
                         ->icon('tabler-checkup-list')
-                        ->action(function (Get $get, $state) {
+                        ->action(function (Get $get, $state): void {
+                            if (strlen($state) < 5 || strlen($state) > 30) {
+                                self::$kodAvailability = false;
+
+                                return;
+                            }
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
                             if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
                                 self::$kodAvailability = false;
@@ -406,19 +405,12 @@ class KodResource extends Resource
                                 self::$kodAvailability = true;
                             }
                         })
-                        ->visible(fn (Get $get) => filled($get('kod')))
                     )
-                    ->afterStateUpdated(function (Get $get) {
-                        if ($get('kod') == '') {
-                            self::$kodAvailability = null;
-                        }
-                    })
-                    ->live()
+                    ->live(debounce: 500)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
                     ->rules(fn (Get $get) => new CreateKod($get('affix')))
                     ->autofocus()
                     ->required()
-                    ->live()
                     ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
                     ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
                     ->suffixIcon(fn () => self::$kodAvailability === true
@@ -428,10 +420,9 @@ class KodResource extends Resource
                     )
                     ->suffixIconColor(fn () => self::$kodAvailability ? 'success' : 'danger')
                     ->maxLength(30)
-                    ->columnSpan(1)
-                    ->columnSpanFull(fn ($operation) => $operation === 'create')
+                    ->minLength(5)
+                    ->columnSpan(2)
                     ->visibleOn('create'),
-                Hidden::make('availability'),
                 Radio::make('affix')
                     ->extraInputAttributes(['x-model' => 'affix', '@change' => 'refreshKodPreview'])
                     ->label('Affix (kod)')
@@ -463,6 +454,7 @@ class KodResource extends Resource
                     )),
                 TextInput::make('name')
                     ->label('Name')
+                    ->maxLength(255)
                     ->required()
                     ->columnSpan(fn ($operation) => $operation === 'create' ? 2 : 1),
                 RichEditor::make('desc')

@@ -14,8 +14,6 @@ document.addEventListener('alpine:init', () => {
         refreshKodPreview() {
             this.kodPreview = this.affix === 'prefix' ? 'kod' + this.kod : this.kod + 'kod';
         },
-
-        isProcessing: true,
     }));
     Alpine.data('createSub', () => ({
         kod: '',
