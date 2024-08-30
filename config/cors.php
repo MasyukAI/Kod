@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['https://kod.to', 'https://*.kod.to'],
+    'allowed_origins' => ['https://kod.to', 'https://app.kod.to', 'https://*.kod.to'],
 
     'allowed_origins_patterns' => [],
 
