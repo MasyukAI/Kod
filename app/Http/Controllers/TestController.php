@@ -23,8 +23,5 @@ class TestController extends Controller
         echo 'Longitude             : '.$records['longitude'].'<br>';
         echo 'Time Zone             : '.$records['timeZone'].'<br>';
         echo 'ZIP Code              : '.$records['zipCode'].'<br>';
-
-        var_dump(openssl_get_cert_locations());
-
     }
 }
