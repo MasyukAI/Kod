@@ -81,7 +81,7 @@ class KodResource extends Resource
             ->emptyStateHeading('')
             ->emptyStateActions([
                 CreateAction::make()
-                    ->modalSubmitAction(fn () => self::$kodAvailability === null ? false : (self::$kodAvailability ? null : false))
+                    ->modalSubmitAction(fn () => self::$kodAvailability == null ? false : (self::$kodAvailability ? null : false))
                     ->createAnother(false)
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->extraModalWindowAttributes([
@@ -212,7 +212,7 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->modalSubmitAction(fn () => self::$kodAvailability === null ? false : (self::$kodAvailability ? null : false))
+                    ->modalSubmitAction(fn () => self::$kodAvailability == null ? false : (self::$kodAvailability ? null : false))
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
@@ -417,7 +417,7 @@ class KodResource extends Resource
                     ->live()
                     ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
                     ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
-                    ->suffixIcon(fn () => self::$kodAvailability === null ? null : (self::$kodAvailability ? 'mdi-code-tags-check' : 'gmdi-code-off'), isInline: true)
+                    ->suffixIcon(fn () => self::$kodAvailability == null ? null : (self::$kodAvailability ? 'mdi-code-tags-check' : 'gmdi-code-off'), isInline: true)
                     ->suffixIconColor(fn () => self::$kodAvailability ? 'success' : 'danger')
                     ->maxLength(30)
                     ->columnSpan(1)

@@ -74,8 +74,6 @@ class AppPanelProvider extends PanelProvider
             ->topNavigation()
             ->breadcrumbs(false)
             ->viteTheme('resources/css/filament/app/theme.css')
-//            ->unsavedChangesAlerts()
-
             ->spa();
     }
 
