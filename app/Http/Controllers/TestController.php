@@ -9,8 +9,6 @@ class TestController extends Controller
     //Create a lookup function for display
     public function lookup()
     {
-        var_dump(openssl_get_cert_locations());
-
         //Try query the geolocation information of 8.8.8.8 IP address
         $records = IP2LocationLaravel::get('175.137.153.97', 'bin');
 
@@ -25,6 +23,8 @@ class TestController extends Controller
         echo 'Longitude             : '.$records['longitude'].'<br>';
         echo 'Time Zone             : '.$records['timeZone'].'<br>';
         echo 'ZIP Code              : '.$records['zipCode'].'<br>';
+
+        var_dump(openssl_get_cert_locations());
 
     }
 }
