@@ -392,7 +392,7 @@ class KodResource extends Resource
                     ->extraAlpineAttributes([
                         'x-model' => 'kod',
                         '@input' => 'sanitizeKod',
-                        ':class' => 'affix === "suffix" ? "text-right" : ""',
+                        ':class' => 'affix === "suffix" && "text-right"',
                     ])
 //                    ->hint('A-Za-z0-9~_-.')
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
@@ -417,7 +417,11 @@ class KodResource extends Resource
                     ->live()
                     ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
                     ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
-                    ->suffixIcon(fn () => self::$kodAvailability == null ? null : (self::$kodAvailability ? 'mdi-code-tags-check' : 'gmdi-code-off'), isInline: true)
+                    ->suffixIcon(fn () => self::$kodAvailability === true
+                        ? 'mdi-code-tags-check'
+                        : (self::$kodAvailability === false ? 'gmdi-code-off' : null),
+                        isInline: true
+                    )
                     ->suffixIconColor(fn () => self::$kodAvailability ? 'success' : 'danger')
                     ->maxLength(30)
                     ->columnSpan(1)
