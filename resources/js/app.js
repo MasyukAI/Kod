@@ -4,7 +4,7 @@ document.addEventListener('alpine:init', () => {
 
         affix: 'prefix',
 
-        kodPreview: '',
+        kodPreview: 'kod',
 
         sanitizeKod() {
             this.kod = this.kod.replace(/[^A-Za-z0-9~._-]/g, '');

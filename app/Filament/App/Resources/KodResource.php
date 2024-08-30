@@ -408,7 +408,11 @@ class KodResource extends Resource
                         })
                         ->visible(fn (Get $get) => filled($get('kod')))
                     )
-//                    ->afterStateUpdated(function () {})
+                    ->afterStateUpdated(function (Get $get) {
+                        if ($get('kod') == '') {
+                            self::$kodAvailability = null;
+                        }
+                    })
                     ->live()
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
                     ->rules(fn (Get $get) => new CreateKod($get('affix')))
