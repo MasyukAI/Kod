@@ -193,7 +193,10 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->mountUsing(fn () => self::$kodAvailability = null)
+                    ->mountUsing(function (Form $form) {
+                        self::$kodAvailability = null;
+                        $form->fill();
+                    })
                     ->modalSubmitAction(fn (StaticAction $action) => $action->color(fn () => self::$kodAvailability ? 'success' : 'gray'))
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
