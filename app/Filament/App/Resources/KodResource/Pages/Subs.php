@@ -79,11 +79,6 @@ class Subs extends ManageRelatedRecords
             ->emptyStateHeading('')
             ->emptyStateActions([
                 CreateAction::make()
-                    ->createAnother(false)
-                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
-                    ->extraModalWindowAttributes([
-                        'class' => 'kods-create',
-                    ])
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus'),
             ])
