@@ -11,7 +11,7 @@ return [
     |
     */
 
-    'driver' => Stevebauman\Location\Drivers\IpApi::class,
+    'driver' => \App\Http\Drivers\Ip2Location::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -74,7 +74,7 @@ return [
     */
 
     'testing' => [
-        'ip' => '66.102.0.0',
+        'ip' => '113.211.208.81',
         'enabled' => env('LOCATION_TESTING', true),
     ],
 
