@@ -2,11 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
+use Stevebauman\Location\Facades\Location;
 
 class GeoController extends Controller
 {
-    public function index() {}
+    public function index(Request $request)
+    {
+        $ip = $request->ip(); //; Static IP: $ip = '162.159.24.227';
+        $currentUserInfo = Location::get($ip);
+
+        return $ip;
+    }
 
     public function lookup()
     {

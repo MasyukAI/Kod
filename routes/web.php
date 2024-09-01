@@ -8,9 +8,7 @@ use Stevebauman\Location\Facades\Location;
 //{
 //    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
 //});
-Route::get('/cert', function () {
-    openssl_get_cert_locations();
-});
+Route::get('/geo', 'App\Http\Controllers\GeoController@index');
 
 Route::get('ip', 'App\Http\Controllers\TestController@lookup');
 
