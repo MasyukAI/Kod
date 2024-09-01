@@ -14,8 +14,11 @@ Route::get('/cert', function () {
 Route::get('ip', 'App\Http\Controllers\TestController@lookup');
 
 Route::get('location', function () {
-    dd(request()->ip());
+    dd(request()->getClientIp());
+});
 
+Route::get('locations', function () {
+    dd(request()->getClientIps());
 });
 
 Route::get('@{inputKod}', Hub::class);
