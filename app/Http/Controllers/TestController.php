@@ -9,9 +9,11 @@ class TestController extends Controller
     //Create a lookup function for display
     public function lookup()
     {
-        dd(request()->getClientIp());
+        //        dd(request()->getClientIp());
         //Try query the geolocation information of 8.8.8.8 IP address
-        $records = IP2LocationLaravel::get('175.137.153.97', 'bin');
+        $records = IP2LocationLaravel::get('2001:d08:e9:3bb1:9521:bdb8:577c:9337', 'bin');
+
+        return $records;
 
         echo 'IP Number             : '.$records['ipNumber'].'<br>';
         echo 'IP Version            : '.$records['ipVersion'].'<br>';
