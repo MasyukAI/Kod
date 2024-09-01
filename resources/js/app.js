@@ -2,7 +2,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('createKod', () => ({
         kod: '',
 
-        affix: 'prefix',
+        affix: 'suffix',
 
         kodPreview: 'kod',
 

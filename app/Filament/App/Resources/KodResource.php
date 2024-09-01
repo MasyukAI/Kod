@@ -211,7 +211,7 @@ class KodResource extends Resource
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['user_id'] = auth()->id();
 
-                        $data['kod'] = $data['affix'] === 'postfix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
+                        $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         unset($data['affix']);
 
@@ -425,14 +425,27 @@ class KodResource extends Resource
                     ])
                     ->live()
                     ->required()
-                    ->default('prefix')
+                    ->default('suffix')
                     ->columnSpan(2)
                     ->visibleOn('create'),
-                Placeholder::make('previewkod')
+                Placeholder::make('localKod')
                     ->columnSpanFull()
-                    ->label('Preview')
-                    ->columns(1)
-                    ->columnStart(1)
+                    ->label('Local Kod')
+                    ->columnSpan(2)
+                    ->visibleOn('create')
+                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-xl">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6 sm:w-5 sm:h-5" />
+                                                <span class="align-middle sm:text-md">{{ auth()->user()->country }}/</span><span x-text="kodPreview" class=" sm:text-md"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6 sm:w-5 sm:h-5" />
+                                            </span><br /><span class="kod-value-style">{{ auth()->user()->country }}.'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
+                        )
+                    )),
+                Placeholder::make('InternationalKod')
+                    ->columnSpanFull()
+                    ->label('International Kod')
+                    ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (Get $get): HtmlString => new HtmlString(
                         Blade::render('

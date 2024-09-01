@@ -184,7 +184,7 @@
 }
 
 .fi-modal-window.kods-create {
-    @apply max-w-sm !important;
+    @apply max-w-md !important;
 }
 
 .fi-modal-window.subs-preset {

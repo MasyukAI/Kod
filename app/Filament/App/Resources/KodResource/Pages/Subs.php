@@ -8,6 +8,7 @@ use App\Models\Kod;
 use App\Models\Preset;
 use App\Rules\CreateSub;
 use App\Tables\Columns\ToggleSizeable;
+use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -48,6 +49,8 @@ class Subs extends ManageRelatedRecords
     protected static string $relationship = 'subs';
 
     protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
+
+    protected static ?bool $kodAvailability = null;
 
     protected ?Preset $preset = null;
 
@@ -285,6 +288,7 @@ class Subs extends ManageRelatedRecords
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
+                    ->modalSubmitAction(fn (StaticAction $action) => $action->color(fn () => self::$kodAvailability ? 'success' : 'gray'))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->extraModalWindowAttributes([
                         'class' => 'kods-create',
@@ -323,17 +327,42 @@ class Subs extends ManageRelatedRecords
                             'x-model' => 'kod',
                             '@input' => 'sanitizeKod',
                         ])
+                        ->afterStateUpdated(function (Get $get, $state): void {
+                            if ($state === null) {
+                                self::$kodAvailability = null;
+
+                                return;
+                            }
+                            if (strlen($state) < 1 || strlen($state) > 33) {
+                                self::$kodAvailability = false;
+
+                                return;
+                            }
+                            if (Kod::withoutGlobalScopes(['user'])->where('kod', $state)->where('parent_id', $this->getRecord()->id)->exists()) {
+                                self::$kodAvailability = false;
+                            } else {
+                                self::$kodAvailability = true;
+                            }
+                        })
                         ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
                         ->columnSpanFull()
+                        ->helperText('1-33 Characters (A-Z a-z 0-9 _-.~)')
+                        ->live(debounce: 500)
+                        ->suffixIcon(fn () => self::$kodAvailability === true
+                            ? 'mdi-code-tags-check'
+                            : (self::$kodAvailability === false ? 'gmdi-code-off' : null),
+                            isInline: true
+                        )
+                        ->suffixIconColor(fn () => self::$kodAvailability ? 'success' : 'danger')
                         ->rules(fn () => [new CreateSub($this->getRecord()->id)])
                         ->autofocus()
                         ->required()
+                        ->minLength(1)
                         ->maxLength(33)
-                        ->hint('A-Za-z0-9~_-.')
                         ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
                         ->visibleOn('create'),
-                    Placeholder::make('previewKod')
-                        ->label('Preview')
+                    Placeholder::make('localKod')
+                        ->label('Local Kod')
                         ->columnSpanFull()
                         ->visible(fn ($operation) => $operation === 'create')
                         ->content(fn (Get $get): HtmlString => new HtmlString(
@@ -343,6 +372,19 @@ class Subs extends ManageRelatedRecords
                                                 <span class="align-middle">'.$this->getRecord()->kod.'/</span><span x-text="kod" class="align-middle"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br /><span class="kod-value-style">'.config('filament.domain').'/'.$this->getRecord()->kod.'/<span x-text="kod"></span></span>'
+                            )
+                        )),
+                    Placeholder::make('InternationalKod')
+                        ->label('International Kod')
+                        ->columnSpanFull()
+                        ->visible(fn ($operation) => $operation === 'create')
+                        ->content(fn (Get $get): HtmlString => new HtmlString(
+                            Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-xl">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle">{{ auth()->user()->country }}/</span><span class="align-middle">'.$this->getRecord()->kod.'/</span><span x-text="kod" class="align-middle"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br /><span class="kod-value-style">{{ auth()->user()->country }}.'.config('filament.domain').'/'.$this->getRecord()->kod.'/<span x-text="kod"></span></span>'
                             )
                         )),
                     TextInput::make('name')
