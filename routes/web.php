@@ -7,12 +7,14 @@ use Illuminate\Support\Facades\Route;
 //{
 //    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
 //});
+Route::get('/cert', function () {
+    openssl_get_cert_locations();
+});
+
 Route::get('ip', 'App\Http\Controllers\TestController@lookup');
 
 Route::get('location', function () {
-    $stateName = \App\Models\SocialMedia::all()->pluck('name', 'id')->toArray();
-
-    return $stateName;
+    dd(request()->ip());
 
 });
 
