@@ -26,6 +26,7 @@ use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -372,22 +373,27 @@ class KodResource extends Resource
             ->extraAttributes([
                 'class' => 'kods-create',
                 'x-data' => '{
-                    kodPreview: "kod",
-                    kodPreviewLocal: window.filamentData.user.country_code + "/kod",
-                     sanitizeKod($event) {
+                    kodPreviewLocal: "kod",
+                    kodPreview: window.filamentData.user.country_code + "/kod",
+                    hubPreviewLocal: "@kod",
+                    hubPreview: "@" + window.filamentData.user.country_code + "/kod",
+                    sanitizeKod($event)
+                    {
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                         let previousCheckAvailability = $wire.checkAvailability;
                         $wire.checkAvailability = $wire.data[\'kod\'] === "" ? false : true;
-                        if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null) {
+                        if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null)
+                        {
                             $wire.kodAvailability = null;
                             $wire.$refresh();
                         }
                     },
                 }',
                 'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix"',
-                'x-effect' => 'kodPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
-                               kodPreviewLocal = window.filamentData.user.country_code + "/" + kodPreview
-                ',
+                'x-effect' => 'kodPreviewLocal = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
+                               kodPreview = window.filamentData.user.country_code + "/" + kodPreviewLocal,
+                               hubPreviewLocal = "@" + kodPreviewLocal,
+                               hubPreview = "@" + kodPreview',
             ])
             ->schema([
                 TextInput::make('kod')
@@ -444,35 +450,76 @@ class KodResource extends Resource
                     ->default('suffix')
                     ->columnSpan(2)
                     ->visibleOn('create'),
-                Placeholder::make('localKod')
-                    ->columnSpanFull()
-                    ->label('International Kod')
+                Tabs::make('Kod & Hub')
                     ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (): HtmlString => new HtmlString(
-                        Blade::render('
+                    ->contained(false)
+                    ->tabs([
+                        Tabs\Tab::make('local')
+                            ->label(fn () => auth()->user()->country)
+                            ->schema([
+                                Placeholder::make('localKod')
+                                    ->columnSpanFull()
+                                    ->label('Kod')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (): HtmlString => new HtmlString(
+                                        Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-lg">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                 <span class="align-middle"></span><span x-text="kodPreviewLocal"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br />
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
-                    )),
-                Placeholder::make('InternationalKod')
-                    ->columnSpanFull()
-                    ->label(fn () => auth()->user()->country.' Kod')
-                    ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (Get $get): HtmlString => new HtmlString(
-                        Blade::render('
+                                    )),
+                                Placeholder::make('localHub')
+                                    ->columnSpanFull()
+                                    ->label('Hub')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle"></span><span x-text="hubPreviewLocal"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br />
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreviewLocal"></span></span>')
+                                    )),
+                            ]),
+                        Tabs\Tab::make('international')
+                            ->label('International')
+                            ->schema([
+                                Placeholder::make('localKod')
+                                    ->columnSpanFull()
+                                    ->label('Kod')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                                        Blade::render('
                                                             <span class="kod-value-style inline-flex items-center text-lg">
                                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                                 <span x-text="kodPreview" class="align-middle"></span>
                                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                                             </span><br />
                                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
-                        )
-                    )),
+                                        )
+                                    )),
+                                Placeholder::make('localHub')
+                                    ->columnSpanFull()
+                                    ->label('Hub')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle"></span><span x-text="hubPreview"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br />
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
+                                    )),
+                            ]),
+                    ]),
                 TextInput::make('name')
                     ->label('Name')
                     ->maxLength(255)
