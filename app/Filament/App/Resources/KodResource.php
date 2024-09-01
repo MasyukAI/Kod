@@ -446,7 +446,7 @@ class KodResource extends Resource
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
                     ->columnSpanFull()
-                    ->label(fn () => auth()->user()->country.' Kod')
+                    ->label('International Kod')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(
@@ -460,7 +460,7 @@ class KodResource extends Resource
                     )),
                 Placeholder::make('InternationalKod')
                     ->columnSpanFull()
-                    ->label('International Kod')
+                    ->label(fn () => auth()->user()->country.' Kod')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (Get $get): HtmlString => new HtmlString(
