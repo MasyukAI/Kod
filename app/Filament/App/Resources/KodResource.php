@@ -373,6 +373,7 @@ class KodResource extends Resource
                 'class' => 'kods-create',
                 'x-data' => '{
                     kodPreview: "kod",
+                    kodPreviewLocal: window.filamentData.user.country + "/kod",
                      sanitizeKod($event) {
                         // Sanitize the kod input
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
@@ -396,7 +397,9 @@ class KodResource extends Resource
                     },
                 }',
                 'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix"',
-                'x-effect' => 'kodPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod"',
+                'x-effect' => 'kodPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
+                               kodPreviewLocal = window.filamentData.user.country + "/" + kodPreview
+                ',
             ])
             ->schema([
                 TextInput::make('kod')
@@ -460,12 +463,12 @@ class KodResource extends Resource
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(
                         Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-xl">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6 sm:w-5 sm:h-5" />
-                                                <span class="align-middle sm:text-md">{{ auth()->user()->country }}/</span><span x-text="kodPreview" class=" sm:text-md"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6 sm:w-5 sm:h-5" />
-                                            </span><br /><span class="kod-value-style">{{ auth()->user()->country }}.'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
-                        )
+                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle"></span><span x-text="kodPreviewLocal"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br />
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
                     )),
                 Placeholder::make('InternationalKod')
                     ->columnSpanFull()
@@ -474,11 +477,12 @@ class KodResource extends Resource
                     ->visibleOn('create')
                     ->content(fn (Get $get): HtmlString => new HtmlString(
                         Blade::render('
-                                                            <span class="kod-value-style inline-flex items-center text-xl">
+                                                            <span class="kod-value-style inline-flex items-center text-lg">
                                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                                 <span x-text="kodPreview" class="align-middle"></span>
                                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
+                                                            </span><br />
+                                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
                         )
                     )),
                 TextInput::make('name')

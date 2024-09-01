@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 
-class TestController extends Controller
+class IpController extends Controller
 {
     //Create a lookup function for display
     public function lookup()
