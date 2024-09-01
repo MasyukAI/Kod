@@ -11,7 +11,6 @@ class GeoController extends Controller
     {
         $ip = $request->ip(); //; Static IP: $ip = '162.159.24.227';
 
-        return $ip;
         $currentUserInfo = Location::get($ip);
 
         return $currentUserInfo;
