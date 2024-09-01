@@ -26,7 +26,7 @@ class Ip2Location extends Driver
         $position->regionName = $location->regionName;
         $position->cityName = $location->cityName;
         $position->zipCode = $location->zipCode;
-        $position->postalCode = $location->zip_code;
+        $position->postalCode = $location->zipCode;
         $position->latitude = (string) $location->latitude;
         $position->longitude = (string) $location->longitude;
         $position->timezone = $location->timeZone;

@@ -19,6 +19,7 @@ class JsFilamentData
         FilamentAsset::registerScriptData([
             'user' => [
                 'country' => auth()->user()?->country,
+                'country_code' => auth()->user()?->country_code,
             ],
         ]);
 

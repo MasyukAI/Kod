@@ -373,7 +373,7 @@ class KodResource extends Resource
                 'class' => 'kods-create',
                 'x-data' => '{
                     kodPreview: "kod",
-                    kodPreviewLocal: window.filamentData.user.country + "/kod",
+                    kodPreviewLocal: window.filamentData.user.country_code + "/kod",
                      sanitizeKod($event) {
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                         let previousCheckAvailability = $wire.checkAvailability;
@@ -386,7 +386,7 @@ class KodResource extends Resource
                 }',
                 'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix"',
                 'x-effect' => 'kodPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
-                               kodPreviewLocal = window.filamentData.user.country + "/" + kodPreview
+                               kodPreviewLocal = window.filamentData.user.country_code + "/" + kodPreview
                 ',
             ])
             ->schema([
@@ -446,7 +446,7 @@ class KodResource extends Resource
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
                     ->columnSpanFull()
-                    ->label('Local Kod')
+                    ->label(fn () => auth()->user()->country.' Kod')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(
