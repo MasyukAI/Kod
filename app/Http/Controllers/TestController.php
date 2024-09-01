@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 
-class IpController extends Controller
+class TestController extends Controller
 {
     //Create a lookup function for display
     public function lookup()
     {
+        dd(request()->getClientIp());
         //Try query the geolocation information of 8.8.8.8 IP address
         $records = IP2LocationLaravel::get('175.137.153.97', 'bin');
 
