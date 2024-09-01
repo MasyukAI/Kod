@@ -17,7 +17,7 @@ Route::get('ip', 'App\Http\Controllers\TestController@lookup');
 Route::get('location', function () {
     if ($position = Location::get()) {
         // Successfully retrieved position.
-        echo $position->countryName;
+        return $position;
     } else {
         echo 'fail';
     }
