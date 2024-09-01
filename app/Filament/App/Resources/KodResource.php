@@ -467,20 +467,20 @@ class KodResource extends Resource
                                             </span><br /><span class="kod-value-style">{{ auth()->user()->country }}.'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
                         )
                     )),
-                //                Placeholder::make('InternationalKod')
-                //                    ->columnSpanFull()
-                //                    ->label('International Kod')
-                //                    ->columnSpan(2)
-                //                    ->visibleOn('create')
-                //                    ->content(fn (Get $get): HtmlString => new HtmlString(
-                //                        Blade::render('
-                //                                            <span class="kod-value-style inline-flex items-center text-xl">
-                //                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                //                                                <span x-text="kodPreview" class="align-middle"></span>
-                //                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                //                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
-                //                        )
-                //                    )),
+                Placeholder::make('InternationalKod')
+                    ->columnSpanFull()
+                    ->label('International Kod')
+                    ->columnSpan(2)
+                    ->visibleOn('create')
+                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                        Blade::render('
+                                                            <span class="kod-value-style inline-flex items-center text-xl">
+                                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                                <span x-text="kodPreview" class="align-middle"></span>
+                                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
+                        )
+                    )),
                 TextInput::make('name')
                     ->label('Name')
                     ->maxLength(255)
