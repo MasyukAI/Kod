@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append: [
+            \Illuminate\Http\Middleware\TrustProxies::class,
             //                    \Fahlisaputra\Minify\Middleware\MinifyHtml::class,
             //                    \Fahlisaputra\Minify\Middleware\MinifyCss::class,
             //                    \Fahlisaputra\Minify\Middleware\MinifyJavascript::class,
