@@ -375,22 +375,10 @@ class KodResource extends Resource
                     kodPreview: "kod",
                     kodPreviewLocal: window.filamentData.user.country + "/kod",
                      sanitizeKod($event) {
-                        // Sanitize the kod input
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
-
-                        // Store the previous state of checkAvailability
                         let previousCheckAvailability = $wire.checkAvailability;
-
-                        // Determine the new state of checkAvailability
                         $wire.checkAvailability = $wire.data[\'kod\'] === "" ? false : true;
-
-                        // Call $wire.$refresh() only if the state has changed
-                        if (previousCheckAvailability !== $wire.checkAvailability) {
-                            $wire.$refresh();
-                            return;
-                        }
-
-                        if($wire.kodAvailability !== null) {
+                        if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null) {
                             $wire.kodAvailability = null;
                             $wire.$refresh();
                         }

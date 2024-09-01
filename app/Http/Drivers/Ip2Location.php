@@ -14,7 +14,7 @@ class Ip2Location extends Driver
     {
         $response = IP2LocationLaravel::get($request->getIp(), 'bin');
 
-        return new Fluent($response->json());
+        return new Fluent($response);
     }
 
     protected function hydrate(Position $position, Fluent $location): Position
