@@ -70,8 +70,6 @@ class KodResource extends Resource
 
     protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
-    protected static ?bool $kodAvailability = null;
-
     public static function table(Table $table): Table
     {
         return $table
@@ -193,11 +191,11 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->mountUsing(function (Form $form) {
-                        self::$kodAvailability = null;
+                    ->mountUsing(function (Form $form, $livewire) {
+                        $livewire->kodAvailability = null;
                         $form->fill();
                     })
-                    ->modalSubmitAction(fn (StaticAction $action) => $action->color(fn () => self::$kodAvailability ? 'success' : 'gray'))
+                    ->modalSubmitAction(fn (StaticAction $action, $livewire) => $action->color(fn () => $livewire->kodAvailability ? 'success' : 'gray'))
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
@@ -370,52 +368,79 @@ class KodResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->extraAttributes(['class' => 'kods-create', 'x-data' => 'createKod'])
+            ->statePath('data')
+            ->extraAttributes([
+                'class' => 'kods-create',
+                'x-data' => '{
+                    kodPreview: "kod",
+                     sanitizeKod($event) {
+                        // Sanitize the kod input
+                        $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
+
+                        // Store the previous state of checkAvailability
+                        let previousCheckAvailability = $wire.checkAvailability;
+
+                        // Determine the new state of checkAvailability
+                        $wire.checkAvailability = $wire.data[\'kod\'] === "" ? false : true;
+
+                        // Call $wire.$refresh() only if the state has changed
+                        if (previousCheckAvailability !== $wire.checkAvailability) {
+                            $wire.$refresh();
+                            return;
+                        }
+
+                        if($wire.kodAvailability !== null) {
+                            $wire.kodAvailability = null;
+                            $wire.$refresh();
+                        }
+                    },
+                }',
+                'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix"',
+                'x-effect' => 'kodPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod"',
+            ])
             ->schema([
                 TextInput::make('kod')
                     ->extraAlpineAttributes([
-                        'x-model' => 'kod',
-                        '@input' => 'sanitizeKod',
-                        ':class' => 'affix === "suffix" && "text-right"',
+                        '@input' => 'sanitizeKod($event)',
+                        ':class' => '$wire.data[\'affix\'] == "suffix" && "text-right"',
                     ])
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
-                        ->color(fn (Get $get) => $get('kod') == '' ? 'secondary' : 'primary')
+                        ->color(fn ($livewire): string => $livewire->checkAvailability ? 'success' : 'gray')
                         ->icon('tabler-checkup-list')
-                        ->action(function (Get $get, $state): void {
+                        ->action(function (Get $get, $livewire, $state): void {
                             if (strlen($state) < 5 || strlen($state) > 30) {
-                                self::$kodAvailability = false;
+                                $livewire->kodAvailability = false;
 
                                 return;
                             }
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
                             if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
-                                self::$kodAvailability = false;
+                                $livewire->kodAvailability = false;
                             } else {
-                                self::$kodAvailability = true;
+                                $livewire->kodAvailability = true;
                             }
                         })
                     )
                     ->helperText('5-30 Characters (A-Z a-z 0-9 _-.~)')
-                    ->live(debounce: 500)
+//                    ->live(debounce: 500)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
                     ->rules(fn (Get $get) => new CreateKod($get('affix')))
                     ->autofocus()
                     ->required()
                     ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
                     ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
-                    ->suffixIcon(fn () => self::$kodAvailability === true
+                    ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
                         ? 'mdi-code-tags-check'
-                        : (self::$kodAvailability === false ? 'gmdi-code-off' : null),
+                        : ($livewire->kodAvailability === false ? 'gmdi-code-off' : null),
                         isInline: true
                     )
-                    ->suffixIconColor(fn () => self::$kodAvailability ? 'success' : 'danger')
+                    ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
                     ->maxLength(30)
                     ->minLength(5)
                     ->columnSpan(2)
                     ->visibleOn('create'),
                 Radio::make('affix')
-                    ->extraInputAttributes(['x-model' => 'affix', '@change' => 'refreshKodPreview'])
                     ->label('Affix (kod)')
                     ->inlineLabel()
                     ->inline()
@@ -433,7 +458,7 @@ class KodResource extends Resource
                     ->label('Local Kod')
                     ->columnSpan(2)
                     ->visibleOn('create')
-                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                    ->content(fn (): HtmlString => new HtmlString(
                         Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-xl">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6 sm:w-5 sm:h-5" />
@@ -442,20 +467,20 @@ class KodResource extends Resource
                                             </span><br /><span class="kod-value-style">{{ auth()->user()->country }}.'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
                         )
                     )),
-                Placeholder::make('InternationalKod')
-                    ->columnSpanFull()
-                    ->label('International Kod')
-                    ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (Get $get): HtmlString => new HtmlString(
-                        Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-xl">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span x-text="kodPreview" class="align-middle"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
-                        )
-                    )),
+                //                Placeholder::make('InternationalKod')
+                //                    ->columnSpanFull()
+                //                    ->label('International Kod')
+                //                    ->columnSpan(2)
+                //                    ->visibleOn('create')
+                //                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                //                        Blade::render('
+                //                                            <span class="kod-value-style inline-flex items-center text-xl">
+                //                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                //                                                <span x-text="kodPreview" class="align-middle"></span>
+                //                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                //                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
+                //                        )
+                //                    )),
                 TextInput::make('name')
                     ->label('Name')
                     ->maxLength(255)
