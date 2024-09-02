@@ -405,6 +405,10 @@ class KodResource extends Resource
                         '@input' => 'sanitizeKod($event)',
                         ':class' => '$wire.data[\'affix\'] == "suffix" && "text-right"',
                     ])
+                    ->extraInputAttributes([
+                        'inputmode' => 'text',
+                        'autocapitalize' => 'none',
+                    ])
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
                         ->color(fn ($livewire): string => $livewire->checkAvailability ? 'success' : 'gray')
