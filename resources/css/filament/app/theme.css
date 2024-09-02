@@ -184,7 +184,7 @@
 }
 
 .fi-modal-window.kods-create {
-    @apply max-w-sm !important;
+    @apply max-w-md !important;
 }
 
 .fi-modal-window.subs-preset {
@@ -226,4 +226,18 @@ input:-webkit-autofill:active {
 .fi-modal-heading {
     @apply break-all  !important;
 }
+
+.kods-create nav.fi-tabs {
+    @apply dark:bg-[#74c69d] !important;
+}
+
+.kods-create button.fi-tabs-item {
+    @apply dark:bg-[#2d6a4f] text-white !important;
+}
+
+.kods-create button.fi-tabs-item-active {
+    @apply dark:bg-[#081c15] text-white !important;
+}
+
+
 
