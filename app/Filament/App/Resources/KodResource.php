@@ -470,7 +470,7 @@ class KodResource extends Resource
                     ->contained(false)
                     ->tabs([
                         Tabs\Tab::make('local')
-                            ->label(fn () => auth()->user()->country)
+                            ->label('Local')
                             ->schema([
                                 Placeholder::make('localKod')
                                     ->columnSpanFull()
