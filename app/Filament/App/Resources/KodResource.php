@@ -196,7 +196,10 @@ class KodResource extends Resource
                         $livewire->kodAvailability = null;
                         $form->fill();
                     })
-                    ->modalSubmitAction(fn (StaticAction $action, $livewire) => $action->color(fn () => $livewire->kodAvailability ? 'success' : 'gray'))
+                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        $action->color(fn (): string => $livewire->kodAvailability ? 'success' : 'gray');
+                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
+                    })
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')))
@@ -381,7 +384,7 @@ class KodResource extends Resource
                     {
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                         let previousCheckAvailability = $wire.checkAvailability;
-                        $wire.checkAvailability = $wire.data[\'kod\'] === "" ? false : true;
+                        $wire.checkAvailability = $wire.data[\'kod\'].length < 5 ? false : true;
                         if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null)
                         {
                             $wire.kodAvailability = null;
@@ -416,6 +419,7 @@ class KodResource extends Resource
                                 $livewire->kodAvailability = false;
                             } else {
                                 $livewire->kodAvailability = true;
+                                $livewire->checkAvailability = false;
                             }
                         })
                     )
@@ -446,6 +450,12 @@ class KodResource extends Resource
                         'suffix' => 'Suffix',
                     ])
                     ->live()
+                    ->afterStateUpdated(function (Get $get, $livewire) {
+                        $livewire->kodAvailability = null;
+                        if (strlen($get('kod')) > 5) {
+                            $livewire->checkAvailability = true;
+                        }
+                    })
                     ->required()
                     ->default('suffix')
                     ->columnSpan(2)
