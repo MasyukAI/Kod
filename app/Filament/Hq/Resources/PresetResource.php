@@ -50,6 +50,7 @@ class PresetResource extends Resource
                         return config('app.url').'/assets/images/'.$name.'.svg';
                     }),
                 Tables\Columns\TextColumn::make('name')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('sub')
                     ->searchable(),

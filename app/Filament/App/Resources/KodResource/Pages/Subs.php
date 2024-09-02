@@ -242,23 +242,37 @@ class Subs extends ManageRelatedRecords
                 Action::make('preset')
                     ->extraModalWindowAttributes([
                         'class' => 'subs-preset',
-                    ])->modalSubmitActionLabel('Add')
+                    ])
+                    ->modalSubmitActionLabel('Add')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus')
                     ->form([
                         Select::make('preset_id')
                             ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Preset Sub</span></span>')))
-                            ->preload()
                             ->live()
+                            ->preload()
+                            ->allowHtml()
                             ->required()
                             ->searchable()
                             ->columnSpan(1)
-                            ->options(Preset::all()->mapWithKeys(function ($item) {
-                                return [$item->id => $item->name.' < '.$this->getRecord()->kod.'/'.$item->sub.' >'];
-                            })->toArray())
-                            ->afterStateUpdated(function ($state) {
-                                $this->preset = Preset::find($state);
+                            ->getSearchResultsUsing(function (string $search) {
+                                $presets = Preset::where('name', 'like', "%{$search}%")->limit(50)->get();
+
+                                return $presets->mapWithKeys(function ($preset) {
+                                    return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
+                                })->toArray();
+                            })
+//                            ->options(Preset::all()->mapWithKeys(function ($item) {
+//                                return [$item->id => $item->name.' < '.$this->getRecord()->kod.'/'.$item->sub.' >'];
+//                            })->toArray())
+//                            ->afterStateUpdated(function ($state) {
+//                                $this->preset = Preset::find($state);
+//                            })
+                            ->getOptionLabelUsing(function ($value): string {
+                                $preset = Preset::find($value);
+
+                                return static::getCleanOptionString($preset, $this->getRecord()->kod);
                             }),
                         TextInput::make('value')
                             ->required()
@@ -303,7 +317,7 @@ class Subs extends ManageRelatedRecords
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $this->kodAvailability ? 'success' : 'gray');
                         $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
-                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
+                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->extraModalWindowAttributes([
@@ -516,5 +530,19 @@ class Subs extends ManageRelatedRecords
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
             ]);
+    }
+
+    public static function getCleanOptionString($preset, $primary): string
+    {
+        $image = Str::of($preset->name)->replace(' ', '')->lower();
+        $sub = $primary.'/'.$preset->sub;
+
+        return
+            view('filament.components.select-preset-result')
+                ->with('name', $preset->name)
+                ->with('sub', $sub)
+                ->with('image', $image)
+                ->render();
+
     }
 }
