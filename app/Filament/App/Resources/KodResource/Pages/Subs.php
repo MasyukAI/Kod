@@ -57,6 +57,8 @@ class Subs extends ManageRelatedRecords
 
     public ?bool $kodAvailability = null;
 
+    public string $primary;
+
     protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -293,13 +295,14 @@ class Subs extends ManageRelatedRecords
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
-                    ->mountUsing(function (Form $form, $livewire) {
-                        $livewire->kodAvailability = null;
+                    ->mountUsing(function (Form $form) {
+                        $this->kodAvailability = null;
+                        $this->primary = $this->getRecord()->kod;
                         $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        $action->color(fn (): string => $livewire->kodAvailability ? 'success' : 'gray');
-                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
+                        $action->color(fn (): string => $this->kodAvailability ? 'success' : 'gray');
+                        $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -318,13 +321,8 @@ class Subs extends ManageRelatedRecords
                         return $data;
                     }),
             ])
-            ->bulkActions([
-                //                Tables\Actions\BulkActionGroup::make([
-                //                    Tables\Actions\DeleteBulkAction::make(),
-                //                ]),
-            ])
-            ->paginated([20, 50, 100])
-            ->defaultPaginationPageOption(20)
+            ->paginated([6, 14, 30])
+            ->defaultPaginationPageOption(6)
             ->extremePaginationLinks();
     }
 
@@ -334,29 +332,27 @@ class Subs extends ManageRelatedRecords
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
-                            kodPreviewLocal: "",
-                            kodPreview: window.filamentData.user.country_code + "/",
-                            hubPreviewLocal: "@",
-                            hubPreview: "@" + window.filamentData.user.country_code + "/",
-                            sanitizeKod($event)
-                            {
-                                $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
-                                let previousCheckAvailability = $wire.checkAvailability;
-                                $wire.checkAvailability = $wire.data[\'kod\'].length < 1 ? false : true;
-                                console.log($wire.checkAvailability);
-                                console.log($wire.kodAvailability);
-                                if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null)
-                                {
-                                    $wire.kodAvailability = null;
-                                    $wire.$refresh();
-                                }
-                            },
-                        }',
-                'x-init' => '$wire.data[\'kod\'] = "", primary = "", $wire.getRecord().then(result => this.primary = result.kod);',
-                'x-effect' => 'kodPreviewLocal = primary + "/" + $wire.data[\'kod\'],
-                               kodPreview = window.filamentData.user.country_code + "/" + kodPreviewLocal,
-                               hubPreviewLocal = "@" + kodPreviewLocal,
-                               hubPreview = "@" + kodPreview',
+                        kodPreviewLocal: $wire.primary + "/",
+                        hubPreviewLocal: "@" + ($wire.primary + "/"),
+                        kodPreview: window.filamentData.user.country_code + "/" + ($wire.primary + "/"),
+                        hubPreview: "@" + window.filamentData.user.country_code + "/" + ($wire.primary + "/"),
+                        sanitizeKod($event) {
+                            $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
+                            let previousCheckAvailability = $wire.checkAvailability;
+                            $wire.checkAvailability = $wire.data[\'kod\'].length < 1 ? false : true;
+                            if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null) {
+                                $wire.kodAvailability = null;
+                                $wire.$refresh();
+                            }
+                        }
+                    }',
+                'x-init' => '$wire.data[\'kod\'] = "";',
+                'x-effect' => '
+                        kodPreviewLocal = $wire.primary + "/" + ($wire.data[\'kod\'] ?? ""),
+                        hubPreviewLocal = "@" + kodPreviewLocal,
+                        kodPreview = window.filamentData.user.country_code + "/" + kodPreviewLocal,
+                        hubPreview = "@" + window.filamentData.user.country_code + "/" + kodPreviewLocal;
+                    ',
             ])
             ->schema([
                 TextInput::make('kod')
@@ -371,30 +367,30 @@ class Subs extends ManageRelatedRecords
                     ->columnSpanFull()
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
-                        ->color(fn ($livewire): string => $livewire->checkAvailability ? 'success' : 'gray')
+                        ->color(fn (): string => $this->checkAvailability ? 'success' : 'gray')
                         ->icon('tabler-checkup-list')
-                        ->action(function (Get $get, $livewire, $state): void {
+                        ->action(function (Get $get, $state): void {
                             if (strlen($state) < 1 || strlen($state) > 33) {
-                                $livewire->kodAvailability = false;
+                                $this->kodAvailability = false;
 
                                 return;
                             }
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
                             if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
-                                $livewire->kodAvailability = false;
+                                $this->kodAvailability = false;
                             } else {
-                                $livewire->kodAvailability = true;
-                                $livewire->checkAvailability = false;
+                                $this->kodAvailability = true;
+                                $this->checkAvailability = false;
                             }
                         })
                     )
                     ->helperText('1-33 Characters (A-Z a-z 0-9 _-.~)')
-                    ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
+                    ->suffixIcon(fn () => $this->kodAvailability === true
                         ? 'mdi-code-tags-check'
-                        : ($livewire->kodAvailability === false ? 'gmdi-code-off' : null),
+                        : ($this->kodAvailability === false ? 'gmdi-code-off' : null),
                         isInline: true
                     )
-                    ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
+                    ->suffixIconColor(fn () => $this->kodAvailability ? 'success' : 'danger')
                     ->rules(fn () => [new CreateSub($this->getRecord()->id)])
                     ->autofocus()
                     ->required()

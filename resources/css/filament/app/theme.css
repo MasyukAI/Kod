@@ -231,15 +231,15 @@ input:-webkit-autofill:active {
     @apply break-all  !important;
 }
 
-.kods-create nav.fi-tabs {
-    @apply dark:bg-[#74c69d] !important;
+.kods-create nav.fi-tabs, .subs-create nav.fi-tabs {
+    @apply dark:bg-[#40916c] !important;
 }
 
-.kods-create button.fi-tabs-item {
-    @apply dark:bg-[#2d6a4f] text-white !important;
+.kods-create button.fi-tabs-item, .subs-create button.fi-tabs-item {
+    @apply dark:bg-[#1b4332] text-white !important;
 }
 
-.kods-create button.fi-tabs-item-active {
+.kods-create button.fi-tabs-item-active, .subs-create button.fi-tabs-item-active {
     @apply dark:bg-[#081c15] text-white !important;
 }
 
