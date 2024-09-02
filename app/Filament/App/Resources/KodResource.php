@@ -375,7 +375,6 @@ class KodResource extends Resource
         return $form
             ->statePath('data')
             ->extraAttributes([
-                'class' => 'kods-create',
                 'x-data' => '{
                     kodPreviewLocal: "kod",
                     kodPreview: window.filamentData.user.country_code + "/kod",
@@ -534,7 +533,8 @@ class KodResource extends Resource
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
                                     )),
                             ]),
-                    ]),
+                    ])
+                    ->visibleOn('create'),
                 TextInput::make('name')
                     ->label('Name')
                     ->maxLength(255)

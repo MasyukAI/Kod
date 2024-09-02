@@ -187,6 +187,10 @@
     @apply max-w-md !important;
 }
 
+.fi-modal-window.subs-create {
+    @apply max-w-xl !important;
+}
+
 .fi-modal-window.subs-preset {
     @apply max-w-lg !important;
 }

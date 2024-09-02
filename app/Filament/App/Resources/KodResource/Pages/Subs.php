@@ -14,6 +14,7 @@ use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -50,9 +51,11 @@ class Subs extends ManageRelatedRecords
 
     protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
 
-    protected static ?bool $kodAvailability = null;
-
     public array $data = [];
+
+    public bool $checkAvailability = false;
+
+    public ?bool $kodAvailability = null;
 
     protected ?Preset $preset = null;
 
@@ -290,10 +293,18 @@ class Subs extends ManageRelatedRecords
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
-                    ->modalSubmitAction(fn (StaticAction $action) => $action->color(fn () => self::$kodAvailability ? 'success' : 'gray'))
+                    ->mountUsing(function (Form $form, $livewire) {
+                        $livewire->kodAvailability = null;
+                        $form->fill();
+                    })
+                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        $action->color(fn (): string => $livewire->kodAvailability ? 'success' : 'gray');
+                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
+                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
+                    })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->extraModalWindowAttributes([
-                        'class' => 'kods-create',
+                        'class' => 'subs-create',
                     ])
                     ->createAnother(false)
                     ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
@@ -321,122 +332,192 @@ class Subs extends ManageRelatedRecords
     {
         return $form
             ->statePath('data')
+            ->extraAttributes([
+                'x-data' => '{
+                            kodPreviewLocal: "",
+                            kodPreview: window.filamentData.user.country_code + "/",
+                            hubPreviewLocal: "@",
+                            hubPreview: "@" + window.filamentData.user.country_code + "/",
+                            sanitizeKod($event)
+                            {
+                                $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
+                                let previousCheckAvailability = $wire.checkAvailability;
+                                $wire.checkAvailability = $wire.data[\'kod\'].length < 1 ? false : true;
+                                console.log($wire.checkAvailability);
+                                console.log($wire.kodAvailability);
+                                if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null)
+                                {
+                                    $wire.kodAvailability = null;
+                                    $wire.$refresh();
+                                }
+                            },
+                        }',
+                'x-init' => '$wire.data[\'kod\'] = "", primary = "", $wire.getRecord().then(result => this.primary = result.kod);',
+                'x-effect' => 'kodPreviewLocal = primary + "/" + $wire.data[\'kod\'],
+                               kodPreview = window.filamentData.user.country_code + "/" + kodPreviewLocal,
+                               hubPreviewLocal = "@" + kodPreviewLocal,
+                               hubPreview = "@" + kodPreview',
+            ])
             ->schema([
-                \Filament\Forms\Components\Grid::make()
-                    ->extraAttributes(['class' => 'kods-create', 'x-data' => 'createSub'])
-                    ->columns(2)
-                    ->schema([
-                        TextInput::make('kod')
-                            ->extraAlpineAttributes([
-                                'x-model' => 'kod',
-                                '@input' => 'sanitizeKod',
-                            ])
-                            ->afterStateUpdated(function (Get $get, $state): void {
-                                if ($state === null) {
-                                    self::$kodAvailability = null;
+                TextInput::make('kod')
+                    ->extraAlpineAttributes([
+                        '@input' => 'sanitizeKod($event)',
+                    ])
+                    ->extraInputAttributes([
+                        'inputmode' => 'text',
+                        'autocapitalize' => 'none',
+                    ])
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
+                    ->columnSpanFull()
+                    ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
+                        ->label('Check Availability')
+                        ->color(fn ($livewire): string => $livewire->checkAvailability ? 'success' : 'gray')
+                        ->icon('tabler-checkup-list')
+                        ->action(function (Get $get, $livewire, $state): void {
+                            if (strlen($state) < 1 || strlen($state) > 33) {
+                                $livewire->kodAvailability = false;
 
-                                    return;
-                                }
-                                if (strlen($state) < 1 || strlen($state) > 33) {
-                                    self::$kodAvailability = false;
-
-                                    return;
-                                }
-                                if (Kod::withoutGlobalScopes(['user'])->where('kod', $state)->where('parent_id', $this->getRecord()->id)->exists()) {
-                                    self::$kodAvailability = false;
-                                } else {
-                                    self::$kodAvailability = true;
-                                }
-                            })
-                            ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
-                            ->columnSpanFull()
-                            ->helperText('1-33 Characters (A-Z a-z 0-9 _-.~)')
-                            ->live(debounce: 500)
-                            ->suffixIcon(fn () => self::$kodAvailability === true
-                                ? 'mdi-code-tags-check'
-                                : (self::$kodAvailability === false ? 'gmdi-code-off' : null),
-                                isInline: true
-                            )
-                            ->suffixIconColor(fn () => self::$kodAvailability ? 'success' : 'danger')
-                            ->rules(fn () => [new CreateSub($this->getRecord()->id)])
-                            ->autofocus()
-                            ->required()
-                            ->minLength(1)
-                            ->maxLength(33)
-                            ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
-                            ->visibleOn('create'),
-                        Placeholder::make('localKod')
-                            ->label('Local Kod')
-                            ->columnSpanFull()
-                            ->visible(fn ($operation) => $operation === 'create')
-                            ->content(fn (Get $get): HtmlString => new HtmlString(
-                                Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-xl">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle">'.$this->getRecord()->kod.'/</span><span x-text="kod" class="align-middle"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br /><span class="kod-value-style">'.config('filament.domain').'/'.$this->getRecord()->kod.'/<span x-text="kod"></span></span>'
-                                )
-                            )),
-                        Placeholder::make('InternationalKod')
-                            ->label('International Kod')
-                            ->columnSpanFull()
-                            ->visible(fn ($operation) => $operation === 'create')
-                            ->content(fn (Get $get): HtmlString => new HtmlString(
-                                Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-xl">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle">{{ auth()->user()->country }}/</span><span class="align-middle">'.$this->getRecord()->kod.'/</span><span x-text="kod" class="align-middle"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br /><span class="kod-value-style">{{ auth()->user()->country }}.'.config('filament.domain').'/'.$this->getRecord()->kod.'/<span x-text="kod"></span></span>'
-                                )
-                            )),
-                        TextInput::make('name')
-                            ->label('Name')
-                            ->required()
-                            ->columnSpanFull(),
-                        RichEditor::make('desc')
-                            ->hiddenOn('create')
-                            ->label('Description')
-                            ->columnSpanFull(),
-                        Fieldset::make('Security')
-                            ->hiddenOn('create')
-                            ->columnSpan(2)
-                            ->columnStart(1)
+                                return;
+                            }
+                            $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
+                            if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
+                                $livewire->kodAvailability = false;
+                            } else {
+                                $livewire->kodAvailability = true;
+                                $livewire->checkAvailability = false;
+                            }
+                        })
+                    )
+                    ->helperText('1-33 Characters (A-Z a-z 0-9 _-.~)')
+                    ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
+                        ? 'mdi-code-tags-check'
+                        : ($livewire->kodAvailability === false ? 'gmdi-code-off' : null),
+                        isInline: true
+                    )
+                    ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
+                    ->rules(fn () => [new CreateSub($this->getRecord()->id)])
+                    ->autofocus()
+                    ->required()
+                    ->minLength(1)
+                    ->maxLength(33)
+                    ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
+                    ->visibleOn('create'),
+                Tabs::make('Kod & Hub')
+                    ->columnSpan(2)
+                    ->contained(false)
+                    ->tabs([
+                        Tabs\Tab::make('local')
+                            ->label('Local')
                             ->schema([
-                                Radio::make('is_secure')
+                                Placeholder::make('localKod')
                                     ->columnSpanFull()
-                                    ->hiddenLabel()
-                                    ->inline()
-                                    ->options([
-                                        0 => 'None',
-                                        'passcode' => 'Passcode',
-                                        'password' => 'Password',
-                                    ])
-                                    ->default(0)
-                                    ->live(),
-                                TextInput::make('passcode')
-                                    ->columns(1)
-                                    ->columnStart(1)
-                                    ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
-                                    ->password()
-                                    ->revealable()
-                                    ->rules('numeric|digits:6')
-                                    ->mask('999999')
-                                    ->hint('Enter a 6-digit passcode')
-                                    ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                                    ->dehydrated(fn (?string $state): bool => filled($state))
-                                    ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
-                                TextInput::make('password')
-                                    ->columns(1)
-                                    ->columnStart(1)
-                                    ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
-                                    ->password()
-                                    ->revealable()
-                                    ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                                    ->dehydrated(fn (?string $state): bool => filled($state))
-                                    ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                                    ->label('Kod')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle"></span><span x-text="kodPreviewLocal"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br />
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
+                                    )),
+                                Placeholder::make('localHub')
+                                    ->columnSpanFull()
+                                    ->label('Hub')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle"></span><span x-text="hubPreviewLocal"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br />
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreviewLocal"></span></span>')
+                                    )),
                             ]),
+                        Tabs\Tab::make('international')
+                            ->label('International')
+                            ->schema([
+                                Placeholder::make('localKod')
+                                    ->columnSpanFull()
+                                    ->label('Kod')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (Get $get): HtmlString => new HtmlString(
+                                        Blade::render('
+                                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                                <span x-text="kodPreview" class="align-middle"></span>
+                                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                                            </span><br />
+                                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
+                                        )
+                                    )),
+                                Placeholder::make('localHub')
+                                    ->columnSpanFull()
+                                    ->label('Hub')
+                                    ->columnSpan(2)
+                                    ->visibleOn('create')
+                                    ->content(fn (): HtmlString => new HtmlString(
+                                        Blade::render('
+                                            <span class="kod-value-style inline-flex items-center text-lg">
+                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                                <span class="align-middle"></span><span x-text="hubPreview"></span>
+                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                            </span><br />
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
+                                    )),
+                            ]),
+                    ])
+                    ->visibleOn('create'),
+                TextInput::make('name')
+                    ->label('Name')
+                    ->required()
+                    ->columnSpanFull(),
+                RichEditor::make('desc')
+                    ->hiddenOn('create')
+                    ->label('Description')
+                    ->columnSpanFull(),
+                Fieldset::make('Security')
+                    ->hiddenOn('create')
+                    ->columnSpan(2)
+                    ->columnStart(1)
+                    ->schema([
+                        Radio::make('is_secure')
+                            ->columnSpanFull()
+                            ->hiddenLabel()
+                            ->inline()
+                            ->options([
+                                0 => 'None',
+                                'passcode' => 'Passcode',
+                                'password' => 'Password',
+                            ])
+                            ->default(0)
+                            ->live(),
+                        TextInput::make('passcode')
+                            ->columns(1)
+                            ->columnStart(1)
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->password()
+                            ->revealable()
+                            ->rules('numeric|digits:6')
+                            ->mask('999999')
+                            ->hint('Enter a 6-digit passcode')
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                        TextInput::make('password')
+                            ->columns(1)
+                            ->columnStart(1)
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->password()
+                            ->revealable()
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
             ]);
     }
