@@ -257,15 +257,15 @@ class Subs extends ManageRelatedRecords
                             ->searchable()
                             ->columnSpan(1)
                             ->getSearchResultsUsing(function (string $search) {
-                                $presets = Preset::where('name', 'like', "%{$search}%")->limit(50)->get();
+                                $presets = Preset::where('name', 'like', "%{$search}%")->limit(20)->get();
 
                                 return $presets->mapWithKeys(function ($preset) {
                                     return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
                                 })->toArray();
                             })
-//                            ->options(Preset::all()->mapWithKeys(function ($item) {
-//                                return [$item->id => $item->name.' < '.$this->getRecord()->kod.'/'.$item->sub.' >'];
-//                            })->toArray())
+                            ->options(Preset::take(20)->get()->mapWithKeys(function ($preset) {
+                                return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
+                            })->toArray())
 //                            ->afterStateUpdated(function ($state) {
 //                                $this->preset = Preset::find($state);
 //                            })

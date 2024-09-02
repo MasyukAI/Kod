@@ -17,7 +17,8 @@ return new class extends Migration
             $table->foreignIdFor(ActionType::class)->constrained();
             $table->string('name');
             $table->string('sub');
-            $table->string('prefix');
+            $table->string('prefix')->nullable();
+            $table->string('suffix')->nullable();
             $table->timestamps();
         });
     }
