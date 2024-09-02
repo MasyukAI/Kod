@@ -271,8 +271,8 @@ class KodResource extends Resource
                     ->size(ActionSize::ExtraLarge)
                     ->color('kod'),
             ])
-            ->paginated([20, 50, 100])
-            ->defaultPaginationPageOption(20)
+            ->paginated([6, 14, 30])
+            ->defaultPaginationPageOption(6)
             ->extremePaginationLinks();
     }
 
