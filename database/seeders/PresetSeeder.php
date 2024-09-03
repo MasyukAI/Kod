@@ -9,14 +9,14 @@ class PresetSeeder extends Seeder
     public function run()
     {
         $platforms = [
-            ['action_type_id' => 2, 'name' => 'Facebook', 'sub' => 'facebook', 'prefix' => 'www.facebook.com/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'TikTok', 'sub' => 'tiktok', 'prefix' => 'www.tiktok.com/@', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Instagram', 'sub' => 'instagram', 'prefix' => 'www.instagram.com/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Facebook', 'sub' => 'facebook', 'prefix' => 'www.facebook.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'X', 'sub' => 'x', 'prefix' => 'www.x.com/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Threads', 'sub' => 'threads', 'prefix' => 'www.threads.net/@', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'YouTube', 'sub' => 'youtube', 'prefix' => 'www.youtube.com/@', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'LinkedIn', 'sub' => 'linkedin', 'prefix' => 'www.linkedin.com/in/', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'TikTok', 'sub' => 'tiktok', 'prefix' => 'www.tiktok.com/@', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'Threads', 'sub' => 'threads', 'prefix' => 'www.threads.net/@', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'WhatsApp', 'sub' => 'whatsapp', 'prefix' => 'wa.me/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Telegram', 'sub' => 'telegram', 'prefix' => 't.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'WhatsApp Business', 'sub' => 'whatsappbusiness', 'prefix' => 'wa.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Reddit', 'sub' => 'reddit', 'prefix' => 'www.reddit.com/user/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Tumblr', 'sub' => 'tumblr', 'prefix' => 'www.tumblr.com/', 'suffix' => null],
@@ -31,7 +31,6 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Github', 'sub' => 'github', 'prefix' => 'github.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'GitLab', 'sub' => 'gitlab', 'prefix' => 'gitlab.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'Telegram', 'sub' => 'telegram', 'prefix' => 't.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'WeChat', 'sub' => 'wechat', 'prefix' => 'www.wechat.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'WeChat Work', 'sub' => 'wechatwork', 'prefix' => 'work.weixin.qq.com/', 'suffix' => null],

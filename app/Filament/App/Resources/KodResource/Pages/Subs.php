@@ -267,7 +267,7 @@ class Subs extends ManageRelatedRecords
                                     return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
                                 })->toArray();
                             })
-                            ->options(Preset::take(10)->get()->mapWithKeys(function ($preset) {
+                            ->options(Preset::all()->mapWithKeys(function ($preset) {
                                 return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
                             })->toArray())
                             ->afterStateUpdated(function ($state) {

@@ -232,7 +232,7 @@ input:-webkit-autofill:active {
 }
 
 .kods-create nav.fi-tabs, .subs-create nav.fi-tabs {
-    @apply dark:bg-[#40916c] !important;
+    @apply dark:bg-[#000000] !important;
 }
 
 .kods-create button.fi-tabs-item, .subs-create button.fi-tabs-item {
