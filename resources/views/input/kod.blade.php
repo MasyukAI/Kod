@@ -12,7 +12,6 @@
         <label for="inputKod">
             <input
                 @class([
-                    'lowercase',
                     'w-full',
                     'bg-black',
                     'font-inter',
