@@ -243,7 +243,11 @@ class Subs extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'subs-preset',
                     ])
-                    ->modalSubmitActionLabel('Add')
+                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        //                        $action->color(fn (): string => $this->kodAvailability ? 'success' : 'gray');
+                        //                        $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
+                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
+                    })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus')
@@ -257,18 +261,18 @@ class Subs extends ManageRelatedRecords
                             ->searchable()
                             ->columnSpan(1)
                             ->getSearchResultsUsing(function (string $search) {
-                                $presets = Preset::where('name', 'like', "%{$search}%")->limit(20)->get();
+                                $presets = Preset::where('name', 'like', "%{$search}%")->limit(10)->get();
 
                                 return $presets->mapWithKeys(function ($preset) {
                                     return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
                                 })->toArray();
                             })
-                            ->options(Preset::take(20)->get()->mapWithKeys(function ($preset) {
+                            ->options(Preset::take(10)->get()->mapWithKeys(function ($preset) {
                                 return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
                             })->toArray())
-//                            ->afterStateUpdated(function ($state) {
-//                                $this->preset = Preset::find($state);
-//                            })
+                            ->afterStateUpdated(function ($state) {
+                                $this->preset = Preset::find($state);
+                            })
                             ->getOptionLabelUsing(function ($value): string {
                                 $preset = Preset::find($value);
 
