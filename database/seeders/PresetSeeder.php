@@ -25,8 +25,8 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Flickr', 'sub' => 'flickr', 'prefix' => 'www.flickr.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Behance', 'sub' => 'behance', 'prefix' => 'www.behance.net/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Medium', 'sub' => 'medium', 'prefix' => 'medium.com/', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'WordPress', 'sub' => 'wordpress', 'prefix' => null, 'suffix' => 'wordpress.com'],
-            ['action_type_id' => 2, 'name' => 'Blogger', 'sub' => 'blogger', 'prefix' => null, 'suffix' => 'blogspot.com'],
+            ['action_type_id' => 2, 'name' => 'WordPress', 'sub' => 'wordpress', 'prefix' => null, 'suffix' => '.wordpress.com'],
+            ['action_type_id' => 2, 'name' => 'Blogger', 'sub' => 'blogger', 'prefix' => null, 'suffix' => '.blogspot.com'],
             ['action_type_id' => 2, 'name' => 'Discord', 'sub' => 'discord', 'prefix' => 'discord.gg/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Github', 'sub' => 'github', 'prefix' => 'github.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'GitLab', 'sub' => 'gitlab', 'prefix' => 'gitlab.com/', 'suffix' => null],
@@ -67,6 +67,7 @@ class PresetSeeder extends Seeder
                 'name' => $platform['name'],
                 'sub' => $platform['sub'],
                 'prefix' => $platform['prefix'],
+                'suffix' => $platform['suffix'],
             ]);
         }
     }

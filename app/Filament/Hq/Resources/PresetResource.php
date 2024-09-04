@@ -5,6 +5,7 @@ namespace App\Filament\Hq\Resources;
 use App\Filament\Hq\Resources\PresetResource\Pages;
 use App\Models\Preset;
 use Filament\Forms;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -24,6 +25,11 @@ class PresetResource extends Resource
                 Forms\Components\Select::make('action_type_id')
                     ->relationship('actionType', 'id')
                     ->required(),
+                FileUpload::make('logo')
+                    ->dehydrated(false)
+                    ->disk('public')
+                    ->directory('images/presets')
+                    ->getUploadedFileNameForStorageUsing(fn ($record) => strtolower(str_replace(' ', '', $record->name)).'.svg'),
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -43,7 +49,7 @@ class PresetResource extends Resource
                 Tables\Columns\TextColumn::make('actionType.id')
                     ->numeric()
                     ->sortable(),
-                ImageColumn::make('Image')
+                ImageColumn::make('logo')
                     ->defaultImageUrl(function ($record) {
                         $name = strtolower(str_replace(' ', '', $record->name));
 

@@ -94,7 +94,13 @@ class KodResource extends Resource
                             ->leftJoin('action_types', function (JoinClause $join) {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
-                    })->select('kods.*', 'action_types.action as action_type', 'actions.value as value', 'actions.is_active as action_active');
+                    })->select(
+                        'kods.*',
+                        'action_types.action as action_type',
+                        'action_types.key as action_key',
+                        'action_types.protocol as action_protocol',
+                        'actions.value as value',
+                        'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -146,8 +152,8 @@ class KodResource extends Resource
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
-                                    if ($record->type == 'url') {
-                                        return Str::start($state, 'https://');
+                                    if ($record->action_key == 'url') {
+                                        return Str::start($state, $record->action_protocol);
                                     } else {
                                         return null;
                                     }
@@ -197,7 +203,7 @@ class KodResource extends Resource
                         $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        $action->color(fn (): string => $livewire->kodAvailability ? 'success' : 'gray');
+                        $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
                         $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
@@ -211,6 +217,7 @@ class KodResource extends Resource
                     ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
                         'record' => $record->id,
                     ]))
+                    ->databaseTransaction()
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['user_id'] = auth()->id();
 
@@ -410,7 +417,7 @@ class KodResource extends Resource
                     ])
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
-                        ->color(fn ($livewire): string => $livewire->checkAvailability ? 'success' : 'gray')
+                        ->color(fn ($livewire): string => $livewire->checkAvailability ? 'primary' : 'grey')
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $livewire, $state): void {
                             if (strlen($state) < 5 || strlen($state) > 30) {
@@ -472,7 +479,6 @@ class KodResource extends Resource
                             ->label('Local')
                             ->schema([
                                 Placeholder::make('localKod')
-                                    ->columnSpanFull()
                                     ->label('Kod')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -486,7 +492,6 @@ class KodResource extends Resource
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
                                     )),
                                 Placeholder::make('localHub')
-                                    ->columnSpanFull()
                                     ->label('Hub')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -504,7 +509,6 @@ class KodResource extends Resource
                             ->label('International')
                             ->schema([
                                 Placeholder::make('localKod')
-                                    ->columnSpanFull()
                                     ->label('Kod')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -519,7 +523,6 @@ class KodResource extends Resource
                                         )
                                     )),
                                 Placeholder::make('localHub')
-                                    ->columnSpanFull()
                                     ->label('Hub')
                                     ->columnSpan(2)
                                     ->visibleOn('create')

@@ -10,6 +10,7 @@ use App\Rules\CreateSub;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
@@ -18,6 +19,7 @@ use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
@@ -58,6 +60,10 @@ class Subs extends ManageRelatedRecords
     public ?bool $kodAvailability = null;
 
     public string $primary;
+
+    public string $prefix = '';
+
+    public string $suffix = '';
 
     protected ?Preset $preset = null;
 
@@ -102,7 +108,13 @@ class Subs extends ManageRelatedRecords
                         ->leftJoin('action_types', function (JoinClause $join) {
                             $join->on('actions.action_type_id', '=', 'action_types.id');
                         });
-                })->select('kods.*', 'action_types.action as action_type', 'actions.value as value', 'actions.is_active as action_active');
+                })->select(
+                    'kods.*',
+                    'action_types.action as action_type',
+                    'action_types.key as action_key',
+                    'action_types.protocol as action_protocol',
+                    'actions.value as value',
+                    'actions.is_active as action_active');
             })
             ->columns([
                 Grid::make([
@@ -118,7 +130,7 @@ class Subs extends ManageRelatedRecords
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
                                     ->sortable()
-                                    ->copyableState(fn ($state, $record) => '< '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' >')
+                                    ->copyableState(fn ($state) => '< '.$state.' >')
                                     ->copyable()
                                     ->copyMessage('</> copied')
                                     ->searchable()
@@ -155,8 +167,8 @@ class Subs extends ManageRelatedRecords
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
-                                    if ($record->type == 'url') {
-                                        return Str::start($state, 'https://');
+                                    if ($record->action_key == 'url') {
+                                        return Str::start($state, $record->action_protocol);
                                     } else {
                                         return null;
                                     }
@@ -261,7 +273,7 @@ class Subs extends ManageRelatedRecords
                             ->searchable()
                             ->columnSpan(1)
                             ->getSearchResultsUsing(function (string $search) {
-                                $presets = Preset::where('name', 'like', "%{$search}%")->limit(10)->get();
+                                $presets = Preset::where('name', 'like', "{$search}%")->get();
 
                                 return $presets->mapWithKeys(function ($preset) {
                                     return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
@@ -270,46 +282,70 @@ class Subs extends ManageRelatedRecords
                             ->options(Preset::all()->mapWithKeys(function ($preset) {
                                 return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
                             })->toArray())
-                            ->afterStateUpdated(function ($state) {
+                            ->afterStateUpdated(function ($state, Set $set) {
                                 $this->preset = Preset::find($state);
+                                $set('prefix', $this->preset?->prefix);
+                                $set('suffix', $this->preset?->suffix);
+                                $set('protocol', $this->preset?->type->protocol);
+                                $set('value_label', $this->preset?->type->action);
+                                $set('value', '');
                             })
                             ->getOptionLabelUsing(function ($value): string {
                                 $preset = Preset::find($value);
 
                                 return static::getCleanOptionString($preset, $this->getRecord()->kod);
                             }),
+                        Hidden::make('prefix'),
+                        Hidden::make('suffix'),
+                        Hidden::make('protocol'),
                         TextInput::make('value')
                             ->required()
+                            ->afterStateUpdated(function ($state, Get $get, Set $set) {
+                                $prefix = $get('prefix');
+                                $suffix = $get('suffix');
+
+                                $set('value', $this->extractUsername($state, $prefix, $suffix));
+                            })
+                            ->live(debounce: 500)
                             ->visible(fn (Get $get) => $get('preset_id'))
-                            ->label(fn () => $this->preset?->type->action)
-                            ->prefix(fn () => $this->preset?->type->protocol.$this->preset?->prefix, isInline: true),
+                            ->label(fn (Get $get) => $get('value_label'))
+                            ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
+                            ->suffix(fn (Get $get) => $get('suffix'), isInline: true),
+                        Placeholder::make('test_link')
+                            ->label('Test Link')
+                            ->visible(fn (Get $get) => $get('preset_id'))
+                            ->content(function (Get $get): HtmlString {
+                                $link = $get('protocol').$get('prefix').$get('value').$get('suffix');
+
+                                return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
+                            }),
                     ])
                     ->action(function (array $data): void {
                         $preset = Preset::find($data['preset_id']);
-                        $record = $this->getRecord();
-                        $userId = auth()->id();
-                        $value = $data['value'];
 
-                        $data = array_merge($data, [
+                        $value = ($preset->prefix ?? '').$data['value'].($preset->suffix ?? '');
+
+                        $kodData = array_merge($data, [
                             'kod' => $preset->sub,
                             'name' => $preset->name,
-                            'parent_id' => $record->id,
-                            'user_id' => $userId,
-                            'sub' => "{$record->kod}/{$preset->sub}",
+                            'parent_id' => $this->getRecord()->id,
+                            'user_id' => auth()->id(),
+                            'sub' => "{$this->getRecord()->kod}/{$preset->sub}",
                             'is_active' => true,
                         ]);
 
-                        unset($data['value']);
+                        unset($kodData['value']);
 
-                        $kod = Kod::create($data);
+                        $kod = Kod::create($kodData);
 
                         $kod->actions()->create([
                             'action_type_id' => $preset->action_type_id,
                             'name' => $preset->name,
-                            'value' => $preset->prefix.$value,
+                            'value' => $value,
                             'is_active' => true,
                         ]);
                     }),
+
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -319,7 +355,7 @@ class Subs extends ManageRelatedRecords
                         $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        $action->color(fn (): string => $this->kodAvailability ? 'success' : 'gray');
+                        $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
                         $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
@@ -385,7 +421,7 @@ class Subs extends ManageRelatedRecords
                     ->columnSpanFull()
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
-                        ->color(fn (): string => $this->checkAvailability ? 'success' : 'gray')
+                        ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $state): void {
                             if (strlen($state) < 1 || strlen($state) > 33) {
@@ -411,6 +447,7 @@ class Subs extends ManageRelatedRecords
                     ->suffixIconColor(fn () => $this->kodAvailability ? 'success' : 'danger')
                     ->rules(fn () => [new CreateSub($this->getRecord()->id)])
                     ->autofocus()
+                    ->columnSpan(2)
                     ->required()
                     ->minLength(1)
                     ->maxLength(33)
@@ -424,7 +461,6 @@ class Subs extends ManageRelatedRecords
                             ->label('Local')
                             ->schema([
                                 Placeholder::make('localKod')
-                                    ->columnSpanFull()
                                     ->label('Kod')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -438,7 +474,6 @@ class Subs extends ManageRelatedRecords
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
                                     )),
                                 Placeholder::make('localHub')
-                                    ->columnSpanFull()
                                     ->label('Hub')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -456,7 +491,6 @@ class Subs extends ManageRelatedRecords
                             ->label('International')
                             ->schema([
                                 Placeholder::make('localKod')
-                                    ->columnSpanFull()
                                     ->label('Kod')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -471,7 +505,6 @@ class Subs extends ManageRelatedRecords
                                         )
                                     )),
                                 Placeholder::make('localHub')
-                                    ->columnSpanFull()
                                     ->label('Hub')
                                     ->columnSpan(2)
                                     ->visibleOn('create')
@@ -490,7 +523,7 @@ class Subs extends ManageRelatedRecords
                 TextInput::make('name')
                     ->label('Name')
                     ->required()
-                    ->columnSpanFull(),
+                    ->columnSpan(2),
                 RichEditor::make('desc')
                     ->hiddenOn('create')
                     ->label('Description')
@@ -548,5 +581,27 @@ class Subs extends ManageRelatedRecords
                 ->with('image', $image)
                 ->render();
 
+    }
+
+    public function extractUsername($value, $prefix, $suffix): string
+    {
+
+        if ($prefix) {
+            $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
+        }
+
+        if ($suffix) {
+            $parsedUrl = parse_url($value);
+            $host = $parsedUrl['host'] ?? '';
+
+            $hostParts = explode('.', $host);
+
+            if (count($hostParts) > 2) {
+
+                $value = $hostParts[0];
+            }
+        }
+
+        return $value;
     }
 }
