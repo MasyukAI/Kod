@@ -65,6 +65,8 @@ class Subs extends ManageRelatedRecords
 
     public string $suffix = '';
 
+    public ?string $preset_value = null;
+
     protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -256,8 +258,12 @@ class Subs extends ManageRelatedRecords
                         'class' => 'subs-preset',
                     ])
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        //                        $action->color(fn (): string => $this->kodAvailability ? 'success' : 'gray');
-                        //                        $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
+                        $action->color(function (): string {
+                            return $this->preset_value ? 'primary' : 'gray';
+                        });
+                        $action->disabled(function (): bool {
+                            return $this->preset_value ? false : true;
+                        });
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -295,14 +301,15 @@ class Subs extends ManageRelatedRecords
 
                                 return static::getCleanOptionString($preset, $this->getRecord()->kod);
                             }),
-                        Hidden::make('prefix'),
-                        Hidden::make('suffix'),
-                        Hidden::make('protocol'),
+                        Hidden::make('prefix')->dehydrated(false),
+                        Hidden::make('suffix')->dehydrated(false),
+                        Hidden::make('protocol')->dehydrated(false),
                         TextInput::make('value')
                             ->required()
                             ->afterStateUpdated(function ($state, Get $get, Set $set) {
                                 $prefix = $get('prefix');
                                 $suffix = $get('suffix');
+                                $this->preset_value = $state;
 
                                 $set('value', $this->extractUsername($state, $prefix, $suffix));
                             })
