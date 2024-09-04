@@ -12,8 +12,8 @@
     >
         <img
             class="link-each-image"
-            data-src="assets/images/{{ strtolower($sub->name) }}.svg"
-            src="assets/images/{{ strtolower($sub->name) }}.svg"
+            data-src="{{ asset('storage/images/presets/' . strtolower($sub->name)) . '.svg' }}"
+            src="{{ asset('storage/images/presets/' . strtolower($sub->name)) . '.svg' }}"
             alt="{{ strtolower($sub->name) }}"
         />
         <span class="item-title text-center">{{ $sub->name }} < {{ $sub->sub }} ></span>

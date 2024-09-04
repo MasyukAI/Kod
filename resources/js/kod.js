@@ -3,7 +3,44 @@ import '../css/app.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
 Alpine.data('kodData', () => ({
-    init() {},
+    init() {
+        Livewire.on('invalidPasscode', () => {
+            this.invalidPasscode = true;
+            this.passcode = [];
+            const firstInput = document.getElementById('pin1');
+            setTimeout(() => {
+                this.invalidPasscode = false;
+                firstInput.readOnly = false;
+                firstInput.focus();
+            }, 500);
+        });
+
+        Livewire.on('validPasscode', () => {
+            this.validPasscode = true;
+            setTimeout(() => {
+                this.validPasscode = false;
+                Livewire.getByName('kod')[0].inputType = 'kod';
+                this.inputKod = '';
+            }, 500);
+        });
+
+        Livewire.on('invalidPassword', () => {
+            this.invalidPassword = true;
+            setTimeout(() => {
+                this.invalidPassword = false;
+                this.inputPassword = '';
+            }, 750);
+        });
+
+        Livewire.on('validPassword', () => {
+            this.invalidPassword = false;
+            this.validPassword = true;
+            setTimeout(() => {
+                this.validPassword = false;
+                Livewire.getByName('kod')[0].inputType = 'kod';
+            }, 500);
+        });
+    },
 
     inputPassword: '',
 
@@ -72,43 +109,6 @@ Alpine.data('kodData', () => ({
         }
     },
 }));
-
-Livewire.on('invalidPasscode', () => {
-    this.invalidPasscode = true;
-    this.passcode = [];
-    const firstInput = document.getElementById('pin1');
-    setTimeout(() => {
-        this.invalidPasscode = false;
-        firstInput.readOnly = false;
-        firstInput.focus();
-    }, 500);
-});
-
-Livewire.on('validPasscode', () => {
-    this.validPasscode = true;
-    setTimeout(() => {
-        this.validPasscode = false;
-        Livewire.getByName('kod')[0].inputType = 'kod';
-        this.inputKod = '';
-    }, 500);
-});
-
-Livewire.on('invalidPassword', () => {
-    this.invalidPassword = true;
-    setTimeout(() => {
-        this.invalidPassword = false;
-        this.inputPassword = '';
-    }, 750);
-});
-
-Livewire.on('validPassword', () => {
-    this.invalidPassword = false;
-    this.validPassword = true;
-    setTimeout(() => {
-        this.validPassword = false;
-        Livewire.getByName('kod')[0].inputType = 'kod';
-    }, 500);
-});
 
 Livewire.on('prefetch', (url) => {
     const prefetchLink = document.createElement('link');

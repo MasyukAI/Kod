@@ -17,6 +17,7 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'YouTube', 'sub' => 'youtube', 'prefix' => 'www.youtube.com/@', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'LinkedIn', 'sub' => 'linkedin', 'prefix' => 'www.linkedin.com/in/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Telegram', 'sub' => 'telegram', 'prefix' => 't.me/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'WhatsApp', 'sub' => 'whatsapp', 'prefix' => 'wa.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'WhatsApp Business', 'sub' => 'whatsappbusiness', 'prefix' => 'wa.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Reddit', 'sub' => 'reddit', 'prefix' => 'www.reddit.com/user/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Tumblr', 'sub' => 'tumblr', 'prefix' => 'www.tumblr.com/', 'suffix' => null],
