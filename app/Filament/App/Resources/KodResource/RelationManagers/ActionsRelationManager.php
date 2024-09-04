@@ -7,7 +7,6 @@ use App\Models\ActionType;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Columns\Layout\Grid;
@@ -17,7 +16,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
@@ -44,7 +42,7 @@ class ActionsRelationManager extends RelationManager
     {
         return $form
             ->extraAttributes([
-                'x-data' => 'createAction',
+                //                'x-data' => 'createAction',
             ])
             ->schema([
                 Forms\Components\Select::make('action_type_id')
@@ -54,44 +52,44 @@ class ActionsRelationManager extends RelationManager
                     ->live()
                     ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
                     ->hiddenOn('edit'),
-                Forms\Components\RichEditor::make('message_value')
+                Forms\Components\RichEditor::make('value')
                     ->label('Message')
                     ->columnSpanFull()
                     ->disableToolbarButtons(['attachFiles'])
                     ->required()
                     ->visible(fn (Get $get) => $get('action_type_id') == 3),
-                Forms\Components\TextInput::make('url_value')
-                    ->extraAlpineAttributes(['x-model' => 'urlValue', '@input' => 'sanitizeUrl'])
+                Forms\Components\TextInput::make('value')
+//                    ->extraAlpineAttributes(['x-model' => 'urlValue', '@input' => 'sanitizeUrl'])
                     ->label('URL')
-                    ->hintAction(Forms\Components\Actions\Action::make('Check URL')
-                        ->label('Check URL')
-                        ->icon('heroicon-m-clipboard')
-                        ->action(function (Get $get, Set $set, $state) {
-                            $protocol = ActionType::find($get('action_type_id'))?->protocol;
+//                    ->hintAction(Forms\Components\Actions\Action::make('Check URL')
+//                        ->label('Check URL')
+//                        ->icon('heroicon-m-clipboard')
+//                        ->action(function (Get $get, Set $set, $state) {
+//                            $protocol = ActionType::find($get('action_type_id'))?->protocol;
+//
+//                            $url = $state; // Assume 'url' is the field you are validating
+//
+//                            //                            dd($url);
+//
+//                            // Perform the HTTP POST request to validate the URL
+////                            try {
+////                                $response = Http::get($url);
+////
+////                                if ($response->successful()) {
+////                                    // URL is valid, perform your logic here
+////                                    $set('urlValidity', true);
+////                                } else {
+////                                    // URL is not valid
+////                                    $set('urlValidity', false);
+////                                }
+////                            } catch (\Exception $e) {
+////                                // Handle exceptions, such as connection failures
+////                                $set('urlValidity', false);
+////                            }
+//
+//                            $set('urlStatus', true);
+//                        })
 
-                            $url = $state; // Assume 'url' is the field you are validating
-
-                            //                            dd($url);
-
-                            // Perform the HTTP POST request to validate the URL
-                            try {
-                                $response = Http::get($url);
-
-                                if ($response->successful()) {
-                                    // URL is valid, perform your logic here
-                                    $set('urlValidity', true);
-                                } else {
-                                    // URL is not valid
-                                    $set('urlValidity', false);
-                                }
-                            } catch (\Exception $e) {
-                                // Handle exceptions, such as connection failures
-                                $set('urlValidity', false);
-                            }
-
-                            $set('urlStatus', true);
-                        })
-                    )
                     ->columnSpanFull()
                     ->live(debounce: 500)
                     ->required()
@@ -110,18 +108,18 @@ class ActionsRelationManager extends RelationManager
 
                         return Str::startsWith($protocol, 'facetime');
                     }),
-                Forms\Components\Hidden::make('urlValidity')
-                    ->extraFieldWrapperAttributes(['x-model' => 'urlValidity']),
-                Forms\Components\Placeholder::make('urlStatus')
-                    ->columnSpanFull()
-                    ->hiddenLabel()
-                    ->visible(fn ($state) => $state)
-                    ->content(function () {
-                        return new HtmlString(Blade::render(
-                            '<span x-show="urlValidity" class="text-green-500">URL is valid</span>
-                                    <span x-show="!urlValidity" class="text-red-500">URL is invalid</span>'
-                        ));
-                    }),
+                //                Forms\Components\Hidden::make('urlValidity')
+                //                    ->extraFieldWrapperAttributes(['x-model' => 'urlValidity']),
+                //                Forms\Components\Placeholder::make('urlStatus')
+                //                    ->columnSpanFull()
+                //                    ->hiddenLabel()
+                //                    ->visible(fn ($state) => $state)
+                //                    ->content(function () {
+                //                        return new HtmlString(Blade::render(
+                //                            '<span x-show="urlValidity" class="text-green-500">URL is valid</span>
+                //                                    <span x-show="!urlValidity" class="text-red-500">URL is invalid</span>'
+                //                        ));
+                //                    }),
                 Forms\Components\TextInput::make('name')
                     ->columnSpan(1)
                     ->columnStart(1)
