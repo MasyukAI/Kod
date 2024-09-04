@@ -52,10 +52,9 @@ class PresetResource extends Resource
                 ImageColumn::make('logo')
                     ->defaultImageUrl(function ($record) {
                         $name = strtolower(str_replace(' ', '', $record->name));
+                        $timestamp = time(); // Get the current timestamp
 
-                        return asset('storage/images/presets/'.$name.'.svg');
-
-                        //                        return config('app.url').'/assets/images/'.$name.'.svg';
+                        return asset('storage/images/presets/'.$name.'.svg').'?v='.$timestamp;
                     }),
                 Tables\Columns\TextColumn::make('name')
                     ->sortable()
