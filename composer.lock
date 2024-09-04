@@ -7803,12 +7803,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/sairiz/simple-qrcode.git",
-                "reference": "73411685c0377c5e84d13cb166ce305748540409"
+                "reference": "1f712e9bf80fe77db100bb71041c10a87a78cf46"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/73411685c0377c5e84d13cb166ce305748540409",
-                "reference": "73411685c0377c5e84d13cb166ce305748540409",
+                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/1f712e9bf80fe77db100bb71041c10a87a78cf46",
+                "reference": "1f712e9bf80fe77db100bb71041c10a87a78cf46",
                 "shasum": ""
             },
             "require": {
@@ -7867,7 +7867,7 @@
             "support": {
                 "source": "https://github.com/sairiz/simple-qrcode/tree/develop"
             },
-            "time": "2024-08-01T19:35:38+00:00"
+            "time": "2024-09-04T05:18:40+00:00"
         },
         {
             "name": "spatie/browsershot",
