@@ -111,7 +111,8 @@ it('will show message if code is valid & active & no passcode & type message', f
         'protocol' => 'https://',
     ]);
     ActionType::factory()->create([
-        'key' => 'Message',
+        'key' => 'modal',
+        'protocol' => 'filament-message',
         'action' => 'Display a message',
     ]);
     Kod::factory()
