@@ -63,6 +63,8 @@ class PresetResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('prefix')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('suffix')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
