@@ -3,7 +3,7 @@
         <div class="px-2 py-3">
             <div class="h-12 w-12">
                 <img
-                    src="{{ url('/assets/images/' . $image . '.svg') }}"
+                    src="{{ asset('storage/images/presets/' . $image . '.svg') }}"
                     alt="{{ $name }}"
                     role="img"
                     class="h-full w-full overflow-hidden object-cover shadow"
