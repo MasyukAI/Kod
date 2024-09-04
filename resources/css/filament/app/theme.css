@@ -1,4 +1,5 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
+@import '../panel.css';
 
 @config 'tailwind.config.js';
 
@@ -119,32 +120,6 @@
     .qr-right .gradient .fi-fo-component-ctn {
         grid-template-columns: 1fr 1fr auto !important;
     }
-}
-
-.fi-simple-main,
-.fi-topbar nav,
-.fi-ta-record,
-.fi-sidebar,
-.fi-sidebar-header,
-.fi-modal-window,
-.fi-section-content-ctn,
-.fi-ta-header-ctn {
-    @apply bg-black !important;
-}
-
-.fi-ta-content,
-.fi-ta-header-toolbar,
-.fi-pagination,
-.fi-ta-content-grid {
-    @apply bg-[#081c15] !important;
-}
-
-.fi-dropdown-panel {
-    @apply bg-[#1b4332] !important;
-}
-
-.fi-ta-content > div:first-child {
-    @apply bg-[#1b4332] !important;
 }
 
 .mykods .fi-ta-actions,

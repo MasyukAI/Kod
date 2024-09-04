@@ -91,5 +91,7 @@ return [
 
     'app_domain' => env('APP_DOMAIN'),
 
+    'hq_domain' => env('HQ_DOMAIN'),
+
     'qr_color_id' => env('QR_COLOR_ID'),
 ];

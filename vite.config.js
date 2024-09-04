@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/js/hub.js',
                 'resources/css/filament/admin/theme.css',
                 'resources/css/filament/app/theme.css',
+                'resources/css/filament/hq/theme.css',
             ],
             refresh: [...refreshPaths, 'app/Livewire/**', 'app/Filament/**'],
         }),

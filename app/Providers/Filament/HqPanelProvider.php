@@ -2,13 +2,13 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Admin\Pages\Auth\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -24,9 +24,16 @@ class HqPanelProvider extends PanelProvider
     {
         return $panel
             ->id('hq')
-            ->path('hq')
+            ->domain(config('filament.hq_domain'))
+            ->brandLogo(asset('images/logo.svg'))
+            ->brandLogoHeight('2.5rem')
+            ->darkMode(true, true)
+            ->darkModeBrandLogo(asset('images/main-green-logo.png'))
+            ->favicon(asset('images/favgreen.ico'))
+            ->login(Login::class)
             ->colors([
-                'primary' => Color::Amber,
+                'gray' => '#081c15',
+                'primary' => '#33cc33',
             ])
             ->discoverResources(in: app_path('Filament/Hq/Resources'), for: 'App\\Filament\\Hq\\Resources')
             ->discoverPages(in: app_path('Filament/Hq/Pages'), for: 'App\\Filament\\Hq\\Pages')
@@ -51,6 +58,8 @@ class HqPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->viteTheme('resources/css/filament/hq/theme.css')
+            ->spa();
     }
 }

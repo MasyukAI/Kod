@@ -40,6 +40,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -279,15 +280,54 @@ class Subs extends ManageRelatedRecords
                             ->searchable()
                             ->columnSpan(1)
                             ->getSearchResultsUsing(function (string $search) {
-                                $presets = Preset::where('name', 'like', "{$search}%")->get();
+                                // Step 1: Get the current selected preset IDs
+                                $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
+                                    ->whereNotNull('preset_id')
+                                    ->pluck('preset_id')
+                                    ->toArray();
 
-                                return $presets->mapWithKeys(function ($preset) {
-                                    return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
-                                })->toArray();
+                                // Create a unique cache key that includes selectedPresetIds and the search term
+                                $cacheKey = 'presets_search_'.md5(serialize($selectedPresetIds));
+
+                                // Attempt to retrieve the results from the cache
+                                return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
+                                    // Step 2: Get the filtered presets based on the search term
+                                    $presets = Preset::whereNotIn('id', $selectedPresetIds)
+                                        ->where('name', 'like', "{$search}%")
+                                        ->get();
+
+                                    // Step 3: Map presets to dropdown options
+                                    return $presets->mapWithKeys(function ($preset) {
+                                        return [
+                                            $preset->id => static::getCleanOptionString($preset, $this->getRecord()->kod),
+                                        ];
+                                    })->toArray();
+                                });
                             })
-                            ->options(Preset::all()->mapWithKeys(function ($preset) {
-                                return [$preset->getKey() => static::getCleanOptionString($preset, $this->getRecord()->kod)];
-                            })->toArray())
+                            ->options(function () {
+                                // Step 1: Get the current selected preset IDs
+                                $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
+                                    ->whereNotNull('preset_id')
+                                    ->pluck('preset_id')
+                                    ->toArray();
+
+                                // Create a unique cache key that includes selectedPresetIds
+                                $cacheKey = 'presets_options_'.md5(serialize($selectedPresetIds));
+
+                                // Attempt to retrieve the results from the cache
+                                return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
+                                    // Step 2: Get the remaining presets
+                                    $presets = Preset::whereNotIn('id', $selectedPresetIds)
+                                        ->get()
+                                        ->mapWithKeys(function ($preset) {
+                                            return [
+                                                $preset->id => static::getCleanOptionString($preset, $this->getRecord()->kod),
+                                            ];
+                                        });
+
+                                    return $presets->toArray();
+                                });
+                            })
                             ->afterStateUpdated(function ($state, Set $set) {
                                 $this->preset = Preset::find($state);
                                 $set('prefix', $this->preset?->prefix);
