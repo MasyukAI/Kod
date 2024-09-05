@@ -2,4 +2,4 @@
 
 Schedule::command('cloudflare:reload')->daily();
 
-Schedule::exec('bash '.base_path('scripts/download-ip2location-bin.sh'))->everyFourMinutes();
+Schedule::exec('bash '.base_path('script/download-ip2location-bin.sh'))->everyFourMinutes();
