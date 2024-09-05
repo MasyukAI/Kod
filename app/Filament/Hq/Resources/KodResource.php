@@ -69,6 +69,9 @@ class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(function ($query) {
+                $query->withoutGlobalScopes(['user']);
+            })
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')
                     ->numeric()

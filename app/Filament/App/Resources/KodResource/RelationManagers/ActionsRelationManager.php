@@ -4,9 +4,12 @@ namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
 use App\Models\Action;
 use App\Models\ActionType;
+use Filament\Actions\StaticAction;
 use Filament\Forms;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Columns\Layout\Grid;
@@ -16,13 +19,19 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
 
 class ActionsRelationManager extends RelationManager
 {
+    protected static ?bool $urlFormat = null;
+
     protected static string $relationship = 'actions';
+
+    protected static ?bool $urlValidity = null;
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
@@ -41,9 +50,6 @@ class ActionsRelationManager extends RelationManager
     public function form(Form $form): Form
     {
         return $form
-            ->extraAttributes([
-                //                'x-data' => 'createAction',
-            ])
             ->schema([
                 Forms\Components\Select::make('action_type_id')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
@@ -52,45 +58,58 @@ class ActionsRelationManager extends RelationManager
                     ->live()
                     ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
                     ->hiddenOn('edit'),
-                Forms\Components\RichEditor::make('value')
+                Forms\Components\RichEditor::make('value_message')
                     ->label('Message')
                     ->columnSpanFull()
                     ->disableToolbarButtons(['attachFiles'])
                     ->required()
                     ->visible(fn (Get $get) => $get('action_type_id') == 3),
-                Forms\Components\TextInput::make('value')
-//                    ->extraAlpineAttributes(['x-model' => 'urlValue', '@input' => 'sanitizeUrl'])
-                    ->label('URL')
-//                    ->hintAction(Forms\Components\Actions\Action::make('Check URL')
-//                        ->label('Check URL')
-//                        ->icon('heroicon-m-clipboard')
-//                        ->action(function (Get $get, Set $set, $state) {
-//                            $protocol = ActionType::find($get('action_type_id'))?->protocol;
-//
-//                            $url = $state; // Assume 'url' is the field you are validating
-//
-//                            //                            dd($url);
-//
-//                            // Perform the HTTP POST request to validate the URL
-////                            try {
-////                                $response = Http::get($url);
-////
-////                                if ($response->successful()) {
-////                                    // URL is valid, perform your logic here
-////                                    $set('urlValidity', true);
-////                                } else {
-////                                    // URL is not valid
-////                                    $set('urlValidity', false);
-////                                }
-////                            } catch (\Exception $e) {
-////                                // Handle exceptions, such as connection failures
-////                                $set('urlValidity', false);
-////                            }
-//
-//                            $set('urlStatus', true);
-//                        })
+                Forms\Components\TextInput::make('value_url')
+                    ->afterStateUpdated(function (Set $set, $state) {
+                        $newState = $this->processUrl($state);
 
+                        $set('value_url', $newState);
+                    })
+//                    ->extraAlpineAttributes(['x-' => 'urlValue', '@input' => 'sanitizeUrl'])
+                    ->label('URL')
+                    ->hintAction(Forms\Components\Actions\Action::make('validateURL')
+                        ->label('Validate URL')
+                        ->color(function () {
+                            return self::$urlFormat ? 'success' : 'grey';
+                        })
+                        ->icon('heroicon-m-clipboard')
+                        ->action(function (Get $get, Set $set, $state) {
+                            if ($state === null) {
+                                self::$urlValidity = false;
+
+                                return;
+                            }
+                            $protocol = ActionType::find($get('action_type_id'))?->protocol;
+
+                            $url = $state;
+
+                            try {
+                                $response = Http::get($url);
+
+                                if ($response->successful()) {
+                                    // URL is valid, perform your logic here
+                                    self::$urlValidity = true;
+                                } else {
+                                    // URL is not valid
+                                    self::$urlValidity = false;
+                                }
+                            } catch (\Exception $e) {
+                                // Handle exceptions, such as connection failures
+                                self::$urlValidity = false;
+                            }
+                        }))
                     ->columnSpanFull()
+                    ->suffixIcon(fn () => self::$urlValidity === true
+                        ? 'heroicon-o-link'
+                        : (self::$urlValidity === false ? 'bx-unlink' : null),
+                        isInline: true
+                    )
+                    ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
                     ->live(debounce: 500)
                     ->required()
                     ->prefix(fn (Get $get) => ActionType::find($get('action_type_id'))->protocol, isInline: true)
@@ -98,6 +117,15 @@ class ActionsRelationManager extends RelationManager
                         $protocol = ActionType::find($get('action_type_id'))?->protocol;
 
                         return Str::startsWith($protocol, 'http');
+                    }),
+                Placeholder::make('test_link')
+                    ->label('Test Link')
+                    ->columnStart(1)
+                    ->visible(fn (Get $get) => $get('action_type_id') == 1 || $get('action_type_id') == 2)
+                    ->content(function (Get $get, Set $set): HtmlString {
+                        $link = ActionType::find($get('action_type_id'))?->protocol.$get('value_url');
+
+                        return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                     }),
                 Forms\Components\TextInput::make('facetime_value')
                     ->label('Email OR Phone')
@@ -108,18 +136,6 @@ class ActionsRelationManager extends RelationManager
 
                         return Str::startsWith($protocol, 'facetime');
                     }),
-                //                Forms\Components\Hidden::make('urlValidity')
-                //                    ->extraFieldWrapperAttributes(['x-model' => 'urlValidity']),
-                //                Forms\Components\Placeholder::make('urlStatus')
-                //                    ->columnSpanFull()
-                //                    ->hiddenLabel()
-                //                    ->visible(fn ($state) => $state)
-                //                    ->content(function () {
-                //                        return new HtmlString(Blade::render(
-                //                            '<span x-show="urlValidity" class="text-green-500">URL is valid</span>
-                //                                    <span x-show="!urlValidity" class="text-red-500">URL is invalid</span>'
-                //                        ));
-                //                    }),
                 Forms\Components\TextInput::make('name')
                     ->columnSpan(1)
                     ->columnStart(1)
@@ -136,6 +152,26 @@ class ActionsRelationManager extends RelationManager
                         }
                     }),
             ])->model(Action::class);
+    }
+
+    protected function processUrl($url): ?string
+    {
+        self::$urlFormat = false;
+
+        $urlWithoutProtocol = preg_replace('(^https?://)', '', $url);
+
+        $validator = Validator::make(
+            ['url' => 'http://'.$urlWithoutProtocol],
+            ['url' => 'url']
+        );
+
+        if ($validator->fails()) {
+            self::$urlFormat = false;
+        } else {
+            self::$urlFormat = true;
+        }
+
+        return $urlWithoutProtocol;
     }
 
     public function table(Table $table): Table
@@ -201,9 +237,25 @@ class ActionsRelationManager extends RelationManager
                 Tables\Actions\CreateAction::make()
                     ->hidden(fn () => $this->getOwnerRecord()->preset_id)
                     ->icon('heroicon-m-plus')
+                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        $action->color(fn (): string => self::$urlValidity ? 'primary' : 'gray');
+                        $action->disabled(fn (): bool => ! self::$urlValidity !== false);
+                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
+                    })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
+                    ->mutateFormDataUsing(function ($data) {
+                        if ($data['action_type_id'] == 3) {
+                            $data['value'] = $data['value_message'];
+                        } else {
+                            $data['value'] = $data['value_url'];
+                        }
+                        unset($data['value_message']);
+                        unset($data['value_url']);
+
+                        return $data;
+                    })
                     ->after(function (Model $record, Livewire $livewire) {
                         if (empty($this->getOwnerRecord()->action())) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
