@@ -156,7 +156,7 @@ class ActionsRelationManager extends RelationManager
 
     protected function processUrl($url): ?string
     {
-        self::$urlFormat = false;
+        $url = rtrim($url, '/');
 
         $urlWithoutProtocol = preg_replace('(^https?://)', '', $url);
 

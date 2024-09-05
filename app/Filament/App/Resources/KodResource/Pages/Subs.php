@@ -632,6 +632,7 @@ class Subs extends ManageRelatedRecords
 
     public function extractUsername($value, $prefix, $suffix): string
     {
+        $value = rtrim($value, '/');
 
         if ($prefix) {
             $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
