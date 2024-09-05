@@ -28,6 +28,7 @@ class AppPanelProvider extends PanelProvider
         return $panel
             ->id('app')
             ->domain(config('filament.app_domain'))
+            ->registration()
             ->brandLogo(asset('images/logo.svg'))
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)

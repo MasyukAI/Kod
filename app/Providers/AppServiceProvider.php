@@ -22,6 +22,16 @@ class AppServiceProvider extends ServiceProvider
 
         Pivot::unguard();
 
+        $this->app->isProduction() || Model::shouldBeStrict();
+
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+            $class = $model::class;
+
+            info("Attempted to lazy load [{$relation}] on model [{$class}]");
+        });
+
         Relation::morphMap([
             'kod' => 'App\Models\Kod',
         ]);
