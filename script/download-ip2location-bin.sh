@@ -74,7 +74,7 @@ echo -n "Decompress database package......................... "
 unzip -q -o database.zip
 
 if [ -z $(find . -name '*.BIN') ]; then
-	echo "ERROR:"
+	echo "ERROR: BIN file not found."
 	exit 0
 fi
 
@@ -82,9 +82,9 @@ NAME="$(find . -name '*.BIN')"
 
 success "[OK]"
 
-echo -n "Move BIN database................................... "
+echo -n "Rename and move BIN database........................ "
 
-mv -f $NAME $DBPATH
+mv -f $NAME $DBPATH/IP2LOCATION.BIN
 
 success "[OK]"
 
