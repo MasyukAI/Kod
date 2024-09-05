@@ -2,7 +2,6 @@
 
 namespace App\Filament\App\Resources;
 
-use App\Enums\KodType;
 use App\Filament\App\Resources\KodResource\Pages\Actions;
 use App\Filament\App\Resources\KodResource\Pages\Analytics;
 use App\Filament\App\Resources\KodResource\Pages\Edit;
@@ -48,8 +47,6 @@ use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\ActionsPosition;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
@@ -59,7 +56,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
-use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class KodResource extends Resource
 {
@@ -115,11 +111,11 @@ class KodResource extends Resource
                                     ->grow(false)
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
-                                    ->sortable()
+//                                    ->sortable()
                                     ->copyableState(fn ($state, $record) => '< '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' >')
                                     ->copyable()
+//                                    ->searchable()
                                     ->copyMessage('<> copied')
-                                    ->searchable()
                                     ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
                                         Blade::render('
                                             <span class="kod-style inline-flex items-center text-2xl">
@@ -137,6 +133,9 @@ class KodResource extends Resource
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
+//                                ->searchable(query: function (Builder $query, string $search) {
+//                                    $query->where('kods.name', 'LIKE', "%{$search}%");
+//                                })
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
@@ -147,10 +146,10 @@ class KodResource extends Resource
                                 ->copyableState(fn ($state) => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
-                                ->sortable()
+//                                ->sortable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
-                                ->searchable()
+//                                ->searchable()
                                 ->url(function ($record, $state) {
                                     if ($record->action_key == 'url') {
                                         return Str::start($state, $record->action_protocol);
@@ -169,7 +168,7 @@ class KodResource extends Resource
                                     ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
-                                    ->sortable()
+//                                    ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
 
                             ]),
@@ -179,22 +178,22 @@ class KodResource extends Resource
                 '2xl' => 2,
                 '3xl' => 3,
             ])
-            ->filters([
-                SelectFilter::make('type')
-                    ->options(KodType::class)
-                    ->multiple(),
-                TernaryFilter::make('is_active'),
-                TernaryFilter::make('is_secure'),
-                TernaryFilter::make('is_premium'),
-                SelectFilter::make('action.status')
-                    ->options([
-                        1 => 'Active',
-                        0 => 'Inactive',
-                    ]),
-                DateRangeFilter::make('created_at')
-                    ->withIndicator(),
-                DateRangeFilter::make('kods.updated_at'),
-            ])
+//            ->filters([
+//                SelectFilter::make('type')
+//                    ->options(KodType::class)
+//                    ->multiple(),
+//                TernaryFilter::make('is_active'),
+//                TernaryFilter::make('is_secure'),
+//                TernaryFilter::make('is_premium'),
+//                SelectFilter::make('action.status')
+//                    ->options([
+//                        1 => 'Active',
+//                        0 => 'Inactive',
+//                    ]),
+//                DateRangeFilter::make('created_at')
+//                    ->withIndicator(),
+//                DateRangeFilter::make('kods.updated_at'),
+//            ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
@@ -278,9 +277,10 @@ class KodResource extends Resource
                     ->size(ActionSize::ExtraLarge)
                     ->color('kod'),
             ])
-            ->paginated([6, 14, 30])
-            ->defaultPaginationPageOption(6)
-            ->extremePaginationLinks();
+            ->paginated(fn () => auth()->id() == 1 ? [6, 14, 30] : false);
+        //            ->paginated([6, 14, 30])
+        //            ->defaultPaginationPageOption(6)
+        //            ->extremePaginationLinks();
     }
 
     public static function actions(Infolist $infolist): Infolist

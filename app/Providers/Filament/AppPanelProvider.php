@@ -67,7 +67,7 @@ class AppPanelProvider extends PanelProvider
                     ->enabled(app()->environment('local'))
                     ->users([
                         'Admin' => 'saiffil@maxx.my',
-                        'User' => 'saiffil@maxx.my',
+                        'User' => 'fariz@maxx.my',
                     ]),
             ])
             ->authMiddleware([
