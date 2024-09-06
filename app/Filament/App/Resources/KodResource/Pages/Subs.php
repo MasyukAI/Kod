@@ -221,8 +221,6 @@ class Subs extends ManageRelatedRecords
                                 });
                         }
                     }),
-                //                    }),
-                TernaryFilter::make('is_premium')->label('Premium'),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
