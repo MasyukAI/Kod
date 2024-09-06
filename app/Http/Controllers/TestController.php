@@ -9,6 +9,7 @@ class TestController extends Controller
     //Create a lookup function for display
     public function lookup()
     {
+        dd(request());
         $records = IP2LocationLaravel::get(request()->ip(), 'bin');
 
         echo 'IP Number             : '.$records['ipNumber'].'<br>';
