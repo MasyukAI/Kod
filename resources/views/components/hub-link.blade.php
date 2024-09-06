@@ -21,13 +21,6 @@
                 src="{{ asset($imagePath) }}"
                 alt="{{ strtolower($sub->name) }}"
             />
-        @else
-            <!-- Optional: Use a default image or placeholder -->
-            <img
-                class="link-each-image"
-                src="{{ asset('storage/images/presets/placeholder.svg') }}"
-                alt="placeholder"
-            />
         @endif
 
         <span class="item-title text-center">{{ $sub->name }} < {{ $sub->sub }} ></span>
