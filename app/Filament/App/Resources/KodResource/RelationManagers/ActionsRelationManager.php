@@ -136,7 +136,7 @@ class ActionsRelationManager extends RelationManager
                     ->visible(function (Get $get) {
                         $protocol = ActionType::find($get('action_type_id'))?->protocol;
 
-                        return Str::startsWith($protocol, 'facetime') || Str::startsWith($protocol, 'whatsapp') || Str::startsWith($protocol, 'tel');
+                        return Str::startsWith($protocol, 'facetime') || Str::startsWith($protocol, 'whatsapp') || Str::startsWith($protocol, 'tel') || Str::startsWith($protocol, 'googlemaps');
                     }),
                 Forms\Components\TextInput::make('name')
                     ->columnSpan(1)
