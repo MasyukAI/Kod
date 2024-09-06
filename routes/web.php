@@ -5,9 +5,13 @@ use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
 use Stevebauman\Location\Facades\Location;
 
-//{
-//    Browsershot::url('https://malaysiakini.com')->fullPage()->save(public_path('mkini.png'));
-//});
+Route::get('/defer', function () {
+
+    defer(fn () => 1 + 1);
+
+    // ...
+});
+
 Route::get('/geo', 'App\Http\Controllers\GeoController@index');
 
 Route::get('ip', 'App\Http\Controllers\TestController@lookup');

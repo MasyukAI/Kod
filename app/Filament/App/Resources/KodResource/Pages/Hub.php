@@ -56,8 +56,10 @@ class Hub extends ManageRelatedRecords
             ->columns([
                 Stack::make([
                     TextColumn::make('name')
+                        ->searchable()
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                     TextColumn::make('sub')
+                        ->searchable()
                         ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="ml-2.5 w-5 h-5" /><span class="ml-1 align-middle">Subs</span></span>')))
                         ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
                             Blade::render('

@@ -44,7 +44,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
-use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class Subs extends ManageRelatedRecords
 {
@@ -209,9 +208,6 @@ class Subs extends ManageRelatedRecords
                         1 => 'Active',
                         0 => 'Inactive',
                     ]),
-                DateRangeFilter::make('created_at')
-                    ->withIndicator(),
-                DateRangeFilter::make('kods.updated_at'),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([

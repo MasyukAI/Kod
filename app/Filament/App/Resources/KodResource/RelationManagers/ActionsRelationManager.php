@@ -192,6 +192,7 @@ class ActionsRelationManager extends RelationManager
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
+                                ->searchable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('action')
                                 ->columnStart(1)
@@ -307,6 +308,7 @@ class ActionsRelationManager extends RelationManager
                         }
                         $livewire->dispatch('refreshKod');
                     }),
-            ]);
+            ])
+            ->paginated(false);
     }
 }
