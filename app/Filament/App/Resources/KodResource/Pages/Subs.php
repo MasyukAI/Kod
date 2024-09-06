@@ -169,9 +169,9 @@ class Subs extends ManageRelatedRecords
                                 ->label('Action Type')
 //                                ->sortable()
                                 ->formatStateUsing(function ($state, $record) {
-                                    $icon = $record->is_secure == 0 ? 'vaadin-unlock' : 'vaadin-lock';
+                                    //                                    $icon = $record->is_secure == 0 ? 'vaadin-unlock' : 'vaadin-lock';
 
-                                    return new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'<x-'.$icon.' class="w-4 h-4 ml-2" /></span>'));
+                                    return new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'));
                                 }),
                             TextColumn::make('value')
                                 ->searchable()
