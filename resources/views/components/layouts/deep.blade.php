@@ -16,7 +16,7 @@
     <body>
         <script>
             window.onload = function () {
-                window.location.href = 'facetime:norhoneyza@gmail.com';
+                window.location.href = '{{ $protocol }}';
             };
         </script>
     </body>

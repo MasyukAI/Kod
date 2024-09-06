@@ -111,8 +111,8 @@ class Kod extends Component
     {
         match ($this->kod->action()?->type->protocol) {
             'http://', 'https://' => $this->goToUrl(),
-            'facetime:' => $this->goToProtocol(),
-            'filament-message' => $this->displayMessage()
+            'filament-message' => $this->displayMessage(),
+            'default' => $this->goToProtocol(),
         };
     }
 
@@ -121,14 +121,14 @@ class Kod extends Component
         $this->redirect($this->kod->action()->url);
     }
 
-    protected function goToProtocol(): void
-    {
-        $this->redirect($this->kod->action()->url);
-    }
-
     protected function displayMessage(): void
     {
         $this->dispatch('open-modal', id: 'message-dialog');
+    }
+
+    protected function goToProtocol(): void
+    {
+        $this->redirect($this->kod->action()->url);
     }
 
     public function resetAll(): void
@@ -233,12 +233,15 @@ class Kod extends Component
 
     public function render()
     {
-        $layout = $this->kod?->action()?->type?->protocol == 'facetime:' ? 'components.layouts.ft' : 'components.layouts.app';
+        $layout = in_array($this->kod?->action()?->type?->protocol, ['whatsapp:', 'facetime:'])
+            ? 'components.layouts.deep'
+            : 'components.layouts.app';
 
         // Provide a fallback layout in case of null
         $layout = $layout ?? 'components.layouts.app';
 
         return view('livewire.kod')
-            ->layout($layout);
+            ->layout($layout)
+            ->with('protocol', $this->kod?->action()?->type?->protocol);
     }
 }
