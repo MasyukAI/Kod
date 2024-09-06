@@ -130,6 +130,8 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\TextInput::make('value_protocol')
                     ->label('Email OR Phone')
                     ->columnSpanFull()
+                    ->live()
+                    ->afterStateUpdated(fn () => self::$urlValidity = true)
                     ->required()
                     ->visible(function (Get $get) {
                         $protocol = ActionType::find($get('action_type_id'))?->protocol;
