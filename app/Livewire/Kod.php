@@ -112,7 +112,7 @@ class Kod extends Component
         match ($this->kod->action()?->type->protocol) {
             'http://', 'https://' => $this->goToUrl(),
             'filament-message' => $this->displayMessage(),
-            'default' => $this->goToProtocol(),
+            default => $this->goToProtocol(),
         };
     }
 
