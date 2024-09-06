@@ -2,7 +2,6 @@
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
-use App\Enums\KodType;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Models\Preset;
@@ -112,6 +111,7 @@ class Subs extends ManageRelatedRecords
                         });
                 })->select(
                     'kods.*',
+                    'actions.id as action_id',
                     'action_types.action as action_type',
                     'action_types.key as action_key',
                     'action_types.protocol as action_protocol',
@@ -131,7 +131,7 @@ class Subs extends ManageRelatedRecords
                                     ->grow(false)
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
-                                    ->sortable()
+//                                    ->sortable()
                                     ->copyableState(fn ($state) => '< '.$state.' >')
                                     ->copyable()
                                     ->copyMessage('</> copied')
@@ -153,6 +153,9 @@ class Subs extends ManageRelatedRecords
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
+                                ->searchable(query: function (Builder $query, string $search) {
+                                    $query->where('kods.name', 'LIKE', "%{$search}%");
+                                })
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
@@ -164,7 +167,7 @@ class Subs extends ManageRelatedRecords
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
                                 ->label('Action Type')
-                                ->sortable()
+//                                ->sortable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
                                 ->searchable()
@@ -187,7 +190,7 @@ class Subs extends ManageRelatedRecords
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')
-                                    ->sortable()
+//                                    ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
 
                             ]),
@@ -198,16 +201,28 @@ class Subs extends ManageRelatedRecords
                 '3xl' => 3,
             ])
             ->filters([
-                SelectFilter::make('type')
-                    ->options(KodType::class),
-                TernaryFilter::make('is_active')->label('Active'),
-                TernaryFilter::make('is_secure')->label('Security'),
+                SelectFilter::make('action_type')
+                    ->label('Action Type')
+                    ->options(\App\Models\ActionType::all()->pluck('action', 'action'))
+                    ->query(function (Builder $query, array $data) {
+                        if (! empty($data['value'])) {
+                            $query->where('action', $data['value']);
+                        }
+                    }),
+                TernaryFilter::make('kods.is_active')->label('Active'),
+                TernaryFilter::make('kods.is_secure')->label('Security')
+                    ->query(function (Builder $query, array $data) {
+                        if (! ($data['value'] == null)) {
+                            $query->when($data['value'] == 1, function ($q) {
+                                $q->where('is_secure', '!=', '0');  // True if is_secure is any non-zero string
+                            })
+                                ->when($data['value'] == 0, function ($q) {
+                                    $q->where('is_secure', '0');  // True if is_secure is '0'
+                                });
+                        }
+                    }),
+                //                    }),
                 TernaryFilter::make('is_premium')->label('Premium'),
-                SelectFilter::make('action.status')
-                    ->options([
-                        1 => 'Active',
-                        0 => 'Inactive',
-                    ]),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
