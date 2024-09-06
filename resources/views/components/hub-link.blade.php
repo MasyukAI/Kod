@@ -10,12 +10,26 @@
         href="{{ config('app.url') . '/' . $sub->sub }}"
         data-type="page_item"
     >
-        <img
-            class="link-each-image"
-            data-src="{{ asset('storage/images/presets/' . strtolower($sub->name)) . '.svg' }}"
-            src="{{ asset('storage/images/presets/' . strtolower($sub->name)) . '.svg' }}"
-            alt="{{ strtolower($sub->name) }}"
-        />
+        @php
+            $imagePath = 'storage/images/presets/' . strtolower($sub->name) . '.svg';
+        @endphp
+
+        @if (file_exists(public_path($imagePath)))
+            <img
+                class="link-each-image"
+                data-src="{{ asset($imagePath) }}"
+                src="{{ asset($imagePath) }}"
+                alt="{{ strtolower($sub->name) }}"
+            />
+        @else
+            <!-- Optional: Use a default image or placeholder -->
+            <img
+                class="link-each-image"
+                src="{{ asset('storage/images/presets/placeholder.svg') }}"
+                alt="placeholder"
+            />
+        @endif
+
         <span class="item-title text-center">{{ $sub->name }} < {{ $sub->sub }} ></span>
     </a>
 </div>
