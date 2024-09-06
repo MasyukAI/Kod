@@ -49,6 +49,7 @@ class Hub extends ManageRelatedRecords
         return $table
             ->reorderable('sort')
             ->recordTitleAttribute('kod')
+            ->heading(new HtmlString(Blade::render('<a href="'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'</a>')))
             ->emptyStateHeading('')
             ->emptyStateIcon('untitledui-code-snippet-02')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
