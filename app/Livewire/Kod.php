@@ -233,7 +233,7 @@ class Kod extends Component
 
     public function render()
     {
-        $layout = in_array($this->kod?->action()?->type?->protocol, ['whatsapp:', 'facetime:'])
+        $layout = in_array($this->kod?->action()?->type?->protocol, ['whatsapp:', 'facetime:', 'tel:', 'googlemaps:'])
             ? 'components.layouts.deep'
             : 'components.layouts.app';
 
