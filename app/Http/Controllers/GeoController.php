@@ -9,9 +9,8 @@ class GeoController extends Controller
 {
     public function index(Request $request)
     {
-        $ip = $request->ip(); //; Static IP: $ip = '162.159.24.227';
-
-        $currentUserInfo = Location::get($ip);
+        $currentUserInfo['ip'] = Location::get($request->ip());
+        $currentUserInfo['clientIp'] = Location::get($request->getClientIp());
 
         return $currentUserInfo;
     }
