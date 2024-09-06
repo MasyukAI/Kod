@@ -251,7 +251,7 @@ class ActionsRelationManager extends RelationManager
                     ->mutateFormDataUsing(function ($data) {
                         if ($data['action_type_id'] == 3) {
                             $data['value'] = $data['value_message'];
-                        } elseif ($data['action_type_id'] == 4 || $data['action_type_id'] == 5 || $data['action_type_id'] == 6) {
+                        } elseif ($data['action_type_id'] == 4 || $data['action_type_id'] == 5 || $data['action_type_id'] == 6 || $data['action_type_id'] == 7) {
                             $data['value'] = $data['value_protocol'];
                         } else {
                             $data['value'] = $data['value_url'];
