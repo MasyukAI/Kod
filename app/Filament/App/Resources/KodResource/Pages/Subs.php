@@ -168,7 +168,11 @@ class Subs extends ManageRelatedRecords
                             TextColumn::make('action_type')
                                 ->label('Action Type')
 //                                ->sortable()
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
+                                ->formatStateUsing(function ($state, $record) {
+                                    $icon = $record->is_secure == 0 ? 'vaadin-unlock' : 'vaadin-lock';
+
+                                    return new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'<x-'.$icon.' class="w-4 h-4 ml-2" /></span>'));
+                                }),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
