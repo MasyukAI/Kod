@@ -127,14 +127,14 @@ class ActionsRelationManager extends RelationManager
 
                         return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                     }),
-                Forms\Components\TextInput::make('facetime_value')
+                Forms\Components\TextInput::make('value_protocol')
                     ->label('Email OR Phone')
                     ->columnSpanFull()
                     ->required()
                     ->visible(function (Get $get) {
                         $protocol = ActionType::find($get('action_type_id'))?->protocol;
 
-                        return Str::startsWith($protocol, 'facetime');
+                        return Str::startsWith($protocol, 'facetime') || Str::startsWith($protocol, 'whatsapp') || Str::startsWith($protocol, 'tel');
                     }),
                 Forms\Components\TextInput::make('name')
                     ->columnSpan(1)
@@ -249,9 +249,13 @@ class ActionsRelationManager extends RelationManager
                     ->mutateFormDataUsing(function ($data) {
                         if ($data['action_type_id'] == 3) {
                             $data['value'] = $data['value_message'];
+                        } elseif ($data['action_type_id'] == 4 || $data['action_type_id'] == 5 || $data['action_type_id'] == 6) {
+                            $data['value'] = $data['value_protocol'];
                         } else {
                             $data['value'] = $data['value_url'];
                         }
+
+                        unset($data['value_protocol']);
                         unset($data['value_message']);
                         unset($data['value_url']);
 
