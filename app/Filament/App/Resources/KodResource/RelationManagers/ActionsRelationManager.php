@@ -61,6 +61,8 @@ class ActionsRelationManager extends RelationManager
                 Forms\Components\RichEditor::make('value_message')
                     ->label('Message')
                     ->columnSpanFull()
+                    ->live(debounce: 500)
+                    ->afterStateUpdated(fn ($state) => $state != null ? self::$urlValidity = true : self::$urlValidity = false)
                     ->disableToolbarButtons(['attachFiles'])
                     ->required()
                     ->visible(fn (Get $get) => $get('action_type_id') == 3),
@@ -128,10 +130,10 @@ class ActionsRelationManager extends RelationManager
                         return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                     }),
                 Forms\Components\TextInput::make('value_protocol')
-                    ->label('Email OR Phone')
+                    ->label('Data')
                     ->columnSpanFull()
                     ->live()
-                    ->afterStateUpdated(fn () => self::$urlValidity = true)
+                    ->afterStateUpdated(fn ($state) => $state != null ? self::$urlValidity = true : self::$urlValidity = false)
                     ->required()
                     ->visible(function (Get $get) {
                         $protocol = ActionType::find($get('action_type_id'))?->protocol;
