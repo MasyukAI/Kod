@@ -35,9 +35,9 @@ class ActionsRelationManager extends RelationManager
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
-        if ($ownerRecord->preset_id) {
-            return false;
-        }
+        //        if ($ownerRecord->preset_id) {
+        //            return false;
+        //        }
 
         return class_basename($pageClass) === 'Actions';
     }
@@ -268,22 +268,43 @@ class ActionsRelationManager extends RelationManager
                     ->after(function (Model $record, Livewire $livewire) {
                         if (empty($this->getOwnerRecord()->action())) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
+                            $livewire->dispatch('refreshKod');
                         }
-                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
                     ->modalHeading(fn ($record) => 'Edit '.($record->name ?? 'Action'))
+                    ->mutateFormDataUsing(function ($data, $record) {
+                        if ($record['action_type_id'] == 3) {
+                            $data['value'] = $data['value_message'];
+                        } elseif ($record['action_type_id'] == 4 || $record['action_type_id'] == 5 || $record['action_type_id'] == 6 || $record['action_type_id'] == 7) {
+                            $data['value'] = $data['value_protocol'];
+                        } else {
+                            $data['value'] = $data['value_url'];
+                        }
+
+                        unset($data['value_protocol']);
+                        unset($data['value_message']);
+                        unset($data['value_url']);
+
+                        return $data;
+                    })
                     ->after(function ($record, Livewire $livewire) {
                         if (! $record->is_active) {
                             if (empty($this->getOwnerRecord()->action())) {
                                 $this->getOwnerRecord()->update(['is_active' => false]);
+                                $livewire->dispatch('refreshKod');
                             }
                         }
-                        $livewire->dispatch('refreshKod');
                     }),
-                Tables\Actions\DeleteAction::make(),
+                Tables\Actions\DeleteAction::make()
+                    ->after(function ($record, Livewire $livewire) {
+                        if (empty($this->getOwnerRecord()->action())) {
+                            $this->getOwnerRecord()->update(['is_active' => false]);
+                            $livewire->dispatch('refreshKod');
+                        }
+                    }),
                 //                Tables\Actions\ForceDeleteAction::make(),
                 Tables\Actions\RestoreAction::make(),
             ])

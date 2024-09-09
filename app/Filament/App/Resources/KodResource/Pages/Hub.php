@@ -16,6 +16,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 class Hub extends ManageRelatedRecords
 {
@@ -49,7 +50,7 @@ class Hub extends ManageRelatedRecords
         return $table
             ->reorderable('sort')
             ->recordTitleAttribute('kod')
-            ->heading(new HtmlString(Blade::render('<a href="'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'</a>')))
+            ->heading(new HtmlString(Blade::render('<a class="hub-preview-link" target="_blank" href="'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'</a>')))
             ->emptyStateHeading('')
             ->emptyStateIcon('untitledui-code-snippet-02')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
@@ -104,9 +105,10 @@ class Hub extends ManageRelatedRecords
 
                         return $select->placeholder(fn () => new HtmlString('Select </>'))
                             ->searchable()
+                            ->allowHtml()
                             ->getSearchResultsUsing(function (string $search) {
                                 $hubIds = $this->record->hub()->pluck('sub_id');
-                                $kods = Kod::where('parent_id', $this->record->id)
+                                $subs = Kod::where('parent_id', $this->record->id)
                                     ->where('is_active', true)
                                     ->when(! empty($search), function ($query) use ($search) {
                                         $query->whereAny(['kod', 'name'], 'like', '%'.$search.'%');
@@ -114,8 +116,8 @@ class Hub extends ManageRelatedRecords
                                     ->whereNotIn('id', $hubIds)
                                     ->get();
 
-                                return $kods->mapWithKeys(function ($kod) {
-                                    return [$kod->getKey() => $kod->name.' < '.$kod->sub.' >'];
+                                return $subs->mapWithKeys(function ($sub) {
+                                    return [$sub->getKey() => static::getCleanOptionString($sub)];
                                 })->toArray();
                             })
                             ->options(
@@ -124,14 +126,59 @@ class Hub extends ManageRelatedRecords
                                 })->toArray()
                             );
                     })
-                    ->recordSelectOptionsQuery(function (Builder $query) {
+                    ->recordSelectOptionsQuery(function (Builder $query, string $search) {
                         $hubIds = $this->record->hub()->pluck('sub_id');
                         $query->where('parent_id', $this->record->id)
                             ->where('is_active', true)
+                            ->where('kod', 'like', "{$search}%")
                             ->whereNotIn('id', $hubIds);
                     }),
             ])
             ->defaultSort('sort', 'asc')
             ->paginated(false);
+    }
+
+    public static function getCleanOptionString($sub): string
+    {
+        $image = Str::of($sub->name)->replace(' ', '')->lower();
+
+        if ($sub->action()->type->key === 'url') {
+            $webName = static::extractWebName($sub->action()->type->protocol.$sub->action()->value);
+            $image = $webName ? $webName : $image;
+        }
+
+        return
+            view('filament.components.select-hub-result')
+                ->with('name', $sub->name)
+                ->with('sub', $sub->sub)
+                ->with('image', $image)
+                ->render();
+
+    }
+
+    private static function extractWebName($url)
+    {
+        // Parse the URL to get the components
+        $parsedUrl = parse_url($url);
+
+        // Check if a scheme (protocol) is present
+        if (isset($parsedUrl['scheme'])) {
+            $scheme = $parsedUrl['scheme'];
+
+            // Handle http and https protocols
+            if ($scheme === 'http' || $scheme === 'https') {
+                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
+
+                // Remove "www." if present and extract the domain
+                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
+
+                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
+            } else {
+                // For other protocols, return the part before the ":" symbol
+                return $scheme;
+            }
+        }
+
+        return null; // Return null if no scheme is present
     }
 }

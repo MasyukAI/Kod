@@ -218,5 +218,8 @@ input:-webkit-autofill:active {
     @apply dark:bg-[#081c15] text-white !important;
 }
 
+.hub-preview-link {
+    @apply text-[#33cc33] !important;
+}
 
 

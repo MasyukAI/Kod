@@ -99,7 +99,7 @@ class ActionsKod extends Component implements HasForms
 
                                 return false;
                             })
-                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Don\'t forget to activate your </span><x-untitledui-code-snippet class="mr-1 w-5 h-5" />here</span>'))),
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Don\'t forget to activate your action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />here</span>'))),
                     ]),
             ]);
     }
