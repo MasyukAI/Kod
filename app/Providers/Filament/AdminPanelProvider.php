@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Admin\Pages\Auth\Login;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -30,7 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode(true, true)
             ->darkModeBrandLogo(asset('images/main-green-logo.png'))
             ->favicon(asset('images/favgreen.ico'))
-            ->login()
+            ->login(Login::class)
             ->colors([
                 'gray' => '#081c15',
                 'primary' => '#33cc33',

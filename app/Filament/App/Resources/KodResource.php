@@ -170,7 +170,7 @@ class KodResource extends Resource
                                     ->label('Active Status')
 //                                    ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
-
+                                //                                ViewColumn::make('is_secure')->view('tables.columns.security'),
                             ]),
                     ]),
             ])

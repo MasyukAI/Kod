@@ -106,6 +106,7 @@ class Hub extends ManageRelatedRecords
                         return $select->placeholder(fn () => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
+                            ->multiple()
                             ->getSearchResultsUsing(function (string $search) {
                                 $hubIds = $this->record->hub()->pluck('sub_id');
                                 $subs = Kod::where('parent_id', $this->record->id)
@@ -121,8 +122,8 @@ class Hub extends ManageRelatedRecords
                                 })->toArray();
                             })
                             ->options(
-                                $this->record->activeSubs->whereNotIn('id', $hubIds)->mapWithKeys(function ($item) {
-                                    return [$item->id => $item->name.' < '.$item->sub.' > '];
+                                $this->record->activeSubs->whereNotIn('id', $hubIds)->mapWithKeys(function ($sub) {
+                                    return [$sub->getKey() => static::getCleanOptionString($sub)];
                                 })->toArray()
                             );
                     })
