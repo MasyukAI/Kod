@@ -25,7 +25,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(false);
             $table->string('is_secure')->default(0);
             $table->boolean('is_premium')->default(false);
-            $table->boolean('is_social')->default(false);
+            $table->boolean('is_test')->default(false);
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
             $table->string('countries')->nullable();

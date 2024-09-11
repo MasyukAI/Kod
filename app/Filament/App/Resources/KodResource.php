@@ -201,6 +201,7 @@ class KodResource extends Resource
                         $livewire->kodAvailability = null;
                         $form->fill();
                     })
+                    ->disabled(fn () => auth()->user()->country == null)
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
                         $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
