@@ -268,8 +268,8 @@ class ActionsRelationManager extends RelationManager
                     ->after(function (Model $record, Livewire $livewire) {
                         if (empty($this->getOwnerRecord()->action())) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
-                            $livewire->dispatch('refreshKod');
                         }
+                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->actions([
