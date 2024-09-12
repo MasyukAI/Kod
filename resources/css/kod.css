@@ -159,5 +159,27 @@ input[type="password"] {
 }
 
 .grid-cols-3 {
-    grid-template-columns: min-content 1fr min-content;
+    grid-template-columns: auto 1fr auto;
+}
+
+div#inputKod {
+    /*border: 1px solid gray; !* Optional border for visual *!*/
+    /*box-sizing: border-box; !* Ensure padding is included in width *!*/
+    /*max-width: 100%; !* Prevent from exceeding container width *!*/
+    /*!*min-height: 100px; !* Minimum height for the content area *!*!*/
+    /*overflow: hidden;*/
+    /*overflow-wrap: break-word; !* Allow text to wrap *!*/
+    /*padding: 10px;*/
+    /*!*resize: vertical; !* Allow vertical resizing if needed *!*!*/
+    /*width: 200px;*/
+    /*word-wrap: break-word;*/
+
+}
+
+.inputKod-container {
+    align-items: center;
+    border: none;
+    display: flex;
+    justify-content: center;
+    overflow: hidden; /* Prevent overflow of content */
 }

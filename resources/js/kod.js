@@ -52,7 +52,8 @@ Alpine.data('kodData', () => ({
 
     invalidPassword: false,
 
-    inputKod: Livewire.getByName('kod')[0].inputKod,
+    // inputKod: Livewire.getByName('kod')[0].inputKod,
+    inputKod: '',
 
     notFocus: false,
 
@@ -61,6 +62,38 @@ Alpine.data('kodData', () => ({
     passcode: [],
 
     currentId: 'pin1',
+
+    handleKeydownKod(event) {
+        let text = this.$refs.inputKod.innerText;
+        let isMaxLength = text.length >= 67;
+
+        // Define allowed characters and navigation keys
+        let allowedKeys, navigationKeys, currentContent, currentLength;
+        allowedKeys = /[a-zA-Z0-9~\-._\/]/;
+        navigationKeys = [
+            'Backspace',
+            'Enter',
+            'ArrowLeft',
+            'ArrowRight',
+            'ArrowUp',
+            'ArrowDown',
+            'Home',
+            'End',
+            'Delete',
+            'Tab', // Allow Tab for shifting focus
+        ];
+
+        if (isMaxLength && !navigationKeys.includes(event.key)) {
+            event.preventDefault();
+        }
+
+        // Check if the pressed key is an allowed character or a navigation key
+        if (!allowedKeys.test(event.key) && !navigationKeys.includes(event.key)) {
+            event.preventDefault(); // Ignore non-allowed keys
+        }
+    },
+
+    handleInputKod($event) {},
 
     handleInputPasscode(event, index) {
         const input = event.target;
@@ -121,9 +154,9 @@ Livewire.on('facetime', (url) => {
     window.location.href = url;
 });
 
-Livewire.on('umamiTracker', (kod) => {
-    umami.track('correct-kod', { name: kod, id: 123 });
-    _paq.push(['trackEvent', 'Code Usage', 'Action Triggered', 'Code: ' + kod]);
-});
+// Livewire.on('umamiTracker', (kod) => {
+//     umami.track('correct-kod', { name: kod, id: 123 });
+//     _paq.push(['trackEvent', 'Code Usage', 'Action Triggered', 'Code: ' + kod]);
+// });
 
 Livewire.start();

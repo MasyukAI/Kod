@@ -1,61 +1,85 @@
-<div>
+<div class="inputKod-container">
     <template x-if="$wire.inputType === 'kod'">
         <div
-            x-init="
-                $nextTick(() => {
-                    $refs.inputKod.focus()
-                })
-            "
+            {{-- x-init=" --}}
+            {{-- $nextTick(() => { --}}
+            {{-- $refs.inputKod.focus() --}}
+            {{-- }) --}}
+            {{-- " --}}
         ></div>
     </template>
-    <form wire:submit="search">
+    <form wire:submit.prevent="search">
         <label for="inputKod">
-            <input
+            <div
+                x-data="{
+                    width: 200,
+                    height: 0,
+                    fontSize: 24,
+                    maxLines: 2,
+                    checkLines() {
+                        this.$nextTick(() => {
+                            let element = this.$refs.inputKod
+                            let lineHeight = parseFloat(
+                                window.getComputedStyle(element).lineHeight,
+                            )
+                            let lines = Math.ceil(element.scrollHeight / lineHeight)
+
+                            if (lines > this.maxLines) {
+                                // Reduce font size until the text fits within the allowed lines
+                                while (lines > this.maxLines && this.fontSize > 0.5) {
+                                    this.fontSize -= 1
+                                    element.style.fontSize = this.fontSize + 'px'
+                                    lines = Math.ceil(element.scrollHeight / lineHeight)
+                                }
+                            }
+                        })
+                    },
+                }"
+                @input="checkLines()"
+                x-resize.document="width = $width - 112; height = $height"
+                x-bind:style="{
+                    width: width + 'px',
+                }"
+                style="line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; font-size: 24px"
                 @class([
                     'w-full',
-                    'bg-black',
+                    //                    'text-3xl',
+                    //                    'max-w-[80dvw]',
+                    'break-words',
+                    //                    'overflow-hidden',
+                    //                    'w-auto',
+                    //                    'bg-black',
                     'font-inter',
-                    'truncate',
-                    'py-3',
+                    //                    'py-3',
                     'border-none',
-                    'text-center',
-                    'text-2xl',
-                    'font-bold',
+                    //                    'text-center',
+                    //                    'font-bold',
                     'outline-none',
-                    'placeholder:text-center',
-                    'placeholder:text-2xl',
-                    'placeholder:lowercase',
-                    'placeholder:text-[#9ca3af]',
-                    'placeholder-shown:text-left',
-                    'sm:text-3xl',
-                    'sm:placeholder:text-3xl',
-                    'md:text-4xl',
-                    'md:placeholder:text-4xl',
+                    //                    'text-[#9ca3af]',
+                    //                    'overflow-hidden',
+                    //                    'resize-none',
+                    //                    'max-h-[4.5rem]',
+                    //                    'border',
+                    //                    'border-gray-600',
+                    //                    'rounded-md',
+                    //                    'leading-tight',
                 ])
-                :class="{ 'not-focus': notFocus }"
-                :disabled="displayClasses === 'inline-block'"
-                type="search"
-                wire:model.live="inputKod"
-                x-model="inputKod"
                 x-ref="inputKod"
+                x-model="inputKod"
                 id="inputKod"
-                size="17"
-                name="inputKod"
-                @blur="notFocus = true"
-                @focus="notFocus = false"
-                @input="inputKod = inputKod.trim()"
+                contenteditable="true"
+                @keydown="handleKeydownKod($event)"
+                {{-- @input="handleInputKod($event)" --}}
                 autocomplete="off"
                 autocorrect="off"
-                autofocus
                 spellcheck="false"
                 placeholder="enter kod"
-                enterkeyhint="go"
                 aria-label="K0D"
                 aria-autocomplete="both"
                 aria-expanded="false"
                 autofill="off"
                 aria-haspopup="false"
-            />
+            ></div>
         </label>
     </form>
 </div>
