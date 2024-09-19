@@ -60,7 +60,7 @@ class QrKod extends Component implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->content(function () {
-                                defer(fn () => new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />'));
+                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
                         Select::make('qr_template')
                             ->label('Template')
@@ -494,7 +494,7 @@ class QrKod extends Component implements HasForms
             $gen->merge('/public/images/kod.png', $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
         }
 
-        return $gen->generate($this->link());
+        return defer(fn () => $gen->generate($this->link()));
     }
 
     protected function hexToRgb($hex)
