@@ -24,10 +24,10 @@ Alpine.data('kod', () => ({
 
         Livewire.on('validPasscode', () => {
             this.validPasscode = true;
+            document.getElementById('inputKod').innerText = '';
+            this.$wire.set('inputKod', '');
             setTimeout(() => {
                 this.validPasscode = false;
-                document.getElementById('inputKod').innerText = '';
-                this.$wire.set('inputKod', '');
             }, 500);
         });
 
