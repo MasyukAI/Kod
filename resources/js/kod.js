@@ -24,8 +24,6 @@ Alpine.data('kod', () => ({
 
         Livewire.on('validPasscode', () => {
             this.validPasscode = true;
-            document.getElementById('inputKod').innerText = '';
-            this.$wire.set('inputKod', '');
             setTimeout(() => {
                 this.validPasscode = false;
             }, 500);
@@ -44,6 +42,13 @@ Alpine.data('kod', () => ({
             this.validPassword = true;
             setTimeout(() => {
                 this.validPassword = false;
+            }, 500);
+        });
+
+        Livewire.on('resetAll', () => {
+            document.getElementById('inputKod').innerText = '';
+            setTimeout(() => {
+                this.$wire.set('inputType', 'kod');
             }, 500);
         });
     },

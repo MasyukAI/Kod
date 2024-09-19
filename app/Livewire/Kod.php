@@ -118,6 +118,7 @@ class Kod extends Component
 
     protected function goToUrl(): void
     {
+        $this->dispatch('resetAll');
         $this->redirect($this->kod->action()->url);
     }
 
@@ -128,6 +129,7 @@ class Kod extends Component
 
     protected function goToProtocol(): void
     {
+        $this->dispatch('resetAll');
         $this->redirect($this->kod->action()->url);
     }
 
