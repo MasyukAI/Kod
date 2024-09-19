@@ -21,15 +21,10 @@
             <x-passcode index="4" />
             <x-passcode index="5" />
         </div>
-        <div class="h-0 select-none text-sm text-orange-700">
-            @error('inputKod')
-                {{ $message }}
-            @enderror
-        </div>
-        <div x-show="validPasscode" class="mt-2 select-none text-center text-sm text-gray-500 dark:text-gray-400">
+        <div x-show="validPasscode" class="mt-1 select-none text-center text-sm text-gray-500 dark:text-gray-400">
             Redirecting ...
         </div>
-        <div x-show="!validPasscode" class="mt-2 select-none text-center text-sm text-gray-500 dark:text-gray-400">
+        <div x-show="!validPasscode" class="mt-1 select-none text-center text-sm text-gray-500 dark:text-gray-400">
             Enter the passcode
         </div>
     </form>

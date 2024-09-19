@@ -69,7 +69,7 @@
     </div>
 
     <div
-        class="mt-6"
+        class="mt-7"
         x-show="$wire.inputType === 'passcode'"
         x-cloak
         x-transition:enter="transition duration-1000 ease-out"
@@ -90,11 +90,11 @@
         @include('input.password')
     </div>
 
-    <div class="col-start-2 mt-3 h-0 select-none text-sm text-orange-700" x-cloak>
-        @error('inputKod')
-            {{ $message }}
-        @enderror
-    </div>
+    {{-- <div class="col-start-2 mt-3 h-0 select-none text-center text-sm text-orange-700" x-cloak> --}}
+    {{-- @error('inputKod') --}}
+    {{-- {{ $message }} --}}
+    {{-- @enderror --}}
+    {{-- </div> --}}
 
     <div
         wire:ignore.self
