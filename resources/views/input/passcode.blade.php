@@ -25,7 +25,7 @@
             Redirecting ...
         </div>
         <div x-show="!validPasscode" class="mt-1 select-none text-center text-sm text-gray-500 dark:text-gray-400">
-            Enter the passcode
+            Enter Passcode
         </div>
     </form>
 </div>
