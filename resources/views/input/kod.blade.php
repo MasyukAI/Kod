@@ -35,8 +35,8 @@
             }"
             x-ref="inputKod"
             id="inputKod"
-            @input="handleInputKod"
-            @keydown="handleKeydownKod($event)"
+            @input="handleInputKod($event)"
+            {{-- @keydown="handleKeydownKod($event)" --}}
             placeholder="enter kod"
             role="textbox"
             contenteditable="true"

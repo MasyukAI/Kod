@@ -12,7 +12,48 @@ export default () => ({
     initialLineHeight: 36,
     deleteKey: false,
 
-    handleInputKod() {
+    handleInputKod(event) {
+        console.log(event.inputType);
+        let text = this.$refs.inputKod.innerText;
+
+        // Prevent triggering the 'Enter' key for a search request
+        if (text.includes('\n')) {
+            this.$refs.inputKod.innerText = text.replace(/\n/g, ''); // Remove newlines if any were inserted
+            this.$wire.call('search');
+            return;
+        }
+
+        this.deleteKey = false;
+        let isMaxLength = text.length >= 71;
+
+        // Define allowed characters
+        let allowedCharacters = /[a-zA-Z0-9~\-._\/]/;
+        let slashCount = (text.match(/\//g) || []).length;
+
+        // Prevent entering more than 2 forward slashes
+        if (slashCount > 2) {
+            this.$refs.inputKod.innerText = text.substring(0, text.lastIndexOf('/'));
+            return;
+        }
+
+        // Restrict the length of the input
+        if (isMaxLength) {
+            this.$refs.inputKod.innerText = text.substring(0, 71); // Trim text to the allowed maximum length
+            return;
+        }
+
+        // Handle allowed character check
+        if (!allowedCharacters.test(event.data)) {
+            this.$refs.inputKod.innerText = text.replace(event.data, ''); // Remove disallowed characters
+            return;
+        }
+
+        // If deletion happens, trigger deletion handling
+        if (event.inputType === 'deleteContentBackward' || event.inputType === 'deleteContentForward') {
+            this.deleteKey = true;
+            this.handleTextDeletion();
+        }
+
         if (!this.deleteKey) {
             let element = this.$refs.inputKod;
             let lineHeight = parseFloat(window.getComputedStyle(element).lineHeight);
@@ -71,6 +112,7 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
+        console.log(event.key);
         if (event.key === 'Enter') {
             event.preventDefault();
             this.$wire.call('search');
