@@ -16,7 +16,7 @@
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"
-            x-resize.document="width = $width - 112"
+            x-resize.document="width = $width - 104"
             :style="{
                 width: width + 'px',
                 'line-height': 1.5,

@@ -6,7 +6,7 @@
 >
     <div class="mt-10 grid h-[60px] w-dvw grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
         <div
-            class="ml-2 mr-2 justify-self-end"
+            class="ml-1 mr-2 justify-self-end"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
@@ -37,7 +37,7 @@
         </div>
         @include('input.kod')
         <div
-            class="ml-2 mr-2 justify-self-start"
+            class="ml-2 mr-1 justify-self-start"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
