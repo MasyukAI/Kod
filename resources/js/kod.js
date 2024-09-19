@@ -26,7 +26,7 @@ Alpine.data('kod', () => ({
             this.validPasscode = true;
             setTimeout(() => {
                 this.validPasscode = false;
-                this.inputKod = '';
+                this.$wire.set('inputKod', '');
             }, 500);
         });
 
