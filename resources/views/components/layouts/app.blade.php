@@ -10,24 +10,24 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
-        <title>Kod <></title>
-        <script
-            defer
-            src="{{ config('tracking.imam_src') }}"
-            data-website-id="{{ config('tracking.imam_website_id') }}"
-        ></script>
-        <script>
-            var _mtm = (window._mtm = window._mtm || []);
-            _mtm.push({ 'mtm.startTime': new Date().getTime(), event: 'mtm.Start' });
-            (function () {
-                var d = document,
-                    g = d.createElement('script'),
-                    s = d.getElementsByTagName('script')[0];
-                g.async = true;
-                g.src = '{{ config('tracking.atom_src') }}';
-                s.parentNode.insertBefore(g, s);
-            })();
-        </script>
+        <title>< KOD ></title>
+        {{-- <script --}}
+        {{-- defer --}}
+        {{-- src="{{ config('tracking.imam_src') }}" --}}
+        {{-- data-website-id="{{ config('tracking.imam_website_id') }}" --}}
+        {{-- ></script> --}}
+        {{-- <script> --}}
+        {{-- var _mtm = (window._mtm = window._mtm || []); --}}
+        {{-- _mtm.push({ 'mtm.startTime': new Date().getTime(), event: 'mtm.Start' }); --}}
+        {{-- (function () { --}}
+        {{-- var d = document, --}}
+        {{-- g = d.createElement('script'), --}}
+        {{-- s = d.getElementsByTagName('script')[0]; --}}
+        {{-- g.async = true; --}}
+        {{-- g.src = '{{ config('tracking.atom_src') }}'; --}}
+        {{-- s.parentNode.insertBefore(g, s); --}}
+        {{-- })(); --}}
+        {{-- </script> --}}
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>
@@ -38,8 +38,8 @@
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 src="{{ asset('images/main-green-logo.png') }}"
-                alt="<>"
-                aria-label="<>"
+                alt="< KOD >"
+                aria-label="< KOD >"
             />
         </div>
         {{ $slot }}

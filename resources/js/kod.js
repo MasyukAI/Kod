@@ -1,8 +1,11 @@
 import './bootstrap';
 import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
+import inputKod from './inputkod';
 
-Alpine.data('kodData', () => ({
+Alpine.data('inputKod', inputKod);
+
+Alpine.data('kod', () => ({
     init() {
         Livewire.on('invalidPasscode', () => {
             this.invalidPasscode = true;
@@ -52,7 +55,8 @@ Alpine.data('kodData', () => ({
 
     invalidPassword: false,
 
-    inputKod: Livewire.getByName('kod')[0].inputKod,
+    // inputKod: Livewire.getByName('kod')[0].inputKod,
+    // inputKod: '',
 
     notFocus: false,
 
@@ -121,9 +125,9 @@ Livewire.on('facetime', (url) => {
     window.location.href = url;
 });
 
-Livewire.on('umamiTracker', (kod) => {
-    umami.track('correct-kod', { name: kod, id: 123 });
-    _paq.push(['trackEvent', 'Code Usage', 'Action Triggered', 'Code: ' + kod]);
-});
+// Livewire.on('umamiTracker', (kod) => {
+//     umami.track('correct-kod', { name: kod, id: 123 });
+//     _paq.push(['trackEvent', 'Code Usage', 'Action Triggered', 'Code: ' + kod]);
+// });
 
 Livewire.start();

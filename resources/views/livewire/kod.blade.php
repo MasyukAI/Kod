@@ -1,17 +1,17 @@
 <div
-    x-data="kodData"
+    x-data="kod"
     class="size-full self-start text-center"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputKod.focus(),$wire.resetAll(),inputKod = ''})"
+    @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputKod.focus(),$wire.resetAll(),$refs.inputKod.innerText = ''})"
     x-init="
         $nextTick(() => {
             $wire.getDisplayMessage()
         })
     "
 >
-    <div class="mt-10 grid grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
+    <div class="mt-10 grid h-[60px] w-dvw grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
         <div
-            class="ml-3 mr-5 justify-self-end"
+            class="ml-2 mr-2 justify-self-end"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
@@ -42,7 +42,7 @@
         </div>
         @include('input.kod')
         <div
-            class="ml-5 mr-3 justify-self-start"
+            class="ml-2 mr-2 justify-self-start"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-90 opacity-0"
@@ -95,7 +95,7 @@
         @include('input.password')
     </div>
 
-    <div class="col-start-2 mt-3 h-0 select-none text-sm text-orange-700">
+    <div class="col-start-2 mt-3 h-0 select-none text-sm text-orange-700" x-cloak>
         @error('inputKod')
             {{ $message }}
         @enderror
