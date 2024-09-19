@@ -8,8 +8,6 @@ Alpine.data('inputKod', inputKod);
 Alpine.data('kod', () => ({
     init() {
         this.$nextTick(() => {
-            document.getElementById('inputKod').innerText = '';
-            this.$wire.set('inputType', 'kod');
             this.$wire.getDisplayMessage();
         });
 
@@ -48,9 +46,9 @@ Alpine.data('kod', () => ({
         });
 
         Livewire.on('resetAll', () => {
-            // document.getElementById('inputKod').innerText = '';
+            document.getElementById('inputKod').innerText = '';
             setTimeout(() => {
-                // this.$wire.set('inputType', 'kod');
+                this.$wire.set('inputType', 'kod');
             }, 500);
         });
     },
