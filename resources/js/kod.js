@@ -101,7 +101,7 @@ Alpine.data('kod', () => ({
         if (this.passcode.length === 0) {
             const firstInput = document.getElementById('pin1');
             firstInput.readOnly = false;
-            // firstInput.blur();
+            firstInput.blur();
             firstInput.focus();
         } else if (event.target.id !== this.currentId) {
             const currentElement = document.getElementById(this.currentId);
