@@ -1,4 +1,4 @@
-<div class="inputKod-container">
+<div class="inputKod-container sm:max-w-lg md:max-w-xl lg:max-w-4xl">
     {{-- <template x-if="$wire.inputType === 'kod'"> --}}
     {{-- <div --}}
     {{--  --}}
@@ -16,7 +16,17 @@
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"
-            x-resize.document="width = $width - 104"
+            x-resize.document="
+                if ($width >= 1024) {
+                    width = 896
+                } else if ($width >= 768) {
+                    width = 576
+                } else if ($width >= 640) {
+                    width = 512
+                } else {
+                    width = $width - 104
+                }
+            "
             :style="{
                 width: width + 'px',
                 'line-height': 1.5,
