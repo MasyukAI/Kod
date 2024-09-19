@@ -1,13 +1,8 @@
 <div
     x-data="kod"
-    class="size-full self-start text-center"
+    class="self-start"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden';$nextTick(() => {$refs.inputKod.focus(),$wire.resetAll(),$refs.inputKod.innerText = ''})"
-    x-init="
-        $nextTick(() => {
-            $wire.getDisplayMessage()
-        })
-    "
+    @close-modal="displayClasses = 'hidden';$nextTick(() => closeModal())"
 >
     <div class="mt-10 grid h-[60px] w-dvw grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
         <div
@@ -102,7 +97,7 @@
     </div>
 
     <div
-        class="col-start-2 h-0 select-none text-sm text-[#CCCCCC]"
+        class="col-start-2 h-0 select-none text-center text-sm text-[#CCCCCC]"
         x-show="$wire.actionHint"
         x-cloak
         x-transition:enter="transition duration-300 ease-out"

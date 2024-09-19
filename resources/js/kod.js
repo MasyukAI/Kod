@@ -7,6 +7,10 @@ Alpine.data('inputKod', inputKod);
 
 Alpine.data('kod', () => ({
     init() {
+        this.$nextTick(() => {
+            this.$wire.getDisplayMessage();
+        });
+
         Livewire.on('invalidPasscode', () => {
             this.invalidPasscode = true;
             this.passcode = [];
@@ -65,6 +69,13 @@ Alpine.data('kod', () => ({
     passcode: [],
 
     currentId: 'pin1',
+
+    closeModal() {
+        const inputkod = document.getElementById('inputKod');
+        inputkod.focus();
+        inputkod.innerText = '';
+        this.$wire.resetAll();
+    },
 
     handleInputPasscode(event, index) {
         const input = event.target;

@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8" />
-        <meta name="application-name" content="<>" />
+        <meta name="application-name" content="< kod >" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta
             name="viewport"
@@ -10,7 +10,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
-        <title>< KOD ></title>
+        <title>< kod ></title>
         {{-- <script --}}
         {{-- defer --}}
         {{-- src="{{ config('tracking.imam_src') }}" --}}
@@ -38,8 +38,8 @@
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 src="{{ asset('images/main-green-logo.png') }}"
-                alt="< KOD >"
-                aria-label="< KOD >"
+                alt="< kod >"
+                aria-label="< kod >"
             />
         </div>
         {{ $slot }}
