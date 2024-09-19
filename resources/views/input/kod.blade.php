@@ -1,4 +1,4 @@
-<div class="inputKod-container">
+<div class="inputKod-container w-96">
     {{-- <template x-if="$wire.inputType === 'kod'"> --}}
     {{-- <div --}}
     {{--  --}}
@@ -16,9 +16,9 @@
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"
-            x-resize.document="width = $width - 104"
+            x-resize.document="width = 384"
             :style="{
-                width: width + 'px',
+{{-- width: width + 'px', --}}
                 'line-height': 1.5,
                  'white-space': 'pre-wrap',
                  'font-size': fontSize + 'px',
