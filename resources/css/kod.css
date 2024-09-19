@@ -20,12 +20,6 @@
     display: none !important;
 }
 
-.not-focus {
-    /*background: #202124 !important;*/
-    /*border: 1px solid #5f6368 !important;*/
-    /*outline: none !important;*/
-}
-
 @keyframes pulse {
     0% {
         box-shadow: 0 0 0.6rem #00ff00;
@@ -168,6 +162,10 @@ input[type="password"] {
     display: flex;
     height: 60px;
     outline-style: none;
+}
+
+.passcode-container {
+    /*height: 72px;*/
 }
 
 [contentEditable=true] {

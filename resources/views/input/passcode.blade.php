@@ -1,4 +1,4 @@
-<div>
+<div class="passcode-container">
     <template x-if="$wire.inputType === 'passcode'">
         <div
             x-init="

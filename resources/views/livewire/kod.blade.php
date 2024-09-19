@@ -69,7 +69,7 @@
     </div>
 
     <div
-        class="mt-7"
+        class="mt-6"
         x-show="$wire.inputType === 'passcode'"
         x-cloak
         x-transition:enter="transition duration-1000 ease-out"
@@ -97,15 +97,16 @@
     </div>
 
     <div
+        wire:ignore.self
         class="col-start-2 h-0 select-none text-center text-sm text-[#CCCCCC]"
         x-show="$wire.actionHint"
         x-cloak
         x-transition:enter="transition duration-300 ease-out"
-        x-transition:enter-start="scale-90 opacity-0"
+        x-transition:enter-start="scale-50 opacity-0"
         x-transition:enter-end="scale-100 opacity-100"
         x-transition:leave="transition duration-300 ease-in"
         x-transition:leave-start="scale-100 opacity-100"
-        x-transition:leave-end="scale-90 opacity-50"
+        x-transition:leave-end="scale-50 opacity-0"
     >
         @if ($kod?->action()?->type->protocol === 'http://' || $kod?->action()?->type->protocol === 'https://')
             Go to {{ $hostName }}

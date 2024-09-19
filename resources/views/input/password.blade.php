@@ -1,4 +1,4 @@
-<div>
+<div class="h-16 text-center">
     <template x-if="$wire.inputType === 'password'">
         <div
             x-init="
@@ -14,7 +14,7 @@
         <label for="inputPassword">
             <input
                 @class([
-                    'w-[90%]',
+                    'w-80',
                     '-mt-0.5',
                     'mb-3',
                     'border',
@@ -44,7 +44,7 @@
                     'md:text-2xl',
                     'md:placeholder:text-2xl',
                 ])
-                :class="{ 'not-focus': notFocus, 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
+                :class="{ 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
                 type="password"
                 wire:model.live="inputPassword"
