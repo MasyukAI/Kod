@@ -10,7 +10,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
-        <title>Kod <></title>
+        <title>< KOD ></title>
         {{-- <script --}}
         {{-- defer --}}
         {{-- src="{{ config('tracking.imam_src') }}" --}}
@@ -38,8 +38,8 @@
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 src="{{ asset('images/main-green-logo.png') }}"
-                alt="<>"
-                aria-label="<>"
+                alt="< KOD >"
+                aria-label="< KOD >"
             />
         </div>
         {{ $slot }}
