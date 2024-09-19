@@ -25,11 +25,9 @@ use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
-use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use SimpleSoftwareIO\QrCode\Generator;
 
-#[Lazy]
 class QrKod extends Component implements HasForms
 {
     use InteractsWithForms;
