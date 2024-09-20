@@ -232,6 +232,7 @@ export default () => ({
             this.deleteKey = true;
             if (this.prevText.length === 1) {
                 this.$refs.inputKod.innerText = '';
+                this.$refs.inputKod.add('empty');
             }
             this.handleTextDeletion();
         }
