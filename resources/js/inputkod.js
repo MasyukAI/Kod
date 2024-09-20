@@ -87,7 +87,6 @@ export default () => ({
             'Delete',
             'Tab',
         ];
-        console.log(event.data);
         const slashCount = (text.match(/\//g) || []).length;
         const isMaxLength = text.length >= 71;
         const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 1;
