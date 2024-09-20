@@ -79,6 +79,7 @@ Alpine.data('kod', () => ({
     closeModal() {
         this.inputkod.focus();
         this.inputkod.innerText = '';
+        this.inputkod.classList.add('empty');
         this.$wire.resetAll();
     },
 
