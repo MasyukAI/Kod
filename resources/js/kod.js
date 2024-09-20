@@ -46,7 +46,9 @@ Alpine.data('kod', () => ({
         });
 
         Livewire.on('resetAll', () => {
-            document.getElementById('inputKod').innerText = '';
+            const inputElement = document.getElementById('inputKod');
+            inputElement.innerText = '';
+            inputElement.add('empty');
             this.$wire.set('inputKod', '');
             setTimeout(() => {
                 this.$wire.set('inputType', 'kod');
