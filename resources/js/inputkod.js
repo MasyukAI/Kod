@@ -92,7 +92,7 @@ export default () => ({
         // Validate and filter characters
         if (
             this.isNotAllowedCharacter(event.data) ||
-            this.isAtSymbolNotAllowed(event, text, caretPosition) ||
+            this.isAtOrSlashSymbolNotAllowed(event, text, caretPosition) ||
             this.isTooManySlashes(event, text)
         ) {
             this.revertToPreviousState(caretPosition);
@@ -124,10 +124,25 @@ export default () => ({
         return !allowedCharacters.test(char);
     },
 
-    isAtSymbolNotAllowed(event, text, caretPosition) {
+    isAtOrSlashSymbolNotAllowed(event, text, caretPosition) {
         const isAtSymbol = event.data === '@';
-        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 1;
-        return isAtSymbol && (caretPosition > 1 || atSymbolAlreadyPresent);
+        const isSlashSymbol = event.data === '/';
+        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 0;
+        const slashSymbolAlreadyPresent = (text.match(/\//g) || []).length > 0;
+
+        // Disallow "@" if:
+        // - It's being inserted anywhere other than the beginning (caretPosition > 0)
+        // - "/" is already present
+        if (isAtSymbol) {
+            return caretPosition !== 1 || slashSymbolAlreadyPresent;
+        }
+
+        // Disallow "/" if "@" is already present
+        if (isSlashSymbol) {
+            return atSymbolAlreadyPresent;
+        }
+
+        return false;
     },
 
     isTooManySlashes(event, text) {
