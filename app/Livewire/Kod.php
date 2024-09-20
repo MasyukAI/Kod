@@ -7,6 +7,7 @@ namespace App\Livewire;
 use App\Models\Kod as KodModel;
 use App\Services\Parser;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -31,6 +32,8 @@ class Kod extends Component
     protected ?string $second = null;
 
     protected bool $auth = false;
+
+    protected bool $isHub = false;
 
     protected bool $submit = false;
 
@@ -60,13 +63,19 @@ class Kod extends Component
 
     protected function query(): void
     {
+        if (Str::startsWith($this->inputKod, '@')) {
+            $tempInputKod = Str::replaceFirst('@', '', $this->inputKod);
+        } else {
+            $tempInputKod = $this->inputKod;
+        }
+
         if ($this->first && $this->second) {
             $this->kod = KodModel::withoutGlobalScopes(['user'])
-                ->where('sub', $this->inputKod)
+                ->where('sub', $tempInputKod)
                 ->first();
         } else {
             $this->kod = KodModel::withoutGlobalScopes(['user'])
-                ->where('kod', $this->inputKod)
+                ->where('kod', $tempInputKod)
                 ->where('parent_id')
                 ->first();
         }
@@ -109,6 +118,12 @@ class Kod extends Component
 
     protected function execute(): void
     {
+        if (Str::startsWith($this->inputKod, '@')) {
+            $this->redirect('/'.$this->inputKod);
+
+            return;
+        }
+
         match ($this->kod->action()?->type->protocol) {
             'http://', 'https://' => $this->goToUrl(),
             'filament-message' => $this->displayMessage(),
