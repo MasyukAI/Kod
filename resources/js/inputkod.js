@@ -112,13 +112,15 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
-        alert('handleKeydownKod');
         console.log(event.key);
         if (event.key === 'Enter') {
+            alert('enter');
             event.preventDefault();
             this.$wire.call('search');
             return;
         }
+
+        alert('continue');
 
         this.deleteKey = false;
         let text = this.$refs.inputKod.innerText;
@@ -156,11 +158,13 @@ export default () => ({
 
         // Check if the pressed key is an allowed character or a navigation key
         if (!allowedKeys.test(event.key) && !navigationKeys.includes(event.key)) {
+            alert('unallowed');
             event.preventDefault(); // Ignore non-allowed keys
             return;
         }
 
         if (event.key === 'Delete' || event.key === 46 || event.key === 'Backspace' || event.key === 8) {
+            alert('delete');
             this.deleteKey = true;
             this.handleTextDeletion();
         }
