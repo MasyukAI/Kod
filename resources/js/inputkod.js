@@ -73,7 +73,7 @@ export default () => ({
     handleKeydownKod(event) {
         console.log('event.key:', event.key);
         console.log('event.code:', event.code);
-        if (event.key === 'Enter') {
+        if (event.key === 'Enter' || event.code === 'Enter') {
             alert('event.key === Enter'); // work
             event.preventDefault();
             this.$wire.call('search');
