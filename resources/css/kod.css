@@ -171,6 +171,7 @@ input[type="password"] {
 
 [contentEditable=true].empty, [contentEditable=true]:empty {
 	padding-left: 20px;
+	text-align: left !important;
 }
 
 [contentEditable=true].empty:before, [contentEditable=true]:empty:before {
