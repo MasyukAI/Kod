@@ -111,7 +111,7 @@ export default () => ({
             }
 
             this.$nextTick(() => {
-                element.style.lineHeight = this.initialLineHeight + 'px';
+                element.style.lineHeight = this.initialLineHeight - (this.initialFontSize - this.fontSize) * 1.5 + 'px';
             });
         }
         this.$wire.set('inputKod', this.$refs.inputKod.innerText);
@@ -152,7 +152,7 @@ export default () => ({
         }
 
         this.$nextTick(() => {
-            element.style.lineHeight = this.initialLineHeight + 'px';
+            element.style.lineHeight = this.initialLineHeight - (this.initialFontSize - this.fontSize) * 1.5 + 'px';
         });
     },
 
