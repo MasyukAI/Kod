@@ -5,7 +5,6 @@
                 $nextTick(() => {
                     inputPassword = ''
                     $refs.inputPassword.focus()
-                    $wire.getDisplayMessage()
                 })
             "
         ></div>
@@ -14,7 +13,7 @@
         <label for="inputPassword">
             <input
                 @class([
-                    'w-80',
+                    'w-96',
                     '-mt-0.5',
                     'mb-3',
                     'border',
@@ -22,7 +21,6 @@
                     'border-solid',
                     'border-[#5f6368]',
                     'bg-black',
-                    //                    'bg-[#202124]',
                     'px-7',
                     'py-3',
                     'text-center',
@@ -34,10 +32,6 @@
                     'placeholder:lowercase',
                     'placeholder:text-[#9ca3af]',
                     'placeholder-shown:text-left',
-                    //                    'hover:border-[#303134]',
-                    //                    'hover:bg-[#202124]',
-                    //                    'hover:bg-[#303134]',
-                    //                    'hover:outline-none',
                     'sm:w-full',
                     'sm:text-xl',
                     'sm:placeholder:text-xl',

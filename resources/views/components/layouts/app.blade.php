@@ -34,8 +34,10 @@
     <body
         class="[#202124] grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
     >
-        <div class="self-end">
+        <div class="self-end" x-data>
             <img
+                @click="window.location.href = '/'"
+                style="cursor: pointer"
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 src="{{ asset('images/main-green-logo.png') }}"
                 alt="< kod >"

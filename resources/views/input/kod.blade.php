@@ -1,18 +1,4 @@
 <div class="inputKod-container sm:max-w-lg md:max-w-xl lg:max-w-4xl">
-    {{-- <template x-if="$wire.inputType === 'kod'"> --}}
-    {{-- <div --}}
-    {{--  --}}
-    {{-- x-init=" --}}
-    {{--  --}}
-    {{-- $nextTick(() => { --}}
-    {{--  --}}
-    {{-- $refs.inputKod.focus() --}}
-    {{--  --}}
-    {{-- }) --}}
-    {{--  --}}
-    {{-- " --}}
-    {{-- ></div> --}}
-    {{-- </template> --}}
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"

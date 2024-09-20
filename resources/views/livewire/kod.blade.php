@@ -48,6 +48,8 @@
         >
             @if ($this->validKod)
                 <img
+                    @click="$wire.call('search')"
+                    style="cursor: pointer"
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than-green.svg') }}"
                     alt="more-than-green"
@@ -97,7 +99,6 @@
     {{-- </div> --}}
 
     <div
-        wire:ignore.self
         class="col-start-2 h-0 select-none text-center text-sm text-[#CCCCCC]"
         x-show="$wire.actionHint"
         x-cloak
