@@ -169,11 +169,11 @@ input[type="password"] {
 	position: relative;
 }
 
-[contentEditable=true].empty {
+[contentEditable=true].empty, [contentEditable=true]:empty {
 	padding-left: 20px;
 }
 
-[contentEditable=true].empty:before {
+[contentEditable=true].empty:before, [contentEditable=true]:empty:before {
 	content: attr(placeholder);
 	display: block;
 	@apply text-[#9ca3af] !important;
@@ -185,7 +185,7 @@ input[type="password"] {
 	width: 100%;
 }
 
-[contentEditable=true]:not(.empty) {
+[contentEditable=true]:not(.empty), [contentEditable=true]:not(:empty) {
 	padding-left: 0;
 	text-align: center !important;
 }
