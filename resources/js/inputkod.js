@@ -71,7 +71,9 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
+        alert('handleKeydownKod');
         if (event.key === 'Enter') {
+            alert('event.key === Enter');
             event.preventDefault();
             this.$wire.call('search');
             return;
@@ -102,22 +104,26 @@ export default () => ({
 
         // Prevent entering more than 2 forward slashes
         if (event.key === '/' && slashCount >= 2) {
+            alert('slashCount >= 2');
             event.preventDefault();
             return;
         }
 
         if (isMaxLength && !navigationKeys.includes(event.key)) {
+            alert('isMaxLength && !navigationKeys.includes(event.key)');
             event.preventDefault();
             return;
         }
 
         // Check if the pressed key is an allowed character or a navigation key
         if (!allowedKeys.test(event.key) && !navigationKeys.includes(event.key)) {
+            alert('!allowedKeys.test(event.key) && !navigationKeys.includes(event.key)');
             event.preventDefault(); // Ignore non-allowed keys
             return;
         }
 
         if (event.key === 'Delete' || event.key === 46 || event.key === 'Backspace' || event.key === 8) {
+            alert('event.key === Delete ');
             this.deleteKey = true;
             this.handleTextDeletion();
         }
