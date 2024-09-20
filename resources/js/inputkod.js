@@ -7,6 +7,7 @@ export default () => ({
         document.querySelectorAll('[contentEditable=true]').forEach((el) => {
             el.addEventListener('input', () => {
                 if (el.textContent.trim() === '') {
+                    el.classList.innerText = '';
                     el.classList.add('empty');
                 } else {
                     el.classList.remove('empty');
@@ -15,6 +16,7 @@ export default () => ({
 
             // Initial check in case the content is already empty
             if (el.textContent.trim() === '') {
+                el.classList.innerText = '';
                 el.classList.add('empty');
             }
         });
