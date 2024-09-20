@@ -230,6 +230,9 @@ export default () => ({
         // Check if the key is Delete or Backspace
         if (this.isDeleteOrBackspaceKey(event)) {
             this.deleteKey = true;
+            if (this.prevText.length === 1) {
+                this.$refs.inputKod.innerText = '';
+            }
             this.handleTextDeletion();
         }
     },
