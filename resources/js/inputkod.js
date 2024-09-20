@@ -71,6 +71,8 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
+        console.log('event.key:', event.key);
+        console.log('event.code:', event.code);
         if (event.key === 'Enter') {
             alert('event.key === Enter'); // work
             event.preventDefault();
@@ -102,7 +104,7 @@ export default () => ({
         let slashCount = (text.match(/\//g) || []).length;
 
         // Prevent entering more than 2 forward slashes
-        if (event.key === '/' && slashCount >= 2) {
+        if ((event.key === '/' || event.code === 'Slash') && slashCount >= 2) {
             alert('slashCount >= 2');
             event.preventDefault();
             return;
