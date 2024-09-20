@@ -229,7 +229,7 @@ export default () => ({
         if (this.isDeleteOrBackspaceKey(event)) {
             this.deleteKey = true;
             if (this.prevText.length === 1) {
-                this.$refs.inputKod.add('empty');
+                this.$refs.inputKod.classList.add('empty');
                 return;
             }
             this.handleTextDeletion();
