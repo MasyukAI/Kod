@@ -14,6 +14,7 @@
             <input
                 @class([
                     'w-80',
+                    'sm:w-96',
                     '-mt-0.5',
                     'mb-3',
                     'border',
@@ -24,21 +25,18 @@
                     'px-7',
                     'py-3',
                     'text-center',
-                    'text-lg',
+                    'text-md',
                     'font-bold',
                     'outline-none',
                     'placeholder:text-center',
-                    'placeholder:text-lg',
+                    'placeholder:text-md',
                     'placeholder:lowercase',
                     'placeholder:text-[#9ca3af]',
                     'placeholder-shown:text-left',
-                    'sm:w-full',
-                    'sm:text-xl',
-                    'sm:placeholder:text-xl',
-                    'md:text-2xl',
-                    'md:placeholder:text-2xl',
+                    'sm:text-lg',
+                    'sm:placeholder:text-lg',
                 ])
-                :class="{ 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
+                :class="{ 'not-focus': notFocus, 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
                 type="password"
                 wire:model.live="inputPassword"

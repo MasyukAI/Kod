@@ -58,6 +58,8 @@ Alpine.data('kod', () => ({
 
     inputkod: document.getElementById('inputKod'),
 
+    notFocus: false,
+
     inputPassword: '',
 
     validPasscode: false,
