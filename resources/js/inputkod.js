@@ -112,15 +112,12 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
-        console.log(event.key);
         if (event.key === 'Enter') {
             alert('enter');
             event.preventDefault();
             this.$wire.call('search');
             return;
         }
-
-        alert('continue');
 
         this.deleteKey = false;
         let text = this.$refs.inputKod.innerText;
@@ -152,6 +149,7 @@ export default () => ({
         }
 
         if (isMaxLength && !navigationKeys.includes(event.key)) {
+            alert('max length');
             event.preventDefault();
             return;
         }
