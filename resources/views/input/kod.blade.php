@@ -36,9 +36,9 @@
             x-ref="inputKod"
             id="inputKod"
             @input="handleInputKod($event)"
-            @keyup.enter="alert('up enter!')"
-            @keydown.enter.prevent="alert('down enter!')"
-            {{-- @keydown="handleKeydownKod($event)" --}}
+            {{-- @keyup.enter="alert('up enter!')" --}}
+            {{-- @keydown.enter.prevent="alert('down enter!')" --}}
+            @keydown="handleKeydownKod($event)"
             placeholder="enter kod"
             role="textbox"
             contenteditable="true"

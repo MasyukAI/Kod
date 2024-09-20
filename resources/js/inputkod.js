@@ -112,6 +112,7 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
+        alert('handleKeydownKod');
         console.log(event.key);
         if (event.key === 'Enter') {
             event.preventDefault();
