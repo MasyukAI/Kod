@@ -13,7 +13,7 @@
         <label for="inputPassword">
             <input
                 @class([
-                    'w-96',
+                    'w-80',
                     '-mt-0.5',
                     'mb-3',
                     'border',
