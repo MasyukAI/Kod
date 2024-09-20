@@ -103,6 +103,8 @@ export default () => ({
         // Count the number of slashes in the current text
         let slashCount = (text.match(/\//g) || []).length;
 
+        alert('slashCount:', slashCount);
+
         // Prevent entering more than 2 forward slashes
         if ((event.key === '/' || event.code === 'Slash') && slashCount >= 2) {
             alert('slashCount >= 2');
