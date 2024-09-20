@@ -86,84 +86,127 @@ export default () => ({
     },
 
     handleInputKod(event) {
-        const text = this.$refs.inputKod.innerText;
+        let text = this.$refs.inputKod.innerText;
         const caretPosition = this.getCaretPosition(this.$refs.inputKod);
-        const allowedCharacters = /[a-zA-Z0-9~\-._\/@]/;
-        const isNotAllowedCharacter = !allowedCharacters.test(event.data);
-        const navigationKeys = [
-            'Backspace',
-            'Enter',
-            'ArrowLeft',
-            'ArrowRight',
-            'ArrowUp',
-            'ArrowDown',
-            'Home',
-            'End',
-            'Delete',
-            'Tab',
-        ];
-        const slashCount = (text.match(/\//g) || []).length;
-        const isMaxLength = text.length >= 71;
-        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 1;
-        const isAtSymbol = event.data === '@';
-        const atSymbolNotAllowed = isAtSymbol && (caretPosition > 1 || atSymbolAlreadyPresent);
 
-        if (isNotAllowedCharacter || atSymbolNotAllowed || (event.data === '/' && slashCount >= 3) || isMaxLength) {
-            this.$refs.inputKod.innerText = this.prevText;
-            this.setCaretPosition(this.$refs.inputKod, caretPosition);
+        // Validate and filter characters
+        if (
+            this.isNotAllowedCharacter(event.data) ||
+            this.isAtSymbolNotAllowed(event, text, caretPosition) ||
+            this.isTooManySlashes(event, text)
+        ) {
+            this.revertToPreviousState(caretPosition);
             return;
         }
 
-        if (!this.deleteKey) {
-            let element = this.$refs.inputKod;
-            let lineHeight = parseFloat(window.getComputedStyle(element).lineHeight);
-            let lines = Math.ceil(element.scrollHeight / lineHeight);
+        // Remove @ symbol if it exists at the start
+        text = this.removeAtSymbol(text);
 
-            while (lines > this.maxLines) {
-                this.fontSize -= 1;
-                element.style.fontSize = this.fontSize + 'px';
-                lines = Math.ceil(element.scrollHeight / lineHeight);
-            }
-
-            this.$nextTick(() => {
-                element.style.lineHeight = this.initialLineHeight - (this.initialFontSize - this.fontSize) * 1.5 + 'px';
-            });
+        // Validate based on number of slashes
+        const slashCount = (text.match(/\//g) || []).length;
+        if (!this.validateBySlashCount(slashCount, text)) {
+            this.revertToPreviousState(caretPosition);
+            return;
         }
+
+        // Handle font size and line height adjustment
+        if (!this.deleteKey) {
+            this.adjustFontSizeAndLineHeight(this.$refs.inputKod);
+        }
+
         this.$wire.set('inputKod', this.$refs.inputKod.innerText);
+    },
+
+    // Helper Functions
+
+    isNotAllowedCharacter(char) {
+        const allowedCharacters = /[a-zA-Z0-9~\-._\/@]/;
+        return !allowedCharacters.test(char);
+    },
+
+    isAtSymbolNotAllowed(event, text, caretPosition) {
+        const isAtSymbol = event.data === '@';
+        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 1;
+        return isAtSymbol && (caretPosition > 1 || atSymbolAlreadyPresent);
+    },
+
+    isTooManySlashes(event, text) {
+        const slashCount = (text.match(/\//g) || []).length;
+        return event.data === '/' && slashCount >= 3;
+    },
+
+    removeAtSymbol(text) {
+        if (text.startsWith('@')) {
+            return text.substring(1);
+        }
+        return text;
+    },
+
+    validateBySlashCount(slashCount, text) {
+        const parts = text.split('/');
+
+        if (slashCount === 0 && text.length > 33) return false;
+
+        if (slashCount === 1 && !parts.every((part) => part.length <= 33)) return false;
+
+        if (slashCount === 2) {
+            const firstPartValid = parts[0].length <= 2;
+            const secondAndThirdValid = parts[1].length <= 33 && parts[2].length <= 33;
+            return firstPartValid && secondAndThirdValid;
+        }
+
+        return true;
+    },
+
+    revertToPreviousState(caretPosition) {
+        this.$refs.inputKod.innerText = this.prevText;
+        this.setCaretPosition(this.$refs.inputKod, caretPosition);
+    },
+
+    adjustFontSizeAndLineHeight(element) {
+        let lineHeight = parseFloat(window.getComputedStyle(element).lineHeight);
+        let lines = Math.ceil(element.scrollHeight / lineHeight);
+
+        while (lines > this.maxLines) {
+            this.fontSize -= 1;
+            element.style.fontSize = this.fontSize + 'px';
+            lines = Math.ceil(element.scrollHeight / lineHeight);
+        }
+
+        this.$nextTick(() => {
+            element.style.lineHeight = this.initialLineHeight - (this.initialFontSize - this.fontSize) * 1.5 + 'px';
+        });
     },
 
     handleTextDeletion() {
         const element = this.$refs.inputKod;
         const lineHeight = parseFloat(window.getComputedStyle(element).lineHeight);
-        let lines = Math.ceil(element.scrollHeight / lineHeight);
+
+        // Helper function to recalculate the number of lines
+        const getLineCount = () => Math.ceil(element.scrollHeight / lineHeight);
+
+        let lines = getLineCount();
 
         // Increment font size while the content still fits within max lines
         while (lines <= this.maxLines && this.fontSize < this.initialFontSize) {
             this.fontSize += 1;
             element.style.fontSize = this.fontSize + 'px';
-            lines = Math.ceil(element.scrollHeight / lineHeight);
+            lines = getLineCount();
         }
 
-        // After increasing the font size, check if it now exceeds max lines
-        if (lines > this.maxLines) {
-            // If it does, reduce the font size back to fit within max lines
-            while (lines > this.maxLines && this.fontSize > 0.5) {
-                this.fontSize -= 1;
-                element.style.fontSize = this.fontSize + 'px';
-                lines = Math.ceil(element.scrollHeight / lineHeight);
-            }
-        }
-
-        // Ensure font size doesn't exceed the initial size
-        if (this.fontSize > this.initialFontSize) {
-            this.fontSize = this.initialFontSize;
+        // Reduce font size if it exceeds max lines
+        while (lines > this.maxLines && this.fontSize > 0.5) {
+            this.fontSize -= 1;
             element.style.fontSize = this.fontSize + 'px';
+            lines = getLineCount();
         }
 
-        // Ensure line height doesn't fall below the initial line height
+        // Ensure font size and line height remain within bounds
+        this.fontSize = Math.min(this.fontSize, this.initialFontSize);
+        element.style.fontSize = this.fontSize + 'px';
+
         if (lineHeight < this.initialLineHeight) {
-            this.lineHeight = this.initialLineHeight;
-            element.style.lineHeight = this.lineHeight + 'px';
+            element.style.lineHeight = this.initialLineHeight + 'px';
         }
 
         this.$nextTick(() => {
@@ -175,24 +218,28 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
-        if (event.key === 'Enter' || event.code === 'Enter' || event.keyCode === 13 || event.which === 13) {
+        // Check if the key is Enter
+        if (this.isEnterKey(event)) {
             event.preventDefault();
             this.$wire.call('search');
             return;
         }
 
-        if (
-            event.key === 'Delete' ||
-            event.code === 'Delete' ||
-            event.keyCode === 46 ||
-            event.which === 46 ||
-            event.key === 'Backspace' ||
-            event.code === 'Backspace' ||
-            event.keyCode === 8 ||
-            event.which === 8
-        ) {
+        // Check if the key is Delete or Backspace
+        if (this.isDeleteOrBackspaceKey(event)) {
             this.deleteKey = true;
             this.handleTextDeletion();
         }
+    },
+
+    isEnterKey(event) {
+        return event.key === 'Enter' || event.code === 'Enter' || event.keyCode === 13 || event.which === 13;
+    },
+
+    isDeleteOrBackspaceKey(event) {
+        const deleteKeys = ['Delete', 'Backspace'];
+        const codes = [46, 8];
+
+        return deleteKeys.includes(event.key) || codes.includes(event.keyCode) || codes.includes(event.which);
     },
 });
