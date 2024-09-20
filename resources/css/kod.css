@@ -164,52 +164,29 @@ input[type="password"] {
 	outline-style: none;
 }
 
-.passcode-container {
-	/*height: 72px;*/
-}
-
 [contentEditable=true] {
 	@apply font-inter font-bold border-none outline-none text-left !important;
+	position: relative;
 }
 
-[contentEditable=true]:empty {
+[contentEditable=true].empty {
 	padding-left: 20px;
 }
 
-[contentEditable=true]:empty:before {
+[contentEditable=true].empty:before {
 	content: attr(placeholder);
 	display: block;
 	@apply text-[#9ca3af] !important;
-	left: 50%; /* Center based on the container */
+	left: 50%;
 	pointer-events: none;
-	position: absolute; /* Absolutely position the placeholder */
-	text-align: center !important; /* Align the placeholder text at the center */
-	transform: translateX(-50%); /* Center the placeholder text */
+	position: absolute;
+	text-align: center !important;
+	transform: translateX(-50%);
 	width: 100%;
 }
 
-[contentEditable=true]:not(:empty) {
+[contentEditable=true]:not(.empty) {
 	padding-left: 0;
-	text-align: center !important; /* Aligns text to the center once the element is not empty */
+	text-align: center !important;
 }
-
-div#inputKod {
-	/*text-align: center;*/
-	/*@apply text-left !important;*/
-	/*@apply border-none outline-none font-bold font-inter break-words placeholder w-full !important;*/
-	/*border: 1px solid gray; !* Optional border for visual *!*/
-	/*box-sizing: border-box; !* Ensure padding is included in width *!*/
-	/*max-width: 100%; !* Prevent from exceeding container width *!*/
-	/*!*min-height: 100px; !* Minimum height for the content area *!*!*/
-	/*overflow: hidden;*/
-	/*overflow-wrap: break-word; !* Allow text to wrap *!*/
-	/*padding: 10px;*/
-	/*!*resize: vertical; !* Allow vertical resizing if needed *!*!*/
-	/*width: 200px;*/
-	/*word-wrap: break-word;*/
-}
-
-/*div#inputKod.placeholder {*/
-/*    @apply text-[#9ca3af] !important;*/
-/*}*/
 

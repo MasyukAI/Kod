@@ -3,6 +3,21 @@ export default () => ({
         this.$nextTick(() => {
             this.$refs.inputKod.focus();
         });
+
+        document.querySelectorAll('[contentEditable=true]').forEach((el) => {
+            el.addEventListener('input', () => {
+                if (el.textContent.trim() === '') {
+                    el.classList.add('empty');
+                } else {
+                    el.classList.remove('empty');
+                }
+            });
+
+            // Initial check in case the content is already empty
+            if (el.textContent.trim() === '') {
+                el.classList.add('empty');
+            }
+        });
     },
 
     fontSize: 24,
