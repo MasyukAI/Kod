@@ -71,9 +71,8 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
-        alert('handleKeydownKod');
         if (event.key === 'Enter') {
-            alert('event.key === Enter');
+            alert('event.key === Enter'); // work
             event.preventDefault();
             this.$wire.call('search');
             return;
@@ -123,7 +122,7 @@ export default () => ({
         }
 
         if (event.key === 'Delete' || event.key === 46 || event.key === 'Backspace' || event.key === 8) {
-            alert('event.key === Delete ');
+            alert('event.key === Delete '); // work
             this.deleteKey = true;
             this.handleTextDeletion();
         }
