@@ -25,7 +25,11 @@ Route::get('location', function () {
     }
 });
 
-Route::get('request', function () {
+Route::get('dumpRequest', function () {
+    return dd(request());
+});
+
+Route::get('requestServer', function () {
     return request()->server();
 });
 
