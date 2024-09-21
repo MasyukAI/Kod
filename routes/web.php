@@ -26,7 +26,7 @@ Route::get('location', function () {
 });
 
 Route::get('request', function () {
-    return request();
+    return request()->server();
 });
 
 Route::get('locations', function () {
