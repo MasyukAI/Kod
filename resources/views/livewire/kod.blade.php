@@ -57,6 +57,7 @@
             @elseif ($this->invalidKod)
                 <img
                     @click="$wire.call('search')"
+                    style="cursor: pointer"
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than-red.svg') }}"
                     alt="more-than-red"
@@ -64,6 +65,7 @@
             @else
                 <img
                     @click="$wire.call('search')"
+                    style="cursor: pointer"
                     class="h-full min-w-10 max-w-10 sm:min-w-11 sm:max-w-11 md:min-w-12 md:max-w-12"
                     src="{{ asset('images/more-than.svg') }}"
                     alt="more-than"
