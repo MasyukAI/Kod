@@ -87,7 +87,11 @@ class Kod extends Component
             $protocol = $this->kod->action()?->type->protocol;
 
             if (($protocol === 'http://' || $protocol === 'https://') && $this->kod->is_active) {
-                $this->hostName = Parser::urlToHost($this->kod->action()->url);
+                if (Str::startsWith($this->inputKod, '@')) {
+                    $this->hostName = 'Hub';
+                } else {
+                    $this->hostName = Parser::urlToHost($this->kod->action()->url);
+                }
                 $this->dispatch('prefetch', $this->kod->action()->url);
             }
         }

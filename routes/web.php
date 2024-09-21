@@ -25,6 +25,10 @@ Route::get('location', function () {
     }
 });
 
+Route::get('request', function () {
+    return request();
+});
+
 Route::get('locations', function () {
     dd(request()->getClientIps());
 });
