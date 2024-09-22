@@ -31,6 +31,7 @@
             aria-multiline="true"
             aria-labelledby="inputKod"
             aria-required="true"
+            autocapitalize="none"
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"

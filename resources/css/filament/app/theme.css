@@ -59,6 +59,11 @@
     @apply break-all;
 }
 
+/* Fix tooltip position for the link` */
+.kods-grid-content div:nth-child(3) {
+    @apply self-start !important;
+}
+
 .qr-left .fi-fo-component-ctn {
     grid-template-columns: auto !important;
     justify-items: center;

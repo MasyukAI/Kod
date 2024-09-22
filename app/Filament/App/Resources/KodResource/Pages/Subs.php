@@ -472,11 +472,9 @@ class Subs extends ManageRelatedRecords
                 TextInput::make('kod')
                     ->extraAlpineAttributes([
                         '@input' => 'sanitizeKod($event)',
-                    ])
-                    ->extraInputAttributes([
-                        'inputmode' => 'text',
-                        'autocapitalize' => 'none',
-                    ])
+                    ], true)
+                    ->inputMode('text')
+                    ->autocapitalize(false)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
                     ->columnSpanFull()
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
@@ -507,6 +505,7 @@ class Subs extends ManageRelatedRecords
                     ->suffixIconColor(fn () => $this->kodAvailability ? 'success' : 'danger')
                     ->rules(fn () => [new CreateSub($this->getRecord()->id)])
                     ->autofocus()
+                    ->autocomplete(false)
                     ->columnSpan(2)
                     ->required()
                     ->minLength(1)
@@ -581,6 +580,7 @@ class Subs extends ManageRelatedRecords
                     ])
                     ->visibleOn('create'),
                 TextInput::make('name')
+                    ->autocapitalize('words')
                     ->label('Name')
                     ->required()
                     ->columnSpan(2),

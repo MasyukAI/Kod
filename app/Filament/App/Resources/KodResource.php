@@ -139,6 +139,8 @@ class KodResource extends Resource
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
+                                ->grow(false)
+                                ->extraAttributes(['class' => 'kod-link-wrapper'])
                                 ->weight(FontWeight::SemiBold)
                                 ->copyable()
                                 ->copyMessage('<> link copied')
@@ -411,11 +413,9 @@ class KodResource extends Resource
                     ->extraAlpineAttributes([
                         '@input' => 'sanitizeKod($event)',
                         ':class' => '$wire.data[\'affix\'] == "suffix" && "text-right"',
-                    ])
-                    ->extraInputAttributes([
-                        'inputmode' => 'text',
-                        'autocapitalize' => 'none',
-                    ])
+                    ], true)
+                    ->inputMode('text')
+                    ->autocapitalize(false)
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->label('Check Availability')
                         ->color(fn ($livewire): string => $livewire->checkAvailability ? 'primary' : 'grey')
@@ -436,11 +436,12 @@ class KodResource extends Resource
                         })
                     )
                     ->helperText('5-30 Characters (A-Z a-z 0-9 _-.~)')
-//                    ->live(debounce: 500)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
                     ->rules(fn (Get $get) => new CreateKod($get('affix')))
                     ->autofocus()
                     ->required()
+                    ->maxLength(30)
+                    ->minLength(5)
                     ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
                     ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
                     ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
@@ -449,8 +450,6 @@ class KodResource extends Resource
                         isInline: true
                     )
                     ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
-                    ->maxLength(30)
-                    ->minLength(5)
                     ->columnSpan(2)
                     ->visibleOn('create'),
                 Radio::make('affix')
@@ -540,6 +539,7 @@ class KodResource extends Resource
                     ])
                     ->visibleOn('create'),
                 TextInput::make('name')
+                    ->autocapitalize('words')
                     ->label('Name')
                     ->maxLength(255)
                     ->required()

@@ -67,6 +67,7 @@ class ActionsRelationManager extends RelationManager
                     ->required()
                     ->visible(fn (Get $get) => $get('action_type_id') == 3),
                 Forms\Components\TextInput::make('value_url')
+                    ->autocapitalize(false)
                     ->afterStateUpdated(function (Set $set, $state) {
                         $newState = $this->processUrl($state);
 
@@ -141,6 +142,7 @@ class ActionsRelationManager extends RelationManager
                         return Str::startsWith($protocol, 'facetime') || Str::startsWith($protocol, 'whatsapp') || Str::startsWith($protocol, 'tel') || Str::startsWith($protocol, 'googlemaps');
                     }),
                 Forms\Components\TextInput::make('name')
+                    ->autocapitalize('words')
                     ->columnSpan(1)
                     ->columnStart(1)
                     ->label('Name'),

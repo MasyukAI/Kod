@@ -27,3 +27,19 @@
 .fi-ta-filter-indicators {
     @apply bg-[#143109] !important;
 }
+
+.fi-no-notification {
+    @apply bg-[#D8F3DC] !important;
+}
+
+.fi-no-notification-title {
+    @apply text-[#081c15] !important;
+}
+
+.fi-no-notification-body {
+    @apply text-[#1b4332] !important;
+}
+
+.fi-no-notification-icon {
+    @apply text-[#2d6a4f] !important;
+}

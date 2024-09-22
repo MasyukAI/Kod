@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -32,6 +33,10 @@ class AppServiceProvider extends ServiceProvider
             'kod' => 'App\Models\Kod',
         ]);
 
+        TextInput::configureUsing(function (TextInput $input) {
+            $input->autocomplete(false);
+            $input->extraAlpineAttributes(['@keydown.enter.prevent' => '']);
+        });
         //        PostHog::init(
         //            'phc_ezgklWdscnBRgTzwZexqwR2i3nGCR7mMQZglJ5VCBwR',
         //            [
