@@ -100,7 +100,7 @@ export default () => ({
         }
 
         // Remove @ symbol if it exists at the start
-        text = this.removeAtSymbol(text);
+
 
         // Validate based on number of slashes
         const slashCount = (text.match(/\//g) || []).length;
@@ -128,18 +128,18 @@ export default () => ({
         const isAtSymbol = event.data === '@';
         const isSlashSymbol = event.data === '/';
         const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 0;
-        const slashSymbolAlreadyPresent = (text.match(/\//g) || []).length > 0;
+        const slashSymbolAlreadyPresent = (text.match(/\//g) || []).length > 1;
 
         // Disallow "@" if:
         // - It's being inserted anywhere other than the beginning (caretPosition > 0)
         // - "/" is already present
         if (isAtSymbol) {
-            return caretPosition !== 1 || slashSymbolAlreadyPresent;
+            return caretPosition !== 1 || slashSymbolAlreadyPresent || ((text.match(/\//g) || []).length === 1 && text[3] !== '/');
         }
 
         // Disallow "/" if "@" is already present
         if (isSlashSymbol) {
-            return atSymbolAlreadyPresent;
+            return (atSymbolAlreadyPresent && text[3] !== '/') || (atSymbolAlreadyPresent && slashSymbolAlreadyPresent);
         }
 
         return false;
@@ -159,14 +159,24 @@ export default () => ({
 
     validateBySlashCount(slashCount, text) {
         const parts = text.split('/');
+        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 0;
 
-        if (slashCount === 0 && text.length > 33) return false;
+        if (atSymbolAlreadyPresent && slashCount === 1) {
+            const firstPartValid = parts[0].length <= 3;
+            const secondPartValid = parts[1].length <= 33;
+            return firstPartValid && secondPartValid;
+        }
 
-        if (slashCount === 1 && !parts.every((part) => part.length <= 33)) return false;
+        const newtext = this.removeAtSymbol(text);
+        const newparts = newtext.split('/');
+
+        if (slashCount === 0 && newtext.length > 33) return false;
+
+        if (slashCount === 1 && !newparts.every((part) => part.length <= 33)) return false;
 
         if (slashCount === 2) {
-            const firstPartValid = parts[0].length <= 2;
-            const secondAndThirdValid = parts[1].length <= 33 && parts[2].length <= 33;
+            const firstPartValid = newparts[0].length <= 2;
+            const secondAndThirdValid = newparts[1].length <= 33 && newparts[2].length <= 33;
             return firstPartValid && secondAndThirdValid;
         }
 

@@ -105,10 +105,6 @@
     .qr-right .fi-fo-component-ctn {
         grid-template-columns: auto !important;
     }
-
-    .qr-right .gradient .fi-fo-component-ctn {
-        /*grid-template-columns: 1fr 1fr !important;*/
-    }
 }
 
 @media (min-width: 1024px) {

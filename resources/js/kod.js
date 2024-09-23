@@ -3,8 +3,6 @@ import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import inputKod from './inputkod';
 
-Alpine.data('inputKod', inputKod);
-
 Alpine.data('kod', () => ({
     init() {
         this.$nextTick(() => {
@@ -117,8 +115,12 @@ Alpine.data('kod', () => ({
     },
 
     handleKeydown(event, index) {
-        if (this.passcode.length !== 0) {
-            if (event.key === 'Delete' || event.key === 46 || event.key === 'Backspace' || event.key === 8) {
+        if (index === 0) {
+            if (this.isDeleteOrBackspaceKey(event)) {
+                event.preventDefault();
+            }
+        } else {
+            if (this.isDeleteOrBackspaceKey(event)) {
                 event.preventDefault();
                 const input = event.target;
                 const prevInput = document.getElementById(input.dataset.focusInputPrev);
@@ -130,7 +132,16 @@ Alpine.data('kod', () => ({
             }
         }
     },
+
+    isDeleteOrBackspaceKey(event) {
+        const deleteKeys = ['Delete', 'Backspace'];
+        const codes = [46, 8];
+
+        return deleteKeys.includes(event.key) || codes.includes(event.keyCode) || codes.includes(event.which);
+    },
 }));
+
+Alpine.data('inputKod', inputKod);
 
 Livewire.on('prefetch', (url) => {
     const prefetchLink = document.createElement('link');
@@ -139,9 +150,9 @@ Livewire.on('prefetch', (url) => {
     document.head.appendChild(prefetchLink);
 });
 
-Livewire.on('facetime', (url) => {
-    window.location.href = url;
-});
+// Livewire.on('facetime', (url) => {
+//     window.location.href = url;
+// });
 
 // Livewire.on('umamiTracker', (kod) => {
 //     umami.track('correct-kod', { name: kod, id: 123 });
