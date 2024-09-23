@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Admin\Pages\Auth\Login;
+use App\Http\Middleware\JsFilamentData;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
@@ -31,11 +32,10 @@ class AppPanelProvider extends PanelProvider
             ->id('app')
             ->domain(config('filament.app_domain'))
             ->registration()
-            ->brandLogo(asset('images/logo.svg'))
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
-            ->darkModeBrandLogo(asset('images/main-green-logo.png'))
-            ->favicon(asset('images/favgreen.ico'))
+            ->darkModeBrandLogo(asset('storage/images/logo.png'))
+            ->favicon(asset('storage/images/favicon.ico'))
             ->login(Login::class)
             ->colors([
                 'gray' => '#081c15',
@@ -60,7 +60,7 @@ class AppPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-//                JsFilamentData::class,
+                JsFilamentData::class,
             ])
             ->plugins([
                 FilamentSocialitePlugin::make()
