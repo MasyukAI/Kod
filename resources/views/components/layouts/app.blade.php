@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8" />
-        <meta name="application-name" content="< kod >" />
+        <meta name="application-name" content="< Kod >" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta
             name="viewport"
@@ -10,7 +10,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
-        <title>< kod ></title>
+        <title>< Kod ></title>
         {{-- <script --}}
         {{-- defer --}}
         {{-- src="{{ config('tracking.imam_src') }}" --}}
@@ -31,17 +31,15 @@
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>
-    <body
-        class="[#202124] grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
-    >
+    <body class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased">
         <div class="self-end" x-data>
             <img
                 @click="window.location.href = '/'"
-                style="cursor: pointer"
-                class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
-                src="{{ asset('images/main-green-logo.png') }}"
-                alt="< kod >"
-                aria-label="< kod >"
+                style="cursor: pointer;"
+                class="m-auto w-28 sm:w-32 md:w-36"
+                src="{{ asset('storage/images/logo.png') }}"
+                alt="< Kod >"
+                aria-label="< Kod >"
             />
         </div>
         {{ $slot }}
