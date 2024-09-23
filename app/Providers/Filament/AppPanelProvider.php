@@ -75,7 +75,7 @@ class AppPanelProvider extends PanelProvider
                             ->icon('fab-github')
                             ->color(Color::hex('#2f2a6b'))
                             ->outlined(false)
-                            ->stateless(false)
+                            ->stateless()
                             ->scopes(['...'])
                             ->with(['...']),
                         Provider::make('google')
