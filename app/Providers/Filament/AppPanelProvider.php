@@ -72,13 +72,13 @@ class AppPanelProvider extends PanelProvider
                             ->icon('fab-github')
                             ->color(Color::hex('#2f2a6b'))
                             ->outlined(false)
-                            ->stateless(false),
+                            ->stateless(),
                         Provider::make('google')
                             ->label('Google')
                             ->icon('fab-google')
                             ->color(Color::hex('#2f2a6b'))
                             ->outlined(false)
-                            ->stateless(false)
+                            ->stateless()
                     ])
                     // (optional) Enable/disable registration of new (socialite-) users.
                     ->registration(),
