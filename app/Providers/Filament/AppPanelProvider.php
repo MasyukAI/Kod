@@ -87,8 +87,6 @@ class AppPanelProvider extends PanelProvider
                             ->scopes(['...'])
                             ->with(['...']),
                     ])
-                    // (optional) Override the panel slug to be used in the oauth routes. Defaults to the panel ID.
-                    ->slug('app')
                     // (optional) Enable/disable registration of new (socialite-) users.
                     ->registration(true)
                     // (optional) Enable/disable registration of new (socialite-) users using a callback.
