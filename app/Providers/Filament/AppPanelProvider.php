@@ -15,7 +15,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
-use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -24,7 +23,6 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 
 class AppPanelProvider extends PanelProvider
 {
@@ -88,12 +86,12 @@ class AppPanelProvider extends PanelProvider
                             ->with(['...']),
                     ])
                     // (optional) Enable/disable registration of new (socialite-) users.
-                    ->registration(true)
-                    // (optional) Enable/disable registration of new (socialite-) users using a callback.
-                    // In this example, a login flow can only continue if there exists a user (Authenticatable) already.
-                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
-                    // (optional) Change the associated model class.
-                    ->userModelClass(\App\Models\User::class),
+                    ->registration(),
+//                    // (optional) Enable/disable registration of new (socialite-) users using a callback.
+//                    // In this example, a login flow can only continue if there exists a user (Authenticatable) already.
+//                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
+//                    // (optional) Change the associated model class.
+//                    ->userModelClass(\App\Models\User::class),
                 FilamentShieldPlugin::make(),
                 FilamentDeveloperLoginsPlugin::make()
                     ->switchable(false)
