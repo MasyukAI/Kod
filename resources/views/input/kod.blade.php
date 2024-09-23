@@ -1,4 +1,4 @@
-<div class="inputKod-container sm:max-w-lg md:max-w-xl lg:max-w-4xl">
+<div class="inputKod-container sm:w-lg md:w-xl lg:w-4xl">
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"
@@ -14,11 +14,10 @@
                 }
             "
             :style="{
-                width: width + 'px',
-                'line-height': 1.5,
-                 'white-space': 'pre-wrap',
-                 'font-size': fontSize + 'px',
+                'width': width + 'px',
+                'font-size': fontSize + 'px',
             }"
+            class="leading-6 whitespace-pre-wrap"
             x-ref="inputKod"
             id="inputKod"
             @keydown="handleKeydownKod($event)"
@@ -29,14 +28,13 @@
             wire:ignore
             aria-placeholder="enter kod"
             aria-multiline="true"
-            aria-labelledby="inputKod"
             aria-required="true"
+            enterkeyhint="go"
             autocapitalize="none"
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"
-            aria-label="inputKod"
-            aria-expanded="false"
+            aria-label="input Kod"
             autofill="off"
         ></div>
     </form>

@@ -24,12 +24,6 @@
         min="0"
         maxlength="1"
         required
-        autocomplete="off"
-        autocorrect="off"
-        spellcheck="false"
-        aria-autocomplete="both"
-        aria-expanded="false"
-        aria-haspopup="false"
         readonly
         {{ $attributes }}
     />

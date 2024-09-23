@@ -9,7 +9,7 @@
             content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
+        <link rel="icon" href="{{ asset('storage/images/favicon.ico') }}" type="image/x-icon" />
         <title>< Kod ></title>
         {{-- <script --}}
         {{-- defer --}}
@@ -38,8 +38,8 @@
                 style="cursor: pointer;"
                 class="m-auto w-28 sm:w-32 md:w-36"
                 src="{{ asset('storage/images/logo.png') }}"
-                alt="< Kod >"
-                aria-label="< Kod >"
+                alt="Kod application logo"
+                aria-label="Go to Kod application homepage"
             />
         </div>
         {{ $slot }}

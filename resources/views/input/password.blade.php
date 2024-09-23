@@ -1,10 +1,12 @@
-<div class="h-16 text-center">
+<div class="text-center">
     <template x-if="$wire.inputType === 'password'">
         <div
             x-init="
                 $nextTick(() => {
                     inputPassword = ''
-                    $refs.inputPassword.focus()
+                    setTimeout(() => {
+                        $refs.inputPassword.focus()
+                    }, 300)
                 })
             "
         ></div>
@@ -15,8 +17,6 @@
                 @class([
                     'w-80',
                     'sm:w-96',
-                    '-mt-0.5',
-                    'mb-3',
                     'border',
                     'rounded-full',
                     'border-solid',
@@ -46,23 +46,15 @@
                 name="inputPassword"
                 @blur="notFocus = true"
                 @focus="notFocus = false"
-                @input="inputPassword = inputPassword.trim()"
                 autocomplete="off"
                 autocorrect="off"
                 autofocus
                 spellcheck="false"
                 placeholder="enter password"
                 enterkeyhint="go"
-                aria-label="K0D"
-                aria-autocomplete="both"
-                aria-expanded="false"
-                aria-haspopup="false"
+                aria-required="true"
+                aria-label="input password"
             />
         </label>
-        <div class="h-0 select-none text-sm text-orange-700">
-            @error('inputPassword')
-                {{ $message }}
-            @enderror
-        </div>
     </form>
 </div>
