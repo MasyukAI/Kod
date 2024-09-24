@@ -182,9 +182,9 @@ export default () => ({
 
     revertToPreviousState(caretPosition) {
         if (this.prevText.length === 0) {
-            this.$refs.inputKod.innerText = null;
             this.$refs.inputKod.classList.add('empty');
-            // this.$refs.inputKod.focus();
+            this.$refs.inputKod.innerText = '';
+            this.$refs.inputKod.focus();
             return;
         }
         this.$refs.inputKod.innerText = this.prevText;

@@ -32,9 +32,9 @@
         @vite('resources/js/kod.js')
     </head>
     <body class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased">
-        <div class="self-end" x-data>
+        <div class="self-end" x-data="logo">
             <img
-                @click="window.location.href = '/'"
+                @click="clear"
                 style="cursor: pointer;"
                 class="m-auto w-28 sm:w-32 md:w-36"
                 src="{{ asset('storage/images/logo.png') }}"

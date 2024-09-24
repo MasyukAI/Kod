@@ -3,6 +3,14 @@ import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import inputKod from './inputkod';
 
+Alpine.data('logo', () => ({
+    clear() {
+        document.getElementById('inputKod').classList.add('empty');
+        document.getElementById('inputKod').innerText = '';
+        document.getElementById('inputKod').focus();
+    },
+}));
+
 Alpine.data('kod', () => ({
     init() {
         this.$nextTick(() => {
