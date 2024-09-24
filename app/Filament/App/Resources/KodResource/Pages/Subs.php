@@ -476,7 +476,6 @@ class Subs extends ManageRelatedRecords
                         ->action(function ($state): void {
                             if (strlen($state) < 1 || strlen($state) > 33) {
                                 $this->kodAvailability = false;
-
                                 return;
                             }
                             if (Kod::where('kod', $state)->where('parent_id', $this->getRecord()->id)->exists()) {
