@@ -96,6 +96,9 @@ export default () => ({
             this.isTooManySlashes(event, text)
         ) {
             this.revertToPreviousState(caretPosition);
+            if (text.trim() === '') {
+                this.$refs.inputKod.classList.add('empty');
+            }
             return;
         }
 
