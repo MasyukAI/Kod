@@ -7,7 +7,7 @@
     <a
         target="_blank"
         class="page-item-each flex-both-center py-10"
-        href="{{ config('app.url') . '/' . $sub->sub }}"
+        href="{{ $sub->url }}"
         data-type="page_item"
     >
         @php

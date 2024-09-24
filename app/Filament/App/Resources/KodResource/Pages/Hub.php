@@ -3,7 +3,6 @@
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
-use App\Models\Kod;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
@@ -13,7 +12,6 @@ use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -50,7 +48,7 @@ class Hub extends ManageRelatedRecords
         return $table
             ->reorderable('sort')
             ->recordTitleAttribute('kod')
-            ->heading(new HtmlString(Blade::render('<a class="hub-preview-link" target="_blank" href="'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->kod.'</a>')))
+            ->heading(new HtmlString(Blade::render('<a class="hub-preview-link" target="_blank" href="'.config('app.url').'/@'.$this->getOwnerRecord()->fullKod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->fullKod.'</a>')))
             ->emptyStateHeading('')
             ->emptyStateIcon('untitledui-code-snippet-02')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
@@ -126,14 +124,14 @@ class Hub extends ManageRelatedRecords
                                     return [$sub->getKey() => static::getCleanOptionString($sub)];
                                 })->toArray()
                             );
-                    })
-                    ->recordSelectOptionsQuery(function (Builder $query, string $search) {
-                        $hubIds = $this->record->hub()->pluck('sub_id');
-                        $query->where('parent_id', $this->record->id)
-                            ->where('is_active', true)
-                            ->where('kod', 'like', "{$search}%")
-                            ->whereNotIn('id', $hubIds);
                     }),
+//                    ->recordSelectOptionsQuery(function (Builder $query, string $search) {
+//                        $hubIds = $this->record->hub()->pluck('sub_id');
+//                        $query->where('parent_id', $this->record->id)
+//                            ->where('is_active', true)
+//                            ->where('kod', 'like', "{$search}%")
+//                            ->whereNotIn('id', $hubIds);
+//                    }),
             ])
             ->defaultSort('sort', 'asc')
             ->paginated(false);
@@ -151,7 +149,7 @@ class Hub extends ManageRelatedRecords
         return
             view('filament.components.select-hub-result')
                 ->with('name', $sub->name)
-                ->with('sub', $sub->sub)
+                ->with('sub', $sub->fullSub)
                 ->with('image', $image)
                 ->render();
 

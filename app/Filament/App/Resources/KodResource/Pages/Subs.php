@@ -292,7 +292,7 @@ class Subs extends ManageRelatedRecords
                                     ->toArray();
 
                                 // Create a unique cache key that includes selectedPresetIds and the search term
-                                $cacheKey = 'presets_search_'.md5(serialize($selectedPresetIds));
+                                $cacheKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
 
                                 // Attempt to retrieve the results from the cache
                                 return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
@@ -304,7 +304,7 @@ class Subs extends ManageRelatedRecords
                                     // Step 3: Map presets to dropdown options
                                     return $presets->mapWithKeys(function ($preset) {
                                         return [
-                                            $preset->id => static::getCleanOptionString($preset, $this->getRecord()->kod),
+                                            $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
                                         ];
                                     })->toArray();
                                 });
@@ -317,7 +317,7 @@ class Subs extends ManageRelatedRecords
                                     ->toArray();
 
                                 // Create a unique cache key that includes selectedPresetIds
-                                $cacheKey = 'presets_options_'.md5(serialize($selectedPresetIds));
+                                $cacheKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
 
                                 // Attempt to retrieve the results from the cache
                                 return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
@@ -326,7 +326,7 @@ class Subs extends ManageRelatedRecords
                                         ->get()
                                         ->mapWithKeys(function ($preset) {
                                             return [
-                                                $preset->id => static::getCleanOptionString($preset, $this->getRecord()->kod),
+                                                $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
                                             ];
                                         });
 
@@ -344,7 +344,7 @@ class Subs extends ManageRelatedRecords
                             ->getOptionLabelUsing(function ($value): string {
                                 $preset = Preset::find($value);
 
-                                return static::getCleanOptionString($preset, $this->getRecord()->kod);
+                                return static::getCleanOptionString($preset, $this->getRecord()->fullKod);
                             }),
                         Hidden::make('prefix')->dehydrated(false),
                         Hidden::make('suffix')->dehydrated(false),
