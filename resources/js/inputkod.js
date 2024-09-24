@@ -96,9 +96,6 @@ export default () => ({
             this.isTooManySlashes(event, text)
         ) {
             this.revertToPreviousState(caretPosition);
-            if (text.trim() === '') {
-                this.$refs.inputKod.classList.add('empty');
-            }
             return;
         }
 
@@ -184,6 +181,12 @@ export default () => ({
     },
 
     revertToPreviousState(caretPosition) {
+        if (this.prevText.length === 0) {
+            this.$refs.inputKod.innerText = this.prevText;
+            this.$refs.inputKod.classList.add('empty');
+            this.$refs.inputKod.focus();
+            return;
+        }
         this.$refs.inputKod.innerText = this.prevText;
         this.setCaretPosition(this.$refs.inputKod, caretPosition);
     },
