@@ -3,21 +3,6 @@ export default () => ({
         this.$nextTick(() => {
             this.$refs.inputKod.focus();
         });
-
-        document.querySelectorAll('[contentEditable=true]').forEach((el) => {
-            el.addEventListener('input', () => {
-                if (el.textContent.trim() === '') {
-                    el.classList.add('empty');
-                } else {
-                    el.classList.remove('empty');
-                }
-            });
-
-            // Initial check in case the content is already empty
-            if (el.textContent.trim() === '') {
-                el.classList.add('empty');
-            }
-        });
     },
 
     fontSize: 24,
@@ -140,7 +125,11 @@ export default () => ({
         // - It's being inserted anywhere other than the beginning (caretPosition > 0)
         // - "/" is already present
         if (isAtSymbol) {
-            return caretPosition !== 1 || slashSymbolAlreadyPresent || ((text.match(/\//g) || []).length === 1 && text[3] !== '/');
+            return (
+                caretPosition !== 1 ||
+                slashSymbolAlreadyPresent ||
+                ((text.match(/\//g) || []).length === 1 && text[3] !== '/')
+            );
         }
 
         // Disallow "/" if "@" is already present
@@ -265,14 +254,17 @@ export default () => ({
         // Check if the key is Delete or Backspace
         if (this.isDeleteOrBackspaceKey(event)) {
             this.deleteKey = true;
-            if (this.prevText.length === 1) {
-                this.$refs.inputKod.classList.add('empty');
-                this.$refs.inputKod.textContent = ''
-                ;
+            if (this.prevText.length <= 1) {
+                if (this.prevText.length === 1) {
+                    this.$refs.inputKod.classList.add('empty');
+                    this.$refs.inputKod.textContent = '';
+                }
                 return;
             }
             this.handleTextDeletion();
         }
+
+        this.$refs.inputKod.classList.remove('empty');
     },
 
     isEnterKey(event) {

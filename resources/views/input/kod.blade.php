@@ -1,4 +1,4 @@
-<div class="flex items-center border-none outline-none h-[60px] sm:w-lg md:w-xl lg:w-4xl">
+<div class="sm:w-lg md:w-xl lg:w-4xl flex h-[60px] items-center border-none outline-none">
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"
@@ -17,7 +17,7 @@
                 'width': width + 'px',
                 'font-size': fontSize + 'px',
             }"
-            class="leading-6 whitespace-pre-wrap"
+            class="empty whitespace-pre-wrap leading-6"
             x-ref="inputKod"
             id="inputKod"
             @keydown="handleKeydownKod($event)"
