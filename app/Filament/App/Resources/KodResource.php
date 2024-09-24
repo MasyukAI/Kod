@@ -20,12 +20,12 @@ use App\Rules\CreateKod;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Actions\StaticAction;
+use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -180,22 +180,6 @@ class KodResource extends Resource
                 '2xl' => 2,
                 '3xl' => 3,
             ])
-//            ->filters([
-//                SelectFilter::make('type')
-//                    ->options(KodType::class)
-//                    ->multiple(),
-//                TernaryFilter::make('is_active'),
-//                TernaryFilter::make('is_secure'),
-//                TernaryFilter::make('is_premium'),
-//                SelectFilter::make('action.status')
-//                    ->options([
-//                        1 => 'Active',
-//                        0 => 'Inactive',
-//                    ]),
-//                DateRangeFilter::make('created_at')
-//                    ->withIndicator(),
-//                DateRangeFilter::make('kods.updated_at'),
-//            ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
@@ -203,7 +187,6 @@ class KodResource extends Resource
                         $livewire->kodAvailability = null;
                         $form->fill();
                     })
-                    ->disabled(fn () => auth()->user()->country == null)
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
                         $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
@@ -386,12 +369,14 @@ class KodResource extends Resource
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
-                    kodPreviewLocal: "kod",
-                    kodPreview: window.filamentData.user.country_code + "/kod",
-                    hubPreviewLocal: "@kod",
-                    hubPreview: "@" + window.filamentData.user.country_code + "/kod",
+                    kodPreview: "kod",
+                    tempPreview: "",
+                    hubPreview: "@kod",
+                    country: "country",
                     sanitizeKod($event)
                     {
+                        console.log(window.filamentData.user.country_code)
+                        console.log($wire.data[\'country\'])
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                         let previousCheckAvailability = $wire.checkAvailability;
                         $wire.checkAvailability = $wire.data[\'kod\'].length < 5 ? false : true;
@@ -402,10 +387,11 @@ class KodResource extends Resource
                         }
                     },
                 }',
-                'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix"',
-                'x-effect' => 'kodPreviewLocal = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
-                               kodPreview = window.filamentData.user.country_code + "/" + kodPreviewLocal,
-                               hubPreviewLocal = "@" + kodPreviewLocal,
+                'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix", $wire.data[\'country\'] = false',
+                'x-effect' => '
+                               country = $wire.data[\'country\'] ? window.filamentData.user.country_code + "/" : "",
+                               tempPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
+                               kodPreview = country + tempPreview,
                                hubPreview = "@" + kodPreview',
             ])
             ->schema([
@@ -442,7 +428,16 @@ class KodResource extends Resource
                     ->required()
                     ->maxLength(30)
                     ->minLength(5)
-                    ->prefix(fn (Get $get) => $get('affix') == 'prefix' ? 'kod' : '', isInline: true)
+                    ->prefix(function (Get $get) {
+                        $country = $get('country') ? auth()->user()?->country_code : null;
+                        $affix = $get('affix');
+
+                        if ($affix == 'prefix') {
+                            return $country ? $country.' / kod' : 'kod';
+                        } else {
+                            return $country ? $country.' / ' : '';
+                        }
+                    }, isInline: true)
                     ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
                     ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
                         ? 'mdi-code-tags-check'
@@ -450,6 +445,20 @@ class KodResource extends Resource
                         isInline: true
                     )
                     ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
+                    ->columnSpan(2)
+                    ->visibleOn('create'),
+                Checkbox::make('country')
+                    ->disabled(fn() => auth()->user()?->country_code ? false : true)
+                    ->live()
+                    ->label(function(Get $get) {
+                        $country = auth()->user()?->country_code;
+
+                        if($country) {
+                            return 'Country Prefix ('.$country.')';
+                        } else {
+                            return 'Country Prefix (Complete your profile to enable)';
+                        }
+                    })
                     ->columnSpan(2)
                     ->visibleOn('create'),
                 Radio::make('affix')
@@ -471,73 +480,32 @@ class KodResource extends Resource
                     ->default('suffix')
                     ->columnSpan(2)
                     ->visibleOn('create'),
-                Tabs::make('Kod & Hub')
+                Placeholder::make('localKod')
+                    ->label('Kod')
                     ->columnSpan(2)
-                    ->contained(false)
-                    ->tabs([
-                        Tabs\Tab::make('local')
-                            ->label('Local')
-                            ->schema([
-                                Placeholder::make('localKod')
-                                    ->label('Kod')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (): HtmlString => new HtmlString(
-                                        Blade::render('
+                    ->visibleOn('create')
+                    ->content(fn (): HtmlString => new HtmlString(
+                        Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-lg">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle"></span><span x-text="kodPreviewLocal"></span>
+                                                <span class="align-middle"></span><span x-text="kodPreview"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br />
-                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
-                                    )),
-                                Placeholder::make('localHub')
-                                    ->label('Hub')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (): HtmlString => new HtmlString(
-                                        Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-lg">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle"></span><span x-text="hubPreviewLocal"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br />
-                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreviewLocal"></span></span>')
-                                    )),
-                            ]),
-                        Tabs\Tab::make('international')
-                            ->label('International')
-                            ->schema([
-                                Placeholder::make('localKod')
-                                    ->label('Kod')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (Get $get): HtmlString => new HtmlString(
-                                        Blade::render('
-                                                            <span class="kod-value-style inline-flex items-center text-lg">
-                                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                                <span x-text="kodPreview" class="align-middle"></span>
-                                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                                            </span><br />
-                                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
-                                        )
-                                    )),
-                                Placeholder::make('localHub')
-                                    ->label('Hub')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (): HtmlString => new HtmlString(
-                                        Blade::render('
+                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
+                    )),
+                Placeholder::make('localHub')
+                    ->label('Hub')
+                    ->columnSpan(2)
+                    ->visibleOn('create')
+                    ->content(fn (): HtmlString => new HtmlString(
+                        Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-lg">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                 <span class="align-middle"></span><span x-text="hubPreview"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br />
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
-                                    )),
-                            ]),
-                    ])
-                    ->visibleOn('create'),
+                    )),
                 TextInput::make('name')
                     ->autocapitalize('words')
                     ->label('Name')
