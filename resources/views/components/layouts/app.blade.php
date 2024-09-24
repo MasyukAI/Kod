@@ -32,9 +32,9 @@
         @vite('resources/js/kod.js')
     </head>
     <body class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased">
-        <div class="x-data self-end">
+        <div class="self-end" x-data>
             <img
-                @click="$wire.set('inputType', 'kod'); $wire.$refresh();"
+                @click="$dispatch('clear')"
                 style="cursor: pointer"
                 class="m-auto w-28 sm:w-32 md:w-36"
                 src="{{ asset('storage/images/logo.png') }}"

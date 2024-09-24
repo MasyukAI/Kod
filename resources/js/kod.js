@@ -3,10 +3,44 @@ import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import inputKod from './inputkod';
 
+// Alpine.data('logo', () => ({
+//     clear() {
+//         const inputKod = document.getElementById('inputKod');
+//         inputKod.textContent = '';
+//         inputKod.classList.add('empty');
+//         inputKod.focus();
+//         const tra = this.$wire.get('inputType');
+//         console.log(tra);
+//     },
+// }));
+
 Alpine.data('kod', () => ({
     init() {
         this.$nextTick(() => {
             this.$wire.getDisplayMessage();
+        });
+
+        document.addEventListener('clear', () => {
+            const inputKod = document.getElementById('inputKod');
+
+            if (inputKod.classList.contains('empty')) {
+                inputKod.focus();
+                return;
+            }
+
+            this.$wire.set('inputKod', '');
+
+            inputKod.textContent = '';
+            inputKod.classList.add('empty');
+
+            if (this.$wire.inputType !== 'kod') {
+                this.$wire.set('inputType', 'kod');
+            }
+
+            // Use nextTick to focus after DOM updates
+            this.$nextTick(() => {
+                inputKod.focus();
+            });
         });
 
         Livewire.on('invalidPasscode', () => {

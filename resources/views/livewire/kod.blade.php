@@ -17,18 +17,24 @@
         >
             @if ($this->validKod)
                 <img
+                    @click="$dispatch('clear')"
+                    style="cursor: pointer"
                     class="h-full w-10 sm:w-11 md:w-12"
                     src="{{ asset('storage/images/less-than-green.svg') }}"
                     alt="less-than-green"
                 />
             @elseif ($this->invalidKod)
                 <img
+                    @click="$dispatch('clear')"
+                    style="cursor: pointer"
                     class="h-full w-10 sm:w-11 md:w-12"
                     src="{{ asset('storage/images/less-than-red.svg') }}"
                     alt="less-than-red"
                 />
             @else
                 <img
+                    @click="$dispatch('clear')"
+                    style="cursor: pointer"
                     class="h-full w-10 sm:w-11 md:w-12"
                     src="{{ asset('storage/images/less-than.svg') }}"
                     alt="less-than"
@@ -49,7 +55,7 @@
             @if ($this->validKod)
                 <img
                     @click="$wire.call('search')"
-                    style="cursor: pointer;"
+                    style="cursor: pointer"
                     class="h-full w-10 sm:w-11 md:w-12"
                     src="{{ asset('storage/images/more-than-green.svg') }}"
                     alt="more-than-green"
@@ -57,7 +63,7 @@
             @elseif ($this->invalidKod)
                 <img
                     @click="$wire.call('search')"
-                    style="cursor: pointer;"
+                    style="cursor: pointer"
                     class="h-full w-10 sm:w-11 md:w-12"
                     src="{{ asset('storage/images/more-than-red.svg') }}"
                     alt="more-than-red"
@@ -65,7 +71,7 @@
             @else
                 <img
                     @click="$wire.call('search')"
-                    style="cursor: pointer;"
+                    style="cursor: pointer"
                     class="h-full w-10 sm:w-11 md:w-12"
                     src="{{ asset('storage/images/more-than.svg') }}"
                     alt="more-than"

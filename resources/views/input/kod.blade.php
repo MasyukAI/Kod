@@ -29,7 +29,7 @@
             aria-placeholder="enter kod"
             aria-multiline="true"
             aria-required="true"
-            enterkeyhint="go"
+            enterkeyhint="Go"
             autocapitalize="none"
             autocomplete="off"
             autocorrect="off"
