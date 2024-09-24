@@ -99,9 +99,6 @@ export default () => ({
             return;
         }
 
-        // Remove @ symbol if it exists at the start
-
-
         // Validate based on number of slashes
         const slashCount = (text.match(/\//g) || []).length;
         if (!this.validateBySlashCount(slashCount, text)) {
@@ -242,6 +239,19 @@ export default () => ({
     handleKeydownKod(event) {
         this.prevText = event.target.innerText;
         this.deleteKey = false;
+
+        const caretPosition = this.getCaretPosition(this.$refs.inputKod);
+        const text = this.$refs.inputKod.innerText;
+        const atSymbolPosition = text.indexOf('@');
+
+        // Prevent inserting text before '@' symbol
+        const allowedKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab', 'Shift'];
+
+        // Prevent inserting text before '@' symbol, but allow navigation keys
+        if (atSymbolPosition !== -1 && caretPosition <= atSymbolPosition && !allowedKeys.includes(event.key)) {
+            event.preventDefault();
+            return;
+        }
 
         // Check if the key is Enter
         if (this.isEnterKey(event)) {
