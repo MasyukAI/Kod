@@ -183,7 +183,7 @@ export default () => ({
     revertToPreviousState(caretPosition) {
         if (this.prevText.length === 0) {
             this.$refs.inputKod.classList.add('empty');
-            this.$refs.inputKod.innerText = '';
+            this.$refs.inputKod.textContent = '';
             this.$refs.inputKod.focus();
             return;
         }
@@ -271,6 +271,8 @@ export default () => ({
             this.deleteKey = true;
             if (this.prevText.length === 1) {
                 this.$refs.inputKod.classList.add('empty');
+                this.$refs.inputKod.textContent = ''
+                ;
                 return;
             }
             this.handleTextDeletion();

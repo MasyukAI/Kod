@@ -6,7 +6,7 @@ import inputKod from './inputkod';
 Alpine.data('logo', () => ({
     clear() {
         document.getElementById('inputKod').classList.add('empty');
-        document.getElementById('inputKod').innerText = '';
+        document.getElementById('inputKod').textContent = '';
         document.getElementById('inputKod').focus();
     },
 }));
