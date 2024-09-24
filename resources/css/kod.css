@@ -158,13 +158,6 @@ input[type="password"] {
     grid-template-columns: 1fr auto 1fr;
 }
 
-.inputKod-container {
-    align-items: center;
-    border: none;
-    display: flex;
-    outline-style: none;
-}
-
 [contentEditable=true] {
     @apply font-inter font-bold border-none outline-none text-left !important;
     position: relative;

@@ -1,4 +1,4 @@
-<div class="inputKod-container sm:w-lg md:w-xl lg:w-4xl">
+<div class="flex items-center border-none outline-none h-[60px] sm:w-lg md:w-xl lg:w-4xl">
     <form wire:submit.prevent="search">
         <div
             x-data="inputKod"
