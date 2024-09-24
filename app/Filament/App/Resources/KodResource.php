@@ -112,17 +112,17 @@ class KodResource extends Resource
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($state, $record) => '< '.($record->parent_id ? $record->primary->kod.'/' : '').$state.' >')
+                                    ->copyableState(fn ($record) => '< '.self::fullKod($record).' >')
                                     ->copyable()
 //                                    ->searchable()
                                     ->copyMessage('<> copied')
-                                    ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
+                                    ->formatStateUsing(fn ($record): HtmlString => new HtmlString(
                                         Blade::render('
                                             <span class="kod-style inline-flex items-center text-2xl">
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
-                                                <span class="align-middle">{{ $state }}</span>
+                                                <span class="align-middle">{{ $kod }}</span>
                                                 <x-gmdi-chevron-right-r class="w-8 h-8" />
-                                            </span>', ['state' => $state]
+                                            </span>', ['kod' => self::fullKod($record)]
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
@@ -133,9 +133,6 @@ class KodResource extends Resource
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
-//                                ->searchable(query: function (Builder $query, string $search) {
-//                                    $query->where('kods.name', 'LIKE', "%{$search}%");
-//                                })
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
@@ -208,6 +205,10 @@ class KodResource extends Resource
 
                         $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
+                        if (array_key_exists('country', $data)) {
+                            $data['country'] = $data['country'] ? auth()->user()->country_code : null;
+                        }
+
                         unset($data['affix']);
 
                         return $data;
@@ -276,6 +277,11 @@ class KodResource extends Resource
                 Livewire::make(ActionsKod::class)
                     ->columnSpanFull(),
             ]);
+    }
+
+    public static function fullKod($record): string
+    {
+        return $record->country ? $record->country.'/'.$record->kod : $record->kod;
     }
 
     public static function overview(Infolist $infolist): Infolist
@@ -413,7 +419,13 @@ class KodResource extends Resource
                                 return;
                             }
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
-                            if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
+                            $country = $get('country') ? auth()->user()->country_code : null;
+                            if (Kod::withoutGlobalScopes(['user'])
+                                ->where('kod', $kod)
+                                ->where('parent_id', null)
+                                ->where('country', $country)
+                                ->exists())
+                            {
                                 $livewire->kodAvailability = false;
                             } else {
                                 $livewire->kodAvailability = true;
@@ -457,6 +469,12 @@ class KodResource extends Resource
                             return 'Country Prefix ('.$country.')';
                         } else {
                             return 'Country Prefix (Complete your profile to enable)';
+                        }
+                    })
+                    ->afterStateUpdated(function (Get $get, $livewire) {
+                        $livewire->kodAvailability = null;
+                        if (strlen($get('kod')) > 5) {
+                            $livewire->checkAvailability = true;
                         }
                     })
                     ->columnSpan(2)

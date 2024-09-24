@@ -99,10 +99,38 @@ class Kod extends Model implements Auditable
         );
     }
 
+    protected function fullKod(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => ($attributes['country'] ? $attributes['country'].'/' : '').$attributes['kod'],
+        );
+    }
+
+    protected function fullKodWithSpaces(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => ($attributes['country'] ? $attributes['country'].' / ' : '').$attributes['kod'],
+        );
+    }
+
+    protected function fullSub(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => ($this->primary->country ? $this->primary->country.'/' : '').$attributes['sub'],
+        );
+    }
+
     protected function link(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => config('filament.domain').'/'.($this->parent_id ? $this->primary->kod.'/' : '').$attributes['kod'],
+            get: fn (mixed $value, array $attributes) => config('filament.domain').'/'.($attributes['country'] ? $attributes['country'].'/' : '').($attributes['sub'] ? $attributes['sub'] : $attributes['kod']),
+        );
+    }
+
+    protected function subLink(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => config('filament.domain').'/'.($this->primary->country ? $this->primary->country.'/' : '').$attributes['sub'],
         );
     }
 }

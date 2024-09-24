@@ -21,7 +21,7 @@ class Share extends ViewRecord
 
     public function getTitle(): HtmlString
     {
-        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+        $kod = $this->getRecord()->sub ? $this->getRecord()->fullSub : $this->getRecord()->fullKod;
 
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />

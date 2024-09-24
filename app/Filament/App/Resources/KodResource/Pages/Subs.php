@@ -14,7 +14,6 @@ use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -80,7 +79,7 @@ class Subs extends ManageRelatedRecords
 
     public function getTitle(): string|Htmlable
     {
-        $kod = $this->getRecord()->parent_id ? $this->getRecord()->sub : $this->getRecord()->kod;
+        $kod = $this->getRecord()->fullKod;
 
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
@@ -132,17 +131,17 @@ class Subs extends ManageRelatedRecords
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($state) => '< '.$state.' >')
+                                    ->copyableState(fn ($record) => '< '.self::fullSub($record).' >')
                                     ->copyable()
                                     ->copyMessage('</> copied')
                                     ->searchable()
-                                    ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
+                                    ->formatStateUsing(fn ($record): HtmlString => new HtmlString(
                                         Blade::render('
                                             <span class="kod-style inline-flex items-center text-2xl">
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
-                                                <span class="align-middle">{{ $state }}</span>
+                                                <span class="align-middle">{{ $sub }}</span>
                                                 <x-gmdi-chevron-right-r class="w-8 h-8" />
-                                            </span>', ['state' => $state]
+                                            </span>', ['sub' => self::fullSub($record)]
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
@@ -157,7 +156,7 @@ class Subs extends ManageRelatedRecords
                                     $query->where('kods.name', 'LIKE', "%{$search}%");
                                 })
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
-                            TextColumn::make('link')
+                            TextColumn::make('subLink')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)
                                 ->copyable()
@@ -167,10 +166,7 @@ class Subs extends ManageRelatedRecords
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
                                 ->label('Action Type')
-//                                ->sortable()
                                 ->formatStateUsing(function ($state, $record) {
-                                    //                                    $icon = $record->is_secure == 0 ? 'vaadin-unlock' : 'vaadin-lock';
-
                                     return new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'));
                                 }),
                             TextColumn::make('value')
@@ -186,17 +182,13 @@ class Subs extends ManageRelatedRecords
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
-                            //                            ViewColumn::make('analytic')
-                            //                                ->view('tables.columns.analytic'),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')
-//                                    ->sortable()
                                     ->disabled(fn ($record) => $record->action_active == 0),
-
                             ]),
                     ]),
             ])
@@ -405,13 +397,12 @@ class Subs extends ManageRelatedRecords
                             'is_active' => true,
                         ]);
                     }),
-
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->mountUsing(function (Form $form) {
                         $this->kodAvailability = null;
-                        $this->primary = $this->getRecord()->kod;
+                        $this->primary = $this->getRecord()->fullKod;
                         $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
@@ -440,16 +431,19 @@ class Subs extends ManageRelatedRecords
             ->extremePaginationLinks();
     }
 
+    public static function fullSub($record): string
+    {
+        return $record->primary->country ? $record->primary->country.'/'.$record->sub : $record->sub;
+    }
+
     public function form(Form $form): Form
     {
         return $form
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
-                        kodPreviewLocal: $wire.primary + "/",
-                        hubPreviewLocal: "@" + ($wire.primary + "/"),
-                        kodPreview: window.filamentData.user.country_code + "/" + ($wire.primary + "/"),
-                        hubPreview: "@" + window.filamentData.user.country_code + "/" + ($wire.primary + "/"),
+                        kodPreview: $wire.primary + "/",
+                        hubPreview: "@" + ($wire.primary + "/"),
                         sanitizeKod($event) {
                             $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                             let previousCheckAvailability = $wire.checkAvailability;
@@ -462,10 +456,8 @@ class Subs extends ManageRelatedRecords
                     }',
                 'x-init' => '$wire.data[\'kod\'] = "";',
                 'x-effect' => '
-                        kodPreviewLocal = $wire.primary + "/" + ($wire.data[\'kod\'] ?? ""),
-                        hubPreviewLocal = "@" + kodPreviewLocal,
-                        kodPreview = window.filamentData.user.country_code + "/" + kodPreviewLocal,
-                        hubPreview = "@" + window.filamentData.user.country_code + "/" + kodPreviewLocal;
+                        kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? ""),
+                        hubPreview = "@" + kodPreview;
                     ',
             ])
             ->schema([
@@ -481,14 +473,13 @@ class Subs extends ManageRelatedRecords
                         ->label('Check Availability')
                         ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')
                         ->icon('tabler-checkup-list')
-                        ->action(function (Get $get, $state): void {
+                        ->action(function ($state): void {
                             if (strlen($state) < 1 || strlen($state) > 33) {
                                 $this->kodAvailability = false;
 
                                 return;
                             }
-                            $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
-                            if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
+                            if (Kod::where('kod', $state)->where('parent_id', $this->getRecord()->id)->exists()) {
                                 $this->kodAvailability = false;
                             } else {
                                 $this->kodAvailability = true;
@@ -510,75 +501,34 @@ class Subs extends ManageRelatedRecords
                     ->required()
                     ->minLength(1)
                     ->maxLength(33)
-                    ->prefix(fn () => $this->getRecord()->kod.' /', isInline: true)
+                    ->prefix(fn () => $this->getRecord()->fullKodWithSpaces.' /', isInline: true)
                     ->visibleOn('create'),
-                Tabs::make('Kod & Hub')
+                Placeholder::make('localKod')
+                    ->label('Kod')
                     ->columnSpan(2)
-                    ->contained(false)
-                    ->tabs([
-                        Tabs\Tab::make('local')
-                            ->label('Local')
-                            ->schema([
-                                Placeholder::make('localKod')
-                                    ->label('Kod')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (): HtmlString => new HtmlString(
-                                        Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-lg">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle"></span><span x-text="kodPreviewLocal"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br />
-                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreviewLocal"></span></span>')
-                                    )),
-                                Placeholder::make('localHub')
-                                    ->label('Hub')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (): HtmlString => new HtmlString(
-                                        Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-lg">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle"></span><span x-text="hubPreviewLocal"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br />
-                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreviewLocal"></span></span>')
-                                    )),
-                            ]),
-                        Tabs\Tab::make('international')
-                            ->label('International')
-                            ->schema([
-                                Placeholder::make('localKod')
-                                    ->label('Kod')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (Get $get): HtmlString => new HtmlString(
-                                        Blade::render('
-                                                            <span class="kod-value-style inline-flex items-center text-lg">
-                                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                                <span x-text="kodPreview" class="align-middle"></span>
-                                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                                            </span><br />
-                                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>'
-                                        )
-                                    )),
-                                Placeholder::make('localHub')
-                                    ->label('Hub')
-                                    ->columnSpan(2)
-                                    ->visibleOn('create')
-                                    ->content(fn (): HtmlString => new HtmlString(
-                                        Blade::render('
-                                            <span class="kod-value-style inline-flex items-center text-lg">
-                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                                <span class="align-middle"></span><span x-text="hubPreview"></span>
-                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                            </span><br />
-                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
-                                    )),
-                            ]),
-                    ])
-                    ->visibleOn('create'),
+                    ->visibleOn('create')
+                    ->content(fn (): HtmlString => new HtmlString(
+                        Blade::render('
+                                    <span class="kod-value-style inline-flex items-center text-lg">
+                                        <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                        <span class="align-middle"></span><span x-text="kodPreview"></span>
+                                        <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                    </span><br />
+                                    <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
+                    )),
+                Placeholder::make('localHub')
+                    ->label('Hub')
+                    ->columnSpan(2)
+                    ->visibleOn('create')
+                    ->content(fn (): HtmlString => new HtmlString(
+                        Blade::render('
+                                    <span class="kod-value-style inline-flex items-center text-lg">
+                                        <x-gmdi-chevron-left-r class="w-6 h-6" />
+                                        <span class="align-middle"></span><span x-text="hubPreview"></span>
+                                        <x-gmdi-chevron-right-r class="w-6 h-6" />
+                                    </span><br />
+                                    <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
+                    )),
                 TextInput::make('name')
                     ->autocapitalize('words')
                     ->label('Name')

@@ -15,7 +15,7 @@ trait BackToMain
                 ->icon('elemplus-back')
                 ->hidden(fn ($record): bool => $record->parent_id === null)
                 ->label(fn (): HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="align-middle">Back to</span>
-                        <x-gmdi-chevron-left-r class="w-6 h-6" /><span class="text-xl align-middle">'.$this->getRecord()->primary->kod.'</span><x-gmdi-chevron-right-r class="w-6 h-6" /></span>')))
+                        <x-gmdi-chevron-left-r class="w-6 h-6" /><span class="text-xl align-middle">'.$this->getRecord()->primary->fullKod.'</span><x-gmdi-chevron-right-r class="w-6 h-6" /></span>')))
                 ->url(fn ($record): string => route('filament.app.resources.kods.subs', ['record' => $record->primary->id])),
         ];
     }

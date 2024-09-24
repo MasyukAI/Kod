@@ -28,7 +28,7 @@ return new class extends Migration
             $table->boolean('is_test')->default(false);
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
-            $table->string('countries')->nullable();
+            $table->string('country', 2)->nullable();
             $table->string('status')->nullable();
             $table->timestamps();
             $table->softDeletes();
