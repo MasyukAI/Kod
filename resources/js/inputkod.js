@@ -89,6 +89,15 @@ export default () => ({
         let text = this.$refs.inputKod.innerText;
         const caretPosition = this.getCaretPosition(this.$refs.inputKod);
 
+        const atSymbolPosition = text.indexOf('@');
+
+        // If there is an '@' symbol and the caret is before it, revert the input
+        if (atSymbolPosition !== -1 && caretPosition <= atSymbolPosition) {
+            // Revert to the previous state if trying to input before the '@' symbol
+            this.revertToPreviousState(caretPosition);
+            return;
+        }
+
         // Validate and filter characters
         if (
             this.isNotAllowedCharacter(event.data) ||
@@ -245,19 +254,6 @@ export default () => ({
     handleKeydownKod(event) {
         this.prevText = event.target.innerText;
         this.deleteKey = false;
-
-        const caretPosition = this.getCaretPosition(this.$refs.inputKod);
-        const text = this.$refs.inputKod.innerText;
-        const atSymbolPosition = text.indexOf('@');
-
-        // Prevent inserting text before '@' symbol
-        const allowedKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab', 'Shift'];
-
-        // Prevent inserting text before '@' symbol, but allow navigation keys
-        if (atSymbolPosition !== -1 && caretPosition <= atSymbolPosition && !allowedKeys.includes(event.key)) {
-            event.preventDefault();
-            return;
-        }
 
         // Check if the key is Enter
         if (this.isEnterKey(event)) {
