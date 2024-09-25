@@ -68,9 +68,13 @@ class Kod extends Component
         $query = KodModel::withoutGlobalScopes(['user']);
 
         if (! is_null($this->theSub)) {
-            $query->where('sub', $this->theKod.'/'.$this->theSub)->where('country', $this->country);
+            $query->where('sub', $this->theKod.'/'.$this->theSub)
+                ->where('country', $this->country)
+                ->where('is_active', true);
         } else {
-            $query->where('kod', $this->theKod)->where('parent_id')->where('country', $this->country);
+            $query->where('kod', $this->theKod)->where('parent_id')
+                ->where('country', $this->country)
+                ->where('is_active', true);
         }
 
         $this->kod = $query->first();
@@ -81,7 +85,7 @@ class Kod extends Component
 
             $protocol = $this->kod->action()?->type->protocol;
 
-            if (($protocol === 'http://' || $protocol === 'https://') && $this->kod->is_active) {
+            if (($protocol === 'http://' || $protocol === 'https://')) {
                 if (Str::startsWith($this->inputKod, '@')) {
                     $this->hostName = 'Hub';
                 } else {
@@ -100,20 +104,14 @@ class Kod extends Component
             return;
         }
 
-        if (! $this->kod->is_active) {
-            $this->addError('inputKod', 'Inactive Kod');
+        if (Str::startsWith($this->inputKod, '@')) {
+            $this->redirect('/'.$this->inputKod);
 
             return;
         }
 
         if ($this->kod->is_secure) {
             $this->inputType = $this->kod->is_secure;
-
-            return;
-        }
-
-        if (Str::startsWith($this->inputKod, '@')) {
-            $this->redirect('/'.$this->inputKod);
 
             return;
         }
@@ -214,7 +212,7 @@ class Kod extends Component
 
     protected function setActionHint(): void
     {
-        $this->actionHint = (bool) $this->kod?->is_active;
+        $this->actionHint = (bool) $this->kod;
     }
 
     #[Computed()]
@@ -226,9 +224,7 @@ class Kod extends Component
     #[Computed()]
     public function validKod(): bool
     {
-        return $this->kod !== null && $this->inputKod !== '' && $this->kod?->is_active;
-        //        return $this->kod !== null && $this->inputKod !== '' && ! $this->kod?->is_secure && $this->kod?->is_active;
-
+        return $this->kod !== null && $this->inputKod !== '';
     }
 
     public function handlePasscode($passcode): void
@@ -261,7 +257,7 @@ class Kod extends Component
 
     public function getDisplayMessage(): void
     {
-        if ($this->kod?->action()?->type->protocol === 'filament-message' && $this->kod?->is_active && ! $this->kod?->is_secure) {
+        if ($this->kod?->action()?->type->protocol === 'filament-message' && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }
