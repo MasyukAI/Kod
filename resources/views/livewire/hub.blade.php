@@ -7,7 +7,7 @@
     </section>
     <!-- End of Snowfall Background Animation -->
 
-    <div class="flex-h-center min-h-full" id="background_div">
+    <div class="flex-h-center h-full" id="background_div">
         <canvas id="bg-canvas" class="background-overlay"></canvas>
 
         <div class="page-full-wrap relative mt-5">
