@@ -25,6 +25,8 @@ class Hub extends ManageRelatedRecords
 
     protected static ?string $navigationIcon = 'phosphor-at-bold';
 
+    protected $hubIds;
+
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
         return $parameters['record']->parent_id === null;
@@ -86,7 +88,8 @@ class Hub extends ManageRelatedRecords
                     ->icon('bxs-down-arrow')
                     ->action(fn ($record) => $record->pivot->moveOrderDown()),
                 DetachAction::make()
-                    ->modalDescription('Are you sure you want to detach this record?'),
+                    ->modalHeading(fn ($record) => 'Detach '.$record->name)
+                    ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
                 AttachAction::make()
@@ -96,33 +99,36 @@ class Hub extends ManageRelatedRecords
                     ])
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
-                    ->recordSelectSearchColumns(['kod', 'name'])
                     ->preloadRecordSelect()
+                    ->recordSelectSearchColumns(['kod', 'name'])
                     ->recordSelect(function (Select $select) {
-                        $hubIds = $this->record->hub()->pluck('sub_id');
+                        $this->hubIds = $this->record->hub()->pluck('sub_id');
 
                         return $select->placeholder(fn () => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
                             ->getSearchResultsUsing(function (string $search) {
-                                $hubIds = $this->record->hub()->pluck('sub_id');
                                 $subs = Kod::where('parent_id', $this->record->id)
                                     ->where('is_active', true)
                                     ->when(! empty($search), function ($query) use ($search) {
                                         $query->whereAny(['kod', 'name'], 'like', '%'.$search.'%');
                                     })
-                                    ->whereNotIn('id', $hubIds)
+                                    ->whereNotIn('id', $this->hubIds)
                                     ->get();
 
                                 return $subs->mapWithKeys(function ($sub) {
                                     return [$sub->getKey() => static::getCleanOptionString($sub)];
                                 })->toArray();
                             })
-                            ->options(
-                                $this->record->activeSubs->whereNotIn('id', $hubIds)->mapWithKeys(function ($sub) {
+                            ->options(function () {
+                                return collect(
+                                    $this->record->subs()->where('is_active', true)
+                                        ->whereNotIn('id', $this->hubIds)
+                                        ->get()
+                                )->mapWithKeys(function ($sub) {
                                     return [$sub->getKey() => static::getCleanOptionString($sub)];
-                                })->toArray()
-                            );
+                                })->toArray();
+                            });
                     }),
             ])
             ->defaultSort('sort', 'asc')

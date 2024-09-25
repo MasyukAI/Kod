@@ -244,6 +244,7 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
+        // Doesnt work on android hence a workaround inside handleInputKod
         if (this.isNotAllowedCharacter(event.key)) {
             event.preventDefault();
             return;
