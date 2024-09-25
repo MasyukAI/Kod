@@ -244,6 +244,11 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
+        if (this.isNotAllowedCharacter(event.key)) {
+            event.preventDefault();
+            return;
+        }
+
         // Check if the key is Enter
         if (this.isEnterKey(event)) {
             event.preventDefault();
