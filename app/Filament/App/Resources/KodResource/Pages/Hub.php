@@ -3,6 +3,7 @@
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
+use App\Models\Kod;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
@@ -93,7 +94,6 @@ class Hub extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'attach-sub',
                     ])
-//                    ->attachAnother(false)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->recordSelectSearchColumns(['kod', 'name'])
@@ -104,7 +104,6 @@ class Hub extends ManageRelatedRecords
                         return $select->placeholder(fn () => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
-//                            ->multiple()
                             ->getSearchResultsUsing(function (string $search) {
                                 $hubIds = $this->record->hub()->pluck('sub_id');
                                 $subs = Kod::where('parent_id', $this->record->id)
@@ -125,13 +124,6 @@ class Hub extends ManageRelatedRecords
                                 })->toArray()
                             );
                     }),
-                //                    ->recordSelectOptionsQuery(function (Builder $query, string $search) {
-                //                        $hubIds = $this->record->hub()->pluck('sub_id');
-                //                        $query->where('parent_id', $this->record->id)
-                //                            ->where('is_active', true)
-                //                            ->where('kod', 'like', "{$search}%")
-                //                            ->whereNotIn('id', $hubIds);
-                //                    }),
             ])
             ->defaultSort('sort', 'asc')
             ->paginated(false);
