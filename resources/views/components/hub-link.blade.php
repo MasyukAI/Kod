@@ -18,6 +18,9 @@
             />
         @endif
 
-        <span class="item-title text-center">{{ $sub->name }} < {{ $sub->fullSub }} ></span>
+        <span class="item-title text-center">
+            <div>{{ $sub->name }}</div>
+            <div>< {{ $sub->fullSub }} ></div>
+        </span>
     </a>
 </div>

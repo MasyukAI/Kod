@@ -16,7 +16,7 @@
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 data-src="{{ asset('storage/images/logo.png') }}"
                 src="{{ asset('storage/images/logo.png') }}"
-                alt="KOD"
+                alt="Kod"
             />
             <h1 class="page-text-color page-text-font mt-16 text-center text-2xl font-extrabold">
                 <a href="{{ $kod->url }}" target="_blank">< {{ $kod->fullKod }} ></a>
