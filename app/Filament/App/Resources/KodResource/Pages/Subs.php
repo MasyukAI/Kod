@@ -80,10 +80,8 @@ class Subs extends ManageRelatedRecords
 
     public function getTitle(): string|Htmlable
     {
-        $kod = $this->getRecord()->fullKod;
-
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
-            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Subs</span></span>'));
     }
 
@@ -132,7 +130,7 @@ class Subs extends ManageRelatedRecords
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($record) => '< '.self::fullSub($record).' >')
+                                    ->copyableState(fn ($record) => '< '.$record->fullKod.' >')
                                     ->copyable()
                                     ->copyMessage('</> copied')
                                     ->searchable()
@@ -142,7 +140,7 @@ class Subs extends ManageRelatedRecords
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
                                                 <span class="align-middle">{{ $sub }}</span>
                                                 <x-gmdi-chevron-right-r class="w-8 h-8" />
-                                            </span>', ['sub' => self::fullSub($record)]
+                                            </span>', ['sub' => $record->fullKod]
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
@@ -157,7 +155,7 @@ class Subs extends ManageRelatedRecords
                                     $query->where('kods.name', 'LIKE', "%{$search}%");
                                 })
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
-                            TextColumn::make('subLink')
+                            TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)
                                 ->copyable()
@@ -436,11 +434,6 @@ class Subs extends ManageRelatedRecords
             ->paginated([6, 14, 30])
             ->defaultPaginationPageOption(6)
             ->extremePaginationLinks();
-    }
-
-    public static function fullSub($record): string
-    {
-        return $record->primary->country ? $record->primary->country.'/'.$record->sub : $record->sub;
     }
 
     public function form(Form $form): Form

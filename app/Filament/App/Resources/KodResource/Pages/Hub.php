@@ -39,10 +39,8 @@ class Hub extends ManageRelatedRecords
 
     public function getTitle(): string|Htmlable
     {
-        $kod = $this->getRecord()->fullKod;
-
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
-            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$kod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Hub</span></span>'));
     }
 
@@ -61,7 +59,7 @@ class Hub extends ManageRelatedRecords
                     TextColumn::make('name')
                         ->searchable()
                         ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
-                    TextColumn::make('sub')
+                    TextColumn::make('fullKod')
                         ->searchable()
                         ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="ml-2.5 w-5 h-5" /><span class="ml-1 align-middle">Subs</span></span>')))
                         ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
@@ -147,7 +145,7 @@ class Hub extends ManageRelatedRecords
         return
             view('filament.components.select-hub-result')
                 ->with('name', $sub->name)
-                ->with('sub', $sub->fullSub)
+                ->with('sub', $sub->fullKod)
                 ->with('image', $image)
                 ->render();
 

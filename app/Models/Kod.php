@@ -95,42 +95,48 @@ class Kod extends Model implements Auditable
     protected function url(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => config('app.url').'/'.($attributes['parent_id'] ? $this->primary->fullKod.'/' : '').$attributes['kod'],
+            get: function (mixed $value, array $attributes) {
+                $country = $attributes['country'] ? $attributes['country'].'/' : '';
+                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+
+                return config('app.url').'/'.$country.$kod;
+            }
         );
     }
 
     protected function fullKod(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => ($attributes['country'] ? $attributes['country'].'/' : '').$attributes['kod'],
+            get: function (mixed $value, array $attributes) {
+                $country = $attributes['country'] ? $attributes['country'].'/' : '';
+                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+
+                return $country.$kod;
+            }
         );
     }
 
     protected function fullKodWithSpaces(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => ($attributes['country'] ? $attributes['country'].' / ' : '').$attributes['kod'],
-        );
-    }
+            get: function (mixed $value, array $attributes) {
+                $country = $attributes['country'] ? $attributes['country'].' / ' : '';
+                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
 
-    protected function fullSub(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes) => ($this->primary->country ? $this->primary->country.'/' : '').$attributes['sub'],
+                return $country.$kod;
+            }
         );
     }
 
     protected function link(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => config('filament.domain').'/'.($attributes['country'] ? $attributes['country'].'/' : '').($attributes['sub'] ? $attributes['sub'] : $attributes['kod']),
-        );
-    }
+            get: function (mixed $value, array $attributes) {
+                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+                $country = $attributes['country'] ? $attributes['country'].'/' : '';
 
-    protected function subLink(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes) => config('filament.domain').'/'.($this->primary->country ? $this->primary->country.'/' : '').$attributes['sub'],
+                return config('filament.domain').'/'.$country.$kod;
+            }
         );
     }
 }

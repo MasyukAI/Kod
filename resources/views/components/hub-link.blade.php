@@ -20,7 +20,7 @@
 
         <span class="item-title text-center">
             <div>{{ $sub->name }}</div>
-            <div>< {{ $sub->fullSub }} ></div>
+            <div>< {{ $sub->fullKod }} ></div>
         </span>
     </a>
 </div>
