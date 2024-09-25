@@ -37,6 +37,7 @@ use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
+use Filament\Support\Enums\IconSize;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Actions\CreateAction;
@@ -214,6 +215,10 @@ class KodResource extends Resource
             ])
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
             ->actions([
+                Action::make('security')
+                    ->label('')
+                    ->iconSize(IconSize::Small)
+                    ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
                         ->icon('bi-arrow-return-left')
