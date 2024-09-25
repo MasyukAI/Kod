@@ -93,7 +93,7 @@ class Hub extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'attach-sub',
                     ])
-                    ->attachAnother(false)
+//                    ->attachAnother(false)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->recordSelectSearchColumns(['kod', 'name'])
