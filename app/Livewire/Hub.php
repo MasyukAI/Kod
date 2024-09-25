@@ -43,10 +43,10 @@ class Hub extends Component
                     if (Str::length($parts[0]) === 2) {
                         [$this->country, $this->theKod] = $parts;
                     } else {
-                        redirect('/');
+                        redirect('/Invalid%20Hub');
                     }
                 } elseif (count($parts) >= 3) {
-                    redirect('/');
+                    redirect('/Invalid%20Hub');
                 }
             } else {
                 $this->theKod = $this->inputKod;
@@ -57,7 +57,7 @@ class Hub extends Component
         }
 
         if (is_null($this->kod)) {
-            return redirect('/');
+            return redirect('/Invalid%20Hub');
         }
 
         $this->subs = $this->kod->hub()

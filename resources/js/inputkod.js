@@ -4,7 +4,8 @@ export default () => ({
             if (this.$wire.inputKod !== '') {
                 this.$wire.submit = true;
                 this.$refs.inputKod.classList.remove('empty');
-                this.$refs.inputKod.textContent = 'Invalid Kod';
+                if (this.$wire.inputKod === 'Invalid Hub') this.$refs.inputKod.textContent = 'Invalid Hub';
+                else this.$refs.inputKod.textContent = 'Invalid Kod';
                 this.$refs.inputKod.focus();
 
                 const range = document.createRange();
