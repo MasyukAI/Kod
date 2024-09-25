@@ -10,7 +10,7 @@
     <div class="flex-h-center h-full" id="background_div">
         <canvas id="bg-canvas" class="background-overlay"></canvas>
 
-        <div class="page-full-wrap relative mt-5">
+        <div class="page-full-wrap relative my-5">
             <input type="hidden" value="creator-page" id="page-type" />
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
