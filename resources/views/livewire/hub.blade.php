@@ -18,7 +18,7 @@
                 src="{{ asset('storage/images/logo.png') }}"
                 alt="Kod"
             />
-            <h1 class="page-text-color page-text-font mb-10 mt-16 text-center text-2xl font-extrabold">
+            <h1 class="page-text-color page-text-font mb-8 mt-16 text-center text-2xl font-extrabold">
                 <a href="{{ $kod->url }}" target="_blank">< {{ $kod->fullKod }} ></a>
             </h1>
 
