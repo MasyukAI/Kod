@@ -41,26 +41,13 @@ class Kod extends Component
 
     protected string $prevKod = '';
 
-    public function mount($inputKod = null, $inputSub = null): void
+    public function mount(string $inputKod = '', $inputSub = null): void
     {
-        if ($inputKod) {
-            if ($inputSub) {
-                $this->theKod = $this->sanitize($inputKod);
-                $this->theSub = $this->sanitize($inputSub);
-                $this->inputKod = $this->first.'/'.$this->second;
-            } else {
-                $this->inputKod = $this->sanitize($inputKod);
-            }
+        $this->handleInputKod();
 
-            $this->validate();
-            $this->query();
+        if (! empty($this->inputKod)) {
             $this->handle();
         }
-    }
-
-    protected function sanitize(string $inputKod): string
-    {
-        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
     }
 
     protected function query(): void
@@ -105,7 +92,7 @@ class Kod extends Component
         }
 
         if (Str::startsWith($this->inputKod, '@')) {
-            $this->redirect('/'.$this->inputKod);
+            redirect('/'.$this->inputKod);
 
             return;
         }
@@ -185,29 +172,16 @@ class Kod extends Component
         $this->resetValidation();
         $this->resetExcept('inputKod');
 
+        $this->handleInputKod();
+
         if (! empty($this->inputKod)) {
-            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
-
-            if (str_contains($kodWithoutAt, '/')) {
-                $parts = explode('/', $kodWithoutAt);
-
-                if (count($parts) === 2) {
-                    if (Str::length($parts[0]) === 2) {
-                        [$this->country, $this->theKod] = $parts;
-                    } else {
-                        [$this->theKod, $this->theSub] = $parts;
-                    }
-                } elseif (count($parts) === 3) {
-                    [$this->country, $this->theKod, $this->theSub] = $parts;
-                }
-            } else {
-                $this->theKod = $kodWithoutAt;
-            }
-
-            $this->validate();
-            $this->query();
             $this->setActionHint();
         }
+    }
+
+    protected function sanitize(string $inputKod): string
+    {
+        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
     }
 
     protected function setActionHint(): void
@@ -274,5 +248,33 @@ class Kod extends Component
         return view('livewire.kod')
             ->layout($layout)
             ->with('protocol', $this->kod?->action()?->type?->protocol);
+    }
+
+    public function handleInputKod(): void
+    {
+        if (! empty($this->inputKod)) {
+            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
+
+            if (str_contains($kodWithoutAt, '/')) {
+                $parts = explode('/', $kodWithoutAt);
+
+                if (count($parts) === 2) {
+                    if (Str::length($parts[0]) === 2) {
+                        [$this->country, $this->theKod] = $parts;
+                    } else {
+                        [$this->theKod, $this->theSub] = $parts;
+                    }
+                } elseif (count($parts) === 3) {
+                    [$this->country, $this->theKod, $this->theSub] = $parts;
+                } else {
+                    redirect('/');
+                }
+            } else {
+                $this->theKod = $kodWithoutAt;
+            }
+
+            $this->validate();
+            $this->query();
+        }
     }
 }

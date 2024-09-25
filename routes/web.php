@@ -39,7 +39,7 @@ Route::get('locations', function () {
 
 Route::get('@{inputKod}', Hub::class)->where('inputKod', '.*');
 
-Route::get('{inputKod?}/{inputSub?}', Kod::class);
+Route::get('{inputKod?}', Kod::class)->where('inputKod', '.*');
 
 Route::fallback(function () {
     return redirect('/');

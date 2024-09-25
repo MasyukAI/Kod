@@ -23,8 +23,6 @@ class Hub extends Component
 
     protected ?string $theKod = null;
 
-    protected ?string $theSub = null;
-
     protected ?string $country = null;
 
     public function mount($inputKod)
@@ -38,27 +36,29 @@ class Hub extends Component
         }
 
         if (! empty($this->inputKod)) {
-            if (str_contains($this->inputKod, '/')) {
-                $parts = explode('/', $this->inputKod);
+            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
+
+            if (str_contains($kodWithoutAt, '/')) {
+                $parts = explode('/', $kodWithoutAt);
 
                 if (count($parts) === 2) {
                     if (Str::length($parts[0]) === 2) {
                         [$this->country, $this->theKod] = $parts;
                     } else {
-                        return redirect(config('app.url'));
+                        redirect('/');
                     }
-                } else {
-                    return redirect(config('app.url'));
+                } elseif (count($parts) >= 3) {
+                    redirect('/');
                 }
             } else {
-                $this->theKod = $this->inputKod;
+                $this->theKod = $kodWithoutAt;
             }
 
             $this->validate();
             $this->query();
         }
 
-        if (is_null($this->kod) || ! $this->kod->is_active) {
+        if (is_null($this->kod)) {
             return redirect(config('app.url'));
         }
 
@@ -76,13 +76,10 @@ class Hub extends Component
 
     protected function query(): void
     {
-        $kodWithoutAt = Str::startsWith($this->theKod, '@')
-            ? Str::replaceFirst('@', '', $this->theKod)
-            : $this->theKod;
-
-        $query = KodModel::withoutGlobalScopes(['user']);
-
-        $query->where('kod', $kodWithoutAt)->where('parent_id')->where('country', $this->country);
+        $query = KodModel::withoutGlobalScopes(['user'])
+            ->where('kod', $this->theKod)->where('parent_id')
+            ->where('country', $this->country)
+            ->where('is_active', true);
 
         $this->kod = $query->first();
     }
