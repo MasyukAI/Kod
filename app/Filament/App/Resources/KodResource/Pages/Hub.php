@@ -137,8 +137,8 @@ class Hub extends ManageRelatedRecords
     {
         $image = Str::of($sub->name)->replace(' ', '')->lower();
 
-        if ($sub->action()->type->key === 'url') {
-            $webName = static::extractWebName($sub->action()->type->protocol.$sub->action()->value);
+        if ($sub->action->type->key === 'url') {
+            $webName = static::extractWebName($sub->action->type->protocol.$sub->action->value);
             $image = $webName ? $webName : $image;
         }
 

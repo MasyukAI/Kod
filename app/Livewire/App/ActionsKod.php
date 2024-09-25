@@ -22,8 +22,6 @@ class ActionsKod extends Component implements HasForms
 
     public bool $is_active;
 
-    //    public ?array $data = [];
-
     public function mount(Model $record): void
     {
         $this->is_active = $record->is_active;
@@ -47,10 +45,10 @@ class ActionsKod extends Component implements HasForms
                             ->columnSpanFull()
                             ->hiddenLabel()
                             ->content(function () {
-                                if ($this->record->action()) {
-                                    $action = new HtmlString('<span class="italic">'.$this->record->action()->type->action.'</span><br><span class="kod-value-style">'.$this->record->action()->value.'</span>');
+                                if ($this->record->action) {
+                                    $action = new HtmlString('<span class="italic">'.$this->record->action?->type->action.'</span><br><span class="kod-value-style">'.$this->record->action?->value.'</span>');
 
-                                    $name = $this->record->action()->name;
+                                    $name = $this->record->action?->name;
 
                                     return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
 
@@ -61,8 +59,6 @@ class ActionsKod extends Component implements HasForms
                                         '<span class="inline-flex items-center"><span class="mr-1 align-middle">2. Activate the action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
                                         '<span class="inline-flex items-center"><span class="mr-1 align-middle">3. Activate this kod</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'
                                     ));
-
-                                    //                                    return new HtmlString('<span class="text-lg">No action has been setup yet :<br/><br/>1. Create an action<br/>2. Activate the action<br/>3. Enable </span>');
                                 }
                             }),
                         \Filament\Forms\Components\Toggle::make('is_active')
@@ -72,7 +68,7 @@ class ActionsKod extends Component implements HasForms
                             ->live()
                             ->afterStateUpdated(fn () => $this->toggleRecord())
                             ->disabled(function () {
-                                if (empty($this->record->action())) {
+                                if (empty($this->record->action)) {
                                     return true;
                                 } else {
                                     return false;
@@ -82,14 +78,14 @@ class ActionsKod extends Component implements HasForms
                             ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
                             ->warning()
                             ->columnStart(1)
-                            ->visible(fn () => $this->record->action() ? false : true)
+                            ->visible(fn () => $this->record->action ? false : true)
                             ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
                             ->columnStart(1)
                             ->visible(function () {
-                                if ($this->record->action()) {
+                                if ($this->record->action) {
                                     if ($this->record->is_active) {
                                         return false;
                                     } else {

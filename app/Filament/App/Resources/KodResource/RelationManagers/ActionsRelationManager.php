@@ -152,8 +152,8 @@ class ActionsRelationManager extends RelationManager
                     ->default(true)
                     ->before(function ($state) {
                         if ($state) {
-                            if ($this->getOwnerRecord()->action()) {
-                                $this->getOwnerRecord()->action()->update(['is_active' => false]);
+                            if ($this->getOwnerRecord()->action) {
+                                $this->getOwnerRecord()->action->update(['is_active' => false]);
                             }
                         }
                     }),
@@ -217,13 +217,13 @@ class ActionsRelationManager extends RelationManager
                                     ->label('Active')
                                     ->beforeStateUpdated(function ($record) {
                                         if (! $record->is_active) {
-                                            if ($this->getOwnerRecord()->action()) {
-                                                $this->getOwnerRecord()->action()->update(['is_active' => false]);
+                                            if ($this->getOwnerRecord()->action) {
+                                                $this->getOwnerRecord()->action->update(['is_active' => false]);
                                             }
                                         }
                                     })
                                     ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                                        if (empty($this->getOwnerRecord()->action())) {
+                                        if (empty($this->getOwnerRecord()->action)) {
                                             $this->getOwnerRecord()->update(['is_active' => false]);
                                         }
                                         //                                        $livewire->dispatch('open-modal', id: 'action');

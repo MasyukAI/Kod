@@ -179,17 +179,12 @@ class Kod extends Component
 
     public function search(): void
     {
-        if ($this->prevKod !== $this->inputKod) {
-            $this->updatedInputKod();
-        }
-
         $this->handle();
     }
 
     public function updatedInputKod(): void
     {
         $this->inputKod = $this->sanitize($this->inputKod);
-        $this->prevKod = $this->inputKod;
         $this->resetValidation();
         $this->resetExcept('inputKod');
 
@@ -252,7 +247,7 @@ class Kod extends Component
 
     public function getDisplayMessage(): void
     {
-        if ($this->kod?->action()?->type->protocol === 'filament-message' && ! $this->kod?->is_secure) {
+        if ($this->kod?->action?->type->protocol === 'filament-message' && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }
