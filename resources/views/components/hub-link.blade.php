@@ -4,12 +4,7 @@
 
 <div class="page-item-wrap relative">
     <div class="page-item flex-both-center absolute"></div>
-    <a
-        target="_blank"
-        class="page-item-each flex-both-center py-10"
-        href="{{ $sub->url }}"
-        data-type="page_item"
-    >
+    <a target="_blank" class="page-item-each flex-both-center py-10" href="{{ $sub->url }}" data-type="page_item">
         @php
             $imagePath = 'storage/images/presets/' . strtolower($sub->name) . '.svg';
         @endphp
@@ -23,6 +18,6 @@
             />
         @endif
 
-        <span class="item-title text-center">{{ $sub->name }} < {{ $sub->sub }} ></span>
+        <span class="item-title text-center">{{ $sub->name }} < {{ $sub->fullSub }} ></span>
     </a>
 </div>
