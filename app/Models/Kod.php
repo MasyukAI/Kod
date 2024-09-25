@@ -25,6 +25,8 @@ class Kod extends Model implements Auditable
 
     protected static function booted(): void
     {
+        parent::booted();
+
         static::addGlobalScope('user', function ($query) {
             if (auth()->check()) {
                 $query->where('user_id', auth()->id());
@@ -62,19 +64,6 @@ class Kod extends Model implements Auditable
         return $this->hasOne(Action::class)->where('name', 'facebook');
     }
 
-    public function action(): ?Model
-    {
-        return $this->actions()
-            ->with('type') // Eager load the 'type' relationship
-            ->active() // Apply the 'active' scope
-            ->first(); // Get the first result
-    }
-
-    public function actions(): HasMany
-    {
-        return $this->hasMany(Action::class);
-    }
-
     public function primary(): BelongsTo
     {
         return $this->belongsTo(Kod::class, 'parent_id');
@@ -90,6 +79,18 @@ class Kod extends Model implements Auditable
     public function kods(): HasMany
     {
         return $this->hasMany(Kod::class, 'parent_id');
+    }
+
+    public function action(): HasOne
+    {
+        return $this->hasOne(Action::class)
+            ->where('is_active', true) // Filter by is_active
+            ->with('type');
+    }
+
+    public function actions(): HasMany
+    {
+        return $this->hasMany(Action::class);
     }
 
     protected function url(): Attribute

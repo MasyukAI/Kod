@@ -85,26 +85,27 @@ class Kod extends Component
                 ->where('country', $this->country)
                 ->where('is_active', true);
         } else {
-            $query->where('kod', $this->theKod)->where('parent_id')
+            $query->where('kod', $this->theKod)
+                ->where('parent_id')
                 ->where('country', $this->country)
                 ->where('is_active', true);
         }
 
-        $this->kod = $query->first();
+        $this->kod = $query->with('action')->first();
 
         if ($this->kod) {
-            // Run tracker
-            //            $this->dispatch('umamiTracker', $this->kod->kod);
+            //             Run tracker
+            //                        $this->dispatch('umamiTracker', $this->kod->kod);
 
-            $protocol = $this->kod->action()?->type->protocol;
+            $protocol = $this->kod->action->type->protocol;
 
             if (($protocol === 'http://' || $protocol === 'https://')) {
                 if (Str::startsWith($this->inputKod, '@')) {
                     $this->hostName = 'Hub';
                 } else {
-                    $this->hostName = Parser::urlToHost($this->kod->action()->url);
+                    $this->hostName = Parser::urlToHost($this->kod->action->url);
                 }
-                $this->dispatch('prefetch', $this->kod->action()->url);
+                $this->dispatch('prefetch', $this->kod->action->url);
             }
         }
     }
@@ -134,7 +135,7 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        match ($this->kod->action()?->type->protocol) {
+        match ($this->kod->action?->type->protocol) {
             'http://', 'https://' => $this->goToUrl(),
             'filament-message' => $this->displayMessage(),
             default => $this->goToProtocol(),
@@ -144,7 +145,7 @@ class Kod extends Component
     protected function goToUrl(): void
     {
         $this->dispatch('resetAll');
-        $this->redirect($this->kod->action()->url);
+        $this->redirect($this->kod->action->url);
     }
 
     protected function displayMessage(): void
@@ -155,7 +156,7 @@ class Kod extends Component
     protected function goToProtocol(): void
     {
         $this->dispatch('resetAll');
-        $this->redirect($this->kod->action()->url);
+        $this->redirect($this->kod->action->url);
     }
 
     public function resetAll(): void
@@ -167,13 +168,13 @@ class Kod extends Component
     {
         if ($this->kod?->is_secure) {
             if ($this->auth) {
-                return $this->kod?->action()->value;
+                return $this->kod?->action->value;
             } else {
                 return '';
             }
         }
 
-        return $this->kod?->action()?->value;
+        return $this->kod?->action?->value;
     }
 
     public function search(): void
@@ -258,7 +259,7 @@ class Kod extends Component
 
     public function render()
     {
-        $layout = in_array($this->kod?->action()?->type?->protocol, ['whatsapp:', 'facetime:', 'tel:', 'googlemaps:'])
+        $layout = in_array($this->kod?->action?->type?->protocol, ['whatsapp:', 'facetime:', 'tel:', 'googlemaps:'])
             ? 'components.layouts.deep'
             : 'components.layouts.app';
 
@@ -267,6 +268,6 @@ class Kod extends Component
 
         return view('livewire.kod')
             ->layout($layout)
-            ->with('protocol', $this->kod?->action()?->type?->protocol);
+            ->with('protocol', $this->kod?->action?->type?->protocol);
     }
 }

@@ -26,7 +26,6 @@ Alpine.data('kod', () => ({
                 this.$wire.set('inputType', 'kod');
             }
 
-            // Use nextTick to focus after DOM updates
             this.$nextTick(() => {
                 inputKod.focus();
             });

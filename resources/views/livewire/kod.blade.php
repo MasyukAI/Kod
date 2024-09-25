@@ -114,12 +114,19 @@
             x-transition:leave-start="scale-100 opacity-100"
             x-transition:leave-end="scale-50 opacity-0"
         >
-            @if ($kod?->action()?->type->protocol === 'http://' || $kod?->action()?->type->protocol === 'https://')
+            @php
+                $action = $kod?->action; // Store the result of $kod->action()
+                $type = $action?->type; // Store the result of $action->type
+                $protocol = $type->protocol ?? null; // Store the protocol value
+            @endphp
+
+            @if ($protocol === 'http://' || $protocol === 'https://')
                 Go to {{ $hostName }}
-            @elseif ($kod?->action()?->type->protocol === 'filament-message')
+            @elseif ($protocol === 'filament-message')
                 Display a message
             @else
-                {{ $kod?->action()?->type->action }}
+                {{ $type->action ?? '' }}
+                <!-- Display action if it's set -->
             @endif
         </div>
     </div>
