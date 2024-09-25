@@ -32,6 +32,7 @@ class AppPanelProvider extends PanelProvider
             ->id('app')
             ->domain(config('filament.app_domain'))
             ->registration()
+            ->profile()
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
             ->darkModeBrandLogo(asset('storage/images/logo.png'))
@@ -78,15 +79,15 @@ class AppPanelProvider extends PanelProvider
                             ->icon('fab-google')
                             ->color(Color::hex('#2f2a6b'))
                             ->outlined(false)
-                            ->stateless()
+                            ->stateless(),
                     ])
                     // (optional) Enable/disable registration of new (socialite-) users.
                     ->registration(),
-//                    // (optional) Enable/disable registration of new (socialite-) users using a callback.
-//                    // In this example, a login flow can only continue if there exists a user (Authenticatable) already.
-//                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
-//                    // (optional) Change the associated model class.
-//                    ->userModelClass(\App\Models\User::class),
+                //                    // (optional) Enable/disable registration of new (socialite-) users using a callback.
+                //                    // In this example, a login flow can only continue if there exists a user (Authenticatable) already.
+                //                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
+                //                    // (optional) Change the associated model class.
+                //                    ->userModelClass(\App\Models\User::class),
                 FilamentShieldPlugin::make(),
                 FilamentDeveloperLoginsPlugin::make()
                     ->switchable(false)

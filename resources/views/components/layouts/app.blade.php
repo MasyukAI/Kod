@@ -35,8 +35,7 @@
         <div class="self-end" x-data>
             <img
                 @click="$dispatch('clear')"
-                style="cursor: pointer"
-                class="m-auto w-28 sm:w-32 md:w-36"
+                class="m-auto w-28 cursor-pointer sm:w-32 md:w-36"
                 src="{{ asset('storage/images/logo.png') }}"
                 alt="Kod application logo"
                 aria-label="Go to Kod application homepage"
