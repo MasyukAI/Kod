@@ -16,7 +16,7 @@ class Kod extends Component
 {
     public ?KodModel $kod = null;
 
-    #[Validate('required|min:1')]
+    #[Validate('required|min:1|max:70|regex:/^[a-zA-Z0-9~._@\/-]+$/')]
     public string $inputKod = '';
 
     public ?string $hostName;
@@ -30,6 +30,8 @@ class Kod extends Component
     protected ?string $first = null;
 
     protected ?string $second = null;
+
+    protected ?string $country = null;
 
     protected bool $auth = false;
 
@@ -58,31 +60,30 @@ class Kod extends Component
 
     protected function sanitize(string $inputKod): string
     {
-        return str_replace(' ', '', $inputKod);
+        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
     }
 
     protected function query(): void
     {
-        if (Str::startsWith($this->inputKod, '@')) {
-            $tempInputKod = Str::replaceFirst('@', '', $this->inputKod);
-        } else {
-            $tempInputKod = $this->inputKod;
-        }
+        $tempInputKod = Str::startsWith($this->inputKod, '@')
+            ? Str::replaceFirst('@', '', $this->inputKod)
+            : $this->inputKod;
+
+        $query = KodModel::withoutGlobalScopes(['user']);
 
         if ($this->first && $this->second) {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])
-                ->where('sub', $tempInputKod)
-                ->first();
+            $query = Str::length($this->first) === 2
+                ? $query->where('kod', $this->second)->where('country', $this->first)
+                : $query->where('sub', $tempInputKod)->where('country', $this->country);
         } else {
-            $this->kod = KodModel::withoutGlobalScopes(['user'])
-                ->where('kod', $tempInputKod)
-                ->where('parent_id')
-                ->first();
+            $query = $query->where('kod', $tempInputKod)->where('parent_id')->where('country', $this->country);
         }
+
+        $this->kod = $query->first();
 
         if ($this->kod) {
             // Run tracker
-            $this->dispatch('umamiTracker', $this->kod->kod);
+            //            $this->dispatch('umamiTracker', $this->kod->kod);
 
             $protocol = $this->kod->action()?->type->protocol;
 
@@ -113,6 +114,12 @@ class Kod extends Component
 
         if ($this->kod->is_secure) {
             $this->inputType = $this->kod->is_secure;
+
+            return;
+        }
+
+        if (Str::startsWith($this->inputKod, '@')) {
+            $this->redirect(Hub::class);
 
             return;
         }
@@ -181,15 +188,20 @@ class Kod extends Component
 
     public function updatedInputKod(): void
     {
+        $this->inputKod = $this->sanitize($this->inputKod);
         $this->prevKod = $this->inputKod;
         $this->resetValidation();
         $this->resetExcept('inputKod');
 
         if (! empty($this->inputKod)) {
             if (str_contains($this->inputKod, '/')) {
-                [$first, $second] = explode('/', $this->inputKod);
-                $this->first = $this->sanitize($first);
-                $this->second = $this->sanitize($second);
+                $parts = explode('/', $this->inputKod);
+
+                if (count($parts) === 2) {
+                    [$this->first, $this->second] = $parts;
+                } elseif (count($parts) === 3) {
+                    [$this->country, $this->first, $this->second] = $parts;
+                }
             }
 
             $this->validate();

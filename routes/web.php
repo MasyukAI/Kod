@@ -37,7 +37,7 @@ Route::get('locations', function () {
     dd(request()->getClientIps());
 });
 
-Route::get('@{inputKod}', Hub::class);
+Route::get('@{inputKod}', Hub::class)->where('inputKod', '.*');
 
 Route::get('{inputKod?}/{inputSub?}', Kod::class);
 
