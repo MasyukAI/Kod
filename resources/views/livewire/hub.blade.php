@@ -10,7 +10,7 @@
     <div class="flex-h-center min-h-full" id="background_div">
         <canvas id="bg-canvas" class="background-overlay"></canvas>
 
-        <div class="page-full-wrap relative mt-48">
+        <div class="page-full-wrap relative mt-5">
             <input type="hidden" value="creator-page" id="page-type" />
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
@@ -18,7 +18,7 @@
                 src="{{ asset('storage/images/logo.png') }}"
                 alt="Kod"
             />
-            <h1 class="page-text-color page-text-font mt-16 text-center text-2xl font-extrabold">
+            <h1 class="page-text-color page-text-font mb-10 mt-16 text-center text-2xl font-extrabold">
                 <a href="{{ $kod->url }}" target="_blank">< {{ $kod->fullKod }} ></a>
             </h1>
 
