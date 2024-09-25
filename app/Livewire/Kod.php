@@ -27,9 +27,9 @@ class Kod extends Component
 
     public bool $actionHint = false;
 
-    protected ?string $first = null;
+    protected ?string $theKod = null;
 
-    protected ?string $second = null;
+    protected ?string $theSub = null;
 
     protected ?string $country = null;
 
@@ -45,8 +45,8 @@ class Kod extends Component
     {
         if ($inputKod) {
             if ($inputSub) {
-                $this->first = $this->sanitize($inputKod);
-                $this->second = $this->sanitize($inputSub);
+                $this->theKod = $this->sanitize($inputKod);
+                $this->theSub = $this->sanitize($inputSub);
                 $this->inputKod = $this->first.'/'.$this->second;
             } else {
                 $this->inputKod = $this->sanitize($inputKod);
@@ -65,18 +65,12 @@ class Kod extends Component
 
     protected function query(): void
     {
-        $tempInputKod = Str::startsWith($this->inputKod, '@')
-            ? Str::replaceFirst('@', '', $this->inputKod)
-            : $this->inputKod;
-
         $query = KodModel::withoutGlobalScopes(['user']);
 
-        if ($this->first && $this->second) {
-            $query = Str::length($this->first) === 2
-                ? $query->where('kod', $this->second)->where('country', $this->first)
-                : $query->where('sub', $tempInputKod)->where('country', $this->country);
+        if (! is_null($this->theSub)) {
+            $query->where('sub', $this->theKod.'/'.$this->theSub)->where('country', $this->country);
         } else {
-            $query = $query->where('kod', $tempInputKod)->where('parent_id')->where('country', $this->country);
+            $query->where('kod', $this->theKod)->where('parent_id')->where('country', $this->country);
         }
 
         $this->kod = $query->first();
@@ -119,7 +113,7 @@ class Kod extends Component
         }
 
         if (Str::startsWith($this->inputKod, '@')) {
-            $this->redirect(Hub::class);
+            $this->redirect('/'.$this->inputKod);
 
             return;
         }
@@ -194,14 +188,22 @@ class Kod extends Component
         $this->resetExcept('inputKod');
 
         if (! empty($this->inputKod)) {
-            if (str_contains($this->inputKod, '/')) {
-                $parts = explode('/', $this->inputKod);
+            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
+
+            if (str_contains($kodWithoutAt, '/')) {
+                $parts = explode('/', $kodWithoutAt);
 
                 if (count($parts) === 2) {
-                    [$this->first, $this->second] = $parts;
+                    if (Str::length($parts[0]) === 2) {
+                        [$this->country, $this->theKod] = $parts;
+                    } else {
+                        [$this->theKod, $this->theSub] = $parts;
+                    }
                 } elseif (count($parts) === 3) {
-                    [$this->country, $this->first, $this->second] = $parts;
+                    [$this->country, $this->theKod, $this->theSub] = $parts;
                 }
+            } else {
+                $this->theKod = $kodWithoutAt;
             }
 
             $this->validate();

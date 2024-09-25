@@ -384,6 +384,7 @@ class Subs extends ManageRelatedRecords
                             'user_id' => auth()->id(),
                             'sub' => "{$this->getRecord()->kod}/{$preset->sub}",
                             'is_active' => true,
+                            'country' => $this->getRecord()->country,
                         ]);
 
                         unset($kodData['value']);
@@ -422,6 +423,7 @@ class Subs extends ManageRelatedRecords
                         $data['parent_id'] = $this->getRecord()->id;
                         $data['user_id'] = auth()->id();
                         $data['sub'] = $this->getRecord()->kod.'/'.$data['kod'];
+                        $data['country'] = $this->getRecord()->country;
 
                         return $data;
                     }),
@@ -476,6 +478,7 @@ class Subs extends ManageRelatedRecords
                         ->action(function ($state): void {
                             if (strlen($state) < 1 || strlen($state) > 33) {
                                 $this->kodAvailability = false;
+
                                 return;
                             }
                             if (Kod::where('kod', $state)->where('parent_id', $this->getRecord()->id)->exists()) {

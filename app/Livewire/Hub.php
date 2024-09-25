@@ -5,6 +5,7 @@
 namespace App\Livewire;
 
 use App\Models\Kod;
+use App\Models\Kod as KodModel;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
@@ -20,9 +21,9 @@ class Hub extends Component
     #[Validate('max:71|regex:/^[a-zA-Z0-9~._@\/-]+$/')]
     public string $inputKod;
 
-    protected ?string $first = null;
+    protected ?string $theKod = null;
 
-    protected ?string $second = null;
+    protected ?string $theSub = null;
 
     protected ?string $country = null;
 
@@ -41,10 +42,16 @@ class Hub extends Component
                 $parts = explode('/', $this->inputKod);
 
                 if (count($parts) === 2) {
-                    [$this->first, $this->second] = $parts;
-                } elseif (count($parts) === 3) {
-                    [$this->country, $this->first, $this->second] = $parts;
+                    if (Str::length($parts[0]) === 2) {
+                        [$this->country, $this->theKod] = $parts;
+                    } else {
+                        return redirect(config('app.url'));
+                    }
+                } else {
+                    return redirect(config('app.url'));
                 }
+            } else {
+                $this->theKod = $this->inputKod;
             }
 
             $this->validate();
@@ -69,19 +76,13 @@ class Hub extends Component
 
     protected function query(): void
     {
-        $tempInputKod = Str::startsWith($this->inputKod, '@')
-            ? Str::replaceFirst('@', '', $this->inputKod)
-            : $this->inputKod;
+        $kodWithoutAt = Str::startsWith($this->theKod, '@')
+            ? Str::replaceFirst('@', '', $this->theKod)
+            : $this->theKod;
 
-        $query = Kod::withoutGlobalScopes(['user']);
+        $query = KodModel::withoutGlobalScopes(['user']);
 
-        if ($this->first && $this->second) {
-            $query = Str::length($this->first) === 2
-                ? $query->where('kod', $this->second)->where('country', $this->first)
-                : $query->where('sub', $tempInputKod)->where('country', $this->country);
-        } else {
-            $query = $query->where('kod', $tempInputKod)->where('parent_id')->where('country', $this->country);
-        }
+        $query->where('kod', $kodWithoutAt)->where('parent_id')->where('country', $this->country);
 
         $this->kod = $query->first();
     }
