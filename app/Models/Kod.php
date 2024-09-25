@@ -95,7 +95,7 @@ class Kod extends Model implements Auditable
     protected function url(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => config('app.url').'/'.($this->parent_id ? $this->primary->fullKod.'/' : '').$this->fullKod,
+            get: fn (mixed $value, array $attributes) => config('app.url').'/'.($attributes['parent_id'] ? $this->primary->fullKod.'/' : '').$attributes['kod'],
         );
     }
 
