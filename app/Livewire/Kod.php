@@ -35,6 +35,8 @@ class Kod extends Component
 
     protected ?string $country = null;
 
+    protected bool $auth = false;
+
     protected string $prevKod = '';
 
     public function mount(string $inputKod = ''): void
