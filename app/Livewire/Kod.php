@@ -27,26 +27,50 @@ class Kod extends Component
 
     public bool $actionHint = false;
 
+    public bool $submit = false;
+
     protected ?string $theKod = null;
 
     protected ?string $theSub = null;
 
     protected ?string $country = null;
 
-    protected bool $auth = false;
-
-    protected bool $isHub = false;
-
-    protected bool $submit = false;
-
     protected string $prevKod = '';
 
-    public function mount(string $inputKod = '', $inputSub = null): void
+    public function mount(string $inputKod = ''): void
     {
         $this->handleInputKod();
 
         if (! empty($this->inputKod)) {
             $this->handle();
+        }
+    }
+
+    public function handleInputKod(): void
+    {
+        if (! empty($this->inputKod)) {
+            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
+
+            if (str_contains($kodWithoutAt, '/')) {
+                $parts = explode('/', $kodWithoutAt);
+
+                if (count($parts) === 2) {
+                    if (Str::length($parts[0]) === 2) {
+                        [$this->country, $this->theKod] = $parts;
+                    } else {
+                        [$this->theKod, $this->theSub] = $parts;
+                    }
+                } elseif (count($parts) === 3) {
+                    [$this->country, $this->theKod, $this->theSub] = $parts;
+                } else {
+                    redirect('/');
+                }
+            } else {
+                $this->theKod = $kodWithoutAt;
+            }
+
+            $this->validate();
+            $this->query();
         }
     }
 
@@ -108,12 +132,6 @@ class Kod extends Component
 
     protected function execute(): void
     {
-        if (Str::startsWith($this->inputKod, '@')) {
-            $this->redirect('/'.$this->inputKod);
-
-            return;
-        }
-
         match ($this->kod->action()?->type->protocol) {
             'http://', 'https://' => $this->goToUrl(),
             'filament-message' => $this->displayMessage(),
@@ -248,33 +266,5 @@ class Kod extends Component
         return view('livewire.kod')
             ->layout($layout)
             ->with('protocol', $this->kod?->action()?->type?->protocol);
-    }
-
-    public function handleInputKod(): void
-    {
-        if (! empty($this->inputKod)) {
-            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
-
-            if (str_contains($kodWithoutAt, '/')) {
-                $parts = explode('/', $kodWithoutAt);
-
-                if (count($parts) === 2) {
-                    if (Str::length($parts[0]) === 2) {
-                        [$this->country, $this->theKod] = $parts;
-                    } else {
-                        [$this->theKod, $this->theSub] = $parts;
-                    }
-                } elseif (count($parts) === 3) {
-                    [$this->country, $this->theKod, $this->theSub] = $parts;
-                } else {
-                    redirect('/');
-                }
-            } else {
-                $this->theKod = $kodWithoutAt;
-            }
-
-            $this->validate();
-            $this->query();
-        }
     }
 }

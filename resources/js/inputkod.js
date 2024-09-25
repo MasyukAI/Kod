@@ -1,6 +1,21 @@
 export default () => ({
     init() {
         this.$nextTick(() => {
+            if (this.$wire.inputKod !== '') {
+                this.$wire.submit = true;
+                this.$refs.inputKod.classList.remove('empty');
+                this.$refs.inputKod.textContent = 'Invalid Kod';
+                this.$refs.inputKod.focus();
+
+                const range = document.createRange();
+                const selection = window.getSelection();
+
+                range.selectNodeContents(this.$refs.inputKod);
+                range.collapse(false); // Collapse the range to the end
+
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
             this.$refs.inputKod.focus();
         });
     },

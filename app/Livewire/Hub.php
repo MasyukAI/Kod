@@ -18,7 +18,7 @@ class Hub extends Component
 
     public $subs;
 
-    #[Validate('max:71|regex:/^[a-zA-Z0-9~._@\/-]+$/')]
+    #[Validate('max:71|regex:/^[a-zA-Z0-9~._\/-]+$/')]
     public string $inputKod;
 
     protected ?string $theKod = null;
@@ -36,10 +36,8 @@ class Hub extends Component
         }
 
         if (! empty($this->inputKod)) {
-            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
-
-            if (str_contains($kodWithoutAt, '/')) {
-                $parts = explode('/', $kodWithoutAt);
+            if (str_contains($this->inputKod, '/')) {
+                $parts = explode('/', $this->inputKod);
 
                 if (count($parts) === 2) {
                     if (Str::length($parts[0]) === 2) {
@@ -51,7 +49,7 @@ class Hub extends Component
                     redirect('/');
                 }
             } else {
-                $this->theKod = $kodWithoutAt;
+                $this->theKod = $this->inputKod;
             }
 
             $this->validate();
@@ -59,7 +57,7 @@ class Hub extends Component
         }
 
         if (is_null($this->kod)) {
-            return redirect(config('app.url'));
+            return redirect('/');
         }
 
         $this->subs = $this->kod->hub()
@@ -71,7 +69,7 @@ class Hub extends Component
 
     protected function sanitize(string $inputKod): string
     {
-        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
+        return preg_replace('/[^a-zA-Z0-9~._\/-]/', '', $inputKod);
     }
 
     protected function query(): void
