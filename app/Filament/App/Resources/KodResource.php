@@ -422,8 +422,7 @@ class KodResource extends Resource
                                 ->where('kod', $kod)
                                 ->where('parent_id', null)
                                 ->where('country', $country)
-                                ->exists())
-                            {
+                                ->exists()) {
                                 $livewire->kodAvailability = false;
                             } else {
                                 $livewire->kodAvailability = true;
@@ -433,7 +432,7 @@ class KodResource extends Resource
                     )
                     ->helperText('5-30 Characters (A-Z a-z 0-9 _-.~)')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
-                    ->rules(fn (Get $get) => new CreateKod($get('affix')))
+                    ->rules(fn (Get $get) => new CreateKod($get('country'), $get('affix')))
                     ->autofocus()
                     ->required()
                     ->maxLength(30)
@@ -458,12 +457,12 @@ class KodResource extends Resource
                     ->columnSpan(2)
                     ->visibleOn('create'),
                 Checkbox::make('country')
-                    ->disabled(fn() => auth()->user()?->country_code ? false : true)
+                    ->disabled(fn () => auth()->user()?->country_code ? false : true)
                     ->live()
-                    ->label(function(Get $get) {
+                    ->label(function (Get $get) {
                         $country = auth()->user()?->country_code;
 
-                        if($country) {
+                        if ($country) {
                             return 'Country Prefix ('.$country.')';
                         } else {
                             return 'Country Prefix (Complete your profile to enable)';

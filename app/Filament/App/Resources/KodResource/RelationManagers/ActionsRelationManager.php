@@ -301,6 +301,7 @@ class ActionsRelationManager extends RelationManager
                         }
                     }),
                 Tables\Actions\DeleteAction::make()
+                    ->hidden(fn ($record) => (bool) $record->is_active)
                     ->after(function ($record, Livewire $livewire) {
                         if (empty($this->getOwnerRecord()->action())) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
@@ -308,7 +309,7 @@ class ActionsRelationManager extends RelationManager
                         }
                     }),
                 //                Tables\Actions\ForceDeleteAction::make(),
-                Tables\Actions\RestoreAction::make(),
+                //                Tables\Actions\RestoreAction::make(),
             ])
             ->bulkActions([
             ])

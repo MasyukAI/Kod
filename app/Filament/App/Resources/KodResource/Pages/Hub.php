@@ -104,7 +104,7 @@ class Hub extends ManageRelatedRecords
                         return $select->placeholder(fn () => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
-                            ->multiple()
+//                            ->multiple()
                             ->getSearchResultsUsing(function (string $search) {
                                 $hubIds = $this->record->hub()->pluck('sub_id');
                                 $subs = Kod::where('parent_id', $this->record->id)
@@ -125,13 +125,13 @@ class Hub extends ManageRelatedRecords
                                 })->toArray()
                             );
                     }),
-//                    ->recordSelectOptionsQuery(function (Builder $query, string $search) {
-//                        $hubIds = $this->record->hub()->pluck('sub_id');
-//                        $query->where('parent_id', $this->record->id)
-//                            ->where('is_active', true)
-//                            ->where('kod', 'like', "{$search}%")
-//                            ->whereNotIn('id', $hubIds);
-//                    }),
+                //                    ->recordSelectOptionsQuery(function (Builder $query, string $search) {
+                //                        $hubIds = $this->record->hub()->pluck('sub_id');
+                //                        $query->where('parent_id', $this->record->id)
+                //                            ->where('is_active', true)
+                //                            ->where('kod', 'like', "{$search}%")
+                //                            ->whereNotIn('id', $hubIds);
+                //                    }),
             ])
             ->defaultSort('sort', 'asc')
             ->paginated(false);

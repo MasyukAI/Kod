@@ -8,7 +8,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 class CreateKod implements ValidationRule
 {
-    public function __construct(private $affix) {}
+    public function __construct(private $country, private $affix) {}
 
     /**
      * Run the validation rule.
@@ -17,7 +17,13 @@ class CreateKod implements ValidationRule
     {
         $kod = ($this->affix === 'suffix') ? $value.'kod' : 'kod'.$value;
 
-        if (Kod::withoutGlobalScopes(['user'])->where('kod', $kod)->where('parent_id')->exists()) {
+        $country = $this->country ? auth()->user()->country_code : null;
+
+        if (Kod::withoutGlobalScopes(['user'])
+            ->where('kod', $kod)
+            ->where('parent_id')
+            ->where('country', $country)
+            ->exists()) {
             $fail('This Kod has already been taken.');
         }
 
