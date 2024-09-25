@@ -3,22 +3,27 @@
 ])
 
 <div class="page-item-wrap relative">
-    <div class="page-item flex-both-center absolute"></div>
-    <a target="_blank" class="page-item-each flex-both-center py-10" href="{{ $sub->url }}" data-type="page_item">
+    <div class="page-item absolute flex items-center justify-center"></div>
+    <a
+        target="_blank"
+        class="text-decoration-none z-10 flex min-h-[60px] items-center justify-center overflow-hidden rounded-lg py-2.5 font-inter text-base font-medium text-[#1F365C]"
+        href="{{ $sub->url }}"
+        data-type="page_item"
+    >
         @php
             $imagePath = 'storage/images/presets/' . strtolower($sub->name) . '.svg';
         @endphp
 
         @if (file_exists(public_path($imagePath)))
             <img
-                class="link-each-image"
+                class="absolute left-[9px] block h-[43px] h-auto w-[43px] rounded-[8px] object-cover align-middle"
                 data-src="{{ asset($imagePath) }}"
                 src="{{ asset($imagePath) }}"
                 alt="{{ strtolower($sub->name) }}"
             />
         @endif
 
-        <span class="item-title text-center">
+        <span class="w-[55%] break-words text-center">
             <div>{{ $sub->name }}</div>
             <div>< {{ $sub->fullKod }} ></div>
         </span>

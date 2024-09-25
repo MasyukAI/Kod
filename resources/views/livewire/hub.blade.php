@@ -1,24 +1,21 @@
 <div>
     <!-- Snowfall Background Animation -->
-    <section class="animated-background">
+    <section>
         <div id="stars1"></div>
         <div id="stars2"></div>
         <div id="stars3"></div>
     </section>
     <!-- End of Snowfall Background Animation -->
 
-    <div class="flex-h-center h-full" id="background_div">
-        <canvas id="bg-canvas" class="background-overlay"></canvas>
-
-        <div class="page-full-wrap relative my-5">
-            <input type="hidden" value="creator-page" id="page-type" />
+    <div class="mt-5 flex justify-center">
+        <div class="relative z-10 h-10 w-11/12 md:w-2/5">
             <img
                 class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
                 data-src="{{ asset('storage/images/logo.png') }}"
                 src="{{ asset('storage/images/logo.png') }}"
                 alt="Kod"
             />
-            <h1 class="page-text-color page-text-font mb-6 mt-16 text-center text-2xl font-extrabold">
+            <h1 class="mb-5 mt-3 text-center text-2xl font-extrabold">
                 <a href="{{ $kod->url }}" target="_blank">< {{ $kod->fullKod }} ></a>
             </h1>
 
