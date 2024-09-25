@@ -494,7 +494,7 @@ class QrKod extends Component implements HasForms
             $gen->merge('/public/images/kod.png', $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
         }
 
-        return $gen->generate($this->link());
+        return $gen->generate($this->record->url);
     }
 
     protected function hexToRgb($hex)
@@ -510,13 +510,6 @@ class QrKod extends Component implements HasForms
             'g' => $g,
             'b' => $b,
         ];
-    }
-
-    protected function link()
-    {
-        $path = $this->record->parent_id ? $this->record->sub : $this->record->kod;
-
-        return config('app.url').'/'.$path;
     }
 
     public function save()

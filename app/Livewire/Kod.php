@@ -97,7 +97,7 @@ class Kod extends Component
             //             Run tracker
             //                        $this->dispatch('umamiTracker', $this->kod->kod);
 
-            $protocol = $this->kod->action->type->protocol;
+            $protocol = $this->kod->action?->type->protocol;
 
             if (($protocol === 'http://' || $protocol === 'https://')) {
                 if (Str::startsWith($this->inputKod, '@')) {
