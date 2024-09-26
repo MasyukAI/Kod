@@ -220,8 +220,60 @@ class Subs extends ManageRelatedRecords
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
                 Action::make('security')
+                    ->fillForm(function ($record): array {
+                        return [
+                            'is_secure' => $record->is_secure,
+                            'passcode' => $record->passcode,
+                            'password' => $record->password,
+                        ];
+                    })
+                    ->action(function (array $data, $record): void {
+                        $record->is_secure = $data['is_secure'];
+                        $record->passcode = $data['passcode'] ?? $record->passcode;
+                        $record->password = $data['password'] ?? $record->password;
+                        $record->save();
+                    })
                     ->label('')
+                    ->extraModalWindowAttributes([
+                        'class' => 'action-security',
+                    ])
                     ->iconSize(IconSize::Small)
+                    ->form([
+                        Radio::make('is_secure')
+                            ->columnSpan(1)
+                            ->label('Type')
+                            ->inline()
+                            ->options([
+                                0 => 'None',
+                                'passcode' => 'Passcode',
+                                'password' => 'Password',
+                            ])
+                            ->default(0)
+                            ->live(),
+                        TextInput::make('passcode')
+                            ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
+                            ->columnSpan(1)
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->password()
+                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                            ->revealable()
+                            ->rules('numeric|digits:6')
+                            ->mask('999999')
+                            ->hint('Enter a 6-digit number')
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                        TextInput::make('password')
+                            ->extraFieldWrapperAttributes(['class' => 'password-field'])
+                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
+                            ->columnSpan(1)
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->password()
+                            ->revealable()
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                    ])
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
