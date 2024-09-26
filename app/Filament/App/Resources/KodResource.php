@@ -13,7 +13,7 @@ use App\Filament\App\Resources\KodResource\Pages\Qr;
 use App\Filament\App\Resources\KodResource\Pages\Share;
 use App\Filament\App\Resources\KodResource\Pages\Subs;
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Livewire\App\ActionsKod;
+use App\Livewire\App\ActionSetupKod;
 use App\Livewire\App\QrKod as QrKodComponent;
 use App\Models\Kod;
 use App\Rules\CreateKod;
@@ -327,7 +327,7 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                Livewire::make(ActionsKod::class)
+                Livewire::make(ActionSetupKod::class)
                     ->columnSpanFull(),
             ]);
     }

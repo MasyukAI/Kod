@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Livewire\App;
+
+use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
+use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Forms\Form;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\HtmlString;
+use Livewire\Attributes\On;
+use Livewire\Component;
+
+class ActionSetupKod extends Component implements HasForms
+{
+    use InteractsWithForms;
+
+    public Model $record;
+
+    public bool $is_active;
+
+    public function mount(Model $record): void
+    {
+        $this->is_active = $record->is_active;
+    }
+
+    //
+    #[On('refreshKod')]
+    public function refresh(): void
+    {
+        $this->is_active = $this->record->is_active;
+    }
+
+    public function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Fieldset::make('Setup')
+                    ->columnSpanFull()
+                    ->schema([
+                        Placeholder::make('placeholder')
+                            ->columnSpanFull()
+                            ->hiddenLabel()
+                            ->content(function () {
+                                if ($this->record->action) {
+                                    $action = new HtmlString('<span class="italic">'.$this->record->action?->type->action.'</span><br><span class="kod-value-style">'.$this->record->action?->value.'</span>');
+
+                                    $name = $this->record->action?->name;
+
+                                    return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
+
+                                } else {
+                                    return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">No action</span><x-eos-keyboard-return class="w-4 h-4" />
+                                        <span class="ml-1 align-middle">has been setup yet :</span></span><span class="block h-4"></span>'.
+                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">1. Create an action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
+                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">2. Activate the action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
+                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">3. Activate this kod</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'
+                                    ));
+                                }
+                            }),
+                        \Filament\Forms\Components\Toggle::make('is_active')
+                            ->label('Active')
+                            ->columnStart(1)
+                            ->onColor('success')
+                            ->live()
+                            ->afterStateUpdated(fn () => $this->toggleRecord())
+                            ->disabled(function () {
+                                if (empty($this->record->action)) {
+                                    return true;
+                                } else {
+                                    return false;
+                                }
+                            }),
+                        SimpleAlert::make('alert')
+                            ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
+                            ->warning()
+                            ->columnStart(1)
+                            ->visible(fn () => $this->record->action ? false : true)
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
+                        SimpleAlert::make('alert')
+                            ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
+                            ->warning()
+                            ->columnStart(1)
+                            ->visible(function () {
+                                if ($this->record->action) {
+                                    if ($this->record->is_active) {
+                                        return false;
+                                    } else {
+                                        return true;
+                                    }
+                                }
+
+                                return false;
+                            })
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Don\'t forget to activate your action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />here</span>'))),
+                    ]),
+            ]);
+    }
+
+    public function toggleRecord()
+    {
+        $this->record->update([
+            'is_active' => ! $this->record->is_active,
+        ]);
+    }
+}

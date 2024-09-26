@@ -36,9 +36,6 @@ class ActionsRelationManager extends RelationManager
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
         //        if ($ownerRecord->preset_id) {
-        //            return false;
-        //        }
-
         return class_basename($pageClass) === 'Actions';
     }
 
@@ -70,7 +67,6 @@ class ActionsRelationManager extends RelationManager
                     ->autocapitalize(false)
                     ->afterStateUpdated(function (Set $set, $state) {
                         $newState = $this->processUrl($state);
-
                         $set('value_url', $newState);
                     })
 //                    ->extraAlpineAttributes(['x-' => 'urlValue', '@input' => 'sanitizeUrl'])

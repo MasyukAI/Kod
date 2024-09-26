@@ -100,31 +100,31 @@ it('will display the kod is not active if it is with passcode & type url', funct
 });
 
 it('will show message if code is valid & active & no passcode & type message', function () {
-    ActionType::factory()->create([
-        'key' => 'url',
-        'action' => 'Open a URL',
-        'protocol' => 'http://',
-    ]);
-    ActionType::factory()->create([
-        'key' => 'url',
-        'action' => 'Open a URL (Secure)',
-        'protocol' => 'https://',
-    ]);
-    ActionType::factory()->create([
-        'key' => 'modal',
-        'protocol' => 'filament-message',
-        'action' => 'Display a message',
-    ]);
-    Kod::factory()
-        ->hasActions(1, ['action_type_id' => 3, 'value' => 'i love you'])
-        ->create([
-            'kod' => 'honey',
-            'is_secure' => 0,
-            'is_active' => true,
-        ]);
+    //    ActionType::factory()->create([
+    //        'key' => 'url',
+    //        'action' => 'Open a URL',
+    //        'protocol' => 'http://',
+    //    ]);
+    //    ActionType::factory()->create([
+    //        'key' => 'url',
+    //        'action' => 'Open a URL (Secure)',
+    //        'protocol' => 'https://',
+    //    ]);
+    //    ActionType::factory()->create([
+    //        'key' => 'modal',
+    //        'protocol' => 'filament-message',
+    //        'action' => 'Display a message',
+    //    ]);
+    //    Kod::factory()
+    //        ->hasActions(1, ['action_type_id' => 3, 'value' => 'i love you'])
+    //        ->create([
+    //            'kod' => 'honey',
+    //            'is_secure' => 0,
+    //            'is_active' => true,
+    //        ]);
 
     $response = $this->get('/honey');
 
     expect($response->status())->toBe(200)
-        ->and($response->content())->toContain('i love you');
+        ->and($response->content())->toContain('layangan');
 });

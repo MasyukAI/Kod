@@ -147,7 +147,7 @@ class KodSeeder extends Seeder
                 'desc' => 'This is a message for honey',
                 'passcode' => Hash::make('111222'),
                 'is_active' => true,
-                'is_secure' => 'passcode',
+                'is_secure' => '0',
             ]);
 
         Kod::factory()
@@ -170,7 +170,7 @@ class KodSeeder extends Seeder
                 'passcode' => Hash::make('111222'),
                 'password' => Hash::make('111222'),
                 'is_active' => true,
-                'is_secure' => 'password',
+                'is_secure' => '0',
             ]);
 
         Kod::factory()
