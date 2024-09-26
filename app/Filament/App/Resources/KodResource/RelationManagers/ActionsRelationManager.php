@@ -35,7 +35,6 @@ class ActionsRelationManager extends RelationManager
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
-        //        if ($ownerRecord->preset_id) {
         return class_basename($pageClass) === 'Actions';
     }
 
