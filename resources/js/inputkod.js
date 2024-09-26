@@ -299,4 +299,57 @@ export default () => ({
 
         return deleteKeys.includes(event.key) || codes.includes(event.keyCode) || codes.includes(event.which);
     },
+
+    handlePasteKod(event) {
+        // Prevent the default paste behavior
+        event.preventDefault();
+
+        // Get the pasted text from clipboard
+        let pastedText = (event.clipboardData || window.clipboardData).getData('text');
+
+        // Remove all unallowed characters
+        pastedText = this.removeDisallowedCharacters(pastedText);
+
+        const atSymbolPosition = pastedText.indexOf('@');
+
+        if (atSymbolPosition !== -1) {
+            if (!pastedText.startsWith('@')) {
+                this.$nextTick(() => {
+                    this.revertToPreviousState(this.getCaretPosition(this.$refs.inputKod));
+                });
+            }
+        }
+
+        // Validate if the pasted text complies with the format
+        if (this.validateBySlashCount((pastedText.match(/\//g) || []).length, pastedText)) {
+            // If valid, update the content
+            this.updateContent(pastedText);
+        } else {
+            // If invalid, revert to previous state
+            this.revertToPreviousState(this.getCaretPosition(this.$refs.inputKod));
+        }
+    },
+
+    // Helper function to remove disallowed characters
+    removeDisallowedCharacters(text) {
+        const allowedCharacters = /[a-zA-Z0-9~\-._\/@]/g;
+        return text.match(allowedCharacters)?.join('') || '';
+    },
+
+    // Helper function to update content
+    updateContent(text) {
+        // Insert the validated and formatted text into the contentEditable element
+        this.$refs.inputKod.textContent = text;
+
+        // Adjust font size and line height after updating content
+        this.adjustFontSizeAndLineHeight(this.$refs.inputKod);
+
+        // Set the caret position to the end
+        this.setCaretPosition(this.$refs.inputKod, text.length);
+
+        this.$refs.inputKod.classList.remove('empty');
+
+        // Update the wire model with the new content
+        this.$wire.set('inputKod', text);
+    },
 });

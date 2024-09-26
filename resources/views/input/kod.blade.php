@@ -22,6 +22,7 @@
             id="inputKod"
             @keydown="handleKeydownKod($event)"
             @input="handleInputKod($event)"
+            @paste="handlePasteKod($event)"
             placeholder="enter kod"
             role="textbox"
             contenteditable="true"
