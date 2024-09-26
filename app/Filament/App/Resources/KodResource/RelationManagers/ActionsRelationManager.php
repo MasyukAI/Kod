@@ -268,7 +268,7 @@ class ActionsRelationManager extends RelationManager
                         return $data;
                     })
                     ->after(function (Model $record, Livewire $livewire) {
-                        if (empty($this->getOwnerRecord()->action())) {
+                        if (empty($this->getOwnerRecord()->action)) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
                         }
                         $livewire->dispatch('refreshKod');
@@ -294,7 +294,7 @@ class ActionsRelationManager extends RelationManager
                     })
                     ->after(function ($record, Livewire $livewire) {
                         if (! $record->is_active) {
-                            if (empty($this->getOwnerRecord()->action())) {
+                            if (empty($this->getOwnerRecord()->action)) {
                                 $this->getOwnerRecord()->update(['is_active' => false]);
                                 $livewire->dispatch('refreshKod');
                             }
@@ -303,7 +303,7 @@ class ActionsRelationManager extends RelationManager
                 Tables\Actions\DeleteAction::make()
                     ->hidden(fn ($record) => (bool) $record->is_active)
                     ->after(function ($record, Livewire $livewire) {
-                        if (empty($this->getOwnerRecord()->action())) {
+                        if (empty($this->getOwnerRecord()->action)) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
                             $livewire->dispatch('refreshKod');
                         }
@@ -335,7 +335,7 @@ class ActionsRelationManager extends RelationManager
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
                     ->after(function (Model $record, Livewire $livewire) {
-                        if (empty($this->getOwnerRecord()->action())) {
+                        if (empty($this->getOwnerRecord()->action)) {
                             $this->getOwnerRecord()->update(['is_active' => false]);
                         }
                         $livewire->dispatch('refreshKod');

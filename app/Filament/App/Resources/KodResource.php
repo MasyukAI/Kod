@@ -218,6 +218,46 @@ class KodResource extends Resource
                 Action::make('security')
                     ->label('')
                     ->iconSize(IconSize::Small)
+                    ->form([
+                        Radio::make('is_secure')
+                            ->columnSpan(2)
+                            ->label('Type')
+                            ->inline()
+                            ->options([
+                                0 => 'None',
+                                'passcode' => 'Passcode',
+                                'password' => 'Password',
+                            ])
+                            ->default(0)
+                            ->live(),
+                        TextInput::make('passcode')
+                            ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
+                            ->columnSpan(2)
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->password()
+                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                            ->revealable()
+                            ->rules('numeric|digits:6')
+                            ->mask('999999')
+                            ->hint('Enter a 6-digit number')
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                        TextInput::make('password')
+                            ->extraFieldWrapperAttributes(['class' => 'password-field'])
+                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
+                            ->columnSpan(2)
+                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->password()
+                            ->revealable()
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                    ])
+                    ->action(function()
+                    {
+
+                    })
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
@@ -285,91 +325,6 @@ class KodResource extends Resource
     public static function fullKod($record): string
     {
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
-    }
-
-    public static function overview(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                TextEntry::make('kod')
-                    ->formatStateUsing(fn ($state) => '< '.$state.' >'),
-                TextEntry::make('actions'),
-                TextEntry::make('updated_at'),
-                TextEntry::make('created_at'),
-            ]);
-    }
-
-    public static function qr(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                Livewire::make(QrKodComponent::class),
-            ])->columns(1);
-    }
-
-    public static function share(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                Livewire::make(QrKodComponent::class),
-            ])->columns(1);
-    }
-
-    public static function insights(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
-                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
-            ]);
-    }
-
-    public static function getRecordTitle(?Model $record): string|null|Htmlable
-    {
-        return $record->kod;
-    }
-
-    public static function getRecordSubNavigation(Page $page): array
-    {
-        return $page->generateNavigationItems([
-            Actions::class,
-            Subs::class,
-            Hub::class,
-            Edit::class,
-            Qr::class,
-            Share::class,
-            Insights::class,
-            Analytics::class,
-            Overview::class,
-
-        ]);
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => ListKods::route('/'),
-            'overview' => Overview::route('/{record}/overview'),
-            'actions' => Actions::route('/{record}/actions'),
-            'analytics' => Analytics::route('/{record}/analytics'),
-            'insights' => Insights::route('/{record}/insights'),
-            'hub' => Hub::route('/{record}/hub'),
-            'edit' => Edit::route('/{record}/edit'),
-            'subs' => Subs::route('/{record}/subs'),
-            'qr' => Qr::route('/{record}/qr'),
-            'share' => Share::route('/{record}/share'),
-        ];
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            ActionsRelationManager::class,
-        ];
     }
 
     public static function form(Form $form): Form
@@ -576,5 +531,90 @@ class KodResource extends Resource
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
             ]);
+    }
+
+    public static function overview(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                TextEntry::make('kod')
+                    ->formatStateUsing(fn ($state) => '< '.$state.' >'),
+                TextEntry::make('actions'),
+                TextEntry::make('updated_at'),
+                TextEntry::make('created_at'),
+            ]);
+    }
+
+    public static function qr(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                Livewire::make(QrKodComponent::class),
+            ])->columns(1);
+    }
+
+    public static function share(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                Livewire::make(QrKodComponent::class),
+            ])->columns(1);
+    }
+
+    public static function insights(Infolist $infolist): Infolist
+    {
+        return $infolist
+            ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
+                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+            ]);
+    }
+
+    public static function getRecordTitle(?Model $record): string|null|Htmlable
+    {
+        return $record->kod;
+    }
+
+    public static function getRecordSubNavigation(Page $page): array
+    {
+        return $page->generateNavigationItems([
+            Actions::class,
+            Subs::class,
+            Hub::class,
+            Edit::class,
+            Qr::class,
+            Share::class,
+            Insights::class,
+            Analytics::class,
+            Overview::class,
+
+        ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListKods::route('/'),
+            'overview' => Overview::route('/{record}/overview'),
+            'actions' => Actions::route('/{record}/actions'),
+            'analytics' => Analytics::route('/{record}/analytics'),
+            'insights' => Insights::route('/{record}/insights'),
+            'hub' => Hub::route('/{record}/hub'),
+            'edit' => Edit::route('/{record}/edit'),
+            'subs' => Subs::route('/{record}/subs'),
+            'qr' => Qr::route('/{record}/qr'),
+            'share' => Share::route('/{record}/share'),
+        ];
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            ActionsRelationManager::class,
+        ];
     }
 }
