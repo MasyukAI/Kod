@@ -163,7 +163,7 @@
     @apply max-w-md !important;
 }
 
-.fi-modal-window.subs-create {
+.fi-modal-window.subs-create, .fi-modal-window.action-security {
     @apply max-w-xl !important;
 }
 

@@ -179,9 +179,8 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->mountUsing(function (Form $form, $livewire) {
+                    ->mountUsing(function ($livewire) {
                         $livewire->kodAvailability = null;
-                        $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
@@ -198,7 +197,6 @@ class KodResource extends Resource
                     ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
                         'record' => $record->id,
                     ]))
-                    ->databaseTransaction()
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['user_id'] = auth()->id();
 
@@ -216,11 +214,27 @@ class KodResource extends Resource
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
             ->actions([
                 Action::make('security')
+                    ->fillForm(function ($record): array {
+                        return [
+                            'is_secure' => $record->is_secure,
+                            'passcode' => $record->passcode,
+                            'password' => $record->password,
+                        ];
+                    })
+                    ->action(function (array $data, $record): void {
+                        $record->is_secure = $data['is_secure'];
+                        $record->passcode = $data['passcode'] ?? $record->passcode;
+                        $record->password = $data['password'] ?? $record->password;
+                        $record->save();
+                    })
                     ->label('')
+                    ->extraModalWindowAttributes([
+                        'class' => 'action-security',
+                    ])
                     ->iconSize(IconSize::Small)
                     ->form([
                         Radio::make('is_secure')
-                            ->columnSpan(2)
+                            ->columnSpan(1)
                             ->label('Type')
                             ->inline()
                             ->options([
@@ -232,7 +246,7 @@ class KodResource extends Resource
                             ->live(),
                         TextInput::make('passcode')
                             ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
-                            ->columnSpan(2)
+                            ->columnSpan(1)
                             ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
                             ->password()
                             ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
@@ -246,7 +260,7 @@ class KodResource extends Resource
                         TextInput::make('password')
                             ->extraFieldWrapperAttributes(['class' => 'password-field'])
                             ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
-                            ->columnSpan(2)
+                            ->columnSpan(1)
                             ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
                             ->password()
                             ->revealable()
@@ -254,7 +268,6 @@ class KodResource extends Resource
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ])
-                    ->action(function () {})
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')

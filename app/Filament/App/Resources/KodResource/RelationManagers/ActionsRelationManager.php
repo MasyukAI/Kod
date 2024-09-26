@@ -235,11 +235,6 @@ class ActionsRelationManager extends RelationManager
             ->contentGrid([
                 'sm' => 1,
             ])
-            ->filters([
-                //                Tables\Filters\SelectFilter::make('type')
-                //                    ->options(KodType::class),
-                //                Tables\Filters\TrashedFilter::make(),
-            ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
                     ->hidden(fn () => $this->getOwnerRecord()->preset_id)
