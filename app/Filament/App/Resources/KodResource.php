@@ -254,10 +254,7 @@ class KodResource extends Resource
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ])
-                    ->action(function()
-                    {
-
-                    })
+                    ->action(function () {})
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
