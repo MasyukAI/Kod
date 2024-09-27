@@ -327,8 +327,7 @@ class KodResource extends Resource
     {
         return $infolist
             ->schema([
-                Livewire::make(ActionSetupKod::class)
-                    ->columnSpanFull(),
+                Livewire::make(ActionSetupKod::class),
             ]);
     }
 
