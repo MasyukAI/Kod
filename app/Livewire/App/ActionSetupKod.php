@@ -77,13 +77,13 @@ class ActionSetupKod extends Component implements HasForms
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
                             ->warning()
-                            ->columnStart(1)
+                            ->columnSpanFull()
                             ->visible(fn () => $this->record->action ? false : true)
                             ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
-                            ->columnStart(1)
+                            ->columnSpanFull()
                             ->visible(function () {
                                 if ($this->record->action) {
                                     if ($this->record->is_active) {
