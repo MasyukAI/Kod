@@ -100,17 +100,17 @@ it('will display the kod is not active if it is with passcode & type url', funct
 });
 
 it('will show message if code is valid & active & no passcode & type message', function () {
-    //    ActionType::factory()->create([
+    //    ActionTypeInterface::factory()->create([
     //        'key' => 'url',
     //        'action' => 'Open a URL',
     //        'protocol' => 'http://',
     //    ]);
-    //    ActionType::factory()->create([
+    //    ActionTypeInterface::factory()->create([
     //        'key' => 'url',
     //        'action' => 'Open a URL (Secure)',
     //        'protocol' => 'https://',
     //    ]);
-    //    ActionType::factory()->create([
+    //    ActionTypeInterface::factory()->create([
     //        'key' => 'modal',
     //        'protocol' => 'filament-message',
     //        'action' => 'Display a message',
