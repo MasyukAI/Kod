@@ -267,6 +267,11 @@ class ActionsRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\EditAction::make()
                     ->modalHeading(fn ($record) => 'Edit '.($record->name ?? 'Action'))
+                    ->mountUsing(function (Form $form, $record) {
+                        $record->value_message = $record->value;
+                        $record->value_url = $record->value;
+                        $form->fill($record->toArray());
+                    })
                     ->mutateFormDataUsing(function ($data, $record) {
                         if ($record['action_type_id'] == 3) {
                             $data['value'] = $data['value_message'];
