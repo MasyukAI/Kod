@@ -2,7 +2,7 @@ export default () => ({
     init() {
         this.$nextTick(() => {
             if (this.$wire.inputKod !== '') {
-                this.$wire.submit = true;
+                this.$wire.set('submit', true);
                 this.$refs.inputKod.classList.remove('empty');
                 if (this.$wire.inputKod === 'Invalid Hub') this.$refs.inputKod.textContent = 'Invalid Hub';
                 else this.$refs.inputKod.textContent = 'Invalid Kod';

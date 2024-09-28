@@ -117,8 +117,12 @@ Alpine.data('kod', () => ({
             current.readOnly = true;
         } else {
             current.readOnly = true;
-            Livewire.getByName('kod')[0].handlePasscode(this.passcode);
+            this.$wire.call('handlePasscode', this.passcode);
         }
+    },
+
+    handlePassword() {
+        this.$wire.call('handlePassword', this.inputPassword);
     },
 
     handleEvent(event) {
