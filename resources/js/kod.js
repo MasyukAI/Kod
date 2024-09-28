@@ -10,24 +10,22 @@ Alpine.data('kod', () => ({
         });
 
         document.addEventListener('clear', () => {
-            const inputKod = document.getElementById('inputKod');
-
-            if (inputKod.classList.contains('empty')) {
-                inputKod.focus();
+            if (this.inputKod.classList.contains('empty')) {
+                this.inputKod.focus();
                 return;
             }
 
             this.$wire.set('inputKod', '');
 
-            inputKod.textContent = '';
-            inputKod.classList.add('empty');
+            this.inputKod.textContent = '';
+            this.inputKod.classList.add('empty');
 
             if (this.$wire.inputType !== 'kod') {
                 this.$wire.set('inputType', 'kod');
             }
 
             this.$nextTick(() => {
-                inputKod.focus();
+                this.inputKod.focus();
             });
         });
 
@@ -66,9 +64,8 @@ Alpine.data('kod', () => ({
         });
 
         Livewire.on('resetAll', () => {
-            const inputElement = document.getElementById('inputKod');
-            inputElement.classList.add('empty');
-            inputElement.innerText = '';
+            this.inputKod.classList.add('empty');
+            this.inputKod.textContent = '';
             this.$wire.set('inputKod', '');
             setTimeout(() => {
                 this.$wire.set('inputType', 'kod');
@@ -76,7 +73,7 @@ Alpine.data('kod', () => ({
         });
     },
 
-    inputkod: document.getElementById('inputKod'),
+    inputKod: document.getElementById('inputKod'),
 
     notFocus: false,
 

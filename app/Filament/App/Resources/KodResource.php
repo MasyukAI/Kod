@@ -54,6 +54,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -168,6 +169,9 @@ class KodResource extends Resource
                                     ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
+                                    ->afterStateUpdated(function ($record): void {
+                                        self::forgetCache($record);
+                                    })
                                     ->disabled(fn ($record) => $record->action_active == 0),
                             ]),
                     ]),
@@ -268,6 +272,9 @@ class KodResource extends Resource
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ])
+                    ->after(function ($record): void {
+                        self::forgetCache($record);
+                    })
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
@@ -334,6 +341,11 @@ class KodResource extends Resource
     public static function fullKod($record): string
     {
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
+    }
+
+    public static function forgetCache($record): void
+    {
+        Cache::forget('kod_query_'.$record->country.'$'.$record->kod.'$');
     }
 
     public static function form(Form $form): Form

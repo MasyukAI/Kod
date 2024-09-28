@@ -36,6 +36,9 @@ class Hub extends Component
         }
 
         if (! empty($this->inputKod)) {
+
+            $this->validate();
+
             if (str_contains($this->inputKod, '/')) {
                 $parts = explode('/', $this->inputKod);
 
@@ -52,7 +55,6 @@ class Hub extends Component
                 $this->theKod = $this->inputKod;
             }
 
-            $this->validate();
             $this->query();
         }
 

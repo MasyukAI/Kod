@@ -69,16 +69,25 @@ class Kod extends Component
             } else {
                 $this->theKod = $kodWithoutAt;
             }
-        }
 
-        $this->query();
+            $this->query();
+        }
     }
 
     protected function query(): void
     {
-        $cacheKey = 'kod_query_'.$this->country.$this->theKod.$this->theSub;
-        $this->kod = Cache::remember($cacheKey, now()->addSeconds(10), function () {
-            return \App\Models\Kod::withoutGlobalScope('user')
+        $cacheKey = 'kod_query_'.$this->country.'$'.$this->theKod.'$'.$this->theSub;
+
+        if ($this->inputKod === 'flush') {
+            Cache::flush();
+        }
+        // Check if the cache already exists
+        $this->kod = Cache::get($cacheKey);
+
+        if (is_null($this->kod)) {
+
+            // Perform the query
+            $result = \App\Models\Kod::withoutGlobalScope('user')
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
                         ->where('actions.is_active', true)
@@ -87,9 +96,7 @@ class Kod extends Component
                 ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select(
                     [
-                        'kods.is_secure',
-                        'kods.passcode',
-                        'kods.password',
+                        'kods.*',
                         'actions.value',
                         'action_types.key',
                         'action_types.protocol',
@@ -107,7 +114,15 @@ class Kod extends Component
                 ->where('country', $this->country)
                 ->where('kods.is_active', true)
                 ->first();
-        });
+
+            // Cache the result only if it's not null
+            if (! is_null($result)) {
+                $this->kod = $result;
+
+                // Cache for 10 seconds
+                Cache::put($cacheKey, $this->kod, now()->addMinutes(60));
+            }
+        }
     }
 
     public function setHint(): void

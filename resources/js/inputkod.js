@@ -4,8 +4,8 @@ export default () => ({
             if (this.$wire.inputKod !== '') {
                 this.$wire.set('submit', true);
                 this.$refs.inputKod.classList.remove('empty');
-                if (this.$wire.inputKod === 'Invalid Hub') this.$refs.inputKod.textContent = 'Invalid Hub';
-                else this.$refs.inputKod.textContent = 'Invalid Kod';
+                if (this.$wire.inputKod === 'Invalid Hub') this.$refs.inputKod.innerText = 'Invalid Hub';
+                else this.$refs.inputKod.innerText = 'Invalid Kod';
                 this.$refs.inputKod.focus();
 
                 const range = document.createRange();
@@ -121,7 +121,7 @@ export default () => ({
             this.adjustFontSizeAndLineHeight(this.$refs.inputKod);
         }
 
-        this.$wire.set('inputKod', this.$refs.inputKod.innerText);
+        this.$wire.set('inputKod', this.$refs.inputKod.textContent);
     },
 
     // Helper Functions
@@ -280,6 +280,7 @@ export default () => ({
                 if (this.prevText.length === 1) {
                     this.$refs.inputKod.classList.add('empty');
                     this.$refs.inputKod.textContent = '';
+                    this.$wire.set('inputKod', '');
                 }
                 return;
             }
@@ -339,7 +340,7 @@ export default () => ({
     // Helper function to update content
     updateContent(text) {
         // Insert the validated and formatted text into the contentEditable element
-        this.$refs.inputKod.textContent = text;
+        this.$refs.inputKod.innerText = text;
 
         // Adjust font size and line height after updating content
         this.adjustFontSizeAndLineHeight(this.$refs.inputKod);

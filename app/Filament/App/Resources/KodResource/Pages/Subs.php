@@ -187,6 +187,9 @@ class Subs extends ManageRelatedRecords
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')
+                                    ->afterStateUpdated(function ($record): void {
+                                        $this->forgetCache($record->kod);
+                                    })
                                     ->disabled(fn ($record) => $record->action_active == 0),
                             ]),
                     ]),
@@ -274,6 +277,9 @@ class Subs extends ManageRelatedRecords
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ])
+                    ->after(function ($record): void {
+                        $this->forgetCache($record->kod);
+                    })
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
@@ -486,6 +492,11 @@ class Subs extends ManageRelatedRecords
             ->paginated([6, 14, 30])
             ->defaultPaginationPageOption(6)
             ->extremePaginationLinks();
+    }
+
+    public function forgetCache($sub): void
+    {
+        Cache::forget('kod_query_'.$this->getRecord()->country.'$'.$this->getRecord()->kod.'$'.$sub);
     }
 
     public function form(Form $form): Form
