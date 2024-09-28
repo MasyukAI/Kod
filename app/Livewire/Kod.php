@@ -120,7 +120,7 @@ class Kod extends Component
                 $this->kod = $result;
 
                 // Cache for 10 seconds
-                Cache::put($cacheKey, $this->kod, now()->addMinutes(60));
+                Cache::put($cacheKey, $this->kod, now()->addDays(7));
             }
         }
     }
