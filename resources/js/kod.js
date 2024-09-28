@@ -1,7 +1,7 @@
 import './bootstrap';
 import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
-import inputKod from './inputkod';
+import inputKod from './inputKod.js';
 
 Alpine.data('kod', () => ({
     init() {
@@ -94,9 +94,9 @@ Alpine.data('kod', () => ({
     currentId: 'pin1',
 
     closeModal() {
-        this.inputkod.focus();
-        this.inputkod.innerText = '';
-        this.inputkod.classList.add('empty');
+        this.inputKod.focus();
+        this.inputKod.textContent = '';
+        this.inputKod.classList.add('empty');
         this.$wire.resetAll();
     },
 

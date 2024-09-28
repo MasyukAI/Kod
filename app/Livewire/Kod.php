@@ -96,7 +96,9 @@ class Kod extends Component
                 ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select(
                     [
-                        'kods.*',
+                        'kods.is_secure',
+                        'kods.passcode',
+                        'kods.password',
                         'actions.value',
                         'action_types.key',
                         'action_types.protocol',
@@ -205,8 +207,6 @@ class Kod extends Component
                 return '';
             }
         }
-
-        //        dd($this->kod);
 
         return $this->kod?->value;
     }
