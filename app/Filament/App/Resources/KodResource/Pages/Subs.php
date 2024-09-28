@@ -495,7 +495,6 @@ class Subs extends ManageRelatedRecords
             ->extraAttributes([
                 'x-data' => '{
                         kodPreview: $wire.primary + "/",
-                        hubPreview: "@" + ($wire.primary + "/"),
                         sanitizeKod($event) {
                             $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                             let previousCheckAvailability = $wire.checkAvailability;
@@ -508,8 +507,7 @@ class Subs extends ManageRelatedRecords
                     }',
                 'x-init' => '$wire.data[\'kod\'] = "";',
                 'x-effect' => '
-                        kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? ""),
-                        hubPreview = "@" + kodPreview;
+                        kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? "");
                     ',
             ])
             ->schema([
@@ -556,7 +554,7 @@ class Subs extends ManageRelatedRecords
                     ->prefix(fn () => $this->getRecord()->fullKodWithSpaces.' /', isInline: true)
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
-                    ->label('Kod')
+                    ->label('Sub')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(
@@ -567,19 +565,6 @@ class Subs extends ManageRelatedRecords
                                         <x-gmdi-chevron-right-r class="w-6 h-6" />
                                     </span><br />
                                     <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
-                    )),
-                Placeholder::make('localHub')
-                    ->label('Hub')
-                    ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (): HtmlString => new HtmlString(
-                        Blade::render('
-                                    <span class="kod-value-style inline-flex items-center text-lg">
-                                        <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                        <span class="align-middle"></span><span x-text="hubPreview"></span>
-                                        <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                    </span><br />
-                                    <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
                     )),
                 TextInput::make('name')
                     ->autocapitalize('words')
