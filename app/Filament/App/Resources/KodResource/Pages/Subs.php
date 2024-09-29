@@ -104,6 +104,7 @@ class Subs extends ManageRelatedRecords
                 $query->leftjoin('actions', function (JoinClause $join) {
                     $join->on('actions.kod_id', '=', 'kods.id')
                         ->where('actions.is_active', true)
+                        ->whereNull('actions.deleted_at')
                         ->leftJoin('action_types', function (JoinClause $join) {
                             $join->on('actions.action_type_id', '=', 'action_types.id');
                         });
@@ -496,7 +497,8 @@ class Subs extends ManageRelatedRecords
 
     public function forgetCache($sub): void
     {
-        Cache::forget('kod_query_'.$this->getRecord()->country.'$'.$this->getRecord()->kod.'$'.$sub);
+        $key = 'q_'.$this->getRecord()->country.'$'.$this->getRecord()->kod.'$'.$sub;
+        Cache::forget($key);
     }
 
     public function form(Form $form): Form

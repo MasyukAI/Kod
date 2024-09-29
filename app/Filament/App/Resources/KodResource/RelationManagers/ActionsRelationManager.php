@@ -322,6 +322,9 @@ class ActionsRelationManager extends RelationManager
 
     public function forgetCache(): void
     {
-        Cache::forget('kod_query_'.$this->getOwnerRecord()->country.'$'.$this->getOwnerRecord()->kod.'$'.$this->getOwnerRecord()->sub);
+        $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
+        $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
+        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.$sub;
+        Cache::forget($key);
     }
 }

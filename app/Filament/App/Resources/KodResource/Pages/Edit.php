@@ -31,6 +31,7 @@ class Edit extends EditRecord
     {
         $kod = $this->getRecord()->sub ? $this->getRecord()->primary->kod : $this->getRecord()->kod;
         $sub = $this->getRecord()->sub ? $this->getRecord()->kod : null;
-        Cache::forget('kod_query_'.$this->getRecord()->country.'$'.$kod.'$'.$sub);
+        $key = 'q_'.$this->getRecord()->country.'$'.$kod.'$'.$sub;
+        Cache::forget($key);
     }
 }

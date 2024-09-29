@@ -13,7 +13,7 @@ class TestKodGenerator
         do {
             $kod = $this->kodGenerator();
             // Check if the code exists in the database
-        } while (Kod::where('kod', $kod)->where('parent_id')->exists());
+        } while (Kod::where('kod', $kod)->whereNull('parent_id')->exists());
 
         return $kod;
     }

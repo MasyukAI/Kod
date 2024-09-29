@@ -47,9 +47,9 @@ class Kod extends Component
 
     public function handleInputKod(): void
     {
-        $this->validate();
-
         if (! empty($this->inputKod)) {
+            $this->validate();
+
             $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
 
             if (str_contains($kodWithoutAt, '/')) {
@@ -76,17 +76,16 @@ class Kod extends Component
 
     protected function query(): void
     {
-        $cacheKey = 'kod_query_'.$this->country.'$'.$this->theKod.'$'.$this->theSub;
+        $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.$this->theSub;
 
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
-        // Check if the cache already exists
+
         $this->kod = Cache::get($cacheKey);
 
         if (is_null($this->kod)) {
 
-            // Perform the query
             $result = \App\Models\Kod::withoutGlobalScope('user')
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
@@ -120,10 +119,12 @@ class Kod extends Component
             // Cache the result only if it's not null
             if (! is_null($result)) {
                 $this->kod = $result;
-
-                // Cache for 10 seconds
                 Cache::put($cacheKey, $this->kod, now()->addDays(7));
+            } else {
+                Cache::put($cacheKey, 'NULL', now()->addDays(7));
             }
+        } elseif ($this->kod === 'NULL') {
+            $this->kod = null;
         }
     }
 

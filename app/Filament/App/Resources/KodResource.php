@@ -85,10 +85,11 @@ class KodResource extends Resource
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
-                $query->where('parent_id')
+                $query->whereNull('parent_id')
                     ->leftJoin('actions', function (JoinClause $join) {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true)
+                            ->whereNull('actions.deleted_at')
                             ->leftJoin('action_types', function (JoinClause $join) {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
@@ -345,7 +346,8 @@ class KodResource extends Resource
 
     public static function forgetCache($record): void
     {
-        Cache::forget('kod_query_'.$record->country.'$'.$record->kod.'$');
+        $key = 'q_'.$record->country.'$'.$record->kod.'$';
+        Cache::forget($key);
     }
 
     public static function form(Form $form): Form
@@ -401,7 +403,7 @@ class KodResource extends Resource
                             $country = $get('country') ? auth()->user()->country_code : null;
                             if (Kod::withoutGlobalScopes(['user'])
                                 ->where('kod', $kod)
-                                ->where('parent_id', null)
+                                ->whereNull('parent_id')
                                 ->where('country', $country)
                                 ->exists()) {
                                 $livewire->kodAvailability = false;
