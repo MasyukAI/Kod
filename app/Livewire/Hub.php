@@ -101,6 +101,7 @@ class Hub extends Component
                 ->whereNull('kods.parent_id')
                 ->where('kods.country', $this->country)
                 ->where('kods.is_active', true)
+                ->orderBy('hubs.sort')
                 ->get();
 
             if (! $result->isEmpty()) {
