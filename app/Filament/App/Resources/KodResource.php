@@ -364,8 +364,6 @@ class KodResource extends Resource
                     country: "country",
                     sanitizeKod($event)
                     {
-                        console.log(window.filamentData.user.country_code)
-                        console.log($wire.data[\'country\'])
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                         let previousCheckAvailability = $wire.checkAvailability;
                         $wire.checkAvailability = $wire.data[\'kod\'].length < 5 ? false : true;
@@ -450,7 +448,7 @@ class KodResource extends Resource
                         if ($country) {
                             return 'Country Prefix ('.$country.')';
                         } else {
-                            return 'Country Prefix (Complete your profile to enable)';
+                            return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');
                         }
                     })
                     ->afterStateUpdated(function (Get $get, $livewire) {

@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Filament\App\Pages\Auth;
+
+use App\Models\Country;
+use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Form;
+use Filament\Forms\Set;
+use Filament\Pages\Auth\EditProfile as BaseEditProfile;
+
+class EditProfile extends BaseEditProfile
+{
+    public function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                $this->getNameFormComponent(),
+                $this->getEmailFormComponent(),
+                $this->getPasswordFormComponent(),
+                $this->getPasswordConfirmationFormComponent(),
+                Select::make('country')
+                    ->disabled(fn ($record): bool => $record->country !== null)
+                    ->helperText(function ($record) {
+                        if ($record->country === null) {
+                            return 'Please ensure your country selection is correct, as it can only be updated once.';
+                        }
+                    })
+                    ->options(Country::all()->pluck('name', 'name'))
+                    ->live()
+                    ->afterStateUpdated(function (Set $set, $state) {
+                        $country = Country::where('name', $state)->pluck('iso2')->first();
+                        $set('country_code', strtolower($country));
+                    }),
+                Hidden::make('country_code'),
+            ]);
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return '/';
+    }
+}

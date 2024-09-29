@@ -2,8 +2,8 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Admin\Pages\Auth\Login;
-use App\Filament\App\Pages\EditProfile;
+use App\Filament\App\Pages\Auth\EditProfile;
+use App\Filament\App\Pages\Auth\Login;
 use App\Http\Middleware\JsFilamentData;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
