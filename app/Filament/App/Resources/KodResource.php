@@ -184,6 +184,8 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
+                    ->disabled(fn (): bool => ! auth()->user()->canCreateKod())
+                    ->hidden(fn (): bool => ! auth()->user()->canCreateKod())
                     ->mountUsing(function ($livewire) {
                         $livewire->kodAvailability = null;
                     })

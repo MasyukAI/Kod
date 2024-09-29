@@ -52,6 +52,15 @@ class User extends Authenticatable implements FilamentUser
         return true;
     }
 
+    public function canCreateKod(): bool
+    {
+        if ($this->hasRole('super')) {
+            return true;
+        }
+
+        return $this->kod()->count() < 4;
+    }
+
     public function qrCodes(): HasMany
     {
         return $this->hasMany(Qr::class);
