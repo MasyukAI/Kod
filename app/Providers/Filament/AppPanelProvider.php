@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Admin\Pages\Auth\Login;
+use App\Filament\App\Pages\EditProfile;
 use App\Http\Middleware\JsFilamentData;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
@@ -32,7 +33,7 @@ class AppPanelProvider extends PanelProvider
             ->id('app')
             ->domain(config('filament.app_domain'))
             ->registration()
-            ->profile()
+            ->profile(EditProfile::class)
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
             ->darkModeBrandLogo(asset('storage/images/logo.png'))
