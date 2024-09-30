@@ -54,10 +54,7 @@ class User extends Authenticatable implements FilamentUser
         }
 
         if ($panel->getId() === 'app') {
-            return $this->hasAnyRole([
-                'koder',
-                'admin',
-            ]);
+            return $this->hasRole('koder');
         }
 
         if ($panel->getId() === 'admin') {
