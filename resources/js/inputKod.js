@@ -1,23 +1,27 @@
 export default () => ({
     init() {
         this.$nextTick(() => {
-            if (this.$wire.inputKod !== '') {
+            const { inputKod, hint } = this.$wire;
+            const inputElement = this.$refs.inputKod;
+
+            if (hint === 'Display Message') {
+                inputElement.textContent = inputKod;
+                inputElement.classList.remove('empty');
+            } else if (inputKod !== '') {
                 this.$wire.set('submit', true);
-                this.$refs.inputKod.classList.remove('empty');
-                if (this.$wire.inputKod === 'Invalid Hub') this.$refs.inputKod.innerText = 'Invalid Hub';
-                else this.$refs.inputKod.innerText = 'Invalid Kod';
-                this.$refs.inputKod.focus();
-
-                const range = document.createRange();
-                const selection = window.getSelection();
-
-                range.selectNodeContents(this.$refs.inputKod);
-                range.collapse(false); // Collapse the range to the end
-
-                selection.removeAllRanges();
-                selection.addRange(range);
+                inputElement.textContent = inputKod === 'Invalid Hub' ? 'Invalid Hub' : 'Invalid Kod';
+                inputElement.classList.remove('empty');
             }
-            this.$refs.inputKod.focus();
+
+            const range = document.createRange();
+            const selection = window.getSelection();
+
+            range.selectNodeContents(inputElement);
+            range.collapse(false); // Move cursor to the end
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            inputElement.focus();
         });
     },
 
