@@ -19,6 +19,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
@@ -140,6 +143,7 @@ class ActionsRelationManager extends RelationManager
                                                 $this->getOwnerRecord()->action->update(['is_active' => false]);
                                             }
                                         }
+                                        $this->forgetCache();
                                     })
                                     ->afterStateUpdated(function (Model $record, Livewire $livewire) {
                                         if (empty($this->getOwnerRecord()->action)) {
@@ -187,10 +191,10 @@ class ActionsRelationManager extends RelationManager
                         return $data;
                     })
                     ->after(function (Model $record, Livewire $livewire) {
-                        if (empty($this->getOwnerRecord()->action)) {
-                            $this->getOwnerRecord()->update(['is_active' => false]);
+                        if ($record->is_active) {
+                            $livewire->dispatch('refreshKod');
+                            $this->forgetCache();
                         }
-                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->actions([
@@ -202,6 +206,11 @@ class ActionsRelationManager extends RelationManager
                         $form->fill($data);
                     })
                     ->modalHeading(fn ($record) => 'Edit '.($record->name ?? 'Action'))
+                    ->mountUsing(function (Form $form, $record) {
+                        $record->value_message = $record->value;
+                        $record->value_url = $record->value;
+                        $form->fill($record->toArray());
+                    })
                     ->mutateFormDataUsing(function ($data, $record) {
                         //                        if ($record['action_type_id'] == 3) {
                         //                            $data['value'] = $data['value_message'];
@@ -225,23 +234,13 @@ class ActionsRelationManager extends RelationManager
                                 $livewire->dispatch('refreshKod');
                             }
                         }
+                        $this->forgetCache();
                     }),
                 Tables\Actions\DeleteAction::make()
-                    ->hidden(fn ($record) => (bool) $record->is_active)
-                    ->after(function ($record, Livewire $livewire) {
-                        if (empty($this->getOwnerRecord()->action)) {
-                            $this->getOwnerRecord()->update(['is_active' => false]);
-                            $livewire->dispatch('refreshKod');
-                        }
-                    }),
-                //                Tables\Actions\ForceDeleteAction::make(),
-                //                Tables\Actions\RestoreAction::make(),
+                    ->hidden(fn ($record) => (bool) $record->is_active),
             ])
             ->bulkActions([
             ])
-//            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
-//                SoftDeletingScope::class,
-//            ]))
             ->emptyStateHeading('')
             ->emptyStateIcon('eos-keyboard-return')
             ->emptyStateDescription(function () {
@@ -254,18 +253,7 @@ class ActionsRelationManager extends RelationManager
             ->emptyStateActions([
                 Tables\Actions\CreateAction::make('create')
                     ->icon('heroicon-m-plus')
-                    ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
-                    ->extraModalWindowAttributes([
-                        'class' => 'kods-create',
-                    ])
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
-                    ->createAnother(false)
-                    ->after(function (Model $record, Livewire $livewire) {
-                        if (empty($this->getOwnerRecord()->action)) {
-                            $this->getOwnerRecord()->update(['is_active' => false]);
-                        }
-                        $livewire->dispatch('refreshKod');
-                    }),
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>'))),
             ])
             ->paginated(false);
     }
@@ -302,5 +290,13 @@ class ActionsRelationManager extends RelationManager
                     }
                 }),
         ];
+    }
+
+    public function forgetCache(): void
+    {
+        $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
+        $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
+        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.$sub;
+        Cache::forget($key);
     }
 }

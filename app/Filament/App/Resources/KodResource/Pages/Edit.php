@@ -7,6 +7,7 @@ use App\Filament\App\Traits\BackToMain;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 
 class Edit extends EditRecord
@@ -24,5 +25,13 @@ class Edit extends EditRecord
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Edit</span></span>'));
+    }
+
+    protected function afterSave(): void
+    {
+        $kod = $this->getRecord()->sub ? $this->getRecord()->primary->kod : $this->getRecord()->kod;
+        $sub = $this->getRecord()->sub ? $this->getRecord()->kod : null;
+        $key = 'q_'.$this->getRecord()->country.'$'.$kod.'$'.$sub;
+        Cache::forget($key);
     }
 }

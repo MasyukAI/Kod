@@ -16,11 +16,11 @@
                 alt="Kod"
             />
             <h1 class="mb-5 mt-3 text-center text-2xl font-extrabold">
-                <a href="{{ $kod->url }}" target="_blank">< {{ $kod->fullKod }} ></a>
+                <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">< {{ $inputKod }} ></a>
             </h1>
 
-            @foreach ($subs as $sub)
-                <x-hub-link :sub="$sub" />
+            @foreach ($hubs as $sub)
+                <x-hub-link :sub="$sub" :inputKod="$inputKod" />
             @endforeach
         </div>
     </div>

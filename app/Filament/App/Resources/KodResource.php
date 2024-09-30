@@ -54,6 +54,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -84,10 +85,11 @@ class KodResource extends Resource
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
-                $query->where('parent_id')
+                $query->whereNull('parent_id')
                     ->leftJoin('actions', function (JoinClause $join) {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true)
+                            ->whereNull('actions.deleted_at')
                             ->leftJoin('action_types', function (JoinClause $join) {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
@@ -168,6 +170,9 @@ class KodResource extends Resource
                                     ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
+                                    ->afterStateUpdated(function ($record): void {
+                                        self::forgetCache($record);
+                                    })
                                     ->disabled(fn ($record) => $record->action_active == 0),
                             ]),
                     ]),
@@ -179,6 +184,8 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
+                    ->disabled(fn (): bool => ! auth()->user()->canCreateKod())
+                    ->hidden(fn (): bool => ! auth()->user()->canCreateKod())
                     ->mountUsing(function ($livewire) {
                         $livewire->kodAvailability = null;
                     })
@@ -268,6 +275,9 @@ class KodResource extends Resource
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ])
+                    ->after(function ($record): void {
+                        self::forgetCache($record);
+                    })
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
@@ -336,6 +346,12 @@ class KodResource extends Resource
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
     }
 
+    public static function forgetCache($record): void
+    {
+        $key = 'q_'.$record->country.'$'.$record->kod.'$';
+        Cache::forget($key);
+    }
+
     public static function form(Form $form): Form
     {
         return $form
@@ -348,8 +364,6 @@ class KodResource extends Resource
                     country: "country",
                     sanitizeKod($event)
                     {
-                        console.log(window.filamentData.user.country_code)
-                        console.log($wire.data[\'country\'])
                         $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                         let previousCheckAvailability = $wire.checkAvailability;
                         $wire.checkAvailability = $wire.data[\'kod\'].length < 5 ? false : true;
@@ -389,7 +403,7 @@ class KodResource extends Resource
                             $country = $get('country') ? auth()->user()->country_code : null;
                             if (Kod::withoutGlobalScopes(['user'])
                                 ->where('kod', $kod)
-                                ->where('parent_id', null)
+                                ->whereNull('parent_id')
                                 ->where('country', $country)
                                 ->exists()) {
                                 $livewire->kodAvailability = false;
@@ -434,7 +448,7 @@ class KodResource extends Resource
                         if ($country) {
                             return 'Country Prefix ('.$country.')';
                         } else {
-                            return 'Country Prefix (Complete your profile to enable)';
+                            return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');
                         }
                     })
                     ->afterStateUpdated(function (Get $get, $livewire) {

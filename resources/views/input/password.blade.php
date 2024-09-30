@@ -11,7 +11,7 @@
             "
         ></div>
     </template>
-    <form wire:submit="handlePassword">
+    <form @submit.prevent="handlePassword">
         <label for="inputPassword">
             <input
                 @class([
@@ -39,7 +39,6 @@
                 :class="{ 'not-focus': notFocus, 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
                 :disabled="displayClasses === 'inline-block'"
                 type="password"
-                wire:model.live="inputPassword"
                 x-model="inputPassword"
                 x-ref="inputPassword"
                 id="inputPassword"

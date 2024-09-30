@@ -104,6 +104,7 @@ class Subs extends ManageRelatedRecords
                 $query->leftjoin('actions', function (JoinClause $join) {
                     $join->on('actions.kod_id', '=', 'kods.id')
                         ->where('actions.is_active', true)
+                        ->whereNull('actions.deleted_at')
                         ->leftJoin('action_types', function (JoinClause $join) {
                             $join->on('actions.action_type_id', '=', 'action_types.id');
                         });
@@ -187,6 +188,9 @@ class Subs extends ManageRelatedRecords
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')
+                                    ->afterStateUpdated(function ($record): void {
+                                        $this->forgetCache($record->kod);
+                                    })
                                     ->disabled(fn ($record) => $record->action_active == 0),
                             ]),
                     ]),
@@ -274,6 +278,9 @@ class Subs extends ManageRelatedRecords
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ])
+                    ->after(function ($record): void {
+                        $this->forgetCache($record->kod);
+                    })
                     ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
@@ -488,6 +495,12 @@ class Subs extends ManageRelatedRecords
             ->extremePaginationLinks();
     }
 
+    public function forgetCache($sub): void
+    {
+        $key = 'q_'.$this->getRecord()->country.'$'.$this->getRecord()->kod.'$'.$sub;
+        Cache::forget($key);
+    }
+
     public function form(Form $form): Form
     {
         return $form
@@ -495,7 +508,6 @@ class Subs extends ManageRelatedRecords
             ->extraAttributes([
                 'x-data' => '{
                         kodPreview: $wire.primary + "/",
-                        hubPreview: "@" + ($wire.primary + "/"),
                         sanitizeKod($event) {
                             $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
                             let previousCheckAvailability = $wire.checkAvailability;
@@ -508,8 +520,7 @@ class Subs extends ManageRelatedRecords
                     }',
                 'x-init' => '$wire.data[\'kod\'] = "";',
                 'x-effect' => '
-                        kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? ""),
-                        hubPreview = "@" + kodPreview;
+                        kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? "");
                     ',
             ])
             ->schema([
@@ -556,7 +567,7 @@ class Subs extends ManageRelatedRecords
                     ->prefix(fn () => $this->getRecord()->fullKodWithSpaces.' /', isInline: true)
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
-                    ->label('Kod')
+                    ->label('Sub')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(
@@ -567,19 +578,6 @@ class Subs extends ManageRelatedRecords
                                         <x-gmdi-chevron-right-r class="w-6 h-6" />
                                     </span><br />
                                     <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
-                    )),
-                Placeholder::make('localHub')
-                    ->label('Hub')
-                    ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (): HtmlString => new HtmlString(
-                        Blade::render('
-                                    <span class="kod-value-style inline-flex items-center text-lg">
-                                        <x-gmdi-chevron-left-r class="w-6 h-6" />
-                                        <span class="align-middle"></span><span x-text="hubPreview"></span>
-                                        <x-gmdi-chevron-right-r class="w-6 h-6" />
-                                    </span><br />
-                                    <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
                     )),
                 TextInput::make('name')
                     ->autocapitalize('words')

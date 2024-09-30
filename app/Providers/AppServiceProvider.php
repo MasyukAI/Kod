@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -36,6 +37,14 @@ class AppServiceProvider extends ServiceProvider
         TextInput::configureUsing(function (TextInput $input) {
             $input->autocomplete(false);
             $input->extraAlpineAttributes(['@keydown.enter.prevent' => '']);
+        });
+
+        PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch) {
+            $panelSwitch
+                ->visible(fn (): bool => auth()->user()?->hasAnyRole([
+                    'admin',
+                    'super',
+                ]));
         });
         //        PostHog::init(
         //            'phc_ezgklWdscnBRgTzwZexqwR2i3nGCR7mMQZglJ5VCBwR',

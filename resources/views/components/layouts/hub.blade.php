@@ -11,6 +11,7 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('storage/images/favicon.ico') }}" type="image/x-icon" />
         <title>@ Hub</title>
+        @livewireStyles
         @vite('resources/js/hub.js')
     </head>
     <body class="subpixel-antialiase no-scroll-chaining h-dvh items-center justify-center bg-black text-white">

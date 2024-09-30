@@ -1,11 +1,9 @@
 <?php
 
-/** @noinspection DuplicatedCode */
-
 namespace App\Livewire;
 
-use App\Models\Kod;
-use App\Models\Kod as KodModel;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
@@ -14,9 +12,7 @@ use Livewire\Component;
 #[Layout('components.layouts.hub')]
 class Hub extends Component
 {
-    public ?Kod $kod;
-
-    public $subs;
+    public $hubs;
 
     #[Validate('max:71|regex:/^[a-zA-Z0-9~._\/-]+$/')]
     public string $inputKod;
@@ -25,17 +21,22 @@ class Hub extends Component
 
     protected ?string $country = null;
 
-    public function mount($inputKod)
+    public function mount($inputKod): void
     {
-        $tempInputKod = $this->sanitize($inputKod);
+        $sanitizedInputKod = $this->sanitize($inputKod);
 
-        if ($tempInputKod === $inputKod) {
+        if ($sanitizedInputKod === $inputKod) {
             $this->inputKod = $inputKod;
         } else {
-            return redirect(config('app.url'));
+            redirect('/Invalid%20Hub');
+
+            return;
         }
 
         if (! empty($this->inputKod)) {
+
+            $this->validate();
+
             if (str_contains($this->inputKod, '/')) {
                 $parts = explode('/', $this->inputKod);
 
@@ -44,27 +45,26 @@ class Hub extends Component
                         [$this->country, $this->theKod] = $parts;
                     } else {
                         redirect('/Invalid%20Hub');
+
+                        return;
                     }
                 } elseif (count($parts) >= 3) {
                     redirect('/Invalid%20Hub');
+
+                    return;
                 }
             } else {
                 $this->theKod = $this->inputKod;
             }
 
-            $this->validate();
             $this->query();
         }
 
-        if (is_null($this->kod)) {
-            return redirect('/Invalid%20Hub');
-        }
+        if (is_null($this->hubs)) {
+            redirect('/Invalid%20Hub');
 
-        $this->subs = $this->kod->hub()
-            ->with('actions')
-            ->whereIsActive(true)
-            ->orderBy('sort', 'asc') // Replace 'column_name' with your actual column name
-            ->get();
+            return;
+        }
     }
 
     protected function sanitize(string $inputKod): string
@@ -74,11 +74,56 @@ class Hub extends Component
 
     protected function query(): void
     {
-        $query = KodModel::withoutGlobalScopes(['user'])
-            ->where('kod', $this->theKod)->where('parent_id')
-            ->where('country', $this->country)
-            ->where('is_active', true);
+        $cacheKey = 'h_'.$this->country.'$'.$this->theKod;
 
-        $this->kod = $query->first();
+        if ($this->inputKod === 'flush') {
+            Cache::flush();
+        }
+
+        $this->hubs = Cache::get($cacheKey);
+
+        if (is_null($this->hubs)) {
+
+            $result = \App\Models\Hub::leftJoin('kods', function ($join) {
+                $join->on('kods.id', '=', 'hubs.kod_id')
+                    ->where('kods.kod', $this->theKod);
+
+            })
+                ->leftJoin('kods as subs', function ($join) {
+                    $join->on('hubs.sub_id', '=', 'subs.id')
+                        ->where('kods.kod', $this->theKod);
+                })
+                ->select([
+                    'hubs.sort',
+                    'subs.kod as sub',
+                    'subs.name as name',
+                ])
+                ->whereNull('kods.parent_id')
+                ->where('kods.country', $this->country)
+                ->where('kods.is_active', true)
+                ->orderBy('hubs.sort')
+                ->get();
+
+            if (! $result->isEmpty()) {
+                $this->hubs = $result;
+                Cache::put($cacheKey, $this->hubs, now()->addDays(7));
+            } else {
+                $kod = \App\Models\Kod::withoutGlobalScope('user')
+                    ->where('kod', $this->theKod)
+                    ->whereNull('parent_id')
+                    ->where('country', $this->country)
+                    ->where('is_active', true)
+                    ->first();
+                if ($kod) {
+                    $this->hubs = new Collection;
+                    Cache::put($cacheKey, $this->hubs, now()->addDays(7));
+                } else {
+                    Cache::put($cacheKey, 'NULL', now()->addDays(7));
+                }
+            }
+
+        } elseif ($this->hubs === 'NULL') {
+            $this->hubs = null;
+        }
     }
 }

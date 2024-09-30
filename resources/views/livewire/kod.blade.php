@@ -99,7 +99,7 @@
     <div class="mt-6">
         <div
             class="h-0 select-none text-center text-sm text-[#CCCCCC]"
-            x-show="$wire.actionHint"
+            x-show="$wire.hint"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"
             x-transition:enter-start="scale-50 opacity-0"
@@ -108,20 +108,7 @@
             x-transition:leave-start="scale-100 opacity-100"
             x-transition:leave-end="scale-50 opacity-0"
         >
-            @php
-                $action = $kod?->action; // Store the result of $kod->action()
-                $type = $action?->type; // Store the result of $action->type
-                $protocol = $type->protocol ?? null; // Store the protocol value
-            @endphp
-
-            @if ($protocol === 'http://' || $protocol === 'https://')
-                Go to {{ $hostName }}
-            @elseif ($protocol === 'filament-message')
-                Display a message
-            @else
-                {{ $type->action ?? '' }}
-                <!-- Display action if it's set -->
-            @endif
+            {{ $hint }}
         </div>
     </div>
 

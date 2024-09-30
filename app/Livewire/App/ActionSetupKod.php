@@ -10,6 +10,7 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -66,7 +67,10 @@ class ActionSetupKod extends Component implements HasForms
                             ->columnStart(1)
                             ->onColor('success')
                             ->live()
-                            ->afterStateUpdated(fn () => $this->toggleRecord())
+                            ->afterStateUpdated(function () {
+                                $this->toggleRecord();
+                                $this->forgetCache();
+                            })
                             ->disabled(function () {
                                 if (empty($this->record->action)) {
                                     return true;
@@ -105,5 +109,13 @@ class ActionSetupKod extends Component implements HasForms
         $this->record->update([
             'is_active' => ! $this->record->is_active,
         ]);
+    }
+
+    public function forgetCache(): void
+    {
+        $kod = $this->record->sub ? $this->record->primary->kod : $this->record->kod;
+        $sub = $this->record->sub ? $this->record->kod : null;
+        $key = 'q_'.$this->record->country.'$'.$kod.'$'.$sub;
+        Cache::forget($key);
     }
 }

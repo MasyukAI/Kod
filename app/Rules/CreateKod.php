@@ -21,7 +21,7 @@ class CreateKod implements ValidationRule
 
         if (Kod::withoutGlobalScopes(['user'])
             ->where('kod', $kod)
-            ->where('parent_id')
+            ->whereNull('parent_id')
             ->where('country', $country)
             ->exists()) {
             $fail('This Kod has already been taken.');

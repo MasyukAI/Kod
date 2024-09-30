@@ -14,6 +14,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
@@ -47,7 +48,11 @@ class Hub extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
-            ->reorderable('sort')
+            ->reorderable(function () {
+                $this->forgetCache();
+
+                return 'sort';
+            })
             ->recordTitleAttribute('kod')
             ->heading(new HtmlString(Blade::render('<a class="hub-preview-link" target="_blank" href="'.config('app.url').'/@'.$this->getOwnerRecord()->fullKod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->fullKod.'</a>')))
             ->emptyStateHeading('')
@@ -79,14 +84,17 @@ class Hub extends ManageRelatedRecords
                     ->hidden(fn ($record) => $record->pivot->isFirstInOrder())
                     ->hiddenLabel()
                     ->icon('bxs-up-arrow')
+                    ->after(fn () => $this->forgetCache())
                     ->action(fn ($record) => $record->pivot->moveOrderUp()),
                 Action::make('Down')
                     ->hidden(fn ($record) => $record->pivot->isLastInOrder())
                     ->hiddenLabel()
                     ->icon('bxs-down-arrow')
+                    ->after(fn () => $this->forgetCache())
                     ->action(fn ($record) => $record->pivot->moveOrderDown()),
                 DetachAction::make()
                     ->modalHeading(fn ($record) => 'Detach '.$record->name)
+                    ->after(fn () => $this->forgetCache())
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
@@ -95,6 +103,7 @@ class Hub extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'attach-sub',
                     ])
+                    ->after(fn () => $this->forgetCache())
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
@@ -131,6 +140,12 @@ class Hub extends ManageRelatedRecords
             ])
             ->defaultSort('sort', 'asc')
             ->paginated(false);
+    }
+
+    public function forgetCache(): void
+    {
+        $key = 'h_'.$this->getRecord()->country.'$'.$this->getRecord()->kod;
+        Cache::forget($key);
     }
 
     public static function getCleanOptionString($sub): string
