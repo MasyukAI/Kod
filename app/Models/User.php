@@ -44,7 +44,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function kod(): HasMany
     {
-        return $this->hasMany(Kod::class);
+        return $this->hasMany(Kod::class)->whereNull('parent_id');
     }
 
     public function canAccessPanel(Panel $panel): bool
