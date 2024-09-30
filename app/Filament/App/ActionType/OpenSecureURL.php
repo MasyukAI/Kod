@@ -3,7 +3,6 @@
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Models\ActionType;
 use App\Models\ActionType as Type;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
@@ -74,13 +73,14 @@ class OpenSecureURL implements ActionTypeInterface
                 ->live(debounce: 500)
                 ->required()
                 ->prefix(fn (Get $get) => Type::find($get('action_type_id'))->protocol, isInline: true)
-                ->visible(fn () => self::visibleTo()),
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
             Placeholder::make('test_link')
                 ->label('Test Link')
                 ->columnStart(1)
-                ->visible(fn () => self::visibleTo())
+                ->visible(fn (Get $get) => $get('value') !== null)
                 ->content(function (Get $get, Set $set): HtmlString {
-                    $link = ActionType::find($get('action_type_id'))?->protocol.$get('value_url');
+                    $protocol = $get('action_type') === 'Open URL' ? 'http://' : 'https://';
+                    $link = $protocol.$get('value');
 
                     return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                 }),
@@ -107,9 +107,9 @@ class OpenSecureURL implements ActionTypeInterface
         return $urlWithoutProtocol;
     }
 
-    public static function visibleTo(): bool
+    public static function visibleTo($actionType): bool
     {
-        return ActionsRelationManager::$actionType === 'Open Secure URL' || ActionsRelationManager::$actionType === 'Open URL';
+        return $actionType === 'Open Secure URL' || $actionType === 'Open URL';
     }
 
     public static function setMutateDataForm($data): array

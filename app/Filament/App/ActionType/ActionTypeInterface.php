@@ -10,5 +10,5 @@ interface ActionTypeInterface
 
     public static function setMutateDataForm($data): array;
 
-    public static function visibleTo(): ?bool;
+    public static function visibleTo($actionType): ?bool;
 }

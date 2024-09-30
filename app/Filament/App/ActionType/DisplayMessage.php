@@ -4,6 +4,7 @@ namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Get;
 
 class DisplayMessage implements ActionTypeInterface
 {
@@ -22,13 +23,13 @@ class DisplayMessage implements ActionTypeInterface
                 ->afterStateUpdated(fn ($state) => $state != null ? ActionsRelationManager::$valid = true : ActionsRelationManager::$valid = false)
                 ->disableToolbarButtons(['attachFiles'])
                 ->required()
-                ->visible(fn () => self::visibleTo()),
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
         ];
     }
 
-    public static function visibleTo(): bool
+    public static function visibleTo($actionType): bool
     {
-        return ActionsRelationManager::$actionType === 'Display Message';
+        return $actionType === 'Display Message';
     }
 
     public static function setMutateDataForm($data): array

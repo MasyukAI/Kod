@@ -8,8 +8,10 @@ use App\Models\Action;
 use App\Models\ActionType;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Columns\Layout\Grid;
@@ -20,8 +22,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
@@ -73,10 +73,11 @@ class ActionsRelationManager extends RelationManager
                 ->required()
                 ->live()
                 ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
-                ->afterStateUpdated(function ($state) {
-                    self::$actionType = ActionType::find($state)->action;
+                ->afterStateUpdated(function ($state, Set $set) {
+                    $set('action_type', ActionType::find($state)->action);
                 })
                 ->hiddenOn('edit'),
+            Hidden::make('action_type'),
         ];
     }
 
@@ -183,10 +184,14 @@ class ActionsRelationManager extends RelationManager
                         //                        unset($data['value_message']);
                         //                        unset($data['value_url']);
 
-                        $action = ActionType::find($data['action_type_id']);
-                        $className = ucfirst(Str::camel($action->action));
-                        $classWithNamespace = "App\\Filament\\App\\ActionTypeInterface\\$className";
+                        //                        $action = ActionType::find($data['action_type_id']);
+                        //                        $className = ucfirst(Str::camel($action->action));
+                        //                        $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
+
+                        $className = ucfirst(Str::camel($data['action_type']));
+                        $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
                         $data = $classWithNamespace::setMutateDataForm($data);
+                        unset($data['action_type']);
 
                         return $data;
                     })
@@ -200,8 +205,8 @@ class ActionsRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\EditAction::make()
                     ->mountUsing(function (Form $form, $record) {
-                        $className = ucfirst(Str::camel($record->type->action));
-                        $classWithNamespace = "App\\Filament\\App\\ActionTypeInterface\\$className";
+                        $className = ucfirst(Str::camel(ActionType::find($record->action_type_id)->action));
+                        $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
                         $data = $classWithNamespace::getDataFillForm($record);
                         $form->fill($data);
                     })
@@ -258,6 +263,14 @@ class ActionsRelationManager extends RelationManager
             ->paginated(false);
     }
 
+    public function forgetCache(): void
+    {
+        $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
+        $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
+        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.$sub;
+        Cache::forget($key);
+    }
+
     protected function mainField()
     {
         return [
@@ -290,13 +303,5 @@ class ActionsRelationManager extends RelationManager
                     }
                 }),
         ];
-    }
-
-    public function forgetCache(): void
-    {
-        $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
-        $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
-        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.$sub;
-        Cache::forget($key);
     }
 }
