@@ -8,7 +8,6 @@ use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 
 class SocialiteUser implements FilamentSocialiteUser
 {
-
     public static function findForProvider(string $provider, SocialiteUserContract $oauthUser): ?self
     {
         // TODO: Implement findForProvider() method.
