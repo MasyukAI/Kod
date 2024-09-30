@@ -49,7 +49,23 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        if ($this->hasRole('super')) {
+            return true;
+        }
+
+        if ($panel->getId() === 'app') {
+            return $this->hasRole('koder');
+        }
+
+        if ($panel->getId() === 'admin') {
+            return $this->hasRole('admin');
+        }
+
+        if ($panel->getId() === 'hq') {
+            return $this->hasRole('admin');
+        }
+
+        return false;
     }
 
     public function canCreateKod(): bool

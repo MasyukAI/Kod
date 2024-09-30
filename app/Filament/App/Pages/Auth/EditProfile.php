@@ -28,6 +28,7 @@ class EditProfile extends BaseEditProfile
                     })
                     ->options(Country::all()->pluck('name', 'name'))
                     ->live()
+                    ->required()
                     ->afterStateUpdated(function (Set $set, $state) {
                         $country = Country::where('name', $state)->pluck('iso2')->first();
                         $set('country_code', strtolower($country));
