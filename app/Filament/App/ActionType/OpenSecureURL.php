@@ -3,7 +3,7 @@
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Models\ActionType as Type;
+use App\Services\UrlParser;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
@@ -16,22 +16,27 @@ use Illuminate\Support\HtmlString;
 
 class OpenSecureURL implements ActionTypeInterface
 {
+    use ActionTypeTrait;
+
     protected static ?bool $urlFormat = null;
 
     protected static bool $urlValidity = false;
 
     public static function getDataFillForm($data): array
     {
+        self::$urlValidity = true;
+        $data['secure_url'] = $data['value'];
+
         return $data->toArray();
     }
 
     public static function getFields(): array
     {
         return [
-            TextInput::make('value')
+            TextInput::make('secure_url')
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, $state) {
-                    $set('value', self::processUrl($state));
+                    $set('secure_url', self::processUrl($state));
                 })
                 ->label('URL')
                 ->hintAction(Action::make('validateURL')
@@ -46,7 +51,6 @@ class OpenSecureURL implements ActionTypeInterface
 
                             return;
                         }
-                        $protocol = Type::find($get('action_type_id'))?->protocol;
 
                         $url = $state;
 
@@ -55,7 +59,7 @@ class OpenSecureURL implements ActionTypeInterface
 
                             if ($response->successful()) {
                                 self::$urlValidity = true;
-                                ActionsRelationManager::$valid = true;
+                                self::setValidAction();
                             } else {
                                 self::$urlValidity = false;
                             }
@@ -72,15 +76,14 @@ class OpenSecureURL implements ActionTypeInterface
                 ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
                 ->live(debounce: 500)
                 ->required()
-                ->prefix(fn (Get $get) => Type::find($get('action_type_id'))->protocol, isInline: true)
+                ->prefix('https://', true)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
-            Placeholder::make('test_link')
+            Placeholder::make('test_secure_url')
                 ->label('Test Link')
                 ->columnStart(1)
-                ->visible(fn (Get $get) => $get('value') !== null)
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
                 ->content(function (Get $get, Set $set): HtmlString {
-                    $protocol = $get('action_type') === 'Open URL' ? 'http://' : 'https://';
-                    $link = $protocol.$get('value');
+                    $link = 'https://'.$get('secure_url');
 
                     return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                 }),
@@ -107,13 +110,28 @@ class OpenSecureURL implements ActionTypeInterface
         return $urlWithoutProtocol;
     }
 
+    public static function setValidAction($bool = true): void
+    {
+        ActionsRelationManager::$valid = $bool;
+    }
+
     public static function visibleTo($actionType): bool
     {
-        return $actionType === 'Open Secure URL' || $actionType === 'Open URL';
+        return $actionType === 'Open Secure URL';
     }
 
     public static function setMutateDataForm($data): array
     {
+        $data['value'] = $data['secure_url'];
+        unset($data['secure_url']);
+
         return $data;
+    }
+
+    public static function setHint($value): string
+    {
+        $hostName = UrlParser::urlToHost('http://'.$value);
+
+        return 'Go to '.$hostName;
     }
 }

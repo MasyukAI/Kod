@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use App\Services\ActionTypeParser;
 use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
@@ -47,7 +48,9 @@ class ActionSetupKod extends Component implements HasForms
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action) {
-                                    $action = new HtmlString('<span class="italic">'.$this->record->action?->type->action.'</span><br><span class="kod-value-style">'.$this->record->action?->value.'</span>');
+                                    $classWithNamespace = (new ActionTypeParser($this->record->action?->type->action))();
+                                    $data = $classWithNamespace::display($this->record->action->value);
+                                    $action = new HtmlString('<span class="italic">'.$this->record->action?->type->action.'</span><br><span class="kod-value-style">'.$data.'</span>');
 
                                     $name = $this->record->action?->name;
 

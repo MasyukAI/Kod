@@ -4,7 +4,7 @@
 
 namespace App\Livewire;
 
-use App\Services\Parser;
+use App\Services\ActionTypeParser;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -132,15 +132,8 @@ class Kod extends Component
     {
         if (Str::startsWith($this->inputKod, '@')) {
             $this->hint = 'Go to Hub';
-        } elseif ($this->kod->key == 'url') {
-            if ($this->kod->protocol === 'https://' || $this->kod->protocol === 'http://') {
-                $hostName = Parser::urlToHost($this->kod->protocol.$this->kod->value).($this->kod->protocol === 'http' ? ' (insecure)' : '');
-                $this->hint = 'Go to '.$hostName;
-            } else {
-                $this->hint = $this->kod->action;
-            }
-        } elseif ($this->kod->key == 'modal') {
-            $this->hint = $this->kod->action;
+        } else {
+            $this->hint = (new ActionTypeParser($this->kod->action))()::setHint($this->kod->value);
         }
     }
 

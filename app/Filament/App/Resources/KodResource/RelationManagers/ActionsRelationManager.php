@@ -2,15 +2,19 @@
 
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
+use App\Filament\App\ActionType\ConnectwithFaceTime;
+use App\Filament\App\ActionType\ConnectwithWhatsApp;
 use App\Filament\App\ActionType\DisplayMessage;
+use App\Filament\App\ActionType\MakeCall;
 use App\Filament\App\ActionType\OpenSecureURL;
+use App\Filament\App\ActionType\OpenURL;
 use App\Models\Action;
 use App\Models\ActionType;
+use App\Services\ActionTypeParser;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
-use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
@@ -23,7 +27,6 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Str;
 use Livewire\Component as Livewire;
 
 class ActionsRelationManager extends RelationManager
@@ -52,8 +55,12 @@ class ActionsRelationManager extends RelationManager
     {
         $fields = $this->selectField();
 
+        $fields = array_merge($fields, OpenURL::getFields());
         $fields = array_merge($fields, OpenSecureURL::getFields());
         $fields = array_merge($fields, DisplayMessage::getFields());
+        $fields = array_merge($fields, MakeCall::getFields());
+        $fields = array_merge($fields, ConnectwithFaceTime::getFields());
+        $fields = array_merge($fields, ConnectwithWhatsApp::getFields());
 
         // Merge bottom fields
         $fields = array_merge($fields, $this->bottomField());
@@ -74,7 +81,7 @@ class ActionsRelationManager extends RelationManager
                 ->live()
                 ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
                 ->afterStateUpdated(function ($state, Set $set) {
-                    $set('action_type', ActionType::find($state)->action);
+                    $set('action_type', ActionType::find($state)?->action);
                 })
                 ->hiddenOn('edit'),
             Hidden::make('action_type'),
@@ -85,10 +92,10 @@ class ActionsRelationManager extends RelationManager
     {
         return [
             Forms\Components\TextInput::make('name')
+                ->label('Action Name')
                 ->autocapitalize('words')
                 ->columnSpan(1)
-                ->columnStart(1)
-                ->label('Name'),
+                ->columnStart(1),
             Forms\Components\Toggle::make('is_active')
                 ->columnStart(1)
                 ->label('Active')
@@ -111,7 +118,7 @@ class ActionsRelationManager extends RelationManager
             ->modifyQueryUsing(function (Builder $query) {
                 $query->leftJoin('action_types', function (JoinClause $join) {
                     $join->on('actions.action_type_id', '=', 'action_types.id');
-                })->select('actions.*', 'action_types.action as action');
+                })->select('actions.*', 'action_types.action as action_type');
             })
             ->columns([
                 Grid::make([
@@ -123,7 +130,7 @@ class ActionsRelationManager extends RelationManager
                             Tables\Columns\TextColumn::make('name')
                                 ->searchable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
-                            Tables\Columns\TextColumn::make('action')
+                            Tables\Columns\TextColumn::make('action_type')
                                 ->columnStart(1)
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="italic">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('value')
@@ -131,7 +138,12 @@ class ActionsRelationManager extends RelationManager
                                 ->searchable()
                                 ->lineClamp(1)
                                 ->wrap()
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                                ->formatStateUsing(function ($state, $record) {
+                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $data = $classWithNamespace::display($state);
+
+                                    return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
+                                }),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
@@ -172,24 +184,7 @@ class ActionsRelationManager extends RelationManager
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
                     ->mutateFormDataUsing(function ($data) {
-                        //                        if ($data['action_type_id'] == 3) {
-                        //                            $data['value'] = $data['value_message'];
-                        //                        } elseif ($data['action_type_id'] == 4 || $data['action_type_id'] == 5 || $data['action_type_id'] == 6 || $data['action_type_id'] == 7) {
-                        //                            $data['value'] = $data['value_protocol'];
-                        //                        } else {
-                        //                            $data['value'] = $data['value_url'];
-                        //                        }
-                        //
-                        //                        unset($data['value_protocol']);
-                        //                        unset($data['value_message']);
-                        //                        unset($data['value_url']);
-
-                        //                        $action = ActionType::find($data['action_type_id']);
-                        //                        $className = ucfirst(Str::camel($action->action));
-                        //                        $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
-
-                        $className = ucfirst(Str::camel($data['action_type']));
-                        $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
+                        $classWithNamespace = (new ActionTypeParser($data['action_type']))();
                         $data = $classWithNamespace::setMutateDataForm($data);
                         unset($data['action_type']);
 
@@ -205,30 +200,20 @@ class ActionsRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\EditAction::make()
                     ->mountUsing(function (Form $form, $record) {
-                        $className = ucfirst(Str::camel(ActionType::find($record->action_type_id)->action));
-                        $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
+                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
                         $data = $classWithNamespace::getDataFillForm($record);
+                        self::$valid = true;
                         $form->fill($data);
                     })
-                    ->modalHeading(fn ($record) => 'Edit '.($record->name ?? 'Action'))
-                    ->mountUsing(function (Form $form, $record) {
-                        $record->value_message = $record->value;
-                        $record->value_url = $record->value;
-                        $form->fill($record->toArray());
+                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
+                        $action->disabled(fn (): bool => ! self::$valid !== false);
+                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                     })
+                    ->modalHeading(fn ($record) => 'Edit '.($record->name ?? $record->action_type))
                     ->mutateFormDataUsing(function ($data, $record) {
-                        //                        if ($record['action_type_id'] == 3) {
-                        //                            $data['value'] = $data['value_message'];
-                        //                        } elseif ($record['action_type_id'] == 4 || $record['action_type_id'] == 5 || $record['action_type_id'] == 6 || $record['action_type_id'] == 7) {
-                        //                            $data['value'] = $data['value_protocol'];
-                        //                        } else {
-                        //                            $data['value'] = $data['value_url'];
-                        //                        }
-                        //
-                        //                        unset($data['value_protocol']);
-                        //                        unset($data['value_message']);
-                        //                        unset($data['value_url']);
-                        $data = OpenSecureURL::setMutateDataForm($data);
+                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                        $data = $classWithNamespace::setMutateDataForm($data);
 
                         return $data;
                     })
@@ -236,9 +221,9 @@ class ActionsRelationManager extends RelationManager
                         if (! $record->is_active) {
                             if (empty($this->getOwnerRecord()->action)) {
                                 $this->getOwnerRecord()->update(['is_active' => false]);
-                                $livewire->dispatch('refreshKod');
                             }
                         }
+                        $livewire->dispatch('refreshKod');
                         $this->forgetCache();
                     }),
                 Tables\Actions\DeleteAction::make()
@@ -269,39 +254,5 @@ class ActionsRelationManager extends RelationManager
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
         $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.$sub;
         Cache::forget($key);
-    }
-
-    protected function mainField()
-    {
-        return [
-
-            Forms\Components\TextInput::make('value_protocol')
-                ->label('Data')
-                ->columnSpanFull()
-                ->live()
-                ->afterStateUpdated(fn ($state) => $state != null ? self::$urlValidity = true : self::$urlValidity = false)
-                ->required()
-                ->visible(function (Get $get) {
-                    $protocol = ActionType::find($get('action_type_id'))?->protocol;
-
-                    return Str::startsWith($protocol, 'facetime') || Str::startsWith($protocol, 'whatsapp') || Str::startsWith($protocol, 'tel') || Str::startsWith($protocol, 'googlemaps');
-                }),
-            Forms\Components\TextInput::make('name')
-                ->autocapitalize('words')
-                ->columnSpan(1)
-                ->columnStart(1)
-                ->label('Name'),
-            Forms\Components\Toggle::make('is_active')
-                ->columnStart(1)
-                ->label('Active')
-                ->default(true)
-                ->before(function ($state) {
-                    if ($state) {
-                        if ($this->getOwnerRecord()->action) {
-                            $this->getOwnerRecord()->action->update(['is_active' => false]);
-                        }
-                    }
-                }),
-        ];
     }
 }

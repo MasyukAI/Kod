@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Filament\App\ActionType;
+
+use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Get;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
+
+class ConnectwithFaceTime implements ActionTypeInterface
+{
+    use ActionTypeTrait;
+
+    public static function getDataFillForm($data): array
+    {
+        if (Str::contains($data['value'], '@')) {
+            $data['facetime_type'] = 'email';
+            $data['facetime_email'] = $data['value'];
+        } else {
+            $data['facetime_type'] = 'phone';
+            $data['facetime_phone'] = $data['value'];
+        }
+
+        return $data->toArray();
+    }
+
+    public static function getFields(): array
+    {
+        return [
+            Radio::make('facetime_type')
+                ->hiddenLabel()
+                ->inline()
+                ->live()
+                ->columnStart(1)
+                ->options([
+                    'phone' => 'Phone',
+                    'email' => 'Email',
+                ])
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+            PhoneInput::make('facetime_phone')
+                ->label('Phone Number')
+                ->columnStart(1)
+                ->validationMessages([
+                    'phone' => 'The :attribute number is not valid.',
+                ])
+                ->required()
+                ->live()
+                ->afterStateUpdated(function ($state, callable $set) {
+                    // Perform phone number validation when state is updated
+                    $validator = Validator::make(
+                        ['phone' => $state],
+                        ['phone' => 'phone:AUTO'] // AUTO detects country from the phone number
+                    );
+
+                    if ($validator->fails()) {
+                        self::setValidAction(false);
+                    } else {
+                        self::setValidAction();
+                    }
+                })
+                ->visible(fn (Get $get) => $get('facetime_type') === 'phone'),
+            TextInput::make('facetime_email')
+                ->label('Email')
+                ->email()
+                ->columnStart(1)
+                ->required()
+                ->afterStateUpdated(function ($state, callable $set) {
+                    $validator = Validator::make(
+                        ['email' => $state],
+                        ['email' => 'email']
+                    );
+
+                    if ($validator->fails()) {
+                        self::setValidAction(false);
+                    } else {
+                        self::setValidAction();
+                    }
+                })
+                ->live()
+                ->visible(fn (Get $get) => $get('facetime_type') === 'email'),
+        ];
+    }
+
+    public static function visibleTo($actionType): bool
+    {
+        return $actionType === 'Connect with FaceTime';
+    }
+
+    public static function setValidAction($bool = true): void
+    {
+        ActionsRelationManager::$valid = $bool;
+    }
+
+    public static function setMutateDataForm($data): array
+    {
+        if (array_key_exists('facetime_email', $data)) {
+            $data['value'] = $data['facetime_email'];
+            unset($data['facetime_email']);
+        } elseif (array_key_exists('facetime_phone', $data)) {
+            $data['value'] = $data['facetime_phone'];
+            unset($data['facetime_phone']);
+        }
+
+        unset($data['facetime_type']);
+
+        return $data;
+    }
+
+    public static function setHint($value): string
+    {
+        return 'Connect with FaceTime';
+    }
+}

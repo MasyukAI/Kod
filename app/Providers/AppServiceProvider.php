@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use BezhanSalleh\PanelSwitch\PanelSwitch;
+use Filament\Forms\Components\Actions\Action;
+use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -45,6 +47,16 @@ class AppServiceProvider extends ServiceProvider
                     'admin',
                     'super',
                 ]));
+        });
+
+        Field::macro('tooltip', function (string $tooltip) {
+            return $this->hintAction(
+                Action::make('help')
+                    ->icon('heroicon-o-question-mark-circle')
+                    ->extraAttributes(['class' => 'text-gray-500'])
+                    ->label('')
+                    ->tooltip($tooltip)
+            );
         });
         //        PostHog::init(
         //            'phc_ezgklWdscnBRgTzwZexqwR2i3nGCR7mMQZglJ5VCBwR',

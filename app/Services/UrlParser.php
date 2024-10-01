@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-class Parser
+class UrlParser
 {
     public static function urlToHost($value): string
     {
