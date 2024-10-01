@@ -48,8 +48,16 @@ class OpenSecureURL implements ActionTypeInterface
                         return self::$urlFormat ? 'success' : 'grey';
                     })
                     ->icon('heroicon-m-clipboard')
-                    ->action(function (Get $get, Set $set, $state) {
+                    ->action(function ($state) {
                         if ($state === null) {
+                            self::$urlValidity = false;
+
+                            return;
+                        }
+
+                        $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
+
+                        if ($state === $self) {
                             self::$urlValidity = false;
 
                             return;
