@@ -54,9 +54,9 @@ class Kod extends Model implements Auditable
         return $this->hasMany(Kod::class, 'parent_id');
     }
 
-    public function facebook(): HasOne
+    public function preset(): BelongsTo
     {
-        return $this->hasOne(Kod::class, 'parent_id')->where('kod', 'fb');
+        return $this->belongsTo(Preset::class);
     }
 
     public function facebookAction(): HasOne

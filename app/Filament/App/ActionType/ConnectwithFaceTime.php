@@ -13,20 +13,20 @@ class ConnectwithFaceTime implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
-    public static function getDataFillForm($data): array
+    public static function getDataFillForm($record): array
     {
-        if (Str::contains($data['value'], '@')) {
-            $data['facetime_type'] = 'email';
-            $data['facetime_email'] = $data['value'];
+        if (Str::contains($record['value'], '@')) {
+            $record['facetime_type'] = 'email';
+            $record['facetime_email'] = $record['value'];
         } else {
-            $data['facetime_type'] = 'phone';
-            $data['facetime_phone'] = $data['value'];
+            $record['facetime_type'] = 'phone';
+            $record['facetime_phone'] = $record['value'];
         }
 
-        return $data->toArray();
+        return $record->toArray();
     }
 
-    public static function getFields(): array
+    public static function getFields($ownerRecord): array
     {
         return [
             Radio::make('facetime_type')

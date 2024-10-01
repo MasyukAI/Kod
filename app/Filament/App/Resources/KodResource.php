@@ -17,6 +17,7 @@ use App\Livewire\App\ActionSetupKod;
 use App\Livewire\App\QrKod as QrKodComponent;
 use App\Models\Kod;
 use App\Rules\CreateKod;
+use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
 use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Actions\StaticAction;
@@ -57,7 +58,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Str;
 
 class KodResource extends Resource
 {
@@ -151,15 +151,19 @@ class KodResource extends Resource
 //                                ->sortable()
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
-//                                ->searchable()
                                 ->url(function ($record, $state) {
-                                    if ($record->action_key == 'url') {
-                                        return Str::start($state, $record->action_protocol);
-                                    } else {
-                                        return null;
+                                    if ($record?->action_type) {
+                                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
+
+                                        return $classWithNamespace::url($state, $record);
                                     }
                                 })
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>'))
+                                ->formatStateUsing(function ($state, $record) {
+                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $data = $classWithNamespace::display($state, $record);
+
+                                    return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
+                                })
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
@@ -282,43 +286,43 @@ class KodResource extends Resource
                 ActionGroup::make([
                     Action::make('actions')
                         ->icon('bi-arrow-return-left')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->label('Actions')
                         ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
                     Action::make('subs')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->icon('untitledui-code-snippet-02')
                         ->label('Subs')
                         ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
                     Action::make('hub')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->icon('heroicon-c-at-symbol')
                         ->label('Hub')
                         ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
                     Action::make('edit')
                         ->icon('far-edit')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
                     Action::make('share')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->icon('phosphor-share-network-bold')
                         ->url(fn ($record) => route('filament.app.resources.kods.share', ['record' => $record->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.insights', ['record' => $record->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.analytics', ['record' => $record->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
                 ])
                     ->dropdownPlacement('bottom-end')

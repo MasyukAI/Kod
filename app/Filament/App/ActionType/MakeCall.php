@@ -10,14 +10,14 @@ class MakeCall implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
-    public static function getDataFillForm($data): array
+    public static function getDataFillForm($record): array
     {
-        $data['phone'] = $data['value'];
+        $record['phone'] = $record['value'];
 
-        return $data->toArray();
+        return $record->toArray();
     }
 
-    public static function getFields(): array
+    public static function getFields($ownerRecord): array
     {
         return [
             PhoneInput::make('phone')

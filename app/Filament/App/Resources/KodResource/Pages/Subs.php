@@ -6,6 +6,7 @@ use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Models\Preset;
 use App\Rules\CreateSub;
+use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Fieldset;
@@ -159,6 +160,7 @@ class Subs extends ManageRelatedRecords
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)
+                                ->grow(false)
                                 ->copyable()
                                 ->copyMessage('</> link copied')
                                 ->lineClamp(1)
@@ -172,13 +174,18 @@ class Subs extends ManageRelatedRecords
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
-                                    if ($record->action_key == 'url') {
-                                        return Str::start($state, $record->action_protocol);
-                                    } else {
-                                        return null;
+                                    if ($record?->action_type) {
+                                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
+
+                                        return $classWithNamespace::url($state, $record);
                                     }
                                 })
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>'))
+                                ->formatStateUsing(function ($state, $record) {
+                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $data = $classWithNamespace::display($state, $record);
+
+                                    return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
+                                })
                                 ->openUrlInNewTab()
                                 ->lineClamp(1)
                                 ->html(),
@@ -285,33 +292,33 @@ class Subs extends ManageRelatedRecords
                 ActionGroup::make([
                     Action::make('actions')
                         ->icon('eos-keyboard-return')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->label('Actions')
                         ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
                     Action::make('edit')
                         ->icon('far-edit')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
                     Action::make('share')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->icon('phosphor-share-network-bold')
                         ->url(fn ($record) => route('filament.app.resources.kods.share', ['record' => $record->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.insights', ['record' => $record->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.analytics', ['record' => $record->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
-                        ->color('whiteish')
+                        ->color('primary')
                         ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
                 ])
                     ->dropdownPlacement('bottom-end')

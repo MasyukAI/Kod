@@ -21,15 +21,20 @@ class OpenURL implements ActionTypeInterface
 
     protected static bool $urlValidity = false;
 
-    public static function getDataFillForm($data): array
-    {
-        $data['url'] = $data['value'];
+    protected static $ownerRecord;
 
-        return $data->toArray();
+    public static function getDataFillForm($record): array
+    {
+        self::$urlValidity = true;
+        $record['url'] = $record['value'];
+
+        return $record->toArray();
     }
 
-    public static function getFields(): array
+    public static function getFields($ownerRecord): array
     {
+        self::$ownerRecord = $ownerRecord;
+
         return [
             TextInput::make('url')
                 ->autocapitalize(false)
@@ -50,7 +55,11 @@ class OpenURL implements ActionTypeInterface
                             return;
                         }
 
-                        $url = $state;
+                        if (self::$ownerRecord->preset_id) {
+                            $url = self::$ownerRecord->preset->prefix ? self::$ownerRecord->preset->prefix.$state : $state.self::$ownerRecord->preset->suffix;
+                        } else {
+                            $url = $state;
+                        }
 
                         try {
                             $response = Http::get($url);
@@ -71,17 +80,25 @@ class OpenURL implements ActionTypeInterface
                     : (self::$urlValidity === false ? 'bx-unlink' : null),
                     isInline: true
                 )
-                ->helperText('This link will be hinted to user as insecure link')
                 ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
                 ->live(debounce: 500)
                 ->required()
-                ->prefix('http://', true)
+                ->prefix(function () {
+                    return 'http://';
+                }, true)
+                ->suffix(function () {
+                    if (self::$ownerRecord->preset_id) {
+                        return self::$ownerRecord->preset->suffix ? self::$ownerRecord->preset->suffix : '';
+                    }
+
+                    return '';
+                }, true)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
             Placeholder::make('test_url')
                 ->label('Test Link')
                 ->columnStart(1)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
-                ->content(function (Get $get, Set $set): HtmlString {
+                ->content(function (Get $get): HtmlString {
                     $link = 'http://'.$get('url');
 
                     return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
@@ -124,8 +141,37 @@ class OpenURL implements ActionTypeInterface
 
     public static function setHint($value): string
     {
-        $hostName = UrlParser::urlToHost('http://'.$value).' (insecure)';
+        $hostName = UrlParser::urlToHost('http://'.$value);
 
         return 'Go to '.$hostName;
+    }
+
+    public static function url($value, $ownerRecord): string
+    {
+        if ($ownerRecord->preset_id) {
+            return 'http://'.($ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix);
+        } else {
+            return 'http://'.$value;
+        }
+    }
+
+    public static function display($value, $ownerRecord): string
+    {
+        if ($ownerRecord->preset_id) {
+            return $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
+        } else {
+            return $value;
+        }
+    }
+
+    public static function displaySetup($value, $ownerRecord): string
+    {
+        if ($ownerRecord->preset_id) {
+            $link = $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
+
+            return '<a target="_blank" href="http://'.$link.'">'.$link.'</a>';
+        } else {
+            return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
+        }
     }
 }

@@ -5,52 +5,73 @@ namespace App\Filament\App\ActionType;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 
 class ConnectwithWhatsApp implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
-    public static function getDataFillForm($data): array
+    protected static bool $phoneValidity = true;
+
+    public static function getDataFillForm($record): array
     {
-        $dataToFill = json_decode($data['value'], true);
+        $dataToFill = json_decode($record['value'], true);
 
-        $data['whatsapp_phone'] = $dataToFill['whatsapp_phone'];
-        $data['whatsapp_message'] = $dataToFill['whatsapp_message'];
+        $record['whatsapp_phone'] = $dataToFill['whatsapp_phone'];
+        $record['whatsapp_message'] = $dataToFill['whatsapp_message'];
 
-        return $data->toArray();
+        return $record->toArray();
     }
 
-    public static function getFields(): array
+    public static function getFields($ownerRecord): array
     {
         return [
             PhoneInput::make('whatsapp_phone')
                 ->label('Phone Number')
                 ->columnStart(1)
+                ->rules(['phone:AUTO'])
                 ->validationMessages([
                     'phone' => 'The :attribute number is not valid.',
                 ])
-                ->required()
                 ->live()
-                ->afterStateUpdated(function ($state, callable $set) {
-                    // Perform phone number validation when state is updated
-                    $validator = Validator::make(
-                        ['phone' => $state],
-                        ['phone' => 'phone:AUTO'] // AUTO detects country from the phone number
-                    );
+                ->afterStateUpdated(function ($state, Get $get) {
+                    self::validatePhone($state);
 
-                    if ($validator->fails()) {
-                        self::setValidAction(false);
-                    } else {
+                    if ($state === null && $get('whatsapp_message') !== '') {
                         self::setValidAction();
                     }
                 })
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
             Textarea::make('whatsapp_message')
+                ->afterStateUpdated(function ($state, Get $get) {
+                    if ($get('whatsapp_phone') !== '') {
+                        self::validatePhone($get('whatsapp_phone'));
+                    } elseif (! empty($state)) {
+                        self::setValidAction();
+                    }
+                })
+                ->live()
                 ->label('Message')
                 ->columnStart(1)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
         ];
+    }
+
+    public static function validatePhone($phone): void
+    {
+        $validator = Validator::make(
+            ['phone' => $phone],
+            ['phone' => 'phone:AUTO'] // AUTO detects country from the phone number
+        );
+
+        if ($validator->fails()) {
+            self::$phoneValidity = false;
+            self::setValidAction(false);
+        } else {
+            self::$phoneValidity = true;
+            self::setValidAction();
+        }
     }
 
     public static function visibleTo($actionType): bool
@@ -78,10 +99,40 @@ class ConnectwithWhatsApp implements ActionTypeInterface
         return 'Connect with WhatsApp';
     }
 
-    public static function display($value): string
+    public static function url($value, $ownerRecord): string
     {
-        $display = json_decode($value, true);
+        $wa = json_decode($value, true);
 
-        return $display['whatsapp_phone'].($display['whatsapp_message'] ? ' : '.$display['whatsapp_message'] : '');
+        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+
+        $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
+
+        return 'https://'.$link;
+    }
+
+    public static function display($value, $ownerRecord): string
+    {
+        $wa = json_decode($value, true);
+
+        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+
+        $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
+
+        $display = Str::ltrim($wa['whatsapp_phone'], '+').($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
+
+        return $display;
+    }
+
+    public static function displaySetup($value, $ownerRecord): string
+    {
+        $wa = json_decode($value, true);
+
+        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+
+        $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
+
+        $display = Str::ltrim($wa['whatsapp_phone'], '+').($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
+
+        return '<a target="_blank" href="https://'.$link.'">'.$display.'</a>';
     }
 }

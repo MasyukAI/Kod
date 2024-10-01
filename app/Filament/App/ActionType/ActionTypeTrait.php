@@ -6,7 +6,12 @@ use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManag
 
 trait ActionTypeTrait
 {
-    public static function display($value): string
+    public static function display($value, $ownerRecord): string
+    {
+        return $value;
+    }
+
+    public static function displaySetup($value, $ownerRecord): string
     {
         return $value;
     }
@@ -14,5 +19,10 @@ trait ActionTypeTrait
     public static function setValidAction($bool = true): void
     {
         ActionsRelationManager::$valid = $bool;
+    }
+
+    public static function url()
+    {
+        return null;
     }
 }

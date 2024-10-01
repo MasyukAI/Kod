@@ -18,8 +18,10 @@ use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
+use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
+use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -55,12 +57,12 @@ class ActionsRelationManager extends RelationManager
     {
         $fields = $this->selectField();
 
-        $fields = array_merge($fields, OpenURL::getFields());
-        $fields = array_merge($fields, OpenSecureURL::getFields());
-        $fields = array_merge($fields, DisplayMessage::getFields());
-        $fields = array_merge($fields, MakeCall::getFields());
-        $fields = array_merge($fields, ConnectwithFaceTime::getFields());
-        $fields = array_merge($fields, ConnectwithWhatsApp::getFields());
+        $fields = array_merge($fields, OpenURL::getFields($this->ownerRecord));
+        $fields = array_merge($fields, OpenSecureURL::getFields($this->ownerRecord));
+        $fields = array_merge($fields, DisplayMessage::getFields($this->ownerRecord));
+        $fields = array_merge($fields, MakeCall::getFields($this->ownerRecord));
+        $fields = array_merge($fields, ConnectwithFaceTime::getFields($this->ownerRecord));
+        $fields = array_merge($fields, ConnectwithWhatsApp::getFields($this->ownerRecord));
 
         // Merge bottom fields
         $fields = array_merge($fields, $this->bottomField());
@@ -93,6 +95,7 @@ class ActionsRelationManager extends RelationManager
         return [
             Forms\Components\TextInput::make('name')
                 ->label('Action Name')
+                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
                 ->autocapitalize('words')
                 ->columnSpan(1)
                 ->columnStart(1),
@@ -113,6 +116,7 @@ class ActionsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
+            ->recordAction(null)
             ->heading(null)
             ->recordClasses('actions-action')
             ->modifyQueryUsing(function (Builder $query) {
@@ -138,9 +142,15 @@ class ActionsRelationManager extends RelationManager
                                 ->searchable()
                                 ->lineClamp(1)
                                 ->wrap()
+                                ->openUrlInNewTab()
+                                ->url(function ($state, $record) {
+                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+
+                                    return $classWithNamespace::url($state, $this->ownerRecord);
+                                })
                                 ->formatStateUsing(function ($state, $record) {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
-                                    $data = $classWithNamespace::display($state);
+                                    $data = $classWithNamespace::display($state, $this->ownerRecord);
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
                                 }),
@@ -197,37 +207,43 @@ class ActionsRelationManager extends RelationManager
                         }
                     }),
             ])
+            ->actionsPosition(ActionsPosition::BeforeColumns)
+            ->headerActionsPosition(HeaderActionsPosition::Adaptive)
             ->actions([
-                Tables\Actions\EditAction::make()
-                    ->mountUsing(function (Form $form, $record) {
-                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
-                        $data = $classWithNamespace::getDataFillForm($record);
-                        self::$valid = true;
-                        $form->fill($data);
-                    })
-                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-                        $action->disabled(fn (): bool => ! self::$valid !== false);
-                        $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
-                    })
-                    ->modalHeading(fn ($record) => 'Edit '.($record->name ?? $record->action_type))
-                    ->mutateFormDataUsing(function ($data, $record) {
-                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
-                        $data = $classWithNamespace::setMutateDataForm($data);
+                Tables\Actions\ActionGroup::make([
+                    Tables\Actions\EditAction::make()
+                        ->icon('far-edit')
+                        ->color('primary')
+                        ->mountUsing(function (Form $form, $record) {
+                            $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                            $data = $classWithNamespace::getDataFillForm($record, $this->getOwnerRecord());
+                            self::$valid = true;
+                            $form->fill($data);
+                        })
+                        ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                            $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
+                            $action->disabled(fn (): bool => ! self::$valid !== false);
+                            $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
+                        })
+                        ->modalHeading(fn ($record) => 'Edit '.($record->name ?? $record->action_type))
+                        ->mutateFormDataUsing(function ($data, $record) {
+                            $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                            $data = $classWithNamespace::setMutateDataForm($data);
 
-                        return $data;
-                    })
-                    ->after(function ($record, Livewire $livewire) {
-                        if (! $record->is_active) {
-                            if (empty($this->getOwnerRecord()->action)) {
-                                $this->getOwnerRecord()->update(['is_active' => false]);
+                            return $data;
+                        })
+                        ->after(function ($record, Livewire $livewire) {
+                            if (! $record->is_active) {
+                                if (empty($this->getOwnerRecord()->action)) {
+                                    $this->getOwnerRecord()->update(['is_active' => false]);
+                                }
                             }
-                        }
-                        $livewire->dispatch('refreshKod');
-                        $this->forgetCache();
-                    }),
-                Tables\Actions\DeleteAction::make()
-                    ->hidden(fn ($record) => (bool) $record->is_active),
+                            $livewire->dispatch('refreshKod');
+                            $this->forgetCache();
+                        }),
+                    Tables\Actions\DeleteAction::make()
+                        ->hidden(fn ($record) => (bool) $record->is_active),
+                ]),
             ])
             ->bulkActions([
             ])
