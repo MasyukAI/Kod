@@ -549,7 +549,12 @@ class Subs extends ManageRelatedRecords
 
                                 return;
                             }
-                            if (Kod::where('kod', $state)->where('parent_id', $this->getRecord()->id)->exists()) {
+
+                            $exists = Kod::where('kod', $state)
+                                ->where('parent_id', $this->getRecord()->id)
+                                ->exists() || Preset::where('sub', $state)->exists();
+
+                            if ($exists) {
                                 $this->kodAvailability = false;
                             } else {
                                 $this->kodAvailability = true;
