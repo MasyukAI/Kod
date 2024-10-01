@@ -2,7 +2,6 @@
 
 namespace App\Filament\App\ActionType;
 
-use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Services\UrlParser;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
@@ -108,11 +107,6 @@ class OpenURL implements ActionTypeInterface
         }
 
         return $urlWithoutProtocol;
-    }
-
-    public static function setValidAction($bool = true): void
-    {
-        ActionsRelationManager::$valid = $bool;
     }
 
     public static function visibleTo($actionType): bool
