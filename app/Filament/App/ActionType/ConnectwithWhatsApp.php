@@ -2,7 +2,6 @@
 
 namespace App\Filament\App\ActionType;
 
-use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
@@ -10,6 +9,8 @@ use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 
 class ConnectwithWhatsApp implements ActionTypeInterface
 {
+    use ActionTypeTrait;
+
     public static function getDataFillForm($data): array
     {
         $dataToFill = json_decode($data['value'], true);
@@ -50,11 +51,6 @@ class ConnectwithWhatsApp implements ActionTypeInterface
                 ->columnStart(1)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
         ];
-    }
-
-    public static function setValidAction($bool = true): void
-    {
-        ActionsRelationManager::$valid = $bool;
     }
 
     public static function visibleTo($actionType): bool

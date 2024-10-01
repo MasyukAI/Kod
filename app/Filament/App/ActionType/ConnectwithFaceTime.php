@@ -2,7 +2,6 @@
 
 namespace App\Filament\App\ActionType;
 
-use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
@@ -87,11 +86,6 @@ class ConnectwithFaceTime implements ActionTypeInterface
     public static function visibleTo($actionType): bool
     {
         return $actionType === 'Connect with FaceTime';
-    }
-
-    public static function setValidAction($bool = true): void
-    {
-        ActionsRelationManager::$valid = $bool;
     }
 
     public static function setMutateDataForm($data): array
