@@ -8,6 +8,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Pages\Auth\EditProfile as BaseEditProfile;
+use Stevebauman\Location\Facades\Location;
 
 class EditProfile extends BaseEditProfile
 {
@@ -35,6 +36,15 @@ class EditProfile extends BaseEditProfile
                     }),
                 Hidden::make('country_code'),
             ]);
+    }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        if (empty($data['country_code'])) {
+            $data['country'] = Location::get()->countryName;
+        }
+
+        return $data;
     }
 
     protected function getRedirectUrl(): string
