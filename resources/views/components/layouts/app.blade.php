@@ -31,8 +31,23 @@
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>
-    <body class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased">
-        <div class="self-end" x-data>
+    <body
+        class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
+        x-data
+    >
+        <div class="fixed right-0 top-0 m-4">
+            <div class="fixed right-0 top-0 m-4">
+                <button
+                    @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
+                    id="signInButton"
+                    type="button"
+                    class="mb-2 me-2 rounded-lg bg-gradient-to-r from-green-400 via-green-500 to-green-600 px-5 py-2.5 text-center text-sm font-medium text-white shadow-lg shadow-green-500/50 hover:bg-gradient-to-br focus:outline-none focus:ring-4 focus:ring-green-300 dark:shadow-lg dark:shadow-green-800/80 dark:focus:ring-green-800"
+                >
+                    Sign In
+                </button>
+            </div>
+        </div>
+        <div class="self-end">
             <img
                 @click="$dispatch('clear')"
                 class="m-auto w-28 cursor-pointer sm:w-32 md:w-36"
@@ -57,6 +72,20 @@
                 </div>
             </div>
         </div>
+
+        <!-- JavaScript for Button Transformation -->
+        {{-- <script> --}}
+        {{-- document.getElementById('signInButton').addEventListener('click', function () { --}}
+        {{-- // Simulate successful sign-in --}}
+        {{-- const userInitials = 'SF'; // Replace with dynamic initials from the signed-in user --}}
+
+        {{-- // Change button to circular shape with initials --}}
+        {{-- this.innerHTML = userInitials; --}}
+        {{-- this.classList.remove('px-5', 'py-2.5', 'text-sm'); // Remove padding and small text size --}}
+        {{-- this.classList.add('h-10', 'w-10', 'rounded-full', 'text-lg', 'flex', 'items-center', 'justify-center'); --}}
+        {{-- }); --}}
+        {{-- </script> --}}
+
         @livewireScriptConfig
     </body>
 </html>
