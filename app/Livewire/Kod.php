@@ -32,10 +32,16 @@ class Kod extends Component
 
     protected bool $auth = false;
 
+    protected bool $directLink = false;
+
+    protected string $goToUrl;
+
     private $kod;
 
     public function mount(string $inputKod = ''): void
     {
+        $this->directLink = true;
+
         if (! empty($this->inputKod)) {
             $this->handleInputKod();
             if ($this->kod) {
@@ -178,10 +184,12 @@ class Kod extends Component
     protected function goToUrl(): void
     {
         $classWithNamespace = (new ActionTypeParser($this->kod->action))();
-        $goToUrl = $classWithNamespace::goToUrl($this->kod);
+        $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
 
         $this->dispatch('resetAll');
-        $this->redirect($goToUrl);
+        if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
+            $this->redirect($this->goToUrl);
+        }
     }
 
     protected function displayMessage(): void
@@ -296,19 +304,15 @@ class Kod extends Component
         }
     }
 
-    //    #[Computed]
-
     public function render(): View
     {
-        //        $layout = in_array($this->kod?->action?->type?->protocol, ['whatsapp:', 'facetime:', 'tel:', 'googlemaps:'])
-        //            ? 'components.layouts.deep'
-        //            : 'components.layouts.app';
-        //
-        //        // Provide a fallback layout in case of null
-        //        $layout = $layout ?? 'components.layouts.app';
+        $state = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
+
+        if ($state) {
+            return view('livewire.kod')
+                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl]);
+        }
 
         return view('livewire.kod');
-        //            ->layout($layout)
-        //            ->with('protocol', $this->kod?->action?->type?->protocol);
     }
 }

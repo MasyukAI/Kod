@@ -1,3 +1,7 @@
+@props([
+    'goToUrl',
+])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -11,12 +15,11 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ asset('images/favgreen.ico') }}" type="image/x-icon" />
         <title>Kod <></title>
-        @vite('resources/js/kod.js')
     </head>
     <body>
         <script>
             window.onload = function () {
-                window.location.href = '{{ $protocol }}';
+                window.location.href = '{{ $goToUrl }}';
             };
         </script>
     </body>
