@@ -7,6 +7,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 
 class ConnectwithFaceTime implements ActionTypeInterface
@@ -46,6 +47,9 @@ class ConnectwithFaceTime implements ActionTypeInterface
                     'phone' => 'The :attribute number is not valid.',
                 ])
                 ->required()
+                ->ipLookup(function () {
+                    return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
+                })
                 ->live()
                 ->afterStateUpdated(function ($state, callable $set) {
                     // Perform phone number validation when state is updated
@@ -60,7 +64,7 @@ class ConnectwithFaceTime implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) => $get('facetime_type') === 'phone'),
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('facetime_type') === 'phone'),
             TextInput::make('facetime_email')
                 ->label('Email')
                 ->email()
@@ -79,7 +83,7 @@ class ConnectwithFaceTime implements ActionTypeInterface
                     }
                 })
                 ->live()
-                ->visible(fn (Get $get) => $get('facetime_type') === 'email'),
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('facetime_type') === 'email'),
         ];
     }
 

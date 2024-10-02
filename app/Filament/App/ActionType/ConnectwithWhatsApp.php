@@ -6,7 +6,9 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
+use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
 class ConnectwithWhatsApp implements ActionTypeInterface
 {
@@ -29,7 +31,11 @@ class ConnectwithWhatsApp implements ActionTypeInterface
         return [
             PhoneInput::make('whatsapp_phone')
                 ->label('Phone Number')
+                ->focusNumberFormat(PhoneInputNumberType::E164)
                 ->columnStart(1)
+                ->ipLookup(function () {
+                    return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
+                })
                 ->rules(['phone:AUTO'])
                 ->validationMessages([
                     'phone' => 'The :attribute number is not valid.',
