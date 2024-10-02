@@ -39,6 +39,7 @@
         "mallardduck/blade-lucide-icons": "^1.23",
         "malzariey/filament-daterangepicker-filter": "^2.5",
         "mckenziearts/blade-untitledui-icons": "^1.3",
+        "mobiledetect/mobiledetectlib": "^4.8",
         "monicahq/laravel-cloudflare": "^3.7",
         "nnjeim/world": "^1.1",
         "owen-it/laravel-auditing": "^13.6",

@@ -18,8 +18,28 @@
     </head>
     <body>
         <script>
-            window.onload = function () {
+            function openProtocol() {
+                // Store the current time
+                const startTime = Date.now();
+
+                // Change the window location to the protocol URL
                 window.location.href = '{{ $goToUrl }}';
+
+                // Set a timeout to check if the app opened
+                const timeoutId = setTimeout(() => {
+                    // Calculate the time taken for the redirect
+                    const timeTaken = Date.now() - startTime;
+
+                    // If the time taken is less than the timeout, it means the protocol was not supported
+                    if (timeTaken < 5000) {
+                        alert('The action for this KOD is not supportec on you device');
+                        window.location.href = 'https://kod.to';
+                    }
+                }, 5000);
+            }
+
+            window.onload = function () {
+                openProtocol();
             };
         </script>
     </body>
