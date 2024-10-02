@@ -42,6 +42,21 @@
             />
         </div>
         {{ $slot }}
+        <div class="sticky-bar w-full p-4 text-sm text-gray-300">
+            <div class="flex w-full flex-wrap justify-between">
+                <!-- Left side -->
+                <div class="left-side">
+                    <a href="#" class="mx-2 hover:text-white">About</a>
+                    <a href="#" class="mx-2 hover:text-white">How Kod Works</a>
+                </div>
+
+                <!-- Right side -->
+                <div class="right-side">
+                    <a href="#" class="mx-2 hover:text-white">Privacy</a>
+                    <a href="#" class="mx-2 hover:text-white">Terms</a>
+                </div>
+            </div>
+        </div>
         @livewireScriptConfig
     </body>
 </html>

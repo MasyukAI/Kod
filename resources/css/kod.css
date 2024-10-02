@@ -188,3 +188,43 @@ input[type="password"] {
 .fi-modal-content {
     @apply break-words !important;
 }
+
+.sticky-bar {
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    padding: 1rem;
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+}
+
+.left-side, .right-side {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+a {
+    margin: 0 0.5rem;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+    .sticky-bar .flex {
+        align-items: center;
+        flex-direction: column; /* Stack left and right vertically */
+    }
+
+    .left-side, .right-side {
+        justify-content: center; /* Center the content horizontally */
+        margin-bottom: 1rem; /* Add spacing between the sections */
+    }
+
+    .right-side {
+        margin-bottom: 0; /* Remove margin on the last item */
+    }
+}
