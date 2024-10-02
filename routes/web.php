@@ -3,13 +3,19 @@
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
+use Laravel\Socialite\Facades\Socialite;
 use Stevebauman\Location\Facades\Location;
 
-Route::get('/defer', function () {
+Route::get('/session', function () {
 
-    defer(fn () => 1 + 1);
-
+    dd(session()->all());
     // ...
+});
+
+Route::get('/socialite', function () {
+    $user = Socialite::driver('google')->user();
+
+    dd($user);
 });
 
 Route::get('/geo', 'App\Http\Controllers\GeoController@index');

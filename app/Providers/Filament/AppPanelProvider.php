@@ -78,6 +78,7 @@ class AppPanelProvider extends PanelProvider
                         Provider::make('google')
                             ->label('Google')
                             ->icon('fab-google')
+                            ->scopes(['openid', 'profile', 'email'])
                             ->color(Color::hex('#2f2a6b'))
                             ->outlined(false)
                             ->stateless(),
