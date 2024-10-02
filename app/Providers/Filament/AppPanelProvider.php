@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\Login;
 use App\Http\Middleware\JsFilamentData;
+use App\Models\SocialiteUser;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
@@ -83,7 +84,8 @@ class AppPanelProvider extends PanelProvider
                             ->outlined(false),
                     ])
                     // (optional) Enable/disable registration of new (socialite-) users.
-                    ->registration(),
+                    ->registration()
+                    ->socialiteUserModelClass(SocialiteUser::class),
                 //                    // (optional) Enable/disable registration of new (socialite-) users using a callback.
                 //                    // In this example, a login flow can only continue if there exists a user (Authenticatable) already.
                 //                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
