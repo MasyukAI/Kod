@@ -50,6 +50,11 @@ class MakeCall implements ActionTypeInterface
         return $actionType === 'Make Call';
     }
 
+    public static function goToUrl($kod): string
+    {
+        return 'tel://'.$kod->value;
+    }
+
     public static function setMutateDataForm($data): array
     {
         $data['value'] = $data['phone'];

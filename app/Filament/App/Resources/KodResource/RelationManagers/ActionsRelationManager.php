@@ -116,6 +116,7 @@ class ActionsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
+            ->defaultSort('is_active', 'desc')
             ->recordAction(null)
             ->heading(null)
             ->recordClasses('actions-action')
@@ -146,7 +147,7 @@ class ActionsRelationManager extends RelationManager
                                 ->url(function ($state, $record) {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
-                                    return $classWithNamespace::url($state, $this->ownerRecord);
+                                    return $classWithNamespace::url($state, $this->ownerRecord->preset);
                                 })
                                 ->formatStateUsing(function ($state, $record) {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();

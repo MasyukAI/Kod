@@ -154,12 +154,21 @@ class OpenURL implements ActionTypeInterface
         return 'Go to '.$hostName;
     }
 
-    public static function url($value, $ownerRecord): string
+    public static function url($value, $preset): string
     {
-        if ($ownerRecord->preset_id) {
-            return 'http://'.($ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix);
+        if ($preset) {
+            return 'http://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
         } else {
             return 'http://'.$value;
+        }
+    }
+
+    public static function goToUrl($kod): string
+    {
+        if ($kod->preset_id) {
+            return 'http://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+        } else {
+            return 'http://'.$kod->value;
         }
     }
 

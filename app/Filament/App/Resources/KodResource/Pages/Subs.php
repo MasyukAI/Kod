@@ -177,7 +177,7 @@ class Subs extends ManageRelatedRecords
                                     if ($record?->action_type) {
                                         $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
-                                        return $classWithNamespace::url($state, $record);
+                                        return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
                                 ->formatStateUsing(function ($state, $record) {

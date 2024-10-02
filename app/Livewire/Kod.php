@@ -92,12 +92,19 @@ class Kod extends Component
                         ->where('actions.is_active', true)
                         ->whereNull('actions.deleted_at');
                 })
+                ->leftJoin('presets', function ($join) {
+                    $join->on('kods.preset_id', '=', 'presets.id')
+                        ->whereNull('presets.deleted_at');
+                })
                 ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select(
                     [
                         'kods.is_secure',
                         'kods.passcode',
                         'kods.password',
+                        'kods.preset_id',
+                        'presets.prefix',
+                        'presets.suffix',
                         'actions.value',
                         'action_types.key',
                         'action_types.protocol',
@@ -158,33 +165,28 @@ class Kod extends Component
         }
 
         $this->execute();
-
     }
 
     protected function execute(): void
     {
-        match ($this->kod->protocol) {
-            'http://', 'https://' => $this->goToUrl(),
-            'filament-message' => $this->displayMessage(),
-            default => $this->goToProtocol(),
+        match ($this->kod->key) {
+            'url' => $this->goToUrl(),
+            'modal' => $this->displayMessage(),
         };
     }
 
     protected function goToUrl(): void
     {
+        $classWithNamespace = (new ActionTypeParser($this->kod->action))();
+        $goToUrl = $classWithNamespace::goToUrl($this->kod);
+
         $this->dispatch('resetAll');
-        $this->redirect($this->kod->protocol.$this->kod->value);
+        $this->redirect($goToUrl);
     }
 
     protected function displayMessage(): void
     {
         $this->dispatch('open-modal', id: 'message-dialog');
-    }
-
-    protected function goToProtocol(): void
-    {
-        $this->dispatch('resetAll');
-        $this->redirect($this->kod->protocol.$this->kod->value);
     }
 
     public function resetAll(): void

@@ -164,12 +164,21 @@ class OpenSecureURL implements ActionTypeInterface
         return 'Go to '.$hostName;
     }
 
-    public static function url($value, $ownerRecord): string
+    public static function url($value, $preset): string
     {
-        if ($ownerRecord->preset_id) {
-            return 'https://'.($ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix);
+        if ($preset) {
+            return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
         } else {
             return 'https://'.$value;
+        }
+    }
+
+    public static function goToUrl($kod): string
+    {
+        if ($kod->preset_id) {
+            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+        } else {
+            return 'https://'.$kod->value;
         }
     }
 

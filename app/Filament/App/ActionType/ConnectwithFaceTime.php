@@ -88,6 +88,11 @@ class ConnectwithFaceTime implements ActionTypeInterface
         return $actionType === 'Connect with FaceTime';
     }
 
+    public static function goToUrl($kod): string
+    {
+        return 'facetime:'.$kod->value;
+    }
+
     public static function setMutateDataForm($data): array
     {
         if (array_key_exists('facetime_email', $data)) {

@@ -110,6 +110,17 @@ class ConnectwithWhatsApp implements ActionTypeInterface
         return 'https://'.$link;
     }
 
+    public static function goToUrl($kod): string
+    {
+        $wa = json_decode($kod->value, true);
+
+        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+
+        $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
+
+        return 'https://'.$link;
+    }
+
     public static function display($value, $ownerRecord): string
     {
         $wa = json_decode($value, true);
