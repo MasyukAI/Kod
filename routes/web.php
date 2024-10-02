@@ -2,8 +2,8 @@
 
 use App\Livewire\Hub;
 use App\Livewire\Kod;
+use DutchCodingCompany\FilamentSocialite\Models\SocialiteUser;
 use Illuminate\Support\Facades\Route;
-use Laravel\Socialite\Facades\Socialite;
 use Stevebauman\Location\Facades\Location;
 
 Route::get('/session', function () {
@@ -13,9 +13,10 @@ Route::get('/session', function () {
 });
 
 Route::get('/socialite', function () {
-    $user = Socialite::driver('google')->stateless()->user();
+    $token = '2wTybxZr9iVHkK4thsNwbA6wYpyddYXGRn4ByI8U';
+    $user = new SocialiteUser;
 
-    dd($user);
+    dd($user->user());
 });
 
 Route::get('/geo', 'App\Http\Controllers\GeoController@index');

@@ -72,16 +72,15 @@ class AppPanelProvider extends PanelProvider
                         Provider::make('github')
                             ->label('Github')
                             ->icon('fab-github')
+                            ->scopes(['read:user'])
                             ->color(Color::hex('#2f2a6b'))
-                            ->outlined(false)
-                            ->stateless(),
+                            ->outlined(false),
                         Provider::make('google')
                             ->label('Google')
                             ->icon('fab-google')
                             ->scopes(['openid', 'profile', 'email'])
                             ->color(Color::hex('#2f2a6b'))
-                            ->outlined(false)
-                            ->stateless(),
+                            ->outlined(false),
                     ])
                     // (optional) Enable/disable registration of new (socialite-) users.
                     ->registration(),

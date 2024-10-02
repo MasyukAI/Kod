@@ -34,6 +34,7 @@
         "itsgoingd/clockwork": "^5.2",
         "laravel/framework": "^11.9",
         "laravel/octane": "^2.3",
+        "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.9",
         "mallardduck/blade-boxicons": "^2.4",
         "mallardduck/blade-lucide-icons": "^1.23",
