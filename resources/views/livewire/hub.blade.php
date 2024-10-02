@@ -16,7 +16,13 @@
                 alt="Kod"
             />
             <h1 class="mb-5 mt-3 text-center text-2xl font-extrabold">
-                <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">< {{ $inputKod }} ></a>
+                <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
+                    <span class="kod-value-style inline-flex items-center">
+                        <x-gmdi-chevron-left-r class="h-8 w-8" />
+                        <span class="align-middle">{{ $inputKod }}</span>
+                        <x-gmdi-chevron-right-r class="h-8 w-8" />
+                    </span>
+                </a>
             </h1>
 
             @foreach ($hubs as $sub)
