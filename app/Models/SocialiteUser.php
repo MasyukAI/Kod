@@ -27,8 +27,6 @@ class SocialiteUser extends Model implements FilamentSocialiteUserContract
 
     public static function createForProvider(string $provider, SocialiteUserContract $oauthUser, Authenticatable $user): self
     {
-        dd($oauthUser);
-
         return self::query()
             ->create([
                 'user_id' => $user->getKey(),
