@@ -13,7 +13,7 @@ Route::get('/session', function () {
 });
 
 Route::get('/socialite', function () {
-    $user = Socialite::driver('google')->user();
+    $user = Socialite::driver('google')->stateless()->user();
 
     dd($user);
 });
