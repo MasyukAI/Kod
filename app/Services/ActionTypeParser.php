@@ -10,7 +10,7 @@ class ActionTypeParser
 
     public function __invoke(): string
     {
-        $className = ucfirst(Str::camel($this->actionType));
+        $className = Str::replace(' ', '', $this->actionType);
         $classWithNamespace = "App\\Filament\\App\\ActionType\\$className";
 
         return $classWithNamespace;
