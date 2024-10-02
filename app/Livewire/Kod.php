@@ -119,7 +119,7 @@ class Kod extends Component
                 )
                 ->where(function ($query) {
                     if (! is_null($this->theSub)) {
-                        $query->where('sub', $this->theKod.'/'.$this->theSub);
+                        $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
                     } else {
                         $query->where('kod', $this->theKod)
                             ->whereNull('parent_id');
