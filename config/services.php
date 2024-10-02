@@ -28,6 +28,8 @@ return [
         'client_id' => env('GITHUB_CLIENT_ID'),
         'client_secret' => env('GITHUB_CLIENT_SECRET'),
         'redirect' => env('GITHUB_REDIRECT_URI'),
+        'scopes' => ['read:user'],
+        'stateless' => true,
     ],
 
     'twitter' => [
@@ -40,6 +42,7 @@ return [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
+        'stateless' => true,
     ],
 
     'slack' => [
@@ -49,4 +52,11 @@ return [
         ],
     ],
 
+    'senangpay' => [
+        'merchant_id' => env('SENANGPAY_MERCHANT_ID'),
+        'secret_key' => env('SENANGPAY_SECRET_KEY'),
+        'url' => env('SENANGPAY_URL'),
+        'get_tokenization' => env('SENANGPAY_GET_TOKENIZATION'),
+        'url_default' => env('SENANGPAY_URL_DEFAULT'),
+    ],
 ];
