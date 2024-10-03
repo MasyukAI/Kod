@@ -35,70 +35,80 @@
         class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
         x-data
     >
-        <div class="fixed right-0 top-0 m-4">
-            <div class="fixed right-0 top-0 m-4">
-                @auth
-                    <!-- Check if the user has an avatar (from OAuth) or use initials -->
-                    <div x-data="{ open: false }" class="relative">
-                        <button
-                            @click="open = !open"
-                            type="button"
-                            class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-600 shadow-lg focus:outline-none"
-                        >
-                            @if (auth()->user()->getAvatar())
-                                <!-- Show avatar if available -->
+        <div class="fixed right-0 top-0 m-4 md:mr-6 lg:mr-8">
+            @auth
+                <!-- Check if the user has an avatar (from OAuth) or use uiAvatar -->
+                <div x-data="{ open: false }" class="relative">
+                    <button
+                        @click="open = !open"
+                        type="button"
+                        class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-200 text-gray-600 shadow-lg focus:outline-none"
+                    >
+                        @php
+                            // Attempt to get the avatar from Socialite or use the uiAvatar function if none exists
+                            $avatar =
+                                auth()
+                                    ->user()
+                                    ->getAvatar() ?:
+                                auth()
+                                    ->user()
+                                    ->uiAvatar(auth()->user());
+                        @endphp
+
+                        @if ($avatar)
+                            <!-- Show avatar if available, styled like the sign-in button -->
+                            <span
+                                class="relative overflow-hidden rounded-full bg-gradient-to-br from-teal-300 to-lime-300 p-0.5"
+                            >
                                 <img
-                                    class="h-full w-full rounded-full"
-                                    src="{{ auth()->user()->getAvatar() }}"
+                                    class="h-8 w-8 rounded-full transition-all duration-75 ease-in"
+                                    src="{{ $avatar }}"
                                     alt="User Avatar"
                                 />
-                            @else
-                                <!-- Show initials if no avatar -->
-                                <span class="text-lg font-bold">
-                                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                                </span>
-                            @endif
-                        </button>
+                            </span>
+                        @endif
+                    </button>
 
-                        <!-- Dropdown menu (optional) -->
-                        <div
-                            x-show="open"
-                            @click.away="open = false"
-                            class="absolute right-0 mt-2 w-48 rounded-md bg-white py-2 shadow-lg"
-                        >
+                    <!-- Dropdown menu -->
+                    <div
+                        x-show="open"
+                        @click.away="open = false"
+                        class="absolute right-0 mt-2 w-36 overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ease-in-out"
+                    >
+                        <div id="menu" class="bg-gradient-to-br from-teal-300 to-lime-300 p-1">
                             <a
-                                href="https://{{ config('filament.app_domain') }}/profile"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                                href="https://{{ config('filament.app_domain') }}"
+                                class="flex items-center px-3 py-1 text-sm text-gray-700 no-underline transition duration-150 ease-in-out hover:bg-gradient-to-br hover:from-teal-400 hover:to-lime-400"
                             >
-                                Profile
+                                App
                             </a>
                             <form method="POST" action="https://{{ config('filament.app_domain') }}/logout">
                                 @csrf
                                 <button
                                     type="submit"
-                                    class="block w-full px-4 py-2 text-left text-gray-700 hover:bg-gray-100"
+                                    class="flex w-full items-center px-3 py-1 text-left text-sm text-gray-700 no-underline transition duration-150 ease-in-out hover:bg-gradient-to-br hover:from-teal-400 hover:to-lime-400"
                                 >
                                     Logout
                                 </button>
                             </form>
                         </div>
                     </div>
-                @else
-                    <!-- If user is not authenticated, show sign-in button -->
-                    <button
-                        @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
-                        id="signInButton"
-                        type="button"
-                        class="group relative mb-1 me-1 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-xs font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
+                </div>
+            @else
+                <!-- If user is not authenticated, show sign-in button -->
+                <button
+                    @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
+                    id="signInButton"
+                    type="button"
+                    class="group relative mb-1 me-1 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-xs font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
+                >
+                    <span
+                        class="relative rounded-md bg-white px-4 py-2 transition-all duration-75 ease-in group-hover:bg-opacity-0 dark:bg-gray-900"
                     >
-                        <span
-                            class="relative rounded-md bg-white px-4 py-2 transition-all duration-75 ease-in group-hover:bg-opacity-0 dark:bg-gray-900"
-                        >
-                            Sign In
-                        </span>
-                    </button>
-                @endauth
-            </div>
+                        Sign In
+                    </span>
+                </button>
+            @endauth
         </div>
 
         <div class="self-end">

@@ -47,7 +47,7 @@ class AppPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 MenuItem::make()
-                    ->label('Kod.to')
+                    ->label('kod.to')
                     ->url(fn (): string => config('app.url'))
                     ->icon('heroicon-o-cog-6-tooth'),
                 'profile' => MenuItem::make()->label('Profile'),

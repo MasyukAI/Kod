@@ -252,3 +252,7 @@ a {
 .google-sign-in-circle:hover {
     background-color: #f8f9fa;
 }
+
+#menu a {
+    margin: 0 !important;
+}
