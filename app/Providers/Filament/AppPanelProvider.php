@@ -13,6 +13,7 @@ use DutchCodingCompany\FilamentSocialite\Provider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\MenuItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -43,6 +44,14 @@ class AppPanelProvider extends PanelProvider
             ->colors([
                 'gray' => '#081c15',
                 'primary' => '#33cc33',
+            ])
+            ->userMenuItems([
+                MenuItem::make()
+                    ->label('Kod.to')
+                    ->url(fn (): string => config('app.url'))
+                    ->icon('heroicon-o-cog-6-tooth'),
+                'profile' => MenuItem::make()->label('Profile'),
+                'logout' => MenuItem::make()->label('Log out'),
             ])
             ->discoverResources(in: app_path('Filament/App/Resources'), for: 'App\\Filament\\App\\Resources')
             ->discoverPages(in: app_path('Filament/App/Pages'), for: 'App\\Filament\\App\\Pages')

@@ -6,6 +6,7 @@ namespace App\Models;
 use App\Services\TestKodGenerator;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,7 +15,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, HasAvatar
 {
     use HasFactory;
     use HasPanelShield;
@@ -113,6 +114,20 @@ class User extends Authenticatable implements FilamentUser
     public function socialiteUsers(): HasMany
     {
         return $this->hasMany(SocialiteUser::class);
+    }
+
+    public function getFilamentAvatarUrl(): ?string
+    {
+        // Get the Socialite user to check for an available avatar
+        $socialiteUser = $this->getSocialiteUser();
+
+        // If there's a socialite user and it has an avatar, return that avatar URL
+        if ($socialiteUser && $socialiteUser->avatar) {
+            return $socialiteUser->avatar; // Return the avatar from the socialite user
+        }
+
+        // Otherwise, return the default avatar URL
+        return $this->avatar_url;
     }
 
     protected function casts(): array
