@@ -11,18 +11,21 @@ use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 
 class SocialiteUser extends Model implements FilamentSocialiteUserContract
 {
-    protected $fillable = [
-        'user_id',
-        'provider',
-        'provider_id',
-    ];
-
     public static function findForProvider(string $provider, SocialiteUserContract $oauthUser): ?self
     {
-        return self::query()
+        // Attempt to find the user
+        $user = self::query()
             ->where('provider', $provider)
             ->where('provider_id', $oauthUser->getId())
             ->first();
+
+        // If the user is found, check if avatar has changed, then update it
+        if ($user && $user->avatar !== $oauthUser->getAvatar()) {
+            $user->update(['avatar' => $oauthUser->getAvatar()]);
+            $user->avatar = $oauthUser->getAvatar(); // Manually set the updated avatar
+        }
+
+        return $user;
     }
 
     public static function createForProvider(string $provider, SocialiteUserContract $oauthUser, Authenticatable $user): self
@@ -32,15 +35,13 @@ class SocialiteUser extends Model implements FilamentSocialiteUserContract
                 'user_id' => $user->getKey(),
                 'provider' => $provider,
                 'provider_id' => $oauthUser->getId(),
+                'avatar' => $oauthUser->getAvatar(),
+
             ]);
     }
 
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\Illuminate\Database\Eloquent\Model, $this>
-     */
     public function user(): BelongsTo
     {
-        /** @var class-string<\Illuminate\Database\Eloquent\Model&\Illuminate\Contracts\Auth\Authenticatable> */
         $user = FilamentSocialitePlugin::current()->getUserModelClass();
 
         return $this->belongsTo($user);
