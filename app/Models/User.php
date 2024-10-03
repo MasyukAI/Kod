@@ -85,6 +85,36 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Qr::class);
     }
 
+    /**
+     * Get the avatar of the user from the current provider's SocialiteUser.
+     */
+    public function getAvatar(): ?string
+    {
+        $socialiteUser = $this->getSocialiteUser();
+
+        return $socialiteUser ? $socialiteUser->avatar : null;
+    }
+
+    /**
+     * Get the SocialiteUser for the currently logged-in provider.
+     */
+    public function getSocialiteUser(): ?SocialiteUser
+    {
+        $provider = session('auth_provider');
+
+        // Retrieve the socialite user based on the current provider
+        if ($provider) {
+            return $this->socialiteUsers()->where('provider', $provider)->first();
+        }
+
+        return null; // Return null if no provider is found in session
+    }
+
+    public function socialiteUsers(): HasMany
+    {
+        return $this->hasMany(SocialiteUser::class);
+    }
+
     protected function casts(): array
     {
         return

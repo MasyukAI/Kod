@@ -25,6 +25,8 @@ class SocialiteUser extends Model implements FilamentSocialiteUserContract
             $user->avatar = $oauthUser->getAvatar(); // Manually set the updated avatar
         }
 
+        session(['auth_provider' => $provider, 'auth_avatar' => $oauthUser->getAvatar()]);
+
         return $user;
     }
 

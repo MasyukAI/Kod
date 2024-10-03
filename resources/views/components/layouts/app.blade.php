@@ -37,16 +37,70 @@
     >
         <div class="fixed right-0 top-0 m-4">
             <div class="fixed right-0 top-0 m-4">
-                <button
-                    @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
-                    id="signInButton"
-                    type="button"
-                    class="mb-2 me-2 rounded-lg bg-gradient-to-r from-green-400 via-green-500 to-green-600 px-5 py-2.5 text-center text-sm font-medium text-white shadow-lg shadow-green-500/50 hover:bg-gradient-to-br focus:outline-none focus:ring-4 focus:ring-green-300 dark:shadow-lg dark:shadow-green-800/80 dark:focus:ring-green-800"
-                >
-                    Sign In
-                </button>
+                @auth
+                    <!-- Check if the user has an avatar (from OAuth) or use initials -->
+                    <div x-data="{ open: false }" class="relative">
+                        <button
+                            @click="open = !open"
+                            type="button"
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-600 shadow-lg focus:outline-none"
+                        >
+                            @if (auth()->user()->getAvatar())
+                                <!-- Show avatar if available -->
+                                <img
+                                    class="h-full w-full rounded-full"
+                                    src="{{ auth()->user()->getAvatar() }}"
+                                    alt="User Avatar"
+                                />
+                            @else
+                                <!-- Show initials if no avatar -->
+                                <span class="text-lg font-bold">
+                                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                </span>
+                            @endif
+                        </button>
+
+                        <!-- Dropdown menu (optional) -->
+                        <div
+                            x-show="open"
+                            @click.away="open = false"
+                            class="absolute right-0 mt-2 w-48 rounded-md bg-white py-2 shadow-lg"
+                        >
+                            <a
+                                href="https://{{ config('filament.app_domain') }}/profile"
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                            >
+                                Profile
+                            </a>
+                            <form method="POST" action="https://{{ config('filament.app_domain') }}/logout">
+                                @csrf
+                                <button
+                                    type="submit"
+                                    class="block w-full px-4 py-2 text-left text-gray-700 hover:bg-gray-100"
+                                >
+                                    Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <!-- If user is not authenticated, show sign-in button -->
+                    <button
+                        @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
+                        id="signInButton"
+                        type="button"
+                        class="group relative mb-1 me-1 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-xs font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
+                    >
+                        <span
+                            class="relative rounded-md bg-white px-4 py-2 transition-all duration-75 ease-in group-hover:bg-opacity-0 dark:bg-gray-900"
+                        >
+                            Sign In
+                        </span>
+                    </button>
+                @endauth
             </div>
         </div>
+
         <div class="self-end">
             <img
                 @click="$dispatch('clear')"
