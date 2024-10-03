@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Http\Responses\LogoutResponse;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TextInput;
+use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -71,6 +73,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
+
         //        FilamentView::registerRenderHook(
         //            PanelsRenderHook::HEAD_END,
         //            function (): string {
