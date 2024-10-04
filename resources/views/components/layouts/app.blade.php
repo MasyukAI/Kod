@@ -121,7 +121,7 @@
             />
         </div>
         {{ $slot }}
-        <div class="sticky-bar -text-[10px] w-full p-4 text-gray-300 sm:text-xs md:text-sm">
+        <div class="sticky-bar w-full p-4 text-[10px] text-gray-300 sm:text-xs md:text-sm">
             <div class="flex w-full flex-wrap justify-between">
                 <!-- Left side -->
                 <div class="left-side">
