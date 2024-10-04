@@ -19,9 +19,7 @@ class Directory extends Page implements HasForms
 
     protected static string $view = 'filament.app.pages.directory';
 
-    protected static ?int $navigationSort = 10;
-
-    public $search;
+    protected static ?int $navigationSort = 20;
 
     protected ?string $heading = '';
 

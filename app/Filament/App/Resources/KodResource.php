@@ -33,7 +33,6 @@ use Filament\Forms\Get;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
-use Filament\Pages\SubNavigationPosition;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\ActionSize;
@@ -67,7 +66,9 @@ class KodResource extends Resource
 
     protected static ?string $navigationIcon = 'untitledui-code-snippet';
 
-    protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
+    protected static ?int $navigationSort = 0;
+
+    //protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
     public static function table(Table $table): Table
     {
