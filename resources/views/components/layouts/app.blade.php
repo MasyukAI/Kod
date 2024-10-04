@@ -39,29 +39,35 @@
             @auth
                 <!-- Check if the user has an avatar (from OAuth) or use uiAvatar -->
                 <div x-data="{ open: false }" class="relative">
+                    @php
+                        // Attempt to get the avatar from Socialite or use the uiAvatar function if none exists
+                        $avatar =
+                            auth()
+                                ->user()
+                                ->getAvatar() ?:
+                            auth()
+                                ->user()
+                                ->uiAvatar(auth()->user());
+
+                        if (Str::startsWith($avatar, 'https://ui-avatars.com')) {
+                            $ui = true;
+                        } else {
+                            $ui = false;
+                        }
+                    @endphp
+
                     <button
                         @click="open = !open"
                         type="button"
-                        class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-200 text-gray-600 shadow-lg focus:outline-none"
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-gray-600 shadow-lg focus:outline-none"
                     >
-                        @php
-                            // Attempt to get the avatar from Socialite or use the uiAvatar function if none exists
-                            $avatar =
-                                auth()
-                                    ->user()
-                                    ->getAvatar() ?:
-                                auth()
-                                    ->user()
-                                    ->uiAvatar(auth()->user());
-                        @endphp
-
                         @if ($avatar)
                             <!-- Show avatar if available, styled like the sign-in button -->
                             <span
-                                class="relative overflow-hidden rounded-full bg-gradient-to-br from-teal-300 to-lime-300 p-0.5"
+                                class="{{ $ui ? 'p-0.5' : '' }} relative overflow-hidden rounded-full bg-gradient-to-br from-teal-300 to-lime-300"
                             >
                                 <img
-                                    class="h-8 w-8 rounded-full transition-all duration-75 ease-in"
+                                    class="h-full w-full rounded-full transition-all duration-75 ease-in"
                                     src="{{ $avatar }}"
                                     alt="User Avatar"
                                 />
@@ -100,10 +106,10 @@
                     @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
                     id="signInButton"
                     type="button"
-                    class="group relative mb-2 me-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs xl:text-sm dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
+                    class="group relative mb-2 me-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
                 >
                     <span
-                        class="relative rounded-md bg-black px-2 py-1 text-white transition-all duration-75 ease-in hover:text-black group-hover:bg-opacity-0 lg:px-3 lg:py-1.5 xl:px-4 xl:py-2 dark:bg-black"
+                        class="relative rounded-md bg-black px-2 py-1 text-white transition-all duration-75 ease-in hover:text-black group-hover:bg-opacity-0 lg:px-3 lg:py-1.5 dark:bg-black"
                     >
                         Sign In
                     </span>
