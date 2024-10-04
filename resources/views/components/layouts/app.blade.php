@@ -100,10 +100,10 @@
                     @click="window.location.href = 'https://{{ config('filament.app_domain') }}'"
                     id="signInButton"
                     type="button"
-                    class="group relative mb-2 me-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 sm:text-xs dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
+                    class="group relative mb-2 me-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-4 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs xl:text-sm dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
                 >
                     <span
-                        class="relative rounded-md bg-black px-2 py-1 text-white transition-all duration-75 ease-in hover:text-black group-hover:bg-opacity-0 sm:px-3 sm:py-1.5 md:px-4 md:py-2 dark:bg-black"
+                        class="relative rounded-md bg-black px-2 py-1 text-white transition-all duration-75 ease-in hover:text-black group-hover:bg-opacity-0 lg:px-3 lg:py-1.5 xl:px-4 xl:py-2 dark:bg-black"
                     >
                         Sign In
                     </span>
@@ -114,14 +114,14 @@
         <div class="self-end">
             <img
                 @click="$dispatch('clear')"
-                class="m-auto w-28 cursor-pointer sm:w-32 md:w-36"
+                class="m-auto w-28 cursor-pointer lg:w-32 xl:w-36"
                 src="{{ asset('storage/images/logo.png') }}"
                 alt="Kod application logo"
                 aria-label="Go to Kod application homepage"
             />
         </div>
         {{ $slot }}
-        <div class="sticky-bar w-full p-4 text-[10px] text-gray-300 sm:text-xs md:text-sm">
+        <div class="sticky-bar w-full p-4 text-[10px] text-gray-300 lg:text-xs xl:text-sm">
             <div class="flex w-full flex-wrap justify-between">
                 <!-- Left side -->
                 <div class="left-side">

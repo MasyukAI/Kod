@@ -213,21 +213,21 @@ a {
 }
 
 /* Mobile responsive adjustments */
-@media (max-width: 640px) {
-    .sticky-bar .flex {
-        align-items: center;
-        flex-direction: column; /* Stack left and right vertically */
-    }
+/*@media (max-width: 640px) {*/
+/*    .sticky-bar .flex {*/
+/*        align-items: center;*/
+/*        flex-direction: column; !* Stack left and right vertically *!*/
+/*    }*/
 
-    .left-side, .right-side {
-        justify-content: center; /* Center the content horizontally */
-        margin-bottom: 1rem; /* Add spacing between the sections */
-    }
+/*    .left-side, .right-side {*/
+/*        justify-content: center; !* Center the content horizontally *!*/
+/*        margin-bottom: 1rem; !* Add spacing between the sections *!*/
+/*    }*/
 
-    .right-side {
-        margin-bottom: 0; /* Remove margin on the last item */
-    }
-}
+/*    .right-side {*/
+/*        margin-bottom: 0; !* Remove margin on the last item *!*/
+/*    }*/
+/*}*/
 
 .google-sign-in-circle {
     align-items: center;
