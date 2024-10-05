@@ -444,7 +444,7 @@ class Subs extends ManageRelatedRecords
                     ->action(function (array $data): void {
                         $preset = Preset::find($data['preset_id']);
 
-                        $value = ($preset->prefix ?? '').$data['value'].($preset->suffix ?? '');
+                        $value = $data['value'];
 
                         $kodData = array_merge($data, [
                             'kod' => $preset->sub,
