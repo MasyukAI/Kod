@@ -146,7 +146,7 @@ class Kod extends Component
         if (Str::startsWith($this->inputKod, '@')) {
             $this->hint = 'Go to Hub';
         } else {
-            $this->hint = (new ActionTypeParser($this->kod->action))()::setHint($this->kod->value);
+            $this->hint = (new ActionTypeParser($this->kod->action))()::setHint($this->kod);
         }
     }
 

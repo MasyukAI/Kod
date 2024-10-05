@@ -157,9 +157,12 @@ class OpenSecureURL implements ActionTypeInterface
         return $data;
     }
 
-    public static function setHint($value): string
+    public static function setHint($kod): string
     {
-        $hostName = UrlParser::urlToHost('https://'.$value);
+        $fullUrl = $kod->preset_id ?
+            ($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix) :
+            $kod->value;
+        $hostName = UrlParser::urlToHost('https://'.$fullUrl);
 
         return 'Go to '.$hostName;
     }

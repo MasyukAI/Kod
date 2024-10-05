@@ -63,7 +63,7 @@ class MakeCall implements ActionTypeInterface
         return $data;
     }
 
-    public static function setHint($value): string
+    public static function setHint($kod): string
     {
         return 'Make Call';
     }
