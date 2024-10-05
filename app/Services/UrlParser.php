@@ -6,7 +6,26 @@ class UrlParser
 {
     public static function urlToHost($value): string
     {
-        return match (parse_url($value)['host']) {
+        // Parse the URL and get the host
+        $host = parse_url($value)['host'] ?? '';
+
+        // Split the host into parts
+        $parts = explode('.', $host);
+
+        // Check for specific handling of WordPress and Blogspot
+        if (count($parts) >= 2) {
+            $rootDomain = implode('.', array_slice($parts, -2));
+
+            // Only return names for these specific domains
+            if ($rootDomain === 'wordpress.com') {
+                return 'WordPress';
+            } elseif ($rootDomain === 'blogspot.com') {
+                return 'Blogger';
+            }
+        }
+
+        // Match against other predefined domains
+        return match ($host) {
             'www.google.com', 'google.com' => 'Google',
             'www.bing.com', 'bing.com' => 'Bing',
             'www.yahoo.com', 'yahoo.com' => 'Yahoo',
@@ -28,25 +47,36 @@ class UrlParser
             'www.skype.com', 'skype.com' => 'Skype',
             'www.microsoft.com', 'microsoft.com' => 'Microsoft',
             'www.apple.com', 'apple.com' => 'Apple',
+            'apps.apple.com' => 'Apple App Store',
+            'play.google.com' => 'Google Play Store',
             'www.android.com', 'android.com' => 'Android',
             'www.github.com', 'github.com' => 'GitHub',
             'www.gitlab.com', 'gitlab.com' => 'GitLab',
             'www.bitbucket.com', 'bitbucket.com' => 'Bitbucket',
             'www.docker.com', 'docker.com' => 'Docker',
             'www.kubernetes.com', 'kubernetes.com' => 'Kubernetes',
-            'www.wordpress.com', 'wordpress.com' => 'WordPress',
             'www.shopify.com', 'shopify.com' => 'Shopify',
             'www.wix.com', 'wix.com' => 'Wix',
             'www.squarespace.com', 'squarespace.com' => 'Squarespace',
-            'www.blogger.com', 'blogger.com' => 'Blogger',
-            'www.tumblr.com', 'tumblr.com' => 'Tumblr',
-            'www.medium.com', 'medium.com' => 'Medium',
-            'www.substack.com', 'substack.com' => 'Substack',
-            'www.patreon.com', 'patreon.com' => 'Patreon',
-            'www.onlyfans.com', 'onlyfans.com' => 'OnlyFans',
-            'apps.apple.com' => 'Apple App Store',
-            'play.google.com' => 'Google Play Store',
-            default => parse_url($value)['host']
+            'www.threads.net', 'threads.net' => 'Threads',
+            'www.viber.com', 'viber.com' => 'Viber',
+            'www.kakaocorp.com', 'kakaocorp.com' => 'KakaoTalk',
+            'www.weixin.qq.com', 'weixin.qq.com' => 'WeChat Work',
+            'www.kuaishou.com', 'kuaishou.com' => 'Kuaishou',
+            'www.zalo.me', 'zalo.me' => 'Zalo',
+            'www.bigo.tv', 'bigo.tv' => 'Bigo Live',
+            'www.likee.video', 'likee.video' => 'Likee',
+            'www.picsart.com', 'picsart.com' => 'Picsart',
+            'www.qzone.qq.com', 'qzone.qq.com' => 'Qzone',
+            'www.crowdfireapp.com', 'crowdfireapp.com' => 'Crowdfire',
+            'www.ko-fi.com', 'ko-fi.com' => 'Ko-fi',
+            'www.buymeacoffee.com', 'buymeacoffee.com' => 'Buy Me a Coffee',
+            'www.gofundme.com', 'gofundme.com' => 'GoFundMe',
+            'www.kickstarter.com', 'kickstarter.com' => 'Kickstarter',
+            'www.indiegogo.com', 'indiegogo.com' => 'Indiegogo',
+            'www.shopee.com', 'shopee.com' => 'Shopee',
+            'www.lazada.com', 'lazada.com' => 'Lazada',
+            default => $host // Return the host for unknown domains
         };
     }
 }
