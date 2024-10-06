@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('prefix')->nullable();
             $table->string('suffix')->nullable();
             $table->timestamps();
+            $table->unsignedSmallInteger('sort')->nullable();
             $table->softDeletes();
         });
     }
