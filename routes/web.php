@@ -6,10 +6,12 @@ use DutchCodingCompany\FilamentSocialite\Models\SocialiteUser;
 use Illuminate\Support\Facades\Route;
 use Stevebauman\Location\Facades\Location;
 
-Route::get('/session', function () {
+Route::get('/policies/terms', function () {
+    return view('policies/terms');
+});
 
-    dd(session()->all());
-    // ...
+Route::get('/policies/privacy', function () {
+    return view('policies/privacy');
 });
 
 Route::get('/socialite', function () {

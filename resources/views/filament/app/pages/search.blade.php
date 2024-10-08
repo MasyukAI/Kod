@@ -8,13 +8,14 @@
         <div class="flex justify-center">
             <!-- Search Input -->
             <div class="w-full max-w-2xl">
-                <form wire:submit="search">
+                <form wire:submit.prevent="search">
                     <x-filament::input.wrapper :valid="! $errors->has('searchKod')">
                         <div class="relative">
                             <!-- Search Input using Filament input component -->
                             <x-filament::input
                                 type="text"
-                                wire:model.debounce.500ms="searchKod"
+                                wire:model="searchKod"
+                                x-model="searchKod"
                                 class="searchKod"
                                 placeholder="Type the Kod you are looking for..."
                                 autocomplete="off"
@@ -24,13 +25,19 @@
 
                             <!-- Search Button with Integrated Style -->
                             <button
+                                type="submit"
                                 wire:click="search"
+                                :disabled="!searchKod.trim()"
                                 class="group absolute inset-y-0 right-0 flex h-14 items-center justify-center rounded-r-lg bg-gradient-to-br from-teal-300 to-lime-300 text-black"
                             >
                                 <span class="relative px-5 font-bold">Search</span>
                             </button>
                         </div>
                     </x-filament::input.wrapper>
+
+                    @error('searchKod')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
                 </form>
             </div>
         </div>

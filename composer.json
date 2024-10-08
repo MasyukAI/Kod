@@ -56,6 +56,7 @@
         "spatie/browsershot": "^4.0",
         "spatie/eloquent-sortable": "^4.4",
         "spatie/image": "^3.5",
+        "spatie/laravel-markdown": "^2.5",
         "stechstudio/filament-impersonate": "^3.8",
         "stevebauman/location": "^7.3",
         "stevebauman/purify": "^6.2",
