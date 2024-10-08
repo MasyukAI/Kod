@@ -229,8 +229,6 @@ class KodResource extends Resource
                     ->fillForm(function ($record): array {
                         return [
                             'is_secure' => $record->is_secure,
-                            'passcode' => $record->passcode,
-                            'password' => $record->password,
                         ];
                     })
                     ->action(function (array $data, $record): void {
