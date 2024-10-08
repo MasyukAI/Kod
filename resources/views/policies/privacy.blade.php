@@ -1,6 +1,5 @@
-
 <x-markdown>
-    # KOD Privacy Policy
+# KOD Privacy Policy
 
 ## 1. Introduction
 At **KOD**, we value your privacy and are committed to protecting your personal information. This Privacy Policy outlines our practices regarding the **collection**, **use**, **disclosure**, and **protection** of your information when you use our services. By accessing or using **KOD services**, you agree to the terms of this policy.
@@ -82,4 +81,4 @@ We use cookies for the following purposes:
 You have control over your cookie preferences. Most browsers allow you to manage or block cookies through the settings. Please note that disabling cookies may affect the functionality and performance of **KOD services**.
 
 By using our platform, you consent to the use of **cookies** as described in this policy. If you do not agree, you can disable cookies via your browser settings.
-    <x-markdown>
+<x-markdown>
