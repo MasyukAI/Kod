@@ -61,6 +61,7 @@
         "stevebauman/purify": "^6.2",
         "tapp/filament-auditing": "^3.0",
         "tightenco/parental": "^1.4",
+        "wearepixel/laravel-cart": "^1.0",
         "ysfkaya/filament-phone-input": "^2.3"
     },
     "require-dev": {

@@ -224,4 +224,16 @@ input:-webkit-autofill:active {
     @apply text-[#33cc33] !important;
 }
 
+/* Define the glow effect */
+.glow-cart {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transition: filter 0.2s ease-in-out;
+}
+
+/* Apply the glow effect on hover */
+.group:hover .glow-cart {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
 

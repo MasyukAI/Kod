@@ -20,7 +20,7 @@
 
                     <!-- Search Button with Gradient Style -->
                     <button
-                        wire:click="searchKod"
+                        wire:click="search"
                         class="absolute inset-y-0 right-0 flex items-center rounded-lg bg-gradient-to-r from-teal-200 to-lime-200 px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:outline-none focus:ring-4 focus:ring-lime-200"
                     >
                         Search
@@ -30,17 +30,17 @@
         </div>
 
         <!-- Search Results Section -->
-        @if (! empty($search))
+        @if (! empty($searchKod))
             <div class="mt-8">
                 @if ($available)
-                    <h2 class="mb-4 text-lg font-semibold">Search Results for "{{ $search }}"</h2>
+                    <h2 class="mb-4 text-lg font-semibold">Search Results for "{{ $searchKod }}"</h2>
 
                     <div class="grid grid-cols-1 gap-4">
                         <div class="rounded-lg border p-4 shadow transition-all hover:bg-gray-50">
                             <div class="flex items-center justify-between">
                                 <!-- Kod Name -->
                                 <div>
-                                    <span class="text-xl font-bold">{{ $search }}</span>
+                                    <span class="text-xl font-bold">{{ $searchKod }}</span>
                                     @if ($available)
                                         <span class="ml-2 text-green-600">(Available)</span>
                                     @else
@@ -55,7 +55,7 @@
                                             Price: ${{ 'RM100' }}
                                         </span>
                                         <button
-                                            wire:click="purchase('{{ $search }}')"
+                                            wire:click="purchase('{{ $searchKod }}')"
                                             class="mt-2 rounded-lg bg-green-500 px-4 py-2 font-semibold text-white hover:bg-green-600"
                                         >
                                             Buy Now
@@ -68,7 +68,7 @@
                         </div>
                     </div>
                 @else
-                    <p class="mt-4 text-gray-600">No Kods found for "{{ $search }}". Try another search.</p>
+                    <p class="mt-4 text-gray-600">No Kods found for "{{ $searchKod }}". Try another search.</p>
                 @endif
             </div>
         @endif

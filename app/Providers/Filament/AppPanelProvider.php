@@ -10,6 +10,7 @@ use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -26,6 +27,7 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Livewire\Livewire;
 
 class AppPanelProvider extends PanelProvider
 {
@@ -47,7 +49,7 @@ class AppPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 MenuItem::make()
-                    ->label('kod.to')
+                    ->label(config('filament.domain'))
                     ->url(fn (): string => config('app.url'))
                     ->icon('heroicon-o-cog-6-tooth'),
                 'profile' => MenuItem::make()->label('Profile'),
@@ -122,5 +124,13 @@ class AppPanelProvider extends PanelProvider
             ->databaseTransactions()
             ->viteTheme('resources/css/filament/app/theme.css')
             ->spa();
+    }
+
+    public function boot()
+    {
+        Filament::registerRenderHook(
+            PanelsRenderHook::USER_MENU_BEFORE,
+            fn () => Livewire::mount('cart-button')
+        );
     }
 }

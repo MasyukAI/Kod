@@ -14,7 +14,7 @@ class Search extends Page
 
     protected static ?int $navigationSort = 30;
 
-    public string $search = '';
+    public string $searchKod = '';
 
     public ?bool $available = null;
 
@@ -22,10 +22,10 @@ class Search extends Page
 
     protected ?string $heading = '';
 
-    public function searchKod(): void
+    public function search(): void
     {
         $exists = Kod::withoutGlobalScopes(['user'])
-            ->where('kod', $this->search)
+            ->where('kod', $this->searchKod)
             ->whereNull('parent_id')
 //            ->where('country', $country)
             ->exists();
@@ -35,6 +35,25 @@ class Search extends Page
         } else {
             $this->available = true;
         }
+    }
+
+    public function updatedSearchKod(): void
+    {
+        $this->searchKod = $this->sanitize($this->searchKod);
+        $this->resetValidation();
+        $this->resetExcept('searchKod');
+
+        $this->handleInputKod();
+
+        if ($this->kod) {
+            $this->setHint();
+            $this->prefetch();
+        }
+    }
+
+    protected function sanitize(string $inputKod): string
+    {
+        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
     }
 
     public function purchase($kod)

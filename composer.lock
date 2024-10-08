@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2fde10d5eec45619954e7abb8998b629",
+    "content-hash": "0695645b33c664006acc32881e0037d5",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -12618,6 +12618,74 @@
                 }
             ],
             "time": "2022-03-08T17:03:00+00:00"
+        },
+        {
+            "name": "wearepixel/laravel-cart",
+            "version": "1.0.11",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/wearepixel/laravel-cart.git",
+                "reference": "b3ef4c38fc04a6a1100b0991dd576e3cd7651b60"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wearepixel/laravel-cart/zipball/b3ef4c38fc04a6a1100b0991dd576e3cd7651b60",
+                "reference": "b3ef4c38fc04a6a1100b0991dd576e3cd7651b60",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^9.0|^10.0|^11.0",
+                "illuminate/translation": "^9.0|^10.0|^11.0",
+                "illuminate/validation": "^9.0|^10.0|^11.0",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "larapack/dd": "1.1",
+                "laravel/pint": "^1.17",
+                "mockery/mockery": "^1.4.2",
+                "pestphp/pest": "2.35.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Wearepixel\\Cart\\CartServiceProvider"
+                    ],
+                    "aliases": {
+                        "Cart": "Wearepixel\\Cart\\Facades\\CartFacade"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Wearepixel\\Cart\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Darryl Fernandez",
+                    "email": "engrdarrylfernandez@gmail.com"
+                },
+                {
+                    "name": "Joel Male",
+                    "email": "joel@wearepixel.com.au"
+                }
+            ],
+            "description": "A cart implementation for Laravel",
+            "keywords": [
+                "cart",
+                "laravel",
+                "shopping cart"
+            ],
+            "support": {
+                "issues": "https://github.com/wearepixel/laravel-cart/issues",
+                "source": "https://github.com/wearepixel/laravel-cart/tree/1.0.11"
+            },
+            "time": "2024-09-22T21:48:27+00:00"
         },
         {
             "name": "webmozart/assert",
