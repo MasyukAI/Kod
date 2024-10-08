@@ -137,8 +137,8 @@
 
                 <!-- Right side -->
                 <div class="right-side">
-                    <a href="#" class="mx-2 hover:text-white">Privacy</a>
-                    <a href="#" class="mx-2 hover:text-white">Terms</a>
+                    <a href="/policies/privacy" class="mx-2 hover:text-white">Privacy</a>
+                    <a href="/policies/terms" class="mx-2 hover:text-white">Terms</a>
                 </div>
             </div>
         </div>
