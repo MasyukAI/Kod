@@ -11,13 +11,15 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Pages\Page;
 
-class Directory extends Page implements HasForms
+class DirectoryBackup extends Page implements HasForms
 {
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'lucide-search-code';
 
     protected static string $view = 'filament.app.pages.directory';
+
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static ?int $navigationSort = 20;
 

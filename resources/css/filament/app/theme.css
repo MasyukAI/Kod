@@ -1,7 +1,13 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
 @import '../panel.css';
+@import url('https://rsms.me/inter/inter.css');
 
 @config 'tailwind.config.js';
+
+:root {
+    font-family: Inter, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+}
 
 .kods-grid {
     @apply pl-2.5 pr-2 pb-1;
@@ -235,5 +241,11 @@ input:-webkit-autofill:active {
 .group:hover .glow-cart {
     filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
 }
+
+.searchKod {
+    @apply h-14 w-full rounded-lg border border-white bg-white p-2 pr-16 text-center text-xl text-black focus:border-white focus:ring-2 focus:ring-green-400 !important;
+}
+
+
 
 

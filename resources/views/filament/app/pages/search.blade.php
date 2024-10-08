@@ -1,31 +1,35 @@
 <x-filament-panels::page>
-    <div class="container mx-auto py-8">
+    <div class="container mx-auto mt-5" x-data="searchKod">
+        <div class="mb-10 block text-center font-inter text-4xl font-bold text-white">
+            Secure your digital
+            <span class="font-bold text-[#70db70]">Kod</span>
+            name
+        </div>
         <div class="flex justify-center">
             <!-- Search Input -->
             <div class="w-full max-w-2xl">
-                <div class="relative text-black">
-                    <!-- Search Input with Gradient Outline -->
-                    <input
-                        type="text"
-                        wire:model.debounce.500ms="search"
-                        class="h-14 w-full rounded-lg border bg-white p-0.5 shadow transition-all duration-75 ease-in focus:outline-none focus:ring-4 focus:ring-lime-200 dark:bg-gray-900"
-                        placeholder="Type the Kod you are looking for..."
-                        style="
-                            /*border: 2px solid transparent;*/
-                            background-image: linear-gradient(white, white), linear-gradient(to right, #5eead4, #bef264);
-                            background-origin: border-box;
-                            background-clip: content-box, border-box;
-                        "
-                    />
+                <x-filament::input.wrapper :valid="! $errors->has('searchKod')">
+                    <div class="relative">
+                        <!-- Search Input using Filament input component -->
+                        <x-filament::input
+                            type="text"
+                            wire:model.debounce.500ms="searchKod"
+                            class="searchKod"
+                            placeholder="Type the Kod you are looking for..."
+                            autocomplete="off"
+                            autocapitalize="off"
+                            autofocus="true"
+                        />
 
-                    <!-- Search Button with Gradient Style -->
-                    <button
-                        wire:click="search"
-                        class="absolute inset-y-0 right-0 flex items-center rounded-lg bg-gradient-to-r from-teal-200 to-lime-200 px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:outline-none focus:ring-4 focus:ring-lime-200"
-                    >
-                        Search
-                    </button>
-                </div>
+                        <!-- Search Button with Integrated Style -->
+                        <button
+                            wire:click="search"
+                            class="group absolute inset-y-0 right-0 flex h-14 items-center justify-center rounded-r-lg bg-gradient-to-br from-teal-300 to-lime-300 text-black"
+                        >
+                            <span class="relative px-5 font-bold">Search</span>
+                        </button>
+                    </div>
+                </x-filament::input.wrapper>
             </div>
         </div>
 
