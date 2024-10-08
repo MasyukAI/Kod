@@ -53,6 +53,10 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Bigo Live', 'sub' => 'bigolive', 'prefix' => 'www.bigo.tv/user/', 'suffix' => null], // allnumber
             ['action_type_id' => 2, 'name' => 'Picsart', 'sub' => 'picsart', 'prefix' => 'picsart.com/u/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/', 'suffix' => null], // allnumber
+
+            // mix.com/
+            // https://ok.ru/profile/
+
             //            ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'suffix' => null],
             //            ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'suffix' => null],
             //            ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'suffix' => null],

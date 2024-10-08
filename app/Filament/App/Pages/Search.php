@@ -4,7 +4,6 @@ namespace App\Filament\App\Pages;
 
 use App\Models\Kod;
 use Filament\Pages\Page;
-use Illuminate\Support\Collection;
 use Livewire\Attributes\Validate;
 
 class Search extends Page
@@ -19,8 +18,6 @@ class Search extends Page
     public string $searchKod = '';
 
     public ?bool $available = null;
-
-    public Collection $results;
 
     protected ?string $heading = '';
 
