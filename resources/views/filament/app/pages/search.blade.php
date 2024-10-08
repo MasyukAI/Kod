@@ -5,7 +5,7 @@
             <span class="font-bold text-[#70db70]">Kod</span>
             name
         </div>
-        <div class="flex justify-center">
+        <div class="mb-6 flex justify-center">
             <!-- Search Input -->
             <div class="w-full max-w-2xl">
                 <form wire:submit.prevent="search">
@@ -92,40 +92,45 @@
                     </ul>
                 </div>
 
-                <!-- Bottom section with Kod options -->
-                <div class="grid w-full max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Bottom section with Kod options in two rows -->
+                <div class="w-full max-w-4xl space-y-6">
                     <!-- Product Card for Global Kod -->
                     <div
-                        class="rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
+                        class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
                     >
-                        <h3 class="text-xl font-semibold text-green-800">Global Kod</h3>
-                        <p class="mb-4 text-sm text-green-600">e.g., &lt;adidas&gt;</p>
-                        <p class="mb-4 text-lg font-bold text-green-700">$299</p>
-                        <p class="text-green-700">
-                            This Kod allows your brand to be recognized globally without any country-specific
-                            restrictions.
-                        </p>
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-800">Global Kod</h3>
+                            <p class="mb-4 text-sm text-green-600">e.g., &lt;adidas&gt;</p>
+                            <p class="mb-4 text-lg font-bold text-green-700">$299</p>
+                            <p class="text-green-700">
+                                This Kod allows your brand to be recognized globally without any country-specific
+                                restrictions.
+                            </p>
+                        </div>
                         <button
-                            class="mt-6 w-full rounded-lg bg-green-500 py-2 font-bold text-white transition duration-300 hover:bg-green-600"
+                            class="ml-6 rounded-lg bg-green-500 px-4 py-2 font-bold text-white transition duration-300 hover:bg-green-600"
                         >
-                            Select Global Kod
+                            Add to Cart
                         </button>
                     </div>
 
                     <!-- Product Card for Country Specific Kod -->
                     <div
-                        class="rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
+                        class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
                     >
-                        <h3 class="text-xl font-semibold text-green-800">Kod with Country Initials</h3>
-                        <p class="mb-4 text-sm text-green-600">e.g., &lt;my/adidas&gt;</p>
-                        <p class="mb-4 text-lg font-bold text-green-700">$199</p>
-                        <p class="text-green-700">
-                            This Kod gives your brand identity within a specific country, perfect for localized markets.
-                        </p>
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-800">Kod with Country Initials</h3>
+                            <p class="mb-4 text-sm text-green-600">e.g., &lt;my/adidas&gt;</p>
+                            <p class="mb-4 text-lg font-bold text-green-700">$199</p>
+                            <p class="text-green-700">
+                                This Kod gives your brand identity within a specific country, perfect for localized
+                                markets.
+                            </p>
+                        </div>
                         <button
-                            class="mt-6 w-full rounded-lg bg-green-500 py-2 font-bold text-white transition duration-300 hover:bg-green-600"
+                            class="ml-6 rounded-lg bg-green-500 px-4 py-2 font-bold text-white transition duration-300 hover:bg-green-600"
                         >
-                            Select Country-Specific Kod
+                            Add to Cart
                         </button>
                     </div>
                 </div>
