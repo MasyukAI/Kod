@@ -84,7 +84,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
             return true;
         }
 
-        return $this->kod()->count() < 4;
+        return $this->kod()->count() < 2;
     }
 
     public function qrCodes(): HasMany
