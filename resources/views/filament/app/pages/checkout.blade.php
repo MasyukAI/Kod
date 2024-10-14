@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <section class="bg-white antialiased dark:bg-gray-900">
+    <section class="antialiased">
         <form action="#" class="mx-auto max-w-screen-xl px-4 2xl:px-0">
             <ol
                 class="flex w-full max-w-2xl items-center text-center text-sm font-medium text-gray-500 sm:text-base dark:text-gray-400"
