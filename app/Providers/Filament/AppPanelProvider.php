@@ -130,7 +130,7 @@ class AppPanelProvider extends PanelProvider
     {
         Filament::registerRenderHook(
             PanelsRenderHook::USER_MENU_BEFORE,
-            fn () => Livewire::mount('cart-button')
+            fn () => Livewire::mount('cart.cart-button')
         );
     }
 }

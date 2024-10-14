@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\App\ActionType;
+namespace App\Filament\App\Contracts;
 
 interface ActionTypeInterface
 {

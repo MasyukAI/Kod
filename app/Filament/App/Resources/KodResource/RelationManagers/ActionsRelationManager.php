@@ -16,6 +16,7 @@ use Filament\Forms;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
+use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Actions\HeaderActionsPosition;
@@ -173,8 +174,13 @@ class ActionsRelationManager extends RelationManager
                                         if (empty($this->getOwnerRecord()->action)) {
                                             $this->getOwnerRecord()->update(['is_active' => false]);
                                         }
-                                        //                                        $livewire->dispatch('open-modal', id: 'action');
                                         $livewire->dispatch('refreshKod');
+                                        //                                        Notification::make()
+                                        //                                            ->success()
+                                        //                                            ->icon('eos-keyboard-return')
+                                        //                                            ->title('Action Status Updated')
+                                        //                                            ->body('Toggle')
+                                        //                                            ->send();
                                     }),
                             ]),
                     ]),
@@ -201,6 +207,13 @@ class ActionsRelationManager extends RelationManager
 
                         return $data;
                     })
+                    ->successNotification(
+                        Notification::make()
+                            ->success()
+                            ->icon('eos-keyboard-return')
+                            ->title('Action Created')
+                            ->body('A new action has been created sucessfully.'),
+                    )
                     ->after(function (Model $record, Livewire $livewire) {
                         if ($record->is_active) {
                             $livewire->dispatch('refreshKod');

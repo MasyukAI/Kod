@@ -3,87 +3,68 @@
 namespace App\Filament\App\Pages;
 
 use App\Models\Kod;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
 use Livewire\Attributes\Validate;
 
-class Search extends Page
+class Search extends Page implements HasForms
 {
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    use InteractsWithForms;
+
+    protected static ?string $navigationIcon = 'lucide-search-code';
 
     protected static string $view = 'filament.app.pages.search';
 
     protected static ?int $navigationSort = 30;
 
-    #[Validate('required|min:5|max:33|regex:/^[a-zA-Z0-9~._\/-]+$/')]
+    #[Validate('required|min:5|max:33|regex:/^[a-zA-Z0-9~._-]+$/', as: 'search Kod')]
     public string $searchKod = '';
 
     public ?bool $available = null;
+
+    public ?bool $global = null;
+
+    public ?bool $country = null;
 
     protected ?string $heading = '';
 
     public function search(): void
     {
-        $this->validate();
-        $exists = Kod::withoutGlobalScopes(['user'])
-            ->where('kod', $this->searchKod)
-            ->whereNull('parent_id')
-//            ->where('country', $country)
-            ->exists();
+        $this->searchKod = $this->sanitize($this->searchKod);
 
-        if ($exists) {
+        try {
+            $this->validate();
+
+            $this->global = Kod::withoutGlobalScopes(['user'])
+                ->where('kod', $this->searchKod)
+                ->whereNull('parent_id')
+                ->whereNull('country')
+                ->exists();
+
+            if (auth()->user()->country_code) {
+                $this->country = Kod::withoutGlobalScopes(['user'])
+                    ->where('kod', $this->searchKod)
+                    ->whereNull('parent_id')
+                    ->where('country', auth()->user()->country_code)
+                    ->exists();
+            }
+
+            $this->available = ! ($this->global && $this->country);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
             $this->available = false;
-        } else {
-            $this->available = true;
         }
     }
 
-    //    public function updatedSearchKod(): void
-    //    {
-    //
-    //        $this->searchKod = $this->sanitize($this->searchKod);
-    //        //        $this->resetValidation();
-    //        //        $this->resetExcept('searchKod');
-    //
-    //        //        $this->handleInputKod();
-    //    }
+    protected function sanitize(string $searchKod): string
+    {
+        return preg_replace('/[^a-zA-Z0-9~._-]/', '', $searchKod);
+    }
 
     public function purchase($kod)
     {
         // Logic to handle the Kod purchase
         session()->flash('message', "You've successfully purchased {$kod}");
-    }
-
-    //    public function handleInputKod(): void
-    //    {
-    //        if (! empty($this->searchKod)) {
-    //            $this->validate();
-    //
-    //            $kodWithoutAt = preg_replace('/^@/', '', $this->searchKod);
-    //
-    //            if (str_contains($kodWithoutAt, '/')) {
-    //                $parts = explode('/', $kodWithoutAt);
-    //
-    //                if (count($parts) === 2) {
-    //                    if (Str::length($parts[0]) === 2) {
-    //                        [$this->country, $this->theKod] = $parts;
-    //                    } else {
-    //                        [$this->theKod, $this->theSub] = $parts;
-    //                    }
-    //                } elseif (count($parts) === 3) {
-    //                    [$this->country, $this->theKod, $this->theSub] = $parts;
-    //                } else {
-    //                    redirect('/');
-    //                }
-    //            } else {
-    //                $this->theKod = $kodWithoutAt;
-    //            }
-    //
-    //            //            $this->query();
-    //        }
-    //    }
-
-    protected function sanitize(string $inputKod): string
-    {
-        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
     }
 }

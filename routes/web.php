@@ -14,6 +14,10 @@ Route::get('/policies/privacy', function () {
     return view('policies/privacy');
 });
 
+Route::get('cart', function () {
+    return view('policies/privacy');
+})->name('cart');
+
 Route::get('/socialite', function () {
     $token = '2wTybxZr9iVHkK4thsNwbA6wYpyddYXGRn4ByI8U';
     $user = new SocialiteUser;
