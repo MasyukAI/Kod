@@ -33,6 +33,7 @@ use Filament\Forms\Get;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\ActionSize;
@@ -209,6 +210,13 @@ class KodResource extends Resource
                     ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
                         'record' => $record->id,
                     ]))
+                    ->successNotification(
+                        Notification::make()
+                            ->success()
+                            ->icon('untitledui-code-snippet')
+                            ->title('Kod Created')
+                            ->body('A new Kod has been created sucessfully.'),
+                    )
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['user_id'] = auth()->id();
 

@@ -16,11 +16,16 @@
                                 type="text"
                                 wire:model="searchKod"
                                 x-model="searchKod"
+                                x-ref="searchKod"
                                 class="searchKod"
+                                @keydown="handleKeydown($event)"
+                                @input="handleInput($event)"
+                                @paste="handlePasteKod($event)"
                                 placeholder="Type the Kod you are looking for..."
                                 autocomplete="off"
                                 autocapitalize="off"
                                 autofocus="true"
+                                maxlength="33"
                             />
 
                             <!-- Search Button with Integrated Style -->
@@ -33,10 +38,14 @@
                                 <span class="relative px-5 font-bold">Search</span>
                             </button>
                         </div>
+
+                        <!-- Checkbox for checking Kod with Country Initial -->
                     </x-filament::input.wrapper>
 
                     @error('searchKod')
-                        <div class="alert alert-danger">{{ $message }}</div>
+                        <div class="mt-2 rounded-md border border-red-300 bg-red-100 px-4 py-2 text-sm text-red-800">
+                            {{ $message }}
+                        </div>
                     @enderror
                 </form>
             </div>
@@ -95,43 +104,104 @@
                 <!-- Bottom section with Kod options in two rows -->
                 <div class="w-full max-w-4xl space-y-6">
                     <!-- Product Card for Global Kod -->
-                    <div
-                        class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
-                    >
-                        <div>
-                            <h3 class="text-xl font-semibold text-green-800">Global Kod</h3>
-                            <p class="mb-4 text-sm text-green-600">e.g., &lt;adidas&gt;</p>
-                            <p class="mb-4 text-lg font-bold text-green-700">$299</p>
-                            <p class="text-green-700">
-                                This Kod allows your brand to be recognized globally without any country-specific
-                                restrictions.
-                            </p>
-                        </div>
-                        <button
-                            class="ml-6 rounded-lg bg-green-500 px-4 py-2 font-bold text-white transition duration-300 hover:bg-green-600"
+
+                    @if (! $global)
+                        <div
+                            class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
                         >
-                            Add to Cart
-                        </button>
-                    </div>
+                            <div>
+                                <span class="inline-flex items-center text-2xl font-bold text-black">
+                                    <x-gmdi-chevron-left-r class="h-8 w-8" />
+                                    <span class="align-middle">{{ $searchKod }}</span>
+                                    <x-gmdi-chevron-right-r class="h-8 w-8" />
+                                </span>
+                                <p class="mb-4 text-sm text-green-600">
+                                    Link : {{ config('app.url') . '/' . $searchKod }}
+                                </p>
+                                <p class="mb-4 text-sm text-green-600">
+                                    Hub : {{ config('app.url') . '/@' . $searchKod }}
+                                </p>
+                                <p class="mb-4 text-lg font-bold text-green-700">$997 / year</p>
+                                <p class="mb-4 text-lg font-bold text-green-700">Renews at $97 / year</p>
+                                <p class="text-green-700">
+                                    This Kod allows your brand to be recognized globally without any country-specific
+                                    restrictions.
+                                </p>
+                            </div>
+                            <livewire:cart.add-to-cart type="kod" name="{{ $searchKod }}" price="997" />
+                        </div>
+                    @endif
 
                     <!-- Product Card for Country Specific Kod -->
+                    @if (! $country)
+                        <div
+                            class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
+                        >
+                            <div>
+                                <span class="inline-flex items-center text-2xl font-bold text-black">
+                                    <x-gmdi-chevron-left-r class="h-8 w-8" />
+                                    <span class="align-middle">
+                                        {{ auth()->user()->country_code . '/' . $searchKod }}
+                                    </span>
+                                    <x-gmdi-chevron-right-r class="h-8 w-8" />
+                                </span>
+                                <p class="mb-4 text-sm text-green-600">
+                                    Link :
+                                    {{ config('app.url') . '/' . auth()->user()->country_code . '/' . $searchKod }}
+                                </p>
+                                <p class="mb-4 text-sm text-green-600">
+                                    Hub :
+                                    {{ config('app.url') . '/@' . auth()->user()->country_code . '/' . $searchKod }}
+                                </p>
+                                <p class="mb-4 text-lg font-bold text-green-700">$97 / year</p>
+                                <p class="mb-4 text-lg font-bold text-green-700">Renews at $97 / year</p>
+                                <p class="text-green-700">
+                                    This Kod gives your brand identity within a specific country, perfect for localized
+                                    markets.
+                                </p>
+                            </div>
+                            <livewire:cart.add-to-cart
+                                type="kod"
+                                name="{{ auth()->user()->country_code . '/' . $searchKod }}"
+                                price="97"
+                            />
+                        </div>
+                    @endif
+                </div>
+            </div>
+        @endif
+
+        @if (! $available && ! is_null($available))
+            <div class="flex flex-col items-center space-y-8 p-4">
+                <!-- Top section with message about Kod unavailability -->
+                <div class="w-full max-w-4xl rounded-lg bg-red-100 p-6 shadow-lg">
+                    <h2 class="text-2xl font-bold text-red-800">Kod Currently Unavailable</h2>
+                    <p class="mt-4 text-red-700">
+                        We're sorry, but the Kod you're looking for is currently unavailable for purchase. However, you
+                        can explore other options to find the perfect Kod for your brand!
+                    </p>
+                </div>
+
+                <!-- Bottom section with suggestion to search for other Kod -->
+                <div class="w-full max-w-4xl space-y-6">
                     <div
-                        class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
+                        class="flex items-center justify-between rounded-lg border-2 border-red-300 bg-white p-6 shadow-lg transition duration-300 hover:border-red-500"
                     >
                         <div>
-                            <h3 class="text-xl font-semibold text-green-800">Kod with Country Initials</h3>
-                            <p class="mb-4 text-sm text-green-600">e.g., &lt;my/adidas&gt;</p>
-                            <p class="mb-4 text-lg font-bold text-green-700">$199</p>
-                            <p class="text-green-700">
-                                This Kod gives your brand identity within a specific country, perfect for localized
-                                markets.
-                            </p>
+                            <h3 class="text-xl font-semibold text-red-800">Search for Alternative Kod</h3>
+                            <p class="mb-4 text-sm text-red-600">Consider looking for other Kod options:</p>
+                            <ul class="ml-5 list-disc text-red-700">
+                                <li>Explore Global Kod options.</li>
+                                <li>Check Kod with Country Initials for localized identity.</li>
+                                <li>Visit our Kod catalog for more choices.</li>
+                            </ul>
                         </div>
-                        <button
-                            class="ml-6 rounded-lg bg-green-500 px-4 py-2 font-bold text-white transition duration-300 hover:bg-green-600"
+                        <a
+                            href="/search"
+                            class="ml-6 rounded-lg bg-red-500 px-4 py-2 font-bold text-white transition duration-300 hover:bg-red-600"
                         >
-                            Add to Cart
-                        </button>
+                            Search Now
+                        </a>
                     </div>
                 </div>
             </div>

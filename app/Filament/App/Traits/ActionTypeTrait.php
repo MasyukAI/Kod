@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\App\ActionType;
+namespace App\Filament\App\Traits;
 
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 
