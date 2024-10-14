@@ -55,50 +55,134 @@
         @if ($available)
             <div class="flex flex-col items-center space-y-8 p-4">
                 <!-- Top section with benefits or features -->
-                <div class="w-full max-w-4xl rounded-lg bg-green-100 p-6 shadow-lg">
-                    <h2 class="text-2xl font-bold text-green-800">What You Get with Your Kod</h2>
-                    <ul class="mt-4 space-y-2 text-green-700">
-                        <li class="flex items-center">
-                            <svg class="mr-2 h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                <div
+                    class="w-full max-w-4xl rounded-lg bg-gradient-to-br from-green-100 to-green-50 p-8 shadow-xl transition-shadow hover:shadow-2xl"
+                >
+                    <h2 class="text-center text-3xl font-extrabold text-green-800">Unlock the Power of Your Kod</h2>
+                    <p class="mt-2 text-center text-lg text-green-700">
+                        Claim your unique digital identity and ensure no one else can own it. Missing out means losing
+                        your place in the digital space.
+                    </p>
+                    <ul class="mt-6 space-y-4 text-green-700">
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     fill-rule="evenodd"
                                     d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
                                     clip-rule="evenodd"
                                 />
                             </svg>
-                            Unique brand identity with your Kod.
+                            <div>
+                                <p class="font-semibold text-green-800">Exclusive Ownership</p>
+                                <p class="text-sm">
+                                    Be the sole owner of a Kod—your unique, digital badge. Act now, or let someone else
+                                    define their identity before you.
+                                </p>
+                            </div>
                         </li>
-                        <li class="flex items-center">
-                            <svg class="mr-2 h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     fill-rule="evenodd"
                                     d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
                                     clip-rule="evenodd"
                                 />
                             </svg>
-                            Visibility in the global marketplace.
+                            <div>
+                                <p class="font-semibold text-green-800">Unmatched Branding Potential</p>
+                                <p class="text-sm">
+                                    Secure a Kod that represents you perfectly. Don’t let competitors shape their
+                                    narrative before you shape yours.
+                                </p>
+                            </div>
                         </li>
-                        <li class="flex items-center">
-                            <svg class="mr-2 h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     fill-rule="evenodd"
                                     d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
                                     clip-rule="evenodd"
                                 />
                             </svg>
-                            Protection and security for your brand.
+                            <div>
+                                <p class="font-semibold text-green-800">Real-Time Adaptability</p>
+                                <p class="text-sm">
+                                    Adjust your Kod instantly as your strategy evolves. Stay ahead of the game while
+                                    keeping your brand intact.
+                                </p>
+                            </div>
                         </li>
-                        <li class="flex items-center">
-                            <svg class="mr-2 h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     fill-rule="evenodd"
                                     d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
                                     clip-rule="evenodd"
                                 />
                             </svg>
-                            Easy to manage and update.
+                            <div>
+                                <p class="font-semibold text-green-800">Targeted Access</p>
+                                <p class="text-sm">
+                                    Reach the right audience with passcodes & passwords. Without a Kod, you risk losing
+                                    that precision.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                            <div>
+                                <p class="font-semibold text-green-800">Comprehensive Analytics</p>
+                                <p class="text-sm">
+                                    Track user behavior and interactions, making smarter, data-driven decisions. Without
+                                    analytics, you’re blind to growth opportunities.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                            <div>
+                                <p class="font-semibold text-green-800">Seamless User Experience</p>
+                                <p class="text-sm">
+                                    Ensure a smooth journey for your audience with direct, easy-to-remember kod. No
+                                    confusion, just smooth access.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                            <div>
+                                <p class="font-semibold text-green-800">Ongoing Evolution</p>
+                                <p class="text-sm">
+                                    Kod is continuously updated with new features and possibilities. Don’t miss the wave
+                                    of digital transformation.
+                                </p>
+                            </div>
                         </li>
                     </ul>
+                    <div class="mt-8 text-center">
+                        <h3 class="text-center text-3xl font-extrabold text-green-800">Get Your Kod Today !</h3>
+                        <p class="mt-3 text-base text-green-500">
+                            Don’t wait—every moment you delay is a chance for someone else to claim it.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Bottom section with Kod options in two rows -->
