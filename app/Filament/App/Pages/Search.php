@@ -23,9 +23,9 @@ class Search extends Page implements HasForms
 
     public ?bool $available = null;
 
-    public ?bool $global = null;
+    public ?bool $global = true;
 
-    public ?bool $country = null;
+    public ?bool $country = true;
 
     protected ?string $heading = '';
 
