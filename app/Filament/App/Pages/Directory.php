@@ -36,6 +36,6 @@ class Directory extends Page implements HasTable
                 TextColumn::make('desc'),
                 TextColumn::make('action.type.action'),
             ])
-            ->query(Kod::query());
+            ->query(Kod::query()->withoutGlobalScope('user'));
     }
 }
