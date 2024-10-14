@@ -13,7 +13,7 @@ class Directory extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static ?string $navigationIcon = 'lucide-search-code';
+    protected static ?string $navigationIcon = 'entypo-list';
 
     protected static string $view = 'filament.app.pages.directory';
 

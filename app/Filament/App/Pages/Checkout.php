@@ -6,7 +6,7 @@ use Filament\Pages\Page;
 
 class Checkout extends Page
 {
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static ?string $navigationIcon = 'polaris-payment-icon';
 
     protected static string $view = 'filament.app.pages.checkout';
 
