@@ -29,7 +29,8 @@ class Directory extends Page implements HasTable
             ->columns([
                 TextColumn::make('kod')
                     ->sortable()
-                    ->searchable(),
+                    ->searchable()
+                    ->formatStateUsing(fn ($record) => $record->fullKod),
                 TextColumn::make('name')
                     ->sortable()
                     ->searchable(),

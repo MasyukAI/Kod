@@ -7,7 +7,7 @@
         </div>
         <div class="mb-6 flex justify-center">
             <!-- Search Input -->
-            <div class="w-full max-w-2xl">
+            <div id="search" class="w-full max-w-2xl">
                 <form wire:submit.prevent="search">
                     <x-filament::input.wrapper :valid="! $errors->has('searchKod')">
                         <div class="relative">
@@ -55,202 +55,82 @@
         @if ($available)
             <div class="flex flex-col items-center space-y-8 p-4">
                 <!-- Top section with benefits or features -->
-                <div
-                    class="w-full max-w-4xl rounded-lg bg-gradient-to-br from-green-100 to-green-50 p-8 shadow-xl transition-shadow hover:shadow-2xl"
-                >
-                    <h2 class="text-center text-3xl font-extrabold text-green-800">Unlock the Power of Your Kod</h2>
-                    <p class="mt-2 text-center text-lg text-green-700">
-                        Claim your unique digital identity and ensure no one else can own it. Missing out means losing
-                        your place in the digital space.
-                    </p>
-                    <ul class="mt-6 space-y-4 text-green-700">
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Exclusive Ownership</p>
-                                <p class="text-sm">
-                                    Be the sole owner of a Kod—your unique, digital badge. Act now, or let someone else
-                                    define their identity before you.
-                                </p>
+
+                <!-- Bottom section with Kod options -->
+                <div id="addToCart" class="w-full max-w-4xl">
+                    <div class="{{ $country ? '' : 'gap-x-4' }} flex flex-row items-center justify-center">
+                        <!-- Product Card for Global Kod -->
+                        @if (! $global)
+                            <div
+                                class="flex w-full max-w-xl flex-col items-center rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500 md:w-1/2"
+                            >
+                                <div>
+                                    <div class="mb-3 text-center">
+                                        <span class="inline-flex items-center text-2xl font-bold text-black">
+                                            <x-gmdi-chevron-left-r class="h-8 w-8" />
+                                            <span class="align-middle">{{ $searchKod }}</span>
+                                            <x-gmdi-chevron-right-r class="h-8 w-8" />
+                                        </span>
+                                    </div>
+                                    <p class="mb-4 text-sm text-green-600">
+                                        Link : {{ config('app.url') . '/' . $searchKod }}
+                                    </p>
+                                    <p class="mb-4 text-sm text-green-600">
+                                        Hub : {{ config('app.url') . '/@' . $searchKod }}
+                                    </p>
+                                    <p class="text-md mb-4 font-bold text-green-700">
+                                        Start your global presence for just $997 today!
+                                    </p>
+                                    <p class="text-md mb-4 font-bold text-green-700">Renews at $97 / year</p>
+                                    <p class="text-green-700">
+                                        This Kod allows your brand to be recognized globally without any
+                                        country-specific perceptions.
+                                    </p>
+                                </div>
+                                <livewire:cart.add-to-cart type="kod" name="{{ $searchKod }}" price="997" />
                             </div>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
+                        @endif
+
+                        <!-- Product Card for Country Specific Kod -->
+                        @if (! $country)
+                            <div
+                                class="flex w-full max-w-xl flex-col items-center rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500 md:w-1/2"
+                            >
+                                <div>
+                                    <div class="mb-3 text-center">
+                                        <span class="inline-flex items-center text-2xl font-bold text-black">
+                                            <x-gmdi-chevron-left-r class="h-8 w-8" />
+                                            <span class="align-middle">
+                                                {{ auth()->user()->country_code . '/' . $searchKod }}
+                                            </span>
+                                            <x-gmdi-chevron-right-r class="h-8 w-8" />
+                                        </span>
+                                    </div>
+                                    <p class="mb-4 text-sm text-green-600">
+                                        Link :
+                                        {{ config('app.url') . '/' . auth()->user()->country_code . '/' . $searchKod }}
+                                    </p>
+                                    <p class="mb-4 text-sm text-green-600">
+                                        Hub :
+                                        {{ config('app.url') . '/@' . auth()->user()->country_code . '/' . $searchKod }}
+                                    </p>
+                                    <p class="text-md mb-4 font-bold text-green-700">
+                                        Establish your presence in {{ auth()->user()->country }} for just $97.
+                                    </p>
+                                    <p class="text-md mb-4 font-bold text-green-700">Renews at $97 / year</p>
+                                    <p class="text-green-700">
+                                        This Kod gives your brand identity within a specific country, perfect for
+                                        localized markets.
+                                    </p>
+                                </div>
+                                <livewire:cart.add-to-cart
+                                    type="kod"
+                                    name="{{ auth()->user()->country_code . '/' . $searchKod }}"
+                                    price="97"
                                 />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Unmatched Branding Potential</p>
-                                <p class="text-sm">
-                                    Secure a Kod that represents you perfectly. Don’t let competitors shape their
-                                    narrative before you shape yours.
-                                </p>
                             </div>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Real-Time Adaptability</p>
-                                <p class="text-sm">
-                                    Adjust your Kod instantly as your strategy evolves. Stay ahead of the game while
-                                    keeping your brand intact.
-                                </p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Targeted Access</p>
-                                <p class="text-sm">
-                                    Reach the right audience with passcodes & passwords. Without a Kod, you risk losing
-                                    that precision.
-                                </p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Comprehensive Analytics</p>
-                                <p class="text-sm">
-                                    Track user behavior and interactions, making smarter, data-driven decisions. Without
-                                    analytics, you’re blind to growth opportunities.
-                                </p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Seamless User Experience</p>
-                                <p class="text-sm">
-                                    Ensure a smooth journey for your audience with direct, easy-to-remember kod. No
-                                    confusion, just smooth access.
-                                </p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-green-800">Ongoing Evolution</p>
-                                <p class="text-sm">
-                                    Kod is continuously updated with new features and possibilities. Don’t miss the wave
-                                    of digital transformation.
-                                </p>
-                            </div>
-                        </li>
-                    </ul>
-                    <div class="mt-8 text-center">
-                        <h3 class="text-center text-3xl font-extrabold text-green-800">Get Your Kod Today !</h3>
-                        <p class="mt-3 text-base text-green-500">
-                            Don’t wait—every moment you delay is a chance for someone else to claim it.
-                        </p>
+                        @endif
                     </div>
-                </div>
-
-                <!-- Bottom section with Kod options in two rows -->
-                <div class="w-full max-w-4xl space-y-6">
-                    <!-- Product Card for Global Kod -->
-
-                    @if (! $global)
-                        <div
-                            class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
-                        >
-                            <div>
-                                <span class="inline-flex items-center text-2xl font-bold text-black">
-                                    <x-gmdi-chevron-left-r class="h-8 w-8" />
-                                    <span class="align-middle">{{ $searchKod }}</span>
-                                    <x-gmdi-chevron-right-r class="h-8 w-8" />
-                                </span>
-                                <p class="mb-4 text-sm text-green-600">
-                                    Link : {{ config('app.url') . '/' . $searchKod }}
-                                </p>
-                                <p class="mb-4 text-sm text-green-600">
-                                    Hub : {{ config('app.url') . '/@' . $searchKod }}
-                                </p>
-                                <p class="mb-4 text-lg font-bold text-green-700">$997 / year</p>
-                                <p class="mb-4 text-lg font-bold text-green-700">Renews at $97 / year</p>
-                                <p class="text-green-700">
-                                    This Kod allows your brand to be recognized globally without any country-specific
-                                    restrictions.
-                                </p>
-                            </div>
-                            <livewire:cart.add-to-cart type="kod" name="{{ $searchKod }}" price="997" />
-                        </div>
-                    @endif
-
-                    <!-- Product Card for Country Specific Kod -->
-                    @if (! $country)
-                        <div
-                            class="flex items-center justify-between rounded-lg border-2 border-green-300 bg-white p-6 shadow-lg transition duration-300 hover:border-green-500"
-                        >
-                            <div>
-                                <span class="inline-flex items-center text-2xl font-bold text-black">
-                                    <x-gmdi-chevron-left-r class="h-8 w-8" />
-                                    <span class="align-middle">
-                                        {{ auth()->user()->country_code . '/' . $searchKod }}
-                                    </span>
-                                    <x-gmdi-chevron-right-r class="h-8 w-8" />
-                                </span>
-                                <p class="mb-4 text-sm text-green-600">
-                                    Link :
-                                    {{ config('app.url') . '/' . auth()->user()->country_code . '/' . $searchKod }}
-                                </p>
-                                <p class="mb-4 text-sm text-green-600">
-                                    Hub :
-                                    {{ config('app.url') . '/@' . auth()->user()->country_code . '/' . $searchKod }}
-                                </p>
-                                <p class="mb-4 text-lg font-bold text-green-700">$97 / year</p>
-                                <p class="mb-4 text-lg font-bold text-green-700">Renews at $97 / year</p>
-                                <p class="text-green-700">
-                                    This Kod gives your brand identity within a specific country, perfect for localized
-                                    markets.
-                                </p>
-                            </div>
-                            <livewire:cart.add-to-cart
-                                type="kod"
-                                name="{{ auth()->user()->country_code . '/' . $searchKod }}"
-                                price="97"
-                            />
-                        </div>
-                    @endif
                 </div>
             </div>
         @endif
@@ -290,5 +170,142 @@
                 </div>
             </div>
         @endif
+
+        <div
+            class="mx-auto w-full max-w-4xl rounded-lg bg-gradient-to-br from-green-100 to-green-50 p-8 shadow-xl transition-shadow hover:shadow-2xl"
+        >
+            <h2 class="text-center text-3xl font-extrabold text-black">Unlock the Power of Your Kod</h2>
+            <p class="mt-2 text-center text-lg text-green-700">
+                Claim your unique digital identity and ensure no one else can own it. Missing out means losing your
+                place in the digital space.
+            </p>
+            <ul class="mt-6 space-y-4 text-green-700">
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Exclusive Ownership</p>
+                        <p class="text-sm">
+                            Be the sole owner of a Kod—your unique, digital badge. Act now, or let someone else define
+                            their identity before you.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Unmatched Branding Potential</p>
+                        <p class="text-sm">
+                            Secure a Kod that represents you perfectly. Don’t let competitors shape their narrative
+                            before you shape yours.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Real-Time Adaptability</p>
+                        <p class="text-sm">
+                            Adjust your Kod instantly as your strategy evolves. Stay ahead of the game while keeping
+                            your brand intact.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Targeted Access</p>
+                        <p class="text-sm">
+                            Reach the right audience with passcodes & passwords. Without a Kod, you risk losing that
+                            precision.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Comprehensive Analytics</p>
+                        <p class="text-sm">
+                            Track user behavior and interactions, making smarter, data-driven decisions. Without
+                            analytics, you’re blind to growth opportunities.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Seamless User Experience</p>
+                        <p class="text-sm">
+                            Ensure a smooth journey for your audience with direct, easy-to-remember kod. No confusion,
+                            just smooth access.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <svg class="mr-3 h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 5.707 8.293a1 1 0 10-1.414 1.414l4 4a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-black">Ongoing Evolution</p>
+                        <p class="text-sm">
+                            Kod is continuously updated with new features and possibilities. Don’t miss the wave of
+                            digital transformation.
+                        </p>
+                    </div>
+                </li>
+            </ul>
+            <div class="mt-8 text-center">
+                <a href="{{ $available ? '#addToCart' : '#search' }}">
+                    <button
+                        type="button"
+                        class="mb-2 me-2 rounded-lg bg-gradient-to-r from-lime-200 via-lime-400 to-lime-500 px-5 py-2.5 text-center text-3xl font-extrabold text-gray-900 hover:bg-gradient-to-br focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800"
+                    >
+                        Get Your Kod Today !
+                    </button>
+                </a>
+                <p class="mt-3 text-base font-bold text-green-900">
+                    Don’t wait—every moment you delay is a chance for someone else to claim it.
+                </p>
+            </div>
+        </div>
     </div>
 </x-filament-panels::page>
