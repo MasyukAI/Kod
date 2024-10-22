@@ -6,44 +6,35 @@ use Livewire\Component;
 
 class AddToCart extends Component
 {
-    public $kodId;
-
-    public $quantity = 1;
-
-    public $type;
-
     public $name;
 
     public $price;
 
+    public $quantity = 1;
+
+    public $product_id;
+
+    public $year = 1;
+
     public function addToCart()
     {
-        //        // Example: find item based on the type and ID (you could add logic to handle different models)
-        //        $item = $this->findItem($itemId, $itemType);
-        //
-        //        if (! $item) {
-        //            return; // Handle the case where the item is not found.
-        //        }
-
         \Cart::session(auth()->id())
             ->add([
                 'id' => $this->name,
                 'name' => $this->name,
                 'price' => $this->price,
-                'quantity' => 1,
-                'attributes' => ['type' => $this->type],
+                'quantity' => $this->quantity,
+                'attributes' => ['year' => $this->year],
             ]);
 
         $this->dispatch('cartUpdated');
+        $this->isItemInCart();
+    }
 
-        //        Cart::add([
-        //            'type' => $this->type,
-        //            'name' => $this->name,
-        //            'price' => $this->price,
-        //            'quantity' => 1,
-        //        ]);
-
-        //        $this->updateCart();
+    public function isItemInCart()
+    {
+        return \Cart::session(auth()->id())
+            ->get($this->name);
     }
 
     private function findItem($itemId, $itemType)

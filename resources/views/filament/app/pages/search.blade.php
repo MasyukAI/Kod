@@ -79,7 +79,7 @@
                                         Hub : {{ config('app.url') . '/@' . $searchKod }}
                                     </p>
                                     <p class="text-md mb-4 font-bold text-green-700">
-                                        Start your global presence for just $997 today!
+                                        Start your global presence for just $997
                                     </p>
                                     <p class="text-md mb-4 font-bold text-green-700">Renews at $97 / year</p>
                                     <p class="text-green-700">
@@ -87,7 +87,14 @@
                                         country-specific perceptions.
                                     </p>
                                 </div>
-                                <livewire:cart.add-to-cart type="kod" name="{{ $searchKod }}" price="997" />
+                                <x-filament::button
+                                    wire:click="addToCart(1, '{{ $searchKod }}', 997)"
+                                    :disabled="$isKodInCart"
+                                    icon="heroicon-o-shopping-cart"
+                                    class="mt-5 rounded-lg px-4 py-2 font-bold text-white transition duration-300"
+                                >
+                                    {{ $isKodInCart ? 'Item in Cart' : 'Add to Cart' }}
+                                </x-filament::button>
                             </div>
                         @endif
 
@@ -115,7 +122,7 @@
                                         {{ config('app.url') . '/@' . auth()->user()->country_code . '/' . $searchKod }}
                                     </p>
                                     <p class="text-md mb-4 font-bold text-green-700">
-                                        Establish your presence in {{ auth()->user()->country }} for just $97.
+                                        Establish your presence in {{ auth()->user()->country }} for just $97
                                     </p>
                                     <p class="text-md mb-4 font-bold text-green-700">Renews at $97 / year</p>
                                     <p class="text-green-700">
@@ -123,11 +130,14 @@
                                         localized markets.
                                     </p>
                                 </div>
-                                <livewire:cart.add-to-cart
-                                    type="kod"
-                                    name="{{ auth()->user()->country_code . '/' . $searchKod }}"
-                                    price="97"
-                                />
+                                <x-filament::button
+                                    wire:click="addToCart(2, '{{ auth()->user()->country_code . '/' . $searchKod }}', 97)"
+                                    :disabled="$isKodCountryInCart"
+                                    icon="heroicon-o-shopping-cart"
+                                    class="mt-5 rounded-lg px-4 py-2 font-bold text-white transition duration-300"
+                                >
+                                    {{ $isKodCountryInCart ? 'Item in Cart' : 'Add to Cart' }}
+                                </x-filament::button>
                             </div>
                         @endif
                     </div>

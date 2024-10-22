@@ -344,103 +344,7 @@ class Subs extends ManageRelatedRecords
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus')
-                    ->form([
-                        Select::make('preset_id')
-                            ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Preset Sub</span></span>')))
-                            ->live()
-                            ->preload()
-                            ->allowHtml()
-                            ->required()
-                            ->searchable()
-                            ->columnSpan(1)
-                            ->getSearchResultsUsing(function (string $search) {
-                                // Step 1: Get the current selected preset IDs
-                                $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
-                                    ->whereNotNull('preset_id')
-                                    ->pluck('preset_id')
-                                    ->toArray();
-
-                                // Create a unique cache key that includes selectedPresetIds and the search term
-                                $cacheKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
-
-                                // Attempt to retrieve the results from the cache
-                                return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
-                                    // Step 2: Get the filtered presets based on the search term
-                                    $presets = Preset::whereNotIn('id', $selectedPresetIds)
-                                        ->where('name', 'like', "{$search}%")
-                                        ->get();
-
-                                    // Step 3: Map presets to dropdown options
-                                    return $presets->mapWithKeys(function ($preset) {
-                                        return [
-                                            $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
-                                        ];
-                                    })->toArray();
-                                });
-                            })
-                            ->options(function () {
-                                // Step 1: Get the current selected preset IDs
-                                $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
-                                    ->whereNotNull('preset_id')
-                                    ->pluck('preset_id')
-                                    ->toArray();
-
-                                // Create a unique cache key that includes selectedPresetIds
-                                $cacheKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
-
-                                // Attempt to retrieve the results from the cache
-                                return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
-                                    // Step 2: Get the remaining presets
-                                    $presets = Preset::whereNotIn('id', $selectedPresetIds)
-                                        ->get()
-                                        ->mapWithKeys(function ($preset) {
-                                            return [
-                                                $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
-                                            ];
-                                        });
-
-                                    return $presets->toArray();
-                                });
-                            })
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                $this->preset = Preset::find($state);
-                                $set('prefix', $this->preset?->prefix);
-                                $set('suffix', $this->preset?->suffix);
-                                $set('protocol', $this->preset?->type->protocol);
-                                $set('value_label', $this->preset?->type->action);
-                                $set('value', '');
-                            })
-                            ->getOptionLabelUsing(function ($value): string {
-                                $preset = Preset::find($value);
-
-                                return static::getCleanOptionString($preset, $this->getRecord()->fullKod);
-                            }),
-                        Hidden::make('prefix')->dehydrated(false),
-                        Hidden::make('suffix')->dehydrated(false),
-                        Hidden::make('protocol')->dehydrated(false),
-                        TextInput::make('value')
-                            ->required()
-                            ->afterStateUpdated(function ($state, Get $get, Set $set) {
-                                $prefix = $get('prefix');
-                                $suffix = $get('suffix');
-                                $this->preset_value = $state;
-
-                                $set('value', $this->extractUsername($state, $prefix, $suffix));
-                            })
-                            ->live(debounce: 500)
-                            ->visible(fn (Get $get) => $get('preset_id'))
-                            ->label(fn (Get $get) => $get('value_label'))
-                            ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
-                            ->suffix(fn (Get $get) => $get('suffix'), isInline: true),
-                        Placeholder::make('test_link')
-                            ->label('Test Link')
-                            ->visible(fn (Get $get) => $get('preset_id'))
-                            ->content(function (Get $get): HtmlString {
-                                $link = $get('protocol').$get('prefix').$get('value').$get('suffix');
-
-                                return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
-                            }),
-                    ])
+                    ->form($this->presetFields())
                     ->action(function (array $data): void {
                         $preset = Preset::find($data['preset_id']);
 
@@ -639,6 +543,112 @@ class Subs extends ManageRelatedRecords
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
             ]);
+    }
+
+    protected function presetFields(): array
+    {
+        $fields = $this->selectPresetsField();
+
+        //        $fields = array_merge($fields, $this->testField());
+        return $fields;
+    }
+
+    protected function selectPresetsField(): array
+    {
+        return [
+            Select::make('preset_id')
+                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Preset Sub</span></span>')))
+                ->live()
+                ->preload()
+                ->allowHtml()
+                ->required()
+                ->searchable()
+                ->columnSpan(1)
+                ->getSearchResultsUsing(function (string $search) {
+                    // Step 1: Get the current selected preset IDs
+                    $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
+                        ->whereNotNull('preset_id')
+                        ->pluck('preset_id')
+                        ->toArray();
+                    // Create a unique cache key that includes selectedPresetIds and the search term
+                    $cacheKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
+
+                    // Attempt to retrieve the results from the cache
+                    return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
+                        // Step 2: Get the filtered presets based on the search term
+                        $presets = Preset::whereNotIn('id', $selectedPresetIds)
+                            ->where('name', 'like', "{$search}%")
+                            ->get();
+
+                        // Step 3: Map presets to dropdown options
+                        return $presets->mapWithKeys(function ($preset) {
+                            return [
+                                $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
+                            ];
+                        })->toArray();
+                    });
+                })
+                ->options(function () {
+                    // Step 1: Get the current selected preset IDs
+                    $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
+                        ->whereNotNull('preset_id')
+                        ->pluck('preset_id')
+                        ->toArray();
+                    // Create a unique cache key that includes selectedPresetIds
+                    $cacheKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
+
+                    // Attempt to retrieve the results from the cache
+                    return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
+                        // Step 2: Get the remaining presets
+                        $presets = Preset::whereNotIn('id', $selectedPresetIds)
+                            ->get()
+                            ->mapWithKeys(function ($preset) {
+                                return [
+                                    $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
+                                ];
+                            });
+
+                        return $presets->toArray();
+                    });
+                })
+                ->afterStateUpdated(function ($state, Set $set) {
+                    $this->preset = Preset::find($state);
+                    $set('prefix', $this->preset?->prefix);
+                    $set('suffix', $this->preset?->suffix);
+                    $set('protocol', $this->preset?->type->protocol);
+                    $set('value_label', $this->preset?->type->action);
+                    $set('value', '');
+                })
+                ->getOptionLabelUsing(function ($value): string {
+                    $preset = Preset::find($value);
+
+                    return static::getCleanOptionString($preset, $this->getRecord()->fullKod);
+                }),
+            Hidden::make('prefix')->dehydrated(false),
+            Hidden::make('suffix')->dehydrated(false),
+            Hidden::make('protocol')->dehydrated(false),
+            TextInput::make('value')
+                ->required()
+                ->afterStateUpdated(function ($state, Get $get, Set $set) {
+                    $prefix = $get('prefix');
+                    $suffix = $get('suffix');
+                    $this->preset_value = $state;
+                    $set('value', $this->extractUsername($state, $prefix, $suffix));
+                })
+                ->live(debounce: 500)
+                ->visible(fn (Get $get) => $get('preset_id'))
+                ->label(fn (Get $get) => $get('value_label'))
+                ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
+                ->suffix(fn (Get $get) => $get('suffix'), isInline: true),
+            Placeholder::make('test_link')
+                ->label('Test Link')
+                ->visible(fn (Get $get) => $get('preset_id'))
+                ->content(function (Get $get): HtmlString {
+                    $link = $get('protocol').$get('prefix').$get('value').$get('suffix');
+
+                    return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
+                }),
+        ];
     }
 
     public static function getCleanOptionString($preset, $primary): string

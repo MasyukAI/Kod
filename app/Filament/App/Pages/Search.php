@@ -27,6 +27,10 @@ class Search extends Page implements HasForms
 
     public ?bool $country = true;
 
+    public ?bool $isKodInCart = false;
+
+    public ?bool $isKodCountryInCart = false;
+
     protected ?string $heading = '';
 
     public function search(): void
@@ -60,6 +64,32 @@ class Search extends Page implements HasForms
     protected function sanitize(string $searchKod): string
     {
         return preg_replace('/[^a-zA-Z0-9~._-]/', '', $searchKod);
+    }
+
+    public function addToCart($product_id, $name, $price)
+    {
+        \Cart::session(auth()->id())
+            ->add([
+                'id' => $name,
+                'name' => $name,
+                'price' => $price,
+                'quantity' => 1,
+                'attributes' => ['year' => 1],
+            ]);
+        $this->dispatch('cartUpdated');
+        if ($product_id == '1') {
+            $this->isKodInCart = $this->isItemInCart($name);
+        } else {
+            $this->isKodCountryInCart = $this->isItemInCart($name);
+        }
+    }
+
+    public function isItemInCart($id): bool
+    {
+        $item = \Cart::session(auth()->id())
+            ->get($id);
+
+        return (bool) $item;
     }
 
     public function purchase($kod)
