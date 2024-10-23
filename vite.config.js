@@ -8,6 +8,7 @@ export default defineConfig({
                 'resources/js/kod.js',
                 'resources/js/app.js',
                 'resources/js/hub.js',
+                'resources/js/deep.js',
                 'resources/css/filament/admin/theme.css',
                 'resources/css/filament/app/theme.css',
                 'resources/css/filament/hq/theme.css',
