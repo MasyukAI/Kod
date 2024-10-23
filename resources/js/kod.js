@@ -73,14 +73,15 @@ Alpine.data('kod', () => ({
         });
 
         Livewire.on('actionUnsupported', () => {
-            // Set a timeout to show the modal after 3 seconds
             let modalTimeout = setTimeout(() => {
                 this.$wire.displayActionUnsupported();
-            }, 1000);
+            }, 1000); // 1 second timeout
 
-            // Listen for the 'beforeunload' event, which triggers if the app opens
-            window.addEventListener('beforeunload', function (e) {
-                clearTimeout(modalTimeout); // Clear the timeout if the page is about to unload
+            // Use the visibilitychange event to detect when the page is hidden (app launch or user switching away)
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    clearTimeout(modalTimeout); // Clear the timeout if the page is hidden (app launched or user left)
+                }
             });
         });
     },
