@@ -71,12 +71,6 @@ Alpine.data('kod', () => ({
                 this.$wire.set('inputType', 'kod');
             }, 500);
         });
-
-        Livewire.on('actionUnsupported', () => {
-            setTimeout(() => {
-                this.$wire.displayActionUnsupported();
-            }, 1000);
-        });
     },
 
     inputKod: document.getElementById('inputKod'),
