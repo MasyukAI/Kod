@@ -115,4 +115,8 @@
     <x-filament::modal displayClasses="displayClasses" id="message-dialog">
         {!! $this->getMessage() !!}
     </x-filament::modal>
+
+    <x-filament::modal displayClasses="displayClasses" id="action-unsupported">
+        {!! $this->getMessageActionUnsupported() !!}
+    </x-filament::modal>
 </div>
