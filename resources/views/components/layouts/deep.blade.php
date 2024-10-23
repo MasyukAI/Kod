@@ -27,7 +27,7 @@
                 </p>
                 <p class="mt-6 text-lg text-gray-300">
                     You can return to
-                    <a href="https://kod.to" class="text-blue-400 hover:text-blue-600">Kod</a>
+                    <a href="https://kod.to" class="text-green-500 hover:text-green-400">Kod</a>
                     at any time.
                 </p>
             </div>
