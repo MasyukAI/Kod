@@ -190,13 +190,8 @@ class Kod extends Component
         $this->dispatch('resetAll');
         if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
             $this->redirect($this->goToUrl);
-            $this->displayActionUnsupported();
+            $this->dispatch('actionUnsupported');
         }
-    }
-
-    protected function displayActionUnsupported(): void
-    {
-        $this->dispatch('open-modal', id: 'action-unsupported');
     }
 
     protected function displayMessage(): void
@@ -333,5 +328,10 @@ class Kod extends Component
         if ($this->kod?->protocol === 'filament-message' && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
+    }
+
+    public function displayActionUnsupported(): void
+    {
+        $this->dispatch('open-modal', id: 'action-unsupported');
     }
 }
