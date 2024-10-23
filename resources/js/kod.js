@@ -73,9 +73,15 @@ Alpine.data('kod', () => ({
         });
 
         Livewire.on('actionUnsupported', () => {
-            setTimeout(() => {
+            // Set a timeout to show the modal after 3 seconds
+            let modalTimeout = setTimeout(() => {
                 this.$wire.displayActionUnsupported();
-            }, 3000);
+            }, 1000);
+
+            // Listen for the 'beforeunload' event, which triggers if the app opens
+            window.addEventListener('beforeunload', function (e) {
+                clearTimeout(modalTimeout); // Clear the timeout if the page is about to unload
+            });
         });
     },
 
