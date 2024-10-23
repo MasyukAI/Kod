@@ -5,6 +5,7 @@
 namespace App\Livewire;
 
 use App\Services\ActionTypeParser;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -189,12 +190,37 @@ class Kod extends Component
         $this->dispatch('resetAll');
         if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
             $this->redirect($this->goToUrl);
+            $this->dispatch('actionUnsupported');
         }
     }
 
     protected function displayMessage(): void
     {
         $this->dispatch('open-modal', id: 'message-dialog');
+    }
+
+    public function getMessageActionUnsupported(): string
+    {
+        return Blade::render('<h1 class="text-center mb-6 text-3xl font-bold text-white">You\'re almost there!</h1>
+                <p class="text-center mb-6 text-lg text-gray-300">
+    Your device might ask for permission to open an app or let action happen. Please allow the action to
+                    continue!
+                </p>
+                <p class="text-center mb-8 text-lg text-gray-300">
+                    If you don\'t see a prompt, your device might not support this action.
+                </p>');
+    }
+
+    public function render(): View
+    {
+        $state = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
+
+        if ($state) {
+            return view('livewire.kod')
+                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl]);
+        }
+
+        return view('livewire.kod');
     }
 
     public function resetAll(): void
@@ -304,15 +330,8 @@ class Kod extends Component
         }
     }
 
-    public function render(): View
+    public function displayActionUnsupported(): void
     {
-        $state = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
-
-        if ($state) {
-            return view('livewire.kod')
-                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl]);
-        }
-
-        return view('livewire.kod');
+        $this->dispatch('open-modal', id: 'action-unsupported');
     }
 }
