@@ -83,6 +83,11 @@ Alpine.data('kod', () => ({
                     clearTimeout(modalTimeout); // Clear the timeout if the page is hidden (app launched or user left)
                 }
             });
+
+            // Listen for the 'beforeunload' event
+            window.addEventListener('beforeunload', function () {
+                clearTimeout(modalTimeout); // Clear the timeout if the page is about to unload
+            });
         });
     },
 
