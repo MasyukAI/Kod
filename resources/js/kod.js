@@ -75,7 +75,7 @@ Alpine.data('kod', () => ({
         Livewire.on('actionUnsupported', () => {
             setTimeout(() => {
                 this.$wire.displayActionUnsupported();
-            }, 1000);
+            }, 3000);
         });
     },
 
