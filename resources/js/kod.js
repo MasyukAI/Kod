@@ -75,7 +75,7 @@ Alpine.data('kod', () => ({
         Livewire.on('actionUnsupported', () => {
             let modalTimeout = setTimeout(() => {
                 this.$wire.displayActionUnsupported();
-            }, 1000); // 1 second timeout
+            }, 3000); // 1 second timeout
 
             // Use the visibilitychange event to detect when the page is hidden (app launch or user switching away)
             document.addEventListener('visibilitychange', function () {
