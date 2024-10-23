@@ -28,7 +28,7 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Spotify', 'sub' => 'spotify', 'prefix' => 'open.spotify.com/artist/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Apple Music', 'sub' => 'applemusic', 'prefix' => 'music.apple.com/us/artist/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'SoundCloud', 'sub' => 'soundcloud', 'prefix' => 'soundcloud.com/', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'Amazon Music', 'sub' => 'amazonmusic', 'prefix' => 'https://music.amazon.com/artists/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Amazon Music', 'sub' => 'amazonmusic', 'prefix' => 'music.amazon.com/artists/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Vimeo', 'sub' => 'vimeo', 'prefix' => 'vimeo.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Flickr', 'sub' => 'flickr', 'prefix' => 'www.flickr.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Tumblr', 'sub' => 'tumblr', 'prefix' => 'www.tumblr.com/', 'suffix' => null],
