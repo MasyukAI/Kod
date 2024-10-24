@@ -205,7 +205,7 @@ class Kod extends Component
                     continue!
                 </p>
                 <p class="text-center mb-8 text-lg text-gray-300">
-                    If you don\'t see a prompt, your device might not support this action.
+                    If you don\'t see a prompt, your device might not support this action ({{$this->kod->action}}).
                 </p>');
     }
 
