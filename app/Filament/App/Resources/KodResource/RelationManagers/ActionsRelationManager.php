@@ -282,7 +282,7 @@ class ActionsRelationManager extends RelationManager
     {
         $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
-        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.$sub;
+        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
     }
 }

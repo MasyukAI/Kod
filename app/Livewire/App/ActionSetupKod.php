@@ -118,7 +118,7 @@ class ActionSetupKod extends Component implements HasForms
     {
         $kod = $this->record->sub ? $this->record->primary->kod : $this->record->kod;
         $sub = $this->record->sub ? $this->record->kod : null;
-        $key = 'q_'.$this->record->country.'$'.$kod.'$'.$sub;
+        $key = 'q_'.$this->record->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
     }
 }
