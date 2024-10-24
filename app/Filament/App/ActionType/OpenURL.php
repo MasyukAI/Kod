@@ -44,6 +44,7 @@ class OpenURL implements ActionTypeInterface
                     $set('url', self::processUrl($state));
                 })
                 ->label('URL')
+                ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->hintAction(Action::make('validateURL')
                     ->label('Validate URL')
                     ->color(function () {

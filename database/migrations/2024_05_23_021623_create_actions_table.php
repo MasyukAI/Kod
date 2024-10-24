@@ -19,7 +19,6 @@ return new class extends Migration
             $table->foreignIdFor(Kod::class)->constrained('kods');
             $table->string('name')->nullable();
             $table->text('value')->nullable();
-            $table->string('regions')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();
             $table->softDeletes();

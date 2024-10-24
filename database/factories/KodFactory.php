@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class KodFactory extends Factory
@@ -14,18 +13,8 @@ class KodFactory extends Factory
      */
     public function definition(): array
     {
-        $length = fake()->numberBetween(5, 17);
-
         return [
-            'user_id' => User::factory()->create()->id,
-            'kod' => fake()->regexify('[A-Za-z0-9]{'.$length.'}'),
-            'name' => fake()->name(),
-            'desc' => fake()->sentence(),
-            'is_active' => fake()->boolean(),
-            'is_secure' => 0,
-            'passcode' => null,
-            'password' => null,
-            'status' => fake()->randomElement(['active', 'reviewing', 'banned']),
+            //
         ];
     }
 }

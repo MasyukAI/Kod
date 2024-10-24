@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Action;
 use App\Models\Kod;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -217,16 +216,6 @@ class KodSeeder extends Seeder
                 'password' => null,
                 'is_active' => false,
                 'is_secure' => 'password',
-            ]);
-
-        Kod::factory(25)
-            ->has(Action::factory()->count(1))
-            ->create();
-
-        Kod::factory(25)
-            ->has(Action::factory()->count(1))
-            ->create([
-                'passcode' => null,
             ]);
     }
 }

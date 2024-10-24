@@ -96,7 +96,7 @@ class OpenSecureURL implements ActionTypeInterface
         return [
             TextInput::make('secure_url')
                 ->helperText('Please ensure correct capitalization')
-                ->extraAlpineAttributes(['x-model' => 'secure_url', '@input' => 'kod = kod.replace(/\s+/g, "")'])
+                ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, $state) {
                     $set('secure_url', self::processUrl($state));

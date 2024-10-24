@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ActionTypeSeeder::class,
             PresetSeeder::class,
             KodSeeder::class,
+            WorldSeeder::class,
         ]);
     }
 }
