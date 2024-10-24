@@ -2,6 +2,7 @@
 
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
+use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
 use App\Filament\App\ActionType\ConnectwithWhatsApp;
 use App\Filament\App\ActionType\DisplayMessage;
@@ -64,6 +65,7 @@ class ActionsRelationManager extends RelationManager
         $fields = array_merge($fields, MakeCall::getFields($this->ownerRecord));
         $fields = array_merge($fields, ConnectwithFaceTime::getFields($this->ownerRecord));
         $fields = array_merge($fields, ConnectwithWhatsApp::getFields($this->ownerRecord));
+        $fields = array_merge($fields, ComposeEmail::getFields($this->ownerRecord));
 
         // Merge bottom fields
         $fields = array_merge($fields, $this->bottomField());

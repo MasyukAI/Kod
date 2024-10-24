@@ -2,6 +2,7 @@
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
 use App\Filament\App\ActionType\ConnectwithWhatsApp;
 use App\Filament\App\ActionType\OpenSecureURL;
@@ -562,6 +563,7 @@ class Subs extends ManageRelatedRecords
         $fields = array_merge($fields, OpenSecureURL::getPresetFields());
         $fields = array_merge($fields, ConnectwithWhatsApp::getFields());
         $fields = array_merge($fields, ConnectwithFaceTime::getFields());
+        $fields = array_merge($fields, ComposeEmail::getFields());
 
         return $fields;
     }
