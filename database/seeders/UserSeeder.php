@@ -16,6 +16,12 @@ class UserSeeder extends Seeder
         ])->assignRole('super');
 
         User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@masyuk.com',
+            'password' => bcrypt('password'),
+        ])->assignRole('admin');
+
+        User::factory()->create([
             'name' => 'Fariz',
             'email' => 'fariz@maxx.my',
             'password' => bcrypt('123'),
