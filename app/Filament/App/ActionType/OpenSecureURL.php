@@ -33,12 +33,69 @@ class OpenSecureURL implements ActionTypeInterface
         return $record->toArray();
     }
 
+    public static function getPresetFields()
+    {
+        return [
+            TextInput::make('secure_url')
+                ->required()
+                ->helperText('Please ensure the correct capitalization when using URL')
+                ->afterStateUpdated(function ($state, Get $get, Set $set) {
+                    $prefix = $get('prefix');
+                    $suffix = $get('suffix');
+                    //                    $this->preset_value = $state;
+                    $set('secure_url', self::extractUsername($state, $prefix, $suffix));
+                })
+                ->live(debounce: 500)
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
+                ->label('URL')
+                ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
+                ->suffix(fn (Get $get) => $get('suffix'), isInline: true),
+            Placeholder::make('test_link')
+                ->label('Test Link')
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
+                ->content(function (Get $get): HtmlString {
+                    $link = $get('protocol').$get('prefix').$get('secure_url').$get('suffix');
+
+                    return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
+                }),
+        ];
+    }
+
+    public static function extractUsername($value, $prefix, $suffix): string
+    {
+        $value = rtrim($value, '/');
+
+        if ($prefix) {
+            $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
+        }
+
+        if ($suffix) {
+            $parsedUrl = parse_url($value);
+            $host = $parsedUrl['host'] ?? '';
+
+            $hostParts = explode('.', $host);
+
+            if (count($hostParts) > 2) {
+
+                $value = $hostParts[0];
+            }
+        }
+
+        return $value;
+    }
+
+    public static function visibleTo($actionType): bool
+    {
+        return $actionType === 'Open Secure URL';
+    }
+
     public static function getFields($ownerRecord): array
     {
         self::$ownerRecord = $ownerRecord;
 
         return [
             TextInput::make('secure_url')
+                ->helperText('Please ensure the correct capitalization when using URL')
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, $state) {
                     $set('secure_url', self::processUrl($state));
@@ -144,11 +201,6 @@ class OpenSecureURL implements ActionTypeInterface
         }
 
         return $urlWithoutProtocol;
-    }
-
-    public static function visibleTo($actionType): bool
-    {
-        return $actionType === 'Open Secure URL';
     }
 
     public static function setMutateDataForm($data): array

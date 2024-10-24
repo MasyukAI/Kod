@@ -16,6 +16,7 @@ use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManag
 use App\Livewire\App\ActionSetupKod;
 use App\Livewire\App\QrKod as QrKodComponent;
 use App\Models\Kod;
+use App\Models\ReservedKod;
 use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
@@ -412,11 +413,24 @@ class KodResource extends Resource
                             }
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
                             $country = $get('country') ? auth()->user()->country_code : null;
-                            if (Kod::withoutGlobalScopes(['user'])
+
+                            $exists = Kod::withoutGlobalScopes(['user'])
                                 ->where('kod', $kod)
                                 ->whereNull('parent_id')
                                 ->where('country', $country)
-                                ->exists()) {
+                                ->exists() || ReservedKod::where('kod', $state)->exists();
+
+                            if ($country) {
+                                $reserved = ReservedKod::where('kod', $state)
+                                    ->whereNull('country')
+                                    ->exists() || ReservedKod::where('kod', $state)->where('country', $country)->exists();
+                            } else {
+                                $reserved = ReservedKod::where('kod', $state)
+                                    ->whereNull('country')
+                                    ->exists();
+                            }
+
+                            if ($exists && $reserved) {
                                 $livewire->kodAvailability = false;
                             } else {
                                 $livewire->kodAvailability = true;

@@ -13,7 +13,7 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Instagram', 'sub' => 'instagram', 'prefix' => 'www.instagram.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'TikTok', 'sub' => 'tiktok', 'prefix' => 'www.tiktok.com/@', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'YouTube', 'sub' => 'youtube', 'prefix' => 'www.youtube.com/@', 'suffix' => null],
-            ['action_type_id' => 2, 'name' => 'WhatsApp', 'sub' => 'whatsapp', 'prefix' => 'wa.me/', 'suffix' => null],
+            ['action_type_id' => 5, 'name' => 'WhatsApp', 'sub' => 'whatsapp', 'prefix' => 'wa.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'X', 'sub' => 'x', 'prefix' => 'x.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'LinkedIn', 'sub' => 'linkedin', 'prefix' => 'www.linkedin.com/in/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Threads', 'sub' => 'threads', 'prefix' => 'www.threads.net/@', 'suffix' => null],
@@ -54,6 +54,8 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Picsart', 'sub' => 'picsart', 'prefix' => 'picsart.com/u/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/', 'suffix' => null], // allnumber
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@', 'suffix' => null],
+            ['action_type_id' => 4, 'name' => 'FaceTime', 'sub' => 'facetime', 'prefix' => null, 'suffix' => null],
+            ['action_type_id' => 7, 'name' => 'Email', 'sub' => 'email', 'prefix' => null, 'suffix' => null],
 
             // mix.com/
             // https://ok.ru/profile/

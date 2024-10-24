@@ -29,7 +29,7 @@ class ConnectwithFaceTime implements ActionTypeInterface
         return $record->toArray();
     }
 
-    public static function getFields($ownerRecord): array
+    public static function getFields($ownerRecord = null): array
     {
         return [
             Radio::make('facetime_type')
