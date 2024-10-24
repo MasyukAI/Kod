@@ -186,11 +186,12 @@ Alpine.data('kod', () => ({
 
 Alpine.data('inputKod', inputKod);
 
-Livewire.on('prefetch', (url) => {
-    const prefetchLink = document.createElement('link');
-    prefetchLink.setAttribute('rel', 'prefetch');
-    prefetchLink.setAttribute('href', url);
-    document.head.appendChild(prefetchLink);
+Livewire.on('preconnect', (url) => {
+    const preconnectLink = document.createElement('link');
+    preconnectLink.setAttribute('rel', 'preconnect');
+    preconnectLink.setAttribute('href', url);
+    preconnectLink.setAttribute('crossorigin', ''); // Optional: Add this if the resource is cross-origin
+    document.head.appendChild(preconnectLink);
 });
 
 // Livewire.on('facetime', (url) => {
