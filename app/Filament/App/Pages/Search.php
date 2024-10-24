@@ -3,6 +3,7 @@
 namespace App\Filament\App\Pages;
 
 use App\Models\Kod;
+use App\Models\ReservedKod;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
@@ -44,14 +45,16 @@ class Search extends Page implements HasForms
                 ->where('kod', $this->searchKod)
                 ->whereNull('parent_id')
                 ->whereNull('country')
-                ->exists();
+                ->exists() || ReservedKod::where('kod', $this->searchKod)->whereNull('country')->exists();
 
             if (auth()->user()->country_code) {
                 $this->country = Kod::withoutGlobalScopes(['user'])
                     ->where('kod', $this->searchKod)
                     ->whereNull('parent_id')
                     ->where('country', auth()->user()->country_code)
-                    ->exists();
+                    ->exists()
+                    || ReservedKod::where('kod', $this->searchKod)->whereNull('country')->exists()
+                    || ReservedKod::where('kod', $this->searchKod)->where('country', auth()->user()->country_code)->exists();
             }
 
             $this->available = ! ($this->global && $this->country);

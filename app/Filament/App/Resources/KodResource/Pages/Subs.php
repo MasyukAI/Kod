@@ -2,6 +2,9 @@
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use App\Filament\App\ActionType\ConnectwithFaceTime;
+use App\Filament\App\ActionType\ConnectwithWhatsApp;
+use App\Filament\App\ActionType\OpenSecureURL;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Models\Preset;
@@ -333,12 +336,12 @@ class Subs extends ManageRelatedRecords
                         'class' => 'subs-preset',
                     ])
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        $action->color(function (): string {
-                            return $this->preset_value ? 'primary' : 'gray';
-                        });
-                        $action->disabled(function (): bool {
-                            return $this->preset_value ? false : true;
-                        });
+                        //                        $action->color(function (): string {
+                        //                            return $this->preset_value ? 'primary' : 'gray';
+                        //                        });
+                        //                        $action->disabled(function (): bool {
+                        //                            return $this->preset_value ? false : true;
+                        //                        });
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -370,6 +373,13 @@ class Subs extends ManageRelatedRecords
                             'value' => $value,
                             'is_active' => true,
                         ]);
+                    })
+                    ->mutateFormDataUsing(function (array $data): array {
+                        $classWithNamespace = (new ActionTypeParser($data['action_type']))();
+                        $data = $classWithNamespace::setMutateDataForm($data);
+                        unset($data['action_type']);
+
+                        return $data;
                     }),
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
@@ -549,7 +559,10 @@ class Subs extends ManageRelatedRecords
     {
         $fields = $this->selectPresetsField();
 
-        //        $fields = array_merge($fields, $this->testField());
+        $fields = array_merge($fields, OpenSecureURL::getPresetFields());
+        $fields = array_merge($fields, ConnectwithWhatsApp::getFields());
+        $fields = array_merge($fields, ConnectwithFaceTime::getFields());
+
         return $fields;
     }
 
@@ -616,8 +629,8 @@ class Subs extends ManageRelatedRecords
                     $set('prefix', $this->preset?->prefix);
                     $set('suffix', $this->preset?->suffix);
                     $set('protocol', $this->preset?->type->protocol);
-                    $set('value_label', $this->preset?->type->action);
-                    $set('value', '');
+                    $set('secure_url', '');
+                    $set('action_type', $this->preset?->type->action);
                 })
                 ->getOptionLabelUsing(function ($value): string {
                     $preset = Preset::find($value);
@@ -627,27 +640,7 @@ class Subs extends ManageRelatedRecords
             Hidden::make('prefix')->dehydrated(false),
             Hidden::make('suffix')->dehydrated(false),
             Hidden::make('protocol')->dehydrated(false),
-            TextInput::make('value')
-                ->required()
-                ->afterStateUpdated(function ($state, Get $get, Set $set) {
-                    $prefix = $get('prefix');
-                    $suffix = $get('suffix');
-                    $this->preset_value = $state;
-                    $set('value', $this->extractUsername($state, $prefix, $suffix));
-                })
-                ->live(debounce: 500)
-                ->visible(fn (Get $get) => $get('preset_id'))
-                ->label(fn (Get $get) => $get('value_label'))
-                ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
-                ->suffix(fn (Get $get) => $get('suffix'), isInline: true),
-            Placeholder::make('test_link')
-                ->label('Test Link')
-                ->visible(fn (Get $get) => $get('preset_id'))
-                ->content(function (Get $get): HtmlString {
-                    $link = $get('protocol').$get('prefix').$get('value').$get('suffix');
-
-                    return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
-                }),
+            Hidden::make('action_type'),
         ];
     }
 
@@ -665,26 +658,26 @@ class Subs extends ManageRelatedRecords
 
     }
 
-    public function extractUsername($value, $prefix, $suffix): string
-    {
-        $value = rtrim($value, '/');
-
-        if ($prefix) {
-            $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
-        }
-
-        if ($suffix) {
-            $parsedUrl = parse_url($value);
-            $host = $parsedUrl['host'] ?? '';
-
-            $hostParts = explode('.', $host);
-
-            if (count($hostParts) > 2) {
-
-                $value = $hostParts[0];
-            }
-        }
-
-        return $value;
-    }
+    //    public function extractUsername($value, $prefix, $suffix): string
+    //    {
+    //        $value = rtrim($value, '/');
+    //
+    //        if ($prefix) {
+    //            $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
+    //        }
+    //
+    //        if ($suffix) {
+    //            $parsedUrl = parse_url($value);
+    //            $host = $parsedUrl['host'] ?? '';
+    //
+    //            $hostParts = explode('.', $host);
+    //
+    //            if (count($hostParts) > 2) {
+    //
+    //                $value = $hostParts[0];
+    //            }
+    //        }
+    //
+    //        return $value;
+    //    }
 }
