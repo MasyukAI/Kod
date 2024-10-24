@@ -83,7 +83,7 @@ class Kod extends Component
 
     protected function query(): void
     {
-        $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.$this->theSub;
+        $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
 
         if ($this->inputKod === 'flush') {
             Cache::flush();
@@ -92,7 +92,6 @@ class Kod extends Component
         $this->kod = Cache::get($cacheKey);
 
         if (is_null($this->kod)) {
-
             $result = \App\Models\Kod::withoutGlobalScope('user')
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
@@ -189,8 +188,8 @@ class Kod extends Component
 
         $this->dispatch('resetAll');
         if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
-            $this->redirect($this->goToUrl);
             $this->dispatch('actionUnsupported');
+            $this->redirect($this->goToUrl);
         }
     }
 
