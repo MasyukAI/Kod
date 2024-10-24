@@ -25,6 +25,8 @@ class Kod extends Component
 
     public bool $submit = false;
 
+    protected string $action = '';
+
     protected ?string $theKod = null;
 
     protected ?string $theSub = null;
@@ -197,7 +199,7 @@ class Kod extends Component
         $this->dispatch('open-modal', id: 'message-dialog');
     }
 
-    public function getMessageActionUnsupported(): string
+    public function getMessageActionUnsupported()
     {
         return Blade::render('<h1 class="text-center mb-6 text-3xl font-bold text-white">You\'re almost there!</h1>
                 <p class="text-center mb-6 text-lg text-gray-300">
@@ -205,8 +207,8 @@ class Kod extends Component
                     continue!
                 </p>
                 <p class="text-center mb-8 text-lg text-gray-300">
-                    If you don\'t see a prompt, your device might not support this action ({{$this->kod?->value}}).
-                </p>');
+                    If you don\'t see a prompt, your device might not support this action ({{$action}}).
+                </p>', ['action' => $this->action]);
     }
 
     public function render(): View
@@ -223,7 +225,7 @@ class Kod extends Component
 
     public function resetAll(): void
     {
-        $this->resetExcept();
+        $this->resetExcept(['action']);
     }
 
     public function getMessage()
@@ -328,8 +330,9 @@ class Kod extends Component
         }
     }
 
-    public function displayActionUnsupported(): void
+    public function displayActionUnsupported($action): void
     {
+        $this->action = $action;
         $this->dispatch('open-modal', id: 'action-unsupported');
     }
 }
