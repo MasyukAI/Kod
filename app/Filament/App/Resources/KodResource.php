@@ -360,7 +360,7 @@ class KodResource extends Resource
 
     public static function forgetCache($record): void
     {
-        $key = 'q_'.$record->country.'$'.$record->kod.'$';
+        $key = 'q_'.$record->country.'$'.$record->kod.'$null';
         Cache::forget($key);
     }
 
