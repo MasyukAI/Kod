@@ -29,5 +29,33 @@ class ActionTypeSeeder extends Seeder
                 'protocol' => 'filament-message',
                 'action' => 'Display Message',
             ]);
+
+        ActionType::factory()
+            ->create([
+                'key' => 'url',
+                'protocol' => 'facetime:',
+                'action' => 'Connect with FaceTime',
+            ]);
+
+        ActionType::factory()
+            ->create([
+                'key' => 'url',
+                'protocol' => 'whatsapp:',
+                'action' => 'Connect with WhatsApp',
+            ]);
+
+        ActionType::factory()
+            ->create([
+                'key' => 'url',
+                'protocol' => 'tel:',
+                'action' => 'Make Call',
+            ]);
+
+        ActionType::factory()
+            ->create([
+                'key' => 'url',
+                'protocol' => 'email:',
+                'action' => 'Compose Email',
+            ]);
     }
 }
