@@ -72,11 +72,11 @@ Alpine.data('kod', () => ({
             }, 500);
         });
 
-        Livewire.on('goToUrl', (url) => {
+        Livewire.on('goToUrl', (url, action) => {
             window.location.href = url;
 
             let modalTimeout = setTimeout(() => {
-                this.$wire.displayActionUnsupported();
+                this.$wire.displayActionUnsupported(action);
             }, 2000); // 1 second timeout
 
             document.addEventListener('visibilitychange', function () {
