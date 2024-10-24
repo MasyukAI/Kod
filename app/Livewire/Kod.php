@@ -271,11 +271,13 @@ class Kod extends Component
     public function prefetch(): void
     {
         if ($this->kod) {
+            $classWithNamespace = (new ActionTypeParser($this->kod->action))();
+            $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
             //             Run tracker
             //          d              $this->dispatch('umamiTracker', $this->kod->kod);
 
-            if (($this->kod->protocol === 'http://' || $this->kod->protocol === 'https://')) {
-                $this->dispatch('prefetch', $this->kod->protocol.$this->kod->value);
+            if (Str::startsWith($this->goToUrl, 'http')) {
+                $this->dispatch('preconnect', $this->goToUrl);
             }
         }
     }
