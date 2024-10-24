@@ -80,7 +80,7 @@ class PresetSeeder extends Seeder
 
         foreach ($platforms as $platform) {
             \DB::table('presets')->insert([
-                'action_type_id' => 2,
+                'action_type_id' => $platform['action_type_id'],
                 'name' => $platform['name'],
                 'sub' => $platform['sub'],
                 'prefix' => $platform['prefix'],

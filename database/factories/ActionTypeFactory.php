@@ -17,8 +17,7 @@ class ActionTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'key' => 'URL',
-            'action' => 'Open a URL',
+            //
         ];
     }
 }

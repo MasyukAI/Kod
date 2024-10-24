@@ -16,53 +16,57 @@ class UserSeeder extends Seeder
         ])->assignRole('super');
 
         User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'admin@masyuk.com',
-            'password' => bcrypt('password'),
-        ])->assignRole('admin');
+            'name' => 'System',
+            'email' => 'system@masyuk.com',
+            'password' => bcrypt('123'),
+        ])->assignRole('system');
 
         User::factory()->create([
-            'name' => 'Fariz',
-            'email' => 'fariz@maxx.my',
+            'name' => 'Honey',
+            'email' => 'norhoneyza@gmail.com',
             'password' => bcrypt('123'),
-        ])->assignRole('admin');
+        ])->assignRole('hq');
 
         User::factory()->create([
             'name' => 'Ammar',
-            'email' => 'ammar@maxx.my',
+            'email' => 'ammar@masyuk.com',
             'password' => bcrypt('123'),
-        ])->assignRole('koder');
+        ])->assignRole('hq');
+
+        User::factory()->create([
+            'name' => 'Kauthar',
+            'email' => 'kauthar@masyuk.com',
+            'password' => bcrypt('123'),
+        ])->assignRole('hq');
 
         User::factory()->create([
             'name' => 'Umar',
             'email' => 'umar@maxx.my',
             'password' => bcrypt('123'),
-        ])->assignRole('admin');
+        ])->assignRole('hq');
 
         User::factory()->create([
             'name' => 'Ezaq',
             'email' => 'eezaq@maxx.my',
             'password' => bcrypt('123'),
-        ])->assignRole('admin');
-
-        User::factory()->create([
-            'name' => 'Sary',
-            'email' => 'sary@maxx.my',
-            'password' => bcrypt('123'),
-        ])->assignRole('koder');
-
-        User::factory()->create([
-            'name' => 'Caprice',
-            'email' => 'caprice@maxx.my',
-            'password' => bcrypt('123'),
-        ])->assignRole('koder');
+        ])->assignRole('hq');
 
         User::factory()->create([
             'name' => 'Jenny',
             'email' => 'jenny@maxx.my',
             'password' => bcrypt('123'),
-        ])->assignRole('admin');
+        ])->assignRole('hq');
 
-        User::factory(50)->create();
+        User::factory()->create([
+            'name' => 'Rima',
+            'email' => 'rima@maxx.my',
+            'password' => bcrypt('123'),
+        ])->assignRole('hq');
+
+        User::factory()->create([
+            'name' => 'Fariz',
+            'email' => 'fariz@masyuk.com',
+            'password' => bcrypt('123'),
+        ])->assignRole('admin');
     }
 }

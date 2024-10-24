@@ -17,7 +17,7 @@ return [
         'fqcn' => 'App\\Models\\User',
     ],
 
-    'super' => [
+    'super_admin' => [
         'enabled' => true,
         'name' => 'super',
         'define_via_gate' => false,
@@ -83,7 +83,7 @@ return [
     ],
 
     'register_role_policy' => [
-        'enabled' => false,
+        'enabled' => true,
     ],
 
 ];
