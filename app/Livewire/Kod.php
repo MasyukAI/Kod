@@ -188,7 +188,7 @@ class Kod extends Component
 
         $this->dispatch('resetAll');
         if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
-            $this->dispatch('goToUrl', $this->goToUrl);
+            $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
         }
     }
 
@@ -205,7 +205,7 @@ class Kod extends Component
                     continue!
                 </p>
                 <p class="text-center mb-8 text-lg text-gray-300">
-                    If you don\'t see a prompt, your device might not support this action ({{$this->kod->action}}).
+                    If you don\'t see a prompt, your device might not support this action ({{$this->kod?->value}}).
                 </p>');
     }
 
