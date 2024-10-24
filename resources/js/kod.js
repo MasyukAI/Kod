@@ -77,7 +77,7 @@ Alpine.data('kod', () => ({
 
             let modalTimeout = setTimeout(() => {
                 this.$wire.displayActionUnsupported();
-            }, 2000); // 1 second timeout
+            }, 1000); // 1 second timeout
 
             document.addEventListener('visibilitychange', function () {
                 if (document.hidden) {
