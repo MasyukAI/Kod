@@ -72,6 +72,25 @@ Alpine.data('kod', () => ({
             }, 500);
         });
 
+        Livewire.on('goToUrl', (url) => {
+            window.location.href = url;
+
+            let modalTimeout = setTimeout(() => {
+                this.$wire.displayActionUnsupported();
+            }, 3000); // 1 second timeout
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    clearTimeout(modalTimeout); // Clear the timeout if the page is hidden (app launched or user left)
+                }
+            });
+
+            // Listen for the 'beforeunload' event
+            window.addEventListener('beforeunload', function () {
+                clearTimeout(modalTimeout); // Clear the timeout if the page is about to unload
+            });
+        });
+
         Livewire.on('actionUnsupported', () => {
             let modalTimeout = setTimeout(() => {
                 this.$wire.displayActionUnsupported();
