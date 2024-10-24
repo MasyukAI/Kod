@@ -80,7 +80,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     public function canCreateKod(): bool
     {
-        if ($this->hasRole('super')) {
+        if ($this->hasRole('super') || $this->hasRole('admin')) {
             return true;
         }
 
