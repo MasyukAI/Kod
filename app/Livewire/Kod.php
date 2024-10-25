@@ -189,8 +189,12 @@ class Kod extends Component
         $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
 
         $this->dispatch('resetAll');
-        if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
-            //            $this->redirect($this->goToUrl, true);
+
+        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
+            $this->redirect($this->goToUrl, true);
+        }
+
+        if (! $this->directLink) {
             $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
         }
     }
@@ -274,8 +278,6 @@ class Kod extends Component
         if ($this->kod) {
             $classWithNamespace = (new ActionTypeParser($this->kod->action))();
             $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
-            //             Run tracker
-            //          d              $this->dispatch('umamiTracker', $this->kod->kod);
 
             if (Str::startsWith($this->goToUrl, 'http')) {
                 $this->dispatch('preconnect', $this->goToUrl);
