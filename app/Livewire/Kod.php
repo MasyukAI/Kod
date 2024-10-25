@@ -190,7 +190,7 @@ class Kod extends Component
 
         $this->dispatch('resetAll');
         if (! $this->directLink || Str::startsWith($this->goToUrl, 'http')) {
-            $this->redirect($this->goToUrl, true);
+            //            $this->redirect($this->goToUrl, true);
             $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
         }
     }
