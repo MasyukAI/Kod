@@ -6,27 +6,24 @@ use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
+use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Actions\DetachAction;
-use Filament\Tables\Columns\Layout\Stack;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
-use Livewire\WithFileUploads;
 
-class Hub extends ManageRelatedRecords implements HasForms
+class Hub extends ManageRelatedRecords
 {
-    use InteractsWithForms;
-    use WithFileUploads;
+    //    use InteractsWithForms;
+    //    use WithFileUploads;
 
     protected static string $resource = KodResource::class;
 
@@ -34,7 +31,7 @@ class Hub extends ManageRelatedRecords implements HasForms
 
     protected static ?string $navigationIcon = 'phosphor-at-bold';
 
-    public ?array $data = [];
+    public array $data = [];
 
     protected $hubIds;
 
@@ -70,24 +67,7 @@ class Hub extends ManageRelatedRecords implements HasForms
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->columns([
-                Stack::make([
-                    TextColumn::make('name')
-                        ->searchable()
-                        ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
-                    TextColumn::make('fullKod')
-                        ->searchable()
-                        ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="ml-2.5 w-5 h-5" /><span class="ml-1 align-middle">Subs</span></span>')))
-                        ->formatStateUsing(fn ($state): HtmlString => new HtmlString(
-                            Blade::render('
-                                            <span class="kod-style inline-flex items-center">
-                                                <x-gmdi-chevron-left-r class="w-8 h-8" />
-                                                <span class="align-middle">{{ $state }}</span>
-                                                <x-gmdi-chevron-right-r class="w-8 h-8" />
-                                            </span>', ['state' => $state]
-                            ))
-                        ),
-                ]),
-
+                ViewColumn::make('subs')->view('filament.app.pages.hub.subs'),
             ])
             ->actions([
                 Action::make('Up')
@@ -108,6 +88,8 @@ class Hub extends ManageRelatedRecords implements HasForms
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
+                CreateAction::make()
+                    ->label('Upload Logo'),
                 AttachAction::make()
                     ->color('primary')
                     ->extraModalWindowAttributes([
@@ -208,9 +190,41 @@ class Hub extends ManageRelatedRecords implements HasForms
             ->statePath('data')
             ->schema([
                 FileUpload::make('logo')
+                    ->disk('spaces')
+                    ->directory(function () {
+                        $fullKod = $this->getRecord()->fullKod ?? 'default'; // Fallback if fullKod is null
+                        $firstLetter = Str::lower(Str::substr($fullKod, 0, 1));
+
+                        // Ensure the first character is a letter. If not, default to 'misc' or any other fallback
+                        if (! ctype_alpha($firstLetter)) {
+                            $firstLetter = 'misc';
+                        }
+
+                        return $firstLetter;
+                    })
                     ->image()
                     ->imageEditor()
-                    ->required(),
+                    ->panelLayout('integrated')
+                    ->imagePreviewHeight('250')
+                    ->panelAspectRatio('2:1')
+                    ->imageResizeMode('force')
+                    ->required()
+                    ->maxSize(200)
+                    ->imageEditorAspectRatios([
+                        null,
+                        '16:9',
+                        '4:3',
+                        '1:1',
+                    ])
+                    ->imageEditorViewportWidth('300')
+                    ->imageEditorViewportHeight('100')
+                    ->getUploadedFileNameForStorageUsing(function (UploadedFile $file): string {
+                        $fullKod = $this->getRecord()->fullKod ?? 'default'; // Fallback if fullKod is null
+                        $extension = $file->getClientOriginalExtension();
+                        $sanitizedFullKod = Str::slug($fullKod, '-'); // Sanitize the fullKod to ensure it's filesystem-friendly
+
+                        return "{$sanitizedFullKod}.{$extension}";
+                    }),
             ])
 //            ->statePath('data')
             ->model(Kod::class);

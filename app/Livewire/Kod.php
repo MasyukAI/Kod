@@ -46,6 +46,7 @@ class Kod extends Component
         $this->directLink = true;
 
         if (! empty($this->inputKod)) {
+
             $this->handleInputKod();
             if ($this->kod) {
                 $this->setHint();
@@ -59,27 +60,35 @@ class Kod extends Component
         if (! empty($this->inputKod)) {
             $this->validate();
 
-            $kodWithoutAt = preg_replace('/^@/', '', $this->inputKod);
-
-            if (str_contains($kodWithoutAt, '/')) {
-                $parts = explode('/', $kodWithoutAt);
-
-                if (count($parts) === 2) {
-                    if (Str::length($parts[0]) === 2) {
-                        [$this->country, $this->theKod] = $parts;
-                    } else {
-                        [$this->theKod, $this->theSub] = $parts;
-                    }
-                } elseif (count($parts) === 3) {
-                    [$this->country, $this->theKod, $this->theSub] = $parts;
-                } else {
-                    redirect('/');
-                }
-            } else {
-                $this->theKod = $kodWithoutAt;
-            }
+            $this->parseInputKod();
 
             $this->query();
+        }
+    }
+
+    protected function parseInputKod(): void
+    {
+        $kodWithoutAt = ltrim($this->inputKod, '@');
+
+        $parts = explode('/', $kodWithoutAt);
+
+        switch (count($parts)) {
+            case 1:
+                $this->theKod = $parts[0];
+                break;
+            case 2:
+                if (Str::length($parts[0]) === 2) {
+                    [$this->country, $this->theKod] = $parts;
+                } else {
+                    [$this->theKod, $this->theSub] = $parts;
+                }
+                break;
+            case 3:
+                [$this->country, $this->theKod, $this->theSub] = $parts;
+                break;
+            default:
+                redirect('/');
+                break;
         }
     }
 
@@ -91,10 +100,8 @@ class Kod extends Component
             Cache::flush();
         }
 
-        $this->kod = Cache::get($cacheKey);
-
-        if (is_null($this->kod)) {
-            $result = \App\Models\Kod::withoutGlobalScope('user')
+        $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
+            return \App\Models\Kod::withoutGlobalScope('user')
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
                         ->where('actions.is_active', true)
@@ -130,17 +137,7 @@ class Kod extends Component
                 ->where('country', $this->country)
                 ->where('kods.is_active', true)
                 ->first();
-
-            // Cache the result only if it's not null
-            if (! is_null($result)) {
-                $this->kod = $result;
-                Cache::put($cacheKey, $this->kod, now()->addDays(7));
-            } else {
-                Cache::put($cacheKey, 'NULL', now()->addDays(7));
-            }
-        } elseif ($this->kod === 'NULL') {
-            $this->kod = null;
-        }
+        });
     }
 
     public function setHint(): void
@@ -218,9 +215,9 @@ class Kod extends Component
 
     public function render(): View
     {
-        $state = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
+        $shouldUseDeepLayout = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
 
-        if ($state) {
+        if ($shouldUseDeepLayout) {
             return view('livewire.kod')
                 ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl]);
         }
@@ -275,7 +272,7 @@ class Kod extends Component
 
     public function prefetch(): void
     {
-        if ($this->kod) {
+        if (Str::startsWith($this->kod->protocol, 'http')) {
             $classWithNamespace = (new ActionTypeParser($this->kod->action))();
             $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
 
@@ -297,12 +294,12 @@ class Kod extends Component
         return $this->kod !== null && $this->inputKod !== '';
     }
 
-    public function handlePasscode($passcode): void
+    public function handlePasscode(array $passcode): void
     {
         $this->handleInputKod();
-        $passcode = implode('', $passcode);
+        $passcodeString = implode('', $passcode);
 
-        if (Hash::check($passcode, $this->kod->passcode)) {
+        if (Hash::check($passcodeString, $this->kod->passcode)) {
             $this->auth = true;
             $this->dispatch('validPasscode');
             $this->execute();

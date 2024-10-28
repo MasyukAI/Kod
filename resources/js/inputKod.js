@@ -13,16 +13,19 @@ export default () => ({
                 inputElement.classList.remove('empty');
             }
 
-            const range = document.createRange();
-            const selection = window.getSelection();
-
-            range.selectNodeContents(inputElement);
-            range.collapse(false); // Move cursor to the end
-            selection.removeAllRanges();
-            selection.addRange(range);
+            this.setCaretToEnd(inputElement);
 
             inputElement.focus();
         });
+    },
+
+    setCaretToEnd(inputElement) {
+        const range = document.createRange();
+        const selection = window.getSelection();
+        range.selectNodeContents(inputElement);
+        range.collapse(false); // Move cursor to the end
+        selection.removeAllRanges();
+        selection.addRange(range);
     },
 
     fontSize: 24,
@@ -104,11 +107,7 @@ export default () => ({
         }
 
         // Validate and filter characters
-        if (
-            this.isNotAllowedCharacter(event.data) ||
-            this.isAtOrSlashSymbolNotAllowed(event, text, caretPosition) ||
-            this.isTooManySlashes(event, text)
-        ) {
+        if (this.isInvalidInput(event, text, caretPosition)) {
             this.revertToPreviousState(caretPosition);
             return;
         }
@@ -128,7 +127,13 @@ export default () => ({
         this.$wire.set('inputKod', this.$refs.inputKod.textContent);
     },
 
-    // Helper Functions
+    isInvalidInput(event, text, caretPosition) {
+        return (
+            this.isNotAllowedCharacter(event.data) ||
+            this.isAtOrSlashSymbolNotAllowed(event, text, caretPosition) ||
+            this.isTooManySlashes(event, text)
+        );
+    },
 
     isNotAllowedCharacter(char) {
         const allowedCharacters = /[a-zA-Z0-9~\-._\/@]/;
