@@ -13,14 +13,11 @@ use App\Filament\App\Resources\KodResource\Pages\Qr;
 use App\Filament\App\Resources\KodResource\Pages\Share;
 use App\Filament\App\Resources\KodResource\Pages\Subs;
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
-use App\Livewire\App\ActionSetupKod;
-use App\Livewire\App\QrKod as QrKodComponent;
 use App\Models\Kod;
 use App\Models\ReservedKod;
 use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
-use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Fieldset;
@@ -31,9 +28,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
-use Filament\Infolists\Components\Livewire;
-use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Infolist;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
@@ -345,14 +339,6 @@ class KodResource extends Resource
         //            ->extremePaginationLinks();
     }
 
-    public static function actions(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                Livewire::make(ActionSetupKod::class),
-            ]);
-    }
-
     public static function fullKod($record): string
     {
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
@@ -578,47 +564,6 @@ class KodResource extends Resource
                             ->dehydrated(fn (?string $state): bool => filled($state))
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
-            ]);
-    }
-
-    public static function overview(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                TextEntry::make('kod')
-                    ->formatStateUsing(fn ($state) => '< '.$state.' >'),
-                TextEntry::make('actions'),
-                TextEntry::make('updated_at'),
-                TextEntry::make('created_at'),
-            ]);
-    }
-
-    public static function qr(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                Livewire::make(QrKodComponent::class),
-            ])->columns(1);
-    }
-
-    public static function share(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                Livewire::make(QrKodComponent::class),
-            ])->columns(1);
-    }
-
-    public static function insights(Infolist $infolist): Infolist
-    {
-        return $infolist
-            ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
-                    ->description('Lorem ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
             ]);
     }
 

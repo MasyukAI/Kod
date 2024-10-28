@@ -4,6 +4,8 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use App\Livewire\App\QrKod as QrKodComponent;
+use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -28,7 +30,10 @@ class Share extends ViewRecord
 
     public function infolist(Infolist $infolist): Infolist
     {
-        return static::getResource()::share($infolist);
+        return $infolist
+            ->schema([
+                Livewire::make(QrKodComponent::class),
+            ])->columns(1);
     }
 
     public function getRecordTitle(): string

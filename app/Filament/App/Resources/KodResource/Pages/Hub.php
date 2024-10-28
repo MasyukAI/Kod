@@ -4,7 +4,11 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
@@ -17,14 +21,20 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Livewire\WithFileUploads;
 
-class Hub extends ManageRelatedRecords
+class Hub extends ManageRelatedRecords implements HasForms
 {
+    use InteractsWithForms;
+    use WithFileUploads;
+
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
 
     protected static ?string $navigationIcon = 'phosphor-at-bold';
+
+    public ?array $data = [];
 
     protected $hubIds;
 
@@ -190,5 +200,24 @@ class Hub extends ManageRelatedRecords
         }
 
         return null; // Return null if no scheme is present
+    }
+
+    public function form(Form $form): Form
+    {
+        return $form
+            ->statePath('data')
+            ->schema([
+                FileUpload::make('logo')
+                    ->image()
+                    ->imageEditor()
+                    ->required(),
+            ])
+//            ->statePath('data')
+            ->model(Kod::class);
+    }
+
+    public function create(): void
+    {
+        dd($this->form->getState());
     }
 }

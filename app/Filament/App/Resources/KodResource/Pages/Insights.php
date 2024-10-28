@@ -4,6 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -28,7 +29,15 @@ class Insights extends ViewRecord
 
     public function infolist(Infolist $infolist): Infolist
     {
-        return static::getResource()::insights($infolist);
+        return $infolist
+            ->schema([
+                SimpleAlert::make('alert')
+                    ->warning()
+                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
+                    ->description('Lore3 ipsum dolor sit amet consectetur adipisicing elit.')
+                    ->link('https://filamentphp.com')
+                    ->linkLabel('Read more!'),
+            ]);
     }
 
     public function getRecordTitle(): string
