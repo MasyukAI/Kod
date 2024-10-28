@@ -4,6 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -28,7 +29,14 @@ class Overview extends ViewRecord
 
     public function infolist(Infolist $infolist): Infolist
     {
-        return static::getResource()::overview($infolist);
+        return $infolist
+            ->schema([
+                TextEntry::make('kod')
+                    ->formatStateUsing(fn ($state) => '< '.$state.' >'),
+                TextEntry::make('actions'),
+                TextEntry::make('updated_at'),
+                TextEntry::make('created_at'),
+            ]);
     }
 
     public function getRecordTitle(): string

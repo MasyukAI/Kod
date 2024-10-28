@@ -4,6 +4,8 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use App\Livewire\App\ActionSetupKod;
+use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Contracts\Support\Htmlable;
@@ -34,6 +36,9 @@ class Actions extends ViewRecord
 
     public function infolist(Infolist $infolist): Infolist
     {
-        return static::getResource()::actions($infolist);
+        return $infolist
+            ->schema([
+                Livewire::make(ActionSetupKod::class),
+            ]);
     }
 }
