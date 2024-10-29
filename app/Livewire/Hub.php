@@ -14,6 +14,8 @@ class Hub extends Component
 {
     public $hubs;
 
+    public string $logo;
+
     #[Validate('max:71|regex:/^[a-zA-Z0-9~._\/-]+$/')]
     public string $inputKod;
 
@@ -64,6 +66,14 @@ class Hub extends Component
             redirect('/Invalid%20Hub');
 
             return;
+        }
+
+        $endpoint = 'https://kod.sgp1.digitaloceanspaces.com/logo/';
+
+        if ($this->country) {
+            $this->logo = $endpoint.$this->country.'/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
+        } else {
+            $this->logo = $endpoint.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
         }
     }
 

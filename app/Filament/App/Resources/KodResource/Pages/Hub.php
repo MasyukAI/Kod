@@ -6,11 +6,9 @@ use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
-use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
@@ -19,6 +17,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class Hub extends ManageRelatedRecords
 {
@@ -55,6 +54,7 @@ class Hub extends ManageRelatedRecords
     public function table(Table $table): Table
     {
         return $table
+            ->recordClasses('hub')
             ->reorderable(function () {
                 $this->forgetCache();
 
@@ -67,7 +67,9 @@ class Hub extends ManageRelatedRecords
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->columns([
-                ViewColumn::make('subs')->view('filament.app.pages.hub.subs'),
+                ViewColumn::make('subs')
+                    ->label('')
+                    ->view('filament.app.pages.hub.subs'),
             ])
             ->actions([
                 Action::make('Up')
@@ -88,7 +90,9 @@ class Hub extends ManageRelatedRecords
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
-                CreateAction::make()
+                Action::make('logo')
+                    ->model($this->getRecord())
+                    ->form($this->uploadLogo())
                     ->label('Upload Logo'),
                 AttachAction::make()
                     ->color('primary')
@@ -140,6 +144,43 @@ class Hub extends ManageRelatedRecords
         Cache::forget($key);
     }
 
+    public function uploadLogo()
+    {
+        return [
+            FileUpload::make('logo')
+                ->disk('spaces')
+                ->visibility('public')
+                ->directory(function () {
+                    $country = $this->getRecord()->country;
+
+                    if ($country) {
+                        return 'logo/'.$country.'/'.Str::lower(Str::substr($this->getRecord()->kod, 0, 1));
+                    }
+
+                    return 'logo/'.Str::lower(Str::substr($this->getRecord()->kod, 0, 1));
+                })
+                ->image()
+                ->imageEditor()
+                ->panelLayout('integrated')
+                ->imagePreviewHeight('250')
+                ->panelAspectRatio('2:1')
+                ->imageResizeMode('force')
+                ->required()
+                ->maxSize(200)
+                ->imageEditorAspectRatios([
+                    null,
+                    '16:9',
+                    '4:3',
+                    '1:1',
+                ])
+                ->imageEditorViewportWidth('300')
+                ->imageEditorViewportHeight('100')
+                ->getUploadedFileNameForStorageUsing(
+                    fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
+                ),
+        ];
+    }
+
     public static function getCleanOptionString($sub): string
     {
         $image = Str::of($sub->name)->replace(' ', '')->lower();
@@ -182,56 +223,5 @@ class Hub extends ManageRelatedRecords
         }
 
         return null; // Return null if no scheme is present
-    }
-
-    public function form(Form $form): Form
-    {
-        return $form
-            ->statePath('data')
-            ->schema([
-                FileUpload::make('logo')
-                    ->disk('spaces')
-                    ->directory(function () {
-                        $fullKod = $this->getRecord()->fullKod ?? 'default'; // Fallback if fullKod is null
-                        $firstLetter = Str::lower(Str::substr($fullKod, 0, 1));
-
-                        // Ensure the first character is a letter. If not, default to 'misc' or any other fallback
-                        if (! ctype_alpha($firstLetter)) {
-                            $firstLetter = 'misc';
-                        }
-
-                        return $firstLetter;
-                    })
-                    ->image()
-                    ->imageEditor()
-                    ->panelLayout('integrated')
-                    ->imagePreviewHeight('250')
-                    ->panelAspectRatio('2:1')
-                    ->imageResizeMode('force')
-                    ->required()
-                    ->maxSize(200)
-                    ->imageEditorAspectRatios([
-                        null,
-                        '16:9',
-                        '4:3',
-                        '1:1',
-                    ])
-                    ->imageEditorViewportWidth('300')
-                    ->imageEditorViewportHeight('100')
-                    ->getUploadedFileNameForStorageUsing(function (UploadedFile $file): string {
-                        $fullKod = $this->getRecord()->fullKod ?? 'default'; // Fallback if fullKod is null
-                        $extension = $file->getClientOriginalExtension();
-                        $sanitizedFullKod = Str::slug($fullKod, '-'); // Sanitize the fullKod to ensure it's filesystem-friendly
-
-                        return "{$sanitizedFullKod}.{$extension}";
-                    }),
-            ])
-//            ->statePath('data')
-            ->model(Kod::class);
-    }
-
-    public function create(): void
-    {
-        dd($this->form->getState());
     }
 }

@@ -10,10 +10,11 @@
     <div class="mt-5 flex justify-center">
         <div class="relative z-10 h-10 w-11/12 md:w-2/5">
             <img
-                class="m-auto max-w-28 sm:max-w-32 md:max-w-36"
-                data-src="{{ asset('storage/images/logo.png') }}"
-                src="{{ asset('storage/images/logo.png') }}"
+                class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px] object-cover"
+                data-src="{{ $logo }}"
+                src="{{ $logo }}"
                 alt="Kod"
+                onerror="this.onerror=null; this.src='{{ asset('storage/images/logo.png') }}';"
             />
             <h1 class="mb-5 mt-3 text-center text-2xl font-extrabold">
                 <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
@@ -26,7 +27,7 @@
             </h1>
 
             @foreach ($hubs as $sub)
-                <x-hub-link :sub="$sub" :inputKod="$inputKod" />
+                <x-hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $inputKod }}" />
             @endforeach
         </div>
     </div>
