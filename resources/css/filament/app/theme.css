@@ -250,6 +250,10 @@ input:-webkit-autofill:active {
     @apply text-center;
 }
 
+table:has(.hub) thead .fi-ta-header-cell {
+    @apply p-0 m-0 border-0 !important;
+}
+
 
 
 
