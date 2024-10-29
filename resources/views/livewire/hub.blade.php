@@ -8,7 +8,7 @@
     <!-- End of Snowfall Background Animation -->
 
     <div class="mt-5 flex justify-center">
-        <div class="relative z-10 h-10 w-11/12 md:w-2/5">
+        <div class="relative z-10 h-10 w-11/12 pb-10 md:w-2/5">
             <img
                 class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]"
                 data-src="{{ $logo }}"
