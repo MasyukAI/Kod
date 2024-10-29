@@ -35,7 +35,7 @@ class DisplayMessage implements ActionTypeInterface
                         self::setValidAction(false);
                     }
                 })
-                ->disableToolbarButtons(['attachFiles'])
+                ->disableToolbarButtons(['attachFiles', 'codeBlock'])
                 ->required()
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
         ];
