@@ -136,7 +136,7 @@ class AppPanelProvider extends PanelProvider
         );
 
         FilamentView::registerRenderHook(
-            PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_AFTER,
+            PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,
             fn () => view('filament.app.pages.hub.logo'),
             scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
         );
