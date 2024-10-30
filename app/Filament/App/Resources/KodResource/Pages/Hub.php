@@ -162,19 +162,13 @@ class Hub extends ManageRelatedRecords
                 ->image()
                 ->imageEditor()
                 ->panelLayout('integrated')
-                ->imagePreviewHeight('250')
-                ->panelAspectRatio('2:1')
                 ->imageResizeMode('force')
                 ->required()
                 ->maxSize(200)
                 ->imageEditorAspectRatios([
                     null,
-                    '16:9',
-                    '4:3',
-                    '1:1',
+                    '3:1',
                 ])
-                ->imageEditorViewportWidth('300')
-                ->imageEditorViewportHeight('100')
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),
