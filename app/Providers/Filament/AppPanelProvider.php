@@ -136,6 +136,12 @@ class AppPanelProvider extends PanelProvider
         );
 
         FilamentView::registerRenderHook(
+            PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_AFTER,
+            fn () => view('filament.app.pages.hub.logo'),
+            scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
+        );
+
+        FilamentView::registerRenderHook(
             TablesRenderHook::TOOLBAR_REORDER_TRIGGER_AFTER,
             fn (): string => Blade::render('Reorder'),
         );
