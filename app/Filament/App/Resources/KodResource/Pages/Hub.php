@@ -15,6 +15,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -23,7 +24,6 @@ class Hub extends ManageRelatedRecords
 {
     //    use InteractsWithForms;
     //    use WithFileUploads;
-
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
@@ -42,6 +42,17 @@ class Hub extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Hub';
+    }
+
+    public function delete()
+    {
+        if ($this->record->country) {
+            $logo = 'logo/'.$this->record->country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+        }
+
+        $logo = 'logo/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+
+        Storage::disk('spaces')->delete($logo);
     }
 
     public function getTitle(): string|Htmlable

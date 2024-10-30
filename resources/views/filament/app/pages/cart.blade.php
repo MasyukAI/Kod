@@ -87,20 +87,20 @@
                                 class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-gray-700 dark:bg-gray-800"
                             >
                                 <div class="space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-0">
-                                    <a href="#" class="shrink-0 md:order-1">
-                                        <img
-                                            class="h-20 w-20 dark:hidden"
-                                            src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/imac-front.svg"
-                                            alt="imac image"
-                                        />
-                                        <img
-                                            class="hidden h-20 w-20 dark:block"
-                                            src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/imac-front-dark.svg"
-                                            alt="imac image"
-                                        />
-                                    </a>
+                                    {{-- <a href="#" class="shrink-0 md:order-1"> --}}
+                                    {{-- <img --}}
+                                    {{-- class="h-20 w-20 dark:hidden" --}}
+                                    {{-- src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/imac-front.svg" --}}
+                                    {{-- alt="imac image" --}}
+                                    {{-- /> --}}
+                                    {{-- <img --}}
+                                    {{-- class="hidden h-20 w-20 dark:block" --}}
+                                    {{-- src="https://flowbite.s3.amazonaws.com/blocks/e-commerce/imac-front-dark.svg" --}}
+                                    {{-- alt="imac image" --}}
+                                    {{-- /> --}}
+                                    {{-- </a> --}}
 
-                                    <label for="counter-input" class="sr-only">Choose quantity:</label>
+                                    {{-- <label for="counter-input" class="sr-only">Choose quantity:</label> --}}
                                     <div class="flex items-center justify-between md:order-3 md:justify-end">
                                         <div class="flex items-center">
                                             <button
@@ -159,7 +159,7 @@
                                         </div>
                                         <div class="text-end md:order-4 md:w-32">
                                             <p class="text-base font-bold text-gray-900 dark:text-white">
-                                                {{ $item->price }}
+                                                ${{ $item->price }}
                                             </p>
                                         </div>
                                     </div>
@@ -236,7 +236,7 @@
                         </div>
 
                         <a
-                            href="#"
+                            href="/checkout"
                             class="bg-primary-700 hover:bg-primary-800 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 flex w-full items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-4"
                         >
                             Proceed to Checkout
