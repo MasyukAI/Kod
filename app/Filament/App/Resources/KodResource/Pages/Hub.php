@@ -59,9 +59,9 @@ class Hub extends ManageRelatedRecords
     {
         if ($this->record->country) {
             $logo = 'logo/'.$this->record->country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+        } else {
+            $logo = 'logo/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
         }
-
-        $logo = 'logo/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
 
         Storage::disk('spaces')->delete($logo);
     }
