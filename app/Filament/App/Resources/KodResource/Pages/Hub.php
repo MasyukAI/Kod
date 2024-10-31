@@ -4,6 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
+use App\Services\ActionTypeParser;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ManageRelatedRecords;
@@ -214,20 +215,17 @@ class Hub extends ManageRelatedRecords
 
     public static function getCleanOptionString($sub): string
     {
-        $image = Str::of($sub->name)->replace(' ', '')->lower();
+        $image = $sub->preset_id
+            ? $sub->preset->name
+            : static::extractWebName(
+                (new ActionTypeParser($sub->action))()->goToUrl($sub)
+            );
 
-        if ($sub->action->type->key === 'url') {
-            $webName = static::extractWebName($sub->action->type->protocol.$sub->action->value);
-            $image = $webName ? $webName : $image;
-        }
-
-        return
-            view('filament.components.select-hub-result')
-                ->with('name', $sub->name)
-                ->with('sub', $sub->fullKod)
-                ->with('image', $image)
-                ->render();
-
+        return view('filament.components.select-hub-result', [
+            'name' => $sub->name,
+            'sub' => $sub->fullKod,
+            'image' => $image,
+        ])->render();
     }
 
     private static function extractWebName($url)
