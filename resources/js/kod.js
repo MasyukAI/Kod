@@ -15,6 +15,8 @@ function kodComponent() {
                 this.$wire.getDisplayMessage();
             });
 
+            document.addEventListener('visibilitychange', () => this.visibilityPageChange());
+
             document.addEventListener('clear', () => {
                 if (this.inputKod.classList.contains('empty')) {
                     this.inputKod.focus();
@@ -87,19 +89,8 @@ function kodComponent() {
                     this.$wire.displayActionUnsupported(data[1]);
                 }, 2000);
 
-                document.addEventListener('visibilitychange', handleVisibilityChange);
-                window.addEventListener('beforeunload', handleBeforeUnload);
+                document.addEventListener('visibilitychange', () => this.handleVisibilityChange(modalTimeout));
             });
-
-            function handleVisibilityChange() {
-                if (document.hidden) {
-                    clearTimeout(modalTimeout);
-                }
-            }
-
-            function handleBeforeUnload() {
-                clearTimeout(modalTimeout);
-            }
         },
 
         inputKod: document.getElementById('inputKod'),
@@ -190,6 +181,18 @@ function kodComponent() {
             const codes = [46, 8];
 
             return deleteKeys.includes(event.key) || codes.includes(event.keyCode) || codes.includes(event.which);
+        },
+
+        visibilityPageChange: () => {
+            if (!document.hidden) {
+                this.$dispatch('close-modal', { id: 'action-unsupported' });
+            }
+        },
+
+        handleVisibilityChange: (modalTimeout) => {
+            if (document.hidden) {
+                clearTimeout(modalTimeout);
+            }
         },
     };
 }

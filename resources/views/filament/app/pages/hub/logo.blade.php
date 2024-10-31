@@ -35,7 +35,7 @@
             </x-filament::button>
 
             @if ($fileExists)
-                <x-filament::button wire:click="delete">
+                <x-filament::button wire:click="delete" wire:confirm="Are you sure you want to delete this logo?">
                     {{ __('Delete') }}
                 </x-filament::button>
             @endif
