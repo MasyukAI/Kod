@@ -25,7 +25,7 @@
             />
         @endif
 
-        <span class="w-[55%] break-words text-center">
+        <span class="w-[75%] break-words text-center">
             <div>{{ $sub->name }}</div>
             <div>< {{ $inputKod . '/' . $sub->sub }} ></div>
         </span>
