@@ -4,7 +4,6 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
-use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ManageRelatedRecords;
@@ -21,7 +20,7 @@ use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
-class Hub extends ManageRelatedRecords implements HasActions
+class Hub extends ManageRelatedRecords
 {
     protected static string $resource = KodResource::class;
 
@@ -30,6 +29,8 @@ class Hub extends ManageRelatedRecords implements HasActions
     protected static ?string $navigationIcon = 'phosphor-at-bold';
 
     public array $data = [];
+
+    public bool $theme;
 
     protected $hubIds;
 
@@ -43,13 +44,15 @@ class Hub extends ManageRelatedRecords implements HasActions
         return 'Hub';
     }
 
-    public function logoAction(): Action
+    public function mount(int|string $record): void
     {
-        return \Filament\Tables\Actions\Action::make('logo')
-            ->requiresConfirmation()
-            ->action(function (array $arguments) {
-                dd('Test action called', $arguments);
-            });
+        parent::mount($record);
+        $this->theme = $this->record->theme === null;
+    }
+
+    public function updatedTheme($value)
+    {
+        $this->record->update(['theme' => $value ? null : 'light']);
     }
 
     public function delete()
@@ -73,7 +76,13 @@ class Hub extends ManageRelatedRecords implements HasActions
     public function table(Table $table): Table
     {
         return $table
+            ->description(new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">This is the Hub\'s link for <x-gmdi-chevron-left-r class="w-4 h-4" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-4 h-4" /></span>')))
             ->recordClasses('hub')
+            ->reorderRecordsTriggerAction(
+                fn (Action $action, bool $isReordering) => $action
+                    ->button()
+                    ->label($isReordering ? 'Disable reordering' : 'Enable reordering'),
+            )
             ->reorderable(function () {
                 $this->forgetCache();
 
@@ -109,11 +118,10 @@ class Hub extends ManageRelatedRecords implements HasActions
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
-                Action::make('logo')
+                Action::make('upload-logo')
                     ->extraAttributes([
                         'class' => 'upload-logo',
                     ])
-                    ->model($this->getRecord())
                     ->form($this->uploadLogo())
                     ->label('Upload Logo'),
                 AttachAction::make()

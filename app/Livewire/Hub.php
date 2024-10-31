@@ -79,9 +79,11 @@ class Hub extends Component
 
         $fileExists = Storage::disk('spaces')->exists($logo);
 
+        $img = $this->hubs[0]->theme === null ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
+
         $version = Cache::get('hl-'.$this->hubs[0]->id);
 
-        $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset('storage/images/logo.png');
+        $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset($img);
     }
 
     protected function sanitize(string $inputKod): string
@@ -112,6 +114,7 @@ class Hub extends Component
                 })
                 ->select([
                     'kods.id',
+                    'kods.theme',
                     'hubs.sort',
                     'subs.kod as sub',
                     'subs.name as name',
@@ -134,7 +137,7 @@ class Hub extends Component
                     ->first();
                 if ($kod) {
                     $this->hubs = new Collection;
-                    $this->hubs->push(['id' => $kod->id]);
+                    $this->hubs->push(['id' => $kod->id, 'theme' => $kod->theme]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
                     Cache::put($cacheKey, 'NULL', now()->addDays(7));

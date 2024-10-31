@@ -14,8 +14,5 @@
         @livewireStyles
         @vite('resources/js/hub.js')
     </head>
-    <body class="subpixel-antialiase no-scroll-chaining h-dvh items-center justify-center bg-black text-white">
-        {{ $slot }}
-        @livewireScriptConfig
-    </body>
+    {{ $slot }}
 </html>
