@@ -254,8 +254,19 @@ table:has(.hub) thead .fi-ta-header-cell {
     @apply p-0 m-0 border-0 !important;
 }
 
-.upload-logo {
+.upload-logo, .toggle-theme {
     display: none;
+}
+
+.toggle-checkbox:checked {
+    @apply: right-0 border-green-400;
+    border-color: #68D391;
+    right: 0;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+    @apply: bg-green-400;
+    background-color: #68D391;
 }
 
 

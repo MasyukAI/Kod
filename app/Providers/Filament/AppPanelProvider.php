@@ -19,7 +19,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentView;
-use Filament\Tables\View\TablesRenderHook;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -139,11 +138,6 @@ class AppPanelProvider extends PanelProvider
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,
             fn () => view('filament.app.pages.hub.logo'),
             scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
-        );
-
-        FilamentView::registerRenderHook(
-            TablesRenderHook::TOOLBAR_REORDER_TRIGGER_AFTER,
-            fn (): string => Blade::render('Reorder'),
         );
 
     }
