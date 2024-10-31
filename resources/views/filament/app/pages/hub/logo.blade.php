@@ -1,4 +1,4 @@
-<div class="mx-auto items-center">
+<div class="mx-auto items-center text-center">
     @php
         $record = \Livewire\Livewire::current()->record;
         $endpoint = 'https://kod.sgp1.digitaloceanspaces.com/';
@@ -15,9 +15,17 @@
 
     <img class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]" src="{{ $imageUrl }}" alt="Kod" />
 
-    @if ($fileExists)
-        <x-filament::button wire:click="delete" class="mt-5">
-            {{ __('Delete') }}
-        </x-filament::button>
-    @endif
+    <div class="mt-3 flex flex-col items-center space-y-2">
+        <div class="flex gap-x-3">
+            <x-filament::button wire:loading.attr="disabled" wire:click="mountTableAction('logo')">
+                {{ __('Upload Logo') }}
+            </x-filament::button>
+
+            @if ($fileExists)
+                <x-filament::button wire:click="delete">
+                    {{ __('Delete') }}
+                </x-filament::button>
+            @endif
+        </div>
+    </div>
 </div>

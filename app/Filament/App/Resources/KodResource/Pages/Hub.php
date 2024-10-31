@@ -4,6 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ManageRelatedRecords;
@@ -20,10 +21,8 @@ use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
-class Hub extends ManageRelatedRecords
+class Hub extends ManageRelatedRecords implements HasActions
 {
-    //    use InteractsWithForms;
-    //    use WithFileUploads;
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
@@ -42,6 +41,15 @@ class Hub extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Hub';
+    }
+
+    public function logoAction(): Action
+    {
+        return \Filament\Tables\Actions\Action::make('logo')
+            ->requiresConfirmation()
+            ->action(function (array $arguments) {
+                dd('Test action called', $arguments);
+            });
     }
 
     public function delete()
@@ -102,6 +110,9 @@ class Hub extends ManageRelatedRecords
             ])
             ->headerActions([
                 Action::make('logo')
+                    ->extraAttributes([
+                        'class' => 'upload-logo',
+                    ])
                     ->model($this->getRecord())
                     ->form($this->uploadLogo())
                     ->label('Upload Logo'),

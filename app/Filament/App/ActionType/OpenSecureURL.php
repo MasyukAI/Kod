@@ -39,6 +39,7 @@ class OpenSecureURL implements ActionTypeInterface
             TextInput::make('secure_url')
                 ->required()
                 ->helperText('Please ensure correct capitalization')
+                ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->afterStateUpdated(function ($state, Get $get, Set $set) {
                     $prefix = $get('prefix');
                     $suffix = $get('suffix');
