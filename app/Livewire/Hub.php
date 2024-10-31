@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
@@ -14,7 +15,7 @@ class Hub extends Component
 {
     public $hubs;
 
-    public string $logo;
+    public string $imageUrl;
 
     #[Validate('max:71|regex:/^[a-zA-Z0-9~._\/-]+$/')]
     public string $inputKod;
@@ -68,13 +69,19 @@ class Hub extends Component
             return;
         }
 
-        $endpoint = 'https://kod.sgp1.digitaloceanspaces.com/logo/';
+        $endpoint = 'https://kod.sgp1.digitaloceanspaces.com/';
 
         if ($this->country) {
-            $this->logo = $endpoint.$this->country.'/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
+            $logo = 'logo/'.$this->country.'/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
         } else {
-            $this->logo = $endpoint.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
+            $logo = 'logo/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
         }
+
+        $fileExists = Storage::disk('spaces')->exists($logo);
+
+        $version = Cache::get('hl-'.$this->hubs[0]->id);
+
+        $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset('storage/images/logo.png');
     }
 
     protected function sanitize(string $inputKod): string
@@ -104,6 +111,7 @@ class Hub extends Component
                         ->where('kods.kod', $this->theKod);
                 })
                 ->select([
+                    'kods.id',
                     'hubs.sort',
                     'subs.kod as sub',
                     'subs.name as name',
@@ -126,6 +134,7 @@ class Hub extends Component
                     ->first();
                 if ($kod) {
                     $this->hubs = new Collection;
+                    $this->hubs->push(['id' => $kod->id]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
                     Cache::put($cacheKey, 'NULL', now()->addDays(7));

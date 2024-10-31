@@ -1,27 +1,18 @@
-<div class="pb-10">
-    <!-- Snowfall Background Animation -->
-    <section>
-        <div id="stars1"></div>
-        <div id="stars2"></div>
-        <div id="stars3"></div>
-    </section>
-    <!-- End of Snowfall Background Animation -->
-
+<div>
     <div class="mt-5 flex justify-center">
         <div class="relative z-10 h-10 w-11/12 pb-10 md:w-2/5">
             <img
                 class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]"
-                data-src="{{ $logo }}"
-                src="{{ $logo }}"
-                alt="Kod"
-                onerror="this.onerror=null; this.src='{{ asset('storage/images/logo.png') }}';"
+                src="{{ $imageUrl }}"
+                alt="Logo"
             />
+
             <h1 class="mb-5 mt-3 text-center text-2xl font-extrabold">
                 <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
                     <span class="kod-value-style inline-flex items-center">
-                        <x-gmdi-chevron-left-r class="h-8 w-8" />
+                        <x-gmdi-chevron-left-r class="h-8 w-8 text-[#00FF00]" />
                         <span class="align-middle">{{ $inputKod }}</span>
-                        <x-gmdi-chevron-right-r class="h-8 w-8" />
+                        <x-gmdi-chevron-right-r class="h-8 w-8 text-[#00FF00]" />
                     </span>
                 </a>
             </h1>
