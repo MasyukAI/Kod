@@ -1,5 +1,5 @@
 @php
-    $theme = $hubs[0]->theme === null;
+    $theme = $hubs[0]['theme'] === null;
 @endphp
 
 <body
@@ -24,9 +24,11 @@
                     </a>
                 </h1>
 
-                @foreach ($hubs as $sub)
-                    <x-hub-link :sub="$sub" :theme="$theme" :inputKod="$inputKod" wire:key="{{ $inputKod }}" />
-                @endforeach
+                @if (isset($hubs[0]['sub']))
+                    @foreach ($hubs as $sub)
+                        <x-hub-link :sub="$sub" :theme="$theme" :inputKod="$inputKod" wire:key="{{ $inputKod }}" />
+                    @endforeach
+                @endif
             </div>
         </div>
     </div>

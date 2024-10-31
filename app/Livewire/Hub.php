@@ -79,9 +79,9 @@ class Hub extends Component
 
         $fileExists = Storage::disk('spaces')->exists($logo);
 
-        $img = $this->hubs[0]->theme === null ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
+        $img = $this->hubs[0]['theme'] === null ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
 
-        $version = Cache::get('hl-'.$this->hubs[0]->id);
+        $version = Cache::get('hl-'.$this->hubs[0]['id']);
 
         $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset($img);
     }

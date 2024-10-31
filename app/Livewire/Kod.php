@@ -185,8 +185,8 @@ class Kod extends Component
         $classWithNamespace = (new ActionTypeParser($this->kod->action))();
         $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
 
-        $this->dispatch('resetAll');
-
+        //        $this->dispatch('resetAll');
+        //
         if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
             $this->redirect($this->goToUrl, true);
         }
