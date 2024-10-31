@@ -183,14 +183,21 @@ class Hub extends ManageRelatedRecords implements HasActions
                 })
                 ->image()
                 ->imageEditor()
-                ->panelLayout('integrated')
-                ->imageResizeMode('force')
                 ->required()
                 ->maxSize(200)
                 ->imageEditorAspectRatios([
                     null,
                     '3:1',
                 ])
+                ->helperText(new HtmlString(
+                    'Upload a logo image with these specifications:<br>
+                - <strong>Maximum Size:</strong> 200KB<br>
+                - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
+                - Use the editor to <strong>edit/crop</strong> before submitting.'
+                ))
+                ->afterStateUpdated(function () {
+                    Cache::put('hl-'.$this->getRecord()->id, now()->timestamp, now()->addDays(7));
+                })
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),

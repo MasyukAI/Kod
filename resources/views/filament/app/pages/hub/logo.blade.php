@@ -10,7 +10,9 @@
         }
 
         $fileExists = Storage::disk('spaces')->exists($logo);
-        $imageUrl = $fileExists ? $endpoint . $logo . '?v=' . now() : asset('storage/images/logo.png');
+
+        $version = Cache::get('hl-' . $record->id);
+        $imageUrl = $fileExists ? $endpoint . $logo . '?v=' . now()->timestamp : asset('storage/images/logo.png');
     @endphp
 
     <img class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]" src="{{ $imageUrl }}" alt="Kod" />
