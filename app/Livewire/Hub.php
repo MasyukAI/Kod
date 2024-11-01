@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Services\ActionTypeParser;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -81,7 +82,7 @@ class Hub extends Component
 
         $img = $this->hubs[0]['theme'] === null ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
 
-        $version = Cache::get('hl-'.$this->hubs[0]['id']);
+        $version = Cache::get('hl-'.$this->hubs[0]['kodId']);
 
         $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset($img);
     }
@@ -98,8 +99,10 @@ class Hub extends Component
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
-
+        Cache::flush();
         $this->hubs = Cache::get($cacheKey);
+
+        //        dd($this->hubs);
 
         if (is_null($this->hubs)) {
 
@@ -112,12 +115,21 @@ class Hub extends Component
                     $join->on('hubs.sub_id', '=', 'subs.id')
                         ->where('kods.kod', $this->theKod);
                 })
+                ->leftJoin('actions', function ($join) {
+                    $join->on('subs.id', '=', 'actions.kod_id')
+                        ->where('actions.is_active', true)
+                        ->whereNull('actions.deleted_at');
+                })
+                ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select([
-                    'kods.id',
+                    'kods.id as kodId',
                     'kods.theme',
+                    'subs.preset_id',
                     'hubs.sort',
                     'subs.kod as sub',
                     'subs.name as name',
+                    'actions.value',
+                    'action_types.action as action',
                 ])
                 ->whereNull('kods.parent_id')
                 ->where('kods.country', $this->country)
@@ -126,7 +138,7 @@ class Hub extends Component
                 ->get();
 
             if (! $result->isEmpty()) {
-                $this->hubs = $result;
+                $this->hubs = $this->addLogoName($result);
                 Cache::put($cacheKey, $this->hubs, now()->addDays(7));
             } else {
                 $kod = \App\Models\Kod::withoutGlobalScope('user')
@@ -137,7 +149,7 @@ class Hub extends Component
                     ->first();
                 if ($kod) {
                     $this->hubs = new Collection;
-                    $this->hubs->push(['id' => $kod->id, 'theme' => $kod->theme]);
+                    $this->hubs->push(['id' => $kod->kodId, 'theme' => $kod->theme]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
                     Cache::put($cacheKey, 'NULL', now()->addDays(7));
@@ -147,5 +159,21 @@ class Hub extends Component
         } elseif ($this->hubs === 'NULL') {
             $this->hubs = null;
         }
+    }
+
+    protected function addLogoName(Collection $result): Collection
+    {
+        $result->transform(function ($item) {
+            if ($item['preset_id']) {
+                $item['logo'] = $item['sub'];
+            } else {
+                $classWithNamespace = (new ActionTypeParser($item['action']))();
+                $item['logo'] = $classWithNamespace::logo($item);
+            }
+
+            return $item;
+        });
+
+        return $result;
     }
 }
