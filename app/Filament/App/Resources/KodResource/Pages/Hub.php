@@ -76,8 +76,11 @@ class Hub extends ManageRelatedRecords
 
     public function table(Table $table): Table
     {
+        $error = new HtmlString('<br /><a href="/kods/'.$this->getRecord()->id.'/actions"><span class="text-red-500">Activate an action to enable this Hub</span></a>');
+
         return $table
-            ->description(new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">This is the Hub\'s link for <x-gmdi-chevron-left-r class="w-4 h-4" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-4 h-4" /></span>')))
+            ->description(new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">This is the Hub\'s link for <x-gmdi-chevron-left-r class="w-4 h-4" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-4 h-4" /></span>
+                {!! !$record->is_active ? $error : "" !!}', ['record' => $this->getRecord(), 'error' => $error])))
             ->recordClasses('hub')
             ->reorderRecordsTriggerAction(
                 fn (Action $action, bool $isReordering) => $action
