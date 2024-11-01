@@ -15,4 +15,6 @@ interface ActionTypeInterface
     public static function setValidAction($bool = true): void;
 
     public static function setHint($kod): string;
+
+    public static function logo($kod): string;
 }

@@ -142,6 +142,37 @@ class OpenURL implements ActionTypeInterface
         return $actionType === 'Open URL';
     }
 
+    public static function logo($kod): string
+    {
+        return self::extractWebName('http://'.$kod->action->value);
+    }
+
+    protected static function extractWebName($url)
+    {
+        // Parse the URL to get the components
+        $parsedUrl = parse_url($url);
+
+        // Check if a scheme (protocol) is present
+        if (isset($parsedUrl['scheme'])) {
+            $scheme = $parsedUrl['scheme'];
+
+            // Handle http and https protocols
+            if ($scheme === 'http' || $scheme === 'https') {
+                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
+
+                // Remove "www." if present and extract the domain
+                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
+
+                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
+            } else {
+                // For other protocols, return the part before the ":" symbol
+                return $scheme;
+            }
+        }
+
+        return null; // Return null if no scheme is present
+    }
+
     public static function setMutateDataForm($data): array
     {
         $data['value'] = $data['url'];

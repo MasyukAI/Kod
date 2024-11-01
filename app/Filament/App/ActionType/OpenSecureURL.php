@@ -232,15 +232,6 @@ class OpenSecureURL implements ActionTypeInterface
         }
     }
 
-    public static function goToUrl($kod): string
-    {
-        if ($kod->preset_id) {
-            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
-        } else {
-            return 'https://'.$kod->value;
-        }
-    }
-
     public static function display($value, $ownerRecord): string
     {
         if ($ownerRecord->preset_id) {
@@ -258,6 +249,46 @@ class OpenSecureURL implements ActionTypeInterface
             return '<a target="_blank" href="https://'.$link.'">'.$link.'</a>';
         } else {
             return '<a target="_blank" href="https://'.$value.'">'.$value.'</a>';
+        }
+    }
+
+    public static function logo($kod): string
+    {
+        return self::extractWebName('https://'.$kod->action->value);
+    }
+
+    protected static function extractWebName($url)
+    {
+        // Parse the URL to get the components
+        $parsedUrl = parse_url($url);
+
+        // Check if a scheme (protocol) is present
+        if (isset($parsedUrl['scheme'])) {
+            $scheme = $parsedUrl['scheme'];
+
+            // Handle http and https protocols
+            if ($scheme === 'http' || $scheme === 'https') {
+                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
+
+                // Remove "www." if present and extract the domain
+                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
+
+                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
+            } else {
+                // For other protocols, return the part before the ":" symbol
+                return $scheme;
+            }
+        }
+
+        return null; // Return null if no scheme is present
+    }
+
+    public static function goToUrl($kod): string
+    {
+        if ($kod->preset_id) {
+            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+        } else {
+            return 'https://'.$kod->value;
         }
     }
 }

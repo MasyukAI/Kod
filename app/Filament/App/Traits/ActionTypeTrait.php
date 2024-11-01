@@ -25,4 +25,9 @@ trait ActionTypeTrait
     {
         return null;
     }
+
+    public static function logo($kod): string
+    {
+        return strtolower((new \ReflectionClass(__CLASS__))->getShortName());
+    }
 }
