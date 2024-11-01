@@ -254,9 +254,17 @@ class OpenSecureURL implements ActionTypeInterface
 
     public static function logo($kod): string
     {
-        $value = isset($kod->value) ? $kod->value : $kod->action->value;
+        $value = $kod->value ?? $kod->action->value;
 
-        return self::extractWebName('https://'.$value);
+        $host = self::extractWebName('https://'.$value);
+
+        $imagePath = 'storage/images/presets/'.strtolower($host).'.svg';
+
+        if (file_exists(public_path($imagePath))) {
+            return $host;
+        } else {
+            return strtolower((new \ReflectionClass(__CLASS__))->getShortName());
+        }
     }
 
     protected static function extractWebName($url)

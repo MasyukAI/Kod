@@ -29,9 +29,10 @@
                         <x-hub-link :sub="$sub" :theme="$theme" :inputKod="$inputKod" wire:key="{{ $inputKod }}" />
                     @endforeach
                 @endif
+
+                <div class="py-2.5"></div>
             </div>
         </div>
-        <div class="my-5"></div>
     </div>
     @livewireScriptConfig
 </body>
