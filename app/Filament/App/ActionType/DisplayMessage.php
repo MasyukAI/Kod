@@ -46,6 +46,11 @@ class DisplayMessage implements ActionTypeInterface
         return $actionType === 'Display Message';
     }
 
+    public static function goToUrl($kod): string
+    {
+        return $kod->url;
+    }
+
     public static function setMutateDataForm($data): array
     {
         $data['value'] = $data['message'];

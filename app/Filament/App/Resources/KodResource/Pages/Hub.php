@@ -156,8 +156,9 @@ class Hub extends ManageRelatedRecords
                             })
                             ->options(function () {
                                 return collect(
-                                    $this->record->subs()->where('is_active', true)
+                                    $this->record->subs()->where('kods.is_active', true)
                                         ->whereNotIn('id', $this->hubIds)
+                                        ->with('action')
                                         ->get()
                                 )->mapWithKeys(function ($sub) {
                                     return [$sub->getKey() => static::getCleanOptionString($sub)];
@@ -215,42 +216,19 @@ class Hub extends ManageRelatedRecords
 
     public static function getCleanOptionString($sub): string
     {
-        $image = $sub->preset_id
-            ? $sub->preset->name
-            : static::extractWebName(
-                (new ActionTypeParser($sub->action))()->goToUrl($sub)
-            );
-
-        return view('filament.components.select-hub-result', [
-            'name' => $sub->name,
-            'sub' => $sub->fullKod,
-            'image' => $image,
-        ])->render();
-    }
-
-    private static function extractWebName($url)
-    {
-        // Parse the URL to get the components
-        $parsedUrl = parse_url($url);
-
-        // Check if a scheme (protocol) is present
-        if (isset($parsedUrl['scheme'])) {
-            $scheme = $parsedUrl['scheme'];
-
-            // Handle http and https protocols
-            if ($scheme === 'http' || $scheme === 'https') {
-                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
-
-                // Remove "www." if present and extract the domain
-                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
-
-                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
-            } else {
-                // For other protocols, return the part before the ":" symbol
-                return $scheme;
-            }
+        if ($sub->preset_id) {
+            $image = $sub->preset->name;
+        } else {
+            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
+            $image = $classWithNamespace::logo($sub);
         }
 
-        return null; // Return null if no scheme is present
+        return
+            view('filament.components.select-hub-result')
+                ->with('name', $sub->name)
+                ->with('sub', $sub->fullKod)
+                ->with('image', $image)
+                ->render();
+
     }
 }
