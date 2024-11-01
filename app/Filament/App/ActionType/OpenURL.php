@@ -144,7 +144,9 @@ class OpenURL implements ActionTypeInterface
 
     public static function logo($kod): string
     {
-        return self::extractWebName('http://'.$kod->action->value);
+        $value = $kod->value ? $kod->value : $kod->action->value;
+
+        return self::extractWebName('http://'.$value);
     }
 
     protected static function extractWebName($url)
