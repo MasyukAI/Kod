@@ -31,6 +31,7 @@
                 @endif
             </div>
         </div>
+        <div class="my-5"></div>
     </div>
     @livewireScriptConfig
 </body>
