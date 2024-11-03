@@ -4,21 +4,6 @@
     'theme' => $theme,
 ])
 
-{{-- @php --}}
-{{-- use App\Services\ActionTypeParser; --}}
-
-{{-- dd($sub->action()); --}}
-
-{{-- if ($getRecord()->preset_id) { --}}
-{{-- $image = $getRecord()->preset->name; --}}
-{{-- } else { --}}
-{{-- $classWithNamespace = (new ActionTypeParser($getRecord()->action->type->action))(); --}}
-{{-- $image = $classWithNamespace::logo($getRecord()); --}}
-{{-- } --}}
-
-{{-- $imagePath = 'storage/images/presets/' . strtolower($image) . '.svg'; --}}
-{{-- @endphp --}}
-
 <div class="page-item-wrap {{ $theme ? 'bg-white text-black' : 'bg-black text-white' }} relative rounded-lg">
     {{-- <div class="page-item absolute flex items-center justify-center"></div> --}}
     <a
