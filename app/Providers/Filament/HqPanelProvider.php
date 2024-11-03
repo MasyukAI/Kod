@@ -3,13 +3,17 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Admin\Pages\Auth\Login;
+use App\Models\SocialiteUser;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
+use DutchCodingCompany\FilamentSocialite\Provider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Colors\Color;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -46,6 +50,26 @@ class HqPanelProvider extends PanelProvider
                 Widgets\FilamentInfoWidget::class,
             ])
             ->plugins([
+                FilamentSocialitePlugin::make()
+                    // (required) Add providers corresponding with providers in `config/services.php`.
+                    ->providers([
+                        // Create a provider 'gitlab' corresponding to the Socialite driver with the same name.
+                        Provider::make('github')
+                            ->label('Github')
+                            ->icon('fab-github')
+                            ->scopes(['read:user'])
+                            ->color(Color::hex('#2f2a6b'))
+                            ->outlined(false),
+                        Provider::make('google')
+                            ->label('Google')
+                            ->icon('fab-google')
+                            ->scopes(['openid', 'profile', 'email'])
+                            ->color(Color::hex('#2f2a6b'))
+                            ->outlined(false),
+                    ])
+                    // (optional) Enable/disable registration of new (socialite-) users.
+                    ->registration()
+                    ->socialiteUserModelClass(SocialiteUser::class),
                 FilamentShieldPlugin::make(),
             ])
             ->middleware([

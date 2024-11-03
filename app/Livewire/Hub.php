@@ -149,7 +149,7 @@ class Hub extends Component
                     ->first();
                 if ($kod) {
                     $this->hubs = new Collection;
-                    $this->hubs->push(['id' => $kod->kodId, 'theme' => $kod->theme]);
+                    $this->hubs->push(['kodId' => $kod->id, 'theme' => $kod->theme]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
                     Cache::put($cacheKey, 'NULL', now()->addDays(7));
