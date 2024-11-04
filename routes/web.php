@@ -3,6 +3,7 @@
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use DutchCodingCompany\FilamentSocialite\Models\SocialiteUser;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 use Stevebauman\Location\Facades\Location;
 
@@ -50,9 +51,13 @@ Route::get('locations', function () {
     dd(request()->getClientIps());
 });
 
-Route::get('@{inputKod}', Hub::class)->where('inputKod', '.*');
+//Route::get('{inputKod?}', Kod::class)->where('inputKod', '.*');
 
-Route::get('{inputKod?}', Kod::class)->where('inputKod', '.*');
+Route::middleware([ThrottleRequests::class.':60,1'])->group(function () {
+    Route::get('@{inputKod}', Hub::class)->where('inputKod', '.*');
+    Route::get('{inputKod?}', Kod::class)->where('inputKod', '.*');
+    // Other routes...
+});
 
 Route::fallback(function () {
     return redirect('/');

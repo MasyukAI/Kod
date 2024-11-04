@@ -59,6 +59,33 @@ class Kod extends Model implements Auditable
         return $this->belongsTo(Preset::class);
     }
 
+    public function totalAccesses()
+    {
+        return $this->accessLogs()->count();
+    }
+
+    public function accessLogs(): HasMany
+    {
+        return $this->hasMany(KodAccess::class);
+    }
+
+    public function accessesOverTime()
+    {
+        return $this->accessLogs()
+            ->selectRaw('DATE(accessed_at) as date, COUNT(*) as count')
+            ->groupBy('date')
+            ->orderBy('date')
+            ->get();
+    }
+
+    public function accessMethodsDistribution()
+    {
+        return $this->accessLogs()
+            ->select('access_method', DB::raw('COUNT(*) as count'))
+            ->groupBy('access_method')
+            ->get();
+    }
+
     public function primary(): BelongsTo
     {
         return $this->belongsTo(Kod::class, 'parent_id');
