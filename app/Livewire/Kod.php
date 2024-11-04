@@ -4,7 +4,9 @@
 
 namespace App\Livewire;
 
+use App\Models\KodAccess;
 use App\Services\ActionTypeParser;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
@@ -114,6 +116,7 @@ class Kod extends Component
                 ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select(
                     [
+                        'kods.id',
                         'kods.is_secure',
                         'kods.passcode',
                         'kods.password',
@@ -151,6 +154,9 @@ class Kod extends Component
 
     public function handle(): void
     {
+        //        $this->logAccess();
+        defer(fn () => $this->logAccess());
+
         if (! $this->kod) {
             $this->submit = true;
 
@@ -170,6 +176,74 @@ class Kod extends Component
         }
 
         $this->execute();
+    }
+
+    protected function logAccess(): void
+    {
+        $isValid = $this->kod !== null;
+
+        // Determine the access method
+        $accessMethod = $this->determineAccessMethod();
+
+        // Get affiliate_id if present
+        //        $affiliateId = null;
+        //        $affiliateCode = request()->query('aff');
+        //
+        //        if ($affiliateCode) {
+        //            $affiliate = Affiliate::where('affiliate_code', $affiliateCode)->first();
+        //            if ($affiliate) {
+        //                $affiliateId = $affiliate->id;
+        //                // Store affiliate_id in session for future requests
+        //                session(['affiliate_id' => $affiliateId]);
+        //            }
+        //        } else {
+        //            // Check if affiliate_id is stored in session
+        //            $affiliateId = session('affiliate_id');
+        //        }
+
+        // Create access log
+        KodAccess::create([
+            'kod_id' => $isValid ? $this->kod->id : null,
+            'input_kod' => $this->inputKod,
+            'user_id' => Auth::id(),
+            //            'affiliate_id' => $affiliateId,
+            'method' => $accessMethod,
+            'accessed_at' => now(),
+            'ip_address' => request()->ip(),
+            'user_agent' => request()->userAgent(),
+            'referrer_url' => request()->headers->get('referer'),
+            'location_data' => $this->getLocationData(request()->ip()),
+            'is_valid' => $isValid,
+        ]);
+    }
+
+    protected function determineAccessMethod(): string
+    {
+        // Implement logic to determine the access method
+        // For example, check for specific headers or parameters
+        if ($this->directLink) {
+            if (request()->headers->has('X-Requested-With')) {
+                return 'api';
+            } elseif (request()->headers->has('Referer')) {
+                return 'url';
+            } else {
+                return 'direct_input';
+            }
+        }
+
+        return 'unknown';
+    }
+
+    protected function getLocationData($ip): ?array
+    {
+        // Use a geolocation service to get location data
+        try {
+            $response = file_get_contents("https://ipinfo.io/{$ip}/json");
+
+            return json_decode($response, true);
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 
     protected function execute(): void

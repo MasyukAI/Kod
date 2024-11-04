@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Models\KodAccess;
 use App\Services\ActionTypeParser;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -85,6 +87,8 @@ class Hub extends Component
         $version = Cache::get('hl-'.$this->hubs[0]['kodId']);
 
         $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset($img);
+
+        $this->logAccess();
     }
 
     protected function sanitize(string $inputKod): string
@@ -175,5 +179,56 @@ class Hub extends Component
         });
 
         return $result;
+    }
+
+    protected function logAccess(): void
+    {
+        $isValid = $this->hubs !== null && ! empty($this->hubs[0]['kodId']);
+
+        // Determine the access method (e.g., 'hub')
+        $accessMethod = 'hub';
+
+        // Get affiliate_id if present
+        //        $affiliateId = null;
+        //        $affiliateCode = request()->query('aff');
+        //
+        //        if ($affiliateCode) {
+        //            $affiliate = Affiliate::where('affiliate_code', $affiliateCode)->first();
+        //            if ($affiliate) {
+        //                $affiliateId = $affiliate->id;
+        //                // Store affiliate_id in session for future requests
+        //                session(['affiliate_id' => $affiliateId]);
+        //            }
+        //        } else {
+        //            // Check if affiliate_id is stored in session
+        //            $affiliateId = session('affiliate_id');
+        //        }
+
+        // Create access log
+        KodAccess::create([
+            'kod_id' => $isValid ? $this->hubs[0]['kodId'] : null,
+            'input_kod' => $this->inputKod,
+            'user_id' => Auth::id(),
+            //            'affiliate_id' => $affiliateId,
+            'access_method' => $accessMethod,
+            'accessed_at' => now(),
+            'ip_address' => request()->ip(),
+            'user_agent' => request()->userAgent(),
+            'referrer_url' => request()->headers->get('referer'),
+            'location_data' => $this->getLocationData(request()->ip()),
+            'is_valid' => $isValid,
+        ]);
+    }
+
+    protected function getLocationData($ip): ?array
+    {
+        // Use a geolocation service to get location data
+        try {
+            $response = file_get_contents("https://ipinfo.io/{$ip}/json");
+
+            return json_decode($response, true);
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 }
