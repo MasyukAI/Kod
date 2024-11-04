@@ -210,7 +210,7 @@ class Hub extends Component
             'input_kod' => $this->inputKod,
             'user_id' => Auth::id(),
             //            'affiliate_id' => $affiliateId,
-            'access_method' => $accessMethod,
+            'method' => $accessMethod,
             'accessed_at' => now(),
             'ip_address' => request()->ip(),
             'user_agent' => request()->userAgent(),
