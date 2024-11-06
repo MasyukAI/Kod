@@ -12,10 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->replace(
-            \Illuminate\Http\Middleware\TrustProxies::class,
-            \Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
-        );
+        //        $middleware->replace(
+        //            \Illuminate\Http\Middleware\TrustProxies::class,
+        //            \Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
+        //        );
         //        $middleware->web(append: [
         //            //                    \Fahlisaputra\Minify\Middleware\MinifyHtml::class,
         //            //                    \Fahlisaputra\Minify\Middleware\MinifyCss::class,

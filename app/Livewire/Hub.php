@@ -2,16 +2,20 @@
 
 namespace App\Livewire;
 
-use App\Models\KodAccess;
+use App\Models\KodLog;
+use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
+use Stevebauman\Location\Facades\Location;
 
 #[Layout('components.layouts.hub')]
 class Hub extends Component
@@ -22,6 +26,9 @@ class Hub extends Component
 
     #[Validate('max:71|regex:/^[a-zA-Z0-9~._\/-]+$/')]
     public string $inputKod;
+
+    #[Locked]
+    public $logId;
 
     protected ?string $theKod = null;
 
@@ -34,7 +41,7 @@ class Hub extends Component
         if ($sanitizedInputKod === $inputKod) {
             $this->inputKod = $inputKod;
         } else {
-            redirect('/Invalid%20Hub');
+            redirect('/'.$this->inputKod.'?log=hub');
 
             return;
         }
@@ -50,12 +57,12 @@ class Hub extends Component
                     if (Str::length($parts[0]) === 2) {
                         [$this->country, $this->theKod] = $parts;
                     } else {
-                        redirect('/Invalid%20Hub');
+                        redirect('/'.$this->inputKod.'?log=hub');
 
                         return;
                     }
                 } elseif (count($parts) >= 3) {
-                    redirect('/Invalid%20Hub');
+                    redirect('/'.$this->inputKod.'?log=hub');
 
                     return;
                 }
@@ -66,8 +73,16 @@ class Hub extends Component
             $this->query();
         }
 
+        if (request()->headers->get('referer') !== config('app.url').'/') {
+            if (request()->query('qr')) {
+                $this->log(['accessed_at' => now(), 'method' => 'qr']);
+            } else {
+                $this->log(['accessed_at' => now(), 'method' => 'link']);
+            }
+        }
+
         if (is_null($this->hubs)) {
-            redirect('/Invalid%20Hub');
+            redirect('/'.$this->inputKod.'?log=hub');
 
             return;
         }
@@ -80,15 +95,17 @@ class Hub extends Component
             $logo = 'logo/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
         }
 
-        $fileExists = Storage::disk('spaces')->exists($logo);
+        try {
+            $fileExists = Storage::disk('spaces')->exists($logo);
+        } catch (\Exception $exception) {
+            $fileExists = false;
+        }
 
         $img = $this->hubs[0]['theme'] === null ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
 
         $version = Cache::get('hl-'.$this->hubs[0]['kodId']);
 
         $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset($img);
-
-        $this->logAccess();
     }
 
     protected function sanitize(string $inputKod): string
@@ -105,8 +122,6 @@ class Hub extends Component
         }
         Cache::flush();
         $this->hubs = Cache::get($cacheKey);
-
-        //        dd($this->hubs);
 
         if (is_null($this->hubs)) {
 
@@ -181,54 +196,60 @@ class Hub extends Component
         return $result;
     }
 
-    protected function logAccess(): void
+    protected function log(array $data = []): void
     {
-        $isValid = $this->hubs !== null && ! empty($this->hubs[0]['kodId']);
+        $kodLogSession = $this->logSession();
 
-        // Determine the access method (e.g., 'hub')
-        $accessMethod = 'hub';
+        // Prepare base data
+        $baseData = [
+            'kod_id' => $this->hubs[0]['kodId'] ?? null,
+            'session_id' => $kodLogSession->id,
+            'input' => '@'.$this->inputKod,
+            'is_valid' => $this->hubs !== null,
+            'is_hub' => true,
+        ];
 
-        // Get affiliate_id if present
-        //        $affiliateId = null;
-        //        $affiliateCode = request()->query('aff');
-        //
-        //        if ($affiliateCode) {
-        //            $affiliate = Affiliate::where('affiliate_code', $affiliateCode)->first();
-        //            if ($affiliate) {
-        //                $affiliateId = $affiliate->id;
-        //                // Store affiliate_id in session for future requests
-        //                session(['affiliate_id' => $affiliateId]);
-        //            }
-        //        } else {
-        //            // Check if affiliate_id is stored in session
-        //            $affiliateId = session('affiliate_id');
-        //        }
+        // Merge with additional data
+        $data = array_merge($baseData, $data);
 
-        // Create access log
-        KodAccess::create([
-            'kod_id' => $isValid ? $this->hubs[0]['kodId'] : null,
-            'input_kod' => $this->inputKod,
-            'user_id' => Auth::id(),
-            //            'affiliate_id' => $affiliateId,
-            'method' => $accessMethod,
-            'accessed_at' => now(),
-            'ip_address' => request()->ip(),
-            'user_agent' => request()->userAgent(),
-            'referrer_url' => request()->headers->get('referer'),
-            'location_data' => $this->getLocationData(request()->ip()),
-            'is_valid' => $isValid,
-        ]);
+        $kodLog = KodLog::create($data);
     }
 
-    protected function getLocationData($ip): ?array
+    protected function logSession()
     {
-        // Use a geolocation service to get location data
-        try {
-            $response = file_get_contents("https://ipinfo.io/{$ip}/json");
+        $location = Location::get()->toArray();
 
-            return json_decode($response, true);
-        } catch (\Exception $e) {
-            return null;
-        }
+        unset($location['driver']);
+
+        $browser = \Browser::detect();
+
+        return KodLogSession::firstOrCreate(
+            ['session_id' => Session::getId()],
+            [
+                'user_id' => Auth::id(),
+                'ref_id' => $this->getRefId(),
+                'ip' => Location::get()->ip,
+                'ref_url' => request()->headers->get('referer'),
+                'location' => json_encode($location),
+                'user_agent' => $browser->userAgent(),
+                'device_type' => $browser->deviceType(),      // 'desktop', 'mobile', 'tablet', 'bot', etc.
+                'device_family' => $browser->deviceFamily(),    // e.g., 'iPhone', 'Samsung'
+                'device_model' => $browser->deviceModel(),     // e.g., 'iPhone X', 'Galaxy S10'
+                'os_name' => $browser->platformName(),    // e.g., 'Windows', 'iOS'
+                'os_family' => $browser->platformFamily(),
+                'os_version' => $browser->platformVersion(), // e.g., '10', '14.6'
+                'browser_name' => $browser->browserName(),     // e.g., 'Chrome', 'Safari'
+                'browser_family' => $browser->browserFamily(),  // e.g., '91.0.4472.77'
+                'browser_version' => $browser->browserVersion(),  // e.g., '91.0.4472.77'
+                'browser_engine' => $browser->browserEngine(),
+                'is_bot' => $browser->isBot(),
+            ]
+        );
+    }
+
+    protected function getRefId()
+    {
+
+        return Auth::id();
     }
 }

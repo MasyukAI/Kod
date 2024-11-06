@@ -5,10 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class KodAccess extends Model
+class KodLog extends Model
 {
     /** @use HasFactory<\Database\Factories\KodAccessFactory> */
-    use HasFactory;
+    //    use HasFactory;
 
     protected $casts = [
         'location_data' => 'array',
@@ -41,6 +41,11 @@ class KodAccess extends Model
             ->select('access_method', DB::raw('COUNT(*) as count'))
             ->groupBy('access_method')
             ->get();
+    }
+
+    public function session()
+    {
+        return $this->belongsTo(KodAccessSession::class, 'session_id');
     }
 
     //    public function topAffiliates()

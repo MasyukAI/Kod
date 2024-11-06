@@ -35,6 +35,9 @@ function kodComponent() {
                 this.$nextTick(() => {
                     this.inputKod.focus();
                 });
+
+                // Update the URL in the browser's address bar
+                window.history.replaceState({}, document.title, window.location.origin);
             });
 
             Livewire.on('invalidPasscode', () => {

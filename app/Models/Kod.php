@@ -23,6 +23,13 @@ class Kod extends Model implements Auditable
         'password',
     ];
 
+    //    protected $casts = [
+    //        'is_valid' => 'boolean',
+    //        'is_hub' => 'boolean',
+    //        'searched_at' => 'datetime',
+    //        'accessed_at' => 'datetime',
+    //    ];
+
     protected static function booted(): void
     {
         parent::booted();
@@ -42,6 +49,11 @@ class Kod extends Model implements Auditable
     public function qr(): HasOne
     {
         return $this->hasOne(Qr::class);
+    }
+
+    public function referral()
+    {
+        return $this->belongsTo(User::class, 'ref_id');
     }
 
     public function activeSubs()
@@ -66,7 +78,7 @@ class Kod extends Model implements Auditable
 
     public function accessLogs(): HasMany
     {
-        return $this->hasMany(KodAccess::class);
+        return $this->hasMany(KodLog::class);
     }
 
     public function accessesOverTime()
