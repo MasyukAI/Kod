@@ -28,6 +28,7 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 use Livewire\Livewire;
 
 class AppPanelProvider extends PanelProvider
@@ -78,6 +79,7 @@ class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
+                FilamentApexChartsPlugin::make(),
                 FilamentSocialitePlugin::make()
                     // (required) Add providers corresponding with providers in `config/services.php`.
                     ->providers([

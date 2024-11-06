@@ -4,7 +4,8 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use CodeWithDennis\SimpleAlert\Components\Infolists\SimpleAlert;
+use App\Livewire\Charts\KodAnalytics;
+use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -31,13 +32,8 @@ class Analytics extends ViewRecord
     {
         return $infolist
             ->schema([
-                SimpleAlert::make('alert')
-                    ->warning()
-                    ->title(new HtmlString('<strong>Hoorraayy! Char key! 🎉</strong>'))
-                    ->description('Lore3 ipsum dolor sit amet consectetur adipisicing elit.')
-                    ->link('https://filamentphp.com')
-                    ->linkLabel('Read more!'),
-            ]);
+                Livewire::make(KodAnalytics::class),
+            ])->columns(1);
     }
 
     public function getRecordTitle(): string
