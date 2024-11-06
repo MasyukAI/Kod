@@ -9,7 +9,8 @@ export default () => ({
                 inputElement.classList.remove('empty');
             } else if (inputKod !== '') {
                 this.$wire.set('submit', true);
-                inputElement.textContent = inputKod === 'Invalid Hub' ? 'Invalid Hub' : 'Invalid Kod';
+                inputElement.textContent = inputKod;
+                window.history.replaceState({}, document.title, window.location.origin + '/' + inputKod);
                 inputElement.classList.remove('empty');
             }
 
