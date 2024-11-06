@@ -30,6 +30,7 @@
         "filament/filament": "^3.2",
         "filament/spatie-laravel-google-fonts-plugin": "^3.2",
         "filament/spatie-laravel-media-library-plugin": "^3.2",
+        "flowframe/laravel-trend": "^0.3.0",
         "hammerstone/fast-paginate": "^1.1",
         "hisorange/browser-detect": "^5.0",
         "hugomyb/filament-media-action": "^3.1",
