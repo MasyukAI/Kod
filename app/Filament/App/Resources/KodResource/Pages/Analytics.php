@@ -4,7 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use App\Livewire\Charts\KodAnalytics;
+use App\Livewire\Charts\KodDailyAccessed;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
@@ -32,7 +32,7 @@ class Analytics extends ViewRecord
     {
         return $infolist
             ->schema([
-                Livewire::make(KodAnalytics::class),
+                Livewire::make(KodDailyAccessed::class),
             ])->columns(1);
     }
 
