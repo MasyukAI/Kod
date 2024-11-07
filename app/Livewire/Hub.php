@@ -87,7 +87,7 @@ class Hub extends Component
             return;
         }
 
-        $endpoint = 'https://kod.sgp1.digitaloceanspaces.com/';
+        $endpoint = config('filesystems.disks.spaces.url').'/';
 
         if ($this->country) {
             $logo = 'logo/'.$this->country.'/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
