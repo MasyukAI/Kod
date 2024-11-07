@@ -28,7 +28,7 @@ trait ApexMatrixTheme
             ],
             'stroke' => [
                 'colors' => ['#00FF00', '#00FF00'],
-                'width' => [0, 4],
+                'width' => [0, 1],
                 'curve' => 'smooth',
             ],
             'xaxis' => [
@@ -72,7 +72,7 @@ trait ApexMatrixTheme
                     'fillColors' => ['#00FF00', '#00FF00'],
                 ],
             ],
-            'colors' => ['#FFFFFF', '#00FF00'],
+            'colors' => ['#00FF00', '#00FA9A'],
             //            'colors' => ['#6366f1', '#38bdf8'],
             'fill' => [
                 'type' => 'gradient',
