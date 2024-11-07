@@ -4,7 +4,6 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -29,11 +28,13 @@ class Analytics extends ViewRecord
 
     public function infolist(Infolist $infolist): Infolist
     {
-        return $infolist
-            ->schema([
-                TextEntry::make('kod')->label('Kod'),
-            ])->columns(1);
+        return $infolist;
     }
+
+    //    public function form(Form $form): Form
+    //    {
+    //        return $form;
+    //    }
 
     public function getRecordTitle(): string
     {
@@ -45,6 +46,7 @@ class Analytics extends ViewRecord
         return [
             KodResource\Widgets\KodDailyAccessed::class,
             KodResource\Widgets\HubDailyAccessed::class,
+            KodResource\Widgets\KodDailyAccessedMethod::class,
         ];
     }
 }
