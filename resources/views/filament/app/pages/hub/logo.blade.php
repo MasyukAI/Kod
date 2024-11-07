@@ -3,7 +3,7 @@
 
     $theme = $record->theme === null;
 
-    $endpoint = 'https://kod.sgp1.digitaloceanspaces.com/';
+    $endpoint = config('filesystems.disks.spaces.url') . '/';
 
     if ($record->country) {
         $logo = 'logo/' . $record->country . '/' . Str::lower(Str::substr($record->kod, 0, 1)) . '/' . $record->kod;
