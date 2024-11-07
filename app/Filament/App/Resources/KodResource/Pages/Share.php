@@ -4,7 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use App\Livewire\App\QrKod as QrKodComponent;
+use App\Livewire\ComingSoon;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
@@ -32,7 +32,7 @@ class Share extends ViewRecord
     {
         return $infolist
             ->schema([
-                Livewire::make(QrKodComponent::class),
+                Livewire::make(ComingSoon::class),
             ])->columns(1);
     }
 
