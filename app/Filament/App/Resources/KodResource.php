@@ -449,6 +449,7 @@ class KodResource extends Resource
                     )
                     ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
                     ->columnSpan(2)
+                    ->hiddenOn('view')
                     ->visibleOn('create'),
                 Checkbox::make('country')
                     ->disabled(fn () => auth()->user()?->country_code ? false : true)
@@ -520,14 +521,16 @@ class KodResource extends Resource
                     ->label('Name')
                     ->maxLength(255)
                     ->required()
+                    ->hiddenOn('view')
                     ->columnSpan(fn ($operation) => $operation === 'create' ? 2 : 1),
                 RichEditor::make('desc')
                     ->hiddenOn('create')
                     ->label('Description')
                     ->columnSpan(2)
+                    ->hiddenOn('view')
                     ->columnStart(1),
                 Fieldset::make('Security')
-                    ->hiddenOn('create')
+                    ->hiddenOn(['create', 'view'])
                     ->columnSpan(1)
                     ->schema([
                         Select::make('is_secure')
@@ -538,6 +541,7 @@ class KodResource extends Resource
                                 'passcode' => 'Passcode',
                                 'password' => 'Password',
                             ])
+                            ->hiddenOn('view')
                             ->default(0)
                             ->live(),
                         TextInput::make('passcode')

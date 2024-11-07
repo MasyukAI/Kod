@@ -13,20 +13,16 @@ class KodDailyAccessed extends BaseMatrixTheme
 {
     protected static ?string $chartId = 'kod-daily-accessed';
 
-    protected static ?string $heading = 'Kod Daily Accessed';
+    protected static ?string $heading = 'Kod Accessed';
 
     protected static ?string $pollingInterval = null;
 
     public Model $record;
 
-    public ?string $filter;
-
     protected int|string|array $columnSpan = 1;
 
     public function defineChartData(): array
     {
-        $this->filter = Carbon::now()->month;
-
         $data = Trend::query(
             KodLog::where('kod_id', $this->record->id)
                 ->whereNotNull('accessed_at')

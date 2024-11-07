@@ -13,20 +13,16 @@ class HubDailyAccessed extends BaseMatrixTheme
 {
     protected static ?string $chartId = 'hub-daily-accessed';
 
-    protected static ?string $heading = 'Hub Daily Accessed';
+    protected static ?string $heading = 'Hub Accessed';
 
     protected static ?string $pollingInterval = null;
 
     public Model $record;
 
-    public ?string $filter;
-
     protected int|string|array $columnSpan = 1;
 
     public function defineChartData(): array
     {
-        $this->filter = Carbon::now()->month;
-
         $data = Trend::query(
             KodLog::where('kod_id', $this->record->id)
                 ->whereNotNull('accessed_at')
