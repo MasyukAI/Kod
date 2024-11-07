@@ -4,7 +4,8 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use Filament\Infolists\Components\TextEntry;
+use App\Livewire\ComingSoon;
+use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -31,12 +32,8 @@ class Overview extends ViewRecord
     {
         return $infolist
             ->schema([
-                TextEntry::make('kod')
-                    ->formatStateUsing(fn ($state) => '< '.$state.' >'),
-                TextEntry::make('actions'),
-                TextEntry::make('updated_at'),
-                TextEntry::make('created_at'),
-            ]);
+                Livewire::make(ComingSoon::class),
+            ])->columns(1);
     }
 
     public function getRecordTitle(): string
