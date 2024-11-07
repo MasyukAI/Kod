@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Livewire\Charts;
+namespace App\Filament\App\Resources\KodResource\Widgets;
 
-use App\Traits\ApexMatrixTheme;
+use App\Filament\App\Traits\ApexMatrixTheme;
 use Leandrocfe\FilamentApexCharts\Widgets\ApexChartWidget;
 
 abstract class BaseMatrixTheme extends ApexChartWidget
