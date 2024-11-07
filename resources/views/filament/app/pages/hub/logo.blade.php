@@ -11,7 +11,11 @@
         $logo = 'logo/' . Str::lower(Str::substr($record->kod, 0, 1)) . '/' . $record->kod;
     }
 
-    $fileExists = Storage::disk('spaces')->exists($logo);
+    try {
+        $fileExists = Storage::disk('spaces')->exists($logo);
+    } catch (\Exception $e) {
+        $fileExists = false;
+    }
 
     $img = $theme ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
 
@@ -44,7 +48,7 @@
         <label class="inline-flex cursor-pointer">
             <input type="checkbox" wire:model.live="theme" class="peer sr-only" />
             <div
-                class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#33cc33] peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:ring-4 peer-focus:ring-green-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-green-800"
+                class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#33cc33] peer-checked:after:translate-x-full peer-checked:after:border-white rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700"
             ></div>
             <span class="{{ $theme ? 'dark:text-white' : 'dark:text-black' }} ms-3 text-sm font-medium">
                 Dark Theme
