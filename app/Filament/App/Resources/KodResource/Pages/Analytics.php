@@ -31,11 +31,6 @@ class Analytics extends ViewRecord
         return $infolist;
     }
 
-    //    public function form(Form $form): Form
-    //    {
-    //        return $form;
-    //    }
-
     public function getRecordTitle(): string
     {
         return $this->record->kod;
