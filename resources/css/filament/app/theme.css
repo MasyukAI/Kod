@@ -9,6 +9,14 @@
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 
+.fi-wi-stats-overview-stat {
+    background: linear-gradient(to right, #003300, #004d00);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 77, 0, 0.3);
+    color: #cbd5e0;
+    padding: 20px;
+}
+
 .kods-grid {
     @apply pl-2.5 pr-2 pb-1;
 }

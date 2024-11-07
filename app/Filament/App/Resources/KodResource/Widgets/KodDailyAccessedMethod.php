@@ -4,10 +4,9 @@ namespace App\Filament\App\Resources\KodResource\Widgets;
 
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
-use Flowframe\Trend\Trend;
-use Flowframe\Trend\TrendValue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class KodDailyAccessedMethod extends BaseMatrixTheme
 {
@@ -19,52 +18,55 @@ class KodDailyAccessedMethod extends BaseMatrixTheme
 
     public Model $record;
 
-    public ?string $filter;
-
     protected int|string|array $columnSpan = 1;
 
     public function defineChartData(): array
     {
-        $this->filter = Carbon::now()->month;
+        $startDate = Carbon::parse($this->filterFormData['date_start'])->startOfDay();
+        $endDate = Carbon::parse($this->filterFormData['date_end'])->endOfDay();
 
-        $search = Trend::query(
-            KodLog::where('kod_id', $this->record->id)
-                ->whereNotNull('accessed_at')
-                ->where('method', 'search')
-                ->where('is_hub', false)
-        )
-            ->between(
-                start: Carbon::parse($this->filterFormData['date_start'])->startOfDay(),
-                end: Carbon::parse($this->filterFormData['date_end'])->endOfDay(),
-            )
-            ->perDay()
-            ->count('id');
+        // Prepare a date range to ensure all dates are represented
+        $dateRange = [];
+        for ($date = $startDate->copy(); $date->lte($endDate); $date->addDay()) {
+            $dateKey = $date->format('Y-m-d');
+            $dateRange[$dateKey] = $date->format('j M');
+        }
 
-        $link = Trend::query(
-            KodLog::where('kod_id', $this->record->id)
-                ->whereNotNull('accessed_at')
-                ->where('method', 'link')
-                ->where('is_hub', false)
-        )
-            ->between(
-                start: Carbon::parse($this->filterFormData['date_start'])->startOfDay(),
-                end: Carbon::parse($this->filterFormData['date_end'])->endOfDay(),
-            )
-            ->perDay()
-            ->count('id');
+        // Initialize arrays to hold counts for each method
+        $searchData = array_fill_keys(array_keys($dateRange), 0);
+        $linkData = array_fill_keys(array_keys($dateRange), 0);
+        $qrData = array_fill_keys(array_keys($dateRange), 0);
 
-        $qr = Trend::query(
-            KodLog::where('kod_id', $this->record->id)
-                ->whereNotNull('accessed_at')
-                ->where('method', 'qr')
-                ->where('is_hub', false)
-        )
-            ->between(
-                start: Carbon::parse($this->filterFormData['date_start'])->startOfDay(),
-                end: Carbon::parse($this->filterFormData['date_end'])->endOfDay(),
+        // Perform a single query that groups by date and method
+        $logs = KodLog::where('kod_id', $this->record->id)
+            ->whereNotNull('accessed_at')
+            ->whereIn('method', ['search', 'link', 'qr'])
+            ->where('is_hub', false)
+            ->whereBetween('accessed_at', [$startDate, $endDate])
+            ->select(
+                DB::raw('DATE(accessed_at) as date'),
+                'method',
+                DB::raw('COUNT(id) as aggregate')
             )
-            ->perDay()
-            ->count('id');
+            ->groupBy('date', 'method')
+            ->orderBy('date')
+            ->get();
+
+        // Populate counts from the query results
+        foreach ($logs as $log) {
+            $date = $log->date;
+            switch ($log->method) {
+                case 'search':
+                    $searchData[$date] = $log->aggregate;
+                    break;
+                case 'link':
+                    $linkData[$date] = $log->aggregate;
+                    break;
+                case 'qr':
+                    $qrData[$date] = $log->aggregate;
+                    break;
+            }
+        }
 
         return [
             'chart' => [
@@ -72,35 +74,34 @@ class KodDailyAccessedMethod extends BaseMatrixTheme
             ],
             'series' => [
                 [
-                    'name' => 'Search ',
-                    'data' => $search->map(fn (TrendValue $value) => $value->aggregate),
+                    'name' => 'Search',
+                    'data' => array_values($searchData),
                     'type' => 'column',
                 ],
                 [
-                    'name' => 'Link ',
-                    'data' => $link->map(fn (TrendValue $value) => $value->aggregate),
+                    'name' => 'Link',
+                    'data' => array_values($linkData),
                     'type' => 'column',
                 ],
                 [
-                    'name' => 'QR ',
-                    'data' => $qr->map(fn (TrendValue $value) => $value->aggregate),
+                    'name' => 'QR',
+                    'data' => array_values($qrData),
                     'type' => 'column',
                 ],
             ],
             'legend' => [
                 'labels' => [
-                    'colors' => ['#00FF00', '#1E90FF', '#FF00FF'], // Match each series color
+                    'colors' => ['#00FF00', '#1E90FF', '#FF00FF'],
                     'fontWeight' => 600,
                 ],
                 'markers' => [
-                    'fillColors' => ['#00FF00', '#1E90FF', '#FF00FF'], // Match legend markers to series colors
+                    'fillColors' => ['#00FF00', '#1E90FF', '#FF00FF'],
                 ],
             ],
             'xaxis' => [
-                'categories' => $search->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j M')),
+                'categories' => array_values($dateRange),
             ],
             'stroke' => [
-                'colors' => ['#00FF00', '#00FF00'],
                 'width' => [0, 0],
                 'curve' => 'smooth',
             ],

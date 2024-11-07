@@ -136,11 +136,6 @@ trait ApexMatrixTheme
                     'fontSize' => '12px',
                     'fontFamily' => 'Helvetica, Arial, sans-serif',
                 ],
-                'y' => [
-                    'formatter' => function ($value) {
-                        return 'RM '.number_format($value, 2);
-                    },
-                ],
             ],
         ];
     }
