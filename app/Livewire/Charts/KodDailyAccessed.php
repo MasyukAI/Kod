@@ -3,16 +3,17 @@
 namespace App\Livewire\Charts;
 
 use App\Models\KodLog;
+use Filament\Forms\Components\DatePicker;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
-class KodAnalytics extends BaseMatrixTheme
+class KodDailyAccessed extends BaseMatrixTheme
 {
     protected static ?string $chartId = 'user-kod-accesses-chart';
 
-    protected static ?string $heading = 'Kod Accessed';
+    protected static ?string $heading = 'Kod Daily Accessed';
 
     protected static ?string $pollingInterval = null;
 
@@ -24,10 +25,14 @@ class KodAnalytics extends BaseMatrixTheme
     {
         $this->filter = Carbon::now()->month;
 
-        $data = Trend::query(KodLog::where('kod_id', $this->record->id))
+        $data = Trend::query(
+            KodLog::where('kod_id', $this->record->id)
+                ->whereNotNull('accessed_at')
+                ->where('is_hub', false)
+        )
             ->between(
-                start: Carbon::create(2024, $this->filter)->startOfMonth(),
-                end: Carbon::create(2024, $this->filter)->endOfMonth(),
+                start: Carbon::parse($this->filterFormData['date_start'])->startOfDay(),
+                end: Carbon::parse($this->filterFormData['date_end'])->endOfDay(),
             )
             ->perDay()
             ->count('id');
@@ -44,22 +49,22 @@ class KodAnalytics extends BaseMatrixTheme
                 ],
             ],
             'xaxis' => [
-                'categories' => $data->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j')),
+                'categories' => $data->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j M')),
             ],
         ];
     }
 
-    //    protected function getFormSchema(): array
-    //    {
-    //        return [
-    //            DatePicker::make('date_start')
-    //                ->default(now()->subWeek())
-    //                ->closeOnDateSelection(),
-    //            DatePicker::make('date_end')
-    //                ->default(now())
-    //                ->closeOnDateSelection(),
-    //        ];
-    //    }
+    protected function getFormSchema(): array
+    {
+        return [
+            DatePicker::make('date_start')
+                ->default(now()->subWeek())
+                ->closeOnDateSelection(),
+            DatePicker::make('date_end')
+                ->default(now())
+                ->closeOnDateSelection(),
+        ];
+    }
 
     //    public function rendering(): void
     //    {
@@ -80,17 +85,17 @@ class KodAnalytics extends BaseMatrixTheme
     //        }
     //    }
 
-    protected function getFilters(): ?array
-    {
-        $months = range(now()->month, 11);
-        $newMonths = [];
-
-        foreach ($months as $month) {
-            $date = now()->startOfYear()->addMonths($month - 1);
-            $monthName = $date->format('M Y'); // Format as "Nov 2024"
-            $newMonths[$month] = $monthName;
-        }
-
-        return $newMonths;
-    }
+    //    protected function getFilters(): ?array
+    //    {
+    //        $months = range(now()->month, 11);
+    //        $newMonths = [];
+    //
+    //        foreach ($months as $month) {
+    //            $date = now()->startOfYear()->addMonths($month - 1);
+    //            $monthName = $date->format('M Y'); // Format as "Nov 2024"
+    //            $newMonths[$month] = $monthName;
+    //        }
+    //
+    //        return $newMonths;
+    //    }
 }
