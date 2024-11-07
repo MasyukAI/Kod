@@ -102,7 +102,7 @@ class KodDailyAccessedMethod extends BaseMatrixTheme
                 'categories' => array_values($dateRange),
             ],
             'stroke' => [
-                'width' => [0, 0],
+                'width' => [0, 0, 0],
                 'curve' => 'smooth',
             ],
             'colors' => ['#00FF00', '#1E90FF', '#FF00FF'],
