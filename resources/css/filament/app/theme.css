@@ -9,12 +9,26 @@
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 
+/*.fi-fo-component-ctn,*/
+div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > div,
 .fi-wi-stats-overview-stat {
-    background: linear-gradient(to right, #003300, #004d00);
+    background: linear-gradient(to right, #003300, #004d00) !important;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 77, 0, 0.3);
     color: #cbd5e0;
     padding: 20px;
+}
+
+.fi-wi-stats-overview-stat .text-sm {
+    color: #a0aec0; /* Lighter text color for smaller text */
+}
+
+.fi-wi-stats-overview-stat .text-3xl {
+    color: #fff; /* White text color for larger text */
+}
+
+.filament-apex-charts-filter-form .filament-dropdown-trigger {
+    justify-content: flex-end;
 }
 
 .kods-grid {
