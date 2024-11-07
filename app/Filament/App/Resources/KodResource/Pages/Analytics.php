@@ -4,8 +4,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use App\Livewire\Charts\KodDailyAccessed;
-use Filament\Infolists\Components\Livewire;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
@@ -32,12 +31,20 @@ class Analytics extends ViewRecord
     {
         return $infolist
             ->schema([
-                Livewire::make(KodDailyAccessed::class),
+                TextEntry::make('kod')->label('Kod'),
             ])->columns(1);
     }
 
     public function getRecordTitle(): string
     {
         return $this->record->kod;
+    }
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            KodResource\Widgets\KodDailyAccessed::class,
+            KodResource\Widgets\HubDailyAccessed::class,
+        ];
     }
 }
