@@ -13,7 +13,7 @@ class HubDailyAccessed extends BaseMatrixTheme
 {
     protected static ?string $chartId = 'hub-daily-accessed';
 
-    protected static ?string $heading = 'Hub Accessed';
+    protected static ?string $heading = '@ Accessed';
 
     protected static ?string $pollingInterval = null;
 
@@ -41,7 +41,7 @@ class HubDailyAccessed extends BaseMatrixTheme
             ],
             'series' => [
                 [
-                    'name' => '',
+                    'name' => '@ ',
                     'data' => $data->map(fn (TrendValue $value) => $value->aggregate),
                     'type' => 'column',
                 ],
@@ -49,6 +49,7 @@ class HubDailyAccessed extends BaseMatrixTheme
             'xaxis' => [
                 'categories' => $data->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j M')),
             ],
+            'colors' => ['#FFFFFF'],
         ];
     }
 

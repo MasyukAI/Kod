@@ -13,7 +13,7 @@ class KodDailyAccessed extends BaseMatrixTheme
 {
     protected static ?string $chartId = 'kod-daily-accessed';
 
-    protected static ?string $heading = 'Kod Accessed';
+    protected static ?string $heading = '<> Accessed';
 
     protected static ?string $pollingInterval = null;
 
@@ -41,7 +41,7 @@ class KodDailyAccessed extends BaseMatrixTheme
             ],
             'series' => [
                 [
-                    'name' => '',
+                    'name' => '<> ',
                     'data' => $data->map(fn (TrendValue $value) => $value->aggregate),
                     'type' => 'column',
                 ],
@@ -49,6 +49,7 @@ class KodDailyAccessed extends BaseMatrixTheme
             'xaxis' => [
                 'categories' => $data->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j M')),
             ],
+            'colors' => ['#FFFFFF'],
         ];
     }
 

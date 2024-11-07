@@ -45,8 +45,9 @@ class Analytics extends ViewRecord
     {
         return [
             KodResource\Widgets\KodDailyAccessed::class,
-            KodResource\Widgets\HubDailyAccessed::class,
             KodResource\Widgets\KodDailyAccessedMethod::class,
+            KodResource\Widgets\HubDailyAccessed::class,
+            KodResource\Widgets\HubDailyAccessedMethod::class,
         ];
     }
 }

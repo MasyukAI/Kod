@@ -13,7 +13,7 @@ class KodDailyAccessedMethod extends BaseMatrixTheme
 {
     protected static ?string $chartId = 'kod-daily-accessed-method';
 
-    protected static ?string $heading = 'Kod Accessed Method';
+    protected static ?string $heading = '<> Accessed Method';
 
     protected static ?string $pollingInterval = null;
 
@@ -72,24 +72,39 @@ class KodDailyAccessedMethod extends BaseMatrixTheme
             ],
             'series' => [
                 [
-                    'name' => 'Search',
+                    'name' => 'Search ',
                     'data' => $search->map(fn (TrendValue $value) => $value->aggregate),
                     'type' => 'column',
                 ],
                 [
-                    'name' => 'Link',
+                    'name' => 'Link ',
                     'data' => $link->map(fn (TrendValue $value) => $value->aggregate),
                     'type' => 'column',
                 ],
                 [
-                    'name' => 'Qr',
+                    'name' => 'QR ',
                     'data' => $qr->map(fn (TrendValue $value) => $value->aggregate),
                     'type' => 'column',
+                ],
+            ],
+            'legend' => [
+                'labels' => [
+                    'colors' => ['#00FF00', '#1E90FF', '#FF00FF'], // Match each series color
+                    'fontWeight' => 600,
+                ],
+                'markers' => [
+                    'fillColors' => ['#00FF00', '#1E90FF', '#FF00FF'], // Match legend markers to series colors
                 ],
             ],
             'xaxis' => [
                 'categories' => $search->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j M')),
             ],
+            'stroke' => [
+                'colors' => ['#00FF00', '#00FF00'],
+                'width' => [0, 0],
+                'curve' => 'smooth',
+            ],
+            'colors' => ['#00FF00', '#1E90FF', '#FF00FF'],
         ];
     }
 
