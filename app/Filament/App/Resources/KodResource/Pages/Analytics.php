@@ -44,6 +44,7 @@ class Analytics extends ViewRecord
     protected function getHeaderWidgets(): array
     {
         return [
+            KodResource\Widgets\KodOverview::class,
             KodResource\Widgets\KodDailyAccessed::class,
             KodResource\Widgets\KodDailyAccessedMethod::class,
             KodResource\Widgets\HubDailyAccessed::class,
