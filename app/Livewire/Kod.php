@@ -360,6 +360,10 @@ class Kod extends Component
 
     public function search(): void
     {
+        if ($this->inputKod === '') {
+            return;
+        }
+
         $this->handleInputKod();
 
         $this->handle();

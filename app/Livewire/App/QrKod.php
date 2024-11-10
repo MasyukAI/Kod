@@ -9,12 +9,13 @@ use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Split;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -24,9 +25,12 @@ use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
 
 #[Lazy]
@@ -38,9 +42,16 @@ class QrKod extends Component implements HasForms
 
     public ?array $data = [];
 
+    public $tempLogo = null;
+
+    public $logoExists = false;
+
     public function mount(): void
     {
-        $data = Qr::firstOrNew(['kod_id' => $this->record->id]);
+        $data = Qr::firstOrNew([
+            'kod_id' => $this->record->id,
+            'is_hub' => false,
+        ]);
 
         //        if (! $data->id) {
         //            $data = Cache::remember('default-color', 60 * 60, function () {
@@ -57,6 +68,11 @@ class QrKod extends Component implements HasForms
         return $form
             ->extraAttributes(['class' => 'qr-main'])
             ->schema([
+                Placeholder::make('link')
+                    ->hiddenLabel()
+                    ->extraAttributes(['class' => 'text-center'])
+                    ->content(fn () => new HtmlString('<a target="_blank" href="'.$this->record->url.'">'.$this->record->url.'</a>'))
+                    ->columnSpanFull(),
                 Split::make([
                     Section::make([
                         Placeholder::make('qr')
@@ -101,6 +117,13 @@ class QrKod extends Component implements HasForms
                                 ->modalDescription('Are you sure you want to save these settings?')
                                 ->color('primary')
                                 ->action(fn () => $this->save()),
+                            Action::make('delete')
+                                ->label('Delete Logo')
+                                ->visible(fn () => $this->logoExists)
+                                ->requiresConfirmation()
+                                ->modalDescription('Are you sure you want to save these settings?')
+                                ->color('primary')
+                                ->action(fn () => $this->delete()),
                             Action::make('clear')
                                 ->color(Color::Red)
                                 ->requiresConfirmation()
@@ -328,20 +351,43 @@ class QrKod extends Component implements HasForms
                             ])->columnSpanFull()
                             ->visible(fn (Get $get) => $get('is_eye_color')),
 
-                        TextInput::make('merge')
-                            ->label('Center Image')
-                            ->columnSpanFull()
-                            ->placeholder('e.g https://domain/image.png|jpg etc')
-                            ->hint('Full image URL')
-                            ->afterStateUpdated(function ($state, Set $set) {
-                                if (! $this->isValidImageUrl($state)) {
-                                    $set('merge', null);
+                        Hidden::make('merge'),
+                        FileUpload::make('logo')
+                            ->disk('spaces')
+                            ->visibility('public')
+                            ->directory(function () {
+                                $country = $this->record->country;
+
+                                if ($country) {
+                                    return 'qr-logo/'.$country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1));
                                 }
+
+                                return 'qr-logo/'.Str::lower(Str::substr($this->record->kod, 0, 1));
                             })
-                            ->live(onBlur: true),
+                            ->acceptedFileTypes(['image/png'])
+                            ->imageEditor()
+                            ->maxSize(50)
+                            ->imageEditorAspectRatios([
+                                null,
+                                '3:1',
+                            ])
+                            ->helperText(new HtmlString(
+                                'Upload a logo image with these specifications:<br>
+                                    - <strong>Maximum Size:</strong> 50KB<br>
+                                    - <strong>Image Type:</strong> PNG<br>
+                                    - <strong>Dimensions:</strong> Maximum height 90px, maximum width 90px<br>
+                                    - Use the editor to <strong>edit/crop</strong> before submitting.'
+                            ))
+                            ->afterStateUpdated(function (TemporaryUploadedFile $state) {
+                                $this->tempLogo = $state->temporaryUrl();
+                                \Illuminate\Support\Facades\Cache::put('qrl-'.$this->record->id, now()->timestamp, now()->addDays(7));
+                            })
+                            ->getUploadedFileNameForStorageUsing(
+                                fn (TemporaryUploadedFile $file): string => (string) $this->record->kod
+                            ),
                         Select::make('merge_percentage')
                             ->placeholder(null)
-                            ->label('Center Image Size')
+                            ->label('Logo Size')
                             ->options([
                                 '0.1' => 'Extra Small',
                                 '0.15' => 'Very Small',
@@ -490,10 +536,36 @@ class QrKod extends Component implements HasForms
         //            $gen->encoding($this->data['encoding']);
         //        }
 
-        if ($this->data['merge']) {
-            $gen->merge($this->data['merge'], $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+        if ($this->tempLogo) {
+            $imageUrl = $this->tempLogo;
         } else {
-            $gen->merge('/public/images/kod.png', $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+            $endpoint = config('filesystems.disks.spaces.url').'/';
+
+            if ($this->record->country) {
+                $logo = 'qr-logo/'.$this->record->country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+            } else {
+                $logo = 'qr-logo/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+            }
+
+            try {
+                $this->logoExists = Storage::disk('spaces')->exists($logo);
+            } catch (\Exception $e) {
+                $this->logoExists = false;
+            }
+
+            if ($this->logoExists) {
+                $version = Cache::get('qrl-'.$this->record->id);
+                $imageUrl = $endpoint.$logo.'?v='.now()->timestamp;
+            } else {
+                $imageUrl = null;
+            }
+        }
+
+        if ($imageUrl) {
+            $gen->merge($imageUrl, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+        } else {
+            $merge = $this->data['merge'] ? $this->data['merge'] : '/storage/app/public/images/qr-logo.png';
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
         }
 
         return $gen->generate($this->record->url.'?qr=1');
@@ -518,10 +590,16 @@ class QrKod extends Component implements HasForms
     {
         $data = $this->form->getState();
         unset($data['qr_template']);
+        unset($data['logo']);
+
         Qr::updateOrCreate(
-            ['kod_id' => $this->record->id],
+            ['kod_id' => $this->record->id, 'is_hub' => false],
             $data
         );
+
+        $this->tempLogo = null;
+
+        $this->form->fill($data);
 
         Notification::make()
             ->title('Saved successfully')
@@ -532,8 +610,22 @@ class QrKod extends Component implements HasForms
             ->send();
     }
 
+    public function delete()
+    {
+        if ($this->record->country) {
+            $logo = 'qr-logo/'.$this->record->country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+        } else {
+            $logo = 'qr-logo/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
+        }
+
+        Storage::disk('spaces')->delete($logo);
+
+        $this->form->fill($this->form->getState());
+    }
+
     public function clear(): void
     {
+        $this->tempLogo = null;
         $this->form->fill();
     }
 
