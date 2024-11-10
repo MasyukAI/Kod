@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('qrs', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Kod::class)->nullable()->constrained('kods');
+            $table->boolean('is_hub')->default(false);
             $table->unsignedSmallInteger('size')->nullable();
             $table->integer('margin')->nullable();
             $table->string('eye')->nullable();

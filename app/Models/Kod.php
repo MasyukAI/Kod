@@ -139,6 +139,18 @@ class Kod extends Model implements Auditable
         );
     }
 
+    protected function hubUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function (mixed $value, array $attributes) {
+                $country = $attributes['country'] ? $attributes['country'].'/' : '';
+                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+
+                return config('app.url').'/@'.$country.$kod;
+            }
+        );
+    }
+
     protected function fullKod(): Attribute
     {
         return Attribute::make(

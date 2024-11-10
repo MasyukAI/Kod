@@ -524,10 +524,9 @@ class KodResource extends Resource
                     ->hiddenOn('view')
                     ->columnSpan(fn ($operation) => $operation === 'create' ? 2 : 1),
                 RichEditor::make('desc')
-                    ->hiddenOn('create')
+                    ->hiddenOn(['create', 'view'])
                     ->label('Description')
                     ->columnSpan(2)
-                    ->hiddenOn('view')
                     ->columnStart(1),
                 Fieldset::make('Security')
                     ->hiddenOn(['create', 'view'])

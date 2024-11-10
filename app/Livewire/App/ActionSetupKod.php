@@ -75,6 +75,7 @@ class ActionSetupKod extends Component implements HasForms
                             ->afterStateUpdated(function () {
                                 $this->toggleRecord();
                                 $this->forgetCache();
+                                $this->dispatch('badgeUpdated');
                             })
                             ->disabled(function () {
                                 if (empty($this->record->action)) {

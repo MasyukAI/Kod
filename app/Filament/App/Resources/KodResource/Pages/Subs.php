@@ -659,27 +659,4 @@ class Subs extends ManageRelatedRecords
                 ->render();
 
     }
-
-    //    public function extractUsername($value, $prefix, $suffix): string
-    //    {
-    //        $value = rtrim($value, '/');
-    //
-    //        if ($prefix) {
-    //            $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
-    //        }
-    //
-    //        if ($suffix) {
-    //            $parsedUrl = parse_url($value);
-    //            $host = $parsedUrl['host'] ?? '';
-    //
-    //            $hostParts = explode('.', $host);
-    //
-    //            if (count($hostParts) > 2) {
-    //
-    //                $value = $hostParts[0];
-    //            }
-    //        }
-    //
-    //        return $value;
-    //    }
 }
