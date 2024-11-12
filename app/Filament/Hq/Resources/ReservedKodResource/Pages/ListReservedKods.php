@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Filament\Hq\Resources\ReservedKodResource\Pages;
+
+use App\Filament\Hq\Resources\ReservedKodResource;
+use Filament\Actions;
+use Filament\Resources\Pages\ListRecords;
+
+class ListReservedKods extends ListRecords
+{
+    protected static string $resource = ReservedKodResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\CreateAction::make(),
+        ];
+    }
+}
