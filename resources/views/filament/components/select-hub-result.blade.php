@@ -3,7 +3,7 @@
         <div class="px-2 py-3">
             <div class="h-12 w-12">
                 @php
-                    $imagePath = 'storage/images/presets/' . $image . '.svg';
+                    $imagePath = 'storage/images/presets/' . strtolower($image) . '.svg';
                 @endphp
 
                 @if (file_exists(public_path($imagePath)))
