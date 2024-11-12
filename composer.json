@@ -64,11 +64,12 @@
         "spatie/eloquent-sortable": "^4.4",
         "spatie/image": "^3.5",
         "spatie/laravel-markdown": "^2.5",
-        "stechstudio/filament-impersonate": "^3.8",
+        "stechstudio/filament-impersonate": "^3.14",
         "stevebauman/location": "^7.3",
         "stevebauman/purify": "^6.2",
         "tapp/filament-auditing": "^3.0",
         "tightenco/parental": "^1.4",
+        "tomatophp/filament-users": "^2.0",
         "wearepixel/laravel-cart": "^1.0",
         "ysfkaya/filament-phone-input": "^2.3"
     },

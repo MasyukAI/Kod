@@ -45,11 +45,10 @@ class AppServiceProvider extends ServiceProvider
         });
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch) {
-
-            //                ->visible(fn (): bool => auth()->user()?->hasAnyRole([
-            //                    'admin',
-            //                    'super',
-            //                ]));
+            $panelSwitch->visible(fn (): bool => auth()->user()?->hasAnyRole([
+                'admin',
+                'super',
+            ]));
         });
 
         Field::macro('tooltip', function (string $tooltip) {
