@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('sub');
             $table->string('prefix')->nullable();
             $table->string('suffix')->nullable();
+            $table->boolean('is_hidden')->default(false);
             $table->timestamps();
             $table->softDeletes();
             $table->unsignedSmallInteger('sort')->nullable();
