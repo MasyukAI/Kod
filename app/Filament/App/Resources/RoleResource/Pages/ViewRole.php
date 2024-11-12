@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\Shield\RoleResource\Pages;
+namespace App\Filament\App\Resources\RoleResource\Pages;
 
-use App\Filament\Resources\Shield\RoleResource;
+use App\Filament\App\Resources\RoleResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ViewRecord;
 

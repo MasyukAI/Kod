@@ -46,9 +46,6 @@ class PresetResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('actionType.id')
-                    ->numeric()
-                    ->sortable(),
                 ImageColumn::make('logo')
                     ->defaultImageUrl(function ($record) {
                         $name = strtolower(str_replace(' ', '', $record->name));
@@ -56,15 +53,18 @@ class PresetResource extends Resource
 
                         return asset('storage/images/presets/'.$name.'.svg').'?v='.$timestamp;
                     }),
-                Tables\Columns\TextColumn::make('name')
+                Tables\Columns\TextColumn::make('sub')
                     ->sortable()
                     ->searchable(),
-                Tables\Columns\TextColumn::make('sub')
+                Tables\Columns\TextColumn::make('name')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('prefix')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('suffix')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('actionType.action')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
