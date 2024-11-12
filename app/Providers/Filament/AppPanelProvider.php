@@ -36,8 +36,10 @@ class AppPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         return $panel
+            ->default()
             ->id('app')
             ->domain(config('filament.app_domain'))
+            ->path('')
             ->registration()
             ->profile(EditProfile::class)
             ->brandLogoHeight('2.5rem')

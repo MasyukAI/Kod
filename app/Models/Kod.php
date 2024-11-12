@@ -48,7 +48,7 @@ class Kod extends Model implements Auditable
 
     public function qr(): HasOne
     {
-        return $this->hasOne(Qr::class);
+        return $this->hasOne(Qr::class)->where('is_hub', false);
     }
 
     public function referral()

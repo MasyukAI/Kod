@@ -30,6 +30,7 @@ class HqPanelProvider extends PanelProvider
         return $panel
             ->id('hq')
             ->domain(config('filament.hq_domain'))
+            ->path('')
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
             ->darkModeBrandLogo(asset('storage/images/logo.png'))

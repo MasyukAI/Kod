@@ -23,9 +23,9 @@ class AdminPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         return $panel
-            ->default()
             ->id('admin')
             ->domain(config('filament.admin_domain'))
+            ->path('')
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
             ->darkModeBrandLogo(asset('images/logo.png'))
