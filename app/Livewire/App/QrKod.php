@@ -83,13 +83,15 @@ class QrKod extends Component implements HasForms
                         Select::make('qr_template')
                             ->label('Template')
                             ->options(function () {
-                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                                    return KodModel::withoutGlobalScopes(['user'])
-                                        ->where('parent_id', config('filament.qr_color_id'))
-                                        ->where('is_active', true)
-                                        ->with('qr')
-                                        ->get();
-                                });
+                                //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
+                                $kod = KodModel::withoutGlobalScopes(['user'])
+                                    ->where('parent_id', config('filament.qr_color_id'))
+                                    ->where('is_active', true)
+                                    ->with('qr')
+                                    ->get();
+
+                                //                                dd($kod);
+                                //                                });
 
                                 return $kod->mapWithKeys(function ($item) {
                                     if ($item->qr) {
@@ -380,7 +382,6 @@ class QrKod extends Component implements HasForms
                             ))
                             ->afterStateUpdated(function (TemporaryUploadedFile $state) {
                                 $this->tempLogo = $state->temporaryUrl();
-                                \Illuminate\Support\Facades\Cache::put('qrl-'.$this->record->id, now()->timestamp, now()->addDays(7));
                             })
                             ->getUploadedFileNameForStorageUsing(
                                 fn (TemporaryUploadedFile $file): string => (string) $this->record->kod
@@ -554,8 +555,7 @@ class QrKod extends Component implements HasForms
             }
 
             if ($this->logoExists) {
-                $version = Cache::get('qrl-'.$this->record->id);
-                $imageUrl = $endpoint.$logo.'?v='.now()->timestamp;
+                $imageUrl = $endpoint.$logo;
             } else {
                 $imageUrl = null;
             }
@@ -563,8 +563,10 @@ class QrKod extends Component implements HasForms
 
         if ($imageUrl) {
             $gen->merge($imageUrl, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+        } elseif ($this->data['merge']) {
+            $gen->merge($this->data['merge'], $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
         } else {
-            $merge = $this->data['merge'] ? $this->data['merge'] : '/storage/app/public/images/qr-logo.png';
+            $merge = '/storage/app/public/images/qr-logo.png';
             $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
         }
 
