@@ -122,8 +122,8 @@
                 @click="$dispatch('clear')"
                 class="m-auto w-28 cursor-pointer lg:w-32 xl:w-36"
                 src="{{ asset('storage/images/logo.png') }}"
-                alt="Kod application logo"
-                aria-label="Go to Kod application homepage"
+                alt="KOD"
+                aria-label="KOD"
             />
         </div>
         {{ $slot }}

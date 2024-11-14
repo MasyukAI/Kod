@@ -6,12 +6,30 @@ use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 
-it('renders successfully', function () {
+it('renders the homepage successfully', function () {
     Livewire::test(Kod::class)
         ->assertStatus(200);
 
-    $this->get('/')
-        ->assertSeeLivewire(Kod::class);
+    $response = $this->get('/');
+
+    $response
+        ->assertSeeLivewire(Kod::class)
+        ->assertStatus(200)
+        ->assertSee('img')
+        ->assertSee('enter kod')
+        ->assertSee('About')
+        ->assertSee('How Kod Works')
+        ->assertSee('Privacy')
+        ->assertSee('Terms')
+        ->assertSee('Sign In');
+
+    // Additional assertions to ensure specific HTML structure (not possible to check image load state)
+    $html = $response->getContent();
+
+    // Optional: use regex or DOM parsing to confirm specific attributes if needed
+    expect($html)->toContain('contenteditable')
+        ->and($html)->toContain('placeholder="enter kod"')
+        ->and($html)->toContain('alt="KOD"');
 });
 
 //it('has code ig', function () {

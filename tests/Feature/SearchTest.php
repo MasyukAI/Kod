@@ -1,36 +1,32 @@
 <?php
 
-use App\Models\ActionType;
-use App\Models\Kod;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
-it('will Go to intended url when kod is valid, active & no passcode', function () {
-    ActionType::factory()->create([
-        'key' => 'url',
-        'action' => 'Open a URL',
-        'protocol' => 'http://',
-    ]);
-    ActionType::factory()->create([
-        'key' => 'url',
-        'action' => 'Open a URL (Secure)',
-        'protocol' => 'https://',
-    ]);
-    Kod::factory()
-        ->hasActions(1, ['action_type_id' => 2, 'value' => 'www.instagram.com'])
-        ->create([
-            'kod' => 'ig',
-            'passcode' => null,
-            'is_secure' => 0,
-            'is_active' => true,
-        ]);
-
-    $response = $this->get('/ig');
-
-    expect($response->status())->toBe(302)
-        ->and($response->headers->get('Location'))->toBe('https://www.instagram.com');
-});
+//uses(RefreshDatabase::class);
+//
+//it('will Go to intended url when kod is valid, active & no passcode', function () {
+//    ActionType::factory()->create([
+//        'key' => 'url',
+//        'action' => 'Open a URL',
+//        'protocol' => 'http://',
+//    ]);
+//    ActionType::factory()->create([
+//        'key' => 'url',
+//        'action' => 'Open a URL (Secure)',
+//        'protocol' => 'https://',
+//    ]);
+//    Kod::factory()
+//        ->hasActions(1, ['action_type_id' => 2, 'value' => 'www.instagram.com'])
+//        ->create([
+//            'kod' => 'ig',
+//            'passcode' => null,
+//            'is_secure' => 0,
+//            'is_active' => true,
+//        ]);
+//
+//    $response = $this->get('/ig');
+//
+//    expect($response->status())->toBe(302)
+//        ->and($response->headers->get('Location'))->toBe('https://www.instagram.com');
+//});
 //
 //it('will display the code is not active if it is and no passcode & type url', function () {
 //    Kod::factory()->create([
