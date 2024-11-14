@@ -24,12 +24,12 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use TomatoPHP\FilamentUsers\FilamentUsersPlugin;
 
-class HqPanelProvider extends PanelProvider
+class HQPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
         return $panel
-            ->id('hq')
+            ->id('HQ')
             ->domain(config('filament.hq_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
@@ -42,6 +42,9 @@ class HqPanelProvider extends PanelProvider
                 'primary' => '#33cc33',
             ])
             ->discoverResources(in: app_path('Filament/Hq/Resources'), for: 'App\\Filament\\Hq\\Resources')
+            ->resources([
+                //                KodResource::class,
+            ])
             ->discoverPages(in: app_path('Filament/Hq/Pages'), for: 'App\\Filament\\Hq\\Pages')
             ->pages([
                 Pages\Dashboard::class,

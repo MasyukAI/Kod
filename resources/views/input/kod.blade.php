@@ -25,6 +25,7 @@
             @paste="handlePasteKod($event)"
             placeholder="enter kod"
             role="textbox"
+            dusk="inputKod"
             contenteditable="true"
             wire:ignore
             aria-placeholder="enter kod"

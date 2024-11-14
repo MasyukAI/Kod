@@ -2,3 +2,40 @@
 @import '../panel.css';
 
 @config 'tailwind.config.js';
+
+.qr-left .fi-fo-component-ctn {
+    grid-template-columns: auto !important;
+    justify-items: center;
+}
+
+.qr-right .fi-fo-component-ctn {
+    grid-template-columns: auto !important;
+}
+
+@media (min-width: 640px) {
+    .qr-right .fi-fo-component-ctn {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .qr-right .fi-fo-component-ctn {
+        grid-template-columns: auto !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .qr-right .fi-fo-component-ctn {
+        grid-template-columns: auto !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    .qr-right .fi-fo-component-ctn {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .qr-right .gradient .fi-fo-component-ctn {
+        grid-template-columns: 1fr 1fr auto !important;
+    }
+}

@@ -2,9 +2,7 @@
 
 namespace App\Livewire\App;
 
-use App\Models\Kod as KodModel;
 use App\Models\Qr;
-use Cache;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
@@ -80,39 +78,39 @@ class QrKod extends Component implements HasForms
                             ->content(function () {
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
-                        Select::make('qr_template')
-                            ->label('Template')
-                            ->options(function () {
-                                //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                                $kod = KodModel::withoutGlobalScopes(['user'])
-                                    ->where('parent_id', config('filament.qr_color_id'))
-                                    ->where('is_active', true)
-                                    ->with('qr')
-                                    ->get();
-
-                                //                                dd($kod);
-                                //                                });
-
-                                return $kod->mapWithKeys(function ($item) {
-                                    if ($item->qr) {
-                                        return [$item->qr->id => $item->kod];
-                                    }
-                                });
-                            })
-                            ->default(78)
-                            ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state) {
-                                    $fillable = Cache::remember('qr_coloring_'.$state, 60 * 60, function () use ($state) {
-                                        $data = Qr::find($state);
-                                        $data['qr_template'] = $state;
-
-                                        return $data;
-                                    });
-
-                                    $this->form->fill($fillable->toArray());
-                                }
-                            })
-                            ->live(),
+                        //                        Select::make('qr_template')
+                        //                            ->label('Template')
+                        //                            ->options(function () {
+                        //                                //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
+                        //                                $kod = KodModel::withoutGlobalScopes(['user'])
+                        //                                    ->where('parent_id', config('filament.qr_color_id'))
+                        //                                    ->where('is_active', true)
+                        //                                    ->with('qr')
+                        //                                    ->get();
+                        //
+                        //                                //                                dd($kod);
+                        //                                //                                });
+                        //
+                        //                                return $kod->mapWithKeys(function ($item) {
+                        //                                    if ($item->qr) {
+                        //                                        return [$item->qr->id => $item->kod];
+                        //                                    }
+                        //                                });
+                        //                            })
+                        //                            ->default(78)
+                        //                            ->afterStateUpdated(function ($state, $old, Set $set) {
+                        //                                if ($state) {
+                        //                                    $fillable = Cache::remember('qr_coloring_'.$state, 60 * 60, function () use ($state) {
+                        //                                        $data = Qr::find($state);
+                        //                                        $data['qr_template'] = $state;
+                        //
+                        //                                        return $data;
+                        //                                    });
+                        //
+                        //                                    $this->form->fill($fillable->toArray());
+                        //                                }
+                        //                            })
+                        //                            ->live(),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()

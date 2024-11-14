@@ -4,7 +4,6 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use App\Livewire\App\HubQrKod;
 use App\Livewire\App\QrKod as QrKodComponent;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Components\Tabs;
@@ -48,7 +47,7 @@ class Qr extends ViewRecord
             <x-gmdi-chevron-left-r class="w-8 h-8" />@<x-gmdi-chevron-right-r class="w-8 h-8" />
             </span>')))
                             ->schema([
-                                Livewire::make(HubQrKod::class)->key('hub'),
+                                //                                Livewire::make(HubQrKod::class)->key('hub'),
                             ]),
                     ])
                     ->persistTab()
