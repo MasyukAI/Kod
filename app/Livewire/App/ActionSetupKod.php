@@ -31,7 +31,6 @@ class ActionSetupKod extends Component implements HasForms
         $this->is_active = $record->is_active;
     }
 
-    //
     #[On('refreshKod')]
     public function refresh(): void
     {

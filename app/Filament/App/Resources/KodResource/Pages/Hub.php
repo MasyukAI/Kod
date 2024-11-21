@@ -5,8 +5,9 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Services\ActionTypeParser;
-use Filament\Forms\Components\FileUpload;
+use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
@@ -16,9 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class Hub extends ManageRelatedRecords
@@ -58,13 +57,8 @@ class Hub extends ManageRelatedRecords
 
     public function delete()
     {
-        if ($this->record->country) {
-            $logo = 'logo/'.$this->record->country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
-        } else {
-            $logo = 'logo/'.Str::lower(Str::substr($this->record->kod, 0, 1)).'/'.$this->record->kod;
-        }
-
-        Storage::disk('spaces')->delete($logo);
+        $this->record->deleteMedia($this->record->getFirstMedia('hub-logos'));
+        $this->record->refresh();
     }
 
     public function getTitle(): string|Htmlable
@@ -127,6 +121,10 @@ class Hub extends ManageRelatedRecords
                         'class' => 'upload-logo',
                     ])
                     ->form($this->uploadLogo())
+                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        $action->label('Save');
+                    })
+                    ->after(fn () => Cache::put('hl-'.$this->getRecord()->id, now()->timestamp, now()->addDays(7)))
                     ->label('Upload Logo'),
                 AttachAction::make()
                     ->color('primary')
@@ -182,17 +180,13 @@ class Hub extends ManageRelatedRecords
     public function uploadLogo()
     {
         return [
-            FileUpload::make('logo')
+            SpatieMediaLibraryFileUpload::make('logo')
+                ->model($this->getRecord())
+                ->collection('hub-logos')
                 ->disk('spaces')
                 ->visibility('public')
-                ->directory(function () {
-                    $country = $this->getRecord()->country;
-
-                    if ($country) {
-                        return 'logo/'.$country.'/'.Str::lower(Str::substr($this->getRecord()->kod, 0, 1));
-                    }
-
-                    return 'logo/'.Str::lower(Str::substr($this->getRecord()->kod, 0, 1));
+                ->customProperties(function () {
+                    return ['country' => $this->getRecord()->country];
                 })
                 ->image()
                 ->imageEditor()
@@ -208,9 +202,6 @@ class Hub extends ManageRelatedRecords
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))
-                ->afterStateUpdated(function () {
-                    Cache::put('hl-'.$this->getRecord()->id, now()->timestamp, now()->addDays(7));
-                })
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),

@@ -39,3 +39,13 @@
         grid-template-columns: 1fr 1fr auto !important;
     }
 }
+
+.qr-logo .fi-icon-btn-icon {
+    @apply fill-gray-300 hover:fill-white;
+}
+
+.qr-logo .choices__placeholder.choices__item,
+.qr-logo .choices__input.choices__input--cloned,
+.qr-logo .fi-fo-field-wrp-helper-text {
+    @apply text-gray-300 placeholder-gray-300;
+}

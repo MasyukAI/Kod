@@ -3,24 +3,9 @@
 
     $theme = $record->theme === null;
 
-    $endpoint = config('filesystems.disks.spaces.url') . '/';
-
-    if ($record->country) {
-        $logo = 'logo/' . $record->country . '/' . Str::lower(Str::substr($record->kod, 0, 1)) . '/' . $record->kod;
-    } else {
-        $logo = 'logo/' . Str::lower(Str::substr($record->kod, 0, 1)) . '/' . $record->kod;
-    }
-
-    try {
-        $fileExists = Storage::disk('spaces')->exists($logo);
-    } catch (\Exception $e) {
-        $fileExists = false;
-    }
-
     $img = $theme ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
 
-    $version = Cache::get('hl-' . $record->id);
-    $imageUrl = $fileExists ? $endpoint . $logo . '?v=' . now()->timestamp : asset($img);
+    $imageUrl = $record->hasMedia('hub-logos') ? $record->getFirstMediaUrl('hub-logos') . '?v=' . now()->timestamp : asset($img);
 @endphp
 
 <div
@@ -31,14 +16,14 @@
     <div class="flex flex-col items-center space-y-2">
         <div class="mb-3 flex gap-x-3">
             <x-filament::button wire:loading.attr="disabled" wire:click="mountTableAction('upload-logo')">
-                @if ($fileExists)
+                @if ($record->hasMedia('hub-logos'))
                     {{ __('Replace Logo') }}
                 @else
                     {{ __('Upload Logo') }}
                 @endif
             </x-filament::button>
 
-            @if ($fileExists)
+            @if ($record->hasMedia('hub-logos'))
                 <x-filament::button wire:click="delete" wire:confirm="Are you sure you want to delete this logo?">
                     {{ __('Delete') }}
                 </x-filament::button>

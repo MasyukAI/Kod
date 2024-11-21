@@ -10,17 +10,19 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'Saiffil',
-            'email' => 'saiffil@maxx.my',
-            'password' => bcrypt('123'),
-        ]);
-        //            ->assignRole('super');
-        //
-        User::factory()->create([
             'name' => 'System',
             'email' => 'system@masyuk.com',
             'password' => bcrypt('123'),
-        ]);
+        ])->assignRole('system');
+
+        User::factory()->create([
+            'name' => 'Saiffil',
+            'email' => 'saiffil@maxx.my',
+            'password' => bcrypt('123'),
+        ])->assignRole('super');
+        //            ->assignRole('super');
+        //
+
         //            ->assignRole('system');
         //
         //        User::factory()->create([

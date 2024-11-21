@@ -15,11 +15,17 @@ class KodSeeder extends Seeder
         Kod::factory()
             ->create([
                 'user_id' => 1,
-                'kod' => 'QR',
-                'name' => 'QR',
-                'passcode' => null,
-                'is_active' => false,
-                'is_secure' => 0,
+                'kod' => 'qr',
+                'name' => 'qr',
+            ]);
+
+        Kod::factory()
+            ->create([
+                'user_id' => 1,
+                'parent_id' => 1,
+                'sub' => 'qr/matrix',
+                'kod' => 'matrix',
+                'name' => 'The Matrix',
             ]);
 
         //        Kod::factory()

@@ -17,11 +17,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            //            ShieldSeeder::class,
+            ShieldSeeder::class,
             UserSeeder::class,
             ActionTypeSeeder::class,
             PresetSeeder::class,
             KodSeeder::class,
+            QrSeeder::class,
             WorldSeeder::class,
         ]);
     }

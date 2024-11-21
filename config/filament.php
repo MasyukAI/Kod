@@ -87,8 +87,6 @@ return [
 
     'domain' => env('DOMAIN'),
 
-    'admin_domain' => env('ADMIN_DOMAIN'),
-
     'app_domain' => env('APP_DOMAIN'),
 
     'hq_domain' => env('HQ_DOMAIN'),

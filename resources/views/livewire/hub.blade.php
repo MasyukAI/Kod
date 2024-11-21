@@ -40,6 +40,8 @@
     >
         @Hub
         by
-        <a target="_blank" href="https://kod.to" class="hover:text-green-400">Kod.to</a>
+        <a target="_blank" href="{{ config('app.url') }}" class="hover:text-green-400">
+            {{ config('filament.domain') }}
+        </a>
     </div>
 </div>

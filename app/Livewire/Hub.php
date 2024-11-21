@@ -24,7 +24,7 @@ class Hub extends Component
 
     public string $imageUrl;
 
-    #[Validate('max:71|regex:/^[a-zA-Z0-9~._\/-]+$/')]
+    #[Validate('max:36|regex:/^[a-zA-Z0-9~._\/-]+$/')]
     public string $inputKod;
 
     #[Locked]
@@ -89,10 +89,17 @@ class Hub extends Component
 
         $endpoint = config('filesystems.disks.spaces.url').'/';
 
+        $logo = 'hub-logos';
+
         if ($this->country) {
-            $logo = 'logo/'.$this->country.'/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
+            $logo .= '/'.$this->country;
+        }
+
+        if (Str::startsWith($this->theKod, 'kod') || Str::endsWith($this->theKod, 'kod')) {
+            $position = Str::startsWith($this->theKod, 'kod') ? 3 : 0;
+            $logo .= '/kod/'.Str::lower(Str::substr($this->theKod, $position, 1)).'/'.$this->theKod;
         } else {
-            $logo = 'logo/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
+            $logo .= '/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
         }
 
         try {
@@ -120,7 +127,7 @@ class Hub extends Component
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
-        Cache::flush();
+
         $this->hubs = Cache::get($cacheKey);
 
         if (is_null($this->hubs)) {

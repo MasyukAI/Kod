@@ -11,10 +11,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Contracts\Auditable;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Kod extends Model implements Auditable
+class Kod extends Model implements Auditable, HasMedia
 {
     use HasFactory;
+    use InteractsWithMedia;
     use \OwenIt\Auditing\Auditable;
     use SoftDeletes;
 

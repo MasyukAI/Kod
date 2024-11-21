@@ -5,16 +5,17 @@ namespace App\Filament\Hq\Pages;
 use App\Livewire\App\QrKod;
 use App\Models\Kod as KodModel;
 use App\Models\Qr;
+use App\Models\User;
+use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Fieldset;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Split;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -22,39 +23,38 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Colors\Color;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Str;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\Attributes\On;
 use SimpleSoftwareIO\QrCode\Generator;
 
-class QrDesign extends Page
+class QrTheme extends Page
 {
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string $view = 'filament.hq.pages.qr-design';
+    protected static string $view = 'filament.hq.pages.qr-theme';
 
-    protected static ?string $navigationLabel = 'QR Design';
+    protected static ?string $navigationLabel = 'QR Theme';
 
-    protected static ?string $title = 'QR Design';
+    protected static ?string $title = 'QR Theme';
 
     public ?array $data = [];
 
     public $tempLogo = null;
 
-    public $logoExists = false;
-
     public function mount(): void
     {
-        $data = Qr::firstOrNew([
-            'kod_id' => 1,
-            'is_hub' => false,
-        ]);
+        $this->form->fill();
+    }
 
-        $this->form->fill($data->toArray());
+    #[On('closed-form-component-action-modal')]
+    public function updateTempLogo(): void
+    {
+        $this->tempLogo = null;
     }
 
     public function form(Form $form): Form
@@ -65,26 +65,25 @@ class QrDesign extends Page
             ->schema([
                 Split::make([
                     Section::make([
-                        Select::make('name')
+                        Select::make('kod_id')
+                            ->label('Name')
                             ->options(function () {
-                                //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
                                 $kod = KodModel::withoutGlobalScopes(['user'])
                                     ->where('parent_id', 1)
-                                    ->with('qr')
                                     ->get();
-                                //                                });
-
-                                //                                dd($kod);
 
                                 return $kod->mapWithKeys(function ($item) {
-                                    if ($item->qr) {
-                                        return [$item->qr->id => $item->name];
-                                    }
+                                    return [$item->id => $item->name];
                                 });
                             })
                             ->afterStateUpdated(function ($state) {
-                                $data = Qr::find($state);
-                                $this->form->fill($data->toArray());
+                                $data = ['kod_id' => $state];
+
+                                if ($qr = Qr::where('kod_id', $state)->first()) {
+                                    $data = $qr->toArray();
+                                }
+
+                                $this->form->fill($data);
                             })
                             ->live()
                             ->createOptionForm([
@@ -96,52 +95,13 @@ class QrDesign extends Page
                             ->content(function () {
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
                             }),
-                        //                        Select::make('qr_template')
-                        //                            ->label('Template')
-                        //                            ->options(function () {
-                        //                                //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                        //                                $kod = KodModel::withoutGlobalScopes(['user'])
-                        //                                    ->where('parent_id', config('filament.qr_color_id'))
-                        //                                    ->where('is_active', true)
-                        //                                    ->with('qr')
-                        //                                    ->get();
-                        //
-                        //                                //                                dd($kod);
-                        //                                //                                });
-                        //
-                        //                                return $kod->mapWithKeys(function ($item) {
-                        //                                    if ($item->qr) {
-                        //                                        return [$item->qr->id => $item->kod];
-                        //                                    }
-                        //                                });
-                        //                            })
-                        //                            ->default(78)
-                        //                            ->afterStateUpdated(function ($state, $old, Set $set) {
-                        //                                if ($state) {
-                        //                                    $fillable = Cache::remember('qr_coloring_'.$state, 60 * 60, function () use ($state) {
-                        //                                        $data = Qr::find($state);
-                        //                                        $data['qr_template'] = $state;
-                        //
-                        //                                        return $data;
-                        //                                    });
-                        //
-                        //                                    $this->form->fill($fillable->toArray());
-                        //                                }
-                        //                            })
-                        //                            ->live(),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to save these settings?')
                                 ->color('primary')
+                                ->disabled(fn (Get $get) => ! $get('kod_id'))
                                 ->action(fn () => $this->save()),
-                            Action::make('delete')
-                                ->label('Delete Logo')
-                                ->visible(fn () => $this->logoExists)
-                                ->requiresConfirmation()
-                                ->modalDescription('Are you sure you want to save these settings?')
-                                ->color('primary')
-                                ->action(fn () => $this->delete()),
                             Action::make('clear')
                                 ->color(Color::Red)
                                 ->requiresConfirmation()
@@ -341,46 +301,87 @@ class QrDesign extends Page
                                         $set('eye_color_outer_2', $old);
                                     }
                                 }),
+
                         ])
+
                             ->columns([
                                 'default' => 1,
                                 '2' => 3,
                             ])->columnSpanFull()
                             ->visible(fn (Get $get) => $get('is_eye_color')),
-
-                        Hidden::make('merge'),
-                        FileUpload::make('logo')
-                            ->disk('spaces')
-                            ->visibility('public')
-                            ->directory(function () {
-                                $country = $this->record->country;
-
-                                if ($country) {
-                                    return 'qr-logo/'.$country.'/'.Str::lower(Str::substr($this->record->kod, 0, 1));
-                                }
-
-                                return 'qr-logo/'.Str::lower(Str::substr($this->record->kod, 0, 1));
+                        Select::make('merge')
+                            ->extraAttributes(['class' => 'qr-logo'])
+                            ->label('Logo')
+                            ->columnStart(1)
+                            ->allowHtml()
+                            ->live()
+                            ->preload()
+                            ->searchable()
+                            ->options(function () {
+                                return User::find(1)->getMedia('system-qr-logos')
+                                    ->mapWithKeys(function ($item) {
+                                        return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
+                                    })->toArray();
                             })
-                            ->acceptedFileTypes(['image/png'])
-                            ->imageEditor()
-                            ->maxSize(50)
-                            ->imageEditorAspectRatios([
-                                null,
-                                '3:1',
+                            ->afterStateUpdated(fn () => $this->tempLogo = null)
+                            ->getSearchResultsUsing(function (string $search) {
+                                return User::find(1)
+                                    ->getMedia('system-qr-logos')
+                                    ->filter(function ($item) use ($search) {
+                                        return str_contains($item->name, $search);
+                                    })
+                                    ->mapWithKeys(function ($item) {
+                                        return [
+                                            $item->file_name => view('filament.hq.pages.qr-theme-logo', [
+                                                'filename' => $item->file_name,
+                                                'name' => $item->name,
+                                            ])->render(),
+                                        ];
+                                    })->toArray();
+                            })
+                            ->createOptionForm([
+                                SpatieMediaLibraryFileUpload::make('logo')
+                                    ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
+                                    ->required()
+                                    ->model(User::find(1))
+                                    ->collection('system-qr-logos')
+                                    ->columnStart(1)
+                                    ->preserveFilenames()
+                                    ->disk('public')
+                                    ->visibility('public')
+                                    ->acceptedFileTypes(['image/png'])
+                                    ->imageEditor()
+                                    ->maxSize(50)
+                                    ->imageEditorAspectRatios([
+                                        null,
+                                        '3:1',
+                                    ])
+                                    ->afterStateUpdated(function ($state) {
+                                        $this->tempLogo = $state->getRealPath();
+                                    })
+                                    ->saveRelationshipsUsing(static function (SpatieMediaLibraryFileUpload $component) {
+                                        $component->saveUploadedFiles();
+                                    })
+                                    ->helperText(new HtmlString(
+                                        'Upload a logo image with these specifications:<br>
+                                                    - <strong>Maximum Size:</strong> 50KB<br>
+                                                    - <strong>Image Type:</strong> PNG<br>
+                                                    - <strong>Dimensions:</strong> Maximum height 200px, maximum width 200px<br>
+                                                    - Use the editor to <strong>edit/crop</strong> before submitting.'
+                                    ))
+                                    ->label('Upload Logo'),
                             ])
-                            ->helperText(new HtmlString(
-                                'Upload a logo image with these specifications:<br>
-                                    - <strong>Maximum Size:</strong> 50KB<br>
-                                    - <strong>Image Type:</strong> PNG<br>
-                                    - <strong>Dimensions:</strong> Maximum height 90px, maximum width 90px<br>
-                                    - Use the editor to <strong>edit/crop</strong> before submitting.'
-                            ))
-                            ->afterStateUpdated(function (TemporaryUploadedFile $state) {
-                                $this->tempLogo = $state->temporaryUrl();
+                            ->createOptionAction(function (Action $action) {
+                                $action->modalSubmitAction(function (StaticAction $action, $livewire) {
+                                    $action->label('Save');
+                                });
                             })
-                            ->getUploadedFileNameForStorageUsing(
-                                fn (TemporaryUploadedFile $file): string => (string) $this->record->kod
-                            ),
+                            ->createOptionModalHeading('')
+                            ->createOptionUsing(function (array $data) {
+                                $this->tempLogo = null;
+
+                                return User::find(1)->getLastMedia('system-qr-logos')->file_name;
+                            }),
                         Select::make('merge_percentage')
                             ->placeholder(null)
                             ->label('Logo Size')
@@ -394,6 +395,7 @@ class QrDesign extends Page
                                 '0.4' => 'Extra Large',
                             ])
                             ->live(),
+
                     ])->extraAttributes(['class' => 'qr-right']),
 
                 ])->from('lg')->columnSpanFull(),
@@ -481,8 +483,15 @@ class QrDesign extends Page
 
         $gen->errorCorrection('H');
 
-        $merge = $this->data['merge'] ?: '/storage/app/public/images/qr-logo.png';
-        $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+        if ($this->tempLogo && file_exists($this->tempLogo)) {
+            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+        } elseif ($this->data['merge']) {
+            $merge = '/storage/app/public/images/system-qr-logos/'.$this->data['merge'];
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+        } else {
+            $merge = '/storage/app/public/images/qr-logo.png';
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+        }
 
         return $gen->generate('qr-design');
     }
@@ -500,5 +509,42 @@ class QrDesign extends Page
             'g' => $g,
             'b' => $b,
         ];
+    }
+
+    public function save()
+    {
+        $data = $this->form->getState();
+
+        Qr::updateOrCreate(['kod_id' => $data['kod_id'], 'is_theme' => true, 'is_hub' => false], $data);
+
+        Notification::make()
+            ->title('Saved successfully')
+            ->icon('heroicon-o-document-text')
+            ->body('Changes to QR settings have been saved.')
+            ->iconColor('success')
+            ->color('success')
+            ->send();
+    }
+
+    public function clear(): void
+    {
+        $data = $this->form->getState();
+        $data = Qr::where('kod_id', $data['kod_id'])
+            ->where('is_theme', true)
+            ->first();
+
+        if ($data) {
+            $this->form->fill($data->toArray());
+        } else {
+            $this->form->fill();
+        }
+    }
+
+    protected function isValidHexColor($hex)
+    {
+        // Regular expression to match 6-character hex color format
+        $hexColorRegex = '/^#([0-9A-Fa-f]{6})$/';
+
+        return preg_match($hexColorRegex, $hex) === 1;
     }
 }
