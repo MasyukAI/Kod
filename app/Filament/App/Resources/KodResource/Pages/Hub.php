@@ -17,6 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -53,12 +54,6 @@ class Hub extends ManageRelatedRecords
     public function updatedTheme($value)
     {
         $this->record->update(['theme' => $value ? null : 'light']);
-    }
-
-    public function delete()
-    {
-        $this->record->deleteMedia($this->record->getFirstMedia('hub-logos'));
-        $this->record->refresh();
     }
 
     public function getTitle(): string|Htmlable
@@ -224,5 +219,27 @@ class Hub extends ManageRelatedRecords
                 ->with('image', $image)
                 ->render();
 
+    }
+
+    public function delete(): void
+    {
+        $this->authorize('delete', $this->record);
+
+        try {
+            $media = $this->record->getFirstMedia('hub-logos');
+            if ($media) {
+                $this->record->deleteMedia($media);
+            }
+
+            // Refresh the record after media deletion (optional)
+            $this->record->refresh();
+
+            // Optionally delete the record itself if needed
+            // $this->record->delete();
+
+        } catch (\Exception $e) {
+            Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
+            // Optionally rethrow or handle further
+        }
     }
 }
