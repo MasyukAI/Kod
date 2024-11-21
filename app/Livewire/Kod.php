@@ -112,6 +112,7 @@ class Kod extends Component
                 ->select(
                     [
                         'kods.id',
+                        'kods.user_id',
                         'kods.is_secure',
                         'kods.passcode',
                         'kods.password',
@@ -166,6 +167,10 @@ class Kod extends Component
 
     protected function log(array $data = []): void
     {
+        if (Auth::id() === $this->kod->user_id) {
+            return;
+        }
+
         $kodLogSession = $this->logSession();
 
         $logId = $this->logId;
@@ -334,7 +339,7 @@ class Kod extends Component
 
         if ($shouldUseDeepLayout) {
             return view('livewire.kod')
-                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl]);
+                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl, 'action' => $this->kod->action]);
         }
 
         return view('livewire.kod');

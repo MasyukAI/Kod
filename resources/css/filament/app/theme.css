@@ -300,6 +300,20 @@ table:has(.hub) thead .fi-ta-header-cell {
     background-color: #68D391;
 }
 
+.qr-logo-tabs .fi-fo-tabs-tab {
+    @apply bg-black;
+}
+
+.qr-logo-tabs .choices__placeholder.choices__item,
+.qr-logo-tabs .choices__input.choices__input--cloned,
+.qr-logo-tabs .fi-fo-field-wrp-helper-text {
+    @apply text-gray-300 placeholder-gray-300 !important;
+}
+
+.qr-logo-tabs .fi-tabs {
+    @apply items-center text-center justify-center;
+}
+
 
 
 

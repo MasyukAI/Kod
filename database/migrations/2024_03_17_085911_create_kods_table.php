@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignIdFor(Preset::class)->nullable()->constrained();
             $table->string('kod', 33);
             $table->string('sub', 67)->nullable();
-            $table->string('name')->nullable();
+            $table->string('name', 255);
             $table->text('desc')->nullable();
             $table->boolean('is_active')->default(false);
             $table->string('is_secure')->default(0);

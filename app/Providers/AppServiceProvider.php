@@ -37,6 +37,8 @@ class AppServiceProvider extends ServiceProvider
 
         Relation::morphMap([
             'kod' => 'App\Models\Kod',
+            'user' => 'App\Models\User',
+            'qr' => 'App\Models\Qr',
         ]);
 
         TextInput::configureUsing(function (TextInput $input) {

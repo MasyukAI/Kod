@@ -2,7 +2,6 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Admin\Pages\Auth\Login;
 use App\Models\SocialiteUser;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
@@ -36,7 +35,7 @@ class HQPanelProvider extends PanelProvider
             ->darkMode(true, true)
             ->darkModeBrandLogo(asset('storage/images/logo.png'))
             ->favicon(asset('storage/images/favicon.ico'))
-            ->login(Login::class)
+            ->login()
             ->colors([
                 'gray' => '#081c15',
                 'primary' => '#33cc33',
@@ -92,6 +91,9 @@ class HQPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
+            ->maxContentWidth('full')
+            ->databaseTransactions()
+            ->topNavigation()
             ->viteTheme('resources/css/filament/hq/theme.css')
             ->spa();
     }

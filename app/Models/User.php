@@ -17,15 +17,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Color\Rgb;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser, HasAvatar
+class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
 
     use HasPanelShield;
     use HasRoles;
+    use InteractsWithMedia;
     use Notifiable;
     use SoftDeletes;
 
@@ -62,6 +66,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
         if ($panel->getId() === 'app') {
             return $this->hasAnyRole([
+                'system',
                 'admin',
                 'koder',
             ]);
@@ -147,6 +152,13 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         $backgroundColor = Rgb::fromString('rgb('.FilamentColor::getColors()['gray'][950].')')->toHex();
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background='.str($backgroundColor)->after('#');
+    }
+
+    public function getLastMedia(string $collectionName = 'default', $filters = []): ?Media
+    {
+        $media = $this->getMedia($collectionName, $filters);
+
+        return $media->last();
     }
 
     protected function casts(): array

@@ -23,7 +23,7 @@
                     continue!
                 </p>
                 <p class="mb-8 text-lg text-gray-300">
-                    If you don't see a prompt, your device might not support this action.
+                    If you don't see a prompt, your device might not support this action ({{ $action }}).
                 </p>
                 <p class="mt-6 text-lg text-gray-300">
                     You can return to
