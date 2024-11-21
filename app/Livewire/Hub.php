@@ -149,6 +149,7 @@ class Hub extends Component
                 ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select([
                     'kods.id as kodId',
+                    'kods.user_id',
                     'kods.theme',
                     'subs.preset_id',
                     'hubs.sort',
@@ -175,7 +176,11 @@ class Hub extends Component
                     ->first();
                 if ($kod) {
                     $this->hubs = new Collection;
-                    $this->hubs->push(['kodId' => $kod->id, 'theme' => $kod->theme]);
+                    $this->hubs->push([
+                        'kodId' => $kod->id,
+                        'theme' => $kod->theme,
+                        'user_id' => $kod->user_id,
+                    ]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
                     Cache::put($cacheKey, 'NULL', now()->addDays(7));
@@ -205,6 +210,10 @@ class Hub extends Component
 
     protected function log(array $data = []): void
     {
+        if (Auth::id() === $this->hubs[0]['user_id']) {
+            return;
+        }
+
         $kodLogSession = $this->logSession();
 
         // Prepare base data

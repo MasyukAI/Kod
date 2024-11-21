@@ -25,6 +25,7 @@ use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;
@@ -678,10 +679,26 @@ class QrKod extends Component implements HasForms
             ->send();
     }
 
-    public function delete()
+    public function delete(): void
     {
-        $this->record->qr->deleteMedia($this->record->qr->getFirstMedia('qr-logos'));
-        $this->record->refresh();
+        $this->authorize('delete', $this->record);
+
+        try {
+            $media = $this->record->qr->getFirstMedia('qr-logos');
+            if ($media) {
+                $this->record->qr->deleteMedia($media);
+            }
+
+            // Refresh the record after media deletion (optional)
+            $this->record->refresh();
+
+            // Optionally delete the record itself if needed
+            // $this->record->delete();
+
+        } catch (\Exception $e) {
+            Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
+            // Optionally rethrow or handle further
+        }
     }
 
     public function clear(): void
