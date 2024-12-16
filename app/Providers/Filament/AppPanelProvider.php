@@ -1,20 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers\Filament;
 
 use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\Login;
 use App\Http\Middleware\JsFilamentData;
 use App\Models\SocialiteUser;
-use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
+use Filament\Enums\ThemeMode;
 use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
+use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -26,12 +29,16 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 use Livewire\Livewire;
+use Wallo\FilamentCompanies\Pages\User\PersonalAccessTokens;
+use Wallo\FilamentCompanies\Pages\User\Profile;
 
-class AppPanelProvider extends PanelProvider
+final class AppPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
@@ -42,10 +49,13 @@ class AppPanelProvider extends PanelProvider
             ->path('')
             ->registration()
             ->profile(EditProfile::class)
+//            ->tenant(Company::class)
             ->brandLogoHeight('2.5rem')
-            ->darkMode(true, true)
-            ->darkModeBrandLogo(asset('storage/images/logo.png'))
-            ->favicon(asset('storage/images/favicon.ico'))
+            ->darkMode(true)
+            ->defaultThemeMode(ThemeMode::Dark)
+            ->brandLogo(Storage::url('images/ui/logo.png?v=1.2'))
+            ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
+            ->favicon(Storage::url('images/ui/favicon.ico'))
             ->login(Login::class)
             ->colors([
                 'gray' => '#081c15',
@@ -56,13 +66,37 @@ class AppPanelProvider extends PanelProvider
                     ->label(config('filament.domain'))
                     ->url(fn (): string => config('app.url'))
                     ->icon('heroicon-o-cog-6-tooth'),
-                'profile' => MenuItem::make()->label('Profile'),
+                //                'profile' => MenuItem::make()->label('Profile'),
                 'logout' => MenuItem::make()->label('Log out'),
+                'profile' => MenuItem::make()
+                    ->label('Profile')
+                    ->icon('heroicon-o-user-circle')
+                    ->url(static fn () => url(Profile::getUrl())),
+                MenuItem::make()
+                    ->visible(fn () => Auth::user()->personalCompany())
+                    ->label('Company P')
+                    ->icon('heroicon-o-building-office')
+                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
+                MenuItem::make()
+                    ->visible(fn () => ! Auth::user()->personalCompany())
+                    ->label('Company No')
+                    ->icon('heroicon-o-building-office')
+                    ->url(static fn () => 'https://teams.kod.test'),
             ])
+//            ->navigationItems([
+//                NavigationItem::make('Personal Access Tokens')
+//                    ->label(static fn (): string => __('filament-companies::default.navigation.links.tokens'))
+//                    ->icon('heroicon-o-key')
+//                    ->url(static fn () => url(PersonalAccessTokens::getUrl())),
+//            ])
             ->discoverResources(in: app_path('Filament/App/Resources'), for: 'App\\Filament\\App\\Resources')
             ->discoverPages(in: app_path('Filament/App/Pages'), for: 'App\\Filament\\App\\Pages')
+            ->resources([
+
+            ])
             ->pages([
-                //                Pages\Dashboard::class,
+                Profile::class,
+                PersonalAccessTokens::class,
             ])
             ->discoverWidgets(in: app_path('Filament/App/Widgets'), for: 'App\\Filament\\App\\Widgets')
             ->widgets([
@@ -107,7 +141,7 @@ class AppPanelProvider extends PanelProvider
                 //                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
                 //                    // (optional) Change the associated model class.
                 //                    ->userModelClass(\App\Models\User::class),
-                FilamentShieldPlugin::make(),
+                //                FilamentShieldPlugin::make(),
                 FilamentDeveloperLoginsPlugin::make()
                     ->switchable(false)
                     ->enabled(app()->environment('local'))

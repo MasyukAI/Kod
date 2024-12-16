@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources\ProductResource\Pages;
 
 use App\Filament\Hq\Resources\ProductResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
-class ListProducts extends ListRecords
+final class ListProducts extends ListRecords
 {
     protected static string $resource = ProductResource::class;
 

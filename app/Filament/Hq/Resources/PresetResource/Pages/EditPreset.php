@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources\PresetResource\Pages;
 
 use App\Filament\Hq\Resources\PresetResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
-class EditPreset extends EditRecord
+final class EditPreset extends EditRecord
 {
     protected static string $resource = PresetResource::class;
 
@@ -15,5 +17,10 @@ class EditPreset extends EditRecord
         return [
             Actions\DeleteAction::make(),
         ];
+    }
+
+    protected function afterSave(): void
+    {
+        // Runs after the form fields are saved to the database.
     }
 }

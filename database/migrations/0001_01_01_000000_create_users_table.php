@@ -1,8 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Wallo\FilamentCompanies\FilamentCompanies;
 
 return new class extends Migration
 {
@@ -18,9 +21,12 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('country', 63)->nullable();
             $table->string('country_code', 2)->nullable();
-            $table->string('password')->nullable();
+            $table->string('password')->nullable(
+                FilamentCompanies::hasSocialiteFeatures()
+            );
             $table->rememberToken();
-            $table->foreignId('current_team_id')->nullable();
+            $table->foreignId('current_company_id')->nullable();
+            $table->foreignId('current_connected_account_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
             $table->timestamps();
             $table->softDeletes();

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Charts;
 
 use App\Filament\App\Resources\KodResource\Widgets\BaseMatrixTheme;
@@ -10,17 +12,17 @@ use Flowframe\Trend\TrendValue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
-class HubDailyAccessed extends BaseMatrixTheme
+final class HubDailyAccessed extends BaseMatrixTheme
 {
+    public Model $record;
+
+    public ?string $filter;
+
     protected static ?string $chartId = 'user-kod-accesses-chart';
 
     protected static ?string $heading = 'Hub Daily Accessed';
 
     protected static ?string $pollingInterval = null;
-
-    public Model $record;
-
-    public ?string $filter;
 
     public function defineChartData(): array
     {

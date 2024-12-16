@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Widgets;
 
 use App\Models\KodLog;
@@ -8,15 +10,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
-class KodDailyAccessedMethod extends BaseMatrixTheme
+final class KodDailyAccessedMethod extends BaseMatrixTheme
 {
+    public Model $record;
+
     protected static ?string $chartId = 'kod-daily-accessed-method';
 
     protected static ?string $heading = '<> Accessed Method';
 
     protected static ?string $pollingInterval = null;
-
-    public Model $record;
 
     protected int|string|array $columnSpan = 1;
 

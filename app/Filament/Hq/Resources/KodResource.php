@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\KodResource\Pages;
@@ -10,7 +12,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 
-class KodResource extends Resource
+final class KodResource extends Resource
 {
     protected static ?string $model = Kod::class;
 
@@ -70,7 +72,7 @@ class KodResource extends Resource
     {
         return $table
             ->modifyQueryUsing(function ($query) {
-                $query->withoutGlobalScopes(['user']);
+                $query->withoutGlobalScopes(['owner']);
             })
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources;
 
 use App\Filament\App\Resources\KodResource\Pages\Actions;
@@ -19,6 +21,7 @@ use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Actions\StaticAction;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
@@ -54,8 +57,12 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 
-class KodResource extends Resource
+final class KodResource extends Resource
 {
+    //    public ?bool $kodAvailability = null;
+    //
+    //    public bool $checkAvailability = false;
+
     protected static ?string $model = Kod::class;
 
     protected static ?string $navigationLabel = 'Kods';
@@ -63,6 +70,8 @@ class KodResource extends Resource
     protected static ?string $navigationIcon = 'untitledui-code-snippet';
 
     protected static ?int $navigationSort = 0;
+
+    //    protected static ?string $tenantOwnershipRelationshipName = 'user';
 
     //protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
@@ -168,13 +177,13 @@ class KodResource extends Resource
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
                                 ToggleSizeable::make('is_active')
-                                    ->tooltip(fn ($record) => $record->action_active == 0 ? 'Activate an action to enable <>' : '')
+                                    ->tooltip(fn ($record) => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
                                     ->afterStateUpdated(function ($record): void {
                                         self::forgetCache($record);
                                     })
-                                    ->disabled(fn ($record) => $record->action_active == 0),
+                                    ->disabled(fn ($record) => ! $record?->action_active),
                             ]),
                     ]),
             ])
@@ -185,8 +194,8 @@ class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->disabled(fn (): bool => ! auth()->user()->canCreateKod())
-                    ->hidden(fn (): bool => ! auth()->user()->canCreateKod())
+//                    ->disabled(fn (): bool => ! auth()->user()->canCreateKod())
+//                    ->hidden(fn (): bool => ! auth()->user()->canCreateKod())
                     ->mountUsing(function ($livewire) {
                         $livewire->kodAvailability = null;
                     })
@@ -202,9 +211,13 @@ class KodResource extends Resource
                         'class' => 'kods-create',
                     ])
                     ->createAnother(false)
-                    ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
-                        'record' => $record->id,
-                    ]))
+                    ->successRedirectUrl(function ($record): string {
+                        return match ($record->owner_type) {
+                            'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
+                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id]),
+                            default => route('filament.dashboard'), // Optional fallback route
+                        };
+                    })
                     ->successNotification(
                         Notification::make()
                             ->success()
@@ -213,7 +226,11 @@ class KodResource extends Resource
                             ->body('A new Kod has been created sucessfully.'),
                     )
                     ->mutateFormDataUsing(function (array $data): array {
-                        $data['user_id'] = auth()->id();
+                        if (Filament::getCurrentPanel()->getId() === 'app') {
+                            $data['user_id'] = auth()->id();
+                        } elseif (Filament::getCurrentPanel()->getId() === 'company') {
+                            $data['company_id'] = auth()->user()->currentCompany->id;
+                        }
 
                         $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
@@ -290,42 +307,51 @@ class KodResource extends Resource
                         ->icon('bi-arrow-return-left')
                         ->color('primary')
                         ->label('Actions')
-                        ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('subs')
                         ->color('primary')
                         ->icon('untitledui-code-snippet-02')
                         ->label('Subs')
-                        ->url(fn ($record) => route('filament.app.resources.kods.subs', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.subs',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('hub')
                         ->color('primary')
                         ->icon('heroicon-c-at-symbol')
                         ->label('Hub')
-                        ->url(fn ($record) => route('filament.app.resources.kods.hub', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.hub',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('edit')
                         ->icon('far-edit')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
                         ->color('primary')
                         ->label('QR')
-                        ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('share')
                         ->color('primary')
                         ->icon('phosphor-share-network-bold')
-                        ->url(fn ($record) => route('filament.app.resources.kods.share', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.insights', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.analytics', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
+                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
                 ])
                     ->dropdownPlacement('bottom-end')
                     ->label('')
@@ -333,7 +359,7 @@ class KodResource extends Resource
                     ->size(ActionSize::ExtraLarge)
                     ->color('kod'),
             ])
-            ->paginated(fn () => auth()->id() == 1 ? [6, 14, 30] : false);
+            ->paginated(fn () => auth()->id() === 1 ? [6, 14, 30] : false);
         //            ->paginated([6, 14, 30])
         //            ->defaultPaginationPageOption(6)
         //            ->extremePaginationLinks();
@@ -388,8 +414,9 @@ class KodResource extends Resource
                     ->inputMode('text')
                     ->autocapitalize(false)
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
+                        ->hidden(fn ($livewire): bool => ! $livewire->checkAvailability)
                         ->label('Check Availability')
-                        ->color(fn ($livewire): string => $livewire->checkAvailability ? 'primary' : 'grey')
+//                        ->color(fn ($livewire) => dd($livewire))
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $livewire, $state): void {
                             if (strlen($state) < 5 || strlen($state) > 30) {
@@ -400,7 +427,7 @@ class KodResource extends Resource
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
                             $country = $get('country') ? auth()->user()->country_code : null;
 
-                            $exists = Kod::withoutGlobalScopes(['user'])
+                            $exists = Kod::withoutGlobalScopes(['owner'])
                                 ->where('kod', $kod)
                                 ->whereNull('parent_id')
                                 ->where('country', $country)
@@ -435,13 +462,13 @@ class KodResource extends Resource
                         $country = $get('country') ? auth()->user()?->country_code : null;
                         $affix = $get('affix');
 
-                        if ($affix == 'prefix') {
+                        if ($affix === 'prefix') {
                             return $country ? $country.' / kod' : 'kod';
                         } else {
                             return $country ? $country.' / ' : '';
                         }
                     }, isInline: true)
-                    ->suffix(fn (Get $get) => $get('affix') == 'suffix' ? 'kod' : '', isInline: true)
+                    ->suffix(fn (Get $get) => $get('affix') === 'suffix' ? 'kod' : '', isInline: true)
                     ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
                         ? 'mdi-code-tags-check'
                         : ($livewire->kodAvailability === false ? 'gmdi-code-off' : null),
@@ -529,6 +556,7 @@ class KodResource extends Resource
                     ->columnSpan(2)
                     ->columnStart(1),
                 Fieldset::make('Security')
+                    ->extraAttributes(['class' => 'kod-security'])
                     ->hiddenOn(['create', 'view'])
                     ->columnSpan(1)
                     ->schema([
@@ -613,4 +641,24 @@ class KodResource extends Resource
             ActionsRelationManager::class,
         ];
     }
+
+    //    public function checkAvailability(): bool
+    //    {
+    //        return self::$checkAvailability;
+    //    }
+    //
+    //    public function setCheckAvailability($value): void
+    //    {
+    //        self::$checkAvailability = $value;
+    //    }
+    //
+    //    public function kodAvailability(): ?bool
+    //    {
+    //        return self::$kodAvailability;
+    //    }
+    //
+    //    public function setKodAvailability($value): void
+    //    {
+    //        self::$kodAvailability = $value;
+    //    }
 }

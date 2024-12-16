@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\ActionType\ComposeEmail;
@@ -13,6 +15,7 @@ use App\Rules\CreateSub;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
 use Filament\Actions\StaticAction;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
@@ -49,14 +52,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
-class Subs extends ManageRelatedRecords
+final class Subs extends ManageRelatedRecords
 {
-    protected static string $resource = KodResource::class;
-
-    protected static string $relationship = 'subs';
-
-    protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
-
     public array $data = [];
 
     public bool $checkAvailability = false;
@@ -71,6 +68,14 @@ class Subs extends ManageRelatedRecords
 
     public ?string $preset_value = null;
 
+    protected static ?array $selectedPresetIdsCache = null;
+
+    protected static string $resource = KodResource::class;
+
+    protected static string $relationship = 'subs';
+
+    protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
+
     protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -81,6 +86,20 @@ class Subs extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Subs';
+    }
+
+    public static function getCleanOptionString($preset, $primary): string
+    {
+        $image = Str::of($preset->name)->replace(' ', '')->lower();
+        $sub = $primary.'/'.$preset->sub;
+
+        return
+            view('filament.components.select-preset-result')
+                ->with('name', $preset->name)
+                ->with('sub', $sub)
+                ->with('image', $image)
+                ->render();
+
     }
 
     public function getTitle(): string|Htmlable
@@ -202,7 +221,7 @@ class Subs extends ManageRelatedRecords
                                     ->afterStateUpdated(function ($record): void {
                                         $this->forgetCache($record->kod);
                                     })
-                                    ->disabled(fn ($record) => $record->action_active == 0),
+                                    ->disabled(fn ($record) => ! $record?->action_active),
                             ]),
                     ]),
             ])
@@ -222,11 +241,11 @@ class Subs extends ManageRelatedRecords
                 TernaryFilter::make('kods.is_active')->label('Active'),
                 TernaryFilter::make('kods.is_secure')->label('Security')
                     ->query(function (Builder $query, array $data) {
-                        if (! ($data['value'] == null)) {
-                            $query->when($data['value'] == 1, function ($q) {
+                        if (! ($data['value'] === null)) {
+                            $query->when($data['value'] === 1, function ($q) {
                                 $q->where('is_secure', '!=', '0');  // True if is_secure is any non-zero string
                             })
-                                ->when($data['value'] == 0, function ($q) {
+                                ->when($data['value'] === 0, function ($q) {
                                     $q->where('is_secure', '0');  // True if is_secure is '0'
                                 });
                         }
@@ -358,11 +377,16 @@ class Subs extends ManageRelatedRecords
                             'kod' => $preset->sub,
                             'name' => $preset->name,
                             'parent_id' => $this->getRecord()->id,
-                            'user_id' => auth()->id(),
                             'sub' => "{$this->getRecord()->kod}/{$preset->sub}",
                             'is_active' => true,
                             'country' => $this->getRecord()->country,
                         ]);
+
+                        if (Filament::getCurrentPanel()->getId() === 'app') {
+                            $kodData['user_id'] = auth()->id();
+                        } elseif (Filament::getCurrentPanel()->getId() === 'company') {
+                            $kodData['company_id'] = auth()->user()->currentCompany->id;
+                        }
 
                         unset($kodData['value']);
 
@@ -400,12 +424,20 @@ class Subs extends ManageRelatedRecords
                         'class' => 'subs-create',
                     ])
                     ->createAnother(false)
-                    ->successRedirectUrl(fn ($record): string => route('filament.app.resources.kods.actions', [
-                        'record' => $record->id,
-                    ]))
+                    ->successRedirectUrl(function ($record): string {
+                        return match ($record->owner_type) {
+                            'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
+                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id]),
+                            default => route('filament.dashboard'), // Optional fallback route
+                        };
+                    })
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->getRecord()->id;
-                        $data['user_id'] = auth()->id();
+                        if (Filament::getCurrentPanel()->getId() === 'app') {
+                            $data['user_id'] = auth()->id();
+                        } elseif (Filament::getCurrentPanel()->getId() === 'company') {
+                            $data['company_id'] = auth()->user()->currentCompany->id;
+                        }
                         $data['sub'] = $this->getRecord()->kod.'/'.$data['kod'];
                         $data['country'] = $this->getRecord()->country;
 
@@ -455,6 +487,7 @@ class Subs extends ManageRelatedRecords
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
                     ->columnSpanFull()
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
+                        ->hidden(fn (): bool => ! $this->checkAvailability)
                         ->label('Check Availability')
                         ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')
                         ->icon('tabler-checkup-list')
@@ -580,58 +613,53 @@ class Subs extends ManageRelatedRecords
                 ->searchable()
                 ->columnSpan(1)
                 ->getSearchResultsUsing(function (string $search) {
-                    // Step 1: Get the current selected preset IDs
-                    $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
-                        ->whereNotNull('preset_id')
-                        ->pluck('preset_id')
-                        ->toArray();
-                    // Create a unique cache key that includes selectedPresetIds and the search term
-                    $cacheKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
+                    $selectedPresetIds = $this->getSelectedPresetIds();
 
-                    // Attempt to retrieve the results from the cache
-                    return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
-                        // Step 2: Get the filtered presets based on the search term
-                        $presets = Preset::whereNotIn('id', $selectedPresetIds)
-                            ->where('name', 'like', "{$search}%")
-                            ->get();
+                    // Create a unique cache key for search results:
+                    // The combination of record ID, selected IDs, and the search term.
+                    $searchKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->getRecord()->id.$search);
 
-                        // Step 3: Map presets to dropdown options
-                        return $presets->mapWithKeys(function ($preset) {
-                            return [
-                                $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
-                            ];
-                        })->toArray();
-                    });
-                })
-                ->options(function () {
-                    // Step 1: Get the current selected preset IDs
-                    $selectedPresetIds = Kod::where('parent_id', $this->getRecord()->id)
-                        ->whereNotNull('preset_id')
-                        ->pluck('preset_id')
-                        ->toArray();
-                    // Create a unique cache key that includes selectedPresetIds
-                    $cacheKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
-
-                    // Attempt to retrieve the results from the cache
-                    return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
-                        // Step 2: Get the remaining presets
-                        $presets = Preset::whereNotIn('id', $selectedPresetIds)
+                    return Cache::remember($searchKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
+                        return Preset::whereNotIn('id', $selectedPresetIds)
+                            ->where('name', 'like', '%'.$search.'%')
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
                                     $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
                                 ];
-                            });
-
-                        return $presets->toArray();
+                            })->toArray();
                     });
+                })
+                ->options(function () {
+                    $selectedPresetIds = $this->getSelectedPresetIds();
+
+                    // Another stable key for the options without any search term
+                    $optionsKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
+
+                    return Cache::remember($optionsKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
+                        return Preset::whereNotIn('id', $selectedPresetIds)
+                            ->get()
+                            ->mapWithKeys(function ($preset) {
+                                return [
+                                    $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
+                                ];
+                            })
+                            ->toArray();
+                    });
+                })
+                ->after(function ($state): void {
+                    // After successful saving or updating (assuming this changes selectedPresetIds),
+                    // we need to bust the relevant caches.
+
+                    // Bust the main selectedPresetIds cache
+                    Cache::forget('selected_preset_ids_'.$this->getRecord()->id);
+                    self::$selectedPresetIdsCache = null;
                 })
                 ->afterStateUpdated(function ($state, Set $set) {
                     $this->preset = Preset::find($state);
                     $set('prefix', $this->preset?->prefix);
                     $set('suffix', $this->preset?->suffix);
                     $set('protocol', $this->preset?->type->protocol);
-                    $set('secure_url', '');
                     $set('action_type', $this->preset?->type->action);
                 })
                 ->getOptionLabelUsing(function ($value): string {
@@ -646,17 +674,37 @@ class Subs extends ManageRelatedRecords
         ];
     }
 
-    public static function getCleanOptionString($preset, $primary): string
+    /**
+     * Retrieve the selected preset IDs, caching them for the duration of the request
+     * and persistently if they haven't changed.
+     */
+    protected function getSelectedPresetIds(): array
     {
-        $image = Str::of($preset->name)->replace(' ', '')->lower();
-        $sub = $primary.'/'.$preset->sub;
+        if (self::$selectedPresetIdsCache !== null) {
+            return self::$selectedPresetIdsCache;
+        }
 
-        return
-            view('filament.components.select-preset-result')
-                ->with('name', $preset->name)
-                ->with('sub', $sub)
-                ->with('image', $image)
-                ->render();
+        // Construct a stable key using the record ID
+        $cacheKey = 'selected_preset_ids_'.$this->getRecord()->id;
 
+        // Attempt to retrieve the selectedPresetIds from the persistent cache.
+        $selectedPresetIds = Cache::remember($cacheKey, now()->addMinutes(10), function () {
+            return Kod::where('parent_id', $this->getRecord()->id)
+                ->whereNotNull('preset_id')
+                ->pluck('preset_id')
+                ->toArray();
+        });
+
+        // Store in a static property so that within this request cycle we don't re-hit the cache.
+        self::$selectedPresetIdsCache = $selectedPresetIds;
+
+        return $selectedPresetIds;
+    }
+
+    protected function canCreate(): bool
+    {
+        return true;
+
+        return $this->record->subs->count() < 2;
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
@@ -7,7 +9,7 @@ use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Get;
 
-class DisplayMessage implements ActionTypeInterface
+final class DisplayMessage implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
@@ -23,7 +25,8 @@ class DisplayMessage implements ActionTypeInterface
         return [
             RichEditor::make('message')
                 ->tooltip('Characters includes underlying HTML tags')
-                ->hint(fn ($state, $component) => $component->getMaxLength() - strlen($state).' characters remaining')
+                ->hint(fn ($state, $component) => ($state !== null ? $component->getMaxLength() - strlen($state) : $component->getMaxLength()).' characters remaining'
+                )
                 ->maxLength(3000)
                 ->label('Message')
                 ->columnSpanFull()

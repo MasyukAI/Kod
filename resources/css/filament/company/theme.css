@@ -1,0 +1,6 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+@import '../panel.css';
+@import url('https://rsms.me/inter/inter.css');
+@import '../app/app.css';
+
+@config 'tailwind.config.js';

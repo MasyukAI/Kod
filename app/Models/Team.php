@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Parental\HasParent;
 
-class Team extends User
+final class Team extends User
 {
     use HasParent;
 }

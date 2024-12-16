@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
+use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +17,7 @@ use OwenIt\Auditing\Contracts\Auditable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Kod extends Model implements Auditable, HasMedia
+final class Kod extends Model implements Auditable, HasMedia
 {
     use HasFactory;
     use InteractsWithMedia;
@@ -26,27 +29,20 @@ class Kod extends Model implements Auditable, HasMedia
         'password',
     ];
 
-    //    protected $casts = [
-    //        'is_valid' => 'boolean',
-    //        'is_hub' => 'boolean',
-    //        'searched_at' => 'datetime',
-    //        'accessed_at' => 'datetime',
-    //    ];
-
-    protected static function booted(): void
-    {
-        parent::booted();
-
-        static::addGlobalScope('user', function ($query) {
-            if (auth()->check()) {
-                $query->where('user_id', auth()->id());
-            }
-        });
-    }
+    protected $casts = [
+        'is_active' => 'boolean',
+        //        'is_premium' => 'boolean',
+        'is_test' => 'boolean',
+    ];
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
     }
 
     public function qr(): HasOne
@@ -128,6 +124,52 @@ class Kod extends Model implements Auditable, HasMedia
     public function actions(): HasMany
     {
         return $this->hasMany(Action::class);
+    }
+
+    protected static function booted(): void
+    {
+        parent::booted();
+
+        //        self::addGlobalScope('user', function ($query) {
+        //            if (auth()->check()) {
+        //                $query->where('user_id', auth()->id());
+        //            }
+        //        });
+
+        self::addGlobalScope('owner', function ($query) {
+            if (auth()->check()) {
+                $user = auth()->user();
+                $panelId = Filament::getCurrentPanel()->getId();
+
+                // Determine query condition based on the current panel
+                if ($panelId === 'app') {
+                    $query->where('user_id', $user->id);
+                } elseif ($panelId === 'company') {
+                    $query->where('company_id', $user->currentCompany->id);
+                }
+            }
+        });
+    }
+
+    protected function ownerType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->user ? 'user' : ($this->company ? 'company' : null)
+        );
+    }
+
+    //    protected $casts = [
+    //        'is_valid' => 'boolean',
+    //        'is_hub' => 'boolean',
+    //        'searched_at' => 'datetime',
+    //        'accessed_at' => 'datetime',
+    //    ];
+
+    protected function owner(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->user ?? $this->company
+        );
     }
 
     protected function url(): Attribute

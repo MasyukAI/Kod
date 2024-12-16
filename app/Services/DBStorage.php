@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Models\CartStorage;
 use Wearepixel\Cart\CartCollection;
 
-class DBStorage
+final class DBStorage
 {
     public function get($key)
     {

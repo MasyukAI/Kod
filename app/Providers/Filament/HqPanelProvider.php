@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers\Filament;
 
 use App\Models\SocialiteUser;
@@ -20,22 +22,23 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use TomatoPHP\FilamentUsers\FilamentUsersPlugin;
 
-class HQPanelProvider extends PanelProvider
+final class HqPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
         return $panel
-            ->id('HQ')
+            ->id('hq')
             ->domain(config('filament.hq_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
             ->darkMode(true, true)
-            ->darkModeBrandLogo(asset('storage/images/logo.png'))
-            ->favicon(asset('storage/images/favicon.ico'))
+            ->darkModeBrandLogo(Storage::url('images/ui/logo.png'))
+            ->favicon(Storage::url('images/ui/favicon.ico'))
             ->login()
+            ->breadcrumbs(false)
             ->colors([
                 'gray' => '#081c15',
                 'primary' => '#33cc33',
@@ -48,13 +51,13 @@ class HQPanelProvider extends PanelProvider
             ->pages([
                 Pages\Dashboard::class,
             ])
+//            ->tenant(Company::class)
             ->discoverWidgets(in: app_path('Filament/Hq/Widgets'), for: 'App\\Filament\\Hq\\Widgets')
             ->widgets([
                 Widgets\AccountWidget::class,
                 Widgets\FilamentInfoWidget::class,
             ])
             ->plugins([
-                FilamentUsersPlugin::make(),
                 FilamentSocialitePlugin::make()
                     // (required) Add providers corresponding with providers in `config/services.php`.
                     ->providers([
@@ -75,7 +78,23 @@ class HQPanelProvider extends PanelProvider
                     // (optional) Enable/disable registration of new (socialite-) users.
                     ->registration()
                     ->socialiteUserModelClass(SocialiteUser::class),
-                FilamentShieldPlugin::make(),
+                FilamentShieldPlugin::make()
+                    ->centralApp()
+                    ->gridColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                        'lg' => 3,
+                    ])
+                    ->sectionColumnSpan(1)
+                    ->checkboxListColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                        'lg' => 4,
+                    ])
+                    ->resourceCheckboxListColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                    ]),
             ])
             ->middleware([
                 EncryptCookies::class,

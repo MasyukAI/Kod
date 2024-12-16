@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Pages\Auth;
 
 use App\Models\Country;
@@ -10,7 +12,7 @@ use Filament\Forms\Set;
 use Filament\Pages\Auth\EditProfile as BaseEditProfile;
 use Stevebauman\Location\Facades\Location;
 
-class EditProfile extends BaseEditProfile
+final class EditProfile extends BaseEditProfile
 {
     public function form(Form $form): Form
     {

@@ -172,7 +172,7 @@ input[type="password"] {
 [contentEditable=true].empty:before {
     content: attr(placeholder);
     display: block;
-    @apply text-[#9ca3af] !important;
+    @apply text-neutral-500 dark:text-gray-300 !important;
     left: 50%;
     pointer-events: none;
     position: absolute;
@@ -192,7 +192,6 @@ input[type="password"] {
 
 .sticky-bar {
     align-items: center;
-    background-color: rgba(0, 0, 0, 0.8);
     bottom: 0;
     display: flex;
     justify-content: center;

@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire;
 
 use Livewire\Component;
 
-class ComingSoon extends Component
+final class ComingSoon extends Component
 {
     public function render()
     {

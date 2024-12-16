@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\Kod;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -14,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('kod_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Kod::class)->nullable()->constrained('kods');
+            $table->foreignIdFor(Kod::class)->nullable()->constrained();
             $table->foreignId('session_id')->constrained('kod_log_sessions');
             $table->string('input', 70);
             $table->boolean('is_valid');

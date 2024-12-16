@@ -1,12 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Cart;
 
 use App\Contracts\CartItemInterface;
+use Exception;
 use Livewire\Component;
 use Wearepixel\Cart\Facades\CartFacade as Cart;
 
-class CartService extends Component
+final class CartService extends Component
 {
     public static function removeItem($id): void
     {
@@ -67,7 +70,7 @@ class CartService extends Component
                 return new SubscriptionItem($item->id, $item->name, $item->price, $item->attributes->duration);
                 // Add cases for other item types.
             default:
-                throw new \Exception('Unknown item type.');
+                throw new Exception('Unknown item type.');
         }
     }
 }

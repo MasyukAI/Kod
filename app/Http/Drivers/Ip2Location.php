@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Drivers;
 
 use Illuminate\Support\Fluent;
@@ -8,7 +10,7 @@ use Stevebauman\Location\Drivers\Driver;
 use Stevebauman\Location\Position;
 use Stevebauman\Location\Request;
 
-class Ip2Location extends Driver
+final class Ip2Location extends Driver
 {
     protected function process(Request $request): Fluent
     {

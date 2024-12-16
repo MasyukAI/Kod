@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Cart;
 
+use Cart;
 use Livewire\Component;
 
-class AddToCart extends Component
+final class AddToCart extends Component
 {
     public $name;
 
@@ -18,7 +21,7 @@ class AddToCart extends Component
 
     public function addToCart()
     {
-        \Cart::session(auth()->id())
+        Cart::session(auth()->id())
             ->add([
                 'id' => $this->name,
                 'name' => $this->name,
@@ -33,7 +36,7 @@ class AddToCart extends Component
 
     public function isItemInCart()
     {
-        return \Cart::session(auth()->id())
+        return Cart::session(auth()->id())
             ->get($this->name);
     }
 

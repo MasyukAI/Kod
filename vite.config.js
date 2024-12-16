@@ -11,6 +11,8 @@ export default defineConfig({
                 'resources/js/deep.js',
                 'resources/css/filament/app/theme.css',
                 'resources/css/filament/hq/theme.css',
+                'resources/css/filament/company/theme.css',
+                'resources/css/filament/directory/theme.css',
             ],
             refresh: [...refreshPaths, 'app/Livewire/**', 'app/Filament/**'],
         }),

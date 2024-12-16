@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
-class UrlParser
+final class UrlParser
 {
     public static function urlToHost($value): string
     {

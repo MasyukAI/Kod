@@ -17,7 +17,7 @@ return [
      * Persistence
      * ---------------------------------------------------------------
      */
-    'storage' => \App\Services\DBStorage::class,
+    'storage' => App\Services\DBStorage::class,
 
     /*
      * ---------------------------------------------------------------

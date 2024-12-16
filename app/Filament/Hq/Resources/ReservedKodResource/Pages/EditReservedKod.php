@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources\ReservedKodResource\Pages;
 
 use App\Filament\Hq\Resources\ReservedKodResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
-class EditReservedKod extends EditRecord
+final class EditReservedKod extends EditRecord
 {
     protected static string $resource = ReservedKodResource::class;
 

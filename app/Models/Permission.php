@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Permission\Models\Permission as SpatiePermission;
+
+final class Permission extends SpatiePermission
+{
+    public function team(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
+}

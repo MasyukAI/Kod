@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data>
     <head>
         <meta charset="utf-8" />
         <meta name="application-name" content="< Kod >" />
@@ -9,31 +9,13 @@
             content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ asset('storage/images/favicon.ico') }}" type="image/x-icon" />
+        <link rel="icon" href="{{ Storage::url('images/ui/favicon.ico') }}" type="image/x-icon" />
         <title>< Kod ></title>
-        {{-- <script --}}
-        {{-- defer --}}
-        {{-- src="{{ config('tracking.imam_src') }}" --}}
-        {{-- data-website-id="{{ config('tracking.imam_website_id') }}" --}}
-        {{-- ></script> --}}
-        {{-- <script> --}}
-        {{-- var _mtm = (window._mtm = window._mtm || []); --}}
-        {{-- _mtm.push({ 'mtm.startTime': new Date().getTime(), event: 'mtm.Start' }); --}}
-        {{-- (function () { --}}
-        {{-- var d = document, --}}
-        {{-- g = d.createElement('script'), --}}
-        {{-- s = d.getElementsByTagName('script')[0]; --}}
-        {{-- g.async = true; --}}
-        {{-- g.src = '{{ config('tracking.atom_src') }}'; --}}
-        {{-- s.parentNode.insertBefore(g, s); --}}
-        {{-- })(); --}}
-        {{-- </script> --}}
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>
     <body
-        class="grid h-dvh items-center justify-center overflow-hidden bg-black text-white subpixel-antialiased"
-        x-data
+        class="grid h-dvh items-center justify-center overflow-hidden bg-white text-black subpixel-antialiased dark:bg-black dark:text-white"
     >
         <div class="fixed right-0 top-0 m-4 md:mr-6 lg:mr-8">
             @auth
@@ -109,7 +91,7 @@
                     class="group relative mb-2 me-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
                 >
                     <span
-                        class="relative rounded-md bg-black px-2 py-1 text-white transition-all duration-75 ease-in hover:text-black group-hover:bg-opacity-0 lg:px-3 lg:py-1.5 dark:bg-black"
+                        class="relative rounded-md bg-white px-2 py-1 text-black transition-all duration-75 ease-in group-hover:bg-opacity-0 lg:px-3 lg:py-1.5 dark:bg-black dark:text-white dark:hover:text-black"
                     >
                         Sign In
                     </span>
@@ -121,41 +103,43 @@
             <img
                 @click="$dispatch('clear')"
                 class="m-auto w-28 cursor-pointer lg:w-32 xl:w-36"
-                src="{{ asset('storage/images/logo.png') }}"
+                :src="$store.theme.dark ? '{{ Storage::url('images/ui/logo-dark.png') }}' : '{{ Storage::url('images/ui/logo.png') }}'"
                 alt="KOD"
                 aria-label="KOD"
             />
         </div>
         {{ $slot }}
-        <div class="sticky-bar w-full p-4 text-[10px] text-gray-300 lg:text-xs xl:text-sm">
+        <div class="sticky-bar w-full p-4 text-[10px] text-neutral-700 lg:text-xs xl:text-sm dark:text-gray-300">
             <div class="flex w-full flex-wrap justify-between">
                 <!-- Left side -->
                 <div class="left-side">
-                    <a href="#" class="mx-2 hover:text-white">How Kod Works</a>
-                    <a href="#" class="mx-2 hover:text-white">Directory</a>
+                    <a
+                        href="https://{{ config('filament.directory_domain') }}"
+                        class="mx-2 hover:text-black dark:hover:text-white"
+                    >
+                        Directory
+                    </a>
+                    <a href="{{ route('howkodworks') }}" class="mx-2 hover:text-black dark:hover:text-white">
+                        How Kod Works
+                    </a>
                 </div>
 
-                <!-- Right side -->
                 <div class="right-side">
-                    <a href="#" class="mx-2 hover:text-white">About</a>
-                    <a href="/policies/privacy" class="mx-2 hover:text-white">Privacy</a>
-                    <a href="/policies/terms" class="mx-2 hover:text-white">Terms</a>
+                    <a href="{{ route('about') }}" class="hover:text-b lackdark:hover:text-white mx-2">About</a>
+                    <a href="{{ route('privacy') }}" class="mx-2 hover:text-black dark:hover:text-white">Privacy</a>
+                    <a href="{{ route('terms') }}" class="mx-2 hover:text-black dark:hover:text-white">Terms</a>
+                    <button
+                        type="button"
+                        class="mx-2 hover:text-neutral-700 dark:hover:text-gray-300"
+                        @click="$store.theme.toggle()"
+                        aria-label="Toggle Dark Mode"
+                    >
+                        <x-heroicon-o-sun class="h-5 w-5" x-show="$store.theme.dark" />
+                        <x-heroicon-o-moon class="h-5 w-5" x-show="!$store.theme.dark" />
+                    </button>
                 </div>
             </div>
         </div>
-
-        <!-- JavaScript for Button Transformation -->
-        {{-- <script> --}}
-        {{-- document.getElementById('signInButton').addEventListener('click', function () { --}}
-        {{-- // Simulate successful sign-in --}}
-        {{-- const userInitials = 'SF'; // Replace with dynamic initials from the signed-in user --}}
-
-        {{-- // Change button to circular shape with initials --}}
-        {{-- this.innerHTML = userInitials; --}}
-        {{-- this.classList.remove('px-5', 'py-2.5', 'text-sm'); // Remove padding and small text size --}}
-        {{-- this.classList.add('h-10', 'w-10', 'rounded-full', 'text-lg', 'flex', 'items-center', 'justify-center'); --}}
-        {{-- }); --}}
-        {{-- </script> --}}
 
         @livewireScriptConfig
     </body>

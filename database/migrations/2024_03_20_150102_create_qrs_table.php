@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\Kod;
 use App\Models\Qr;
 use Illuminate\Database\Migrations\Migration;
@@ -15,7 +17,7 @@ return new class extends Migration
     {
         Schema::create('qrs', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Kod::class)->nullable()->constrained('kods');
+            $table->foreignIdFor(Kod::class)->nullable()->constrained();
             $table->boolean('is_hub')->default(false);
             $table->boolean('is_theme')->default(false);
             $table->unsignedSmallInteger('size')->nullable();
@@ -40,7 +42,7 @@ return new class extends Migration
             $table->decimal('merge_percentage')->nullable();
             $table->string('encoding')->nullable();
             $table->string('error_correction')->nullable();
-            $table->foreignIdFor(Qr::class)->nullable()->constrained('qrs');
+            $table->foreignIdFor(Qr::class)->nullable()->constrained();
             $table->timestamps();
             $table->softDeletes();
         });

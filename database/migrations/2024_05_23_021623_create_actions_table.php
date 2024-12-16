@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\ActionType;
 use App\Models\Kod;
 use Illuminate\Database\Migrations\Migration;
@@ -15,8 +17,8 @@ return new class extends Migration
     {
         Schema::create('actions', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(ActionType::class)->nullable()->constrained('action_types');
-            $table->foreignIdFor(Kod::class)->constrained('kods');
+            $table->foreignIdFor(ActionType::class)->nullable()->constrained();
+            $table->foreignIdFor(Kod::class)->constrained();
             $table->string('name')->nullable();
             $table->text('value')->nullable();
             $table->boolean('is_active')->default(false);

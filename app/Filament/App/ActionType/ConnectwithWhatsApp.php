@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
@@ -12,7 +14,7 @@ use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
-class ConnectwithWhatsApp implements ActionTypeInterface
+final class ConnectwithWhatsApp implements ActionTypeInterface
 {
     use ActionTypeTrait;
 

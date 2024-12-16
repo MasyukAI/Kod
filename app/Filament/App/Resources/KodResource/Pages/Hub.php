@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Services\ActionTypeParser;
+use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
@@ -21,17 +24,17 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
-class Hub extends ManageRelatedRecords
+final class Hub extends ManageRelatedRecords
 {
+    public array $data = [];
+
+    public bool $theme;
+
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
 
     protected static ?string $navigationIcon = 'phosphor-at-bold';
-
-    public array $data = [];
-
-    public bool $theme;
 
     protected $hubIds;
 
@@ -43,6 +46,24 @@ class Hub extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Hub';
+    }
+
+    public static function getCleanOptionString($sub): string
+    {
+        if ($sub->preset_id) {
+            $image = $sub->preset->name;
+        } else {
+            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
+            $image = $classWithNamespace::logo($sub);
+        }
+
+        return
+            view('filament.components.select-hub-result')
+                ->with('name', $sub->name)
+                ->with('sub', $sub->fullKod)
+                ->with('image', $image)
+                ->render();
+
     }
 
     public function mount(int|string $record): void
@@ -189,6 +210,8 @@ class Hub extends ManageRelatedRecords
                 ->maxSize(200)
                 ->imageEditorAspectRatios([
                     null,
+                    '1:1',
+                    '2:1',
                     '3:1',
                 ])
                 ->helperText(new HtmlString(
@@ -201,24 +224,6 @@ class Hub extends ManageRelatedRecords
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),
         ];
-    }
-
-    public static function getCleanOptionString($sub): string
-    {
-        if ($sub->preset_id) {
-            $image = $sub->preset->name;
-        } else {
-            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
-            $image = $classWithNamespace::logo($sub);
-        }
-
-        return
-            view('filament.components.select-hub-result')
-                ->with('name', $sub->name)
-                ->with('sub', $sub->fullKod)
-                ->with('image', $image)
-                ->render();
-
     }
 
     public function delete(): void
@@ -237,7 +242,7 @@ class Hub extends ManageRelatedRecords
             // Optionally delete the record itself if needed
             // $this->record->delete();
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
             // Optionally rethrow or handle further
         }

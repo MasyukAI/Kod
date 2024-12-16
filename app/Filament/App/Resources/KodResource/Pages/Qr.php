@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
@@ -13,7 +15,7 @@ use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 
-class Qr extends ViewRecord
+final class Qr extends ViewRecord
 {
     use BackToMain;
 
@@ -53,7 +55,10 @@ class Qr extends ViewRecord
                     ])
                     ->persistTab()
                     ->id('qr-tabs')
+                    ->visible(fn () => $this->record->parent_id === null)
                     ->contained(false),
+                Livewire::make(QrKodComponent::class)->key('qr')
+                    ->visible(fn () => $this->record->parent_id),
             ])->columns(1);
     }
 

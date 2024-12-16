@@ -1,23 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Pages;
 
 use App\Models\Kod;
 use App\Models\ReservedKod;
+use Cart;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
 use Livewire\Attributes\Validate;
 
-class Search extends Page implements HasForms
+final class Search extends Page implements HasForms
 {
     use InteractsWithForms;
-
-    protected static ?string $navigationIcon = 'lucide-search-code';
-
-    protected static string $view = 'filament.app.pages.search';
-
-    protected static ?int $navigationSort = 30;
 
     #[Validate('required|min:5|max:33|regex:/^[a-zA-Z0-9~._-]+$/', as: 'search Kod')]
     public string $searchKod = '';
@@ -32,6 +29,12 @@ class Search extends Page implements HasForms
 
     public ?bool $isKodCountryInCart = false;
 
+    protected static ?string $navigationIcon = 'lucide-search-code';
+
+    protected static string $view = 'filament.app.pages.search';
+
+    protected static ?int $navigationSort = 30;
+
     protected ?string $heading = '';
 
     public function search(): void
@@ -41,14 +44,14 @@ class Search extends Page implements HasForms
         try {
             $this->validate();
 
-            $this->global = Kod::withoutGlobalScopes(['user'])
+            $this->global = Kod::withoutGlobalScopes(['owner'])
                 ->where('kod', $this->searchKod)
                 ->whereNull('parent_id')
                 ->whereNull('country')
                 ->exists() || ReservedKod::where('kod', $this->searchKod)->whereNull('country')->exists();
 
             if (auth()->user()->country_code) {
-                $this->country = Kod::withoutGlobalScopes(['user'])
+                $this->country = Kod::withoutGlobalScopes(['owner'])
                     ->where('kod', $this->searchKod)
                     ->whereNull('parent_id')
                     ->where('country', auth()->user()->country_code)
@@ -64,14 +67,9 @@ class Search extends Page implements HasForms
         }
     }
 
-    protected function sanitize(string $searchKod): string
-    {
-        return preg_replace('/[^a-zA-Z0-9~._-]/', '', $searchKod);
-    }
-
     public function addToCart($product_id, $name, $price)
     {
-        \Cart::session(auth()->id())
+        Cart::session(auth()->id())
             ->add([
                 'id' => $name,
                 'name' => $name,
@@ -80,7 +78,7 @@ class Search extends Page implements HasForms
                 'attributes' => ['year' => 1],
             ]);
         $this->dispatch('cartUpdated');
-        if ($product_id == '1') {
+        if ($product_id === '1') {
             $this->isKodInCart = $this->isItemInCart($name);
         } else {
             $this->isKodCountryInCart = $this->isItemInCart($name);
@@ -89,7 +87,7 @@ class Search extends Page implements HasForms
 
     public function isItemInCart($id): bool
     {
-        $item = \Cart::session(auth()->id())
+        $item = Cart::session(auth()->id())
             ->get($id);
 
         return (bool) $item;
@@ -99,5 +97,10 @@ class Search extends Page implements HasForms
     {
         // Logic to handle the Kod purchase
         session()->flash('message', "You've successfully purchased {$kod}");
+    }
+
+    protected function sanitize(string $searchKod): string
+    {
+        return preg_replace('/[^a-zA-Z0-9~._-]/', '', $searchKod);
     }
 }

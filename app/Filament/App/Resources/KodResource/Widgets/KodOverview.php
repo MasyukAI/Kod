@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Widgets;
 
 use App\Models\KodLog;
@@ -7,7 +9,7 @@ use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Model;
 
-class KodOverview extends BaseWidget
+final class KodOverview extends BaseWidget
 {
     public Model $record;
 
