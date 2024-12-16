@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
-class ActionTypeParser
+final class ActionTypeParser
 {
     public function __construct(protected string $actionType) {}
 

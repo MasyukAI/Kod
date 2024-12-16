@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\App;
 
 use App\Models\Kod as KodModel;
 use App\Models\Qr;
 use App\Models\User;
+use Exception;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
@@ -26,6 +29,7 @@ use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;
@@ -33,7 +37,7 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
 
 #[Lazy]
-class QrKod extends Component implements HasForms
+final class QrKod extends Component implements HasForms
 {
     use InteractsWithForms;
 
@@ -72,13 +76,13 @@ class QrKod extends Component implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->content(function () {
-                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
+                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()->__toString()).'" alt="qr" />');
                             }),
                         Select::make('qr_id')
                             ->label('Theme')
                             ->options(function () {
                                 //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                                $kod = KodModel::withoutGlobalScopes(['user'])
+                                $kod = KodModel::withoutGlobalScopes(['owner'])
                                     ->where('parent_id', 1)
                                     ->with('qr')
                                     ->get();
@@ -113,7 +117,7 @@ class QrKod extends Component implements HasForms
                                 ->action(fn () => $this->save()),
                             Action::make('delete')
                                 ->label('Delete Logo')
-                                ->visible(fn () => $this->record->qr->hasMedia('qr-logos'))
+                                ->visible(fn () => $this->record->qr?->hasMedia('qr-logos'))
                                 ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to save these settings?')
                                 ->color('primary')
@@ -186,7 +190,7 @@ class QrKod extends Component implements HasForms
                             ->label('QR Color')
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Get $get, Set $set): void {
-                                if ($state == '') {
+                                if ($state === '') {
                                     $state = null;
                                     $set('color', null);
                                 } elseif (! $this->isValidHexColor($state)) {
@@ -206,7 +210,7 @@ class QrKod extends Component implements HasForms
                         ColorPicker::make('background_color')
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state == '') {
+                                if ($state === '') {
                                     $state = null;
                                     $set('background_color', null);
                                 } elseif (! $this->isValidHexColor($state)) {
@@ -407,6 +411,8 @@ class QrKod extends Component implements HasForms
                                             ->maxSize(50)
                                             ->imageEditorAspectRatios([
                                                 null,
+                                                '1:1',
+                                                '2:1',
                                                 '3:1',
                                             ])
                                             ->afterStateUpdated(function ($state, Set $set) {
@@ -561,7 +567,7 @@ class QrKod extends Component implements HasForms
         }
 
         if ($this->data['style']) {
-            $gen->style($this->data['style'], $this->data['style_size'] ? $this->data['style_size'] : 0.5);
+            $gen->style($this->data['style'], $this->data['style_size'] ? (float) $this->data['style_size'] : 0.5);
         }
 
         if ($this->data['eye']) {
@@ -623,34 +629,23 @@ class QrKod extends Component implements HasForms
         //        }
 
         if ($this->tempLogo && file_exists($this->tempLogo)) {
-            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } elseif ($this->data['merge']) {
-            $merge = '/storage/app/public/images/system-qr-logos/'.$this->data['merge'];
-            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
-        } elseif ($this->record->qr->hasMedia('qr-logos')) {
+            $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
+        } elseif ($this->record->qr?->hasMedia('qr-logos')) {
             $merge = $this->record->qr->getFirstMediaUrl('qr-logos');
-            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } else {
-            $merge = '/storage/app/public/images/qr-logo.png';
-            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+            $merge = Storage::url('images/system-qr-logos/qr-logo.png');
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         }
 
-        return $gen->generate($this->record->url.'?qr=1');
-    }
-
-    protected function hexToRgb($hex)
-    {
-        $hex = ltrim($hex, '#');
-
-        $r = hexdec(substr($hex, 0, 2));
-        $g = hexdec(substr($hex, 2, 2));
-        $b = hexdec(substr($hex, 4, 2));
-
-        return [
-            'r' => $r,
-            'g' => $g,
-            'b' => $b,
-        ];
+        if (get_class($this) === "App\Livewire\App\QrKod") {
+            return $gen->generate($this->record->url.'?qr=1');
+        } elseif (get_class($this) === "App\Livewire\App\HubQrKod") {
+            return $gen->generate($this->record->hubUrl.'?qr=1');
+        }
     }
 
     public function save()
@@ -695,7 +690,7 @@ class QrKod extends Component implements HasForms
             // Optionally delete the record itself if needed
             // $this->record->delete();
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
             // Optionally rethrow or handle further
         }
@@ -716,11 +711,30 @@ class QrKod extends Component implements HasForms
         }
     }
 
-    protected function isValidHexColor($hex)
+    protected function hexToRgb($hex)
+    {
+        $hex = ltrim($hex, '#');
+
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [
+            'r' => $r,
+            'g' => $g,
+            'b' => $b,
+        ];
+    }
+
+    protected function isValidHexColor($hex): bool
     {
         // Regular expression to match 6-character hex color format
         $hexColorRegex = '/^#([0-9A-Fa-f]{6})$/';
 
-        return preg_match($hexColorRegex, $hex) === 1;
+        if ($hex) {
+            return preg_match($hexColorRegex, $hex) === 1;
+        } else {
+            return false;
+        }
     }
 }

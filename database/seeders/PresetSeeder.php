@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
+use DB;
 use Illuminate\Database\Seeder;
 
-class PresetSeeder extends Seeder
+final class PresetSeeder extends Seeder
 {
     public function run()
     {
@@ -56,35 +59,34 @@ class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@', 'suffix' => null],
             ['action_type_id' => 4, 'name' => 'FaceTime', 'sub' => 'facetime', 'prefix' => null, 'suffix' => null],
             ['action_type_id' => 7, 'name' => 'Email', 'sub' => 'email', 'prefix' => null, 'suffix' => null],
-
-            // mix.com/
-            // https://ok.ru/profile/
-
-            //            ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'WeChat', 'sub' => 'wechat', 'prefix' => 'www.wechat.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'WeChat Work', 'sub' => 'wechatwork', 'prefix' => 'work.weixin.qq.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Renren', 'sub' => 'renren', 'prefix' => 'www.renren.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Zalo', 'sub' => 'zalo', 'prefix' => 'zalo.me/', 'suffix' => null]
-            //            ['action_type_id' => 2, 'name' => 'Likee', 'sub' => 'likee', 'prefix' => 'likee.video/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Vevo', 'sub' => 'vevo', 'prefix' => 'www.vevo.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Uplive', 'sub' => 'uplive', 'prefix' => 'up.live/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Qzone', 'sub' => 'qzone', 'prefix' => 'qzone.qq.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'Onlyfans', 'sub' => 'onlyfans', 'prefix' => 'onlyfans.com/', 'suffix' => null],
-            //            ['action_type_id' => 2, 'name' => 'GoFundMe', 'sub' => 'gofundme', 'prefix' => 'www.gofundme.com/', 'suffix' => null],  // Got 2 f/ charity/
-            //            ['action_type_id' => 2, 'name' => 'Kickstarter', 'sub' => 'kickstarter', 'prefix' => 'www.kickstarter.com/profile/', 'suffix' => null],  // Got /projects
-            //            ['action_type_id' => 2, 'name' => 'Indiegogo', 'sub' => 'indiegogo', 'prefix' => 'www.indiegogo.com/projects/', 'suffix' => null], // got individuals
-            //            ['action_type_id' => 2, 'name' => 'Skype', 'sub' => 'skype', 'prefix' => 'www.skype.com/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Mix', 'sub' => 'mix', 'prefix' => 'mix.com/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Odnoklassniki', 'sub' => 'ok.ru', 'prefix' => 'ok.ru/profile/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'WeChat', 'sub' => 'wechat', 'prefix' => 'www.wechat.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'WeChat Work', 'sub' => 'wechatwork', 'prefix' => 'work.weixin.qq.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Renren', 'sub' => 'renren', 'prefix' => 'www.renren.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Zalo', 'sub' => 'zalo', 'prefix' => 'zalo.me/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Likee', 'sub' => 'likee', 'prefix' => 'likee.video/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Vevo', 'sub' => 'vevo', 'prefix' => 'www.vevo.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Uplive', 'sub' => 'uplive', 'prefix' => 'up.live/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Qzone', 'sub' => 'qzone', 'prefix' => 'qzone.qq.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Onlyfans', 'sub' => 'onlyfans', 'prefix' => 'onlyfans.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'GoFundMe', 'sub' => 'gofundme', 'prefix' => 'www.gofundme.com/', 'suffix' => null, 'is_hidden' => 1],  // Got 2 f/ charity/
+            ['action_type_id' => 2, 'name' => 'Kickstarter', 'sub' => 'kickstarter', 'prefix' => 'www.kickstarter.com/profile/', 'suffix' => null, 'is_hidden' => 1],  // Got /projects
+            ['action_type_id' => 2, 'name' => 'Indiegogo', 'sub' => 'indiegogo', 'prefix' => 'www.indiegogo.com/projects/', 'suffix' => null, 'is_hidden' => 1], // got individuals
+            ['action_type_id' => 2, 'name' => 'Skype', 'sub' => 'skype', 'prefix' => 'www.skype.com/', 'suffix' => null, 'is_hidden' => 1],
         ];
 
         foreach ($platforms as $platform) {
-            \DB::table('presets')->insert([
+            DB::table('presets')->insert([
                 'action_type_id' => $platform['action_type_id'],
                 'name' => $platform['name'],
                 'sub' => $platform['sub'],
                 'prefix' => $platform['prefix'],
                 'suffix' => $platform['suffix'],
+                'is_hidden' => $platform['is_hidden'] ?? 0,
             ]);
         }
     }

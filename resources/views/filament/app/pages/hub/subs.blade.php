@@ -8,7 +8,7 @@
         $image = $classWithNamespace::logo($getRecord());
     }
 
-    $imagePath = 'storage/images/presets/' . strtolower($image) . '.svg';
+    $imagePath = 'images/presets/' . strtolower($image) . '.svg';
 @endphp
 
 <div class="mx-auto my-3 w-full max-w-3xl">
@@ -19,7 +19,7 @@
     >
         <img
             class="h-10 w-10 flex-shrink-0 rounded-[8px] object-cover"
-            src="{{ asset($imagePath) }}"
+            src="{{ Storage::url($imagePath) }}"
             alt="{{ strtolower($getRecord()->name) }} Logo"
             loading="lazy"
         />

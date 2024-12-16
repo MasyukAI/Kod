@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
@@ -12,7 +14,7 @@ use Illuminate\Support\Str;
 use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 
-class ConnectwithFaceTime implements ActionTypeInterface
+final class ConnectwithFaceTime implements ActionTypeInterface
 {
     use ActionTypeTrait;
 

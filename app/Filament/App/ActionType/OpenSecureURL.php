@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use App\Services\UrlParser;
+use Exception;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
@@ -14,8 +17,9 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\HtmlString;
+use ReflectionClass;
 
-class OpenSecureURL implements ActionTypeInterface
+final class OpenSecureURL implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
@@ -139,7 +143,7 @@ class OpenSecureURL implements ActionTypeInterface
                             } else {
                                 self::$urlValidity = false;
                             }
-                        } catch (\Exception $e) {
+                        } catch (Exception $e) {
                             self::$urlValidity = false;
                         }
                     }))
@@ -183,26 +187,6 @@ class OpenSecureURL implements ActionTypeInterface
                     return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                 }),
         ];
-    }
-
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/');
-
-        $urlWithoutProtocol = preg_replace('(^https?://)', '', $url);
-
-        $validator = Validator::make(
-            ['url' => 'http://'.$urlWithoutProtocol],
-            ['url' => 'url']
-        );
-
-        if ($validator->fails()) {
-            self::$urlFormat = false;
-        } else {
-            self::$urlFormat = true;
-        }
-
-        return $urlWithoutProtocol;
     }
 
     public static function setMutateDataForm($data): array
@@ -263,8 +247,37 @@ class OpenSecureURL implements ActionTypeInterface
         if (file_exists(public_path($imagePath))) {
             return $host;
         } else {
-            return strtolower((new \ReflectionClass(__CLASS__))->getShortName());
+            return strtolower((new ReflectionClass(__CLASS__))->getShortName());
         }
+    }
+
+    public static function goToUrl($kod): string
+    {
+        if ($kod->preset_id) {
+            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+        } else {
+            return 'https://'.$kod->value;
+        }
+    }
+
+    protected static function processUrl($url): ?string
+    {
+        $url = rtrim($url, '/');
+
+        $urlWithoutProtocol = preg_replace('(^https?://)', '', $url);
+
+        $validator = Validator::make(
+            ['url' => 'http://'.$urlWithoutProtocol],
+            ['url' => 'url']
+        );
+
+        if ($validator->fails()) {
+            self::$urlFormat = false;
+        } else {
+            self::$urlFormat = true;
+        }
+
+        return $urlWithoutProtocol;
     }
 
     protected static function extractWebName($url)
@@ -291,14 +304,5 @@ class OpenSecureURL implements ActionTypeInterface
         }
 
         return null; // Return null if no scheme is present
-    }
-
-    public static function goToUrl($kod): string
-    {
-        if ($kod->preset_id) {
-            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
-        } else {
-            return 'https://'.$kod->value;
-        }
     }
 }

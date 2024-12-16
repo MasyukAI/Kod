@@ -1,25 +1,46 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
+use App\Models\Company;
+use App\Models\CompanyUser;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class UserSeeder extends Seeder
+final class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        setPermissionsTeamId(1);
+
         User::factory()->create([
             'name' => 'System',
             'email' => 'system@masyuk.com',
             'password' => bcrypt('123'),
         ])->assignRole('system');
 
-        User::factory()->create([
+        $company = Company::factory()
+            ->create([
+                'user_id' => 1,
+                'name' => 'app',
+                'personal_company' => true,
+            ]);
+
+        $user = User::factory()->create([
             'name' => 'Saiffil',
             'email' => 'saiffil@maxx.my',
             'password' => bcrypt('123'),
         ])->assignRole('super');
+
+        CompanyUser::factory()
+            ->create([
+                'user_id' => $user->id,
+                'company_id' => $company->id,
+                'role' => 'super',
+            ]);
+
         //            ->assignRole('super');
         //
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Rules;
 
 use App\Models\Kod;
@@ -7,7 +9,7 @@ use App\Models\Preset;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-class CreateSub implements ValidationRule
+final class CreateSub implements ValidationRule
 {
     public function __construct(private $kodId) {}
 

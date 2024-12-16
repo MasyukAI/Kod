@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Widgets;
 
 use App\Models\KodLog;
@@ -9,15 +11,15 @@ use Flowframe\Trend\TrendValue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
-class HubDailyAccessed extends BaseMatrixTheme
+final class HubDailyAccessed extends BaseMatrixTheme
 {
+    public Model $record;
+
     protected static ?string $chartId = 'hub-daily-accessed';
 
     protected static ?string $heading = '@ Accessed';
 
     protected static ?string $pollingInterval = null;
-
-    public Model $record;
 
     protected int|string|array $columnSpan = 1;
 

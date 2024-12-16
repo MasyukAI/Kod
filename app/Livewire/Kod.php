@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /** @noinspection PhpLackOfCohesionInspection */
 
 namespace App\Livewire;
@@ -7,6 +9,7 @@ namespace App\Livewire;
 use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
+use Browser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
@@ -20,7 +23,7 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Stevebauman\Location\Facades\Location;
 
-class Kod extends Component
+final class Kod extends Component
 {
     public string $inputType = 'kod';
 
@@ -89,156 +92,6 @@ class Kod extends Component
         }
     }
 
-    protected function query(): void
-    {
-        $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
-
-        if ($this->inputKod === 'flush') {
-            Cache::flush();
-        }
-
-        $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
-            return \App\Models\Kod::withoutGlobalScope('user')
-                ->leftJoin('actions', function ($join) {
-                    $join->on('kods.id', '=', 'actions.kod_id')
-                        ->where('actions.is_active', true)
-                        ->whereNull('actions.deleted_at');
-                })
-                ->leftJoin('presets', function ($join) {
-                    $join->on('kods.preset_id', '=', 'presets.id')
-                        ->whereNull('presets.deleted_at');
-                })
-                ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
-                ->select(
-                    [
-                        'kods.id',
-                        'kods.user_id',
-                        'kods.is_secure',
-                        'kods.passcode',
-                        'kods.password',
-                        'kods.preset_id',
-                        'presets.prefix',
-                        'presets.suffix',
-                        'actions.value',
-                        'action_types.key',
-                        'action_types.protocol',
-                        'action_types.action',
-                    ]
-                )
-                ->where(function ($query) {
-                    if (! is_null($this->theSub)) {
-                        $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
-                    } else {
-                        $query->where('kod', $this->theKod)
-                            ->whereNull('parent_id');
-                    }
-                })
-                ->where('country', $this->country)
-                ->where('kods.is_active', true)
-                ->first();
-        });
-    }
-
-    protected function parseInputKod(): void
-    {
-        $kodWithoutAt = ltrim($this->inputKod, '@');
-
-        $parts = explode('/', $kodWithoutAt);
-
-        switch (count($parts)) {
-            case 1:
-                $this->theKod = $parts[0];
-                break;
-            case 2:
-                if (Str::length($parts[0]) === 2) {
-                    [$this->country, $this->theKod] = $parts;
-                } else {
-                    [$this->theKod, $this->theSub] = $parts;
-                }
-                break;
-            case 3:
-                [$this->country, $this->theKod, $this->theSub] = $parts;
-                break;
-            default:
-                redirect('/');
-                break;
-        }
-    }
-
-    protected function log(array $data = []): void
-    {
-        if (Auth::id() === $this->kod->user_id) {
-            return;
-        }
-
-        $kodLogSession = $this->logSession();
-
-        $logId = $this->logId;
-
-        // Prepare base data
-        $baseData = [
-            'kod_id' => $this->kod->id ?? null,
-            'session_id' => $kodLogSession->id,
-            'input' => $this->inputKod,
-            'is_valid' => $this->kod !== null,
-            'is_hub' => Str::startsWith($this->inputKod, '@'),
-        ];
-
-        // Merge with additional data
-        $data = array_merge($baseData, $data);
-
-        if ($logId) {
-            // Update existing log
-            $kodLog = KodLog::find($logId);
-            if ($kodLog) {
-                $kodLog->update($data);
-            } else {
-                $kodLog = KodLog::create($data);
-            }
-        } else {
-            $kodLog = KodLog::create($data);
-            $this->logId = $kodLog->id;
-        }
-    }
-
-    protected function logSession()
-    {
-        $location = Location::get()->toArray();
-
-        unset($location['driver']);
-
-        $browser = \Browser::detect();
-
-        return KodLogSession::firstOrCreate(
-            ['session_id' => Session::getId()],
-            [
-                'user_id' => Auth::id(),
-                'ref_id' => $this->getRefId(),
-                'ip' => Location::get()->ip,
-                'ref_url' => request()->headers->get('referer'),
-                'location' => json_encode($location),
-                'user_agent' => $browser->userAgent(),
-                'device_type' => $browser->deviceType(),      // 'desktop', 'mobile', 'tablet', 'bot', etc.
-                'device_family' => $browser->deviceFamily(),    // e.g., 'iPhone', 'Samsung'
-                'device_model' => $browser->deviceModel(),     // e.g., 'iPhone X', 'Galaxy S10'
-                'os_name' => $browser->platformName(),    // e.g., 'Windows', 'iOS'
-                'os_family' => $browser->platformFamily(),
-                'os_version' => $browser->platformVersion(), // e.g., '10', '14.6'
-                'browser_name' => $browser->browserName(),     // e.g., 'Chrome', 'Safari'
-                'browser_family' => $browser->browserFamily(),  // e.g., '91.0.4472.77'
-                'browser_version' => $browser->browserVersion(),  // e.g., '91.0.4472.77'
-                'browser_engine' => $browser->browserEngine(),
-                'is_bot' => $browser->isBot(),
-            ]
-        );
-    }
-
-    protected function getRefId()
-    {
-
-        return Auth::id();
-    }
-
     public function setHint(): void
     {
         if (Str::startsWith($this->inputKod, '@')) {
@@ -289,37 +142,6 @@ class Kod extends Component
         }
 
         $this->execute();
-    }
-
-    protected function execute(): void
-    {
-        $this->log(['accessed_at' => now()]);
-
-        match ($this->kod->key) {
-            'url' => $this->goToUrl(),
-            'modal' => $this->displayMessage(),
-        };
-    }
-
-    protected function goToUrl(): void
-    {
-        $classWithNamespace = (new ActionTypeParser($this->kod->action))();
-        $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
-
-        //        $this->dispatch('resetAll');
-
-        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
-            $this->redirect($this->goToUrl, true);
-        }
-
-        if (! $this->directLink) {
-            $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
-        }
-    }
-
-    protected function displayMessage(): void
-    {
-        $this->dispatch('open-modal', id: 'message-dialog');
     }
 
     public function getMessageActionUnsupported()
@@ -394,11 +216,6 @@ class Kod extends Component
         $this->logId = null;
     }
 
-    protected function sanitize(string $inputKod): string
-    {
-        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
-    }
-
     public function prefetch(): void
     {
         if (Str::startsWith($this->kod->protocol, 'http')) {
@@ -467,5 +284,188 @@ class Kod extends Component
     {
         $this->action = $action;
         $this->dispatch('open-modal', id: 'action-unsupported');
+    }
+
+    protected function query(): void
+    {
+        $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
+
+        if ($this->inputKod === 'flush') {
+            Cache::flush();
+        }
+
+        $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
+            return \App\Models\Kod::withoutGlobalScope('owner')
+                ->leftJoin('actions', function ($join) {
+                    $join->on('kods.id', '=', 'actions.kod_id')
+                        ->where('actions.is_active', true)
+                        ->whereNull('actions.deleted_at');
+                })
+                ->leftJoin('presets', function ($join) {
+                    $join->on('kods.preset_id', '=', 'presets.id')
+                        ->whereNull('presets.deleted_at');
+                })
+                ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
+                ->select(
+                    [
+                        'kods.id',
+                        'kods.user_id',
+                        'kods.company_id',
+                        'kods.is_secure',
+                        'kods.passcode',
+                        'kods.password',
+                        'kods.preset_id',
+                        'presets.prefix',
+                        'presets.suffix',
+                        'actions.value',
+                        'action_types.key',
+                        'action_types.protocol',
+                        'action_types.action',
+                    ]
+                )
+                ->where(function ($query) {
+                    if (! is_null($this->theSub)) {
+                        $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
+                    } else {
+                        $query->where('kod', $this->theKod)
+                            ->whereNull('parent_id');
+                    }
+                })
+                ->where('country', $this->country)
+                ->where('kods.is_active', true)
+                ->first();
+        });
+    }
+
+    protected function parseInputKod(): void
+    {
+        $kodWithoutAt = ltrim($this->inputKod, '@');
+
+        $parts = explode('/', $kodWithoutAt);
+
+        switch (count($parts)) {
+            case 1:
+                $this->theKod = $parts[0];
+                break;
+            case 2:
+                if (Str::length($parts[0]) === 2) {
+                    [$this->country, $this->theKod] = $parts;
+                } else {
+                    [$this->theKod, $this->theSub] = $parts;
+                }
+                break;
+            case 3:
+                [$this->country, $this->theKod, $this->theSub] = $parts;
+                break;
+            default:
+                redirect('/');
+                break;
+        }
+    }
+
+    protected function log(array $data = []): void
+    {
+        $kodLogSession = $this->logSession();
+
+        $logId = $this->logId;
+
+        // Prepare base data
+        $baseData = [
+            'kod_id' => $this->kod->id ?? null,
+            'session_id' => $kodLogSession->id,
+            'input' => $this->inputKod,
+            'is_valid' => $this->kod !== null,
+            'is_hub' => Str::startsWith($this->inputKod, '@'),
+        ];
+
+        // Merge with additional data
+        $data = array_merge($baseData, $data);
+
+        if ($logId) {
+            // Update existing log
+            $kodLog = KodLog::find($logId);
+            if ($kodLog) {
+                $kodLog->update($data);
+            } else {
+                $kodLog = KodLog::create($data);
+            }
+        } else {
+            $kodLog = KodLog::create($data);
+            $this->logId = $kodLog->id;
+        }
+    }
+
+    protected function logSession()
+    {
+        $location = Location::get()->toArray();
+
+        unset($location['driver']);
+
+        $browser = Browser::detect();
+
+        return KodLogSession::firstOrCreate(
+            ['session_id' => Session::getId()],
+            [
+                'user_id' => Auth::id(),
+                'ref_id' => $this->getRefId(),
+                'ip' => Location::get()->ip,
+                'ref_url' => request()->headers->get('referer'),
+                'location' => json_encode($location),
+                'user_agent' => $browser->userAgent(),
+                'device_type' => $browser->deviceType(),      // 'desktop', 'mobile', 'tablet', 'bot', etc.
+                'device_family' => $browser->deviceFamily(),    // e.g., 'iPhone', 'Samsung'
+                'device_model' => $browser->deviceModel(),     // e.g., 'iPhone X', 'Galaxy S10'
+                'os_name' => $browser->platformName(),    // e.g., 'Windows', 'iOS'
+                'os_family' => $browser->platformFamily(),
+                'os_version' => $browser->platformVersion(), // e.g., '10', '14.6'
+                'browser_name' => $browser->browserName(),     // e.g., 'Chrome', 'Safari'
+                'browser_family' => $browser->browserFamily(),  // e.g., '91.0.4472.77'
+                'browser_version' => $browser->browserVersion(),  // e.g., '91.0.4472.77'
+                'browser_engine' => $browser->browserEngine(),
+                'is_bot' => $browser->isBot(),
+            ]
+        );
+    }
+
+    protected function execute(): void
+    {
+        $this->log(['accessed_at' => now()]);
+
+        match ($this->kod->key) {
+            'url' => $this->goToUrl(),
+            'modal' => $this->displayMessage(),
+        };
+    }
+
+    protected function goToUrl(): void
+    {
+        $classWithNamespace = (new ActionTypeParser($this->kod->action))();
+        $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
+
+        //        $this->dispatch('resetAll');
+
+        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
+            $this->redirect($this->goToUrl, true);
+        }
+
+        if (! $this->directLink) {
+            $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
+        }
+    }
+
+    protected function displayMessage(): void
+    {
+        $this->dispatch('open-modal', id: 'message-dialog');
+    }
+
+    protected function sanitize(string $inputKod): string
+    {
+        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
+    }
+
+    protected function getRefId()
+    {
+
+        return Auth::id();
     }
 }

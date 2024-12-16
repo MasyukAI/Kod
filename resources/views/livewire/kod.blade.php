@@ -1,9 +1,11 @@
 <div
     x-data="kod"
+    x-bind:dark="dark"
     class="self-start"
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden'; $nextTick(() => closeModal())"
 >
+    <span x-text="dark ? 'Dark Logo' : 'Light Logo'"></span>
     <div class="mt-10 grid h-[60px] w-dvw grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
         <div
             class="ml-1 mr-2 justify-self-end"
@@ -19,21 +21,21 @@
                 <img
                     @click="$dispatch('clear')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                    src="{{ asset('storage/images/less-than-green.svg') }}"
+                    :src="$store.theme.dark ? '{{ Storage::url('images/ui/less-than-green-dark.svg') }}' : '{{ Storage::url('images/ui/less-than-green.svg') }}'"
                     alt="less-than-green"
                 />
             @elseif ($this->invalidKod)
                 <img
                     @click="$dispatch('clear')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                    src="{{ asset('storage/images/less-than-red.svg') }}"
+                    :src="$store.theme.dark ? '{{ Storage::url('images/ui/less-than-red-dark.svg') }}' : '{{ Storage::url('images/ui/less-than-red.svg') }}'"
                     alt="less-than-red"
                 />
             @else
                 <img
                     @click="$dispatch('clear')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                    src="{{ asset('storage/images/less-than.svg') }}"
+                    :src="$store.theme.dark ? '{{ Storage::url('images/ui/less-than-dark.svg') }}' : '{{ Storage::url('images/ui/less-than.svg') }}'"
                     alt="less-than"
                 />
             @endif
@@ -53,21 +55,21 @@
                 <img
                     @click="$wire.call('search')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                    src="{{ asset('storage/images/more-than-green.svg') }}"
+                    :src="$store.theme.dark ? '{{ Storage::url('images/ui/more-than-green-dark.svg') }}' : '{{ Storage::url('images/ui/more-than-green.svg') }}'"
                     alt="more-than-green"
                 />
             @elseif ($this->invalidKod)
                 <img
                     @click="$wire.call('search')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                    src="{{ asset('storage/images/more-than-red.svg') }}"
+                    :src="$store.theme.dark ? '{{ Storage::url('images/ui/more-than-red-dark.svg') }}' : '{{ Storage::url('images/ui/more-than-red.svg') }}'"
                     alt="more-than-red"
                 />
             @else
                 <img
                     @click="$wire.call('search')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                    src="{{ asset('storage/images/more-than.svg') }}"
+                    :src="$store.theme.dark ? '{{ Storage::url('images/ui/more-than-dark.svg?v=2225222') }}' : '{{ Storage::url('images/ui/more-than.svg') }}'"
                     alt="more-than"
                 />
             @endif
@@ -98,7 +100,7 @@
 
     <div class="mt-6">
         <div
-            class="h-0 select-none text-center text-sm text-[#CCCCCC]"
+            class="h-0 select-none text-center text-sm text-neutral-700 dark:text-gray-300"
             x-show="$wire.hint"
             x-cloak
             x-transition:enter="transition duration-300 ease-out"

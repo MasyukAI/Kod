@@ -1,18 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models\CartItems;
 
 use App\Contracts\CartItemInterface;
 
-class SubscriptionItem implements CartItemInterface
+final class SubscriptionItem implements CartItemInterface
 {
-    protected $id;
+    private $id;
 
-    protected $name;
+    private $name;
 
-    protected $price;
+    private $price;
 
-    protected $duration;
+    private $duration;
 
     public function __construct($id, $name, $price, $duration = 'monthly')
     {

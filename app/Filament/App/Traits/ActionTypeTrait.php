@@ -1,8 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Traits;
 
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
+use ReflectionClass;
 
 trait ActionTypeTrait
 {
@@ -28,6 +31,6 @@ trait ActionTypeTrait
 
     public static function logo($kod): string
     {
-        return strtolower((new \ReflectionClass(__CLASS__))->getShortName());
+        return strtolower((new ReflectionClass(__CLASS__))->getShortName());
     }
 }

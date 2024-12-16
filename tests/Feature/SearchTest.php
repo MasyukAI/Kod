@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 //uses(RefreshDatabase::class);
 //
 //it('will Go to intended url when kod is valid, active & no passcode', function () {

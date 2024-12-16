@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\Widgets;
 
 use App\Filament\App\Traits\ApexMatrixTheme;
@@ -13,6 +15,11 @@ abstract class BaseMatrixTheme extends ApexChartWidget
 
     protected static bool $deferLoading = true;
 
+    /**
+     * Abstract method to define series and specific chart data.
+     */
+    abstract protected function defineChartData(): array;
+
     protected function getOptions(): array
     {
         if (! $this->readyToLoad) {
@@ -24,9 +31,4 @@ abstract class BaseMatrixTheme extends ApexChartWidget
 
         return array_replace_recursive($matrixOptions, $chartData);
     }
-
-    /**
-     * Abstract method to define series and specific chart data.
-     */
-    abstract protected function defineChartData(): array;
 }

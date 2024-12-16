@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
-class UserPathGenerator implements PathGenerator
+final class UserPathGenerator implements PathGenerator
 {
     /*
      * Get the path for the given media, relative to the root storage path.
@@ -13,25 +15,6 @@ class UserPathGenerator implements PathGenerator
     public function getPath(Media $media): string
     {
         return $this->getBasePath($media).'/';
-    }
-
-    /*
-     * Get the path for conversions of the given media, relative to the root storage path.
-     */
-
-    protected function getBasePath(Media $media): string
-    {
-        if ($media->collection_name === 'system-qr-logos') {
-            return 'images/system-qr-logos';
-        }
-
-        $prefix = config('media-library.prefix', '');
-
-        if ($prefix !== '') {
-            return $prefix.'/'.$media->getKey();
-        }
-
-        return $media->getKey();
     }
 
     /*
@@ -50,5 +33,24 @@ class UserPathGenerator implements PathGenerator
     public function getPathForResponsiveImages(Media $media): string
     {
         return $this->getBasePath($media).'/responsive-images/';
+    }
+
+    /*
+     * Get the path for conversions of the given media, relative to the root storage path.
+     */
+
+    private function getBasePath(Media $media): string
+    {
+        if ($media->collection_name === 'system-qr-logos') {
+            return 'images/system-qr-logos';
+        }
+
+        $prefix = config('media-library.prefix', '');
+
+        if ($prefix !== '') {
+            return $prefix.'/'.$media->getKey();
+        }
+
+        return $media->getKey();
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Infolists\Components;
 
 use Filament\Forms\Components\Concerns\HasToggleColors;
@@ -8,7 +10,7 @@ use Filament\Infolists\Components\Entry;
 use Filament\Tables\Columns\Concerns\CanBeValidated;
 use Filament\Tables\Columns\Concerns\CanUpdateState;
 
-class Toggle extends Entry
+final class Toggle extends Entry
 {
     use CanBeValidated;
     use CanUpdateState;

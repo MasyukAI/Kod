@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\ActionType;
 use Illuminate\Database\Seeder;
 
-class ActionTypeSeeder extends Seeder
+final class ActionTypeSeeder extends Seeder
 {
     public function run()
     {

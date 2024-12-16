@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 //uses(RefreshDatabase::class);
 //
 //it('can load the page', function () {

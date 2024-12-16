@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
@@ -8,7 +10,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
 
-class ComposeEmail implements ActionTypeInterface
+final class ComposeEmail implements ActionTypeInterface
 {
     use ActionTypeTrait;
 

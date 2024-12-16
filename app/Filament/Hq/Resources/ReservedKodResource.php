@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\ReservedKodResource\Pages;
@@ -10,7 +12,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 
-class ReservedKodResource extends Resource
+final class ReservedKodResource extends Resource
 {
     protected static ?string $model = ReservedKod::class;
 

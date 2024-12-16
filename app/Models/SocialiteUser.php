@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 
-class SocialiteUser extends Model implements FilamentSocialiteUserContract
+final class SocialiteUser extends Model implements FilamentSocialiteUserContract
 {
     public static function findForProvider(string $provider, SocialiteUserContract $oauthUser): ?self
     {

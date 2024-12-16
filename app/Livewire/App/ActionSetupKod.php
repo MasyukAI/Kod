@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\App;
 
 use App\Services\ActionTypeParser;
 use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
@@ -18,7 +21,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 
 #[Lazy]
-class ActionSetupKod extends Component implements HasForms
+final class ActionSetupKod extends Component implements HasForms
 {
     use InteractsWithForms;
 
@@ -42,6 +45,7 @@ class ActionSetupKod extends Component implements HasForms
         return $form
             ->schema([
                 Fieldset::make('Setup')
+                    ->extraAttributes(['class' => 'actions-setup'])
                     ->columnSpanFull()
                     ->schema([
                         Placeholder::make('placeholder')
@@ -66,7 +70,7 @@ class ActionSetupKod extends Component implements HasForms
                                     ));
                                 }
                             }),
-                        \Filament\Forms\Components\Toggle::make('is_active')
+                        Toggle::make('is_active')
                             ->label('Active')
                             ->columnStart(1)
                             ->onColor('success')
@@ -77,18 +81,14 @@ class ActionSetupKod extends Component implements HasForms
                                 $this->dispatch('badgeUpdated');
                             })
                             ->disabled(function () {
-                                if (empty($this->record->action)) {
-                                    return true;
-                                } else {
-                                    return false;
-                                }
+                                return $this->record->action ? false : true;
                             }),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
                             ->warning()
                             ->columnSpanFull()
                             ->visible(fn () => $this->record->action ? false : true)
-                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
@@ -104,7 +104,7 @@ class ActionSetupKod extends Component implements HasForms
 
                                 return false;
                             })
-                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Don\'t forget to activate your action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />here</span>'))),
+                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Don\'t forget to activate your action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />here</span>'))),
                     ]),
             ]);
     }

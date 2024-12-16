@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
 use App\Filament\App\ActionType\ComposeEmail;
@@ -33,7 +35,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use Livewire\Component as Livewire;
 
-class ActionsRelationManager extends RelationManager
+final class ActionsRelationManager extends RelationManager
 {
     public static bool $valid = false;
 
@@ -74,46 +76,6 @@ class ActionsRelationManager extends RelationManager
             ->schema(
                 $fields
             )->model(Action::class);
-    }
-
-    protected function selectField()
-    {
-        return [
-            Forms\Components\Select::make('action_type_id')
-                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->columnSpan(1)
-                ->required()
-                ->live()
-                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
-                ->afterStateUpdated(function ($state, Set $set) {
-                    $set('action_type', ActionType::find($state)?->action);
-                })
-                ->hiddenOn('edit'),
-            Hidden::make('action_type'),
-        ];
-    }
-
-    protected function bottomField()
-    {
-        return [
-            Forms\Components\TextInput::make('name')
-                ->label('Action Name')
-                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
-                ->autocapitalize('words')
-                ->columnSpan(1)
-                ->columnStart(1),
-            Forms\Components\Toggle::make('is_active')
-                ->columnStart(1)
-                ->label('Active')
-                ->default(true)
-                ->before(function ($state) {
-                    if ($state) {
-                        if ($this->getOwnerRecord()->action) {
-                            $this->getOwnerRecord()->action->update(['is_active' => false]);
-                        }
-                    }
-                }),
-        ];
     }
 
     public function table(Table $table): Table
@@ -286,5 +248,45 @@ class ActionsRelationManager extends RelationManager
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
         $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
+    }
+
+    protected function selectField()
+    {
+        return [
+            Forms\Components\Select::make('action_type_id')
+                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
+                ->columnSpan(1)
+                ->required()
+                ->live()
+                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
+                ->afterStateUpdated(function ($state, Set $set) {
+                    $set('action_type', ActionType::find($state)?->action);
+                })
+                ->hiddenOn('edit'),
+            Hidden::make('action_type'),
+        ];
+    }
+
+    protected function bottomField()
+    {
+        return [
+            Forms\Components\TextInput::make('name')
+                ->label('Action Name')
+                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
+                ->autocapitalize('words')
+                ->columnSpan(1)
+                ->columnStart(1),
+            Forms\Components\Toggle::make('is_active')
+                ->columnStart(1)
+                ->label('Active')
+                ->default(true)
+                ->before(function ($state) {
+                    if ($state) {
+                        if ($this->getOwnerRecord()->action) {
+                            $this->getOwnerRecord()->action->update(['is_active' => false]);
+                        }
+                    }
+                }),
+        ];
     }
 }

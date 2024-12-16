@@ -3,9 +3,9 @@
 
     $theme = $record->theme === null;
 
-    $img = $theme ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
+    $img = $theme ? 'images/ui/logo-dark.png' : 'images/ui/logo.png';
 
-    $imageUrl = $record->hasMedia('hub-logos') ? $record->getFirstMediaUrl('hub-logos') . '?v=' . now()->timestamp : asset($img);
+    $imageUrl = $record->hasMedia('hub-logos') ? $record->getFirstMediaUrl('hub-logos') . '?v=' . now()->timestamp : Storage::url($img);
 @endphp
 
 <div
@@ -35,9 +35,7 @@
             <div
                 class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#33cc33] peer-checked:after:translate-x-full peer-checked:after:border-white rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700"
             ></div>
-            <span class="{{ $theme ? 'dark:text-white' : 'dark:text-black' }} ms-3 text-sm font-medium">
-                Dark Theme
-            </span>
+            <span class="{{ $theme ? 'text-white' : 'text-black' }} ms-3 text-sm font-medium">Dark Theme</span>
         </label>
         {{-- <input type="checkbox" wire:click="mountTableAction('toggle-theme')" /> --}}
     </div>

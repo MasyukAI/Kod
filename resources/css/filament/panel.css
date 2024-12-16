@@ -6,40 +6,53 @@
 .fi-modal-window,
 .fi-section-content-ctn,
 .fi-ta-header-ctn {
-    @apply bg-black !important;
+    @apply dark:bg-black bg-white !important;
 }
 
 .fi-ta-content,
 .fi-ta-header-toolbar,
 .fi-pagination,
 .fi-ta-content-grid {
-    @apply bg-[#081c15] !important;
+    @apply dark:bg-[#081c15] bg-[#b7e4c7] !important;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-icon,
+.fi-topbar-item.fi-active .fi-topbar-item-label {
+    @apply dark:text-primary-400 text-primary-900;
+}
+
+.fi-ta-header {
+    @apply dark:bg-[#081c15] bg-[#95d5b2] !important;
 }
 
 .fi-dropdown-panel {
-    @apply bg-[#1b4332] !important;
+    @apply dark:bg-[#1b4332] !important;
 }
 
 .fi-ta-content > div:first-child {
-    @apply bg-[#1b4332] !important;
+    @apply dark:bg-[#1b4332] !important;
 }
 
 .fi-ta-filter-indicators {
-    @apply bg-[#143109] !important;
+    @apply dark:bg-[#143109] !important;
 }
 
 .fi-no-notification {
-    @apply bg-[#95d5b2] !important;
+    @apply dark:bg-[#95d5b2] !important;
 }
 
 .fi-no-notification-title {
-    @apply text-[#081c15] !important;
+    @apply dark:text-[#081c15] !important;
 }
 
 .fi-no-notification-body {
-    @apply text-[#1b4332] !important;
+    @apply dark:text-[#1b4332] !important;
 }
 
 .fi-no-notification-icon {
-    @apply text-[#2d6a4f] !important;
+    @apply dark:text-[#2d6a4f] !important;
+}
+
+.fi-main-ctn {
+    @apply dark:bg-black bg-[#d8f3dc];
 }

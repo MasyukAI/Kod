@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use App\Services\UrlParser;
+use Exception;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
@@ -14,8 +17,9 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\HtmlString;
+use ReflectionClass;
 
-class OpenURL implements ActionTypeInterface
+final class OpenURL implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
@@ -81,7 +85,7 @@ class OpenURL implements ActionTypeInterface
                             } else {
                                 self::$urlValidity = false;
                             }
-                        } catch (\Exception $e) {
+                        } catch (Exception $e) {
                             self::$urlValidity = false;
                         }
                     }))
@@ -117,26 +121,6 @@ class OpenURL implements ActionTypeInterface
         ];
     }
 
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/');
-
-        $urlWithoutProtocol = preg_replace('(^https?://)', '', $url);
-
-        $validator = Validator::make(
-            ['url' => 'http://'.$urlWithoutProtocol],
-            ['url' => 'url']
-        );
-
-        if ($validator->fails()) {
-            self::$urlFormat = false;
-        } else {
-            self::$urlFormat = true;
-        }
-
-        return $urlWithoutProtocol;
-    }
-
     public static function visibleTo($actionType): bool
     {
         return $actionType === 'Open URL';
@@ -153,34 +137,8 @@ class OpenURL implements ActionTypeInterface
         if (file_exists(public_path($imagePath))) {
             return $host;
         } else {
-            return strtolower((new \ReflectionClass(__CLASS__))->getShortName());
+            return strtolower((new ReflectionClass(__CLASS__))->getShortName());
         }
-    }
-
-    protected static function extractWebName($url)
-    {
-        // Parse the URL to get the components
-        $parsedUrl = parse_url($url);
-
-        // Check if a scheme (protocol) is present
-        if (isset($parsedUrl['scheme'])) {
-            $scheme = $parsedUrl['scheme'];
-
-            // Handle http and https protocols
-            if ($scheme === 'http' || $scheme === 'https') {
-                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
-
-                // Remove "www." if present and extract the domain
-                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
-
-                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
-            } else {
-                // For other protocols, return the part before the ":" symbol
-                return $scheme;
-            }
-        }
-
-        return null; // Return null if no scheme is present
     }
 
     public static function setMutateDataForm($data): array
@@ -237,5 +195,51 @@ class OpenURL implements ActionTypeInterface
         } else {
             return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
         }
+    }
+
+    protected static function processUrl($url): ?string
+    {
+        $url = rtrim($url, '/');
+
+        $urlWithoutProtocol = preg_replace('(^https?://)', '', $url);
+
+        $validator = Validator::make(
+            ['url' => 'http://'.$urlWithoutProtocol],
+            ['url' => 'url']
+        );
+
+        if ($validator->fails()) {
+            self::$urlFormat = false;
+        } else {
+            self::$urlFormat = true;
+        }
+
+        return $urlWithoutProtocol;
+    }
+
+    protected static function extractWebName($url)
+    {
+        // Parse the URL to get the components
+        $parsedUrl = parse_url($url);
+
+        // Check if a scheme (protocol) is present
+        if (isset($parsedUrl['scheme'])) {
+            $scheme = $parsedUrl['scheme'];
+
+            // Handle http and https protocols
+            if ($scheme === 'http' || $scheme === 'https') {
+                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
+
+                // Remove "www." if present and extract the domain
+                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
+
+                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
+            } else {
+                // For other protocols, return the part before the ":" symbol
+                return $scheme;
+            }
+        }
+
+        return null; // Return null if no scheme is present
     }
 }

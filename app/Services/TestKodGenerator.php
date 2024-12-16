@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Models\Kod;
 
-class TestKodGenerator
+final class TestKodGenerator
 {
     public function __construct(protected string $length) {}
 
@@ -18,7 +20,7 @@ class TestKodGenerator
         return $kod;
     }
 
-    protected function kodGenerator(): string
+    private function kodGenerator(): string
     {
         $letters = 'abcdefghijklmnopqrstuvwxyz';
         $numbers = '0123456789';

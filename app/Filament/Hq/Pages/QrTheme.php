@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Pages;
 
 use App\Livewire\App\QrKod;
@@ -26,13 +28,18 @@ use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Colors\Color;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use SimpleSoftwareIO\QrCode\Generator;
 
-class QrTheme extends Page
+final class QrTheme extends Page
 {
     use InteractsWithForms;
+
+    public ?array $data = [];
+
+    public $tempLogo = null;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
 
@@ -41,10 +48,6 @@ class QrTheme extends Page
     protected static ?string $navigationLabel = 'QR Theme';
 
     protected static ?string $title = 'QR Theme';
-
-    public ?array $data = [];
-
-    public $tempLogo = null;
 
     public function mount(): void
     {
@@ -68,7 +71,7 @@ class QrTheme extends Page
                         Select::make('kod_id')
                             ->label('Name')
                             ->options(function () {
-                                $kod = KodModel::withoutGlobalScopes(['user'])
+                                $kod = KodModel::withoutGlobalScopes(['owner'])
                                     ->where('parent_id', 1)
                                     ->get();
 
@@ -93,7 +96,7 @@ class QrTheme extends Page
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->content(function () {
-                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()).'" alt="qr" />');
+                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()->__toString()).'" alt="qr" />');
                             }),
                         Actions::make([
                             Action::make('save')
@@ -150,7 +153,7 @@ class QrTheme extends Page
                             ->label('QR Color')
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Get $get, Set $set): void {
-                                if ($state == '') {
+                                if ($state === '') {
                                     $state = null;
                                     $set('color', null);
                                 } elseif (! $this->isValidHexColor($state)) {
@@ -170,7 +173,7 @@ class QrTheme extends Page
                         ColorPicker::make('background_color')
                             ->live()
                             ->afterStateUpdated(function ($state, $old, Set $set) {
-                                if ($state == '') {
+                                if ($state === '') {
                                     $state = null;
                                     $set('background_color', null);
                                 } elseif (! $this->isValidHexColor($state)) {
@@ -468,7 +471,7 @@ class QrTheme extends Page
         }
 
         if ($this->data['style']) {
-            $gen->style($this->data['style'], $this->data['style_size'] ? $this->data['style_size'] : 0.5);
+            $gen->style($this->data['style'], $this->data['style_size'] ? (float) $this->data['style_size'] : 0.5);
         }
 
         if ($this->data['eye']) {
@@ -484,31 +487,16 @@ class QrTheme extends Page
         $gen->errorCorrection('H');
 
         if ($this->tempLogo && file_exists($this->tempLogo)) {
-            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25, true);
+            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } elseif ($this->data['merge']) {
-            $merge = '/storage/app/public/images/system-qr-logos/'.$this->data['merge'];
-            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+            $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } else {
-            $merge = '/storage/app/public/images/qr-logo.png';
-            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.25);
+            $merge = Storage::url('images/system-qr-logos/qr-logo.png');
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         }
 
         return $gen->generate('qr-design');
-    }
-
-    protected function hexToRgb($hex)
-    {
-        $hex = ltrim($hex, '#');
-
-        $r = hexdec(substr($hex, 0, 2));
-        $g = hexdec(substr($hex, 2, 2));
-        $b = hexdec(substr($hex, 4, 2));
-
-        return [
-            'r' => $r,
-            'g' => $g,
-            'b' => $b,
-        ];
     }
 
     public function save()
@@ -540,11 +528,30 @@ class QrTheme extends Page
         }
     }
 
-    protected function isValidHexColor($hex)
+    protected function hexToRgb($hex)
+    {
+        $hex = ltrim($hex, '#');
+
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [
+            'r' => $r,
+            'g' => $g,
+            'b' => $b,
+        ];
+    }
+
+    protected function isValidHexColor($hex): bool
     {
         // Regular expression to match 6-character hex color format
         $hexColorRegex = '/^#([0-9A-Fa-f]{6})$/';
 
-        return preg_match($hexColorRegex, $hex) === 1;
+        if ($hex) {
+            return preg_match($hexColorRegex, $hex) === 1;
+        } else {
+            return false;
+        }
     }
 }

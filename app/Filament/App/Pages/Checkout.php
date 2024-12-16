@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Pages;
 
 use Filament\Pages\Page;
 
-class Checkout extends Page
+final class Checkout extends Page
 {
     protected static ?string $navigationIcon = 'polaris-payment-icon';
 

@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources\ProductResource\Pages;
 
 use App\Filament\Hq\Resources\ProductResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
-class EditProduct extends EditRecord
+final class EditProduct extends EditRecord
 {
     protected static string $resource = ProductResource::class;
 

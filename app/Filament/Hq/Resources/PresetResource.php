@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\PresetResource\Pages;
@@ -12,23 +14,30 @@ use Filament\Tables;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 
-class PresetResource extends Resource
+final class PresetResource extends Resource
 {
     protected static ?string $model = Preset::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function getBreadcrumb(): string
+    {
+        return false;
+    }
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Select::make('action_type_id')
-                    ->relationship('actionType', 'id')
+                    ->relationship('actionType', 'action')
                     ->required(),
                 FileUpload::make('logo')
                     ->dehydrated(false)
                     ->disk('public')
                     ->directory('images/presets')
+                    ->visibility('public')
+                    ->acceptedFileTypes(['image/svg+xml'])
                     ->getUploadedFileNameForStorageUsing(fn ($record) => strtolower(str_replace(' ', '', $record->name)).'.svg'),
                 Forms\Components\TextInput::make('name')
                     ->required()
@@ -51,7 +60,7 @@ class PresetResource extends Resource
                         $name = strtolower(str_replace(' ', '', $record->name));
                         $timestamp = time(); // Get the current timestamp
 
-                        return asset('storage/images/presets/'.$name.'.svg').'?v='.$timestamp;
+                        return Storage::url('images/presets/'.$name.'.svg').'?v='.$timestamp;
                     }),
                 Tables\Columns\TextColumn::make('sub')
                     ->sortable()

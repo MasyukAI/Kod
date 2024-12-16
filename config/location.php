@@ -11,7 +11,7 @@ return [
     |
     */
 
-    'driver' => \App\Http\Drivers\Ip2Location::class,
+    'driver' => App\Http\Drivers\Ip2Location::class,
 
     /*
     |--------------------------------------------------------------------------

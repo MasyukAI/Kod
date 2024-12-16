@@ -1,11 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Pages;
 
 use Filament\Pages\Page;
 
-class Cart extends Page
+final class Cart extends Page
 {
+    public $content;
+
     protected static ?string $navigationIcon = 'heroicon-o-shopping-cart';
 
     protected static string $view = 'filament.app.pages.cart';
@@ -13,8 +17,6 @@ class Cart extends Page
     protected static bool $shouldRegisterNavigation = true;
 
     protected static ?int $navigationSort = 35;
-
-    public $content;
 
     protected ?string $heading = '';
 

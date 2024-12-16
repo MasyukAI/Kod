@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Qr;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
-class QrSeeder extends Seeder
+final class QrSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -36,7 +38,7 @@ class QrSeeder extends Seeder
             'eye_color_outer_1' => null,
             'eye_color_inner_2' => null,
             'eye_color_outer_2' => null,
-            'merge' => 'https://raw.githubusercontent.com/umarmaxx/kod/main/qr/matrix3d.png',
+            'merge' => 'matrix.png',
             'merge_percentage' => 0.25,
             'encoding' => null,
             'error_correction' => null,

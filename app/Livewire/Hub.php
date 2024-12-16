@@ -1,10 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire;
 
 use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
+use Browser;
+use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -18,7 +22,7 @@ use Livewire\Component;
 use Stevebauman\Location\Facades\Location;
 
 #[Layout('components.layouts.hub')]
-class Hub extends Component
+final class Hub extends Component
 {
     public $hubs;
 
@@ -73,18 +77,18 @@ class Hub extends Component
             $this->query();
         }
 
+        if (is_null($this->hubs)) {
+            redirect('/'.$this->inputKod.'?log=hub');
+
+            return;
+        }
+
         if (request()->headers->get('referer') !== config('app.url').'/') {
             if (request()->query('qr')) {
                 $this->log(['accessed_at' => now(), 'method' => 'qr']);
             } else {
                 $this->log(['accessed_at' => now(), 'method' => 'link']);
             }
-        }
-
-        if (is_null($this->hubs)) {
-            redirect('/'.$this->inputKod.'?log=hub');
-
-            return;
         }
 
         $endpoint = config('filesystems.disks.spaces.url').'/';
@@ -104,15 +108,15 @@ class Hub extends Component
 
         try {
             $fileExists = Storage::disk('spaces')->exists($logo);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             $fileExists = false;
         }
 
-        $img = $this->hubs[0]['theme'] === null ? 'storage/images/logo.png' : 'storage/images/logo-whitebg.png';
+        $img = $this->hubs[0]['theme'] === null ? 'images/ui/logo-dark.png' : 'images/ui/logo.png';
 
         $version = Cache::get('hl-'.$this->hubs[0]['kodId']);
 
-        $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : asset($img);
+        $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : Storage::url($img);
     }
 
     protected function sanitize(string $inputKod): string
@@ -150,6 +154,7 @@ class Hub extends Component
                 ->select([
                     'kods.id as kodId',
                     'kods.user_id',
+                    'kods.company_id',
                     'kods.theme',
                     'subs.preset_id',
                     'hubs.sort',
@@ -168,7 +173,7 @@ class Hub extends Component
                 $this->hubs = $this->addLogoName($result);
                 Cache::put($cacheKey, $this->hubs, now()->addDays(7));
             } else {
-                $kod = \App\Models\Kod::withoutGlobalScope('user')
+                $kod = \App\Models\Kod::withoutGlobalScope('owner')
                     ->where('kod', $this->theKod)
                     ->whereNull('parent_id')
                     ->where('country', $this->country)
@@ -180,6 +185,7 @@ class Hub extends Component
                         'kodId' => $kod->id,
                         'theme' => $kod->theme,
                         'user_id' => $kod->user_id,
+                        'company_id' => $kod->company_id,
                     ]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
@@ -210,10 +216,6 @@ class Hub extends Component
 
     protected function log(array $data = []): void
     {
-        if (Auth::id() === $this->hubs[0]['user_id']) {
-            return;
-        }
-
         $kodLogSession = $this->logSession();
 
         // Prepare base data
@@ -237,7 +239,7 @@ class Hub extends Component
 
         unset($location['driver']);
 
-        $browser = \Browser::detect();
+        $browser = Browser::detect();
 
         return KodLogSession::firstOrCreate(
             ['session_id' => Session::getId()],

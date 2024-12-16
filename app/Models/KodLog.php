@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class KodLog extends Model
+final class KodLog extends Model
 {
     /** @use HasFactory<\Database\Factories\KodAccessFactory> */
     //    use HasFactory;

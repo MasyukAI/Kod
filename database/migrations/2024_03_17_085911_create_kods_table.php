@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Models\Company;
 use App\Models\Preset;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
@@ -15,7 +18,8 @@ return new class extends Migration
     {
         Schema::create('kods', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->constrained();
+            $table->foreignIdFor(User::class)->nullable()->constrained();
+            $table->foreignIdFor(Company::class)->nullable()->constrained();
             $table->foreignId('parent_id')->nullable()->constrained('kods');
             $table->foreignIdFor(Preset::class)->nullable()->constrained();
             $table->string('kod', 33);
@@ -26,6 +30,7 @@ return new class extends Migration
             $table->string('is_secure')->default(0);
             $table->boolean('is_premium')->default(false);
             $table->boolean('is_test')->default(false);
+            $table->boolean('is_private')->default(false);
             $table->string('theme')->nullable();
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();

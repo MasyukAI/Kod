@@ -1,8 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
 use App\Http\Responses\LogoutResponse;
+use App\Models\Permission;
+use App\Models\Role;
+use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Field;
@@ -13,14 +18,21 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Permission\PermissionRegistrar;
 
-class AppServiceProvider extends ServiceProvider
+final class AppServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
      */
     public function boot(): void
     {
+        app(PermissionRegistrar::class)
+            ->setPermissionClass(Permission::class)
+            ->setRoleClass(Role::class);
+
+        FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
+
         Model::unguard();
 
         Pivot::unguard();
@@ -47,10 +59,11 @@ class AppServiceProvider extends ServiceProvider
         });
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch) {
-            $panelSwitch->visible(fn (): bool => auth()->user()?->hasAnyRole([
-                'admin',
-                'super',
-            ]));
+            $panelSwitch
+                ->labels([
+                    'company' => 'Teams',
+                    'hq' => 'HQ',
+                ]);
         });
 
         Field::macro('tooltip', function (string $tooltip) {

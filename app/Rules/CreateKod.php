@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Rules;
 
 use App\Models\Kod;
@@ -7,7 +9,7 @@ use App\Models\ReservedKod;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-class CreateKod implements ValidationRule
+final class CreateKod implements ValidationRule
 {
     public function __construct(private $country, private $affix) {}
 
@@ -28,7 +30,7 @@ class CreateKod implements ValidationRule
 
         $country = $this->country ? auth()->user()->country_code : null;
 
-        $exists = Kod::withoutGlobalScopes(['user'])
+        $exists = Kod::withoutGlobalScopes(['owner'])
             ->where('kod', $kod)
             ->whereNull('parent_id')
             ->where('country', $country)

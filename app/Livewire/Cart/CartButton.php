@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Cart;
 
+use Cart;
 use Livewire\Component;
 
-class CartButton extends Component
+final class CartButton extends Component
 {
     public $itemCount;
 
@@ -22,7 +25,7 @@ class CartButton extends Component
     public function updateCart(CartService $cart)
     {
         $this->itemCount = $cart->getItemsTotal();
-        $this->totalPrice = \Cart::getTotal();
+        $this->totalPrice = Cart::getTotal();
     }
 
     public function render()

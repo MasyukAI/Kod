@@ -13,17 +13,14 @@
         data-type="page_item"
     >
         @php
-            $imagePath = 'storage/images/presets/' . strtolower($sub->logo) . '.svg';
+            $imagePath = 'images/presets/' . strtolower($sub->logo) . '.svg';
         @endphp
 
-        @if (file_exists(public_path($imagePath)))
-            <img
-                class="absolute left-[9px] block h-[43px] w-[43px] rounded-[8px] object-cover align-middle"
-                data-src="{{ asset($imagePath) }}"
-                src="{{ asset($imagePath) }}"
-                alt="{{ strtolower($sub->name) }}"
-            />
-        @endif
+        <img
+            class="absolute left-[9px] block h-[43px] w-[43px] rounded-[8px] object-cover align-middle"
+            src="{{ Storage::url($imagePath) }}"
+            alt="{{ strtolower($sub->name) }}"
+        />
 
         <span class="w-[70%] break-words text-center">
             <div>{{ $sub->name }}</div>

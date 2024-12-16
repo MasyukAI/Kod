@@ -9,7 +9,7 @@
             content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ asset('storage/images/favicon.ico') }}" type="image/x-icon" />
+        <link rel="icon" href="{{ Storage::url('images/ui/favicon.ico') }}" type="image/x-icon" />
         <title>@ Hub</title>
         @livewireStyles
         @vite('resources/js/hub.js')
