@@ -25,9 +25,10 @@ final class DatabaseSeeder extends Seeder
             EmployeeshipSeeder::class,
             ActionTypeSeeder::class,
             PresetSeeder::class,
+            MediaSeeder::class,
             KodSeeder::class,
             QrSeeder::class,
-            WorldSeeder::class,
+                        WorldSeeder::class,
         ]);
     }
 }

@@ -26,14 +26,15 @@ final class ComposeEmail implements ActionTypeInterface
         return [
             TextInput::make('email')
                 ->required()
+                ->maxLength(255)
                 ->columnStart(1)
                 ->live()
                 ->email()
+                ->rules(['email:rfc,dns'])
                 ->afterStateUpdated(function ($state, callable $set) {
-                    // Perform phone number validation when state is updated
                     $validator = Validator::make(
                         ['email' => $state],
-                        ['email' => 'email'] // AUTO detects country from the phone number
+                        ['email' => 'email:rfc,dns']
                     );
 
                     if ($validator->fails()) {

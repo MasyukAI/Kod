@@ -54,28 +54,16 @@ use Illuminate\Support\Str;
 
 final class Subs extends ManageRelatedRecords
 {
-    public array $data = [];
-
-    public bool $checkAvailability = false;
-
-    public ?bool $kodAvailability = null;
-
-    public string $primary;
-
-    public string $prefix = '';
-
-    public string $suffix = '';
-
-    public ?string $preset_value = null;
-
     protected static ?array $selectedPresetIdsCache = null;
-
     protected static string $resource = KodResource::class;
-
     protected static string $relationship = 'subs';
-
     protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
-
+    public array $data = [];
+    public bool $checkAvailability = false;
+    public ?bool $kodAvailability = null;
+    public string $primary;
+    public string $prefix = '';
+    public string $suffix = '';
     protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -86,20 +74,6 @@ final class Subs extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Subs';
-    }
-
-    public static function getCleanOptionString($preset, $primary): string
-    {
-        $image = Str::of($preset->name)->replace(' ', '')->lower();
-        $sub = $primary.'/'.$preset->sub;
-
-        return
-            view('filament.components.select-preset-result')
-                ->with('name', $preset->name)
-                ->with('sub', $sub)
-                ->with('image', $image)
-                ->render();
-
     }
 
     public function getTitle(): string|Htmlable
@@ -238,18 +212,19 @@ final class Subs extends ManageRelatedRecords
                             $query->where('action', $data['value']);
                         }
                     }),
+                TernaryFilter::make('kods.preset_id')->label('Preset')
+                    ->queries(
+                        true: fn (Builder $query) => $query->whereNotNull('kods.preset_id'),
+                        false: fn (Builder $query) => $query->whereNull('kods.preset_id', ),
+                        blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
+                    ),
                 TernaryFilter::make('kods.is_active')->label('Active'),
                 TernaryFilter::make('kods.is_secure')->label('Security')
-                    ->query(function (Builder $query, array $data) {
-                        if (! ($data['value'] === null)) {
-                            $query->when($data['value'] === 1, function ($q) {
-                                $q->where('is_secure', '!=', '0');  // True if is_secure is any non-zero string
-                            })
-                                ->when($data['value'] === 0, function ($q) {
-                                    $q->where('is_secure', '0');  // True if is_secure is '0'
-                                });
-                        }
-                    }),
+                    ->queries(
+                        true: fn (Builder $query) => $query->whereNotNull('kods.is_secure'),
+                        false: fn (Builder $query) => $query->where('kods.is_secure', "0"),
+                        blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
+                    ),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
@@ -356,12 +331,6 @@ final class Subs extends ManageRelatedRecords
                         'class' => 'subs-preset',
                     ])
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
-                        //                        $action->color(function (): string {
-                        //                            return $this->preset_value ? 'primary' : 'gray';
-                        //                        });
-                        //                        $action->disabled(function (): bool {
-                        //                            return $this->preset_value ? false : true;
-                        //                        });
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -385,7 +354,7 @@ final class Subs extends ManageRelatedRecords
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $kodData['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
-                            $kodData['company_id'] = auth()->user()->currentCompany->id;
+                            $kodData['company_id'] = Filament::getTenant()->id;
                         }
 
                         unset($kodData['value']);
@@ -607,6 +576,7 @@ final class Subs extends ManageRelatedRecords
             Select::make('preset_id')
                 ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Preset Sub</span></span>')))
                 ->live()
+                ->validationAttribute('Preset Sub')
                 ->preload()
                 ->allowHtml()
                 ->required()
@@ -701,10 +671,24 @@ final class Subs extends ManageRelatedRecords
         return $selectedPresetIds;
     }
 
-    protected function canCreate(): bool
+    public static function getCleanOptionString($preset, $primary): string
     {
-        return true;
+        $image = Str::of($preset->name)->replace(' ', '')->lower();
+        $sub = $primary.'/'.$preset->sub;
 
-        return $this->record->subs->count() < 2;
+        return
+            view('filament.components.select-preset-result')
+                ->with('name', $preset->name)
+                ->with('sub', $sub)
+                ->with('image', $image)
+                ->render();
+
     }
+
+//    protected function canCreate(): bool
+//    {
+//        return true;
+//
+//        return $this->record->subs->count() < 2;
+//    }
 }

@@ -207,16 +207,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.334.6",
+            "version": "3.334.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "2b0be3aded849d3b7bb0b53ea3295c7cecdeeee7"
+                "reference": "8e0104e95a1edba209e077e6c4212b8cca04686f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/2b0be3aded849d3b7bb0b53ea3295c7cecdeeee7",
-                "reference": "2b0be3aded849d3b7bb0b53ea3295c7cecdeeee7",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/8e0104e95a1edba209e077e6c4212b8cca04686f",
+                "reference": "8e0104e95a1edba209e077e6c4212b8cca04686f",
                 "shasum": ""
             },
             "require": {
@@ -299,9 +299,9 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.334.6"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.334.7"
             },
-            "time": "2024-12-13T19:18:29+00:00"
+            "time": "2024-12-16T19:09:36+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -4276,16 +4276,16 @@
         },
         {
             "name": "hugomyb/filament-media-action",
-            "version": "v3.1.1.4",
+            "version": "v3.1.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/hugomyb/filament-media-action.git",
-                "reference": "44885f5b8d1fe6f9db3bda81a64b6a724f8108e6"
+                "reference": "f7280a07d46e174de11f4be10fb0ba3cbfa50f2d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hugomyb/filament-media-action/zipball/44885f5b8d1fe6f9db3bda81a64b6a724f8108e6",
-                "reference": "44885f5b8d1fe6f9db3bda81a64b6a724f8108e6",
+                "url": "https://api.github.com/repos/hugomyb/filament-media-action/zipball/f7280a07d46e174de11f4be10fb0ba3cbfa50f2d",
+                "reference": "f7280a07d46e174de11f4be10fb0ba3cbfa50f2d",
                 "shasum": ""
             },
             "require": {
@@ -4345,7 +4345,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-12-06T08:17:20+00:00"
+            "time": "2024-12-17T08:03:25+00:00"
         },
         {
             "name": "ip2location/ip2location-laravel",
@@ -6767,16 +6767,16 @@
         },
         {
             "name": "matomo/device-detector",
-            "version": "6.4.1",
+            "version": "6.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/matomo-org/device-detector.git",
-                "reference": "0d364e0dd6c177da3c24cd4049178026324fd7ac"
+                "reference": "806e52d214b05ddead1a1d4304c7592f61f95976"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/0d364e0dd6c177da3c24cd4049178026324fd7ac",
-                "reference": "0d364e0dd6c177da3c24cd4049178026324fd7ac",
+                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/806e52d214b05ddead1a1d4304c7592f61f95976",
+                "reference": "806e52d214b05ddead1a1d4304c7592f61f95976",
                 "shasum": ""
             },
             "require": {
@@ -6832,7 +6832,7 @@
                 "source": "https://github.com/matomo-org/matomo",
                 "wiki": "https://dev.matomo.org/"
             },
-            "time": "2024-09-24T13:50:04+00:00"
+            "time": "2024-12-16T16:38:01+00:00"
         },
         {
             "name": "maxmind-db/reader",
@@ -9546,6 +9546,7 @@
                 "issues": "https://github.com/ryangjchandler/blade-tabler-icons/issues",
                 "source": "https://github.com/ryangjchandler/blade-tabler-icons/tree/v2.3.0"
             },
+            "abandoned": "secondnetwork/blade-tabler-icons",
             "time": "2024-03-12T23:54:24+00:00"
         },
         {

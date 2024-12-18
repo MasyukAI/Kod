@@ -66,7 +66,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         'profile_photo_url',
     ];
 
-    public function kod(): HasMany
+    public function kods(): HasMany
     {
         return $this->hasMany(Kod::class)->whereNull('parent_id');
     }
@@ -119,15 +119,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     public function allCompanies(): Collection
     {
         return $this->ownedCompanies->merge($this->companies)->sortBy('name');
-    }
-
-    public function canCreateKod(): bool
-    {
-        if ($this->hasRole('super') || $this->hasRole('admin')) {
-            return true;
-        }
-
-        return $this->kod()->count() < 2;
     }
 
     public function qrCodes(): HasMany
@@ -218,7 +209,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         self::created(function ($user) {
             $user->assignRole('koder');
 
-            $user->kod()->create([
+            $user->kods()->create([
                 'kod' => (new TestKodGenerator(5))(),
                 'is_test' => true,
             ]);

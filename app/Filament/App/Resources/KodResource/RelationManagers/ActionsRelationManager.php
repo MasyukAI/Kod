@@ -26,6 +26,7 @@ use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Enums\ActionsPosition;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -76,6 +77,48 @@ final class ActionsRelationManager extends RelationManager
             ->schema(
                 $fields
             )->model(Action::class);
+    }
+
+    protected function selectField()
+    {
+        return [
+            Forms\Components\Select::make('action_type_id')
+                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
+                ->columnSpan(1)
+                ->required()
+                ->live()
+                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
+                ->afterStateUpdated(function ($state, Set $set) {
+                    $set('action_type', ActionType::find($state)?->action);
+                })
+                ->hiddenOn('edit'),
+            Hidden::make('action_type'),
+        ];
+    }
+
+    protected function bottomField()
+    {
+        return [
+            Forms\Components\TextInput::make('name')
+                ->required()
+                ->label('Action Name')
+                ->maxLength(255)
+                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
+                ->autocapitalize('words')
+                ->columnSpan(1)
+                ->columnStart(1),
+            Forms\Components\Toggle::make('is_active')
+                ->columnStart(1)
+                ->label('Active')
+                ->default(true)
+                ->before(function ($state) {
+                    if ($state) {
+                        if ($this->getOwnerRecord()->action) {
+                            $this->getOwnerRecord()->action->update(['is_active' => false]);
+                        }
+                    }
+                }),
+        ];
     }
 
     public function table(Table $table): Table
@@ -158,7 +201,7 @@ final class ActionsRelationManager extends RelationManager
                     ->icon('heroicon-m-plus')
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-                        $action->disabled(fn (): bool => ! self::$valid !== false);
+//                        $action->disabled(fn (): bool => ! self::$valid !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
@@ -200,16 +243,23 @@ final class ActionsRelationManager extends RelationManager
                         })
                         ->modalSubmitAction(function (StaticAction $action, $livewire) {
                             $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-                            $action->disabled(fn (): bool => ! self::$valid !== false);
+//                            $action->disabled(fn (): bool => ! self::$valid !== false);
                             $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                         })
-                        ->modalHeading(fn ($record) => 'Edit '.($record->name ?? $record->action_type))
+                        ->modalHeading(fn ($record) => 'Edit '.$record->action_type)
                         ->mutateFormDataUsing(function ($data, $record) {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
                             $data = $classWithNamespace::setMutateDataForm($data);
 
                             return $data;
                         })
+                        ->successNotification(
+                            Notification::make()
+                                ->success()
+                                ->icon('eos-keyboard-return')
+                                ->title('Action Updated')
+                                ->body('The action has been updated sucessfully.'),
+                        )
                         ->after(function ($record, Livewire $livewire) {
                             if (! $record->is_active) {
                                 if (empty($this->getOwnerRecord()->action)) {
@@ -220,6 +270,13 @@ final class ActionsRelationManager extends RelationManager
                             $this->forgetCache();
                         }),
                     Tables\Actions\DeleteAction::make()
+                        ->successNotification(
+                            Notification::make()
+                                ->success()
+                                ->icon('eos-keyboard-return')
+                                ->title('Action Deleted')
+                                ->body('The action has been deleted sucessfully.'),
+                        )
                         ->hidden(fn ($record) => (bool) $record->is_active),
                 ]),
             ])
@@ -239,7 +296,17 @@ final class ActionsRelationManager extends RelationManager
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>'))),
             ])
-            ->paginated(false);
+            ->filters([
+                SelectFilter::make('action_type')
+                    ->label('Action Type')
+                    ->options(ActionType::all()->pluck('action', 'action'))
+                    ->query(function (Builder $query, array $data) {
+                        if (! empty($data['value'])) {
+                            $query->where('action', $data['value']);
+                        }
+                    }),
+            ])
+            ->paginated(true);
     }
 
     public function forgetCache(): void
@@ -248,45 +315,5 @@ final class ActionsRelationManager extends RelationManager
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
         $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
-    }
-
-    protected function selectField()
-    {
-        return [
-            Forms\Components\Select::make('action_type_id')
-                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->columnSpan(1)
-                ->required()
-                ->live()
-                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
-                ->afterStateUpdated(function ($state, Set $set) {
-                    $set('action_type', ActionType::find($state)?->action);
-                })
-                ->hiddenOn('edit'),
-            Hidden::make('action_type'),
-        ];
-    }
-
-    protected function bottomField()
-    {
-        return [
-            Forms\Components\TextInput::make('name')
-                ->label('Action Name')
-                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
-                ->autocapitalize('words')
-                ->columnSpan(1)
-                ->columnStart(1),
-            Forms\Components\Toggle::make('is_active')
-                ->columnStart(1)
-                ->label('Active')
-                ->default(true)
-                ->before(function ($state) {
-                    if ($state) {
-                        if ($this->getOwnerRecord()->action) {
-                            $this->getOwnerRecord()->action->update(['is_active' => false]);
-                        }
-                    }
-                }),
-        ];
     }
 }

@@ -19,7 +19,7 @@ final class KodPathGenerator implements PathGenerator
     }
 
     /*
-     * Get a unique base path for the given media.
+     * Get the path for conversions of the given media, relative to the root storage path.
      */
 
     public function getPathForConversions(Media $media): string
@@ -28,7 +28,7 @@ final class KodPathGenerator implements PathGenerator
     }
 
     /*
-     * Get the path for conversions of the given media, relative to the root storage path.
+     * Get the path for responsive images of the given media, relative to the root storage path.
      */
 
     public function getPathForResponsiveImages(Media $media): string
@@ -37,7 +37,7 @@ final class KodPathGenerator implements PathGenerator
     }
 
     /*
-     * Get the path for responsive images of the given media, relative to the root storage path.
+     * Get a unique base path for the given media.
      */
 
     private function getBasePath(Media $media): string
@@ -57,8 +57,6 @@ final class KodPathGenerator implements PathGenerator
             } else {
                 $basePath .= '/'.Str::lower(Str::substr($media->file_name, 0, 1));
             }
-
-            dd($basePath);
 
             return $basePath;
         }

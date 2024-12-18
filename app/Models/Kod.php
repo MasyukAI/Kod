@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use OwenIt\Auditing\Contracts\Auditable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -34,6 +35,23 @@ final class Kod extends Model implements Auditable, HasMedia
         //        'is_premium' => 'boolean',
         'is_test' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        parent::booted();
+
+        self::addGlobalScope('owner', function ($query) {
+            if (auth()->check()) {
+                $panelId = Filament::getCurrentPanel()->getId();
+
+                if ($panelId === 'app') {
+                    $query->where('user_id', auth()->user()->id);
+                } elseif ($panelId === 'company') {
+                    $query->where('company_id', Filament::getTenant()->id);
+                }
+            }
+        });
+    }
 
     public function user(): BelongsTo
     {
@@ -126,44 +144,12 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->hasMany(Action::class);
     }
 
-    protected static function booted(): void
-    {
-        parent::booted();
-
-        //        self::addGlobalScope('user', function ($query) {
-        //            if (auth()->check()) {
-        //                $query->where('user_id', auth()->id());
-        //            }
-        //        });
-
-        self::addGlobalScope('owner', function ($query) {
-            if (auth()->check()) {
-                $user = auth()->user();
-                $panelId = Filament::getCurrentPanel()->getId();
-
-                // Determine query condition based on the current panel
-                if ($panelId === 'app') {
-                    $query->where('user_id', $user->id);
-                } elseif ($panelId === 'company') {
-                    $query->where('company_id', $user->currentCompany->id);
-                }
-            }
-        });
-    }
-
     protected function ownerType(): Attribute
     {
         return Attribute::make(
             get: fn () => $this->user ? 'user' : ($this->company ? 'company' : null)
         );
     }
-
-    //    protected $casts = [
-    //        'is_valid' => 'boolean',
-    //        'is_hub' => 'boolean',
-    //        'searched_at' => 'datetime',
-    //        'accessed_at' => 'datetime',
-    //    ];
 
     protected function owner(): Attribute
     {

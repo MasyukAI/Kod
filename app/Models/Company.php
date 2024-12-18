@@ -45,7 +45,7 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
         return $this->owner->profile_photo_url;
     }
 
-    public function kod(): HasMany
+    public function kods(): HasMany
     {
         return $this->hasMany(Kod::class)->whereNull('parent_id');
     }
