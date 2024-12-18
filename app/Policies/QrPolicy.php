@@ -8,7 +8,7 @@ use App\Models\Qr;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-final class QrCodePolicy
+final class QrPolicy
 {
     use HandlesAuthorization;
 
@@ -33,6 +33,7 @@ final class QrCodePolicy
      */
     public function create(User $user): bool
     {
+        //        return true;
         return $user->can('create_qr::code');
     }
 
@@ -41,6 +42,7 @@ final class QrCodePolicy
      */
     public function update(User $user, Qr $qrCode): bool
     {
+        //        return true;
         return $user->can('update_qr::code');
     }
 

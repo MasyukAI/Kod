@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\App\Pages\Auth\Login;
 use App\Models\SocialiteUser;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
@@ -37,7 +38,7 @@ final class HqPanelProvider extends PanelProvider
             ->darkMode(true, true)
             ->darkModeBrandLogo(Storage::url('images/ui/logo.png'))
             ->favicon(Storage::url('images/ui/favicon.ico'))
-            ->login()
+            ->login(Login::class)
             ->breadcrumbs(false)
             ->colors([
                 'gray' => '#081c15',

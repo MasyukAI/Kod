@@ -11,8 +11,10 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use libphonenumber\PhoneNumberType as libPhoneNumberType;
 use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
+use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
 final class ConnectwithFaceTime implements ActionTypeInterface
 {
@@ -35,6 +37,7 @@ final class ConnectwithFaceTime implements ActionTypeInterface
     {
         return [
             Radio::make('facetime_type')
+                ->required()
                 ->hiddenLabel()
                 ->inline()
                 ->live()
@@ -47,19 +50,20 @@ final class ConnectwithFaceTime implements ActionTypeInterface
             PhoneInput::make('facetime_phone')
                 ->label('Phone Number')
                 ->columnStart(1)
-                ->validationMessages([
-                    'phone' => 'The :attribute number is not valid.',
-                ])
                 ->required()
+                ->focusNumberFormat(PhoneInputNumberType::E164)
+                ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
+                ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->ipLookup(function () {
                     return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
                 })
                 ->live()
+                ->validationAttribute('phone')
+                ->validateFor('AUTO',[libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
                 ->afterStateUpdated(function ($state, callable $set) {
-                    // Perform phone number validation when state is updated
                     $validator = Validator::make(
                         ['phone' => $state],
-                        ['phone' => 'phone:AUTO'] // AUTO detects country from the phone number
+                        ['phone' => 'phone:AUTO,mobile'|'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
                     );
 
                     if ($validator->fails()) {
@@ -72,12 +76,14 @@ final class ConnectwithFaceTime implements ActionTypeInterface
             TextInput::make('facetime_email')
                 ->label('Email')
                 ->email()
+                ->maxLength(255)
                 ->columnStart(1)
                 ->required()
+                ->rules(['email:rfc,dns'])
                 ->afterStateUpdated(function ($state, callable $set) {
                     $validator = Validator::make(
                         ['email' => $state],
-                        ['email' => 'email']
+                        ['email' => 'email:rfc,dns']
                     );
 
                     if ($validator->fails()) {

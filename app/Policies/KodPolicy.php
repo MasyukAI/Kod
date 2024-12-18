@@ -6,6 +6,7 @@ namespace App\Policies;
 
 use App\Models\Kod;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 final class KodPolicy
@@ -25,7 +26,7 @@ final class KodPolicy
      */
     public function view(User $user, Kod $kod): bool
     {
-        return $user->can('view_kod');
+        return $kod->owner->id === $user->id || $kod->owner->id === Filament::getTenant()->id;
     }
 
     /**
@@ -33,9 +34,11 @@ final class KodPolicy
      */
     public function create(User $user): bool
     {
-        return true;
+        if ($user->hasRole('super') || $user->hasRole('admin')) {
+            return true;
+        }
 
-        return $user->can('create_kod');
+        return $user->kods()->count() < 2;
     }
 
     /**
@@ -43,7 +46,11 @@ final class KodPolicy
      */
     public function update(User $user, Kod $kod): bool
     {
-        return $user->can('update_kod');
+        if ($user->hasRole('super') || $user->hasRole('admin')) {
+            return true;
+        }
+
+        return $kod->owner->id === $user->id || $kod->owner->id === Filament::getTenant()->id;
     }
 
     /**

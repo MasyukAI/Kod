@@ -10,6 +10,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use libphonenumber\PhoneNumberType as libPhoneNumberType;
 use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
@@ -34,54 +35,39 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
     {
         return [
             PhoneInput::make('whatsapp_phone')
+                ->required()
                 ->label('Phone Number')
                 ->focusNumberFormat(PhoneInputNumberType::E164)
+                ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
+                ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->columnStart(1)
                 ->ipLookup(function () {
                     return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
                 })
-                ->rules(['phone:AUTO'])
-                ->validationMessages([
-                    'phone' => 'The :attribute number is not valid.',
-                ])
                 ->live()
-                ->afterStateUpdated(function ($state, Get $get) {
-                    self::validatePhone($state);
+                ->validationAttribute('phone')
+                ->validateFor('AUTO',[libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
+                ->afterStateUpdated(function ($state, callable $set) {
+                    $validator = Validator::make(
+                        ['phone' => $state],
+                        ['phone' => 'phone:AUTO,mobile'|'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
+                    );
 
-                    if ($state === null && $get('whatsapp_message') !== '') {
+                    if ($validator->fails()) {
+                        self::$phoneValidity = false;
+                        self::setValidAction(false);
+                    } else {
+                        self::$phoneValidity = true;
                         self::setValidAction();
                     }
                 })
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
             Textarea::make('whatsapp_message')
-                ->afterStateUpdated(function ($state, Get $get) {
-                    if ($get('whatsapp_phone') !== '') {
-                        self::validatePhone($get('whatsapp_phone'));
-                    } elseif (! empty($state)) {
-                        self::setValidAction();
-                    }
-                })
-                ->live()
+                ->maxLength(2000)
                 ->label('Message')
                 ->columnStart(1)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
         ];
-    }
-
-    public static function validatePhone($phone): void
-    {
-        $validator = Validator::make(
-            ['phone' => $phone],
-            ['phone' => 'phone:AUTO'] // AUTO detects country from the phone number
-        );
-
-        if ($validator->fails()) {
-            self::$phoneValidity = false;
-            self::setValidAction(false);
-        } else {
-            self::$phoneValidity = true;
-            self::setValidAction();
-        }
     }
 
     public static function visibleTo($actionType): bool

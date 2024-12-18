@@ -660,7 +660,10 @@ final class QrKod extends Component implements HasForms
         $this->form->model($qr)->saveRelationships();
 
         if ($qr->merge) {
+
             $this->delete();
+
+            dd($qr);
         }
 
         $this->record->refresh();
@@ -672,6 +675,7 @@ final class QrKod extends Component implements HasForms
             ->iconColor('success')
             ->color('success')
             ->send();
+
     }
 
     public function delete(): void

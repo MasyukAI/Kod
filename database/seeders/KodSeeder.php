@@ -21,14 +21,63 @@ final class KodSeeder extends Seeder
                 'name' => 'qr',
             ]);
 
-        Kod::factory()
-            ->create([
-                'user_id' => 1,
-                'parent_id' => 1,
+        $kods = [
+            [
                 'sub' => 'qr/matrix',
                 'kod' => 'matrix',
                 'name' => 'The Matrix',
+            ],
+            [
+                'sub' => 'qr/blackngold',
+                'kod' => 'blackngold',
+                'name' => 'Black & Gold',
+            ],
+            [
+                'sub' => 'qr/limepurple',
+                'kod' => 'limepurple',
+                'name' => 'Lime Purple',
+            ],
+            [
+                'sub' => 'qr/casio',
+                'kod' => 'casio',
+                'name' => 'Casio',
+            ],
+            [
+                'sub' => 'qr/radgrad',
+                'kod' => 'radgrad',
+                'name' => 'Rad Grad',
+            ],
+            [
+                'sub' => 'qr/foodie',
+                'kod' => 'foodie',
+                'name' => 'Foodie',
+            ],
+            [
+                'sub' => 'qr/magrove',
+                'kod' => 'Magrove',
+                'name' => 'Magrove',
+            ],
+            [
+                'sub' => 'qr/bluew',
+                'kod' => 'bluew',
+                'name' => 'Bluew',
+            ],
+            [
+                'sub' => 'qr/janco',
+                'kod' => 'JaNCo',
+                'name' => 'JaNCo',
+            ],
+        ];
+
+        foreach ($kods as $kod) {
+            Kod::factory()->create([
+                'user_id' => 1,
+                'parent_id' => 1,
+                'sub' => $kod['sub'],
+                'kod' => $kod['kod'],
+                'name' => $kod['name'],
             ]);
+        }
 
         //        Kod::factory()
         //            ->hasActions(1, [

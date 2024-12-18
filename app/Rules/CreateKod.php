@@ -11,7 +11,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 final class CreateKod implements ValidationRule
 {
-    public function __construct(private $country, private $affix) {}
+    public function __construct(private $country, private $affix, private $exists = null, private $reserved = null) {}
 
     /**
      * Run the validation rule.
@@ -20,10 +20,26 @@ final class CreateKod implements ValidationRule
     {
         if (strlen($value) < 5 || strlen($value) > 30) {
             $fail('The Kod must be between 5 and 30 characters.');
+
+            return;
         }
 
         if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', $value)) {
             $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and .');
+
+            return;
+        }
+
+        if ($this->exists) {
+            $fail('This Kod has already been taken.');
+
+            return;
+        }
+
+        if ($this->reserved) {
+            $fail('This Kod is reserved.');
+
+            return;
         }
 
         $kod = ($this->affix === 'suffix') ? $value.'kod' : 'kod'.$value;
@@ -38,6 +54,8 @@ final class CreateKod implements ValidationRule
 
         if ($exists) {
             $fail('This Kod has already been taken.');
+
+            return;
         }
 
         if ($country) {
@@ -52,6 +70,20 @@ final class CreateKod implements ValidationRule
 
         if ($reserved) {
             $fail('This Kod is reserved.');
+
+            return;
+        }
+
+        if (strlen($value) < 5 || strlen($value) > 30) {
+            $fail('The Kod must be between 5 and 30 characters.');
+
+            return;
+        }
+
+        if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', $value)) {
+            $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and .');
+
+            return;
         }
     }
 }

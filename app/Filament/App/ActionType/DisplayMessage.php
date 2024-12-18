@@ -32,6 +32,9 @@ final class DisplayMessage implements ActionTypeInterface
                 ->columnSpanFull()
                 ->live(debounce: 500)
                 ->afterStateUpdated(function ($state) {
+                    // Ensure $state is always a string
+                    $state = (string) $state;
+
                     if (strlen($state) > 0 && strlen($state) <= 3000) {
                         self::setValidAction();
                     } else {

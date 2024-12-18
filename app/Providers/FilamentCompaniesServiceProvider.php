@@ -43,8 +43,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 use Wallo\FilamentCompanies\Actions\GenerateRedirectForProvider;
-use Wallo\FilamentCompanies\Enums\Feature;
-use Wallo\FilamentCompanies\Enums\Provider;
 use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\Pages\Auth\Login;
 use Wallo\FilamentCompanies\Pages\Auth\Register;
@@ -80,7 +78,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->updateProfileInformation()
                     ->updatePasswords()
                     ->setPasswords()
-                    ->connectedAccounts()
+//                    ->connectedAccounts()
                     ->manageBrowserSessions()
                     ->accountDeletion()
                     ->profilePhotos()
@@ -88,11 +86,11 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->companies(invitations: true)
                     ->termsAndPrivacyPolicy()
                     ->notifications()
-                    ->modals()
-                    ->socialite(
-                        providers: [Provider::Github],
-                        features: [Feature::RememberSession, Feature::ProviderAvatars],
-                    ),
+                    ->modals(),
+                //                    ->socialite(
+                //                        providers: [Provider::Github],
+                //                        features: [Feature::RememberSession, Feature::ProviderAvatars],
+                //                    ),
                 FilamentShieldPlugin::make(),
             )
             ->registration(Register::class)

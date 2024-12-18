@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'login-via' => 'Or log in via',
+    'login-via' => 'Or log in viasss',
 
     'login-failed' => 'Login failed, please try again.',
 

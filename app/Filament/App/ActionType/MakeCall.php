@@ -6,9 +6,13 @@ namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use libphonenumber\PhoneNumberType as libPhoneNumberType;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
+use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
 final class MakeCall implements ActionTypeInterface
 {
@@ -16,7 +20,13 @@ final class MakeCall implements ActionTypeInterface
 
     public static function getDataFillForm($record): array
     {
-        $record['phone'] = $record['value'];
+        if (Str::startsWith($record['value'], '+')) {
+            $record['phone_type'] = 'call_phone';
+            $record['call_phone'] = $record['value'];
+        } else {
+            $record['phone_type'] = 'call_custom';
+            $record['call_custom'] = $record['value'];
+        }
 
         return $record->toArray();
     }
@@ -24,19 +34,31 @@ final class MakeCall implements ActionTypeInterface
     public static function getFields($ownerRecord): array
     {
         return [
-            PhoneInput::make('phone')
+            Radio::make('phone_type')
+                ->required()
+                ->hiddenLabel()
+                ->inline()
+                ->live()
+                ->columnStart(1)
+                ->options([
+                    'call_phone' => 'Standard',
+                    'call_custom' => 'Toll-Free',
+                ])
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+            PhoneInput::make('call_phone')
                 ->label('Phone Number')
                 ->columnStart(1)
-                ->validationMessages([
-                    'phone' => 'The :attribute number is not valid.',
-                ])
                 ->required()
                 ->live()
+                ->focusNumberFormat(PhoneInputNumberType::E164)
+                ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
+                ->inputNumberFormat(PhoneInputNumberType::E164)
+                ->validationAttribute('phone')
+                ->validateFor('AUTO',[libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
                 ->afterStateUpdated(function ($state, callable $set) {
-                    // Perform phone number validation when state is updated
                     $validator = Validator::make(
                         ['phone' => $state],
-                        ['phone' => 'phone:AUTO'] // AUTO detects country from the phone number
+                        ['phone' => 'phone:AUTO,!toll_free'] // AUTO detects country from the phone number
                     );
 
                     if ($validator->fails()) {
@@ -45,7 +67,34 @@ final class MakeCall implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('phone_type') === 'call_phone'),
+            PhoneInput::make('call_custom')
+                ->label('Toll-Free')
+                ->required()
+                ->placeholderNumberType('TOLL_FREE')
+                ->columnStart(1)
+                ->live()
+                ->disallowDropdown()
+                ->showFlags(false)
+              ->focusNumberFormat(PhoneInputNumberType::E164)
+                ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
+                ->inputNumberFormat(PhoneInputNumberType::E164)
+                ->validationAttribute('toll free')
+                ->validateFor('AUTO',[libPhoneNumberType::TOLL_FREE], false)
+                ->afterStateUpdated(function ($state, callable $set) {
+                    $validator = Validator::make(
+                        ['phone' => $state],
+                        ['phone' => 'phone:AUTO,toll_free'] // AUTO detects country from the phone number
+                    );
+
+                    if ($validator->fails()) {
+                        self::setValidAction(false);
+                    } else {
+                        self::setValidAction();
+                    }
+                })
+                ->countryStatePath('call_phone_country')
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('phone_type') === 'call_custom'),
         ];
     }
 
@@ -61,8 +110,16 @@ final class MakeCall implements ActionTypeInterface
 
     public static function setMutateDataForm($data): array
     {
-        $data['value'] = $data['phone'];
-        unset($data['phone']);
+        if (array_key_exists('call_phone', $data)) {
+            $data['value'] = $data['call_phone'];
+            unset($data['call_phone']);
+        } elseif (array_key_exists('call_custom', $data)) {
+            $data['value'] = $data['call_custom'];
+            unset($data['call_custom']);
+            unset($data['call_phone_country']);
+        }
+
+        unset($data['phone_type']);
 
         return $data;
     }

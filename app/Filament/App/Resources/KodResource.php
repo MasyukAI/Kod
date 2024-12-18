@@ -59,10 +59,6 @@ use Illuminate\Support\HtmlString;
 
 final class KodResource extends Resource
 {
-    //    public ?bool $kodAvailability = null;
-    //
-    //    public bool $checkAvailability = false;
-
     protected static ?string $model = Kod::class;
 
     protected static ?string $navigationLabel = 'Kods';
@@ -199,9 +195,14 @@ final class KodResource extends Resource
                     ->mountUsing(function ($livewire) {
                         $livewire->kodAvailability = null;
                     })
+                    ->fillForm(function (): array {
+                        return [
+                            'affix' => 'suffix',
+                        ];
+                    })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
-                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
+//                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->icon('heroicon-m-plus')
@@ -214,7 +215,7 @@ final class KodResource extends Resource
                     ->successRedirectUrl(function ($record): string {
                         return match ($record->owner_type) {
                             'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
-                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id]),
+                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => Filament::getTenant()->id]),
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
@@ -229,7 +230,7 @@ final class KodResource extends Resource
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
-                            $data['company_id'] = auth()->user()->currentCompany->id;
+                            $data['company_id'] = Filament::getTenant()->id;
                         }
 
                         $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
@@ -422,8 +423,13 @@ final class KodResource extends Resource
                             if (strlen($state) < 5 || strlen($state) > 30) {
                                 $livewire->kodAvailability = false;
 
+                                $livewire->validateOnly('data.kod', [
+                                    'data.kod' => new CreateKod($get('country'), $get('affix')),
+                                ]);
+
                                 return;
                             }
+
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
                             $country = $get('country') ? auth()->user()->country_code : null;
 
@@ -431,7 +437,7 @@ final class KodResource extends Resource
                                 ->where('kod', $kod)
                                 ->whereNull('parent_id')
                                 ->where('country', $country)
-                                ->exists() || ReservedKod::where('kod', $state)->exists();
+                                ->exists();
 
                             if ($country) {
                                 $reserved = ReservedKod::where('kod', $state)
@@ -443,12 +449,17 @@ final class KodResource extends Resource
                                     ->exists();
                             }
 
-                            if ($exists && $reserved) {
+                            if ($exists || $reserved) {
                                 $livewire->kodAvailability = false;
                             } else {
                                 $livewire->kodAvailability = true;
-                                $livewire->checkAvailability = false;
                             }
+
+                            $livewire->checkAvailability = false;
+
+                            $livewire->validateOnly('data.kod', [
+                                'data.kod' => new CreateKod($get('country'), $get('affix'), $exists, $reserved),
+                            ]);
                         })
                     )
                     ->helperText('5-30 Characters (A-Z a-z 0-9 _-.~)')
@@ -514,7 +525,6 @@ final class KodResource extends Resource
                         }
                     })
                     ->required()
-                    ->default('suffix')
                     ->columnSpan(2)
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
@@ -641,24 +651,4 @@ final class KodResource extends Resource
             ActionsRelationManager::class,
         ];
     }
-
-    //    public function checkAvailability(): bool
-    //    {
-    //        return self::$checkAvailability;
-    //    }
-    //
-    //    public function setCheckAvailability($value): void
-    //    {
-    //        self::$checkAvailability = $value;
-    //    }
-    //
-    //    public function kodAvailability(): ?bool
-    //    {
-    //        return self::$kodAvailability;
-    //    }
-    //
-    //    public function setKodAvailability($value): void
-    //    {
-    //        self::$kodAvailability = $value;
-    //    }
 }

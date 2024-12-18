@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Rules;
+
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Support\Facades\Http;
+
+class ValidateUrl implements ValidationRule
+{
+    public function __construct(private $protocol, private $response = null) {}
+
+    /**
+     * Run the validation rule.
+     */
+    public function validate(string $attribute, mixed $value, Closure $fail): void
+    {
+        if($this->response)
+        {
+            if (!$this->response->successful()) {
+                $fail('The URL could not be accessed');
+
+                return;
+            }
+        }
+
+        $value = $this->protocol.$value;
+
+        if (!filter_var($value, FILTER_VALIDATE_URL)) {
+            $fail('The URL is not in a valid format.');
+            return;
+        }
+
+        try {
+            $response = Http::get($value);
+
+            if (!$response->successful()) {
+                $fail('The URL could not be accessed');
+            }
+        } catch (\Exception $e) {
+            $fail('The URL could not be accessed');
+        }
+    }
+}
