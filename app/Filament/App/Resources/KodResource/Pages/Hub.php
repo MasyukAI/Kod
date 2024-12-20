@@ -11,6 +11,7 @@ use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
@@ -26,16 +27,11 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 final class Hub extends ManageRelatedRecords
 {
-    public array $data = [];
-
-    public bool $theme;
-
     protected static string $resource = KodResource::class;
-
     protected static string $relationship = 'hub';
-
     protected static ?string $navigationIcon = 'phosphor-at-bold';
-
+    public array $data = [];
+    public bool $theme;
     protected $hubIds;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -46,24 +42,6 @@ final class Hub extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Hub';
-    }
-
-    public static function getCleanOptionString($sub): string
-    {
-        if ($sub->preset_id) {
-            $image = $sub->preset->name;
-        } else {
-            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
-            $image = $classWithNamespace::logo($sub);
-        }
-
-        return
-            view('filament.components.select-hub-result')
-                ->with('name', $sub->name)
-                ->with('sub', $sub->fullKod)
-                ->with('image', $image)
-                ->render();
-
     }
 
     public function mount(int|string $record): void
@@ -129,6 +107,13 @@ final class Hub extends ManageRelatedRecords
                 DetachAction::make()
                     ->modalHeading(fn ($record) => 'Detach '.$record->name)
                     ->after(fn () => $this->forgetCache())
+                    ->successNotification(fn ($record) =>
+                        Notification::make()
+                            ->success()
+                            ->icon('untitledui-code-snippet')
+                            ->title('Sub detached from hub')
+                            ->body($record->name.' sub has been detached from @'.$this->record->fullKod.' successfully.'),
+                    )
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
@@ -152,6 +137,13 @@ final class Hub extends ManageRelatedRecords
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
+                    ->successNotification(fn($record) =>
+                        Notification::make()
+                            ->success()
+                            ->icon('untitledui-code-snippet')
+                            ->title('Sub attached to hub')
+                            ->body($record->name.' has been attached to @'.$this->record->fullKod.' successfully.'),
+                    )
                     ->recordSelect(function (Select $select) {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
@@ -226,9 +218,27 @@ final class Hub extends ManageRelatedRecords
         ];
     }
 
+    public static function getCleanOptionString($sub): string
+    {
+        if ($sub->preset_id) {
+            $image = $sub->preset->sub;
+        } else {
+            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
+            $image = $classWithNamespace::logo($sub);
+        }
+
+        return
+            view('filament.components.select-hub-result')
+                ->with('name', $sub->name)
+                ->with('sub', $sub->fullKod)
+                ->with('image', $image)
+                ->render();
+
+    }
+
     public function delete(): void
     {
-        $this->authorize('delete', $this->record);
+        $this->authorize('deleteHubLogo', $this->record);
 
         try {
             $media = $this->record->getFirstMedia('hub-logos');
@@ -238,9 +248,6 @@ final class Hub extends ManageRelatedRecords
 
             // Refresh the record after media deletion (optional)
             $this->record->refresh();
-
-            // Optionally delete the record itself if needed
-            // $this->record->delete();
 
         } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");

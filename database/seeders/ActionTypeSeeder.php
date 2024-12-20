@@ -59,5 +59,19 @@ final class ActionTypeSeeder extends Seeder
                 'protocol' => 'email:',
                 'action' => 'Compose Email',
             ]);
+
+        ActionType::factory()
+            ->create([
+                'key' => 'url',
+                'protocol' => 'imessage:',
+                'action' => 'Connect with iMessage',
+            ]);
+
+        ActionType::factory()
+            ->create([
+                'key' => 'url',
+                'protocol' => 'sms:',
+                'action' => 'Send SMS',
+            ]);
     }
 }

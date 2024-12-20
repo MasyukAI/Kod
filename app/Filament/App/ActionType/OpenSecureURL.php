@@ -7,6 +7,7 @@ namespace App\Filament\App\ActionType;
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use App\Rules\ValidateUrl;
+use App\Rules\ValidateUrlWithDomain;
 use App\Services\UrlParser;
 use Exception;
 use Filament\Forms\Components\Actions\Action;
@@ -45,14 +46,25 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->required()
                 ->helperText('Please ensure correct capitalization')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->afterStateUpdated(function ($state, Get $get, Set $set) {
+                ->afterStateUpdated(function ($state, Get $get, Set $set, $livewire) {
                     $prefix = $get('prefix');
                     $suffix = $get('suffix');
-                    //                    $this->preset_value = $state;
-                    $set('secure_url', self::extractUsername($state, $prefix, $suffix));
+                    $domain = $get('domain');
+
+                    if (! empty($state)) {
+                        if ($domain) {
+                            $set('secure_url', self::processUrl($state));
+                        } else {
+                            $set('secure_url', self::extractUsername($state, $prefix, $suffix));
+                        }
+                    }
                 })
                 ->maxLength(2000)
-                ->live(debounce: 500)
+                ->rules(fn (Get $get) => $get('domain') ? [
+                    new ValidateUrlWithDomain($get('domain')),
+                    new ValidateUrl('https://'),
+                ] : [])
+                ->live(debounce: 250)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
                 ->label('URL')
                 ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
@@ -70,9 +82,29 @@ final class OpenSecureURL implements ActionTypeInterface
         ];
     }
 
+    protected static function processUrl($url): ?string
+    {
+        $url = rtrim($url, '/'); // Remove trailing slashes
+
+        // If no protocol is present, prepend "http://" for validation purposes
+        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
+
+        // Validate the URL
+        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
+            self::$urlFormat = false;
+
+            return $url;
+        }
+
+        self::$urlFormat = true;
+
+        // Return the URL without the protocol
+        return preg_replace('(^https?://)', '', $urlWithProtocol);
+    }
+
     public static function extractUsername($value, $prefix, $suffix): string
     {
-        $value = rtrim($value, '/');
+        $value = rtrim((string) $value, '/');
 
         if ($prefix) {
             $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);
@@ -113,7 +145,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 })
                 ->maxLength(2000)
                 ->label('URL')
-                ->rules(fn() => new ValidateUrl('https://'))
+                ->rules(fn () => new ValidateUrl('https://'))
                 ->hintAction(Action::make('validateURL')
                     ->hidden(fn (): bool => self::$urlValidity)
                     ->label('Validate URL')
@@ -154,8 +186,8 @@ final class OpenSecureURL implements ActionTypeInterface
                             $response = null;
                         }
 
-                        $livewire->validateOnly('mountedTableActionsData.0.secure_url',[
-                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', $response)
+                        $livewire->validateOnly('mountedTableActionsData.0.secure_url', [
+                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', $response),
                         ]);
                     }))
                 ->columnSpanFull()
@@ -165,7 +197,7 @@ final class OpenSecureURL implements ActionTypeInterface
                     isInline: true
                 )
                 ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
-                ->live(debounce: 500)
+                ->live(debounce: 250)
                 ->required()
                 ->prefix(function () {
                     if (self::$ownerRecord->preset_id) {
@@ -199,26 +231,6 @@ final class OpenSecureURL implements ActionTypeInterface
                     return new HtmlString(Blade::render('<a target="_blank" href="'.$link.'">'.$link.'</a>'));
                 }),
         ];
-    }
-
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/'); // Remove trailing slashes
-
-        // If no protocol is present, prepend "http://" for validation purposes
-        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
-
-        // Validate the URL
-        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
-            self::$urlFormat = false;
-
-            return $url;
-        }
-
-        self::$urlFormat = true;
-
-        // Return the URL without the protocol
-        return preg_replace('(^https?://)', '', $urlWithProtocol);
     }
 
     public static function setMutateDataForm($data): array

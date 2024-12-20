@@ -53,7 +53,7 @@ final class OpenURL implements ActionTypeInterface
                 ->maxLength(2000)
                 ->label('URL')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->rules(fn() => new ValidateUrl('http://'))
+                ->rules(fn () => new ValidateUrl('http://'))
                 ->hintAction(Action::make('validateURL')
                     ->hidden(fn (): bool => self::$urlValidity)
                     ->label('Validate URL')
@@ -94,8 +94,8 @@ final class OpenURL implements ActionTypeInterface
                             $response = null;
                         }
 
-                        $livewire->validateOnly('mountedTableActionsData.0.url',[
-                            'mountedTableActionsData.0.url' => new ValidateUrl('http://', $response)
+                        $livewire->validateOnly('mountedTableActionsData.0.url', [
+                            'mountedTableActionsData.0.url' => new ValidateUrl('http://', $response),
                         ]);
                     }))
                 ->columnSpanFull()
@@ -105,7 +105,7 @@ final class OpenURL implements ActionTypeInterface
                     isInline: true
                 )
                 ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
-                ->live(debounce: 500)
+                ->live(debounce: 250)
                 ->required()
                 ->prefix(function () {
                     return 'http://';

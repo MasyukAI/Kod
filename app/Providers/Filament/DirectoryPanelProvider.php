@@ -58,6 +58,7 @@ final class DirectoryPanelProvider extends PanelProvider
                 PanelsRenderHook::FOOTER,
                 fn () => view('filament.directory.footer')
             )
+            ->databaseTransactions()
             ->renderHook(
                 PanelsRenderHook::HEAD_START,
                 fn (): string => Blade::render("@vite('resources/js/directory.js')")

@@ -6,11 +6,13 @@ namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
 use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
+use App\Filament\App\ActionType\ConnectwithiMessage;
 use App\Filament\App\ActionType\ConnectwithWhatsApp;
 use App\Filament\App\ActionType\DisplayMessage;
 use App\Filament\App\ActionType\MakeCall;
 use App\Filament\App\ActionType\OpenSecureURL;
 use App\Filament\App\ActionType\OpenURL;
+use App\Filament\App\ActionType\SendSMS;
 use App\Models\Action;
 use App\Models\ActionType;
 use App\Services\ActionTypeParser;
@@ -69,6 +71,8 @@ final class ActionsRelationManager extends RelationManager
         $fields = array_merge($fields, ConnectwithFaceTime::getFields($this->ownerRecord));
         $fields = array_merge($fields, ConnectwithWhatsApp::getFields($this->ownerRecord));
         $fields = array_merge($fields, ComposeEmail::getFields($this->ownerRecord));
+        $fields = array_merge($fields, ConnectwithiMessage::getFields($this->ownerRecord));
+        $fields = array_merge($fields, SendSMS::getFields($this->ownerRecord));
 
         // Merge bottom fields
         $fields = array_merge($fields, $this->bottomField());
@@ -141,14 +145,14 @@ final class ActionsRelationManager extends RelationManager
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
-                                ->searchable()
+                                ->searchable($this->getOwnerRecord()->preset_id ? false : true)
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('action_type')
                                 ->columnStart(1)
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="italic">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('value')
                                 ->html()
-                                ->searchable()
+                                ->searchable($this->getOwnerRecord()->preset_id ? false : true)
                                 ->lineClamp(1)
                                 ->wrap()
                                 ->openUrlInNewTab()
@@ -201,7 +205,7 @@ final class ActionsRelationManager extends RelationManager
                     ->icon('heroicon-m-plus')
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-//                        $action->disabled(fn (): bool => ! self::$valid !== false);
+                        //                        $action->disabled(fn (): bool => ! self::$valid !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
@@ -214,12 +218,12 @@ final class ActionsRelationManager extends RelationManager
 
                         return $data;
                     })
-                    ->successNotification(
+                    ->successNotification(fn($data) =>
                         Notification::make()
                             ->success()
                             ->icon('eos-keyboard-return')
                             ->title('Action Created')
-                            ->body('A new action has been created sucessfully.'),
+                            ->body($data['name'].' action has been created sucessfully.'),
                     )
                     ->after(function (Model $record, Livewire $livewire) {
                         if ($record->is_active) {
@@ -243,7 +247,7 @@ final class ActionsRelationManager extends RelationManager
                         })
                         ->modalSubmitAction(function (StaticAction $action, $livewire) {
                             $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-//                            $action->disabled(fn (): bool => ! self::$valid !== false);
+                            //                            $action->disabled(fn (): bool => ! self::$valid !== false);
                             $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                         })
                         ->modalHeading(fn ($record) => 'Edit '.$record->action_type)
@@ -253,12 +257,12 @@ final class ActionsRelationManager extends RelationManager
 
                             return $data;
                         })
-                        ->successNotification(
+                        ->successNotification(fn($record) =>
                             Notification::make()
                                 ->success()
                                 ->icon('eos-keyboard-return')
                                 ->title('Action Updated')
-                                ->body('The action has been updated sucessfully.'),
+                                ->body($record->name.' action has been updated sucessfully.'),
                         )
                         ->after(function ($record, Livewire $livewire) {
                             if (! $record->is_active) {
@@ -270,12 +274,12 @@ final class ActionsRelationManager extends RelationManager
                             $this->forgetCache();
                         }),
                     Tables\Actions\DeleteAction::make()
-                        ->successNotification(
+                        ->successNotification(fn($record) =>
                             Notification::make()
                                 ->success()
                                 ->icon('eos-keyboard-return')
                                 ->title('Action Deleted')
-                                ->body('The action has been deleted sucessfully.'),
+                                ->body($record->name.' action has been deleted sucessfully.'),
                         )
                         ->hidden(fn ($record) => (bool) $record->is_active),
                 ]),
@@ -298,6 +302,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->filters([
                 SelectFilter::make('action_type')
+                    ->visible(fn (): bool => $this->getOwnerRecord()->preset_id ? false : true)
                     ->label('Action Type')
                     ->options(ActionType::all()->pluck('action', 'action'))
                     ->query(function (Builder $query, array $data) {
@@ -306,7 +311,7 @@ final class ActionsRelationManager extends RelationManager
                         }
                     }),
             ])
-            ->paginated(true);
+            ->paginated(fn (): bool => $this->getOwnerRecord()->preset_id ? false : true);
     }
 
     public function forgetCache(): void

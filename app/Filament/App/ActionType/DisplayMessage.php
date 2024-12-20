@@ -30,7 +30,7 @@ final class DisplayMessage implements ActionTypeInterface
                 ->maxLength(3000)
                 ->label('Message')
                 ->columnSpanFull()
-                ->live(debounce: 500)
+                ->live(debounce: 250)
                 ->afterStateUpdated(function ($state) {
                     // Ensure $state is always a string
                     $state = (string) $state;

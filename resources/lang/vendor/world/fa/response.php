@@ -1,5 +1,4 @@
 <?php
-
 return [
     'exceptions' => [
         'server_error' => 'خطا در سرور',

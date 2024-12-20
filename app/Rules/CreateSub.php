@@ -11,7 +11,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 final class CreateSub implements ValidationRule
 {
-    public function __construct(private $kodId) {}
+    public function __construct(private $kodId, private $exists = null, private $preset = null) {}
 
     /**
      * Run the validation rule.
@@ -26,6 +26,18 @@ final class CreateSub implements ValidationRule
             $fail('The Sub may only contain letters, numbers, and the symbols ~, -, _, and .');
         }
 
+        if ($this->exists) {
+            $fail('This Sub has already been created.');
+
+            return;
+        }
+
+        if ($this->preset) {
+            $fail('This Sub is reserved for preset. Try add preset instead.');
+
+            return;
+        }
+
         $exists = Kod::where('kod', $value)
             ->where('parent_id', $this->kodId)
             ->exists();
@@ -37,7 +49,7 @@ final class CreateSub implements ValidationRule
         $preset = Preset::where('sub', $value)->exists();
 
         if ($preset) {
-            $fail('This Sub is reserved for a preset.');
+            $fail('This Sub is reserved for preset. Try add preset instead.');
         }
     }
 }

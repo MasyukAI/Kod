@@ -1,0 +1,167 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\App\ActionType;
+
+use App\Filament\App\Contracts\ActionTypeInterface;
+use App\Filament\App\Traits\ActionTypeTrait;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Get;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use libphonenumber\PhoneNumberType as libPhoneNumberType;
+use Stevebauman\Location\Facades\Location;
+use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
+use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
+
+final class ConnectwithiMessage implements ActionTypeInterface
+{
+    use ActionTypeTrait;
+
+    public static function getDataFillForm($record): array
+    {
+        $dataToFill = json_decode($record['value'], true);
+
+        if (Str::contains($dataToFill['imessage_address'], '@')) {
+            $record['imessage_type'] = 'email';
+            $record['imessage_email'] = $dataToFill['imessage_address'];
+        } else {
+            $record['imessage_type'] = 'phone';
+            $record['imessage_phone'] = $dataToFill['imessage_address'];
+        }
+
+        $record['imessage_message'] = $dataToFill['imessage_message'];
+
+        return $record->toArray();
+    }
+
+    public static function getFields($ownerRecord = null): array
+    {
+        return [
+            Radio::make('imessage_type')
+                ->required()
+                ->hiddenLabel()
+                ->inline()
+                ->live()
+                ->columnStart(1)
+                ->options([
+                    'phone' => 'Phone',
+                    'email' => 'Email',
+                ])
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+            PhoneInput::make('imessage_phone')
+                ->label('Phone Number')
+                ->columnStart(1)
+                ->required()
+                ->focusNumberFormat(PhoneInputNumberType::E164)
+                ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
+                ->inputNumberFormat(PhoneInputNumberType::E164)
+                ->ipLookup(function () {
+                    return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
+                })
+                ->live(debounce: 500)
+                ->validationAttribute('phone')
+                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
+                ->afterStateUpdated(function ($state, callable $set) {
+                    $validator = Validator::make(
+                        ['phone' => $state],
+                        ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
+                    );
+
+                    if ($validator->fails()) {
+                        self::setValidAction(false);
+                    } else {
+                        self::setValidAction();
+                    }
+                })
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('imessage_type') === 'phone'),
+            TextInput::make('imessage_email')
+                ->label('Email')
+                ->email()
+                ->maxLength(255)
+                ->columnStart(1)
+                ->required()
+                ->rules(['email:rfc,dns'])
+                ->afterStateUpdated(function ($state, callable $set) {
+                    $validator = Validator::make(
+                        ['email' => $state],
+                        ['email' => 'email:rfc,dns']
+                    );
+
+                    if ($validator->fails()) {
+                        self::setValidAction(false);
+                    } else {
+                        self::setValidAction();
+                    }
+                })
+                ->live(debounce: 250)
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('imessage_type') === 'email'),
+            Textarea::make('imessage_message')
+                ->maxLength(2000)
+                ->label('Message')
+                ->columnStart(1)
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+        ];
+    }
+
+    public static function visibleTo($actionType): bool
+    {
+        return $actionType === 'Connect with iMessage';
+    }
+
+    public static function setMutateDataForm($data): array
+    {
+        if (array_key_exists('imessage_email', $data)) {
+            $address = $data['imessage_email'];
+        } elseif (array_key_exists('imessage_phone', $data)) {
+            $address = $data['imessage_phone'];
+        }
+
+        $dataToStore = [
+            'imessage_address' => $address,
+            'imessage_message' => $data['imessage_message'],
+        ];
+
+        $data['value'] = json_encode($dataToStore);
+
+        unset($data['imessage_email']);
+        unset($data['imessage_phone']);
+        unset($data['imessage_message']);
+        unset($data['imessage_type']);
+
+        return $data;
+    }
+
+    public static function setHint($kod): string
+    {
+        return 'Connect with iMessage';
+    }
+
+    public static function goToUrl($kod): string
+    {
+        $wa = json_decode($kod->value, true);
+
+        $text = $wa['imessage_message'] ? '?&body='.urlencode($wa['imessage_message']) : '';
+
+        $link = $wa['imessage_address'].$text;
+
+        return 'imessage:'.$link;
+    }
+
+    public static function displaySetup($value, $ownerRecord): string
+    {
+        return self::display($value, $ownerRecord);
+    }
+
+    public static function display($value, $ownerRecord): string
+    {
+        $wa = json_decode($value, true);
+
+        $display = $wa['imessage_address'].($wa['imessage_message'] ? ' : '.$wa['imessage_message'] : '');
+
+        return $display;
+    }
+}
