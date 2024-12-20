@@ -57,13 +57,13 @@ final class ConnectwithFaceTime implements ActionTypeInterface
                 ->ipLookup(function () {
                     return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
                 })
-                ->live()
+                ->live(debounce: 500)
                 ->validationAttribute('phone')
-                ->validateFor('AUTO',[libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
+                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
                 ->afterStateUpdated(function ($state, callable $set) {
                     $validator = Validator::make(
                         ['phone' => $state],
-                        ['phone' => 'phone:AUTO,mobile'|'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
+                        ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
                     );
 
                     if ($validator->fails()) {
@@ -92,7 +92,7 @@ final class ConnectwithFaceTime implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->live()
+                ->live(debounce: 250)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('facetime_type') === 'email'),
         ];
     }

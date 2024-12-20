@@ -144,6 +144,14 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->hasMany(Action::class);
     }
 
+    public function owned(): bool
+    {
+        $authenticatedUser = auth()->user();
+        $tenant = Filament::getTenant();
+
+        return $this->owner->id === $authenticatedUser->id || ($tenant && $this->owner->id === $tenant->id);
+    }
+
     protected function ownerType(): Attribute
     {
         return Attribute::make(
@@ -186,10 +194,12 @@ final class Kod extends Model implements Auditable, HasMedia
     {
         return Attribute::make(
             get: function (mixed $value, array $attributes) {
-                $country = $attributes['country'] ? $attributes['country'].'/' : '';
-                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+                $country = isset($attributes['country']) ? $attributes['country'].'/' : '';
+                $kod = isset($attributes['sub']) && $attributes['sub'] !== null
+                    ? $attributes['sub']
+                    : $attributes['kod'];
 
-                return $country.$kod;
+                return $country . $kod;
             }
         );
     }

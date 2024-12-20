@@ -12,6 +12,18 @@ final class PresetSeeder extends Seeder
     public function run()
     {
         $platforms = [
+            ['action_type_id' => 7, 'name' => 'Email', 'sub' => 'email', 'prefix' => null, 'suffix' => null],
+            ['action_type_id' => 6, 'name' => 'Call', 'sub' => 'call', 'prefix' => null, 'suffix' => null],
+            ['action_type_id' => 4, 'name' => 'FaceTime', 'sub' => 'facetime', 'prefix' => null, 'suffix' => null],
+            ['action_type_id' => 8, 'name' => 'iMessage', 'sub' => 'imessage', 'prefix' => null, 'suffix' => null],
+            ['action_type_id' => 9, 'name' => 'SMS', 'sub' => 'sms', 'prefix' => null, 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Location', 'sub' => 'location', 'prefix' => 'maps.app.goo.gl/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Google Maps', 'sub' => 'googlemaps', 'domain' => 'maps.app.goo.gl,www.google.com/maps'],
+            ['action_type_id' => 2, 'name' => 'Waze', 'sub' => 'waze', 'prefix' => 'www.waze.com/en/live-map/directions/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Wikipedia', 'sub' => 'wikipedia', 'domain' => 'wikipedia.org'],
+            ['action_type_id' => 2, 'name' => 'Zoom', 'sub' => 'zoom', 'domain' => 'zoom.us'],
+            ['action_type_id' => 2, 'name' => 'Google Meet', 'sub' => 'googlemeet', 'prefix' => 'meet.google.com/'],
+            ['action_type_id' => 6, 'name' => 'Toll Free', 'sub' => 'tollfree'],
             ['action_type_id' => 2, 'name' => 'Facebook', 'sub' => 'facebook', 'prefix' => 'www.facebook.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Instagram', 'sub' => 'instagram', 'prefix' => 'www.instagram.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'TikTok', 'sub' => 'tiktok', 'prefix' => 'www.tiktok.com/@', 'suffix' => null],
@@ -28,6 +40,7 @@ final class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Telegram', 'sub' => 'telegram', 'prefix' => 't.me/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'LINE', 'sub' => 'line', 'prefix' => 'line.me/R/ti/p/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Quora', 'sub' => 'quora', 'prefix' => 'www.quora.com/profile/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Clubhouse', 'sub' => 'clubhouse', 'prefix' => 'www.clubhouse.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Spotify', 'sub' => 'spotify', 'prefix' => 'open.spotify.com/artist/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Apple Music', 'sub' => 'applemusic', 'prefix' => 'music.apple.com/us/artist/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'SoundCloud', 'sub' => 'soundcloud', 'prefix' => 'soundcloud.com/', 'suffix' => null],
@@ -57,8 +70,6 @@ final class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Picsart', 'sub' => 'picsart', 'prefix' => 'picsart.com/u/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/', 'suffix' => null], // allnumber
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@', 'suffix' => null],
-            ['action_type_id' => 4, 'name' => 'FaceTime', 'sub' => 'facetime', 'prefix' => null, 'suffix' => null],
-            ['action_type_id' => 7, 'name' => 'Email', 'sub' => 'email', 'prefix' => null, 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Mix', 'sub' => 'mix', 'prefix' => 'mix.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Odnoklassniki', 'sub' => 'ok.ru', 'prefix' => 'ok.ru/profile/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'suffix' => null, 'is_hidden' => 1],
@@ -77,6 +88,8 @@ final class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Kickstarter', 'sub' => 'kickstarter', 'prefix' => 'www.kickstarter.com/profile/', 'suffix' => null, 'is_hidden' => 1],  // Got /projects
             ['action_type_id' => 2, 'name' => 'Indiegogo', 'sub' => 'indiegogo', 'prefix' => 'www.indiegogo.com/projects/', 'suffix' => null, 'is_hidden' => 1], // got individuals
             ['action_type_id' => 2, 'name' => 'Skype', 'sub' => 'skype', 'prefix' => 'www.skype.com/', 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Address', 'sub' => 'address', 'prefix' => null, 'suffix' => null, 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'prefix' => null, 'suffix' => null, 'is_hidden' => 1],
         ];
 
         foreach ($platforms as $platform) {
@@ -84,8 +97,9 @@ final class PresetSeeder extends Seeder
                 'action_type_id' => $platform['action_type_id'],
                 'name' => $platform['name'],
                 'sub' => $platform['sub'],
-                'prefix' => $platform['prefix'],
-                'suffix' => $platform['suffix'],
+                'prefix' => $platform['prefix'] ?? null,
+                'suffix' => $platform['suffix'] ?? null,
+                'domain' => $platform['domain'] ?? null,
                 'is_hidden' => $platform['is_hidden'] ?? 0,
             ]);
         }

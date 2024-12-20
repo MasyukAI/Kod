@@ -202,7 +202,7 @@ final class KodResource extends Resource
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
-//                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
+                        //                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->icon('heroicon-m-plus')
@@ -219,12 +219,12 @@ final class KodResource extends Resource
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
-                    ->successNotification(
+                    ->successNotification(fn($record) =>
                         Notification::make()
                             ->success()
                             ->icon('untitledui-code-snippet')
                             ->title('Kod Created')
-                            ->body('A new Kod has been created sucessfully.'),
+                            ->body($record->fullKod.' has been created sucessfully.'),
                     )
                     ->mutateFormDataUsing(function (array $data): array {
                         if (Filament::getCurrentPanel()->getId() === 'app') {

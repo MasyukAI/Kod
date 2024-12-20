@@ -28,7 +28,7 @@ final class ComposeEmail implements ActionTypeInterface
                 ->required()
                 ->maxLength(255)
                 ->columnStart(1)
-                ->live()
+                ->live(debounce: 250)
                 ->email()
                 ->rules(['email:rfc,dns'])
                 ->afterStateUpdated(function ($state, callable $set) {

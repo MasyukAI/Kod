@@ -2,7 +2,7 @@
     use App\Services\ActionTypeParser;
 
     if ($getRecord()->preset_id) {
-        $image = $getRecord()->preset->name;
+        $image = $getRecord()->preset->sub;
     } else {
         $classWithNamespace = (new ActionTypeParser($getRecord()->action->type->action))();
         $image = $classWithNamespace::logo($getRecord());
@@ -20,7 +20,7 @@
         <img
             class="h-10 w-10 flex-shrink-0 rounded-[8px] object-cover"
             src="{{ Storage::url($imagePath) }}"
-            alt="{{ strtolower($getRecord()->name) }} Logo"
+            alt="{{ strtolower($getRecord()->sub) }} Logo"
             loading="lazy"
         />
 

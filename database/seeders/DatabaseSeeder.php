@@ -28,7 +28,7 @@ final class DatabaseSeeder extends Seeder
             MediaSeeder::class,
             KodSeeder::class,
             QrSeeder::class,
-                        WorldSeeder::class,
+            WorldSeeder::class,
         ]);
     }
 }

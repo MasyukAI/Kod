@@ -6,8 +6,11 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
+use App\Filament\App\ActionType\ConnectwithiMessage;
 use App\Filament\App\ActionType\ConnectwithWhatsApp;
+use App\Filament\App\ActionType\MakeCall;
 use App\Filament\App\ActionType\OpenSecureURL;
+use App\Filament\App\ActionType\SendSMS;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Models\Preset;
@@ -26,6 +29,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
@@ -64,7 +68,7 @@ final class Subs extends ManageRelatedRecords
     public string $primary;
     public string $prefix = '';
     public string $suffix = '';
-    protected ?Preset $preset = null;
+    //    protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
@@ -215,14 +219,14 @@ final class Subs extends ManageRelatedRecords
                 TernaryFilter::make('kods.preset_id')->label('Preset')
                     ->queries(
                         true: fn (Builder $query) => $query->whereNotNull('kods.preset_id'),
-                        false: fn (Builder $query) => $query->whereNull('kods.preset_id', ),
+                        false: fn (Builder $query) => $query->whereNull('kods.preset_id'),
                         blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
                 TernaryFilter::make('kods.is_active')->label('Active'),
                 TernaryFilter::make('kods.is_secure')->label('Security')
                     ->queries(
                         true: fn (Builder $query) => $query->whereNotNull('kods.is_secure'),
-                        false: fn (Builder $query) => $query->where('kods.is_secure', "0"),
+                        false: fn (Builder $query) => $query->where('kods.is_secure', '0'),
                         blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
             ])
@@ -367,6 +371,13 @@ final class Subs extends ManageRelatedRecords
                             'value' => $value,
                             'is_active' => true,
                         ]);
+
+                        Notification::make()
+                                ->success()
+                                ->icon('untitledui-code-snippet-02')
+                                ->title('Preset Added')
+                                ->body($preset->name.' preset has been added sucessfully.')
+                                ->send();
                     })
                     ->mutateFormDataUsing(function (array $data): array {
                         $classWithNamespace = (new ActionTypeParser($data['action_type']))();
@@ -385,7 +396,7 @@ final class Subs extends ManageRelatedRecords
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
-                        $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
+                        //                        $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -400,6 +411,13 @@ final class Subs extends ManageRelatedRecords
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
+                    ->successNotification(fn($data) =>
+                        Notification::make()
+                            ->success()
+                            ->icon('untitledui-code-snippet')
+                            ->title('Sub Created')
+                            ->body($data['kod'].' sub for '.$this->getRecord()->fullKod.' has been created sucessfully.'),
+                    )
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->getRecord()->id;
                         if (Filament::getCurrentPanel()->getId() === 'app') {
@@ -460,7 +478,7 @@ final class Subs extends ManageRelatedRecords
                         ->label('Check Availability')
                         ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')
                         ->icon('tabler-checkup-list')
-                        ->action(function ($state): void {
+                        ->action(function ($state, $livewire, Get $get): void {
                             if (strlen($state) < 1 || strlen($state) > 33) {
                                 $this->kodAvailability = false;
 
@@ -469,14 +487,20 @@ final class Subs extends ManageRelatedRecords
 
                             $exists = Kod::where('kod', $state)
                                 ->where('parent_id', $this->getRecord()->id)
-                                ->exists() || Preset::where('sub', $state)->exists();
+                                ->exists();
 
-                            if ($exists) {
+                            $preset = Preset::where('sub', $state)->exists();
+
+                            if ($exists || $preset) {
                                 $this->kodAvailability = false;
                             } else {
                                 $this->kodAvailability = true;
                                 $this->checkAvailability = false;
                             }
+
+                            $livewire->validateOnly('data.kod', [
+                                'data.kod' => new CreateSub($this->getRecord()->id, $exists, $preset),
+                            ]);
                         })
                     )
                     ->helperText('1-33 Characters (A-Z a-z 0-9 _-.~)')
@@ -566,6 +590,9 @@ final class Subs extends ManageRelatedRecords
         $fields = array_merge($fields, ConnectwithWhatsApp::getFields());
         $fields = array_merge($fields, ConnectwithFaceTime::getFields());
         $fields = array_merge($fields, ComposeEmail::getFields());
+        $fields = array_merge($fields, MakeCall::getFields());
+        $fields = array_merge($fields, ConnectwithiMessage::getFields());
+        $fields = array_merge($fields, SendSMS::getFields());
 
         return $fields;
     }
@@ -592,6 +619,7 @@ final class Subs extends ManageRelatedRecords
                     return Cache::remember($searchKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
                         return Preset::whereNotIn('id', $selectedPresetIds)
                             ->where('name', 'like', '%'.$search.'%')
+                            ->where('is_hidden', false)
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
@@ -608,6 +636,7 @@ final class Subs extends ManageRelatedRecords
 
                     return Cache::remember($optionsKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
                         return Preset::whereNotIn('id', $selectedPresetIds)
+                            ->where('is_hidden', false)
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
@@ -626,19 +655,23 @@ final class Subs extends ManageRelatedRecords
                     self::$selectedPresetIdsCache = null;
                 })
                 ->afterStateUpdated(function ($state, Set $set) {
-                    $this->preset = Preset::find($state);
-                    $set('prefix', $this->preset?->prefix);
-                    $set('suffix', $this->preset?->suffix);
-                    $set('protocol', $this->preset?->type->protocol);
-                    $set('action_type', $this->preset?->type->action);
+                    $preset = Preset::find($state);
+                    $set('sub', $preset?->sub);
+                    $set('prefix', $preset?->prefix);
+                    $set('suffix', $preset?->suffix);
+                    $set('domain', $preset?->domain);
+                    $set('protocol', $preset?->type->protocol);
+                    $set('action_type', $preset?->type->action);
                 })
                 ->getOptionLabelUsing(function ($value): string {
                     $preset = Preset::find($value);
 
                     return static::getCleanOptionString($preset, $this->getRecord()->fullKod);
                 }),
+            Hidden::make('sub')->dehydrated(false),
             Hidden::make('prefix')->dehydrated(false),
             Hidden::make('suffix')->dehydrated(false),
+            Hidden::make('domain')->dehydrated(false),
             Hidden::make('protocol')->dehydrated(false),
             Hidden::make('action_type'),
         ];
@@ -685,10 +718,10 @@ final class Subs extends ManageRelatedRecords
 
     }
 
-//    protected function canCreate(): bool
-//    {
-//        return true;
-//
-//        return $this->record->subs->count() < 2;
-//    }
+    //    protected function canCreate(): bool
+    //    {
+    //        return true;
+    //
+    //        return $this->record->subs->count() < 2;
+    //    }
 }

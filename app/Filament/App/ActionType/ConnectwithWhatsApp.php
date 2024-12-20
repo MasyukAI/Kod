@@ -44,13 +44,13 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
                 ->ipLookup(function () {
                     return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
                 })
-                ->live()
+                ->live(debounce: 500)
                 ->validationAttribute('phone')
-                ->validateFor('AUTO',[libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
+                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
                 ->afterStateUpdated(function ($state, callable $set) {
                     $validator = Validator::make(
                         ['phone' => $state],
-                        ['phone' => 'phone:AUTO,mobile'|'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
+                        ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
                     );
 
                     if ($validator->fails()) {
@@ -121,11 +121,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
     {
         $wa = json_decode($value, true);
 
-        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
-
-        $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
-
-        $display = Str::ltrim($wa['whatsapp_phone'], '+').($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
+        $display = $wa['whatsapp_phone'].($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
 
         return $display;
     }
@@ -138,7 +134,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
 
         $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
 
-        $display = Str::ltrim($wa['whatsapp_phone'], '+').($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
+        $display = $wa['whatsapp_phone'].($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
 
         return '<a target="_blank" href="https://'.$link.'">'.$display.'</a>';
     }

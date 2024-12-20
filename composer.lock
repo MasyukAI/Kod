@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3a67bc8b180911ff19aa8cf4cffea79a",
+    "content-hash": "dac51b2ad16fe3ad115d6be92b3e44e1",
     "packages": [
         {
             "name": "andrewdwallo/filament-companies",

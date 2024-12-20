@@ -6,7 +6,6 @@ namespace App\Policies;
 
 use App\Models\Kod;
 use App\Models\User;
-use Filament\Facades\Filament;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 final class KodPolicy
@@ -26,7 +25,7 @@ final class KodPolicy
      */
     public function view(User $user, Kod $kod): bool
     {
-        return $kod->owner->id === $user->id || $kod->owner->id === Filament::getTenant()->id;
+        return $kod->owned();
     }
 
     /**
@@ -50,7 +49,7 @@ final class KodPolicy
             return true;
         }
 
-        return $kod->owner->id === $user->id || $kod->owner->id === Filament::getTenant()->id;
+        return $kod->owned();
     }
 
     /**
@@ -59,6 +58,11 @@ final class KodPolicy
     public function delete(User $user, Kod $kod): bool
     {
         return $user->can('delete_kod');
+    }
+
+    public function deleteHubLogo(User $user, Kod $kod): bool
+    {
+        return $kod->owned();
     }
 
     /**
@@ -114,6 +118,6 @@ final class KodPolicy
      */
     public function reorder(User $user): bool
     {
-        return $user->can('reorder_kod');
+        return true;
     }
 }
