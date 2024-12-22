@@ -98,7 +98,11 @@ final class KodResource extends Resource
                             ->leftJoin('action_types', function (JoinClause $join) {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
-                    })->select(
+                    })
+                    ->leftJoin('presets', function (JoinClause $join) {
+                        $join->on('presets.id', '=', 'kods.preset_id');
+                    })
+                    ->select(
                         'kods.*',
                         'action_types.action as action_type',
                         'action_types.key as action_key',

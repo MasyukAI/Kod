@@ -15,7 +15,6 @@ final class LogoDeletedNotification
     {
         Notification::make()
             ->success()
-            ->persistent()
             ->icon(Icon::HUB->value)
             ->title('Logo Deleted for Hub')
             ->body('The logo for @'.$this->record->fullKod.' has been deleted successfully.')
