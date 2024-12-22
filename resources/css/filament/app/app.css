@@ -7,11 +7,11 @@
 div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > div,
 .fi-tabs,
 .fi-wi-stats-overview-stat {
-    background: linear-gradient(to right, #003300, #004d00) !important;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 77, 0, 0.3);
-    color: #cbd5e0;
-    padding: 20px;
+    /*background: linear-gradient(to right, #003300, #004d00) !important;*/
+    /*border-radius: 8px;*/
+    /*box-shadow: 0 4px 6px rgba(0, 77, 0, 0.3);*/
+    /*color: #cbd5e0;*/
+    /*padding: 20px;*/
 }
 
 #qr-tabs .fi-tabs {
@@ -27,7 +27,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .fi-active.fi-tabs-item-active {
-    @apply bg-black;
+    /*@apply bg-black;*/
 }
 
 .filament-apex-charts-filter-form .filament-dropdown-trigger {
@@ -230,12 +230,12 @@ input:-webkit-autofill:active {
 
 .subs-preset .choices__placeholder.choices__item,
 .attach-sub .choices__placeholder.choices__item {
-    @apply text-white text-opacity-70 !important;
+    @apply dark:text-white dark:text-opacity-70 text-black !important;
 }
 
 .subs-preset .choices__input.choices__input--cloned,
 .attach-sub .choices__input.choices__input--cloned {
-    @apply placeholder:text-slate-400 !important;
+    @apply dark:placeholder:text-slate-400  !important;
 }
 
 .attach-sub .choices__item.choices__item--selectable {
@@ -298,13 +298,13 @@ table:has(.hub) thead .fi-ta-header-cell {
 }
 
 .qr-logo-tabs .fi-fo-tabs-tab {
-    @apply bg-black;
+    @apply dark:bg-black;
 }
 
 .qr-logo-tabs .choices__placeholder.choices__item,
 .qr-logo-tabs .choices__input.choices__input--cloned,
 .qr-logo-tabs .fi-fo-field-wrp-helper-text {
-    @apply text-gray-300 placeholder-gray-300 !important;
+    @apply dark:text-gray-300 dark:placeholder-gray-300 !important;
 }
 
 .qr-logo-tabs .fi-tabs {

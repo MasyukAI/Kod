@@ -8,6 +8,7 @@ use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\Login;
 use App\Http\Middleware\JsFilamentData;
 use App\Models\SocialiteUser;
+use CodeWithDennis\FilamentThemeInspector\FilamentThemeInspectorPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
@@ -115,6 +116,8 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
+                FilamentThemeInspectorPlugin::make()
+                    ->disabled(fn () => ! app()->hasDebugModeEnabled()),
                 FilamentApexChartsPlugin::make(),
                 FilamentSocialitePlugin::make()
                     // (required) Add providers corresponding with providers in `config/services.php`.

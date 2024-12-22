@@ -65,6 +65,11 @@ final class KodPolicy
         return $kod->owned();
     }
 
+    public function deleteQrLogo(User $user, Kod $kod): bool
+    {
+        return $kod->owned();
+    }
+
     /**
      * Determine whether the user can bulk delete.
      */

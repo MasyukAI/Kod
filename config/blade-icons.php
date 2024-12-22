@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Icons Sets
+    | Icon Sets
     |--------------------------------------------------------------------------
     |
     | With this config option you can define a couple of
@@ -19,11 +19,11 @@ return [
 
             /*
              |-----------------------------------------------------------------
-             | Icons Path
+             | Icon Path
              |-----------------------------------------------------------------
              |
              | Provide the relative path from your app root to your SVG icons
-             | directory. Icons are loaded recursively so there's no need to
+             | directory. Icon are loaded recursively so there's no need to
              | list every sub-directory.
              |
              | Relative to the disk root when the disk option is set.

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources;
 
+use App\Enums\Icon;
 use App\Filament\App\Resources\KodResource\Pages\Actions;
 use App\Filament\App\Resources\KodResource\Pages\Analytics;
 use App\Filament\App\Resources\KodResource\Pages\Edit;
@@ -17,6 +18,7 @@ use App\Filament\App\Resources\KodResource\Pages\Subs;
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Models\Kod;
 use App\Models\ReservedKod;
+use App\Notifications\Kods\KodCreatedNotification;
 use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
@@ -31,7 +33,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
-use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
 use Filament\Support\Enums\ActionSize;
@@ -63,9 +64,11 @@ final class KodResource extends Resource
 
     protected static ?string $navigationLabel = 'Kods';
 
-    protected static ?string $navigationIcon = 'untitledui-code-snippet';
-
     protected static ?int $navigationSort = 0;
+    public static function getNavigationIcon(): string|Htmlable|null
+    {
+        return Icon::KOD->value;
+    }
 
     //    protected static ?string $tenantOwnershipRelationshipName = 'user';
 
@@ -190,8 +193,6 @@ final class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-//                    ->disabled(fn (): bool => ! auth()->user()->canCreateKod())
-//                    ->hidden(fn (): bool => ! auth()->user()->canCreateKod())
                     ->mountUsing(function ($livewire) {
                         $livewire->kodAvailability = null;
                     })
@@ -202,7 +203,6 @@ final class KodResource extends Resource
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
-                        //                        $action->disabled(fn (): bool => ! $livewire->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->icon('heroicon-m-plus')
@@ -219,13 +219,7 @@ final class KodResource extends Resource
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
-                    ->successNotification(fn($record) =>
-                        Notification::make()
-                            ->success()
-                            ->icon('untitledui-code-snippet')
-                            ->title('Kod Created')
-                            ->body($record->fullKod.' has been created sucessfully.'),
-                    )
+                    ->successNotification(fn ($record) => new KodCreatedNotification($record)())
                     ->mutateFormDataUsing(function (array $data): array {
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();

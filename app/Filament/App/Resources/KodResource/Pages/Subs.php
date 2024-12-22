@@ -14,6 +14,8 @@ use App\Filament\App\ActionType\SendSMS;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
 use App\Models\Preset;
+use App\Notifications\Subs\PresetAddedNotification;
+use App\Notifications\Subs\SubCreatedNotification;
 use App\Rules\CreateSub;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
@@ -29,7 +31,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
-use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
@@ -372,12 +373,7 @@ final class Subs extends ManageRelatedRecords
                             'is_active' => true,
                         ]);
 
-                        Notification::make()
-                                ->success()
-                                ->icon('untitledui-code-snippet-02')
-                                ->title('Preset Added')
-                                ->body($preset->name.' preset has been added sucessfully.')
-                                ->send();
+                        new PresetAddedNotification($preset)();
                     })
                     ->mutateFormDataUsing(function (array $data): array {
                         $classWithNamespace = (new ActionTypeParser($data['action_type']))();
@@ -411,13 +407,7 @@ final class Subs extends ManageRelatedRecords
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
-                    ->successNotification(fn($data) =>
-                        Notification::make()
-                            ->success()
-                            ->icon('untitledui-code-snippet')
-                            ->title('Sub Created')
-                            ->body($data['kod'].' sub for '.$this->getRecord()->fullKod.' has been created sucessfully.'),
-                    )
+                    ->successNotification(fn ($data) => new SubCreatedNotification($data, $this->record)())
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->getRecord()->id;
                         if (Filament::getCurrentPanel()->getId() === 'app') {
@@ -717,11 +707,4 @@ final class Subs extends ManageRelatedRecords
                 ->render();
 
     }
-
-    //    protected function canCreate(): bool
-    //    {
-    //        return true;
-    //
-    //        return $this->record->subs->count() < 2;
-    //    }
 }

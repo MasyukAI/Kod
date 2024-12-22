@@ -38,15 +38,15 @@
 }
 
 .fi-no-notification {
-    @apply dark:bg-[#95d5b2] !important;
+    @apply dark:bg-[#d8f3dc] bg-[#1b4332] !important;
 }
 
 .fi-no-notification-title {
-    @apply dark:text-[#081c15] !important;
+    @apply dark:text-[#081c15] text-white !important;
 }
 
 .fi-no-notification-body {
-    @apply dark:text-[#1b4332] !important;
+    @apply dark:text-[#1b4332] text-gray-200 !important;
 }
 
 .fi-no-notification-icon {
@@ -55,4 +55,12 @@
 
 .fi-main-ctn {
     @apply dark:bg-black bg-[#d8f3dc];
+}
+
+.fi-modal-close-overlay {
+    @apply backdrop-blur-sm;
+}
+
+#qr-tabs .fi-tabs {
+    @apply dark:bg-[#081c15] bg-[#95d5b2] !important;
 }
