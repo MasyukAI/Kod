@@ -163,6 +163,7 @@ final class Hub extends ManageRelatedRecords
                             ->options(function () {
                                 return collect(
                                     $this->record->subs()->where('kods.is_active', true)
+                                        ->with('preset')
                                         ->whereNotIn('id', $this->hubIds)
                                         ->with('action')
                                         ->get()

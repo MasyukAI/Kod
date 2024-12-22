@@ -104,21 +104,27 @@ final class Subs extends ManageRelatedRecords
             ->recordUrl(null)
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
-                $query->leftjoin('actions', function (JoinClause $join) {
+                $query->with('preset')
+                    ->leftjoin('actions', function (JoinClause $join) {
                     $join->on('actions.kod_id', '=', 'kods.id')
                         ->where('actions.is_active', true)
                         ->whereNull('actions.deleted_at')
                         ->leftJoin('action_types', function (JoinClause $join) {
                             $join->on('actions.action_type_id', '=', 'action_types.id');
                         });
-                })->select(
+                })
+                    ->leftJoin('presets', function (JoinClause $join) {
+                        $join->on('presets.id', '=', 'kods.preset_id');
+                    })
+                    ->select(
                     'kods.*',
                     'actions.id as action_id',
                     'action_types.action as action_type',
                     'action_types.key as action_key',
                     'action_types.protocol as action_protocol',
                     'actions.value as value',
-                    'actions.is_active as action_active');
+                    'actions.is_active as action_active',
+                    );
             })
             ->columns([
                 Grid::make([
