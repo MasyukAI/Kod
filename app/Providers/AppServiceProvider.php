@@ -45,6 +45,10 @@ final class AppServiceProvider extends ServiceProvider
             $class = $model::class;
 
             info("Attempted to lazy load [{$relation}] on model [{$class}]");
+
+            if(!$this->app->isProduction()) {
+                dd("Attempted to lazy load [{$relation}] on model [{$class}]");
+            }
         });
 
         Relation::morphMap([
