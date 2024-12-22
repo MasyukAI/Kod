@@ -192,8 +192,6 @@ final class Kod extends Component
             $kodLog = KodLog::find($logId);
             if ($kodLog) {
                 $kodLog->update($data);
-            } else {
-                $kodLog = KodLog::create($data);
             }
         } else {
             $kodLog = KodLog::create($data);
@@ -267,12 +265,6 @@ final class Kod extends Component
                         'method' => $this->directLink ? 'link' : 'search',
                     ]);
                 }
-            } elseif (request()->query('log') === 'hub') {
-                $this->log([
-                    'searched_at' => now(),
-                    'accessed_at' => now(),
-                    'method' => $this->directLink ? 'link' : 'search',
-                ]);
             }
 
             return;

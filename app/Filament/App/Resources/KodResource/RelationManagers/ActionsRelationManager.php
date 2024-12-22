@@ -15,13 +15,15 @@ use App\Filament\App\ActionType\OpenURL;
 use App\Filament\App\ActionType\SendSMS;
 use App\Models\Action;
 use App\Models\ActionType;
+use App\Notifications\Actions\ActionCreatedNotification;
+use App\Notifications\Actions\ActionDeletedNotification;
+use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
-use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Actions\HeaderActionsPosition;
@@ -218,13 +220,7 @@ final class ActionsRelationManager extends RelationManager
 
                         return $data;
                     })
-                    ->successNotification(fn($data) =>
-                        Notification::make()
-                            ->success()
-                            ->icon('eos-keyboard-return')
-                            ->title('Action Created')
-                            ->body($data['name'].' action has been created sucessfully.'),
-                    )
+                    ->successNotification(fn ($data) => new ActionCreatedNotification($data)())
                     ->after(function (Model $record, Livewire $livewire) {
                         if ($record->is_active) {
                             $livewire->dispatch('refreshKod');
@@ -257,13 +253,7 @@ final class ActionsRelationManager extends RelationManager
 
                             return $data;
                         })
-                        ->successNotification(fn($record) =>
-                            Notification::make()
-                                ->success()
-                                ->icon('eos-keyboard-return')
-                                ->title('Action Updated')
-                                ->body($record->name.' action has been updated sucessfully.'),
-                        )
+                        ->successNotification(fn ($record) => new ActionUpdatedNotification($record)())
                         ->after(function ($record, Livewire $livewire) {
                             if (! $record->is_active) {
                                 if (empty($this->getOwnerRecord()->action)) {
@@ -274,13 +264,7 @@ final class ActionsRelationManager extends RelationManager
                             $this->forgetCache();
                         }),
                     Tables\Actions\DeleteAction::make()
-                        ->successNotification(fn($record) =>
-                            Notification::make()
-                                ->success()
-                                ->icon('eos-keyboard-return')
-                                ->title('Action Deleted')
-                                ->body($record->name.' action has been deleted sucessfully.'),
-                        )
+                        ->successNotification(fn ($record) => new ActionDeletedNotification($record)())
                         ->hidden(fn ($record) => (bool) $record->is_active),
                 ]),
             ])
@@ -302,7 +286,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->filters([
                 SelectFilter::make('action_type')
-                    ->visible(fn (): bool => $this->getOwnerRecord()->preset_id ? false : true)
+                    ->visible(fn (): bool => ! $this->getOwnerRecord()->preset_id)
                     ->label('Action Type')
                     ->options(ActionType::all()->pluck('action', 'action'))
                     ->query(function (Builder $query, array $data) {
@@ -311,7 +295,7 @@ final class ActionsRelationManager extends RelationManager
                         }
                     }),
             ])
-            ->paginated(fn (): bool => $this->getOwnerRecord()->preset_id ? false : true);
+            ->paginated(fn (): bool => ! $this->getOwnerRecord()->preset_id);
     }
 
     public function forgetCache(): void

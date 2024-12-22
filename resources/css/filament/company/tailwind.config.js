@@ -4,8 +4,8 @@ export default {
     presets: [preset],
     plugins: [require('flowbite/plugin')],
     content: [
-        './app/Filament/Company/**/*.php',
-        './app/Models/**/*.php',
+        './app/Filament/Company/**/*KodCreatedNotification.php',
+        './app/Models/**/*KodCreatedNotification.php',
         './resources/views/**/*.blade.php',
         './vendor/filament/**/*.blade.php',
         './vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php',

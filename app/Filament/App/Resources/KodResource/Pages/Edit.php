@@ -6,6 +6,8 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use App\Notifications\Kods\KodUpdatedNotification;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
@@ -35,5 +37,10 @@ final class Edit extends EditRecord
         $sub = $this->getRecord()->sub ? $this->getRecord()->kod : null;
         $key = 'q_'.$this->getRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return new KodUpdatedNotification($this->getRecord(), $this->getRecord()->sub)();
     }
 }

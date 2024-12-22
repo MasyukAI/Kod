@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use App\Enums\Icon;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Kod;
+use App\Notifications\Hub\LogoDeletedNotification;
+use App\Notifications\Hub\LogoUploadedNotification;
+use App\Notifications\Hub\SubAttachedNotification;
+use App\Notifications\Hub\SubDetachedNotification;
 use App\Services\ActionTypeParser;
 use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
@@ -28,11 +32,16 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 final class Hub extends ManageRelatedRecords
 {
     protected static string $resource = KodResource::class;
+
     protected static string $relationship = 'hub';
-    protected static ?string $navigationIcon = 'phosphor-at-bold';
     public array $data = [];
     public bool $theme;
     protected $hubIds;
+
+    public static function getNavigationIcon(): string|Htmlable|null
+    {
+        return Icon::HUB->value;
+    }
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
@@ -107,13 +116,7 @@ final class Hub extends ManageRelatedRecords
                 DetachAction::make()
                     ->modalHeading(fn ($record) => 'Detach '.$record->name)
                     ->after(fn () => $this->forgetCache())
-                    ->successNotification(fn ($record) =>
-                        Notification::make()
-                            ->success()
-                            ->icon('untitledui-code-snippet')
-                            ->title('Sub detached from hub')
-                            ->body($record->name.' sub has been detached from @'.$this->record->fullKod.' successfully.'),
-                    )
+                    ->successNotification(fn ($record) => new SubDetachedNotification($record, $this->record)())
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
@@ -137,13 +140,7 @@ final class Hub extends ManageRelatedRecords
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
-                    ->successNotification(fn($record) =>
-                        Notification::make()
-                            ->success()
-                            ->icon('untitledui-code-snippet')
-                            ->title('Sub attached to hub')
-                            ->body($record->name.' has been attached to @'.$this->record->fullKod.' successfully.'),
-                    )
+                    ->successNotification(fn($record) => new SubAttachedNotification($record, $this->record)())
                     ->recordSelect(function (Select $select) {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
@@ -212,6 +209,7 @@ final class Hub extends ManageRelatedRecords
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))
+                ->after(fn() => new LogoUploadedNotification($this->getRecord())())
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),
@@ -246,8 +244,9 @@ final class Hub extends ManageRelatedRecords
                 $this->record->deleteMedia($media);
             }
 
-            // Refresh the record after media deletion (optional)
             $this->record->refresh();
+
+            new LogoDeletedNotification($this->record)();
 
         } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
