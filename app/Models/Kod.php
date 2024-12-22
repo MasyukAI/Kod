@@ -123,6 +123,7 @@ final class Kod extends Model implements Auditable, HasMedia
     public function hub(): BelongsToMany
     {
         return $this->belongsToMany(Kod::class, 'hubs', 'kod_id', 'sub_id', 'id', 'id')
+            ->with('preset')
             ->withPivot('sort')
             ->using(Hub::class);
     }

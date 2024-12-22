@@ -108,7 +108,8 @@ final class KodResource extends Resource
                         'action_types.key as action_key',
                         'action_types.protocol as action_protocol',
                         'actions.value as value',
-                        'actions.is_active as action_active');
+                        'actions.is_active as action_active',
+                    );
             })
             ->columns([
                 Grid::make([

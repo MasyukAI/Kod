@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Storage;
 
 final class PresetResource extends Resource
 {
@@ -60,7 +61,7 @@ final class PresetResource extends Resource
                         $name = strtolower(str_replace(' ', '', $record->name));
                         $timestamp = time(); // Get the current timestamp
 
-                        return Storage::url('images/presets/'.$name.'.svg').'?v='.$timestamp;
+                        return Storage::url('images/presets/'.$name.'.svg');
                     }),
                 Tables\Columns\TextColumn::make('sub')
                     ->sortable()
