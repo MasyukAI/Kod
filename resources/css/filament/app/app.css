@@ -19,11 +19,11 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .fi-wi-stats-overview-stat .text-sm {
-    color: #a0aec0; /* Lighter text color for smaller text */
+    @apply dark:text-[#a0aec0];
 }
 
 .fi-wi-stats-overview-stat .text-3xl {
-    color: #fff; /* White text color for larger text */
+    @apply dark:text-white;
 }
 
 .fi-active.fi-tabs-item-active {
@@ -308,7 +308,7 @@ table:has(.hub) thead .fi-ta-header-cell {
 }
 
 .qr-logo-tabs .fi-tabs {
-    @apply items-center text-center justify-center;
+    @apply items-center text-center justify-center ;
 }
 
 .actions-setup, .kod-security {
