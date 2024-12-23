@@ -55,7 +55,7 @@ function kodComponent() {
                 this.$wire.getDisplayMessage();
             });
 
-            document.addEventListener('visibilitychange', () => this.visibilityPageChange());
+            // document.addEventListener('visibilitychange', () => this.visibilityPageChange());
 
             document.addEventListener('clear', () => {
                 if (this.inputKod.classList.contains('empty')) {
@@ -134,6 +134,10 @@ function kodComponent() {
 
                 document.addEventListener('visibilitychange', () => this.handleVisibilityChange(modalTimeout));
             });
+        },
+
+        get dark() {
+            return Alpine.store('theme').dark; // Access the global Alpine.js store
         },
 
         inputKod: document.getElementById('inputKod'),

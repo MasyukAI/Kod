@@ -23,6 +23,7 @@ use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -100,6 +101,9 @@ final class Hub extends ManageRelatedRecords
                     ->label('')
                     ->view('filament.app.pages.hub.subs'),
             ])
+            ->modifyQueryUsing(function (Builder $query) {
+                $query->with('action');
+            })
             ->actions([
                 Action::make('Up')
                     ->hidden(fn ($record) => $record->pivot->isFirstInOrder())

@@ -92,6 +92,199 @@ final class Kod extends Component
         }
     }
 
+    public function setHint(): void
+    {
+        if (Str::startsWith($this->inputKod, '@')) {
+            $this->hint = 'Go to Hub';
+        } else {
+            $this->hint = (new ActionTypeParser($this->kod->action))()::setHint($this->kod);
+        }
+    }
+
+    public function handle(): void
+    {
+        if (! $this->kod) {
+            $this->submit = true;
+
+            if (is_null(request()->query('log'))) {
+                if (request()->query('qr')) {
+                    $this->log([
+                        'searched_at' => now(),
+                        'accessed_at' => now(),
+                        'method' => 'qr',
+                    ]);
+                } else {
+                    $this->log([
+                        'searched_at' => now(),
+                        'accessed_at' => now(),
+                        'method' => $this->directLink ? 'link' : 'search',
+                    ]);
+                }
+            }
+
+            return;
+        }
+
+        if (Str::startsWith($this->inputKod, '@')) {
+
+            $this->log(['accessed_at' => now()]);
+
+            redirect('/'.$this->inputKod);
+
+            return;
+        }
+
+        if ($this->kod->is_secure) {
+            $this->inputType = $this->kod->is_secure;
+
+            return;
+        }
+
+        $this->execute();
+    }
+
+    public function getMessageActionUnsupported()
+    {
+        return Blade::render('<h1 class="text-center mb-6 text-3xl font-bold text-white">You\'re almost there!</h1>
+                <p class="text-center mb-6 text-lg text-gray-300">
+                    Your device might ask for permission to open an app or let action happen. Please allow the action to continue!
+                </p>
+                <p class="text-center mb-8 text-lg text-gray-300">
+                    If you don\'t see a prompt, your device might not support this action ({{$action}}).
+                </p>', ['action' => $this->action]);
+    }
+
+    public function render(): View
+    {
+        $shouldUseDeepLayout = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
+
+        if ($shouldUseDeepLayout) {
+            return view('livewire.kod')
+                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl, 'action' => $this->kod->action]);
+        }
+
+        return view('livewire.kod');
+    }
+
+    public function resetAll(): void
+    {
+        $this->resetExcept();
+    }
+
+    public function getMessage()
+    {
+        if ($this->kod?->is_secure) {
+            if ($this->auth) {
+                return $this->kod->value;
+            } else {
+                return '';
+            }
+        }
+
+        return $this->kod?->value;
+    }
+
+    public function search(): void
+    {
+        if ($this->inputKod === '') {
+            return;
+        }
+
+        $this->handleInputKod();
+
+        $this->handle();
+    }
+
+    public function updatedInputKod(): void
+    {
+        $this->inputKod = $this->sanitize($this->inputKod);
+        $this->resetValidation();
+        $this->resetExcept('inputKod');
+
+        $this->handleInputKod();
+
+        if ($this->kod) {
+            $this->setHint();
+            $this->prefetch();
+
+            $this->log(['searched_at' => now(), 'method' => 'search']);
+
+            return;
+        }
+
+        $this->logId = null;
+    }
+
+    public function prefetch(): void
+    {
+        if (Str::startsWith($this->kod->protocol, 'http')) {
+            $classWithNamespace = (new ActionTypeParser($this->kod->action))();
+            $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
+
+            if (Str::startsWith($this->goToUrl, 'http')) {
+                $this->dispatch('preconnect', $this->goToUrl);
+            }
+        }
+    }
+
+    #[Computed()]
+    public function invalidKod(): bool
+    {
+        return $this->kod === null && $this->inputKod !== '' && $this->submit === true;
+    }
+
+    #[Computed()]
+    public function validKod(): bool
+    {
+        return $this->kod !== null && $this->inputKod !== '';
+    }
+
+    public function handlePasscode(array $passcode): void
+    {
+        $this->handleInputKod();
+        $passcodeString = implode('', $passcode);
+
+        if (Hash::check($passcodeString, $this->kod->passcode)) {
+            $this->auth = true;
+            $this->dispatch('validPasscode');
+            $this->log(['auth_at' => now()]);
+            $this->execute();
+        } else {
+            $this->dispatch('invalidPasscode');
+        }
+    }
+
+    public function handlePassword($password): void
+    {
+        $this->handleInputKod();
+        if ($password === '') {
+            return;
+        }
+
+        if (Hash::check($password, $this->kod->password)) {
+            $this->auth = true;
+            $this->dispatch('validPassword');
+            $this->log(['auth_at' => now()]);
+            $this->execute();
+        } else {
+            $this->dispatch('invalidPassword');
+        }
+    }
+
+    public function getDisplayMessage(): void
+    {
+        $this->handleInputKod();
+        if ($this->kod?->protocol === 'filament-message' && ! $this->kod?->is_secure) {
+            $this->dispatch('open-modal', id: 'message-dialog');
+        }
+    }
+
+    public function displayActionUnsupported($action): void
+    {
+        $this->action = $action;
+        $this->dispatch('open-modal', id: 'action-unsupported');
+    }
+
     protected function query(): void
     {
         $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
@@ -101,7 +294,7 @@ final class Kod extends Component
         }
 
         $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
-            return \App\Models\Kod::withoutGlobalScope('owner')
+            $result = \App\Models\Kod::withoutGlobalScope('owner')
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
                         ->where('actions.is_active', true)
@@ -140,7 +333,13 @@ final class Kod extends Component
                 ->where('country', $this->country)
                 ->where('kods.is_active', true)
                 ->first();
+
+            return $result ?? 'cached_null'; // Cache a placeholder if null
         });
+
+        if ($this->kod === 'cached_null') {
+            $this->kod = null; // Restore `null` for application logic
+        }
     }
 
     protected function parseInputKod(): void
@@ -237,57 +436,6 @@ final class Kod extends Component
         return Auth::id();
     }
 
-    public function setHint(): void
-    {
-        if (Str::startsWith($this->inputKod, '@')) {
-            $this->hint = 'Go to Hub';
-        } else {
-            $this->hint = (new ActionTypeParser($this->kod->action))()::setHint($this->kod);
-        }
-    }
-
-    public function handle(): void
-    {
-        if (! $this->kod) {
-            $this->submit = true;
-
-            if (is_null(request()->query('log'))) {
-                if (request()->query('qr')) {
-                    $this->log([
-                        'searched_at' => now(),
-                        'accessed_at' => now(),
-                        'method' => 'qr',
-                    ]);
-                } else {
-                    $this->log([
-                        'searched_at' => now(),
-                        'accessed_at' => now(),
-                        'method' => $this->directLink ? 'link' : 'search',
-                    ]);
-                }
-            }
-
-            return;
-        }
-
-        if (Str::startsWith($this->inputKod, '@')) {
-
-            $this->log(['accessed_at' => now()]);
-
-            redirect('/'.$this->inputKod);
-
-            return;
-        }
-
-        if ($this->kod->is_secure) {
-            $this->inputType = $this->kod->is_secure;
-
-            return;
-        }
-
-        $this->execute();
-    }
-
     protected function execute(): void
     {
         $this->log(['accessed_at' => now()]);
@@ -317,150 +465,8 @@ final class Kod extends Component
         $this->dispatch('open-modal', id: 'message-dialog');
     }
 
-    public function getMessageActionUnsupported()
-    {
-        return Blade::render('<h1 class="text-center mb-6 text-3xl font-bold text-white">You\'re almost there!</h1>
-                <p class="text-center mb-6 text-lg text-gray-300">
-                    Your device might ask for permission to open an app or let action happen. Please allow the action to continue!
-                </p>
-                <p class="text-center mb-8 text-lg text-gray-300">
-                    If you don\'t see a prompt, your device might not support this action ({{$action}}).
-                </p>', ['action' => $this->action]);
-    }
-
-    public function render(): View
-    {
-        $shouldUseDeepLayout = isset($this->goToUrl) && $this->directLink && ! Str::startsWith($this->goToUrl, 'http');
-
-        if ($shouldUseDeepLayout) {
-            return view('livewire.kod')
-                ->layout('components.layouts.deep', ['goToUrl' => $this->goToUrl, 'action' => $this->kod->action]);
-        }
-
-        return view('livewire.kod');
-    }
-
-    public function resetAll(): void
-    {
-        $this->resetExcept();
-    }
-
-    public function getMessage()
-    {
-        if ($this->kod?->is_secure) {
-            if ($this->auth) {
-                return $this->kod->value;
-            } else {
-                return '';
-            }
-        }
-
-        return $this->kod?->value;
-    }
-
-    public function search(): void
-    {
-        if ($this->inputKod === '') {
-            return;
-        }
-
-        $this->handleInputKod();
-
-        $this->handle();
-    }
-
-    public function updatedInputKod(): void
-    {
-        $this->inputKod = $this->sanitize($this->inputKod);
-        $this->resetValidation();
-        $this->resetExcept('inputKod');
-
-        $this->handleInputKod();
-
-        if ($this->kod) {
-            $this->setHint();
-            $this->prefetch();
-
-            $this->log(['searched_at' => now(), 'method' => 'search']);
-
-            return;
-        }
-
-        $this->logId = null;
-    }
-
     protected function sanitize(string $inputKod): string
     {
         return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
-    }
-
-    public function prefetch(): void
-    {
-        if (Str::startsWith($this->kod->protocol, 'http')) {
-            $classWithNamespace = (new ActionTypeParser($this->kod->action))();
-            $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
-
-            if (Str::startsWith($this->goToUrl, 'http')) {
-                $this->dispatch('preconnect', $this->goToUrl);
-            }
-        }
-    }
-
-    #[Computed()]
-    public function invalidKod(): bool
-    {
-        return $this->kod === null && $this->inputKod !== '' && $this->submit === true;
-    }
-
-    #[Computed()]
-    public function validKod(): bool
-    {
-        return $this->kod !== null && $this->inputKod !== '';
-    }
-
-    public function handlePasscode(array $passcode): void
-    {
-        $this->handleInputKod();
-        $passcodeString = implode('', $passcode);
-
-        if (Hash::check($passcodeString, $this->kod->passcode)) {
-            $this->auth = true;
-            $this->dispatch('validPasscode');
-            $this->log(['auth_at' => now()]);
-            $this->execute();
-        } else {
-            $this->dispatch('invalidPasscode');
-        }
-    }
-
-    public function handlePassword($password): void
-    {
-        $this->handleInputKod();
-        if ($password === '') {
-            return;
-        }
-
-        if (Hash::check($password, $this->kod->password)) {
-            $this->auth = true;
-            $this->dispatch('validPassword');
-            $this->log(['auth_at' => now()]);
-            $this->execute();
-        } else {
-            $this->dispatch('invalidPassword');
-        }
-    }
-
-    public function getDisplayMessage(): void
-    {
-        $this->handleInputKod();
-        if ($this->kod?->protocol === 'filament-message' && ! $this->kod?->is_secure) {
-            $this->dispatch('open-modal', id: 'message-dialog');
-        }
-    }
-
-    public function displayActionUnsupported($action): void
-    {
-        $this->action = $action;
-        $this->dispatch('open-modal', id: 'action-unsupported');
     }
 }

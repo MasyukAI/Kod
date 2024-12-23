@@ -101,7 +101,8 @@ final class KodResource extends Resource
                             });
                     })
                     ->leftJoin('presets', function (JoinClause $join) {
-                        $join->on('presets.id', '=', 'kods.preset_id');
+                        $join->on('presets.id', '=', 'kods.preset_id')
+                            ->whereNull('presets.deleted_at');
                     })
                     ->select(
                         'kods.*',
@@ -306,7 +307,7 @@ final class KodResource extends Resource
                         ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                 ])
                 ->after(function ($record): void {
-                    self::forgetCache($record);
+                    static::forgetCache($record);
                 })
                 ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
             ActionGroup::make([
@@ -599,7 +600,7 @@ final class KodResource extends Resource
             ]);
     }
 
-    public static function forgetCache($record): void
+    public static function forgetCache($record, $sub = null): void
     {
         $key = 'q_'.$record->country.'$'.$record->kod.'$null';
         Cache::forget($key);

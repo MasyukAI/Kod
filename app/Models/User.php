@@ -14,6 +14,7 @@ use Filament\Models\Contracts\HasDefaultTenant;
 use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentColor;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -46,6 +47,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     use HasPanelShield;
     use HasProfilePhoto;
     use HasRoles;
+    use HasUlids;
     use InteractsWithMedia;
     use Notifiable;
     use SetsProfilePhotoFromUrl;
@@ -65,6 +67,20 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     protected $appends = [
         'profile_photo_url',
     ];
+
+    protected static function booted(): void
+    {
+        parent::booted();
+
+        self::created(function ($user) {
+            $user->assignRole('koder');
+
+            $user->kods()->create([
+                'kod' => (new TestKodGenerator(5))(),
+                'is_test' => true,
+            ]);
+        });
+    }
 
     public function kods(): HasMany
     {
@@ -200,20 +216,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     public function getDefaultTenant(Panel $panel): ?Model
     {
         return $this->currentCompany;
-    }
-
-    protected static function booted(): void
-    {
-        parent::booted();
-
-        self::created(function ($user) {
-            $user->assignRole('koder');
-
-            $user->kods()->create([
-                'kod' => (new TestKodGenerator(5))(),
-                'is_test' => true,
-            ]);
-        });
     }
 
     /**

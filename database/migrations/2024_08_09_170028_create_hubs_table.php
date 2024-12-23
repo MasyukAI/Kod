@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('hubs', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('kod_id')->constrained('kods');
-            $table->foreignId('sub_id')->constrained('kods');
+            $table->ulid('id')->primary();
+            $table->foreignUlid('kod_id')->constrained('kods');
+            $table->foreignUlid('sub_id')->constrained('kods');
             $table->unsignedSmallInteger('sort')->nullable();
         });
     }

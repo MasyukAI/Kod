@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Models\ActionType;
-use App\Models\Kod;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,9 +15,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('actions', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
             $table->foreignIdFor(ActionType::class)->nullable()->constrained();
-            $table->foreignIdFor(Kod::class)->constrained();
+            $table->foreignUlid('kod_id')->constrained('kods');
             $table->string('name')->nullable();
             $table->text('value')->nullable();
             $table->boolean('is_active')->default(false);
