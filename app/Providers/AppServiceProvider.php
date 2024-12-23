@@ -47,7 +47,8 @@ final class AppServiceProvider extends ServiceProvider
             info("Attempted to lazy load [{$relation}] on model [{$class}]");
 
             if(!$this->app->isProduction()) {
-                dd("Attempted to lazy load [{$relation}] on model [{$class}]");
+                dd($model);
+//                dd("Attempted to lazy load [{$relation}] on model [{$class}]");
             }
         });
 

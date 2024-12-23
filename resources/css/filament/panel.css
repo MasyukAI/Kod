@@ -64,3 +64,12 @@
 #qr-tabs .fi-tabs {
     @apply dark:bg-[#081c15] bg-[#95d5b2] !important;
 }
+
+.apexcharts-xaxis-label, .apexcharts-yaxis-label {
+    fill: currentColor !important;
+    @apply dark:text-white text-black !important;
+}
+
+.apexcharts-legend-text {
+    @apply text-black dark:text-white !important;
+}

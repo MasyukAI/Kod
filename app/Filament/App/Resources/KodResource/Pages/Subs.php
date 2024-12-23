@@ -303,32 +303,39 @@ final class Subs extends ManageRelatedRecords
                         ->icon('eos-keyboard-return')
                         ->color('primary')
                         ->label('Actions')
-                        ->url(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                     Action::make('edit')
                         ->icon('far-edit')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.edit', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
                         ->color('primary')
                         ->label('QR')
-                        ->url(fn ($record) => route('filament.app.resources.kods.qr', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                     Action::make('share')
                         ->color('primary')
                         ->icon('phosphor-share-network-bold')
-                        ->url(fn ($record) => route('filament.app.resources.kods.share', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.insights', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.analytics', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.app.resources.kods.overview', ['record' => $record->id])),
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
+                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
                 ])
                     ->dropdownPlacement('bottom-end')
                     ->label('')

@@ -91,6 +91,7 @@ final class KodResource extends Resource
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query) {
                 $query->whereNull('parent_id')
+                    ->with('preset')
                     ->leftJoin('actions', function (JoinClause $join) {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true)
@@ -163,13 +164,13 @@ final class KodResource extends Resource
                             TextColumn::make('value')
                                 ->url(function ($record, $state) {
                                     if ($record?->action_type) {
-                                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                        $classWithNamespace = new ActionTypeParser($record->action_type)();
 
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
                                 ->formatStateUsing(function ($state, $record) {
-                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $classWithNamespace = new ActionTypeParser($record->action_type)();
                                     $data = $classWithNamespace::display($state, $record);
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
@@ -244,136 +245,127 @@ final class KodResource extends Resource
                     }),
             ])
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
-            ->actions([
-                Action::make('security')
-                    ->fillForm(function ($record): array {
-                        return [
-                            'is_secure' => $record->is_secure,
-                        ];
-                    })
-                    ->action(function (array $data, $record): void {
-                        $record->is_secure = $data['is_secure'];
-                        $record->passcode = $data['passcode'] ?? $record->passcode;
-                        $record->password = $data['password'] ?? $record->password;
-                        $record->save();
-                    })
-                    ->label('')
-                    ->extraModalWindowAttributes([
-                        'class' => 'action-security',
-                    ])
-                    ->iconSize(IconSize::Small)
-                    ->form([
-                        Radio::make('is_secure')
-                            ->columnSpan(1)
-                            ->label('Type')
-                            ->inline()
-                            ->options([
-                                0 => 'None',
-                                'passcode' => 'Passcode',
-                                'password' => 'Password',
-                            ])
-                            ->default(0)
-                            ->live(),
-                        TextInput::make('passcode')
-                            ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
-                            ->columnSpan(1)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
-                            ->password()
-                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
-                            ->revealable()
-                            ->rules('numeric|digits:6')
-                            ->mask('999999')
-                            ->hint('Enter a 6-digit number')
-                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                            ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
-                        TextInput::make('password')
-                            ->extraFieldWrapperAttributes(['class' => 'password-field'])
-                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
-                            ->columnSpan(1)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
-                            ->password()
-                            ->revealable()
-                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-                            ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
-                    ])
-                    ->after(function ($record): void {
-                        self::forgetCache($record);
-                    })
-                    ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
-                ActionGroup::make([
-                    Action::make('actions')
-                        ->icon('bi-arrow-return-left')
-                        ->color('primary')
-                        ->label('Actions')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('subs')
-                        ->color('primary')
-                        ->icon('untitledui-code-snippet-02')
-                        ->label('Subs')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.subs',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('hub')
-                        ->color('primary')
-                        ->icon('heroicon-c-at-symbol')
-                        ->label('Hub')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.hub',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('edit')
-                        ->icon('far-edit')
-                        ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('qr')
-                        ->icon('solar-qr-code-outline')
-                        ->color('primary')
-                        ->label('QR')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('share')
-                        ->color('primary')
-                        ->icon('phosphor-share-network-bold')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('insights')
-                        ->icon('carbon-ibm-aiops-insights')
-                        ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('analytics')
-                        ->icon('majestic-analytics-plus-line')
-                        ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                    Action::make('overview')
-                        ->icon('bi-eye')
-                        ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
-                            ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id])),
-                ])
-                    ->dropdownPlacement('bottom-end')
-                    ->label('')
-                    ->icon('heroicon-m-ellipsis-horizontal')
-                    ->size(ActionSize::ExtraLarge)
-                    ->color('kod'),
-            ])
+            ->actions(self::actions())
             ->paginated(fn () => auth()->id() === 1 ? [6, 14, 30] : false);
-        //            ->paginated([6, 14, 30])
-        //            ->defaultPaginationPageOption(6)
-        //            ->extremePaginationLinks();
     }
 
-    public static function fullKod($record): string
+    public static function actions(): array
     {
-        return $record->country ? $record->country.'/'.$record->kod : $record->kod;
-    }
-
-    public static function forgetCache($record): void
-    {
-        $key = 'q_'.$record->country.'$'.$record->kod.'$null';
-        Cache::forget($key);
+        return [
+            Action::make('security')
+                ->fillForm(function ($record): array {
+                    return [
+                        'is_secure' => $record->is_secure,
+                    ];
+                })
+                ->action(function (array $data, $record): void {
+                    $record->is_secure = $data['is_secure'];
+                    $record->passcode = $data['passcode'] ?? $record->passcode;
+                    $record->password = $data['password'] ?? $record->password;
+                    $record->save();
+                })
+                ->label('')
+                ->extraModalWindowAttributes([
+                    'class' => 'action-security',
+                ])
+                ->iconSize(IconSize::Small)
+                ->form([
+                    Radio::make('is_secure')
+                        ->columnSpan(1)
+                        ->label('Type')
+                        ->inline()
+                        ->options([
+                            0 => 'None',
+                            'passcode' => 'Passcode',
+                            'password' => 'Password',
+                        ])
+                        ->default(0)
+                        ->live(),
+                    TextInput::make('passcode')
+                        ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
+                        ->columnSpan(1)
+                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                        ->password()
+                        ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                        ->revealable()
+                        ->rules('numeric|digits:6')
+                        ->mask('999999')
+                        ->hint('Enter a 6-digit number')
+                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                        ->dehydrated(fn (?string $state): bool => filled($state))
+                        ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                    TextInput::make('password')
+                        ->extraFieldWrapperAttributes(['class' => 'password-field'])
+                        ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
+                        ->columnSpan(1)
+                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                        ->password()
+                        ->revealable()
+                        ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                        ->dehydrated(fn (?string $state): bool => filled($state))
+                        ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                ])
+                ->after(function ($record): void {
+                    self::forgetCache($record);
+                })
+                ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
+            ActionGroup::make([
+                Action::make('actions')
+                    ->icon('bi-arrow-return-left')
+                    ->color('primary')
+                    ->label('Actions')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('subs')
+                    ->color('primary')
+                    ->icon('untitledui-code-snippet-02')
+                    ->label('Subs')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.subs',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('hub')
+                    ->color('primary')
+                    ->icon('heroicon-c-at-symbol')
+                    ->label('Hub')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.hub',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('edit')
+                    ->icon('far-edit')
+                    ->color('primary')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('qr')
+                    ->icon('solar-qr-code-outline')
+                    ->color('primary')
+                    ->label('QR')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('share')
+                    ->color('primary')
+                    ->icon('phosphor-share-network-bold')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('insights')
+                    ->icon('carbon-ibm-aiops-insights')
+                    ->color('primary')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('analytics')
+                    ->icon('majestic-analytics-plus-line')
+                    ->color('primary')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                Action::make('overview')
+                    ->icon('bi-eye')
+                    ->color('primary')
+                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
+                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+            ])
+                ->dropdownPlacement('bottom-end')
+                ->label('')
+                ->icon('heroicon-m-ellipsis-horizontal')
+                ->size(ActionSize::ExtraLarge)
+                ->color('kod'),
+        ];
     }
 
     public static function form(Form $form): Form
@@ -605,6 +597,17 @@ final class KodResource extends Resource
                             ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                     ]),
             ]);
+    }
+
+    public static function forgetCache($record): void
+    {
+        $key = 'q_'.$record->country.'$'.$record->kod.'$null';
+        Cache::forget($key);
+    }
+
+    public static function fullKod($record): string
+    {
+        return $record->country ? $record->country.'/'.$record->kod : $record->kod;
     }
 
     public static function getRecordTitle(?Model $record): string|null|Htmlable

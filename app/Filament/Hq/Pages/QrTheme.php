@@ -28,6 +28,7 @@ use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Colors\Color;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
@@ -37,17 +38,12 @@ final class QrTheme extends Page
 {
     use InteractsWithForms;
 
-    public ?array $data = [];
-
-    public $tempLogo = null;
-
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-
     protected static string $view = 'filament.hq.pages.qr-theme';
-
     protected static ?string $navigationLabel = 'QR Theme';
-
     protected static ?string $title = 'QR Theme';
+    public ?array $data = [];
+    public $tempLogo = null;
 
     public function mount(): void
     {
@@ -487,16 +483,79 @@ final class QrTheme extends Page
         $gen->errorCorrection('H');
 
         if ($this->tempLogo && file_exists($this->tempLogo)) {
+            $merge = $this->tempLogo;
             $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } elseif ($this->data['merge']) {
-            $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
-            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
+            if(app()->environment('production'))
+            {
+                $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
+            } else {
+                $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
+            }
+            $gen->merge($merge, $this->data['merge_percentage'] ?  (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         } else {
-            $merge = Storage::url('images/system-qr-logos/qr-logo.png');
-            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
+            if(app()->environment('production'))
+            {
+                $merge = Storage::url('images/system-qr-logos/qr-logo.png');
+            } else {
+                $merge = Storage::url('app/public/images/system-qr-logos/qr-logo.png');
+            }
+            $gen->merge($merge, $this->data['merge_percentage'] ?  (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         }
 
-        return $gen->generate('qr-design');
+        $config = [
+            'format' => $this->data['format'] ?? 'png',
+            'size' => $this->data['size'] ?? 300,
+            'margin' => $this->data['margin'] ?? 1,
+            'errorCorrection' => $this->data['errorCorrection'] ?? 'H',
+            'style' => $this->data['style'] ?? 'square',
+            'styleSize' => $this->data['styleSize'] ?? null,
+            'eyeStyle' => $this->data['eyeStyle'] ?? null,
+            'color' => $this->data['color'] ?? null,
+            'backgroundColor' => $this->data['backgroundColor'] ?? null,
+            'eyeColors' => [
+                $this->data['eye_color_inner_0'] ?? null,
+                $this->data['eye_color_outer_0'] ?? null,
+                $this->data['eye_color_inner_1'] ?? null,
+                $this->data['eye_color_outer_1'] ?? null,
+                $this->data['eye_color_inner_2'] ?? null,
+                $this->data['eye_color_outer_2'] ?? null,
+            ],
+            'gradient' => [
+                'from' => $this->data['gradient_from'] ?? null,
+                'to' => $this->data['gradient_to'] ?? null,
+                'type' => $this->data['gradient_type'] ?? null,
+            ],
+            'merge' => $merge, // Include $merge directly
+            'mergePercentage' => $this->data['merge_percentage'] ?? 0.2,
+        ];
+
+// Create a hash based on the relevant configuration
+        $configHash = md5(json_encode($config));
+        $cacheKey = "qr-code-{$configHash}";
+
+// Cache the generated QR code
+        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($gen) {
+            return $gen->generate('qr-design');
+        });
+
+
+//        return $gen->generate('qr-design');
+    }
+
+    protected function hexToRgb($hex)
+    {
+        $hex = ltrim($hex, '#');
+
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [
+            'r' => $r,
+            'g' => $g,
+            'b' => $b,
+        ];
     }
 
     public function save()
@@ -526,21 +585,6 @@ final class QrTheme extends Page
         } else {
             $this->form->fill();
         }
-    }
-
-    protected function hexToRgb($hex)
-    {
-        $hex = ltrim($hex, '#');
-
-        $r = hexdec(substr($hex, 0, 2));
-        $g = hexdec(substr($hex, 2, 2));
-        $b = hexdec(substr($hex, 4, 2));
-
-        return [
-            'r' => $r,
-            'g' => $g,
-            'b' => $b,
-        ];
     }
 
     protected function isValidHexColor($hex): bool
