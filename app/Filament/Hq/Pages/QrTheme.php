@@ -317,14 +317,14 @@ final class QrTheme extends Page
                             ->preload()
                             ->searchable()
                             ->options(function () {
-                                return User::find(1)->getMedia('system-qr-logos')
+                                return User::first()->getMedia('system-qr-logos')
                                     ->mapWithKeys(function ($item) {
                                         return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
                                     })->toArray();
                             })
                             ->afterStateUpdated(fn () => $this->tempLogo = null)
                             ->getSearchResultsUsing(function (string $search) {
-                                return User::find(1)
+                                return User::first()
                                     ->getMedia('system-qr-logos')
                                     ->filter(function ($item) use ($search) {
                                         return str_contains($item->name, $search);
@@ -342,7 +342,7 @@ final class QrTheme extends Page
                                 SpatieMediaLibraryFileUpload::make('logo')
                                     ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
                                     ->required()
-                                    ->model(User::find(1))
+                                    ->model(User::first())
                                     ->collection('system-qr-logos')
                                     ->columnStart(1)
                                     ->preserveFilenames()
@@ -379,7 +379,7 @@ final class QrTheme extends Page
                             ->createOptionUsing(function (array $data) {
                                 $this->tempLogo = null;
 
-                                return User::find(1)->getLastMedia('system-qr-logos')->file_name;
+                                return User::first()->getLastMedia('system-qr-logos')->file_name;
                             }),
                         Select::make('merge_percentage')
                             ->placeholder(null)

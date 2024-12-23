@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Filament\Models\Contracts\HasAvatar;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
@@ -17,6 +18,7 @@ use Wallo\FilamentCompanies\Events\CompanyUpdated;
 final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMedia
 {
     use HasFactory;
+    use HasUlids;
     use InteractsWithMedia;
 
     /**

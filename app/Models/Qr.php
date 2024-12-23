@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -12,6 +13,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 final class Qr extends Model implements HasMedia
 {
+    use HasUlids;
     use InteractsWithMedia;
     use SoftDeletes;
 
@@ -22,6 +24,6 @@ final class Qr extends Model implements HasMedia
 
     public function kod(): BelongsTo
     {
-        return $this->belongsTo(Kod::class);
+        return $this->belongsTo(Kod::class,'kod_id');
     }
 }

@@ -1,10 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 //declare(strict_types=1);
 
 namespace App\Livewire\App;
 
-use App\Models\Kod as KodModel;
 use App\Models\Qr;
 use App\Models\User;
 use Exception;
@@ -84,28 +85,17 @@ class QrKod extends Component implements HasForms
                             ->label('Theme')
                             ->options(function () {
                                 //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                                $kod = KodModel::withoutGlobalScopes(['owner'])
-                                    ->where('parent_id', 1)
-                                    ->with('qr')
-                                    ->get();
-
-                                return $kod->filter(function ($item) {
-                                    // Only keep items where the 'qr' relationship exists
-                                    return $item->qr !== null;
-                                })->mapWithKeys(function ($item) {
-                                    // Map the filtered items
-                                    return [$item->qr->id => $item->name];
+                                $qr = Qr::with(['kod' => function ($query) {
+                                    $query->withoutGlobalScope('owner');
+                                }])->where('is_theme', 1)->get();
+                                return $qr->mapWithKeys(function ($item) {
+                                    return [$item->id => $item->kod->name];
                                 });
                             })
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state) {
-
-                                    //                                    $fillable = Cache::remember('qr_coloring_'.$state, 60 * 60, function () use ($state) {
                                     $data = Qr::find($state);
                                     $data['qr_id'] = $state;
-
-                                    //                                        return $data;
-                                    //                                    });
 
                                     $this->form->fill($data->toArray());
                                 }
@@ -372,14 +362,14 @@ class QrKod extends Component implements HasForms
                                             ->options(function ($state) {
                                                 //                                                dd($state);
 
-                                                return User::find(1)->getMedia('system-qr-logos')
+                                                return User::first()->getMedia('system-qr-logos')
                                                     ->mapWithKeys(function ($item) {
 
                                                         return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
                                                     })->toArray();
                                             })
                                             ->getSearchResultsUsing(function (string $search) {
-                                                return User::find(1)
+                                                return User::first()
                                                     ->getMedia('system-qr-logos')
                                                     ->filter(function ($item) use ($search) {
                                                         return str_contains($item->name, $search);
@@ -585,26 +575,24 @@ class QrKod extends Component implements HasForms
         $gen->errorCorrection('H');
 
         if ($this->tempLogo && file_exists($this->tempLogo)) {
-            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ?  $this->data['merge_percentage'] : 0.2, true);
+            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, true);
         } elseif ($this->data['merge']) {
-            if(app()->environment('production'))
-            {
+            if (app()->environment('production')) {
                 $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
             } else {
                 $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
             }
-            $gen->merge($merge, $this->data['merge_percentage'] ?  $this->data['merge_percentage'] : 0.2, app()->environment('production'));
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         } elseif ($this->record->qr?->hasMedia('qr-logos')) {
             $merge = $this->record->qr->getFirstMediaUrl('qr-logos');
-            $gen->merge($merge, $this->data['merge_percentage'] ?  $this->data['merge_percentage'] : 0.2, true);
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, true);
         } else {
-            if(app()->environment('production'))
-            {
+            if (app()->environment('production')) {
                 $merge = Storage::url('images/system-qr-logos/qr-logo.png');
             } else {
                 $merge = Storage::url('app/public/images/system-qr-logos/qr-logo.png');
             }
-            $gen->merge($merge, $this->data['merge_percentage'] ?  $this->data['merge_percentage'] : 0.2, app()->environment('production'));
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         }
 
         if (get_class($this) === "App\Livewire\App\QrKod") {

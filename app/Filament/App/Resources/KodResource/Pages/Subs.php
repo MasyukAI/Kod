@@ -114,7 +114,8 @@ final class Subs extends ManageRelatedRecords
                         });
                 })
                     ->leftJoin('presets', function (JoinClause $join) {
-                        $join->on('presets.id', '=', 'kods.preset_id');
+                        $join->on('presets.id', '=', 'kods.preset_id')
+                            ->whereNull('presets.deleted_at');
                     })
                     ->select(
                     'kods.*',
@@ -348,7 +349,7 @@ final class Subs extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'subs-preset',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                    ->modalSubmitAction(function (StaticAction $action) {
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -405,7 +406,6 @@ final class Subs extends ManageRelatedRecords
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
-                        //                        $action->disabled(fn (): bool => ! $this->kodAvailability !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))

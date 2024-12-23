@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,10 +14,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kod_log_sessions', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
             $table->string('session_id')->unique();
-            $table->foreignIdFor(User::class)->nullable()->constrained();
-            $table->foreignId('ref_id')->nullable()->constrained('users');
+            $table->foreignUlid('user_id')->nullable()->constrained();
+            $table->foreignUlid('ref_id')->nullable()->constrained('users');
             $table->string('ip', 45);
             $table->string('ref_url', 2048)->nullable();
             $table->text('location'); // Store city, country, etc.

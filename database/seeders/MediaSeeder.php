@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -11,11 +12,13 @@ final class MediaSeeder extends Seeder
 {
     public function run()
     {
+        $user = User::first();
+
         $mediaData = [
             [
                 'id' => 1,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => '7895ae82-685d-4fa0-bcdd-354b98ccb776',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'matrix',
@@ -35,7 +38,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 2,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => '8eed06f3-94d2-423b-a8e2-072fe7b116de',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'blackngold',
@@ -55,7 +58,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 3,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => 'c043d2ce-0bb4-4d7a-be39-b24b7d94c5d0',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'casio',
@@ -75,7 +78,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 4,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => 'f23aaa2b-d61c-4890-a883-20d4b6fbbf2a',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'foodie',
@@ -95,7 +98,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 5,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => '545b4e98-9c89-458f-ad50-0bace1cfcd6c',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'limepurple',
@@ -115,7 +118,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 6,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => '40ffadf5-f938-4850-8b65-81828a63d443',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'magrove',
@@ -135,7 +138,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 7,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => 'bef1d811-a51a-47a0-817e-11dbaef8efd8',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'radgrad',
@@ -155,7 +158,7 @@ final class MediaSeeder extends Seeder
             [
                 'id' => 8,
                 'model_type' => 'user',
-                'model_id' => 1,
+                'model_id' => $user->id,
                 'uuid' => '3b10a8cb-5c63-498a-8dcb-7c159abd2d7f',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'white',

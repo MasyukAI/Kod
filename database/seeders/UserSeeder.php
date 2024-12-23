@@ -15,7 +15,7 @@ final class UserSeeder extends Seeder
     {
         setPermissionsTeamId(1);
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'name' => 'System',
             'email' => 'system@masyuk.com',
             'password' => bcrypt('123'),
@@ -23,7 +23,7 @@ final class UserSeeder extends Seeder
 
         $company = Company::factory()
             ->create([
-                'user_id' => 1,
+                'user_id' => $user->id,
                 'name' => 'app',
                 'personal_company' => true,
             ]);

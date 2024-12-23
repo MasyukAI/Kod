@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\Kod;
 use App\Models\Qr;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Carbon;
 
 final class QrSeeder extends Seeder
 {
@@ -15,15 +15,15 @@ final class QrSeeder extends Seeder
      */
     public function run(): void
     {
-        Qr::create();
+        // Fetch all Kod IDs and skip the first one
+        $kodIds = Kod::query()
+            ->orderBy('id') // Ensure IDs are in order
+            ->pluck('id') // Get only the IDs
+            ->skip(1) // Skip the first record from Kod
+            ->values(); // Reset the index
 
         $qrs = [
             [
-                'kod_id' => 2,
-                'is_hub' => 0,
-                'is_theme' => 1,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'circle',
                 'style' => 'dot',
                 'style_size' => 0.70,
@@ -41,19 +41,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => null,
                 'eye_color_outer_2' => null,
                 'merge' => 'matrix.png',
-                'merge_percentage' => 0.25,
-                'encoding' => null,
-                'error_correction' => null,
-                'created_at' => Carbon::parse('2024-08-05 11:53:15'),
-                'updated_at' => Carbon::parse('2024-08-14 16:16:07'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 3,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'pointy',
                 'style' => 'round',
                 'style_size' => 0.90,
@@ -71,19 +60,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => '#594001',
                 'eye_color_outer_2' => '#9E7300',
                 'merge' => 'blackngold.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => null,
-                'created_at' => Carbon::parse('2024-08-05 12:01:29'),
-                'updated_at' => Carbon::parse('2024-08-14 16:16:33'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 4,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'circle',
                 'style' => 'square',
                 'style_size' => null,
@@ -101,19 +79,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => null,
                 'eye_color_outer_2' => null,
                 'merge' => 'limepurple.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => null,
-                'created_at' => Carbon::parse('2024-08-05 12:17:13'),
-                'updated_at' => Carbon::parse('2024-08-14 16:16:49'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 5,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'square',
                 'style' => 'square',
                 'style_size' => null,
@@ -131,19 +98,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => '#4C692C',
                 'eye_color_outer_2' => '#2A3D16',
                 'merge' => 'casio.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => null,
-                'created_at' => Carbon::parse('2024-08-05 12:26:58'),
-                'updated_at' => Carbon::parse('2024-08-14 16:17:15'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 6,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => 1,
                 'eye' => 'circle',
                 'style' => 'round',
                 'style_size' => null,
@@ -161,19 +117,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => '#156FAD',
                 'eye_color_outer_2' => '#8A3E49',
                 'merge' => 'radgrad.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => null,
-                'created_at' => Carbon::parse('2024-08-05 12:33:00'),
-                'updated_at' => Carbon::parse('2024-08-14 16:22:48'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 7,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'pointy',
                 'style' => 'dot',
                 'style_size' => 0.90,
@@ -191,19 +136,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => '#EF1111',
                 'eye_color_outer_2' => '#1D4496',
                 'merge' => 'foodie.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => 'H',
-                'created_at' => Carbon::parse('2024-08-14 16:31:24'),
-                'updated_at' => Carbon::parse('2024-08-14 16:55:48'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 8,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'circle',
                 'style' => 'round',
                 'style_size' => 0.70,
@@ -221,19 +155,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => null,
                 'eye_color_outer_2' => null,
                 'merge' => 'magrove.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => 'H',
-                'created_at' => Carbon::parse('2024-08-14 16:47:31'),
-                'updated_at' => Carbon::parse('2024-08-14 17:16:29'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 9,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'circle',
                 'style' => 'square',
                 'style_size' => 0.50,
@@ -251,19 +174,8 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => '#101010',
                 'eye_color_outer_2' => '#1749AE',
                 'merge' => 'matrix.png',
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => 'M',
-                'created_at' => Carbon::parse('2024-08-14 17:02:35'),
-                'updated_at' => Carbon::parse('2024-08-14 17:03:06'),
-                'deleted_at' => null,
             ],
             [
-                'kod_id' => 10,
-                'is_hub' => 0,
-                'is_theme' => 0,
-                'size' => null,
-                'margin' => null,
                 'eye' => 'pointy',
                 'style' => 'square',
                 'style_size' => 0.10,
@@ -281,15 +193,17 @@ final class QrSeeder extends Seeder
                 'eye_color_inner_2' => '#DA433F',
                 'eye_color_outer_2' => '#0d0c0c',
                 'merge' => null,
-                'merge_percentage' => null,
-                'encoding' => null,
-                'error_correction' => 'M',
-                'created_at' => Carbon::parse('2024-08-14 17:30:44'),
-                'updated_at' => Carbon::parse('2024-08-14 17:35:23'),
-                'deleted_at' => null,
             ],
         ];
 
+        // Assign real Kod IDs to the `kod_id` field in $qrs
+        foreach ($qrs as $index => $qr) {
+            // Assign the next available Kod ID from the collection
+            $qrs[$index]['kod_id'] = $kodIds[$index] ?? null; // Ensure no out-of-bounds error
+            $qrs[$index]['is_theme'] = 1;
+        }
+
+        // Insert the data into the Qr model
         foreach ($qrs as $qr) {
             Qr::create($qr);
         }

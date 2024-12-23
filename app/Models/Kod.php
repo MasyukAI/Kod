@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,6 +22,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 final class Kod extends Model implements Auditable, HasMedia
 {
     use HasFactory;
+    use HasUlids;
     use InteractsWithMedia;
     use \OwenIt\Auditing\Auditable;
     use SoftDeletes;

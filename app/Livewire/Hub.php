@@ -135,11 +135,10 @@ final class Hub extends Component
         $this->hubs = Cache::get($cacheKey);
 
         if (is_null($this->hubs)) {
-
+            // Query the database
             $result = \App\Models\Hub::leftJoin('kods', function ($join) {
                 $join->on('kods.id', '=', 'hubs.kod_id')
                     ->where('kods.kod', $this->theKod);
-
             })
                 ->leftJoin('kods as subs', function ($join) {
                     $join->on('hubs.sub_id', '=', 'subs.id')
@@ -169,31 +168,37 @@ final class Hub extends Component
                 ->orderBy('hubs.sort')
                 ->get();
 
-            if (! $result->isEmpty()) {
+            if (!$result->isEmpty()) {
+                // Result found
                 $this->hubs = $this->addLogoName($result);
                 Cache::put($cacheKey, $this->hubs, now()->addDays(7));
             } else {
+                // Handle case where result is empty
                 $kod = \App\Models\Kod::withoutGlobalScope('owner')
                     ->where('kod', $this->theKod)
                     ->whereNull('parent_id')
                     ->where('country', $this->country)
                     ->where('is_active', true)
                     ->first();
+
                 if ($kod) {
-                    $this->hubs = new Collection;
-                    $this->hubs->push([
-                        'kodId' => $kod->id,
-                        'theme' => $kod->theme,
-                        'user_id' => $kod->user_id,
-                        'company_id' => $kod->company_id,
+                    $this->hubs = collect([
+                        [
+                            'kodId' => $kod->id,
+                            'theme' => $kod->theme,
+                            'user_id' => $kod->user_id,
+                            'company_id' => $kod->company_id,
+                        ],
                     ]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
-                    Cache::put($cacheKey, 'NULL', now()->addDays(7));
+                    // Cache placeholder for null
+                    Cache::put($cacheKey, 'cached_null', now()->addDays(7));
+                    $this->hubs = null;
                 }
             }
-
-        } elseif ($this->hubs === 'NULL') {
+        } elseif ($this->hubs === 'cached_null') {
+            // Handle cached placeholder for null
             $this->hubs = null;
         }
     }

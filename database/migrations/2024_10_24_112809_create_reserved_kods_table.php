@@ -16,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('reserved_kods', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->nullable()->constrained();
+            $table->foreignUlid('user_id')->nullable()->constrained();
             $table->string('kod')->unique();
             $table->string('country', 2)->nullable();
             $table->string('reason')->nullable();

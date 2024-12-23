@@ -24,15 +24,20 @@ final class CreateAuditsTable extends Migration
 
             $table->bigIncrements('id');
             $table->string($morphPrefix.'_type')->nullable();
-            $table->unsignedBigInteger($morphPrefix.'_id')->nullable();
+            $table->ulid($morphPrefix.'_id')->nullable();
             $table->string('event');
-            $table->morphs('auditable');
-            $table->text('old_values')->nullable();
-            $table->text('new_values')->nullable();
+            $table->string('auditable_type');
+            $table->ulid('auditable_id');
+            $table->index([
+                'auditable_type',
+                'auditable_id',
+            ]);
+            $table->json('old_values')->nullable();
+            $table->json('new_values')->nullable();
             $table->text('url')->nullable();
             $table->ipAddress('ip_address')->nullable();
-            $table->string('user_agent', 1023)->nullable();
-            $table->string('tags')->nullable();
+            $table->text('user_agent')->nullable();
+            $table->text('tags')->nullable();
             $table->timestamps();
 
             $table->index([$morphPrefix.'_id', $morphPrefix.'_type']);

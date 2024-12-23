@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Models\Company;
 use App\Models\Preset;
-use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -17,10 +15,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kods', function (Blueprint $table) {
-            $table->id();
-            $table->foreignIdFor(User::class)->nullable()->constrained();
-            $table->foreignIdFor(Company::class)->nullable()->constrained();
-            $table->foreignId('parent_id')->nullable()->constrained('kods');
+            $table->ulid('id')->primary();
+            $table->foreignUlid('parent_id')->nullable();
+            $table->foreignUlid('user_id')->nullable()->constrained('users');
+            $table->foreignUlid('company_id')->nullable()->constrained('companies');
             $table->foreignIdFor(Preset::class)->nullable()->constrained();
             $table->string('kod', 33);
             $table->string('sub', 67)->nullable();
@@ -39,11 +37,15 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->unique(['parent_id', 'kod']);
-
             $table->index(['kod']);
             $table->index(['sub']);
             $table->index(['is_active']);
+        });
+
+        Schema::table('kods', function (Blueprint $table) {
+            $table->foreignUlid('parent_id')->nullable()->change()->constrained('kods');
+
+            $table->unique(['parent_id', 'kod', 'country']);
         });
     }
 

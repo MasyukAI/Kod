@@ -5,7 +5,6 @@
     @open-modal="displayClasses = 'inline-block'"
     @close-modal="displayClasses = 'hidden'; $nextTick(() => closeModal())"
 >
-    <span x-text="dark ? 'Dark Logo' : 'Light Logo'"></span>
     <div class="mt-10 grid h-[60px] w-dvw grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
         <div
             class="ml-1 mr-2 justify-self-end"

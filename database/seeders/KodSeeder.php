@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Kod;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 final class KodSeeder extends Seeder
@@ -14,9 +15,11 @@ final class KodSeeder extends Seeder
      */
     public function run(): void
     {
-        Kod::factory()
+        $user = User::first();
+
+        $kod = Kod::factory()
             ->create([
-                'user_id' => 1,
+                'user_id' => $user->id,
                 'kod' => 'qr',
                 'name' => 'qr',
             ]);
@@ -69,13 +72,13 @@ final class KodSeeder extends Seeder
             ],
         ];
 
-        foreach ($kods as $kod) {
+        foreach ($kods as $k) {
             Kod::factory()->create([
-                'user_id' => 1,
-                'parent_id' => 1,
-                'sub' => $kod['sub'],
-                'kod' => $kod['kod'],
-                'name' => $kod['name'],
+                'user_id' => $user->id,
+                'parent_id' => $kod->id,
+                'sub' => $k['sub'],
+                'kod' => $k['kod'],
+                'name' => $k['name'],
             ]);
         }
 

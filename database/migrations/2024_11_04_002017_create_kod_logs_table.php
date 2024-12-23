@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Models\Kod;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kod_logs', function (Blueprint $table) {
-            $table->id();
-            $table->foreignIdFor(Kod::class)->nullable()->constrained();
-            $table->foreignId('session_id')->constrained('kod_log_sessions');
+            $table->ulid('id')->primary();
+            $table->foreignUlid('kod_id')->nullable()->constrained();
+            $table->foreignUlid('session_id')->constrained('kod_log_sessions');
             $table->string('input', 70);
             $table->boolean('is_valid');
             $table->string('method'); // e.g., 'direct_input', 'url', 'qr_code', 'app', 'widget', 'api'
