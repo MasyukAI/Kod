@@ -13,7 +13,7 @@ return new class extends Migration
         Schema::create('socialite_users', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('user_id');
+            $table->foreignUlid('user_id')->references('users');
             $table->string('provider');
             $table->string('provider_id');
             $table->string('avatar')->nullable();

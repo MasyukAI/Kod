@@ -116,7 +116,7 @@ final class AppPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentThemeInspectorPlugin::make()
-                    ->disabled(fn () => ! app()->hasDebugModeEnabled()),
+                    ->disabled(fn () => ! app()->isProduction()),
                 FilamentApexChartsPlugin::make(),
                 FilamentSocialitePlugin::make()
                     // (required) Add providers corresponding with providers in `config/services.php`.
