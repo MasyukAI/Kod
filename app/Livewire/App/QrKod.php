@@ -114,8 +114,10 @@ class QrKod extends Component implements HasForms
                                 ->action(fn () => $this->save()),
                             Action::make('delete')
                                 ->label('Delete Logo')
-                                ->visible(fn (): bool => $this->is_hub ? $this->record->qrHub?->hasMedia('hub-qr-logos') : $this->record->qr?->hasMedia('qr-logos'))
-                                ->requiresConfirmation()
+                                ->visible(fn (): bool => $this->is_hub
+                                    ? ($this->record->qrHub?->hasMedia('hub-qr-logos') ?? false)
+                                    : ($this->record->qr?->hasMedia('qr-logos') ?? false)
+                                )                                ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to delete the logo?')
                                 ->color('primary')
                                 ->action(fn () => $this->delete()),
@@ -590,7 +592,7 @@ class QrKod extends Component implements HasForms
 
         $this->record->refresh();
 
-        new QrSavedNotification($this->record, $this->is_hub)();
+        (new QrSavedNotification($this->record, $this->is_hub))();
     }
 
     public function delete(): void
@@ -612,7 +614,7 @@ class QrKod extends Component implements HasForms
 
             $this->record->refresh();
 
-            new QrLogoDeletedNotification($this->record, $this->is_hub)();
+            (new QrLogoDeletedNotification($this->record, $this->is_hub))();
 
         } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
@@ -632,7 +634,7 @@ class QrKod extends Component implements HasForms
             $this->form->fill();
         }
 
-        new QrClearedNotification($this->record, $this->is_hub)();
+        (new QrClearedNotification($this->record, $this->is_hub))();
     }
 
     public function resetQr()
@@ -659,7 +661,7 @@ class QrKod extends Component implements HasForms
 
         $this->form->fill($qr->toArray());
 
-        new QrResetNotification($this->record, $this->is_hub)();
+        (new QrResetNotification($this->record, $this->is_hub))();
     }
 
     protected function isValidHexColor($hex): bool

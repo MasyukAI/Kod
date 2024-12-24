@@ -387,7 +387,7 @@ final class Subs extends ManageRelatedRecords
                             'is_active' => true,
                         ]);
 
-                        new PresetAddedNotification($preset)();
+                        (new PresetAddedNotification($preset))();
                     })
                     ->mutateFormDataUsing(function (array $data): array {
                         $classWithNamespace = (new ActionTypeParser($data['action_type']))();
@@ -420,7 +420,7 @@ final class Subs extends ManageRelatedRecords
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
-                    ->successNotification(fn ($data) => new SubCreatedNotification($data, $this->record)())
+                    ->successNotification(fn ($data) => (new SubCreatedNotification($data, $this->record))())
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->getRecord()->id;
                         if (Filament::getCurrentPanel()->getId() === 'app') {

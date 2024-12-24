@@ -41,6 +41,6 @@ final class Edit extends EditRecord
 
     protected function getSavedNotification(): ?Notification
     {
-        return new KodUpdatedNotification($this->getRecord(), $this->getRecord()->sub)();
+        return (new KodUpdatedNotification($this->getRecord(), $this->getRecord()->sub))();
     }
 }

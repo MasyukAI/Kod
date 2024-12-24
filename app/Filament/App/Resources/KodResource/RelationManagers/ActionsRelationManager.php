@@ -220,7 +220,7 @@ final class ActionsRelationManager extends RelationManager
 
                         return $data;
                     })
-                    ->successNotification(fn ($data) => new ActionCreatedNotification($data)())
+                    ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
                     ->after(function (Model $record, Livewire $livewire) {
                         if ($record->is_active) {
                             $livewire->dispatch('refreshKod');
@@ -253,7 +253,7 @@ final class ActionsRelationManager extends RelationManager
 
                             return $data;
                         })
-                        ->successNotification(fn ($record) => new ActionUpdatedNotification($record)())
+                        ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
                         ->after(function ($record, Livewire $livewire) {
                             if (! $record->is_active) {
                                 if (empty($this->getOwnerRecord()->action)) {
@@ -264,7 +264,7 @@ final class ActionsRelationManager extends RelationManager
                             $this->forgetCache();
                         }),
                     Tables\Actions\DeleteAction::make()
-                        ->successNotification(fn ($record) => new ActionDeletedNotification($record)())
+                        ->successNotification(fn ($record) => (new ActionDeletedNotification($record))())
                         ->hidden(fn ($record) => (bool) $record->is_active),
                 ]),
             ])
