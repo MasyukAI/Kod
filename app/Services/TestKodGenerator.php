@@ -8,7 +8,7 @@ use App\Models\Kod;
 
 final class TestKodGenerator
 {
-    public function __construct(protected string $length) {}
+    public function __construct(protected int $length) {}
 
     public function __invoke(): string
     {
