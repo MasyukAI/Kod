@@ -9691,12 +9691,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/sairiz/simple-qrcode.git",
-                "reference": "679dd142da96b556441d304e029a95afc81a8e3f"
+                "reference": "4bdb42d8df13b0dafbfcbcc89bef2d6fe41efc47"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/679dd142da96b556441d304e029a95afc81a8e3f",
-                "reference": "679dd142da96b556441d304e029a95afc81a8e3f",
+                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/4bdb42d8df13b0dafbfcbcc89bef2d6fe41efc47",
+                "reference": "4bdb42d8df13b0dafbfcbcc89bef2d6fe41efc47",
                 "shasum": ""
             },
             "require": {
@@ -9755,7 +9755,7 @@
             "support": {
                 "source": "https://github.com/sairiz/simple-qrcode/tree/develop"
             },
-            "time": "2024-12-24T17:28:11+00:00"
+            "time": "2024-12-24T18:32:23+00:00"
         },
         {
             "name": "socialiteproviders/github",
