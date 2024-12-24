@@ -545,9 +545,10 @@ class QrKod extends Component implements HasForms
         }
 
         $cacheKey = md5(json_encode([
+            'kod_id' => $this->record->id,
+            'is_hub' => $this->is_hub,
             'data'   => $this->data,
             'merge'  => $merge,
-            'is_hub' => $this->is_hub,
         ]));
 
         return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
