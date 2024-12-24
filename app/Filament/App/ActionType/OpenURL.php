@@ -94,6 +94,8 @@ final class OpenURL implements ActionTypeInterface
                             $response = null;
                         }
 
+                        $livewire->resetErrorBag('mountedTableActionsData.0.url');
+
                         $livewire->validateOnly('mountedTableActionsData.0.url', [
                             'mountedTableActionsData.0.url' => new ValidateUrl('http://', $response),
                         ]);
