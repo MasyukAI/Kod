@@ -22,11 +22,11 @@ use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
-use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
@@ -37,7 +37,6 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
@@ -59,7 +58,8 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->domain('teams.kod.test')
             ->path('')
             ->brandLogoHeight('2.5rem')
-            ->darkMode(true, true)
+            ->darkMode(true)
+            ->defaultThemeMode(ThemeMode::Light)
             ->brandLogo(Storage::url('images/ui/logo.png'))
             ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
             ->favicon(Storage::url('images/ui/favicon.ico'))
@@ -69,7 +69,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                 'primary' => '#33cc33',
             ])
             ->passwordReset()
-            ->homeUrl(static fn (): string => url(Pages\Dashboard::getUrl(panel: 'company', tenant: Auth::user()?->personalCompany())))
+            ->homeUrl(static fn (): string => url(KodResource::getUrl()))
             ->plugin(
                 FilamentApexChartsPlugin::make(),
                 FilamentCompanies::make()
@@ -103,7 +103,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Company/Resources'), for: 'App\\Filament\\Company\\Resources')
             ->discoverPages(in: app_path('Filament/Company/Pages'), for: 'App\\Filament\\Company\\Pages')
             ->pages([
-                Pages\Dashboard::class,
+//                Pages\Dashboard::class,
             ])
             ->resources([
                 KodResource::class,

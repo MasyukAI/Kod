@@ -70,6 +70,11 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->hasOne(Qr::class)->where('is_hub', false);
     }
 
+    public function qrHub(): HasOne
+    {
+        return $this->hasOne(Qr::class)->where('is_hub', true);
+    }
+
     public function referral()
     {
         return $this->belongsTo(User::class, 'ref_id');

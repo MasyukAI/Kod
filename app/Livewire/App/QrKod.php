@@ -8,6 +8,10 @@ namespace App\Livewire\App;
 
 use App\Models\Qr;
 use App\Models\User;
+use App\Notifications\Qr\QrClearedNotification;
+use App\Notifications\Qr\QrLogoDeletedNotification;
+use App\Notifications\Qr\QrResetNotification;
+use App\Notifications\Qr\QrSavedNotification;
 use Exception;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
@@ -26,9 +30,9 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
-use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -88,6 +92,7 @@ class QrKod extends Component implements HasForms
                                 $qr = Qr::with(['kod' => function ($query) {
                                     $query->withoutGlobalScope('owner');
                                 }])->where('is_theme', 1)->get();
+
                                 return $qr->mapWithKeys(function ($item) {
                                     return [$item->id => $item->kod->name];
                                 });
@@ -104,44 +109,29 @@ class QrKod extends Component implements HasForms
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
-                                ->modalDescription('Are you sure you want to save these changes?')
+                                ->modalDescription('Are you sure you want to save these settings?')
                                 ->color('primary')
                                 ->action(fn () => $this->save()),
                             Action::make('delete')
                                 ->label('Delete Logo')
-                                ->visible(fn () => $this->record->qr?->hasMedia('qr-logos'))
+                                ->visible(fn (): bool => $this->is_hub ? $this->record->qrHub?->hasMedia('hub-qr-logos') : $this->record->qr?->hasMedia('qr-logos'))
                                 ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to delete the logo?')
                                 ->color('primary')
                                 ->action(fn () => $this->delete()),
                             Action::make('clear')
+                                ->color(Color::Yellow)
+                                ->requiresConfirmation()
+                                ->modalDescription('Are you sure you want to clear changes from last saved?')
+                                ->action(fn () => $this->clear()),
+                            Action::make('reset')
                                 ->color(Color::Red)
                                 ->requiresConfirmation()
-                                ->modalDescription('Are you sure you want to clear these changes?')
-                                ->action(fn () => $this->clear()),
+                                ->modalDescription('Are you sure you want to reset all settings?')
+                                ->action(fn () => $this->resetQr()),
                         ]),
                     ])->extraAttributes(['class' => 'qr-left'])->grow(false),
                     Section::make([
-                        //                        Select::make('size')
-                        //                            ->options([
-                        //                                '200' => 'Very Small',
-                        //                                '250' => 'Small',
-                        //                                '300' => 'Medium',
-                        //                                '350' => 'Large',
-                        //                                '400' => 'Very Large',
-                        //                            ])
-                        //                            ->placeholder(null)
-                        //                            ->live(debounce: 500),
-                        //                        Select::make('margin')
-                        //                            ->label('Outer Margin')
-                        //                            ->options([
-                        //                                '0' => 'None',
-                        //                                '1' => 'Small',
-                        //                                '2' => 'Medium',
-                        //                                '3' => 'Large',
-                        //                            ])
-                        //                            ->placeholder(null)
-                        //                            ->live(debounce: 500),
                         Radio::make('eye')
                             ->label('Eye Style')
                             ->live()
@@ -389,9 +379,8 @@ class QrKod extends Component implements HasForms
                                         SpatieMediaLibraryFileUpload::make('logo')
                                             ->hiddenLabel()
                                             ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
-                                            ->collection('qr-logos')
+                                            ->collection(fn (): string => $this->is_hub ? 'hub-qr-logos' : 'qr-logos')
                                             ->columnSpanFull()
-//                                            ->live()
                                             ->preserveFilenames()
                                             ->disk('spaces')
                                             ->visibility('public')
@@ -444,49 +433,6 @@ class QrKod extends Component implements HasForms
                                 '0.4' => 'Extra Large',
                             ])
                             ->live(),
-
-                        //                        Select::make('encoding')
-                        //                            ->placeholder(null)
-                        //                            ->live()
-                        //                            ->options([
-                        //                                'ASCII' => 'ASCII',
-                        //                                'EUC-KR' => 'EUC-KR',
-                        //                                'GBK' => 'GBK',
-                        //                                'ISO-8859-1' => 'ISO-8859-1',
-                        //                                'ISO-8859-2' => 'ISO-8859-2',
-                        //                                'ISO-8859-3' => 'ISO-8859-3',
-                        //                                'ISO-8859-4' => 'ISO-8859-4',
-                        //                                'ISO-8859-5' => 'ISO-8859-5',
-                        //                                'ISO-8859-6' => 'ISO-8859-6',
-                        //                                'ISO-8859-7' => 'ISO-8859-7',
-                        //                                'ISO-8859-8' => 'ISO-8859-8',
-                        //                                'ISO-8859-9' => 'ISO-8859-9',
-                        //                                'ISO-8859-10' => 'ISO-8859-10',
-                        //                                'ISO-8859-11' => 'ISO-8859-11',
-                        //                                //                                'ISO-8859-12' => 'ISO-8859-12',
-                        //                                'ISO-8859-13' => 'ISO-8859-13',
-                        //                                'ISO-8859-14' => 'ISO-8859-14',
-                        //                                'ISO-8859-15' => 'ISO-8859-15',
-                        //                                'ISO-8859-16' => 'ISO-8859-16',
-                        //                                'SHIFT-JIS' => 'SHIFT-JIS',
-                        //                                'UTF-16BE' => 'UTF-16BE',
-                        //                                'UTF-8' => 'UTF-8',
-                        //                                'WINDOWS-1250' => 'WINDOWS-1250',
-                        //                                'WINDOWS-1251' => 'WINDOWS-1251',
-                        //                                'WINDOWS-1252' => 'WINDOWS-1252',
-                        //                                'WINDOWS-1256' => 'WINDOWS-1256',
-                        //                            ]),
-
-                        //                        Select::make('error_correction')
-                        //                            ->placeholder(null)
-                        //                            ->label('Correction')
-                        //                            ->live()
-                        //                            ->options([
-                        //                                'L' => '7%',
-                        //                                'M' => '15%',
-                        //                                'Q' => '25%',
-                        //                                'H' => '30%',
-                        //                            ]),
                     ])->extraAttributes(['class' => 'qr-right']),
 
                 ])->from('lg')->columnSpanFull(),
@@ -496,8 +442,6 @@ class QrKod extends Component implements HasForms
 
     public function qr()
     {
-        //        $gen = (new Generator)->format('png')->size($this->data['size'] ? $this->data['size'] : 300);
-
         $gen = (new Generator)->format('png')->size(300);
 
         if ($this->data['color']) {
@@ -583,8 +527,11 @@ class QrKod extends Component implements HasForms
                 $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
             }
             $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, app()->environment('production'));
-        } elseif ($this->record->qr?->hasMedia('qr-logos')) {
+        } elseif (! $this->is_hub && $this->record->qr?->hasMedia('qr-logos')) {
             $merge = $this->record->qr->getFirstMediaUrl('qr-logos');
+            $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, true);
+        } elseif ($this->is_hub && $this->record->qrHub?->hasMedia('hub-qr-logos')) {
+            $merge = $this->record->qrHub->getFirstMediaUrl('hub-qr-logos');
             $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, true);
         } else {
             if (app()->environment('production')) {
@@ -595,10 +542,19 @@ class QrKod extends Component implements HasForms
             $gen->merge($merge, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         }
 
-        if (get_class($this) === "App\Livewire\App\QrKod") {
-            return $gen->generate($this->record->url.'?qr=1');
-        } elseif (get_class($this) === "App\Livewire\App\HubQrKod") {
-            return $gen->generate($this->record->hubUrl.'?qr=1');
+        $cacheKey = md5(json_encode([
+            'data'   => $this->data,
+            'merge'  => $merge,
+        ]));
+
+        if($this->is_hub) {
+            return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
+                return $gen->generate($this->record->hubUrl.'?qr=1');
+            });
+        } else {
+            return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
+                return $gen->generate($this->record->url.'?qr=1');
+            });
         }
     }
 
@@ -634,13 +590,7 @@ class QrKod extends Component implements HasForms
 
         $this->record->refresh();
 
-        Notification::make()
-            ->title('Saved successfully')
-            ->icon('heroicon-o-document-text')
-            ->body('Changes to QR settings have been saved.')
-            ->iconColor('success')
-            ->color('success')
-            ->send();
+        new QrSavedNotification($this->record, $this->is_hub)();
     }
 
     public function delete(): void
@@ -648,12 +598,21 @@ class QrKod extends Component implements HasForms
         $this->authorize('deleteQrLogo', $this->record);
 
         try {
-            $media = $this->record->qr?->getFirstMedia('qr-logos');
-            if ($media) {
-                $this->record->qr->deleteMedia($media);
+            if ($this->is_hub) {
+                $media = $this->record->qrHub?->getFirstMedia('hub-qr-logos');
+                if ($media) {
+                    $this->record->qrHub->deleteMedia($media);
+                }
+            } else {
+                $media = $this->record->qr?->getFirstMedia('qr-logos');
+                if ($media) {
+                    $this->record->qr->deleteMedia($media);
+                }
             }
 
             $this->record->refresh();
+
+            new QrLogoDeletedNotification($this->record, $this->is_hub)();
 
         } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
@@ -662,7 +621,6 @@ class QrKod extends Component implements HasForms
 
     public function clear(): void
     {
-        $data = $this->form->getState();
         $data = Qr::where('kod_id', $this->record->id)
             ->where('is_hub', $this->is_hub)
             ->where('is_theme', false)
@@ -674,13 +632,34 @@ class QrKod extends Component implements HasForms
             $this->form->fill();
         }
 
-        Notification::make()
-            ->title('Cleared successfully')
-            ->icon('heroicon-o-document-text')
-            ->body('Changes to QR settings have been saved.')
-            ->iconColor('success')
-            ->color('success')
-            ->send();
+        new QrClearedNotification($this->record, $this->is_hub)();
+    }
+
+    public function resetQr()
+    {
+        $data = $this->form->getState();
+
+        // Define the attributes for the `updateOrCreate` lookup
+        $attributes = [
+            'kod_id' => $this->record->id,
+            'is_hub' => $this->is_hub,
+            'is_theme' => false,
+        ];
+
+        // Reset all other array keys in `$data` to `null` if not in attributes
+        $data = array_map(fn ($value) => null, $data);
+        $data = array_merge($data, $attributes); // Merge the attributes back into the data
+
+        $qr = Qr::updateOrCreate(
+            $attributes,
+            $data
+        );
+
+        $this->delete();
+
+        $this->form->fill($qr->toArray());
+
+        new QrResetNotification($this->record, $this->is_hub)();
     }
 
     protected function isValidHexColor($hex): bool

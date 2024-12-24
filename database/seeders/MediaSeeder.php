@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 final class MediaSeeder extends Seeder
 {
@@ -16,7 +17,7 @@ final class MediaSeeder extends Seeder
 
         $mediaData = [
             [
-                'id' => 1,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => '7895ae82-685d-4fa0-bcdd-354b98ccb776',
@@ -36,7 +37,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:44:30',
             ],
             [
-                'id' => 2,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => '8eed06f3-94d2-423b-a8e2-072fe7b116de',
@@ -56,7 +57,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:46:27',
             ],
             [
-                'id' => 3,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => 'c043d2ce-0bb4-4d7a-be39-b24b7d94c5d0',
@@ -76,7 +77,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:46:38',
             ],
             [
-                'id' => 4,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => 'f23aaa2b-d61c-4890-a883-20d4b6fbbf2a',
@@ -96,7 +97,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:46:53',
             ],
             [
-                'id' => 5,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => '545b4e98-9c89-458f-ad50-0bace1cfcd6c',
@@ -116,7 +117,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:47:03',
             ],
             [
-                'id' => 6,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => '40ffadf5-f938-4850-8b65-81828a63d443',
@@ -136,7 +137,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:47:15',
             ],
             [
-                'id' => 7,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => 'bef1d811-a51a-47a0-817e-11dbaef8efd8',
@@ -156,7 +157,7 @@ final class MediaSeeder extends Seeder
                 'updated_at' => '2024-12-17 06:47:27',
             ],
             [
-                'id' => 8,
+                'id' => Str::ulid(),
                 'model_type' => 'user',
                 'model_id' => $user->id,
                 'uuid' => '3b10a8cb-5c63-498a-8dcb-7c159abd2d7f',

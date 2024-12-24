@@ -9,6 +9,7 @@ use App\Models\SocialiteUser;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -35,8 +36,10 @@ final class HqPanelProvider extends PanelProvider
             ->domain(config('filament.hq_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
-            ->darkMode(true, true)
-            ->darkModeBrandLogo(Storage::url('images/ui/logo.png'))
+            ->darkMode(true)
+            ->defaultThemeMode(ThemeMode::Light)
+            ->brandLogo(Storage::url('images/ui/logo.png'))
+            ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
             ->favicon(Storage::url('images/ui/favicon.ico'))
             ->login(Login::class)
             ->breadcrumbs(false)
