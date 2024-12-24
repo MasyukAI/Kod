@@ -37,7 +37,10 @@ final class KodPolicy
             return true;
         }
 
-        return $user->kods()->count() < 2;
+        // While in development, allow users to create up to 10 kods
+        return $user->kods()->count() < 11;
+
+//        return $user->kods()->count() < 2;
     }
 
     /**
