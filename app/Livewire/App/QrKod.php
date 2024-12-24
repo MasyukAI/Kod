@@ -547,6 +547,7 @@ class QrKod extends Component implements HasForms
         $cacheKey = md5(json_encode([
             'data'   => $this->data,
             'merge'  => $merge,
+            'is_hub' => $this->is_hub,
         ]));
 
         if($this->is_hub) {
