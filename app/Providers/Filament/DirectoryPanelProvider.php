@@ -25,7 +25,7 @@ final class DirectoryPanelProvider extends PanelProvider
     {
         return $panel
             ->id('directory')
-            ->domain('directory.kod.test')
+            ->domain(config('filament.directory_domain'))
             ->colors([
                 'primary' => Color::Amber,
             ])

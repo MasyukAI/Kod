@@ -55,7 +55,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
     {
         return $panel
             ->id('company')
-            ->domain('teams.kod.test')
+            ->domain(config('filament.team_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
             ->darkMode(true)
