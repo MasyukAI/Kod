@@ -9,7 +9,5 @@ use Livewire\Attributes\Lazy;
 #[Lazy]
 final class HubQrKod extends QrKod
 {
-    public string $link = '';
-
     public bool $is_hub = true;
 }
