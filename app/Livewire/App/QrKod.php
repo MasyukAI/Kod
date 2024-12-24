@@ -550,15 +550,9 @@ class QrKod extends Component implements HasForms
             'is_hub' => $this->is_hub,
         ]));
 
-        if($this->is_hub) {
-            return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
-                return $gen->generate($this->record->hubUrl.'?qr=1');
-            });
-        } else {
-            return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
-                return $gen->generate($this->record->url.'?qr=1');
-            });
-        }
+        return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
+            return $gen->generate($this->link.'?qr=1');
+        });
     }
 
     protected function hexToRgb($hex)
