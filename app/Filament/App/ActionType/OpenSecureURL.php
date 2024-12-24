@@ -186,6 +186,8 @@ final class OpenSecureURL implements ActionTypeInterface
                             $response = null;
                         }
 
+                        $livewire->resetErrorBag('mountedTableActionsData.0.secure_url');
+
                         $livewire->validateOnly('mountedTableActionsData.0.secure_url', [
                             'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', $response),
                         ]);
