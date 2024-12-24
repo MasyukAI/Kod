@@ -27,7 +27,6 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Permission\Traits\HasRoles;
 use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\HasCompanies;
@@ -198,13 +197,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         $backgroundColor = Rgb::fromString('rgb('.FilamentColor::getColors()['gray'][950].')')->toHex();
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background='.str($backgroundColor)->after('#');
-    }
-
-    public function getLastMedia(string $collectionName = 'default', $filters = []): ?Media
-    {
-        $media = $this->getMedia($collectionName, $filters);
-
-        return $media->last();
     }
 
     public function canAccessTenant(Model $tenant): bool

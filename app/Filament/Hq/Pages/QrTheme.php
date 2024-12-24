@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Pages;
 
 use App\Livewire\App\QrKod;
+use App\Models\Kod;
 use App\Models\Qr;
-use App\Models\User;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
@@ -43,9 +43,11 @@ final class QrTheme extends Page
     protected static ?string $title = 'QR Theme';
     public ?array $data = [];
     public $tempLogo = null;
+    public Kod $kod;
 
     public function mount(): void
     {
+        $this->kod = Kod::withoutGlobalScope('owner')->first();
         $this->form->fill();
     }
 
@@ -69,20 +71,12 @@ final class QrTheme extends Page
                                 $qr = Qr::with(['kod' => function ($query) {
                                     $query->withoutGlobalScope('owner');
                                 }])->where('is_theme', 1)->get();
+
                                 return $qr->mapWithKeys(function ($item) {
                                     return [$item->id => $item->kod->name];
                                 });
                             })
                             ->afterStateUpdated(function ($state) {
-//                                $data = ['kod_id' => $state];
-//
-//                                if ($qr = Qr::where('kod_id', $state)->first()) {
-//                                    $data = $qr->toArray();
-//                                }
-//
-//                                $this->form->fill($data);
-
-
                                 if ($state) {
                                     $data = Qr::find($state);
                                     $data['kod_id'] = $state;
@@ -323,15 +317,14 @@ final class QrTheme extends Page
                             ->preload()
                             ->searchable()
                             ->options(function () {
-                                return User::first()->getMedia('system-qr-logos')
+                                return $this->kod->getMedia('system-qr-logos')
                                     ->mapWithKeys(function ($item) {
                                         return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
                                     })->toArray();
                             })
                             ->afterStateUpdated(fn () => $this->tempLogo = null)
                             ->getSearchResultsUsing(function (string $search) {
-                                return User::first()
-                                    ->getMedia('system-qr-logos')
+                                return $this->kod->getMedia('system-qr-logos')
                                     ->filter(function ($item) use ($search) {
                                         return str_contains($item->name, $search);
                                     })
@@ -348,11 +341,11 @@ final class QrTheme extends Page
                                 SpatieMediaLibraryFileUpload::make('logo')
                                     ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
                                     ->required()
-                                    ->model(User::first())
+                                    ->model($this->kod)
                                     ->collection('system-qr-logos')
                                     ->columnStart(1)
                                     ->preserveFilenames()
-                                    ->disk('public')
+                                    ->disk(app()->isProduction() ? 'spaces' : 'public')
                                     ->visibility('public')
                                     ->acceptedFileTypes(['image/png'])
                                     ->imageEditor()
@@ -360,6 +353,8 @@ final class QrTheme extends Page
                                     ->imageEditorAspectRatios([
                                         null,
                                         '3:1',
+                                        '2:1',
+                                        '1:1',
                                     ])
                                     ->afterStateUpdated(function ($state) {
                                         $this->tempLogo = $state->getRealPath();
@@ -385,7 +380,7 @@ final class QrTheme extends Page
                             ->createOptionUsing(function (array $data) {
                                 $this->tempLogo = null;
 
-                                return User::first()->getLastMedia('system-qr-logos')->file_name;
+                                return $this->kod->getLastMedia('system-qr-logos')->file_name;
                             }),
                         Select::make('merge_percentage')
                             ->placeholder(null)

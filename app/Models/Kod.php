@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use OwenIt\Auditing\Contracts\Auditable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 final class Kod extends Model implements Auditable, HasMedia
 {
@@ -73,6 +74,13 @@ final class Kod extends Model implements Auditable, HasMedia
     public function qrHub(): HasOne
     {
         return $this->hasOne(Qr::class)->where('is_hub', true);
+    }
+
+    public function getLastMedia(string $collectionName = 'default', $filters = []): ?Media
+    {
+        $media = $this->getMedia($collectionName, $filters);
+
+        return $media->last();
     }
 
     public function referral()
