@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Pages;
 
 use App\Livewire\App\QrKod;
-use App\Models\Kod as KodModel;
 use App\Models\Qr;
 use App\Models\User;
 use Filament\Actions\StaticAction;
@@ -67,22 +66,29 @@ final class QrTheme extends Page
                         Select::make('kod_id')
                             ->label('Name')
                             ->options(function () {
-                                $kod = KodModel::withoutGlobalScopes(['owner'])
-                                    ->where('parent_id', 1)
-                                    ->get();
-
-                                return $kod->mapWithKeys(function ($item) {
-                                    return [$item->id => $item->name];
+                                $qr = Qr::with(['kod' => function ($query) {
+                                    $query->withoutGlobalScope('owner');
+                                }])->where('is_theme', 1)->get();
+                                return $qr->mapWithKeys(function ($item) {
+                                    return [$item->id => $item->kod->name];
                                 });
                             })
                             ->afterStateUpdated(function ($state) {
-                                $data = ['kod_id' => $state];
+//                                $data = ['kod_id' => $state];
+//
+//                                if ($qr = Qr::where('kod_id', $state)->first()) {
+//                                    $data = $qr->toArray();
+//                                }
+//
+//                                $this->form->fill($data);
 
-                                if ($qr = Qr::where('kod_id', $state)->first()) {
-                                    $data = $qr->toArray();
+
+                                if ($state) {
+                                    $data = Qr::find($state);
+                                    $data['kod_id'] = $state;
+
+                                    $this->form->fill($data->toArray());
                                 }
-
-                                $this->form->fill($data);
                             })
                             ->live()
                             ->createOptionForm([
@@ -486,21 +492,19 @@ final class QrTheme extends Page
             $merge = $this->tempLogo;
             $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } elseif ($this->data['merge']) {
-            if(app()->environment('production'))
-            {
+            if (app()->environment('production')) {
                 $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
             } else {
                 $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
             }
-            $gen->merge($merge, $this->data['merge_percentage'] ?  (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         } else {
-            if(app()->environment('production'))
-            {
+            if (app()->environment('production')) {
                 $merge = Storage::url('images/system-qr-logos/qr-logo.png');
             } else {
                 $merge = Storage::url('app/public/images/system-qr-logos/qr-logo.png');
             }
-            $gen->merge($merge, $this->data['merge_percentage'] ?  (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
+            $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         }
 
         $config = [
@@ -530,17 +534,16 @@ final class QrTheme extends Page
             'mergePercentage' => $this->data['merge_percentage'] ?? 0.2,
         ];
 
-// Create a hash based on the relevant configuration
+        // Create a hash based on the relevant configuration
         $configHash = md5(json_encode($config));
         $cacheKey = "qr-code-{$configHash}";
 
-// Cache the generated QR code
+        // Cache the generated QR code
         return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($gen) {
             return $gen->generate('qr-design');
         });
 
-
-//        return $gen->generate('qr-design');
+        //        return $gen->generate('qr-design');
     }
 
     protected function hexToRgb($hex)

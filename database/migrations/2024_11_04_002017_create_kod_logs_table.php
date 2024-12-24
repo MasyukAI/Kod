@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('kod_logs', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->foreignUlid('kod_id')->nullable()->constrained();
+            $table->foreignUlid('kod_id')->nullable()->constrained('kods');
             $table->foreignUlid('session_id')->constrained('kod_log_sessions');
             $table->string('input', 70);
             $table->boolean('is_valid');

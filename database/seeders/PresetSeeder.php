@@ -72,6 +72,7 @@ final class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Mix', 'sub' => 'mix', 'prefix' => 'mix.com/', 'suffix' => null],
             ['action_type_id' => 2, 'name' => 'Odnoklassniki', 'sub' => 'ok.ru', 'prefix' => 'ok.ru/profile/', 'suffix' => null],
+            ['action_type_id' => 2, 'name' => 'Codeforces', 'sub' => 'codeforces', 'prefix' => 'codeforces.com/profile/'],
             ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'suffix' => null, 'is_hidden' => 1],
             ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'suffix' => null, 'is_hidden' => 1],
             ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'suffix' => null, 'is_hidden' => 1],

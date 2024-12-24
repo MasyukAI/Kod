@@ -18,7 +18,6 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -76,8 +75,8 @@ final class AppPanelProvider extends PanelProvider
                 MenuItem::make()
                     ->visible(fn () => Auth::user()->personalCompany())
                     ->label('Company P')
-                    ->icon('heroicon-o-building-office')
-                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
+                    ->icon('heroicon-o-building-office'),
+//                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
                 MenuItem::make()
                     ->visible(fn () => ! Auth::user()->personalCompany())
                     ->label('Company No')
