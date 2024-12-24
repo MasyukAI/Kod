@@ -41,7 +41,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     use HasCompanies;
     use HasConnectedAccounts;
 
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+//    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
 
     use HasPanelShield;
