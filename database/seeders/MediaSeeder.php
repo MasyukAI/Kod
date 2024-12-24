@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Kod;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -13,13 +13,13 @@ final class MediaSeeder extends Seeder
 {
     public function run()
     {
-        $user = User::first();
+        $kod = Kod::first();
 
         $mediaData = [
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => '7895ae82-685d-4fa0-bcdd-354b98ccb776',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'matrix',
@@ -38,8 +38,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => '8eed06f3-94d2-423b-a8e2-072fe7b116de',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'blackngold',
@@ -58,8 +58,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => 'c043d2ce-0bb4-4d7a-be39-b24b7d94c5d0',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'casio',
@@ -78,8 +78,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => 'f23aaa2b-d61c-4890-a883-20d4b6fbbf2a',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'foodie',
@@ -98,8 +98,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => '545b4e98-9c89-458f-ad50-0bace1cfcd6c',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'limepurple',
@@ -118,8 +118,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => '40ffadf5-f938-4850-8b65-81828a63d443',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'magrove',
@@ -138,8 +138,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => 'bef1d811-a51a-47a0-817e-11dbaef8efd8',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'radgrad',
@@ -158,8 +158,8 @@ final class MediaSeeder extends Seeder
             ],
             [
                 'id' => Str::ulid(),
-                'model_type' => 'user',
-                'model_id' => $user->id,
+                'model_type' => 'kod',
+                'model_id' => $kod->id,
                 'uuid' => '3b10a8cb-5c63-498a-8dcb-7c159abd2d7f',
                 'collection_name' => 'system-qr-logos',
                 'name' => 'white',

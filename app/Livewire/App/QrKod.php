@@ -6,8 +6,8 @@ declare(strict_types=1);
 
 namespace App\Livewire\App;
 
+use App\Models\Kod;
 use App\Models\Qr;
-use App\Models\User;
 use App\Notifications\Qr\QrClearedNotification;
 use App\Notifications\Qr\QrLogoDeletedNotification;
 use App\Notifications\Qr\QrResetNotification;
@@ -54,10 +54,14 @@ class QrKod extends Component implements HasForms
 
     public bool $is_hub = false;
 
+    public Kod $kod;
+
     public ?string $tempLogo = null;
 
     public function mount(): void
     {
+        $this->kod = Kod::withoutGlobalScope('owner')->first();
+
         $data = Qr::where('kod_id', $this->record->id)
             ->where('is_theme', false)
             ->where('is_hub', $this->is_hub)
@@ -351,18 +355,14 @@ class QrKod extends Component implements HasForms
                                                 $this->tempLogo = null;
                                                 $set('logo', null);
                                             })
-                                            ->options(function ($state) {
-                                                //                                                dd($state);
-
-                                                return User::first()->getMedia('system-qr-logos')
+                                            ->options(function () {
+                                                return $this->kod->getMedia('system-qr-logos')
                                                     ->mapWithKeys(function ($item) {
-
                                                         return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
                                                     })->toArray();
                                             })
                                             ->getSearchResultsUsing(function (string $search) {
-                                                return User::first()
-                                                    ->getMedia('system-qr-logos')
+                                                return $this->kod->getMedia('system-qr-logos')
                                                     ->filter(function ($item) use ($search) {
                                                         return str_contains($item->name, $search);
                                                     })

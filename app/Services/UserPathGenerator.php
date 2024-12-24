@@ -21,30 +21,8 @@ final class UserPathGenerator implements PathGenerator
      * Get the path for responsive images of the given media, relative to the root storage path.
      */
 
-    public function getPathForConversions(Media $media): string
-    {
-        return $this->getBasePath($media).'/conversions/';
-    }
-
-    /*
-     * Get a unique base path for the given media.
-     */
-
-    public function getPathForResponsiveImages(Media $media): string
-    {
-        return $this->getBasePath($media).'/responsive-images/';
-    }
-
-    /*
-     * Get the path for conversions of the given media, relative to the root storage path.
-     */
-
     private function getBasePath(Media $media): string
     {
-        if ($media->collection_name === 'system-qr-logos') {
-            return 'images/system-qr-logos';
-        }
-
         $prefix = config('media-library.prefix', '');
 
         if ($prefix !== '') {
@@ -52,5 +30,23 @@ final class UserPathGenerator implements PathGenerator
         }
 
         return $media->getKey();
+    }
+
+    /*
+     * Get a unique base path for the given media.
+     */
+
+    public function getPathForConversions(Media $media): string
+    {
+        return $this->getBasePath($media).'/conversions/';
+    }
+
+    /*
+     * Get the path for conversions of the given media, relative to the root storage path.
+     */
+
+    public function getPathForResponsiveImages(Media $media): string
+    {
+        return $this->getBasePath($media).'/responsive-images/';
     }
 }
