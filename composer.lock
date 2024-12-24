@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bd750e230bce43716eb927fdcd564de3",
+    "content-hash": "53df693636fe8f4b33f872888c59e04d",
     "packages": [
         {
             "name": "andrewdwallo/filament-companies",
@@ -9691,12 +9691,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/sairiz/simple-qrcode.git",
-                "reference": "73411685c0377c5e84d13cb166ce305748540409"
+                "reference": "44f80154029efc4b76f4323991091f83e2d5e280"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/73411685c0377c5e84d13cb166ce305748540409",
-                "reference": "73411685c0377c5e84d13cb166ce305748540409",
+                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/44f80154029efc4b76f4323991091f83e2d5e280",
+                "reference": "44f80154029efc4b76f4323991091f83e2d5e280",
                 "shasum": ""
             },
             "require": {
@@ -9755,7 +9755,7 @@
             "support": {
                 "source": "https://github.com/sairiz/simple-qrcode/tree/develop"
             },
-            "time": "2024-09-04T05:18:40+00:00"
+            "time": "2024-12-24T17:17:55+00:00"
         },
         {
             "name": "socialiteproviders/github",
