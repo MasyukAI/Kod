@@ -120,7 +120,7 @@ final class Hub extends ManageRelatedRecords
                 DetachAction::make()
                     ->modalHeading(fn ($record) => 'Detach '.$record->name)
                     ->after(fn () => $this->forgetCache())
-                    ->successNotification(fn ($record) => new SubDetachedNotification($record, $this->record)())
+                    ->successNotification(fn ($record) => (new SubDetachedNotification($record, $this->record))())
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
@@ -144,7 +144,7 @@ final class Hub extends ManageRelatedRecords
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
-                    ->successNotification(fn($record) => new SubAttachedNotification($record, $this->record)())
+                    ->successNotification(fn($record) => (new SubAttachedNotification($record, $this->record))())
                     ->recordSelect(function (Select $select) {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
@@ -214,7 +214,7 @@ final class Hub extends ManageRelatedRecords
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))
-                ->after(fn() => new LogoUploadedNotification($this->getRecord())())
+                ->after(fn() => (new LogoUploadedNotification($this->getRecord()))())
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),
@@ -251,7 +251,7 @@ final class Hub extends ManageRelatedRecords
 
             $this->record->refresh();
 
-            new LogoDeletedNotification($this->record)();
+            (new LogoDeletedNotification($this->record))();
 
         } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");

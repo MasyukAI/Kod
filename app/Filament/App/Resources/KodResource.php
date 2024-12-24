@@ -165,13 +165,13 @@ final class KodResource extends Resource
                             TextColumn::make('value')
                                 ->url(function ($record, $state) {
                                     if ($record?->action_type) {
-                                        $classWithNamespace = new ActionTypeParser($record->action_type)();
+                                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
                                 ->formatStateUsing(function ($state, $record) {
-                                    $classWithNamespace = new ActionTypeParser($record->action_type)();
+                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $record);
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
@@ -226,7 +226,7 @@ final class KodResource extends Resource
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
-                    ->successNotification(fn ($record) => new KodCreatedNotification($record)())
+                    ->successNotification(fn ($record) => (new KodCreatedNotification($record))())
                     ->mutateFormDataUsing(function (array $data): array {
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
