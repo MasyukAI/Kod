@@ -21,8 +21,7 @@ final class Ip2Location extends Driver
 
     protected function hydrate(Position $position, Fluent $location): Position
     {
-        $position->ipNumber = $location->ipNumber;
-        $position->ipVersion = $location->ipVersion;
+        $position->ip = $location->ipNumber;
         $position->countryName = $location->countryName;
         $position->countryCode = $location->countryCode;
         $position->regionName = $location->regionName;
