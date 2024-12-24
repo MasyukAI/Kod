@@ -61,7 +61,7 @@
         "posthog/posthog-php": "^3.3",
         "ryangjchandler/blade-tabler-icons": "^2.3",
         "saade/blade-iconsax": "^1.2",
-        "simplesoftwareio/simple-qrcode": "dev-develop#73411685c0377c5e84d13cb166ce305748540409",
+        "simplesoftwareio/simple-qrcode": "dev-develop",
         "socialiteproviders/github": "^4.1",
         "socialiteproviders/google": "^4.1",
         "socialiteproviders/twitter": "^4.1",
