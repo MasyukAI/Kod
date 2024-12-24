@@ -521,6 +521,7 @@ class QrKod extends Component implements HasForms
         $gen->errorCorrection('H');
 
         if ($this->tempLogo && file_exists($this->tempLogo)) {
+            $merge = $this->tempLogo;
             $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? $this->data['merge_percentage'] : 0.2, true);
         } elseif ($this->data['merge']) {
             if (app()->environment('production')) {
