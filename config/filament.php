@@ -94,6 +94,4 @@ return [
     'directory_domain' => env('DIRECTORY_DOMAIN'),
 
     'team_domain' => env('TEAM_DOMAIN'),
-
-    'qr_color_id' => env('QR_COLOR_ID'),
 ];
