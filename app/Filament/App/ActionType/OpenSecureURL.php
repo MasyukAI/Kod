@@ -82,26 +82,6 @@ final class OpenSecureURL implements ActionTypeInterface
         ];
     }
 
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/'); // Remove trailing slashes
-
-        // If no protocol is present, prepend "http://" for validation purposes
-        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
-
-        // Validate the URL
-        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
-            self::$urlFormat = false;
-
-            return $url;
-        }
-
-        self::$urlFormat = true;
-
-        // Return the URL without the protocol
-        return preg_replace('(^https?://)', '', $urlWithProtocol);
-    }
-
     public static function extractUsername($value, $prefix, $suffix): string
     {
         $value = rtrim((string) $value, '/');
@@ -288,6 +268,44 @@ final class OpenSecureURL implements ActionTypeInterface
         }
     }
 
+    public static function url($value, $preset): string
+    {
+        if ($preset) {
+            return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
+        } else {
+            return 'https://'.$value;
+        }
+    }
+
+    public static function goToUrl($kod): string
+    {
+        if ($kod->preset_id) {
+            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+        } else {
+            return 'https://'.$kod->value;
+        }
+    }
+
+    protected static function processUrl($url): ?string
+    {
+        $url = rtrim($url, '/'); // Remove trailing slashes
+
+        // If no protocol is present, prepend "http://" for validation purposes
+        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
+
+        // Validate the URL
+        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
+            self::$urlFormat = false;
+
+            return $url;
+        }
+
+        self::$urlFormat = true;
+
+        // Return the URL without the protocol
+        return preg_replace('(^https?://)', '', $urlWithProtocol);
+    }
+
     protected static function extractWebName($url)
     {
         // Parse the URL to get the components
@@ -312,23 +330,5 @@ final class OpenSecureURL implements ActionTypeInterface
         }
 
         return null; // Return null if no scheme is present
-    }
-
-    public static function url($value, $preset): string
-    {
-        if ($preset) {
-            return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
-        } else {
-            return 'https://'.$value;
-        }
-    }
-
-    public static function goToUrl($kod): string
-    {
-        if ($kod->preset_id) {
-            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
-        } else {
-            return 'https://'.$kod->value;
-        }
     }
 }

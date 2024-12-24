@@ -501,6 +501,8 @@ final class Subs extends ManageRelatedRecords
                                 $this->checkAvailability = false;
                             }
 
+                            $livewire->resetErrorBag('data.kod');
+
                             $livewire->validateOnly('data.kod', [
                                 'data.kod' => new CreateSub($this->getRecord()->id, $exists, $preset),
                             ]);

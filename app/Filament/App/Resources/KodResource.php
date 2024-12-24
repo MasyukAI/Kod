@@ -415,6 +415,8 @@ final class KodResource extends Resource
                             if (strlen($state) < 5 || strlen($state) > 30) {
                                 $livewire->kodAvailability = false;
 
+                                $livewire->resetErrorBag('data.kod');
+
                                 $livewire->validateOnly('data.kod', [
                                     'data.kod' => new CreateKod($get('country'), $get('affix')),
                                 ]);
@@ -448,6 +450,8 @@ final class KodResource extends Resource
                             }
 
                             $livewire->checkAvailability = false;
+
+                            $livewire->resetErrorBag('data.kod');
 
                             $livewire->validateOnly('data.kod', [
                                 'data.kod' => new CreateKod($get('country'), $get('affix'), $exists, $reserved),
