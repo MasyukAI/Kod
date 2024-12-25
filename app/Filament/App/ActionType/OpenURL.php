@@ -26,7 +26,7 @@ final class OpenURL implements ActionTypeInterface
 
     protected static ?bool $urlFormat = null;
 
-    protected static bool $urlValidity = false;
+    protected static ?bool $urlValidity = null;
 
     protected static $ownerRecord;
 
@@ -55,7 +55,7 @@ final class OpenURL implements ActionTypeInterface
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->rules(fn () => new ValidateUrl('http://'))
                 ->hintAction(Action::make('validateURL')
-                    ->hidden(fn (): bool => self::$urlValidity)
+                    ->hidden(fn () => self::$urlValidity)
                     ->label('Validate URL')
                     ->color(function () {
                         return self::$urlFormat ? 'success' : 'grey';

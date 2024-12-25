@@ -25,6 +25,9 @@ use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Support\Enums\Alignment;
+use Filament\Support\Enums\IconPosition;
+use Filament\Support\Enums\IconSize;
 use Filament\Tables;
 use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\Layout\Grid;
@@ -38,6 +41,7 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
+use JaOcero\RadioDeck\Forms\Components\RadioDeck;
 use Livewire\Component as Livewire;
 
 final class ActionsRelationManager extends RelationManager
@@ -83,6 +87,93 @@ final class ActionsRelationManager extends RelationManager
             ->schema(
                 $fields
             )->model(Action::class);
+    }
+
+    protected function selectField()
+    {
+        return [
+            RadioDeck::make('action_type_id')
+                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
+                ->options(Cache::remember('action_type', 60 * 24 * 7, function () {
+                    return ActionType::ordered()->pluck('action', 'id')->toArray();
+                }))
+                ->icons([
+                    1 => 'bi-globe',
+                    2 => 'fluentui-globe-shield-24-o',
+                    3 => 'eos-message',
+                    4 => 'iconoir-facetime-solid',
+                    5 => 'mdi-whatsapp',
+                    6 => 'eos-call',
+                    7 => 'mdi-email-edit',
+                    8 => 'si-imessage',
+                    9 => 'fas-sms',
+                ])
+                ->required()
+                ->iconSize(IconSize::Small) // Small | Medium | Large | (string - sm | md | lg)
+                ->iconSizes([ // Customize the values for each icon size
+                    'sm' => 'h-8 w-8',
+                ])
+                ->iconPosition(IconPosition::Before) // Before | After | (string - before | after)
+                ->alignment(Alignment::Center) // Start | Center | End | (string - start | center | end)Icon and Description (Any TailwindCSS gap-* utility)
+                ->padding('px-4 px-6 ') // Padding around the deck (Any TailwindCSS padding utility)
+                ->direction('row') // Column | Row (Allows to place the Icon on top)
+                ->extraCardsAttributes([ // Extra Attributes to add to the card HTML element
+                    'class' => 'rounded-xl',
+                ])
+                ->extraOptionsAttributes([ // Extra Attributes to add to the option HTML element
+                    'class' => 'text-sm leading-none w-full flex flex-col items-center justify-center p-3',
+                ])
+                ->extraDescriptionsAttributes([ // Extra Attributes to add to the description HTML element
+                    'class' => 'text-sm font-light text-center',
+                ])
+                ->live()
+                ->columns(3)
+                ->afterStateUpdated(function ($state, Set $set) {
+                    $set('action_type', ActionType::find($state)?->action);
+                })
+                ->hiddenOn('edit')
+                ->color('primary') // supports all color custom or not// Select multiple card (it will also returns an array of selected card values)
+                ->columnSpanFull(),
+            //            Forms\Components\Select::make('action_type_id')
+            //                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
+            //                ->columnSpanFull()
+            //                ->required()
+            //                ->live()
+            ////                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
+            //                ->options(Cache::remember('action_type', 60 * 24 * 7, function () {
+            //                    return ActionType::ordered()->pluck('action', 'id')->toArray();
+            //                }))
+            //                ->afterStateUpdated(function ($state, Set $set) {
+            //                    $set('action_type', ActionType::find($state)?->action);
+            //                })
+            //                ->hiddenOn('edit'),
+            Hidden::make('action_type'),
+        ];
+    }
+
+    protected function bottomField()
+    {
+        return [
+            Forms\Components\TextInput::make('name')
+                ->required()
+                ->label('Action Name')
+                ->maxLength(255)
+                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
+                ->autocapitalize('words')
+                ->columnSpan(1)
+                ->columnStart(1),
+            Forms\Components\Toggle::make('is_active')
+                ->columnStart(1)
+                ->label('Active')
+                ->default(true)
+                ->before(function ($state) {
+                    if ($state) {
+                        if ($this->getOwnerRecord()->action) {
+                            $this->getOwnerRecord()->action->update(['is_active' => false]);
+                        }
+                    }
+                }),
+        ];
     }
 
     public function table(Table $table): Table
@@ -262,50 +353,5 @@ final class ActionsRelationManager extends RelationManager
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
         $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
-    }
-
-    protected function selectField()
-    {
-        return [
-            Forms\Components\Select::make('action_type_id')
-                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->columnSpan(1)
-                ->required()
-                ->live()
-//                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
-                ->options(Cache::remember('action_type', 60 * 24 * 7, function () {
-                    return ActionType::ordered()->pluck('action', 'id')->toArray();
-                }))
-                ->afterStateUpdated(function ($state, Set $set) {
-                    $set('action_type', ActionType::find($state)?->action);
-                })
-                ->hiddenOn('edit'),
-            Hidden::make('action_type'),
-        ];
-    }
-
-    protected function bottomField()
-    {
-        return [
-            Forms\Components\TextInput::make('name')
-                ->required()
-                ->label('Action Name')
-                ->maxLength(255)
-                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
-                ->autocapitalize('words')
-                ->columnSpan(1)
-                ->columnStart(1),
-            Forms\Components\Toggle::make('is_active')
-                ->columnStart(1)
-                ->label('Active')
-                ->default(true)
-                ->before(function ($state) {
-                    if ($state) {
-                        if ($this->getOwnerRecord()->action) {
-                            $this->getOwnerRecord()->action->update(['is_active' => false]);
-                        }
-                    }
-                }),
-        ];
     }
 }
