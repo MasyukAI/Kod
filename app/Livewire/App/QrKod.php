@@ -92,21 +92,27 @@ class QrKod extends Component implements HasForms
                         Select::make('qr_id')
                             ->label('Theme')
                             ->options(function () {
-                                //                                $kod = Cache::remember('qr_coloring', 60 * 60, function () {
-                                $qr = Qr::with(['kod' => function ($query) {
-                                    $query->withoutGlobalScope('owner');
-                                }])->where('is_theme', 1)->get();
+                                return Cache::remember('qr_theme', now()->addDays(7), function () {
+                                    $qr = Qr::with(['kod' => function ($query) {
+                                        $query->withoutGlobalScope('owner');
+                                    }])->where('is_theme', 1)->get();
 
-                                return $qr->mapWithKeys(function ($item) {
-                                    return [$item->id => $item->kod->name];
+                                    return $qr->mapWithKeys(function ($item) {
+                                        return [$item->id => $item->kod->name];
+                                    });
                                 });
                             })
                             ->afterStateUpdated(function ($state, $old, Set $set) {
                                 if ($state) {
-                                    $data = Qr::find($state);
-                                    $data['qr_id'] = $state;
+                                    $data = Cache::remember("qr_data_{$state}", now()->addDays(7), function () use ($state) {
+                                        return Qr::find($state);
+                                    });
 
-                                    $this->form->fill($data->toArray());
+                                    if ($data) {
+                                        $data['qr_id'] = $state;
+
+                                        $this->form->fill($data->toArray());
+                                    }
                                 }
                             })
                             ->live(),
@@ -553,7 +559,7 @@ class QrKod extends Component implements HasForms
         ]));
 
         return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
-            return $gen->generate($this->link.'?qr=1');
+            return $gen->generate($this->link.'?qr');
         });
     }
 

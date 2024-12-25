@@ -8,11 +8,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\EloquentSortable\Sortable;
+use Spatie\EloquentSortable\SortableTrait;
 
-final class Preset extends Model
+final class Preset extends Model implements Sortable
 {
     use HasFactory;
     use SoftDeletes;
+    use SortableTrait;
 
     public function actionType(): BelongsTo
     {

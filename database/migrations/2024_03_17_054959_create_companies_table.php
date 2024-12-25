@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('name');
             $table->boolean('personal_company');
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::table('users', function (Blueprint $table) {

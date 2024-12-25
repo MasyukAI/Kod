@@ -624,7 +624,7 @@ final class Subs extends ManageRelatedRecords
                     return Cache::remember($searchKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
                         return Preset::whereNotIn('id', $selectedPresetIds)
                             ->where('name', 'like', '%'.$search.'%')
-                            ->where('is_hidden', false)
+                            ->where('is_hidden', 0)
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
@@ -634,6 +634,7 @@ final class Subs extends ManageRelatedRecords
                     });
                 })
                 ->options(function () {
+
                     $selectedPresetIds = $this->getSelectedPresetIds();
 
                     // Another stable key for the options without any search term
@@ -641,7 +642,7 @@ final class Subs extends ManageRelatedRecords
 
                     return Cache::remember($optionsKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
                         return Preset::whereNotIn('id', $selectedPresetIds)
-                            ->where('is_hidden', false)
+                            ->where('is_hidden', 0)
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
@@ -651,6 +652,7 @@ final class Subs extends ManageRelatedRecords
                             ->toArray();
                     });
                 })
+                ->optionsLimit(100)
                 ->after(function ($state): void {
                     // After successful saving or updating (assuming this changes selectedPresetIds),
                     // we need to bust the relevant caches.

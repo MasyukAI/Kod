@@ -85,48 +85,6 @@ final class ActionsRelationManager extends RelationManager
             )->model(Action::class);
     }
 
-    protected function selectField()
-    {
-        return [
-            Forms\Components\Select::make('action_type_id')
-                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->columnSpan(1)
-                ->required()
-                ->live()
-                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
-                ->afterStateUpdated(function ($state, Set $set) {
-                    $set('action_type', ActionType::find($state)?->action);
-                })
-                ->hiddenOn('edit'),
-            Hidden::make('action_type'),
-        ];
-    }
-
-    protected function bottomField()
-    {
-        return [
-            Forms\Components\TextInput::make('name')
-                ->required()
-                ->label('Action Name')
-                ->maxLength(255)
-                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
-                ->autocapitalize('words')
-                ->columnSpan(1)
-                ->columnStart(1),
-            Forms\Components\Toggle::make('is_active')
-                ->columnStart(1)
-                ->label('Active')
-                ->default(true)
-                ->before(function ($state) {
-                    if ($state) {
-                        if ($this->getOwnerRecord()->action) {
-                            $this->getOwnerRecord()->action->update(['is_active' => false]);
-                        }
-                    }
-                }),
-        ];
-    }
-
     public function table(Table $table): Table
     {
         return $table
@@ -304,5 +262,50 @@ final class ActionsRelationManager extends RelationManager
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
         $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         Cache::forget($key);
+    }
+
+    protected function selectField()
+    {
+        return [
+            Forms\Components\Select::make('action_type_id')
+                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
+                ->columnSpan(1)
+                ->required()
+                ->live()
+//                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
+                ->options(Cache::remember('action_type', 60 * 24 * 7, function () {
+                    return ActionType::ordered()->pluck('action', 'id')->toArray();
+                }))
+                ->afterStateUpdated(function ($state, Set $set) {
+                    $set('action_type', ActionType::find($state)?->action);
+                })
+                ->hiddenOn('edit'),
+            Hidden::make('action_type'),
+        ];
+    }
+
+    protected function bottomField()
+    {
+        return [
+            Forms\Components\TextInput::make('name')
+                ->required()
+                ->label('Action Name')
+                ->maxLength(255)
+                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
+                ->autocapitalize('words')
+                ->columnSpan(1)
+                ->columnStart(1),
+            Forms\Components\Toggle::make('is_active')
+                ->columnStart(1)
+                ->label('Active')
+                ->default(true)
+                ->before(function ($state) {
+                    if ($state) {
+                        if ($this->getOwnerRecord()->action) {
+                            $this->getOwnerRecord()->action->update(['is_active' => false]);
+                        }
+                    }
+                }),
+        ];
     }
 }
