@@ -16,6 +16,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'http://',
                 'action' => 'Open URL',
+                'sort' => 2,
             ]);
 
         ActionType::factory()
@@ -23,6 +24,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'https://',
                 'action' => 'Open Secure URL',
+                'sort' => 1,
             ]);
 
         ActionType::factory()
@@ -30,6 +32,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'modal',
                 'protocol' => 'filament-message',
                 'action' => 'Display Message',
+                'sort' => 9,
             ]);
 
         ActionType::factory()
@@ -37,6 +40,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'facetime:',
                 'action' => 'Connect with FaceTime',
+                'sort' => 8,
             ]);
 
         ActionType::factory()
@@ -44,6 +48,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'whatsapp:',
                 'action' => 'Connect with WhatsApp',
+                'sort' => 3,
             ]);
 
         ActionType::factory()
@@ -51,6 +56,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'tel:',
                 'action' => 'Make Call',
+                'sort' => 6,
             ]);
 
         ActionType::factory()
@@ -58,6 +64,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'email:',
                 'action' => 'Compose Email',
+                'sort' => 7,
             ]);
 
         ActionType::factory()
@@ -65,6 +72,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'imessage:',
                 'action' => 'Connect with iMessage',
+                'sort' => 5,
             ]);
 
         ActionType::factory()
@@ -72,6 +80,7 @@ final class ActionTypeSeeder extends Seeder
                 'key' => 'url',
                 'protocol' => 'sms:',
                 'action' => 'Send SMS',
+                'sort' => 4,
             ]);
     }
 }

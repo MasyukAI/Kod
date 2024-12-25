@@ -28,7 +28,7 @@ Route::domain('about.'.config('filament.domain'))->group(function () {
 });
 
 Route::get('cart', function () {
-    return view('policies/privacy');
+    //    return view('policies/privacy');
 })->name('cart');
 
 Route::middleware([ThrottleRequests::class.':60,1'])->group(function () {

@@ -84,7 +84,7 @@ final class Hub extends Component
         }
 
         if (request()->headers->get('referer') !== config('app.url').'/') {
-            if (request()->query('qr')) {
+            if (request()->has('qr')) {
                 $this->log(['accessed_at' => now(), 'method' => 'qr']);
             } else {
                 $this->log(['accessed_at' => now(), 'method' => 'link']);

@@ -37,13 +37,19 @@ final class QrTheme extends Page
 {
     use InteractsWithForms;
 
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static string $view = 'filament.hq.pages.qr-theme';
-    protected static ?string $navigationLabel = 'QR Theme';
-    protected static ?string $title = 'QR Theme';
     public ?array $data = [];
+
     public $tempLogo = null;
+
     public Kod $kod;
+
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+
+    protected static string $view = 'filament.hq.pages.qr-theme';
+
+    protected static ?string $navigationLabel = 'QR Theme';
+
+    protected static ?string $title = 'QR Theme';
 
     public function mount(): void
     {
@@ -317,10 +323,17 @@ final class QrTheme extends Page
                             ->preload()
                             ->searchable()
                             ->options(function () {
-                                return $this->kod->getMedia('system-qr-logos')
-                                    ->mapWithKeys(function ($item) {
-                                        return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
-                                    })->toArray();
+                                return Cache::remember('system_qr_logos', now()->addWeek(), function () {
+                                    return $this->kod->getMedia('system-qr-logos')
+                                        ->mapWithKeys(function ($item) {
+                                            return [
+                                                $item->file_name => view('filament.hq.pages.qr-theme-logo', [
+                                                    'filename' => $item->file_name,
+                                                    'name' => $item->name,
+                                                ])->render(),
+                                            ];
+                                        })->toArray();
+                                });
                             })
                             ->afterStateUpdated(fn () => $this->tempLogo = null)
                             ->getSearchResultsUsing(function (string $search) {
@@ -361,6 +374,7 @@ final class QrTheme extends Page
                                     })
                                     ->saveRelationshipsUsing(static function (SpatieMediaLibraryFileUpload $component) {
                                         $component->saveUploadedFiles();
+                                        Cache::forget('system_qr_logos');
                                     })
                                     ->helperText(new HtmlString(
                                         'Upload a logo image with these specifications:<br>
@@ -502,58 +516,14 @@ final class QrTheme extends Page
             $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         }
 
-        $config = [
-            'format' => $this->data['format'] ?? 'png',
-            'size' => $this->data['size'] ?? 300,
-            'margin' => $this->data['margin'] ?? 1,
-            'errorCorrection' => $this->data['errorCorrection'] ?? 'H',
-            'style' => $this->data['style'] ?? 'square',
-            'styleSize' => $this->data['styleSize'] ?? null,
-            'eyeStyle' => $this->data['eyeStyle'] ?? null,
-            'color' => $this->data['color'] ?? null,
-            'backgroundColor' => $this->data['backgroundColor'] ?? null,
-            'eyeColors' => [
-                $this->data['eye_color_inner_0'] ?? null,
-                $this->data['eye_color_outer_0'] ?? null,
-                $this->data['eye_color_inner_1'] ?? null,
-                $this->data['eye_color_outer_1'] ?? null,
-                $this->data['eye_color_inner_2'] ?? null,
-                $this->data['eye_color_outer_2'] ?? null,
-            ],
-            'gradient' => [
-                'from' => $this->data['gradient_from'] ?? null,
-                'to' => $this->data['gradient_to'] ?? null,
-                'type' => $this->data['gradient_type'] ?? null,
-            ],
-            'merge' => $merge, // Include $merge directly
-            'mergePercentage' => $this->data['merge_percentage'] ?? 0.2,
-        ];
+        $cacheKey = md5(json_encode([
+            'data' => $this->data,
+            'merge' => $merge,
+        ]));
 
-        // Create a hash based on the relevant configuration
-        $configHash = md5(json_encode($config));
-        $cacheKey = "qr-code-{$configHash}";
-
-        // Cache the generated QR code
-        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($gen) {
+        return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
             return $gen->generate('qr-design');
         });
-
-        //        return $gen->generate('qr-design');
-    }
-
-    protected function hexToRgb($hex)
-    {
-        $hex = ltrim($hex, '#');
-
-        $r = hexdec(substr($hex, 0, 2));
-        $g = hexdec(substr($hex, 2, 2));
-        $b = hexdec(substr($hex, 4, 2));
-
-        return [
-            'r' => $r,
-            'g' => $g,
-            'b' => $b,
-        ];
     }
 
     public function save()
@@ -583,6 +553,21 @@ final class QrTheme extends Page
         } else {
             $this->form->fill();
         }
+    }
+
+    protected function hexToRgb($hex)
+    {
+        $hex = ltrim($hex, '#');
+
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [
+            'r' => $r,
+            'g' => $g,
+            'b' => $b,
+        ];
     }
 
     protected function isValidHexColor($hex): bool

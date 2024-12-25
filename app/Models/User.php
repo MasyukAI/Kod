@@ -71,7 +71,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     {
         parent::booted();
 
-        self::created(function ($user) {
+        static::created(function ($user) {
             $user->kods()->create([
                 'kod' => (new TestKodGenerator(5))(),
                 'name' => 'Test Kod',
