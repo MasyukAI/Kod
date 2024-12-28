@@ -94,7 +94,7 @@ final class ActionsRelationManager extends RelationManager
         return [
             RadioDeck::make('action_type_id')
                 ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->options(Cache::remember('action_type', 60 * 24 * 7, function () {
+                ->options(Cache::remember('action_type', now()->addWeek(), function () {
                     return ActionType::ordered()->pluck('action', 'id')->toArray();
                 }))
                 ->icons([

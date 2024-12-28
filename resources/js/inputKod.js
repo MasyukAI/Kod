@@ -36,6 +36,11 @@ export default () => ({
     initialLineHeight: 36,
     deleteKey: false,
     prevText: '',
+    // modal: document.getElementById('message-dialog'),
+    //
+    // get isOpen() {
+    //     return this.modal && this.modal.classList.contains('fi-modal-open');
+    // },
 
     getCaretPosition(element) {
         const selection = window.getSelection();
@@ -267,6 +272,13 @@ export default () => ({
     },
 
     handleKeydownKod(event) {
+        const isOpen = !!document.querySelector('.fi-modal.displayClasses.fi-modal-open');
+        
+        if (isOpen) {
+            this.$dispatch('close-modal', { id: 'message-dialog' });
+            return;
+        }
+
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
