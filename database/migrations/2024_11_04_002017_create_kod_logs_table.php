@@ -15,14 +15,14 @@ return new class extends Migration
     {
         Schema::create('kod_logs', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->foreignUlid('kod_id')->nullable()->constrained('kods');
             $table->foreignUlid('session_id')->constrained('kod_log_sessions');
-            $table->string('input', 70);
-            $table->boolean('is_valid');
+            $table->string('kod', 70);
+            $table->foreignUlid('kod_id')->nullable()->constrained('kods');
+            $table->boolean('is_active');
             $table->string('method'); // e.g., 'direct_input', 'url', 'qr_code', 'app', 'widget', 'api'
             $table->boolean('is_hub')->default(false);
-            $table->timestamp('searched_at')->nullable();
             $table->timestamp('auth_at')->nullable();
+            $table->timestamp('searched_at')->nullable();
             $table->timestamp('accessed_at')->nullable();
             $table->timestamps();
 

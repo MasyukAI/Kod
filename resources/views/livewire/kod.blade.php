@@ -113,7 +113,13 @@
         </div>
     </div>
 
-    <x-filament::modal displayClasses="displayClasses" id="message-dialog">
+    <x-filament::modal
+        displayClasses="displayClasses"
+        id="message-dialog"
+        :extraModalWindowAttributeBag="new \Illuminate\View\ComponentAttributeBag([
+            'x-bind:class' => '{\'dark-mode\': $store.theme.dark, \'light-mode\': !$store.theme.dark}'
+        ])"
+    >
         {!! $this->getMessage() !!}
     </x-filament::modal>
 

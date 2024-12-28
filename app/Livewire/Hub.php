@@ -153,6 +153,7 @@ final class Hub extends Component
                 ->select([
                     'kods.id as kodId',
                     'kods.user_id',
+                    'kods.is_active',
                     'kods.company_id',
                     'kods.theme',
                     'subs.preset_id',
@@ -164,7 +165,7 @@ final class Hub extends Component
                 ])
                 ->whereNull('kods.parent_id')
                 ->where('kods.country', $this->country)
-                ->where('kods.is_active', true)
+//                ->where('kods.is_active', true)
                 ->orderBy('hubs.sort')
                 ->get();
 
