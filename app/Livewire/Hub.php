@@ -81,11 +81,11 @@ final class Hub extends Component
         if (session('from') !== 'kod') {
             $method = request()->has('qr') ? 'qr' : 'link';
 
-//            defer(function () use ($method) {
+            defer(function () use ($method) {
                 $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
 
                 Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
-//            });
+            });
         }
 
         if (is_null($this->hubs)) {
