@@ -123,7 +123,13 @@
         {!! $this->getMessage() !!}
     </x-filament::modal>
 
-    <x-filament::modal displayClasses="displayClasses" id="action-unsupported">
+    <x-filament::modal
+        displayClasses="displayClasses"
+        id="action-unsupported"
+        :extraModalWindowAttributeBag="new \Illuminate\View\ComponentAttributeBag([
+            'x-bind:class' => '{\'dark-mode\': $store.theme.dark, \'light-mode\': !$store.theme.dark}'
+        ])"
+    >
         {!! $this->getMessageActionUnsupported() !!}
     </x-filament::modal>
 </div>

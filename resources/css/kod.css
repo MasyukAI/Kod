@@ -18,8 +18,11 @@
 }
 
 input.not-focus {
-    background: #202124 !important;
-    border: 1px solid #5f6368 !important;
+    /*@apply dark:bg-[#202124] bg-[#202124];*/
+    @apply dark:bg-gray-900 bg-gray-100;
+    /*background: #202124 !important;*/
+    /*border: 1px solid #5f6368 !important;*/
+    @apply border dark:border-gray-600 border-gray-900;
     outline: none !important;
 }
 
@@ -103,7 +106,7 @@ input.invalid-kod {
 }
 
 .fi-modal-close-overlay {
-    @apply bg-black bg-opacity-70 !important;
+    @apply bg-black bg-opacity-90 !important;
 }
 
 .fi-modal .relative.grid {
@@ -111,12 +114,12 @@ input.invalid-kod {
 }
 
 input.filled {
-    background-color: white;
+    @apply dark:bg-white bg-black;
     color: transparent;
 }
 
 .invalid-pin {
-    /*background-color: #202124;*/
+    /*background-color: #FFFFFF !important;*/
     border-color: #ff0000;
     box-shadow: 0 0 0.6rem #ff0000;
     caret-color: transparent;
@@ -124,7 +127,8 @@ input.filled {
 }
 
 .valid-pin {
-    background-color: #000000 !important;
+    /*background-color: #000000 !important;*/
+    @apply dark:bg-black bg-white !important;
     border-color: #00ff00;
     box-shadow: 0 0 0.6rem #00ff00;
     caret-color: transparent;
@@ -163,6 +167,9 @@ input[type="password"] {
     text-transform: none;
 }
 
+input[type="password"]::placeholder {
+    @apply text-neutral-500 dark:text-gray-300 !important;
+}
 
 .grid-cols-3 {
     grid-template-columns: 1fr auto 1fr;

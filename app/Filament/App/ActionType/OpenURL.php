@@ -53,7 +53,7 @@ final class OpenURL implements ActionTypeInterface
                 ->maxLength(2000)
                 ->label('URL')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->rules(fn () => new ValidateUrl('http://'))
+                ->rules(fn () => new ValidateUrl('http://', record: self::$ownerRecord))
                 ->hintAction(Action::make('validateURL')
                     ->hidden(fn () => self::$urlValidity)
                     ->label('Validate URL')
@@ -68,9 +68,13 @@ final class OpenURL implements ActionTypeInterface
                             return;
                         }
 
+                        $parsedUrl = parse_url('http://'.$state);
+
+                        $hostAndPath = $parsedUrl['host'].(isset($parsedUrl['path']) ? $parsedUrl['path'] : '');
+
                         $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
 
-                        if ($state === $self) {
+                        if ($hostAndPath === $self) {
                             self::$urlValidity = false;
 
                             return;
@@ -94,10 +98,10 @@ final class OpenURL implements ActionTypeInterface
                             $response = null;
                         }
 
-                        $livewire->resetErrorBag('mountedTableActionsData.0.url');
+                        $livewire->resetErrorBag('mountedTableActionsData.0.non_secure_url');
 
-                        $livewire->validateOnly('mountedTableActionsData.0.url', [
-                            'mountedTableActionsData.0.url' => new ValidateUrl('http://', $response),
+                        $livewire->validateOnly('mountedTableActionsData.0.non_secure_url', [
+                            'mountedTableActionsData.0.non_secure_url' => new ValidateUrl('http://', $response, self::$ownerRecord),
                         ]);
                     }))
                 ->columnSpanFull()

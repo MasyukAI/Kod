@@ -82,26 +82,6 @@ final class OpenSecureURL implements ActionTypeInterface
         ];
     }
 
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/'); // Remove trailing slashes
-
-        // If no protocol is present, prepend "http://" for validation purposes
-        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
-
-        // Validate the URL
-        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
-            self::$urlFormat = false;
-
-            return $url;
-        }
-
-        self::$urlFormat = true;
-
-        // Return the URL without the protocol
-        return preg_replace('(^https?://)', '', $urlWithProtocol);
-    }
-
     public static function extractUsername($value, $prefix, $suffix): string
     {
         $value = rtrim((string) $value, '/');
@@ -145,7 +125,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 })
                 ->maxLength(2000)
                 ->label('URL')
-                ->rules(fn () => new ValidateUrl('https://'))
+                ->rules(fn () => new ValidateUrl('https://', record: self::$ownerRecord))
                 ->hintAction(Action::make('validateURL')
                     ->hidden(fn () => self::$urlValidity)
                     ->label('Validate URL')
@@ -160,9 +140,13 @@ final class OpenSecureURL implements ActionTypeInterface
                             return;
                         }
 
+                        $parsedUrl = parse_url('https://'.$state);
+
+                        $hostAndPath = $parsedUrl['host'].(isset($parsedUrl['path']) ? $parsedUrl['path'] : '');
+
                         $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
 
-                        if ($state === $self) {
+                        if ($hostAndPath === $self) {
                             self::$urlValidity = false;
 
                             return;
@@ -189,7 +173,7 @@ final class OpenSecureURL implements ActionTypeInterface
                         $livewire->resetErrorBag('mountedTableActionsData.0.secure_url');
 
                         $livewire->validateOnly('mountedTableActionsData.0.secure_url', [
-                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', $response),
+                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', $response, self::$ownerRecord),
                         ]);
                     }))
                 ->columnSpanFull()
@@ -288,6 +272,44 @@ final class OpenSecureURL implements ActionTypeInterface
         }
     }
 
+    public static function url($value, $preset): string
+    {
+        if ($preset) {
+            return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
+        } else {
+            return 'https://'.$value;
+        }
+    }
+
+    public static function goToUrl($kod): string
+    {
+        if ($kod->preset_id) {
+            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+        } else {
+            return 'https://'.$kod->value;
+        }
+    }
+
+    protected static function processUrl($url): ?string
+    {
+        $url = rtrim($url, '/'); // Remove trailing slashes
+
+        // If no protocol is present, prepend "http://" for validation purposes
+        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
+
+        // Validate the URL
+        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
+            self::$urlFormat = false;
+
+            return $url;
+        }
+
+        self::$urlFormat = true;
+
+        // Return the URL without the protocol
+        return preg_replace('(^https?://)', '', $urlWithProtocol);
+    }
+
     protected static function extractWebName($url)
     {
         // Parse the URL to get the components
@@ -312,23 +334,5 @@ final class OpenSecureURL implements ActionTypeInterface
         }
 
         return null; // Return null if no scheme is present
-    }
-
-    public static function url($value, $preset): string
-    {
-        if ($preset) {
-            return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
-        } else {
-            return 'https://'.$value;
-        }
-    }
-
-    public static function goToUrl($kod): string
-    {
-        if ($kod->preset_id) {
-            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
-        } else {
-            return 'https://'.$kod->value;
-        }
     }
 }
