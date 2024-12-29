@@ -14,6 +14,7 @@ input[type='number'] {
 /* disable selection */
 img,
 input::placeholder,
+input[type="password"],
 input[type='number'] {
     -webkit-touch-callout: none !important;
     -moz-user-select: none !important;

@@ -32,11 +32,14 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 final class Hub extends ManageRelatedRecords
 {
+    public array $data = [];
+
+    public bool $theme;
+
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
-    public array $data = [];
-    public bool $theme;
+
     protected $hubIds;
 
     public static function getNavigationIcon(): string|Htmlable|null
@@ -52,6 +55,24 @@ final class Hub extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Hub';
+    }
+
+    public static function getCleanOptionString($sub): string
+    {
+        if ($sub->preset_id) {
+            $image = $sub->preset->sub;
+        } else {
+            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
+            $image = $classWithNamespace::logo($sub);
+        }
+
+        return
+            view('filament.components.select-hub-result')
+                ->with('name', $sub->name)
+                ->with('sub', $sub->fullKod)
+                ->with('image', $image)
+                ->render();
+
     }
 
     public function mount(int|string $record): void
@@ -144,7 +165,7 @@ final class Hub extends ManageRelatedRecords
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
-                    ->successNotification(fn($record) => (new SubAttachedNotification($record, $this->record))())
+                    ->successNotification(fn ($record) => (new SubAttachedNotification($record, $this->record))())
                     ->recordSelect(function (Select $select) {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
@@ -214,29 +235,11 @@ final class Hub extends ManageRelatedRecords
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))
-                ->after(fn() => (new LogoUploadedNotification($this->getRecord()))())
+                ->after(fn () => (new LogoUploadedNotification($this->getRecord()))())
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
                 ),
         ];
-    }
-
-    public static function getCleanOptionString($sub): string
-    {
-        if ($sub->preset_id) {
-            $image = $sub->preset->sub;
-        } else {
-            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
-            $image = $classWithNamespace::logo($sub);
-        }
-
-        return
-            view('filament.components.select-hub-result')
-                ->with('name', $sub->name)
-                ->with('sub', $sub->fullKod)
-                ->with('image', $image)
-                ->render();
-
     }
 
     public function delete(): void

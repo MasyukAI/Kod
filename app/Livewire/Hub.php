@@ -45,7 +45,7 @@ final class Hub extends Component
         if ($sanitizedInputKod === $inputKod) {
             $this->inputKod = $inputKod;
         } else {
-            redirect('/'.$this->inputKod.'?log=hub');
+            redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
@@ -61,12 +61,12 @@ final class Hub extends Component
                     if (Str::length($parts[0]) === 2) {
                         [$this->country, $this->theKod] = $parts;
                     } else {
-                        redirect('/'.$this->inputKod.'?log=hub');
+                        redirect('/'.$this->inputKod)->with('from', 'hub');
 
                         return;
                     }
                 } elseif (count($parts) >= 3) {
-                    redirect('/'.$this->inputKod.'?log=hub');
+                    redirect('/'.$this->inputKod)->with('from', 'hub');
 
                     return;
                 }
@@ -77,18 +77,35 @@ final class Hub extends Component
             $this->query();
         }
 
+        // Only log if the user did not come from 'kod'
+        if (session('from') !== 'kod') {
+            $method = request()->has('qr') ? 'qr' : 'link';
+
+            defer(function () use ($method) {
+                $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
+
+                Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
+            });
+        }
+
         if (is_null($this->hubs)) {
-            redirect('/'.$this->inputKod.'?log=hub');
+            redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        if (request()->headers->get('referer') !== config('app.url').'/') {
-            if (request()->has('qr')) {
-                $this->log(['accessed_at' => now(), 'method' => 'qr']);
-            } else {
-                $this->log(['accessed_at' => now(), 'method' => 'link']);
-            }
+        // Redirect if not active
+        if (! $this->hubs[0]->is_active) {
+            redirect('/'.$this->inputKod)->with('from', 'hub');
+
+            return;
+        }
+
+        // Redirect if secured and user is not from 'kod'
+        if ($this->hubs[0]->is_secure && session('from') !== 'kod') {
+            redirect('/'.$this->inputKod)->with('from', 'hub');
+
+            return;
         }
 
         $endpoint = config('filesystems.disks.spaces.url').'/';
@@ -154,6 +171,7 @@ final class Hub extends Component
                     'kods.id as kodId',
                     'kods.user_id',
                     'kods.is_active',
+                    'kods.is_secure',
                     'kods.company_id',
                     'kods.theme',
                     'subs.preset_id',
@@ -165,11 +183,10 @@ final class Hub extends Component
                 ])
                 ->whereNull('kods.parent_id')
                 ->where('kods.country', $this->country)
-//                ->where('kods.is_active', true)
                 ->orderBy('hubs.sort')
                 ->get();
 
-            if (!$result->isEmpty()) {
+            if (! $result->isEmpty()) {
                 // Result found
                 $this->hubs = $this->addLogoName($result);
                 Cache::put($cacheKey, $this->hubs, now()->addDays(7));
@@ -179,17 +196,18 @@ final class Hub extends Component
                     ->where('kod', $this->theKod)
                     ->whereNull('parent_id')
                     ->where('country', $this->country)
-                    ->where('is_active', true)
                     ->first();
 
                 if ($kod) {
                     $this->hubs = collect([
-                        [
+                        new \App\Models\Hub([
                             'kodId' => $kod->id,
                             'theme' => $kod->theme,
+                            'is_active' => $kod->is_active,
+                            'is_secure' => $kod->is_secure,
                             'user_id' => $kod->user_id,
                             'company_id' => $kod->company_id,
-                        ],
+                        ]),
                     ]);
                     Cache::put($cacheKey, $this->hubs, now()->addDays(7));
                 } else {
@@ -199,7 +217,6 @@ final class Hub extends Component
                 }
             }
         } elseif ($this->hubs === 'cached_null') {
-            // Handle cached placeholder for null
             $this->hubs = null;
         }
     }
@@ -220,7 +237,7 @@ final class Hub extends Component
         return $result;
     }
 
-    protected function log(array $data = []): void
+    protected function log(array $data = [], $logId = null): string
     {
         $kodLogSession = $this->logSession();
 
@@ -228,15 +245,19 @@ final class Hub extends Component
         $baseData = [
             'kod_id' => $this->hubs[0]['kodId'] ?? null,
             'session_id' => $kodLogSession->id,
-            'input' => '@'.$this->inputKod,
-            'is_valid' => $this->hubs !== null,
+            'kod' => '@'.$this->inputKod,
             'is_hub' => true,
+            'is_active' => $this->hubs[0]['is_active'] ?? null,
+            'is_secure' => $this->hubs[0]['is_secure'] ?? null,
+            'referer' => request()->headers->get('referer'),
         ];
 
         // Merge with additional data
         $data = array_merge($baseData, $data);
 
-        $kodLog = KodLog::create($data);
+        $log = KodLog::updateOrCreate(['id' => $logId], $data);
+
+        return $log->id;
     }
 
     protected function logSession()

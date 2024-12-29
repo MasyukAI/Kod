@@ -11,13 +11,25 @@ use Illuminate\Support\Facades\Http;
 
 final class ValidateUrl implements ValidationRule
 {
-    public function __construct(private $protocol, private $response = null) {}
+    public function __construct(private $protocol, private $response = null, private $record = null) {}
 
     /**
      * Run the validation rule.
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
+        $parsedUrl = parse_url($this->protocol.$value);
+
+        $hostAndPath = $parsedUrl['host'].(isset($parsedUrl['path']) ? $parsedUrl['path'] : '');
+
+        $self = config('filament.domain').'/'.$this->record->fullKod;
+
+        if ($hostAndPath === $self) {
+            $fail('The URL is not permitted');
+
+            return;
+        }
+
         if ($this->response) {
             if (! $this->response->successful()) {
                 $fail('The URL could not be accessed');

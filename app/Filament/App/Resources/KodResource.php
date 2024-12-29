@@ -607,7 +607,9 @@ final class KodResource extends Resource
     public static function forgetCache($record, $sub = null): void
     {
         $key = 'q_'.$record->country.'$'.$record->kod.'$null';
+        $key2 = 'h_'.$record->country.'$'.$record->kod;
         Cache::forget($key);
+        Cache::forget($key2);
     }
 
     public static function fullKod($record): string

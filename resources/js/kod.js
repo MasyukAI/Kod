@@ -39,6 +39,21 @@ Alpine.store('theme', {
         document.documentElement.classList.toggle('dark', this.dark);
         // Store user preference in localStorage
         localStorage.setItem('theme', this.dark ? 'dark' : 'light');
+
+        const inputKod = document.getElementById('inputKod');
+
+        this.setCaretToEnd(inputKod);
+
+        inputKod.focus();
+    },
+
+    setCaretToEnd(inputKod) {
+        const range = document.createRange();
+        const selection = window.getSelection();
+        range.selectNodeContents(inputKod);
+        range.collapse(false); // Move cursor to the end
+        selection.removeAllRanges();
+        selection.addRange(range);
     },
 });
 
@@ -72,6 +87,9 @@ function kodComponent() {
                     this.$wire.set('inputType', 'kod');
                 }
 
+                this.validPasscode = false;
+                this.validPassword = false;
+
                 this.$nextTick(() => {
                     this.inputKod.focus();
                 });
@@ -94,7 +112,7 @@ function kodComponent() {
             Livewire.on('validPasscode', () => {
                 this.validPasscode = true;
                 setTimeout(() => {
-                    this.validPasscode = false;
+                    // this.validPasscode = false;
                 }, 500);
             });
 
@@ -161,6 +179,8 @@ function kodComponent() {
         currentId: 'pin1',
 
         closeModal() {
+            this.validPasscode = false;
+            this.validPassword = false;
             this.inputKod.focus();
             this.inputKod.textContent = '';
             this.inputKod.classList.add('empty');

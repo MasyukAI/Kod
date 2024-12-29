@@ -58,14 +58,6 @@ final class Kod extends Component
 
             $this->handleInputKod();
 
-            //            if (! request()->has('log')) {
-            //                if (request()->has('qr')) {
-            //                    $this->log(['searched_at' => now(), 'method' => 'qr1']);
-            //                } else {
-            //                    $this->log(['searched_at' => now(), 'method' => 'link1']);
-            //                }
-            //            }
-
             if ($this->kod?->is_active) {
                 $this->setHint();
             }
@@ -76,7 +68,7 @@ final class Kod extends Component
 
     public function handleInputKod(): void
     {
-        if (request()->query('log') === 'hub') {
+        if (session('from') === 'hub') {
             $this->inputKod = '@'.$this->inputKod;
         }
 
@@ -109,42 +101,21 @@ final class Kod extends Component
                 $logId = $this->log(['searched_at' => now(), 'accessed_at' => now(), 'method' => 'search']);
             }
         } elseif ($method === 'link') {
-            if (request()->has('qr')) {
-                $logId = $this->log(['accessed_at' => now(), 'method' => 'qr']);
-            } else {
-                $logId = $this->log(['accessed_at' => now(), 'method' => 'link']);
-            }
+            if (! Str::startsWith($this->inputKod, '@')) {
+                if (request()->has('qr')) {
+                    $logId = $this->log(['accessed_at' => now(), 'method' => 'qr']);
+                } else {
+                    $logId = $this->log(['accessed_at' => now(), 'method' => 'link']);
+                }
 
-            Cache::put(Session::getId().$this->inputKod, $logId, now()->addHours(2));
+                Cache::put(Session::getId().$this->inputKod, $logId, now()->addHours(2));
+            }
         }
 
         if (! $this->kod?->is_active) {
             $this->submit = true;
 
-            //            if (is_null(request()->query('log'))) {
-            //                if (request()->has('qr')) {
-            //                    $this->log([
-            //                        'searched_at' => now(),
-            //                        'accessed_at' => now(),
-            //                        'method' => 'qr2',
-            //                    ]);
-            //                } else {
-            //                    $this->log([
-            //                        'searched_at' => now(),
-            //                        'accessed_at' => now(),
-            //                        'method' => $this->directLink ? 'link2' : 'search',
-            //                    ]);
-            //                }
-            //            }
-
-            return;
-        }
-
-        if (Str::startsWith($this->inputKod, '@')) {
-
-            //            $this->log(['accessed_at' => now()]);
-
-            redirect('/'.$this->inputKod);
+            Cache::forget(Session::getId().$this->inputKod);
 
             return;
         }
@@ -223,19 +194,13 @@ final class Kod extends Component
         $this->handleInputKod();
 
         if ($this->kod) {
-            $logId = $this->log(['searched_at' => now(), 'method' => 'search']);
-
-            Cache::put(Session::getId().$this->inputKod, $logId, now()->addHours(2));
-
             if ($this->kod->is_active) {
                 $this->setHint();
-                // implement a check so that it wont prefetch our own website
                 $this->prefetch();
-                //            return;
             }
+            $logId = $this->log(['searched_at' => now(), 'method' => 'search']);
+            Cache::put(Session::getId().$this->inputKod, $logId, now()->addHours(2));
         }
-        //
-        //        $this->logId = null;
     }
 
     public function prefetch(): void
@@ -270,7 +235,7 @@ final class Kod extends Component
         if (Hash::check($passcodeString, $this->kod->passcode)) {
             $this->auth = true;
             $this->dispatch('validPasscode');
-            $this->log(['auth_at' => now()], Cache::pull(Session::getId().$this->inputKod));
+            $this->log(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
             $this->execute();
         } else {
             $this->dispatch('invalidPasscode');
@@ -287,7 +252,7 @@ final class Kod extends Component
         if (Hash::check($password, $this->kod->password)) {
             $this->auth = true;
             $this->dispatch('validPassword');
-            $this->log(['auth_at' => now()], Cache::pull(Session::getId().$this->inputKod));
+            $this->log(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
             $this->execute();
         } else {
             $this->dispatch('invalidPassword');
@@ -297,7 +262,7 @@ final class Kod extends Component
     public function getDisplayMessage(): void
     {
         $this->handleInputKod();
-        if ($this->kod?->protocol === 'filament-message' && ! $this->kod?->is_secure) {
+        if ($this->kod?->is_active && $this->kod?->protocol === 'filament-message' && ! $this->kod?->is_secure) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
     }
@@ -306,6 +271,32 @@ final class Kod extends Component
     {
         $this->action = $action;
         $this->dispatch('open-modal', id: 'action-unsupported');
+    }
+
+    protected function parseInputKod(): void
+    {
+        $kodWithoutAt = ltrim($this->inputKod, '@');
+
+        $parts = explode('/', $kodWithoutAt);
+
+        switch (count($parts)) {
+            case 1:
+                $this->theKod = $parts[0];
+                break;
+            case 2:
+                if (Str::length($parts[0]) === 2) {
+                    [$this->country, $this->theKod] = $parts;
+                } else {
+                    [$this->theKod, $this->theSub] = $parts;
+                }
+                break;
+            case 3:
+                [$this->country, $this->theKod, $this->theSub] = $parts;
+                break;
+            default:
+                redirect('/');
+                break;
+        }
     }
 
     protected function query(): void
@@ -340,6 +331,7 @@ final class Kod extends Component
                         'kods.preset_id',
                         'presets.prefix',
                         'presets.suffix',
+                        'actions.action_type_id',
                         'actions.value',
                         'action_types.key',
                         'action_types.protocol',
@@ -366,46 +358,25 @@ final class Kod extends Component
         }
     }
 
-    protected function parseInputKod(): void
-    {
-        $kodWithoutAt = ltrim($this->inputKod, '@');
-
-        $parts = explode('/', $kodWithoutAt);
-
-        switch (count($parts)) {
-            case 1:
-                $this->theKod = $parts[0];
-                break;
-            case 2:
-                if (Str::length($parts[0]) === 2) {
-                    [$this->country, $this->theKod] = $parts;
-                } else {
-                    [$this->theKod, $this->theSub] = $parts;
-                }
-                break;
-            case 3:
-                [$this->country, $this->theKod, $this->theSub] = $parts;
-                break;
-            default:
-                redirect('/');
-                break;
-        }
-    }
-
     protected function log(array $data = [], $logId = null): string
     {
         $kodLogSession = $this->logSession();
-
-        //        $logId = $this->logId;
 
         // Prepare base data
         $baseData = [
             'kod_id' => $this->kod?->id,
             'session_id' => $kodLogSession->id,
             'kod' => $this->inputKod,
-            'is_active' => (bool) $this->kod?->is_active,
+            'is_active' => $this->kod?->is_active,
+            'is_secure' => $this->kod?->is_secure,
+            'referer' => request()->headers->get('referer'),
             'is_hub' => Str::startsWith($this->inputKod, '@'),
         ];
+
+        if (! Str::startsWith($this->inputKod, '@')) {
+            $baseData['action_type_id'] = $this->kod?->action_type_id;
+            $baseData['value'] = $this->kod?->value;
+        }
 
         // Merge with additional data
         $data = array_merge($baseData, $data);
@@ -413,17 +384,6 @@ final class Kod extends Component
         $log = KodLog::updateOrCreate(['id' => $logId], $data);
 
         return $log->id;
-
-        //        if ($logId) {
-        //            // Update existing log
-        //            $kodLog = KodLog::find($logId);
-        //            if ($kodLog) {
-        //                $kodLog->update($data);
-        //            }
-        //        } else {
-        //            $kodLog = KodLog::create($data);
-        //            $this->logId = $kodLog->id;
-        //        }
     }
 
     protected function logSession()
@@ -466,7 +426,12 @@ final class Kod extends Component
 
     protected function execute(): void
     {
-        //        $this->log(['accessed_at' => now(), 'method' => $method]);
+        if (Str::startsWith($this->inputKod, '@')) {
+
+            redirect('/'.$this->inputKod)->with('from', 'kod');
+
+            return;
+        }
 
         match ($this->kod->key) {
             'url' => $this->goToUrl(),

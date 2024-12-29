@@ -442,6 +442,7 @@ final class Subs extends ManageRelatedRecords
     public function forgetCache($sub): void
     {
         $key = 'q_'.$this->getRecord()->country.'$'.$this->getRecord()->kod.'$'.$sub;
+        $key2 = 'h_'.$this->getRecord()->country.'$'.$this->getRecord()->kod;
         Cache::forget($key);
     }
 
