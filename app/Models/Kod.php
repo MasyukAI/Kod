@@ -39,23 +39,6 @@ final class Kod extends Model implements Auditable, HasMedia
         'is_test' => 'boolean',
     ];
 
-    protected static function booted(): void
-    {
-        parent::booted();
-
-        self::addGlobalScope('owner', function ($query) {
-            if (auth()->check()) {
-                $panelId = Filament::getCurrentPanel()->getId();
-
-                if ($panelId === 'app') {
-                    $query->where('user_id', auth()->user()->id);
-                } elseif ($panelId === 'company') {
-                    $query->where('company_id', Filament::getTenant()->id);
-                }
-            }
-        });
-    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -168,6 +151,23 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->owner->id === $authenticatedUser->id || ($tenant && $this->owner->id === $tenant->id);
     }
 
+    protected static function booted(): void
+    {
+        parent::booted();
+
+        self::addGlobalScope('owner', function ($query) {
+            if (auth()->check()) {
+                $panelId = Filament::getCurrentPanel()->getId();
+
+                if ($panelId === 'app') {
+                    $query->where('user_id', auth()->user()->id);
+                } elseif ($panelId === 'company') {
+                    $query->where('company_id', Filament::getTenant()->id);
+                }
+            }
+        });
+    }
+
     protected function ownerType(): Attribute
     {
         return Attribute::make(
@@ -215,7 +215,7 @@ final class Kod extends Model implements Auditable, HasMedia
                     ? $attributes['sub']
                     : $attributes['kod'];
 
-                return $country . $kod;
+                return $country.$kod;
             }
         );
     }

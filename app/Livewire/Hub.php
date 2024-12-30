@@ -132,6 +132,10 @@ final class Hub extends Component
         $version = Cache::get('hl-'.$this->hubs[0]['kodId']);
 
         $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : Storage::url($img);
+
+        if (isset($logId)) {
+            Cache::forget(Session::getId().$this->inputKod);
+        }
     }
 
     protected function sanitize(string $inputKod): string

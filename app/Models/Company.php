@@ -44,15 +44,6 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
         'deleted' => CompanyDeleted::class,
     ];
 
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::addGlobalScope('withOwner', function ($query) {
-            $query->with('owner');
-        });
-    }
-
     public function getFilamentAvatarUrl(): string
     {
         return $this->owner->profile_photo_url;
@@ -61,6 +52,15 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
     public function kods(): HasMany
     {
         return $this->hasMany(Kod::class)->whereNull('parent_id');
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        self::addGlobalScope('withOwner', function ($query) {
+            $query->with('owner');
+        });
     }
 
     /**

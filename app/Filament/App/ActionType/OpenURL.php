@@ -137,26 +137,6 @@ final class OpenURL implements ActionTypeInterface
         ];
     }
 
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/'); // Remove trailing slashes
-
-        // If no protocol is present, prepend "http://" for validation purposes
-        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
-
-        // Validate the URL
-        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
-            self::$urlFormat = false;
-
-            return $url;
-        }
-
-        self::$urlFormat = true;
-
-        // Return the URL without the protocol
-        return preg_replace('(^https?://)', '', $urlWithProtocol);
-    }
-
     public static function visibleTo($actionType): bool
     {
         return $actionType === 'Open URL';
@@ -175,32 +155,6 @@ final class OpenURL implements ActionTypeInterface
         } else {
             return strtolower((new ReflectionClass(__CLASS__))->getShortName());
         }
-    }
-
-    protected static function extractWebName($url)
-    {
-        // Parse the URL to get the components
-        $parsedUrl = parse_url($url);
-
-        // Check if a scheme (protocol) is present
-        if (isset($parsedUrl['scheme'])) {
-            $scheme = $parsedUrl['scheme'];
-
-            // Handle http and https protocols
-            if ($scheme === 'http' || $scheme === 'https') {
-                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
-
-                // Remove "www." if present and extract the domain
-                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
-
-                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
-            } else {
-                // For other protocols, return the part before the ":" symbol
-                return $scheme;
-            }
-        }
-
-        return null; // Return null if no scheme is present
     }
 
     public static function url($value, $preset): string
@@ -257,5 +211,51 @@ final class OpenURL implements ActionTypeInterface
         } else {
             return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
         }
+    }
+
+    protected static function processUrl($url): ?string
+    {
+        $url = rtrim($url, '/'); // Remove trailing slashes
+
+        // If no protocol is present, prepend "http://" for validation purposes
+        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
+
+        // Validate the URL
+        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
+            self::$urlFormat = false;
+
+            return $url;
+        }
+
+        self::$urlFormat = true;
+
+        // Return the URL without the protocol
+        return preg_replace('(^https?://)', '', $urlWithProtocol);
+    }
+
+    protected static function extractWebName($url)
+    {
+        // Parse the URL to get the components
+        $parsedUrl = parse_url($url);
+
+        // Check if a scheme (protocol) is present
+        if (isset($parsedUrl['scheme'])) {
+            $scheme = $parsedUrl['scheme'];
+
+            // Handle http and https protocols
+            if ($scheme === 'http' || $scheme === 'https') {
+                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
+
+                // Remove "www." if present and extract the domain
+                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
+
+                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
+            } else {
+                // For other protocols, return the part before the ":" symbol
+                return $scheme;
+            }
+        }
+
+        return null; // Return null if no scheme is present
     }
 }

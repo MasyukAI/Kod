@@ -24,6 +24,6 @@ final class Qr extends Model implements HasMedia
 
     public function kod(): BelongsTo
     {
-        return $this->belongsTo(Kod::class,'kod_id');
+        return $this->belongsTo(Kod::class, 'kod_id');
     }
 }

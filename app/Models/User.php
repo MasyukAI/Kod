@@ -40,9 +40,8 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     use HasCompanies;
     use HasConnectedAccounts;
 
-//    /** @use HasFactory<\Database\Factories\UserFactory> */
+    //    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
-
     use HasPanelShield;
     use HasProfilePhoto;
     use HasRoles;
@@ -66,19 +65,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     protected $appends = [
         'profile_photo_url',
     ];
-
-    protected static function booted(): void
-    {
-        parent::booted();
-
-        static::created(function ($user) {
-            $user->kods()->create([
-                'kod' => (new TestKodGenerator(5))(),
-                'name' => 'Test Kod',
-                'is_test' => true,
-            ]);
-        });
-    }
 
     public function kods(): HasMany
     {
@@ -207,6 +193,19 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     public function getDefaultTenant(Panel $panel): ?Model
     {
         return $this->currentCompany;
+    }
+
+    protected static function booted(): void
+    {
+        parent::booted();
+
+        self::created(function ($user) {
+            $user->kods()->create([
+                'kod' => (new TestKodGenerator(5))(),
+                'name' => 'Test Kod',
+                'is_test' => true,
+            ]);
+        });
     }
 
     /**

@@ -75,8 +75,8 @@ final class ActionSetupKod extends Component implements HasForms
                             ->columnStart(1)
                             ->onColor('success')
                             ->live()
-                            ->afterStateUpdated(function () {
-                                $this->toggleRecord();
+                            ->afterStateUpdated(function ($state) {
+                                $this->updateRecord($state);
                                 $this->forgetCache();
                                 $this->dispatch('badgeUpdated');
                             })
@@ -109,11 +109,15 @@ final class ActionSetupKod extends Component implements HasForms
             ]);
     }
 
-    public function toggleRecord()
+    public function updateRecord($state)
     {
         $this->record->update([
-            'is_active' => ! $this->record->is_active,
+            'is_active' => $state,
         ]);
+
+        if (! $state && $this->record->sub) {
+            $this->record->primary->hub()->detach($this->record->id);
+        }
     }
 
     public function forgetCache(): void

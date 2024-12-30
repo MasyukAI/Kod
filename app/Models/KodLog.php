@@ -49,10 +49,10 @@ final class KodLog extends Model
             ->get();
     }
 
-//    public function session()
-//    {
-//        return $this->belongsTo(KodAccessSession::class, 'session_id');
-//    }
+    //    public function session()
+    //    {
+    //        return $this->belongsTo(KodAccessSession::class, 'session_id');
+    //    }
 
     //    public function topAffiliates()
     //    {

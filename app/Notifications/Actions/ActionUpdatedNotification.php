@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications\Actions;
 
 use Filament\Notifications\Notification;
 
-class ActionUpdatedNotification
+final class ActionUpdatedNotification
 {
     public function __construct(private $record) {}
 

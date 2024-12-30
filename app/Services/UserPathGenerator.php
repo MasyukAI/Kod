@@ -18,21 +18,6 @@ final class UserPathGenerator implements PathGenerator
     }
 
     /*
-     * Get the path for responsive images of the given media, relative to the root storage path.
-     */
-
-    private function getBasePath(Media $media): string
-    {
-        $prefix = config('media-library.prefix', '');
-
-        if ($prefix !== '') {
-            return $prefix.'/'.$media->getKey();
-        }
-
-        return $media->getKey();
-    }
-
-    /*
      * Get a unique base path for the given media.
      */
 
@@ -48,5 +33,20 @@ final class UserPathGenerator implements PathGenerator
     public function getPathForResponsiveImages(Media $media): string
     {
         return $this->getBasePath($media).'/responsive-images/';
+    }
+
+    /*
+     * Get the path for responsive images of the given media, relative to the root storage path.
+     */
+
+    private function getBasePath(Media $media): string
+    {
+        $prefix = config('media-library.prefix', '');
+
+        if ($prefix !== '') {
+            return $prefix.'/'.$media->getKey();
+        }
+
+        return $media->getKey();
     }
 }

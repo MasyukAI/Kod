@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 final class KodLogSession extends Model
 {
     use HasUlids;
+
     public function accesses()
     {
         return $this->hasMany(KodLog::class, 'session_id');

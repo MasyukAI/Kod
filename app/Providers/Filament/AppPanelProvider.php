@@ -75,7 +75,7 @@ final class AppPanelProvider extends PanelProvider
                     ->visible(fn () => Auth::user()->personalCompany())
                     ->label('Company P')
                     ->icon('heroicon-o-building-office'),
-//                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
+                //                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
                 MenuItem::make()
                     ->visible(fn () => ! Auth::user()->personalCompany())
                     ->label('Company No')
@@ -114,8 +114,8 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
-//                FilamentThemeInspectorPlugin::make()
-//                    ->disabled(fn ():bool => app()->isProduction()),
+                //                FilamentThemeInspectorPlugin::make()
+                //                    ->disabled(fn ():bool => app()->isProduction()),
                 FilamentApexChartsPlugin::make(),
                 FilamentSocialitePlugin::make()
                     // (required) Add providers corresponding with providers in `config/services.php`.

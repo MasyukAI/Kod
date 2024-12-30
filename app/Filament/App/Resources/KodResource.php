@@ -65,6 +65,7 @@ final class KodResource extends Resource
     protected static ?string $navigationLabel = 'Kods';
 
     protected static ?int $navigationSort = 0;
+
     public static function getNavigationIcon(): string|Htmlable|null
     {
         return Icon::KOD->value;

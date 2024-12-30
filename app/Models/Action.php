@@ -13,8 +13,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Action extends Model
 {
-    use HasUlids;
     use HasFactory;
+    use HasUlids;
     use SoftDeletes;
 
     public function scopeActive($query)
