@@ -95,7 +95,10 @@ class QrKod extends Component implements HasForms
                                 return Cache::remember('qr_theme', now()->addDays(7), function () {
                                     $qr = Qr::with(['kod' => function ($query) {
                                         $query->withoutGlobalScope('owner');
-                                    }])->where('is_theme', 1)->get();
+                                    }])
+                                        ->where('is_theme', 1)
+                                        ->whereNotNull('published_at')
+                                        ->get();
 
                                     return $qr->mapWithKeys(function ($item) {
                                         return [$item->id => $item->kod->name];

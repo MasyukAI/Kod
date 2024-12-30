@@ -228,13 +228,23 @@ input:-webkit-autofill:active {
     @apply font-extrabold text-red-700 !important;
 }
 
-.subs-preset .choices__placeholder.choices__item,
-.attach-sub .choices__placeholder.choices__item {
+/*.subs-preset .choices__placeholder.choices__item,*/
+/*.attach-sub .choices__placeholder.choices__item {*/
+/*    @apply dark:text-white dark:text-opacity-70 text-black !important;*/
+/*}*/
+
+/*.subs-preset .choices__input.choices__input--cloned,*/
+/*.attach-sub .choices__input.choices__input--cloned {*/
+/*    @apply dark:placeholder:text-slate-400  !important;*/
+/*}*/
+
+.choices__placeholder.choices__item,
+.choices__placeholder.choices__item {
     @apply dark:text-white dark:text-opacity-70 text-black !important;
 }
 
-.subs-preset .choices__input.choices__input--cloned,
-.attach-sub .choices__input.choices__input--cloned {
+.choices__input.choices__input--cloned,
+.choices__input.choices__input--cloned {
     @apply dark:placeholder:text-slate-400  !important;
 }
 

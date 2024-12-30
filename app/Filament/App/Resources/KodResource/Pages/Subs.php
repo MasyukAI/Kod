@@ -640,6 +640,7 @@ final class Subs extends ManageRelatedRecords
                 ->allowHtml()
                 ->required()
                 ->searchable()
+                ->noSearchResultsMessage('No presets match your search.')
                 ->columnSpan(1)
                 ->getSearchResultsUsing(function (string $search) {
                     $selectedPresetIds = $this->getSelectedPresetIds();

@@ -201,6 +201,7 @@ final class QrSeeder extends Seeder
             // Assign the next available Kod ID from the collection
             $qrs[$index]['kod_id'] = $kodIds[$index] ?? null; // Ensure no out-of-bounds error
             $qrs[$index]['is_theme'] = 1;
+            $qrs[$index]['published_at'] = now();
         }
 
         // Insert the data into the Qr model
