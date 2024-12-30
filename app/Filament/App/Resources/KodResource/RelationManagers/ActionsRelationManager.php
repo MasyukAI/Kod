@@ -148,14 +148,11 @@ final class ActionsRelationManager extends RelationManager
                                     ->afterStateUpdated(function (Model $record, Livewire $livewire) {
                                         if (empty($this->getOwnerRecord()->action)) {
                                             $this->getOwnerRecord()->update(['is_active' => false]);
+                                            if ($this->getOwnerRecord()->sub) {
+                                                $this->getOwnerRecord()->primary->hub()->detach($this->getOwnerRecord()->id);
+                                            }
                                         }
                                         $livewire->dispatch('refreshKod');
-                                        //                                        Notification::make()
-                                        //                                            ->success()
-                                        //                                            ->icon('eos-keyboard-return')
-                                        //                                            ->title('Action Status Updated')
-                                        //                                            ->body('Toggle')
-                                        //                                            ->send();
                                     }),
                             ]),
                     ]),
@@ -220,6 +217,9 @@ final class ActionsRelationManager extends RelationManager
                             if (! $record->is_active) {
                                 if (empty($this->getOwnerRecord()->action)) {
                                     $this->getOwnerRecord()->update(['is_active' => false]);
+                                    if ($this->getOwnerRecord()->sub) {
+                                        $this->getOwnerRecord()->primary->hub()->detach($this->getOwnerRecord()->id);
+                                    }
                                 }
                             }
                             $livewire->dispatch('refreshKod');

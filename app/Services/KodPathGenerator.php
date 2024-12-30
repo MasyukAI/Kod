@@ -19,6 +19,24 @@ final class KodPathGenerator implements PathGenerator
     }
 
     /*
+     * Get the path for responsive images of the given media, relative to the root storage path.
+     */
+
+    public function getPathForConversions(Media $media): string
+    {
+        return $this->getBasePath($media).'/conversions/';
+    }
+
+    /*
+     * Get a unique base path for the given media.
+     */
+
+    public function getPathForResponsiveImages(Media $media): string
+    {
+        return $this->getBasePath($media).'/responsive-images/';
+    }
+
+    /*
      * Get the path for conversions of the given media, relative to the root storage path.
      */
 
@@ -54,23 +72,5 @@ final class KodPathGenerator implements PathGenerator
         }
 
         return $media->getKey();
-    }
-
-    /*
-     * Get the path for responsive images of the given media, relative to the root storage path.
-     */
-
-    public function getPathForConversions(Media $media): string
-    {
-        return $this->getBasePath($media).'/conversions/';
-    }
-
-    /*
-     * Get a unique base path for the given media.
-     */
-
-    public function getPathForResponsiveImages(Media $media): string
-    {
-        return $this->getBasePath($media).'/responsive-images/';
     }
 }

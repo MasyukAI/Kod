@@ -127,7 +127,7 @@ class QrKod extends Component implements HasForms
                                 ->visible(fn (): bool => $this->is_hub
                                     ? ($this->record->qrHub?->hasMedia('hub-qr-logos') ?? false)
                                     : ($this->record->qr?->hasMedia('qr-logos') ?? false)
-                                )                                ->requiresConfirmation()
+                                )->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to delete the logo?')
                                 ->color('primary')
                                 ->action(fn () => $this->delete()),
@@ -554,28 +554,13 @@ class QrKod extends Component implements HasForms
         $cacheKey = md5(json_encode([
             'kod_id' => $this->record->id,
             'is_hub' => $this->is_hub,
-            'data'   => $this->data,
-            'merge'  => $merge,
+            'data' => $this->data,
+            'merge' => $merge,
         ]));
 
         return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
             return $gen->generate($this->link.'?qr');
         });
-    }
-
-    protected function hexToRgb($hex)
-    {
-        $hex = ltrim($hex, '#');
-
-        $r = hexdec(substr($hex, 0, 2));
-        $g = hexdec(substr($hex, 2, 2));
-        $b = hexdec(substr($hex, 4, 2));
-
-        return [
-            'r' => $r,
-            'g' => $g,
-            'b' => $b,
-        ];
     }
 
     public function save()
@@ -665,6 +650,21 @@ class QrKod extends Component implements HasForms
         $this->form->fill($qr->toArray());
 
         (new QrResetNotification($this->record, $this->is_hub))();
+    }
+
+    protected function hexToRgb($hex)
+    {
+        $hex = ltrim($hex, '#');
+
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [
+            'r' => $r,
+            'g' => $g,
+            'b' => $b,
+        ];
     }
 
     protected function isValidHexColor($hex): bool

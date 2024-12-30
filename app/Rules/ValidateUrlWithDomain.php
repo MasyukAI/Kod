@@ -16,8 +16,8 @@ final class ValidateUrlWithDomain implements ValidationRule
         // Ensure the URL has a protocol (http/https)
         $url = $value;
 
-        if (!preg_match('/^https?:\/\//', $url)) {
-            $url = 'http://' . $url;
+        if (! preg_match('/^https?:\/\//', $url)) {
+            $url = 'http://'.$url;
         }
 
         // Parse the domain and path from the given URL
@@ -29,16 +29,15 @@ final class ValidateUrlWithDomain implements ValidationRule
         $domains = explode(',', $allowedDomains); // Convert to an array if needed
 
         // Check if the parsed domain and path are allowed
-        if (!$parsedDomain || !$this->isDomainAllowed($parsedDomain, $domains, $parsedPath)) {
+        if (! $parsedDomain || ! $this->isDomainAllowed($parsedDomain, $domains, $parsedPath)) {
             $fail($this->generateErrorMessage($domains));
         }
 
         // Check if the URL has a meaningful trailing path or resource
         if (empty($parsedPath) || rtrim($parsedPath, '/') === '' || strlen($parsedPath) <= 1) {
-            $fail("The URL must must include a meaningful trailing path or resource.");
+            $fail('The URL must must include a meaningful trailing path or resource.');
         }
     }
-
 
     /**
      * Check if the parsed domain and path are in the allowed list.
@@ -54,12 +53,12 @@ final class ValidateUrlWithDomain implements ValidationRule
             // Check if the parsed domain matches the allowed domain
             if (stripos($parsedDomain, $allowedDomainName) !== false) {
                 // If no specific path is required, the domain alone is sufficient
-                if (!$allowedPath) {
+                if (! $allowedPath) {
                     return true;
                 }
 
                 // Ensure the path starts with the allowed path
-                if ($parsedPath && str_starts_with($parsedPath, '/' . $allowedPath)) {
+                if ($parsedPath && str_starts_with($parsedPath, '/'.$allowedPath)) {
                     return true;
                 }
             }
@@ -67,7 +66,6 @@ final class ValidateUrlWithDomain implements ValidationRule
 
         return false;
     }
-
 
     /**
      * Generate the error message based on the number of allowed domains.

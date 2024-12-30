@@ -82,10 +82,9 @@ final class MakeCall implements ActionTypeInterface
                     'call_phone' => 'Standard',
                     'call_custom' => 'Toll-Free',
                 ])
-                ->visible(fn (Get $get) =>
-                    self::visibleTo($get('action_type')) && (
-                        $get('sub') !== 'tollfree' && $ownerRecord?->preset?->sub !== 'tollfree'
-                    )
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && (
+                    $get('sub') !== 'tollfree' && $ownerRecord?->preset?->sub !== 'tollfree'
+                )
                 ),
             PhoneInput::make('call_phone')
                 ->label('Phone Number')
@@ -109,8 +108,7 @@ final class MakeCall implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) =>
-                    self::visibleTo($get('action_type')) &&
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) &&
                     (
                         $get('sub') !== 'tollfree' &&
                         $ownerRecord?->preset?->sub !== 'tollfree'
@@ -143,10 +141,9 @@ final class MakeCall implements ActionTypeInterface
                     }
                 })
                 ->countryStatePath('call_phone_country')
-                ->visible(fn (Get $get) =>
-                    self::visibleTo($get('action_type')) &&
+                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) &&
                     ($get('phone_type') === 'call_custom' || $get('sub') === 'tollfree')
-                )
+                ),
         ];
     }
 

@@ -59,16 +59,25 @@ use Illuminate\Support\Str;
 
 final class Subs extends ManageRelatedRecords
 {
-    protected static ?array $selectedPresetIdsCache = null;
-    protected static string $resource = KodResource::class;
-    protected static string $relationship = 'subs';
-    protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
     public array $data = [];
+
     public bool $checkAvailability = false;
+
     public ?bool $kodAvailability = null;
+
     public string $primary;
+
     public string $prefix = '';
+
     public string $suffix = '';
+
+    protected static ?array $selectedPresetIdsCache = null;
+
+    protected static string $resource = KodResource::class;
+
+    protected static string $relationship = 'subs';
+
+    protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
     //    protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -79,6 +88,20 @@ final class Subs extends ManageRelatedRecords
     public static function getNavigationLabel(): string
     {
         return 'Subs';
+    }
+
+    public static function getCleanOptionString($preset, $primary): string
+    {
+        $image = Str::of($preset->name)->replace(' ', '')->lower();
+        $sub = $primary.'/'.$preset->sub;
+
+        return
+            view('filament.components.select-preset-result')
+                ->with('name', $preset->name)
+                ->with('sub', $sub)
+                ->with('image', $image)
+                ->render();
+
     }
 
     public function getTitle(): string|Htmlable
@@ -106,25 +129,25 @@ final class Subs extends ManageRelatedRecords
             ->modifyQueryUsing(function (Builder $query) {
                 $query->with('preset')
                     ->leftjoin('actions', function (JoinClause $join) {
-                    $join->on('actions.kod_id', '=', 'kods.id')
-                        ->where('actions.is_active', true)
-                        ->whereNull('actions.deleted_at')
-                        ->leftJoin('action_types', function (JoinClause $join) {
-                            $join->on('actions.action_type_id', '=', 'action_types.id');
-                        });
-                })
+                        $join->on('actions.kod_id', '=', 'kods.id')
+                            ->where('actions.is_active', true)
+                            ->whereNull('actions.deleted_at')
+                            ->leftJoin('action_types', function (JoinClause $join) {
+                                $join->on('actions.action_type_id', '=', 'action_types.id');
+                            });
+                    })
                     ->leftJoin('presets', function (JoinClause $join) {
                         $join->on('presets.id', '=', 'kods.preset_id')
                             ->whereNull('presets.deleted_at');
                     })
                     ->select(
-                    'kods.*',
-                    'actions.id as action_id',
-                    'action_types.action as action_type',
-                    'action_types.key as action_key',
-                    'action_types.protocol as action_protocol',
-                    'actions.value as value',
-                    'actions.is_active as action_active',
+                        'kods.*',
+                        'actions.id as action_id',
+                        'action_types.action as action_type',
+                        'action_types.key as action_key',
+                        'action_types.protocol as action_protocol',
+                        'actions.value as value',
+                        'actions.is_active as action_active',
                     );
             })
             ->columns([
@@ -204,7 +227,10 @@ final class Subs extends ManageRelatedRecords
                                 ToggleSizeable::make('is_active')
                                     ->grow(false)
                                     ->label('Active Status')
-                                    ->afterStateUpdated(function ($record): void {
+                                    ->afterStateUpdated(function ($record, $state): void {
+                                        if (! $state) {
+                                            $this->getRecord()->hub()->detach($record->id);
+                                        }
                                         $this->forgetCache($record->kod);
                                     })
                                     ->disabled(fn ($record) => ! $record?->action_active),
@@ -710,19 +736,5 @@ final class Subs extends ManageRelatedRecords
         self::$selectedPresetIdsCache = $selectedPresetIds;
 
         return $selectedPresetIds;
-    }
-
-    public static function getCleanOptionString($preset, $primary): string
-    {
-        $image = Str::of($preset->name)->replace(' ', '')->lower();
-        $sub = $primary.'/'.$preset->sub;
-
-        return
-            view('filament.components.select-preset-result')
-                ->with('name', $preset->name)
-                ->with('sub', $sub)
-                ->with('image', $image)
-                ->render();
-
     }
 }

@@ -15,8 +15,8 @@ final class KodUpdatedNotification
     {
         Notification::make()
             ->success()
-            ->icon(fn() => $this->sub ? Icon::SUB->value : Icon::KOD->value)
-            ->title(fn() => $this->sub ? 'Sub Updated' : 'Kod Updated')
+            ->icon(fn () => $this->sub ? Icon::SUB->value : Icon::KOD->value)
+            ->title(fn () => $this->sub ? 'Sub Updated' : 'Kod Updated')
             ->body('&lt; '.$this->record->fullKod.' &gt; has been updated successfully.')
             ->send();
     }

@@ -105,7 +105,7 @@ final class PresetSeeder extends Seeder
                 'suffix' => $platform['suffix'] ?? null,
                 'domain' => $platform['domain'] ?? null,
                 'is_hidden' => $platform['is_hidden'] ?? 0,
-                'sort' => $platform['sort']
+                'sort' => $platform['sort'],
             ]);
         }
     }

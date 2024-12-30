@@ -103,7 +103,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Company/Resources'), for: 'App\\Filament\\Company\\Resources')
             ->discoverPages(in: app_path('Filament/Company/Pages'), for: 'App\\Filament\\Company\\Pages')
             ->pages([
-//                Pages\Dashboard::class,
+                //                Pages\Dashboard::class,
             ])
             ->resources([
                 KodResource::class,
@@ -156,7 +156,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
         $this->configurePermissions();
 
         FilamentCompanies::createUsersUsing(CreateNewUser::class);
-//        FilamentCompanies::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
+        //        FilamentCompanies::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         FilamentCompanies::updateUserProfileInformationUsing(EditProfile::class);
         FilamentCompanies::updateUserPasswordsUsing(UpdateUserPassword::class);
 
