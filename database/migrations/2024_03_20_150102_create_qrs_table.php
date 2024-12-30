@@ -41,6 +41,7 @@ return new class extends Migration
             $table->decimal('merge_percentage')->nullable();
             $table->string('encoding')->nullable();
             $table->string('error_correction')->nullable();
+            $table->dateTime('published_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

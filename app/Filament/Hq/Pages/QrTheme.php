@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Pages;
 
-use App\Livewire\App\QrKod;
 use App\Models\Kod;
 use App\Models\Qr;
+use App\Rules\CreateSub;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Actions;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Section;
@@ -67,11 +68,14 @@ final class QrTheme extends Page
     {
         return $form
             ->columns(1)
-            ->extraAttributes(['class' => 'qr-main'])
+//            ->extraAttributes(['class' => 'qr-main'])
             ->schema([
                 Split::make([
                     Section::make([
                         Select::make('kod_id')
+                            ->searchPrompt('Type to search...')
+                            ->columnSpanFull()
+                            ->extraAttributes(['class' => 'qr-select'])
                             ->label('Name')
                             ->options(function () {
                                 $qr = Qr::with(['kod' => function ($query) {
@@ -79,24 +83,45 @@ final class QrTheme extends Page
                                 }])->where('is_theme', 1)->get();
 
                                 return $qr->mapWithKeys(function ($item) {
-                                    return [$item->id => $item->kod->name];
+                                    return [$item->kod_id => $item->kod->name];
                                 });
                             })
+                            ->live()
+                            ->createOptionAction(
+                                fn (Action $action) => $action->modalWidth('sm'),
+                            )
+                            ->createOptionModalHeading('Create QR Theme')
+                            ->createOptionUsing(function (array $data) {
+                                return $this->kod->subs()->create([
+                                    'kod' => $data['sub'],
+                                    'name' => $data['name'],
+                                    'sub' => 'qr/'.$data['sub'],
+                                ])->qr()->create([
+                                    'is_theme' => true,
+                                ])->kod_id;
+                            })
+                            ->searchable()
+                            ->preload()
+                            ->createOptionForm([
+                                TextInput::make('sub')
+                                    ->rules(fn () => [new CreateSub($this->kod->id)])
+                                    ->prefix('qr / ', true)
+                                    ->required(),
+                                TextInput::make('name')
+                                    ->required(),
+                            ])
                             ->afterStateUpdated(function ($state) {
                                 if ($state) {
-                                    $data = Qr::find($state);
-                                    $data['kod_id'] = $state;
+                                    $data = Qr::where('kod_id',$state)->first();
 
                                     $this->form->fill($data->toArray());
                                 }
-                            })
-                            ->live()
-                            ->createOptionForm([
-                                TextInput::make('name')
-                                    ->required(),
-                            ]),
+                            }),
+                        Hidden::make('name')->dehydrated(false),
+                        Hidden::make('published_at')->dehydrated(false),
                         Placeholder::make('qr')
                             ->hiddenLabel()
+                            ->extraAttributes(['class' => 'mx-auto'])
                             ->content(function () {
                                 return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()->__toString()).'" alt="qr" />');
                             }),
@@ -112,8 +137,15 @@ final class QrTheme extends Page
                                 ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to clear these settings?')
                                 ->action(fn () => $this->clear()),
-                        ]),
-                    ])->extraAttributes(['class' => 'qr-left'])->grow(false),
+                            Action::make('publish')
+                                ->visible(fn(Get $get):bool => !$get('published_at'))
+                                ->color(Color::Blue)
+                                ->disabled(fn (Get $get) => ! $get('kod_id'))
+                                ->requiresConfirmation()
+                                ->modalDescription('Are you sure you want to publish this theme?')
+                                ->action(fn () => $this->publish()),
+                        ])->alignCenter(),
+                    ])->grow(false),
                     Section::make([
                         Radio::make('eye')
                             ->label('Eye Style')
@@ -414,7 +446,7 @@ final class QrTheme extends Page
 
                 ])->from('lg')->columnSpanFull(),
 
-            ])->statePath('data')->model(QrKod::class);
+            ])->statePath('data')->model(Qr::class);
     }
 
     public function qr()
@@ -532,10 +564,37 @@ final class QrTheme extends Page
 
         Qr::updateOrCreate(['kod_id' => $data['kod_id'], 'is_theme' => true, 'is_hub' => false], $data);
 
+        Cache::forget('qr_theme');
+
         Notification::make()
             ->title('Saved successfully')
             ->icon('heroicon-o-document-text')
             ->body('Changes to QR settings have been saved.')
+            ->iconColor('success')
+            ->color('success')
+            ->send();
+    }
+
+    public function publish()
+    {
+        $data = $this->form->getState();
+
+        $data['published_at'] = now();
+
+        $data = Qr::updateOrCreate(['kod_id' => $data['kod_id'], 'is_theme' => true, 'is_hub' => false], $data);
+
+        if ($data) {
+            $this->form->fill($data->toArray());
+        } else {
+            $this->form->fill();
+        }
+
+        Cache::forget('qr_theme');
+
+        Notification::make()
+            ->title('Published successfully')
+            ->icon('heroicon-o-document-text')
+            ->body('Qr Theme have been published.')
             ->iconColor('success')
             ->color('success')
             ->send();

@@ -27,7 +27,7 @@
 
                 @if (isset($hubs[0]['sub']))
                     @foreach ($hubs as $sub)
-                        <x-hub-link :sub="$sub" :theme="$theme" :inputKod="$inputKod" wire:key="{{ $inputKod }}" />
+                        <x-hub-link :sub="$sub" :theme="$theme" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
                     @endforeach
                 @endif
             </div>
