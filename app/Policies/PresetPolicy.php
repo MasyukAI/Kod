@@ -17,6 +17,7 @@ final class PresetPolicy
      */
     public function viewAny(User $user): bool
     {
+        return true;
         return $user->can('view_any_preset');
     }
 
@@ -25,6 +26,7 @@ final class PresetPolicy
      */
     public function view(User $user, Preset $preset): bool
     {
+        return true;
         return $user->can('view_preset');
     }
 
@@ -105,6 +107,7 @@ final class PresetPolicy
      */
     public function reorder(User $user): bool
     {
+        return true;
         return $user->can('reorder_preset');
     }
 }

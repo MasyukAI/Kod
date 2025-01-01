@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\PresetResource\Pages;
+use App\Models\ActionType;
 use App\Models\Preset;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
@@ -70,22 +72,26 @@ final class PresetResource extends Resource
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('prefix')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('suffix')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('actionType.action')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->reorderRecordsTriggerAction(
+                fn (Action $action, bool $isReordering) => $action
+                    ->button()
+                    ->label($isReordering ? 'Disable reordering' : 'Enable reordering'),
+            )
+            ->reorderable('sort')
+            ->striped()
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('action_type_id')
+                    ->label('Action Type')
+                    ->relationship('actionType', 'action')
+                    ->options(fn () => ActionType::pluck('action', 'id')->toArray()),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

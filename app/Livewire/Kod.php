@@ -303,12 +303,18 @@ final class Kod extends Component
     {
         $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
 
+        // Include user-specific cache key if authenticated
+        if (auth()->check()) {
+            $cacheKey .= '$user_'.auth()->id();
+        }
+        
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
 
         $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
             $result = \App\Models\Kod::withoutGlobalScope('owner')
+                ->publicAccess()
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
                         ->where('actions.is_active', true)

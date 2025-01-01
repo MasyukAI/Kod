@@ -168,6 +168,17 @@ final class Kod extends Model implements Auditable, HasMedia
         });
     }
 
+    public function scopePublicAccess($query)
+    {
+        return $query->where(function ($query) {
+            $query->where('is_test', false) // Include non-test Kods
+            ->orWhere(function ($query) {
+                $query->where('is_test', true)
+                    ->where('user_id', auth()->id()); // Only the logged-in user's test Kods
+            });
+        });
+    }
+
     protected function ownerType(): Attribute
     {
         return Attribute::make(
