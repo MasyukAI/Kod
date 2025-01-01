@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fe07963d079a06be3bdefb4746d266a4",
+    "content-hash": "575836ac825150dd5b5fe26f3c8bb591",
     "packages": [
         {
             "name": "andreiio/blade-iconoir",
@@ -17823,7 +17823,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": "^8.3"
     },
     "platform-dev": {},
     "plugin-api-version": "2.6.0"
