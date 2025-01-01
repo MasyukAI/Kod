@@ -59,7 +59,6 @@
         "monicahq/laravel-cloudflare": "^3.7",
         "nnjeim/world": "^1.1",
         "owen-it/laravel-auditing": "^13.6",
-        "owenvoke/blade-entypo": "^2.2",
         "owenvoke/blade-fontawesome": "^2.8",
         "postare/blade-mdi": "^1.1",
         "posthog/posthog-php": "^3.3",
