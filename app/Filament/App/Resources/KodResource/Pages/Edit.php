@@ -36,6 +36,10 @@ final class Edit extends EditRecord
         $kod = $this->getRecord()->sub ? $this->getRecord()->primary->kod : $this->getRecord()->kod;
         $sub = $this->getRecord()->sub ? $this->getRecord()->kod : null;
         $key = 'q_'.$this->getRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
+        if (auth()->check()) {
+            $userkey = $key.'$'.auth()->id();
+            Cache::forget($userkey);
+        }
         Cache::forget($key);
     }
 

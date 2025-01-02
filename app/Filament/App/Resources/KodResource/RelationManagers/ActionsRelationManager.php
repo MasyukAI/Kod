@@ -265,9 +265,13 @@ final class ActionsRelationManager extends RelationManager
         $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
         $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
         $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
-        $key2 = 'h_'.$this->getOwnerRecord()->country.'$'.$kod;
+        if (auth()->check()) {
+            $userkey = $key.'$'.auth()->id();
+            Cache::forget($userkey);
+        }
+        $hub = 'h_'.$this->getOwnerRecord()->country.'$'.$kod;
         Cache::forget($key);
-        Cache::forget($key2);
+        Cache::forget($hub);
     }
 
     protected function selectField()
