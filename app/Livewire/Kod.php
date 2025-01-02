@@ -302,19 +302,17 @@ final class Kod extends Component
     protected function query(): void
     {
         $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
-
-        // Include user-specific cache key if authenticated
-        if (auth()->check()) {
-            $cacheKey .= '$user_'.auth()->id();
-        }
         
+        if (auth()->check()) {
+            $cacheKey .= '$'.auth()->id();
+        }
+
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
 
         $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
             $result = \App\Models\Kod::withoutGlobalScope('owner')
-                ->publicAccess()
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
                         ->where('actions.is_active', true)
@@ -352,11 +350,20 @@ final class Kod extends Component
                             ->whereNull('parent_id');
                     }
                 })
-                ->where('country', $this->country)
-//                ->where('kods.is_active', true)
-                ->first();
+                ->where('country', $this->country);
 
-            return $result ?? 'cached_null'; // Cache a placeholder if null
+            if (auth()->check()) {
+                $result->where(function ($query) {
+                    $query->where('kods.user_id', auth()->id())
+                        ->orWhere('kods.is_test', false);
+                });
+            } else {
+                $result->where('kods.is_test', false);
+            }
+//                ->where('kods.is_active', true)
+
+
+            return $result->first() ?? 'cached_null'; // Cache a placeholder if null
         });
 
         if ($this->kod === 'cached_null') {
