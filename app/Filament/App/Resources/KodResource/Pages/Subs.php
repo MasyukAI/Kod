@@ -393,6 +393,7 @@ final class Subs extends ManageRelatedRecords
                             'parent_id' => $this->getRecord()->id,
                             'sub' => "{$this->getRecord()->kod}/{$preset->sub}",
                             'is_active' => true,
+                            'is_test' => $this->getRecord()->is_test,
                             'country' => $this->getRecord()->country,
                         ]);
 
@@ -456,6 +457,7 @@ final class Subs extends ManageRelatedRecords
                         }
                         $data['sub'] = $this->getRecord()->kod.'/'.$data['kod'];
                         $data['country'] = $this->getRecord()->country;
+                        $data['is_test'] = $this->getRecord()->is_test;
 
                         return $data;
                     }),
