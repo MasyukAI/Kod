@@ -196,7 +196,11 @@ final class Hub extends Component
         // Otherwise, attempt a fresh DB query
         $result = HubModel::leftJoin('kods', 'kods.id', '=', 'hubs.kod_id')
             ->where('kods.kod', $this->parsedKod)
-            ->leftJoin('kods as subs', 'hubs.sub_id', '=', 'subs.id')
+            ->leftJoin('kods as subs', function ($join) {
+                $join->on('hubs.sub_id', '=', 'subs.id')
+                    ->where('subs.is_active', true) // Ensure the sub is active
+                    ->whereNull('subs.deleted_at'); // Ensure the sub is not deleted
+            })
             ->leftJoin('actions', function ($join) {
                 $join->on('subs.id', '=', 'actions.kod_id')
                     ->where('actions.is_active', true)
