@@ -8,14 +8,13 @@ use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
-use Browser;
+use hisorange\BrowserDetect\Facade as Browser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -91,7 +90,7 @@ final class Kod extends Component
     public function mount(string $inputKod = ''): void
     {
         if (! empty($this->inputKod)) {
-            $this->inputKod = $this->sanitize($this->inputKod);
+            $this->inputKod = $this->sanitize($inputKod);
             $this->directLink = true;
             $this->handleInputKod();
 
@@ -215,17 +214,15 @@ final class Kod extends Component
     /**
      * Render the Livewire component.
      * If $goToUrl is set and is a non-http route, we might opt into a different layout.
-     *
-     * @return \Illuminate\Contracts\View\View
      */
-    public function render(): View
+    public function render()
     {
         $shouldUseDeepLayout = ! empty($this->goToUrl)
             && $this->directLink
             && ! Str::startsWith($this->goToUrl, 'http');
 
         if ($shouldUseDeepLayout) {
-            return view('livewire.kod')->layout('components.layouts.deep', [
+            return view('livewire.kod')->extends('components.layouts.deep', [
                 'goToUrl' => $this->goToUrl,
                 'action' => $this->kod->action ?? '',
             ]);
@@ -249,7 +246,7 @@ final class Kod extends Component
 
     /**
      * Triggers whenever Livewire detects a change in 'inputKod'.
-     * Revalidates and attempts to prefetchn or log the Kod.
+     * Revalidates and attempts to prefetch or log the Kod.
      */
     public function updatedInputKod(): void
     {
@@ -601,8 +598,6 @@ final class Kod extends Component
         $locationData = Location::get()?->toArray() ?? [];
         unset($locationData['driver']);
 
-        $browser = Browser::detect();
-
         return KodLogSession::firstOrCreate(
             ['session_id' => Session::getId()],
             [
@@ -611,18 +606,18 @@ final class Kod extends Component
                 'ip' => $browser->ip ?? request()->ip(),
                 'ref_url' => request()->headers->get('referer'),
                 'location' => json_encode($locationData),
-                'user_agent' => $browser->userAgent(),
-                'device_type' => $browser->deviceType(),
-                'device_family' => $browser->deviceFamily(),
-                'device_model' => $browser->deviceModel(),
-                'os_name' => $browser->platformName(),
-                'os_family' => $browser->platformFamily(),
-                'os_version' => $browser->platformVersion(),
-                'browser_name' => $browser->browserName(),
-                'browser_family' => $browser->browserFamily(),
-                'browser_version' => $browser->browserVersion(),
-                'browser_engine' => $browser->browserEngine(),
-                'is_bot' => $browser->isBot(),
+                'user_agent' => Browser::userAgent(),
+                'device_type' => Browser::deviceType(),
+                'device_family' => Browser::deviceFamily(),
+                'device_model' => Browser::deviceModel(),
+                'os_name' => Browser::platformName(),
+                'os_family' => Browser::platformFamily(),
+                'os_version' => Browser::platformVersion(),
+                'browser_name' => Browser::browserName(),
+                'browser_family' => Browser::browserFamily(),
+                'browser_version' => Browser::browserVersion(),
+                'browser_engine' => Browser::browserEngine(),
+                'is_bot' => Browser::isBot(),
             ]
         );
     }
