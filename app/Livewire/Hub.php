@@ -382,7 +382,7 @@ final class Hub extends Component
     /**
      * Get reference ID for logging, typically the authenticated user's ID.
      */
-    protected function getRefId(): ?int
+    protected function getRefId(): ?string
     {
         return Auth::id();
     }
