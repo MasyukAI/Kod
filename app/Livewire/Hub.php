@@ -154,15 +154,9 @@ final class Hub extends Component
         $this->hubs = Cache::get($cacheKey);
 
         if (is_null($this->hubs)) {
-            // Query the database
-            $result = \App\Models\Hub::leftJoin('kods', function ($join) {
-                $join->on('kods.id', '=', 'hubs.kod_id')
-                    ->where('kods.kod', $this->theKod);
-            })
-                ->leftJoin('kods as subs', function ($join) {
-                    $join->on('hubs.sub_id', '=', 'subs.id')
-                        ->where('kods.kod', $this->theKod);
-                })
+            $result = \App\Models\Hub::leftJoin('kods', 'kods.id', '=', 'hubs.kod_id')
+                ->where('kods.kod', $this->theKod)
+                ->leftJoin('kods as subs', 'hubs.sub_id', '=', 'subs.id')
                 ->leftJoin('actions', function ($join) {
                     $join->on('subs.id', '=', 'actions.kod_id')
                         ->where('actions.is_active', true)
@@ -185,6 +179,7 @@ final class Hub extends Component
                 ])
                 ->whereNull('kods.parent_id')
                 ->where('kods.country', $this->country)
+                ->whereNotNull('kods.id')
                 ->orderBy('hubs.sort')
                 ->get();
 
