@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
+use App\Models\Hub as HubModel;
+use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
@@ -24,221 +26,310 @@ use Stevebauman\Location\Facades\Location;
 #[Layout('components.layouts.hub')]
 final class Hub extends Component
 {
-    public $hubs;
+    public ?Collection $hubs = null;
 
-    public string $imageUrl;
+    /**
+     * @var string The URL for the displayed image/logo.
+     */
+    public string $imageUrl = '';
 
+    /**
+     * @var string The raw input from the user (e.g., 'US/kod123').
+     *
+     * Livewire validation: maximum of 36 characters, alphanumeric, and limited special chars.
+     */
     #[Validate('max:36|regex:/^[a-zA-Z0-9~._\/-]+$/')]
-    public string $inputKod;
+    public string $inputKod = '';
 
+    /**
+     * @var mixed Used internally for logging; do not mutate directly.
+     */
     #[Locked]
-    public $logId;
+    public mixed $logId = null;
 
-    protected ?string $theKod = null;
+    /**
+     * @var string|null The parsed kod from (e.g., 'kod123').
+     */
+    protected ?string $parsedKod = null;
 
+    /**
+     * @var string|null The parsed country from (e.g., 'US').
+     */
     protected ?string $country = null;
 
-    public function mount($inputKod): void
+    /**
+     * Livewire mount method. Called when the component is initialized.
+     */
+    public function mount(string $inputKod): void
     {
+        // 1) Sanitize incoming kod
         $sanitizedInputKod = $this->sanitize($inputKod);
 
-        if ($sanitizedInputKod === $inputKod) {
-            $this->inputKod = $inputKod;
-        } else {
+        // If sanitizing changes it, redirect immediately
+        if ($sanitizedInputKod !== $inputKod) {
+            redirect('/'.$sanitizedInputKod)->with('from', 'hub');
+
+            return;
+        }
+
+        // 2) Validate the sanitized kod against the Livewire rules
+        $this->inputKod = $sanitizedInputKod;
+        if (! empty($this->inputKod)) {
+            $this->validate();
+        }
+
+        // 3) Log the visit (only if the user did NOT come from 'kod')
+        if (session('from') !== 'kod') {
+            $logId = $this->log(['accessed_at' => now(), 'method' => request()->has('qr') ? 'qr' : 'link']);
+            Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
+        }
+
+        // 4) Parse and/or redirect if the format is invalid
+        if (! $this->parseKodInput()) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        if (! empty($this->inputKod)) {
+        // 5) Query data
+        $this->query();
 
-            $this->validate();
-
-            if (str_contains($this->inputKod, '/')) {
-                $parts = explode('/', $this->inputKod);
-
-                if (count($parts) === 2) {
-                    if (Str::length($parts[0]) === 2) {
-                        [$this->country, $this->theKod] = $parts;
-                    } else {
-                        redirect('/'.$this->inputKod)->with('from', 'hub');
-
-                        return;
-                    }
-                } elseif (count($parts) >= 3) {
-                    redirect('/'.$this->inputKod)->with('from', 'hub');
-
-                    return;
-                }
-            } else {
-                $this->theKod = $this->inputKod;
-            }
-
-            $this->query();
-        }
-
-        // Only log if the user did not come from 'kod'
-        if (session('from') !== 'kod') {
-            $method = request()->has('qr') ? 'qr' : 'link';
-
-            $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
-
-            Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
-        }
-
+        // 6) If no hubs found, redirect
         if (is_null($this->hubs)) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        // Redirect if not active
+        // 7) Check if the kod is active
         if (! $this->hubs[0]->is_active) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        // Redirect if secured and user is not from 'kod'
+        // 8) Check if the kod is secure (and user is not from 'kod')
         if ($this->hubs[0]->is_secure && session('from') !== 'kod') {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        $endpoint = config('filesystems.disks.spaces.url').'/';
+        // 9) Compute the image/logo URL
+        $this->imageUrl = $this->buildImageUrl($this->hubs[0]['kodId']);
 
-        $logo = 'hub-logos';
-
-        if ($this->country) {
-            $logo .= '/'.$this->country;
-        }
-
-        if (Str::startsWith($this->theKod, 'kod') || Str::endsWith($this->theKod, 'kod')) {
-            $position = Str::startsWith($this->theKod, 'kod') ? 3 : 0;
-            $logo .= '/kod/'.Str::lower(Str::substr($this->theKod, $position, 1)).'/'.$this->theKod;
-        } else {
-            $logo .= '/'.Str::lower(Str::substr($this->theKod, 0, 1)).'/'.$this->theKod;
-        }
-
-        try {
-            $fileExists = Storage::disk('spaces')->exists($logo);
-        } catch (Exception $exception) {
-            $fileExists = false;
-        }
-
-        $img = $this->hubs[0]['theme'] === null ? 'images/ui/logo-dark.png' : 'images/ui/logo.png';
-
-        $version = Cache::get('hl-'.$this->hubs[0]['kodId']);
-
-        $this->imageUrl = $fileExists ? $endpoint.$logo.'?v='.$version : Storage::url($img);
-
+        // 10) Clean up any old log session cache
         if (isset($logId)) {
             Cache::forget(Session::getId().$this->inputKod);
         }
     }
 
+    /**
+     * Sanitize the given kod input to allow only alphanumeric, tilde, dot,
+     * underscore, slash, or hyphen characters.
+     */
     protected function sanitize(string $inputKod): string
     {
-        return preg_replace('/[^a-zA-Z0-9~._\/-]/', '', $inputKod);
+        return preg_replace('/[^a-zA-Z0-9~._\/-]/', '', $inputKod) ?? '';
     }
 
+    /**
+     * Parse $this->inputKod for optional country code, e.g. "US/kod123".
+     *
+     * @return bool True if parsing was successful (or if no parsing needed), false otherwise.
+     */
+    protected function parseKodInput(): bool
+    {
+        if (Str::contains($this->inputKod, '/')) {
+            $parts = explode('/', $this->inputKod);
+            // e.g. ['US', 'kod123'] = 2 parts
+            if (count($parts) === 2) {
+                if (Str::length($parts[0]) === 2) {
+                    [$this->country, $this->parsedKod] = $parts;
+                } else {
+                    // The first part is not a 2-char country code
+                    return false;
+                }
+            } else {
+                // e.g. "US/kod/extra" => 3 or more parts, not valid for hub
+                return false;
+            }
+        } else {
+            // No slash => entire string is the kod
+            $this->parsedKod = $this->inputKod;
+        }
+
+        return true;
+    }
+
+    /**
+     * Query the database (or cache) for the given kod/country combination,
+     * populating $this->hubs.
+     */
     protected function query(): void
     {
-        $cacheKey = 'h_'.$this->country.'$'.$this->theKod;
-
+        // If user typed "flush", flush entire cache (DEV usage)
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
 
-        $this->hubs = Cache::get($cacheKey);
+        //        $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
+        $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        if (is_null($this->hubs)) {
-            $result = \App\Models\Hub::leftJoin('kods', 'kods.id', '=', 'hubs.kod_id')
-                ->where('kods.kod', $this->theKod)
-                ->leftJoin('kods as subs', 'hubs.sub_id', '=', 'subs.id')
-                ->leftJoin('actions', function ($join) {
-                    $join->on('subs.id', '=', 'actions.kod_id')
-                        ->where('actions.is_active', true)
-                        ->whereNull('actions.deleted_at');
-                })
-                ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
-                ->select([
-                    'kods.id as kodId',
-                    'kods.user_id',
-                    'kods.is_active',
-                    'kods.is_secure',
-                    'kods.company_id',
-                    'kods.theme',
-                    'subs.preset_id',
-                    'hubs.sort',
-                    'subs.kod as sub',
-                    'subs.name as name',
-                    'actions.value',
-                    'action_types.action as action',
-                ])
-                ->whereNull('kods.parent_id')
-                ->where('kods.country', $this->country)
-                ->whereNotNull('kods.id')
-                ->orderBy('hubs.sort')
-                ->get();
+        // Check cache
+        $cached = Cache::get($cacheKey);
 
-            if (! $result->isEmpty()) {
-                // Result found
-                $this->hubs = $this->addLogoName($result);
-                Cache::put($cacheKey, $this->hubs, now()->addDays(7));
-            } else {
-                // Handle case where result is empty
-                $kod = \App\Models\Kod::withoutGlobalScope('owner')
-                    ->where('kod', $this->theKod)
-                    ->whereNull('parent_id')
-                    ->where('country', $this->country)
-                    ->first();
-
-                if ($kod) {
-                    $this->hubs = collect([
-                        new \App\Models\Hub([
-                            'kodId' => $kod->id,
-                            'theme' => $kod->theme,
-                            'is_active' => $kod->is_active,
-                            'is_secure' => $kod->is_secure,
-                            'user_id' => $kod->user_id,
-                            'company_id' => $kod->company_id,
-                        ]),
-                    ]);
-                    Cache::put($cacheKey, $this->hubs, now()->addDays(7));
-                } else {
-                    // Cache placeholder for null
-                    Cache::put($cacheKey, 'cached_null', now()->addDays(7));
-                    $this->hubs = null;
-                }
-            }
-        } elseif ($this->hubs === 'cached_null') {
+        // If cache says "cached_null", we have no hubs
+        if ($cached === 'cached_null') {
             $this->hubs = null;
+
+            return;
+        }
+
+        // If we actually have a collection cached, use it
+        if ($cached instanceof Collection) {
+            $this->hubs = $cached;
+
+            return;
+        }
+
+        // Otherwise, attempt a fresh DB query
+        $result = HubModel::leftJoin('kods', 'kods.id', '=', 'hubs.kod_id')
+            ->where('kods.kod', $this->parsedKod)
+            ->leftJoin('kods as subs', 'hubs.sub_id', '=', 'subs.id')
+            ->leftJoin('actions', function ($join) {
+                $join->on('subs.id', '=', 'actions.kod_id')
+                    ->where('actions.is_active', true)
+                    ->whereNull('actions.deleted_at');
+            })
+            ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
+            ->select([
+                'kods.id as kodId',
+                'kods.user_id',
+                'kods.is_active',
+                'kods.is_secure',
+                'kods.company_id',
+                'kods.theme',
+                'subs.preset_id',
+                'hubs.sort',
+                'subs.kod as sub',
+                'subs.name as name',
+                'actions.value',
+                'action_types.action as action',
+            ])
+            ->whereNull('kods.parent_id')
+            ->where('kods.country', $this->country)
+            ->whereNotNull('kods.id')
+            ->orderBy('hubs.sort')
+            ->get();
+
+        if ($result->isNotEmpty()) {
+            // Found hubs
+            $this->hubs = $this->addLogoName($result);
+            Cache::put($cacheKey, $this->hubs, now()->addDays(7));
+
+            return;
+        }
+
+        // If no hubs, check if there's a single Kod with no subs
+        $kod = KodModel::withoutGlobalScope('owner')
+            ->where('kod', $this->parsedKod)
+            ->whereNull('parent_id')
+            ->where('country', $this->country)
+            ->first();
+
+        if ($kod) {
+            // Single Kod result => create a 'hub' object artificially
+            $this->hubs = collect([
+                new HubModel([
+                    'kodId' => $kod->id,
+                    'theme' => $kod->theme,
+                    'is_active' => $kod->is_active,
+                    'is_secure' => $kod->is_secure,
+                    'user_id' => $kod->user_id,
+                    'company_id' => $kod->company_id,
+                ]),
+            ]);
+            Cache::put($cacheKey, $this->hubs, now()->addDays(7));
+        } else {
+            // No result => store 'cached_null'
+            $this->hubs = null;
+            Cache::put($cacheKey, 'cached_null', now()->addDays(7));
         }
     }
 
+    /**
+     * Mutate the query result to add a 'logo' field.
+     */
     protected function addLogoName(Collection $result): Collection
     {
-        $result->transform(function ($item) {
+        return $result->transform(function ($item) {
             if ($item['preset_id']) {
+                // Sub Kod has a preset => use the sub KOD itself as logo
                 $item['logo'] = $item['sub'];
             } else {
+                // Dynamically fetch an action type parser to compute the logo
                 $classWithNamespace = (new ActionTypeParser($item['action']))();
                 $item['logo'] = $classWithNamespace::logo($item);
             }
 
             return $item;
         });
-
-        return $result;
     }
 
-    protected function log(array $data = [], $logId = null): string
+    /**
+     * Build or retrieve the logo/image URL for the current kod.
+     *
+     * @param  mixed  $kodId  The internal Kod ID.
+     */
+    protected function buildImageUrl(mixed $kodId): string
+    {
+        $endpoint = config('filesystems.disks.spaces.url').'/';
+        $logoPath = 'hub-logos';
+
+        // If we have a country code, nest that
+        if ($this->country) {
+            $logoPath .= '/'.$this->country;
+        }
+
+        // Determine the subfolder path (kod-specific)
+        if (Str::startsWith($this->parsedKod, 'kod')) {
+            // e.g. "kod123" => start at index 3 => '1'
+            $character = Str::substr($this->parsedKod, 3, 1);
+            $logoPath .= '/kod/'.Str::lower($character).'/'.$this->parsedKod;
+        } elseif (Str::endsWith($this->parsedKod, 'kod')) {
+            // e.g. "abcKod" => index is length - 3 => 'abc'
+            $character = Str::substr($this->parsedKod, 0, 1);
+            $logoPath .= '/kod/'.Str::lower($character).'/'.$this->parsedKod;
+        } else {
+            // e.g. "abc123" => use first character as directory
+            $logoPath .= '/'.Str::lower(Str::substr($this->parsedKod, 0, 1)).'/'.$this->parsedKod;
+        }
+
+        try {
+            $fileExists = Storage::disk('spaces')->exists($logoPath);
+        } catch (Exception) {
+            $fileExists = false;
+        }
+
+        $fallback = $this->hubs[0]['theme'] === null ? 'images/ui/logo-dark.png' : 'images/ui/logo.png';
+
+        // Attempt to fetch version from cache
+        $version = Cache::get('hl-'.$kodId, '1');
+
+        // If file exists on Spaces, append ?v=xxx to use correct cached version
+        return $fileExists
+            ? $endpoint.$logoPath.'?v='.$version
+            : Storage::url($fallback);
+    }
+
+    /**
+     * Log basic data about the current request and usage.
+     */
+    protected function log(array $data = [], ?string $logId = null): string
     {
         $kodLogSession = $this->logSession();
 
-        // Prepare base data
         $baseData = [
             'kod_id' => $this->hubs[0]['kodId'] ?? null,
             'session_id' => $kodLogSession->id,
@@ -249,19 +340,18 @@ final class Hub extends Component
             'referer' => request()->headers->get('referer'),
         ];
 
-        // Merge with additional data
-        $data = array_merge($baseData, $data);
-
-        $log = KodLog::updateOrCreate(['id' => $logId], $data);
+        $log = KodLog::updateOrCreate(['id' => $logId], array_merge($baseData, $data));
 
         return $log->id;
     }
 
-    protected function logSession()
+    /**
+     * Create or retrieve the KodLogSession for the current user/session, attaching location & device info.
+     */
+    protected function logSession(): KodLogSession
     {
-        $location = Location::get()->toArray();
-
-        unset($location['driver']);
+        $locationData = Location::get()?->toArray() ?? [];
+        unset($locationData['driver']); // remove irrelevant key
 
         $browser = Browser::detect();
 
@@ -270,28 +360,30 @@ final class Hub extends Component
             [
                 'user_id' => Auth::id(),
                 'ref_id' => $this->getRefId(),
-                'ip' => Location::get()->ip,
+                'ip' => Location::get()->ip ?? request()->ip(),
                 'ref_url' => request()->headers->get('referer'),
-                'location' => json_encode($location),
+                'location' => json_encode($locationData),
                 'user_agent' => $browser->userAgent(),
-                'device_type' => $browser->deviceType(),      // 'desktop', 'mobile', 'tablet', 'bot', etc.
-                'device_family' => $browser->deviceFamily(),    // e.g., 'iPhone', 'Samsung'
-                'device_model' => $browser->deviceModel(),     // e.g., 'iPhone X', 'Galaxy S10'
-                'os_name' => $browser->platformName(),    // e.g., 'Windows', 'iOS'
+                'device_type' => $browser->deviceType(),
+                'device_family' => $browser->deviceFamily(),
+                'device_model' => $browser->deviceModel(),
+                'os_name' => $browser->platformName(),
                 'os_family' => $browser->platformFamily(),
-                'os_version' => $browser->platformVersion(), // e.g., '10', '14.6'
-                'browser_name' => $browser->browserName(),     // e.g., 'Chrome', 'Safari'
-                'browser_family' => $browser->browserFamily(),  // e.g., '91.0.4472.77'
-                'browser_version' => $browser->browserVersion(),  // e.g., '91.0.4472.77'
+                'os_version' => $browser->platformVersion(),
+                'browser_name' => $browser->browserName(),
+                'browser_family' => $browser->browserFamily(),
+                'browser_version' => $browser->browserVersion(),
                 'browser_engine' => $browser->browserEngine(),
                 'is_bot' => $browser->isBot(),
             ]
         );
     }
 
-    protected function getRefId()
+    /**
+     * Get reference ID for logging, typically the authenticated user's ID.
+     */
+    protected function getRefId(): ?int
     {
-
         return Auth::id();
     }
 }
