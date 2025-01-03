@@ -32,7 +32,7 @@ Route::get('cart', function () {
 })->name('cart');
 
 Route::middleware([ThrottleRequests::class.':60,1'])->group(function () {
-    Route::get('@{inputKod}', Hub::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+');
+    Route::get('@{inputKod}', Hub::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('hub');
     Route::get('{inputKod?}', Kod::class)->where('inputKod', '[a-zA-Z0-9~._%\/-]+')->name('home');
 });
 

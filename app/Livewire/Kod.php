@@ -8,6 +8,7 @@ use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
 use Browser;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
@@ -302,7 +303,7 @@ final class Kod extends Component
     protected function query(): void
     {
         $cacheKey = 'q_'.$this->country.'$'.$this->theKod.'$'.(is_null($this->theSub) ? 'null' : $this->theSub);
-        
+
         if (auth()->check()) {
             $cacheKey .= '$'.auth()->id();
         }
@@ -360,8 +361,6 @@ final class Kod extends Component
             } else {
                 $result->where('kods.is_test', false);
             }
-//                ->where('kods.is_active', true)
-
 
             return $result->first() ?? 'cached_null'; // Cache a placeholder if null
         });
@@ -452,8 +451,14 @@ final class Kod extends Component
         };
     }
 
+    /**
+     * Redirects to the URL specified by the action type.
+     *
+     * @throws Exception
+     */
     protected function goToUrl(): void
     {
+        /** @var ActionTypeParser $classWithNamespace */
         $classWithNamespace = (new ActionTypeParser($this->kod->action))();
         $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
 
