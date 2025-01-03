@@ -9,8 +9,8 @@ use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
-use Browser;
 use Exception;
+use hisorange\BrowserDetect\Facade as Browser;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -357,8 +357,6 @@ final class Hub extends Component
         $locationData = Location::get()?->toArray() ?? [];
         unset($locationData['driver']); // remove irrelevant key
 
-        $browser = Browser::detect();
-
         return KodLogSession::firstOrCreate(
             ['session_id' => Session::getId()],
             [
@@ -367,18 +365,18 @@ final class Hub extends Component
                 'ip' => Location::get()->ip ?? request()->ip(),
                 'ref_url' => request()->headers->get('referer'),
                 'location' => json_encode($locationData),
-                'user_agent' => $browser->userAgent(),
-                'device_type' => $browser->deviceType(),
-                'device_family' => $browser->deviceFamily(),
-                'device_model' => $browser->deviceModel(),
-                'os_name' => $browser->platformName(),
-                'os_family' => $browser->platformFamily(),
-                'os_version' => $browser->platformVersion(),
-                'browser_name' => $browser->browserName(),
-                'browser_family' => $browser->browserFamily(),
-                'browser_version' => $browser->browserVersion(),
-                'browser_engine' => $browser->browserEngine(),
-                'is_bot' => $browser->isBot(),
+                'user_agent' => Browser::userAgent(),
+                'device_type' => Browser::deviceType(),
+                'device_family' => Browser::deviceFamily(),
+                'device_model' => Browser::deviceModel(),
+                'os_name' => Browser::platformName(),
+                'os_family' => Browser::platformFamily(),
+                'os_version' => Browser::platformVersion(),
+                'browser_name' => Browser::browserName(),
+                'browser_family' => Browser::browserFamily(),
+                'browser_version' => Browser::browserVersion(),
+                'browser_engine' => Browser::browserEngine(),
+                'is_bot' => Browser::isBot(),
             ]
         );
     }
