@@ -85,11 +85,13 @@ final class Kod extends Component
     private $kod;
 
     /**
-     * Lifecycle hook that fires when the component is mounted.
+     * Lifecycle hook that fires upon component mount.
+     * If a Kod is already provided, handle it as a direct link.
      */
     public function mount(string $inputKod = ''): void
     {
         if (! empty($this->inputKod)) {
+            $this->inputKod = $this->sanitize($this->inputKod);
             $this->directLink = true;
             $this->handleInputKod();
 
@@ -97,12 +99,13 @@ final class Kod extends Component
                 $this->setHint();
             }
 
-            $this->handle('link');
+            $this->processKod('link');
         }
     }
 
     /**
-     * Validates, parses, and queries the Kod based on $this->inputKod.
+     * Called when the user explicitly searches or when 'inputKod' is updated,
+     * this method validates, parses, and queries the Kod record.
      */
     public function handleInputKod(): void
     {
@@ -114,57 +117,40 @@ final class Kod extends Component
         if (! empty($this->inputKod)) {
             $this->validate();
             $this->parseInputKod();
-            $this->query();
+            $this->queryKod();
         }
     }
 
     /**
-     * Sets the hint property based on the Kod.
+     * Sets an informational hint based on the discovered Kod record.
      */
     public function setHint(): void
     {
+        // Hub codes
         if (Str::startsWith($this->inputKod, '@')) {
             $this->hint = 'Go to Hub';
-        } else {
-            $this->hint = (new ActionTypeParser($this->kod->action))()::setHint($this->kod);
+
+            return;
         }
+
+        // Otherwise, parse the Kod's action type and let it generate a hint.
+        $actionParser = new ActionTypeParser($this->kod->action);
+        $this->hint = $actionParser()::setHint($this->kod);
     }
 
     /**
-     * Handles how we log and proceed based on the method of accessing the Kod.
-     * 'search' is from manual lookup, 'link' from direct link, 'qr' from scanned QR, etc.
+     * Logs Kod usage and either sets up secure input, marks submission as invalid,
+     * or executes the Kod's action.
      */
-    public function handle(string $method): void
+    public function processKod(string $method): void
     {
         $sessionCacheKey = Session::getId().$this->inputKod;
         $logId = Cache::get($sessionCacheKey);
 
-        switch ($method) {
-            case 'search':
-                if ($logId) {
-                    $this->log(['accessed_at' => now(), 'method' => 'search'], $logId);
-                } else {
-                    $logId = $this->log([
-                        'searched_at' => now(),
-                        'accessed_at' => now(),
-                        'method' => 'search',
-                    ]);
-                }
-                break;
+        // 1. Log or update the Kod log based on how it was accessed.
+        $logId = $this->resolveMethodLogging($method, $logId, $sessionCacheKey);
 
-            case 'link':
-                if (! Str::startsWith($this->inputKod, '@')) {
-                    if (request()->has('qr')) {
-                        $logId = $this->log(['accessed_at' => now(), 'method' => 'qr']);
-                    } else {
-                        $logId = $this->log(['accessed_at' => now(), 'method' => 'link']);
-                    }
-                    Cache::put($sessionCacheKey, $logId, now()->addHours(2));
-                }
-                break;
-        }
-
-        // If the Kod is inactive, let the user know and clear the cache.
+        // 2. Check Kod is active; if not, we mark submission and stop here.
         if (! $this->kod?->is_active) {
             $this->submit = true;
             Cache::forget($sessionCacheKey);
@@ -172,23 +158,24 @@ final class Kod extends Component
             return;
         }
 
-        // If the Kod is secure, change the $inputType accordingly and wait for passcode/password handling.
+        // 3. If Kod is secure, switch input type and await authentication steps.
         if ($this->kod->is_secure) {
             $this->inputType = $this->kod->is_secure;
 
             return;
         }
 
-        // If not secure, we can safely forget the log from the cache and execute the action.
+        // 4. Non-secure Kod => free to execute. Forget log from cache and proceed.
         if ($logId) {
             Cache::forget($sessionCacheKey);
         }
 
-        $this->execute();
+        $this->executeKodAction();
     }
 
     /**
-     * Returns an HTML message for an unsupported action. Rendered via Blade::render().
+     * Returns a message explaining that the device might not support this Kod's action.
+     * Dynamically rendered via Blade.
      */
     public function getMessageActionUnsupported(): string
     {
@@ -202,7 +189,32 @@ final class Kod extends Component
     }
 
     /**
-     * Livewire's render method, decides which view/layout to use.
+     * Returns the Kod's stored message if not secure, or if the user is authenticated.
+     */
+    public function getMessage(): ?string
+    {
+        if (! $this->kod) {
+            return null;
+        }
+
+        if ($this->kod->is_secure) {
+            return $this->auth ? $this->kod->value : '';
+        }
+
+        return $this->kod->value;
+    }
+
+    /**
+     * Resets all component properties except for any you explicitly list in 'resetExcept()'.
+     */
+    public function resetAll(): void
+    {
+        $this->resetExcept();
+    }
+
+    /**
+     * Render the Livewire component.
+     * If $goToUrl is set and is a non-http route, we might opt into a different layout.
      *
      * @return \Illuminate\Contracts\View\View
      */
@@ -215,7 +227,7 @@ final class Kod extends Component
         if ($shouldUseDeepLayout) {
             return view('livewire.kod')->layout('components.layouts.deep', [
                 'goToUrl' => $this->goToUrl,
-                'action' => $this->kod->action,
+                'action' => $this->kod->action ?? '',
             ]);
         }
 
@@ -223,27 +235,7 @@ final class Kod extends Component
     }
 
     /**
-     * Resets all properties except for any explicitly listed as un-resettable.
-     */
-    public function resetAll(): void
-    {
-        $this->resetExcept();
-    }
-
-    /**
-     * Returns the Kod's value if it's not secure or user is authenticated.
-     */
-    public function getMessage(): ?string
-    {
-        if ($this->kod?->is_secure) {
-            return $this->auth ? $this->kod->value : '';
-        }
-
-        return $this->kod?->value;
-    }
-
-    /**
-     * Searches for a Kod if inputKod is not empty.
+     * Called from the UI to search for a Kod if not empty.
      */
     public function search(): void
     {
@@ -252,16 +244,17 @@ final class Kod extends Component
         }
 
         $this->handleInputKod();
-        $this->handle('search');
+        $this->processKod('search');
     }
 
     /**
-     * Automatically called by Livewire when 'inputKod' property is updated.
-     * Cleans up input, re-validates, and attempts to prefetch or log searching.
+     * Triggers whenever Livewire detects a change in 'inputKod'.
+     * Revalidates and attempts to prefetchn or log the Kod.
      */
     public function updatedInputKod(): void
     {
         $this->inputKod = $this->sanitize($this->inputKod);
+
         $this->resetValidation();
         $this->resetExcept('inputKod');
 
@@ -270,23 +263,32 @@ final class Kod extends Component
         if ($this->kod) {
             if ($this->kod->is_active) {
                 $this->setHint();
-                $this->prefetch();
+                $this->prefetchIfHttp();
             }
 
-            $logId = $this->log(['searched_at' => now(), 'method' => 'search']);
+            $logId = $this->createOrUpdateLog([
+                'searched_at' => now(),
+                'method' => 'search',
+            ]);
+
             Cache::put(Session::getId().$this->inputKod, $logId, now()->addHours(2));
         }
     }
 
     /**
-     * Prefetching logic for Kods that begin with "http" to trigger client-side optimizations.
+     * If Kod's protocol starts with 'http', dispatch a "preconnect" event to speed up subsequent network requests.
      */
-    public function prefetch(): void
+    public function prefetchIfHttp(): void
     {
+        if (! $this->kod) {
+            return;
+        }
+
         if (Str::startsWith($this->kod->protocol, 'http')) {
             $actionParserClass = (new ActionTypeParser($this->kod->action))();
             $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 
+            // If external domain, dispatch preconnect event
             if (
                 Str::startsWith($this->goToUrl, 'http') &&
                 Str::doesntContain($this->goToUrl, config('filament.domain'))
@@ -296,12 +298,18 @@ final class Kod extends Component
         }
     }
 
+    /**
+     * Whether the currently typed Kod is invalid (inactive Kod) and the user tried to submit it.
+     */
     #[Computed]
     public function invalidKod(): bool
     {
         return ! $this->kod?->is_active && $this->inputKod !== '' && $this->submit === true;
     }
 
+    /**
+     * Whether the Kod is valid and active, and the user typed something in.
+     */
     #[Computed]
     public function validKod(): bool
     {
@@ -309,51 +317,56 @@ final class Kod extends Component
     }
 
     /**
-     * Handles the passcode array input. If valid, sets $this->auth and proceeds.
+     * Called when the user provides a passcode array for a secure Kod.
+     * If correct, sets $auth and proceeds; otherwise, dispatches an invalid event.
      */
     public function handlePasscode(array $passcode): void
     {
         $this->handleInputKod();
+        if (! $this->kod) {
+            return;
+        }
 
         $passcodeString = implode('', $passcode);
         if (Hash::check($passcodeString, $this->kod->passcode)) {
             $this->auth = true;
             $this->dispatch('validPasscode');
-            $this->log(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
-            $this->execute();
+
+            $this->createOrUpdateLog(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
+            $this->executeKodAction();
         } else {
             $this->dispatch('invalidPasscode');
         }
     }
 
     /**
-     * Handles the password input. If valid, sets $this->auth and proceeds.
+     * Called when the user provides a password for a secure Kod.
+     * If correct, sets $auth and proceeds; otherwise, dispatches an invalid event.
      */
     public function handlePassword(string $password): void
     {
         $this->handleInputKod();
-
-        if ($password === '') {
+        if (! $this->kod || $password === '') {
             return;
         }
 
         if (Hash::check($password, $this->kod->password)) {
             $this->auth = true;
             $this->dispatch('validPassword');
-            $this->log(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
-            $this->execute();
+
+            $this->createOrUpdateLog(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
+            $this->executeKodAction();
         } else {
             $this->dispatch('invalidPassword');
         }
     }
 
     /**
-     * Opens a modal dialog if the Kod is a 'filament-message' and is active and unsecured.
+     * Displays a modal dialog for "filament-message" protocol if it's active and not secure.
      */
     public function getDisplayMessage(): void
     {
         $this->handleInputKod();
-
         if (
             $this->kod?->is_active &&
             $this->kod?->protocol === 'filament-message' &&
@@ -364,7 +377,7 @@ final class Kod extends Component
     }
 
     /**
-     * Displays a modal indicating the given action is unsupported by the device.
+     * Opens a modal indicating that the specified action isn't supported by the current device.
      */
     public function displayActionUnsupported(string $action): void
     {
@@ -373,41 +386,62 @@ final class Kod extends Component
     }
 
     /**
-     * Parses the inputKod (which may include `@`, country, or sub) into relevant properties.
+     * Cleans up the user input to only allowed characters, preventing injection or unexpected symbols.
+     */
+    protected function sanitize(string $inputKod): string
+    {
+        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod) ?? '';
+    }
+
+    /**
+     * The main Kod behavior: open a hub link or dispatch the Kod's action logic.
+     */
+    protected function executeKodAction(): void
+    {
+        // If it's a hub code, redirect to that endpoint immediately.
+        if (Str::startsWith($this->inputKod, '@')) {
+            redirect('/'.$this->inputKod)->with('from', 'kod');
+
+            return;
+        }
+
+        // Otherwise, dispatch logic based on the Kod's action key.
+        match ($this->kod->key) {
+            'url' => $this->doRedirectToUrl(),
+            'modal' => $this->doDisplayModal(),
+        };
+    }
+
+    /**
+     * Parses the user-input Kod string (which may contain '@', country code, or a sub path).
      */
     protected function parseInputKod(): void
     {
         $kodWithoutAt = ltrim($this->inputKod, '@');
         $parts = explode('/', $kodWithoutAt);
 
-        switch (count($parts)) {
-            case 1:
-                $this->theKod = $parts[0];
-                break;
+        match (count($parts)) {
+            1 => $this->theKod = $parts[0],
 
-            case 2:
-                if (Str::length($parts[0]) === 2) {
-                    [$this->country, $this->theKod] = $parts;
-                } else {
-                    [$this->theKod, $this->theSub] = $parts;
-                }
-                break;
+            2 => (
+                Str::length($parts[0]) === 2
+                    ? [$this->country, $this->theKod] = $parts
+                    : [$this->theKod, $this->theSub] = $parts
+            ),
 
-            case 3:
-                [$this->country, $this->theKod, $this->theSub] = $parts;
-                break;
+            3 => [$this->country, $this->theKod, $this->theSub] = $parts,
 
-            default:
-                redirect('/');
-                break;
-        }
+            default => redirect('/'),
+        };
     }
 
     /**
-     * Looks up the Kod from cache or database, caching the result for 7 days.
+     * Fetches the Kod record from cache or database.
+     * Caches the result for 7 days unless it's already cached as 'cached_null'.
      */
-    protected function query(): void
+    protected function queryKod(): void
     {
+        // Hidden dev convenience for flushing the entire cache if user types 'flush'.
         if ($this->inputKod === 'flush') {
             Cache::flush();
         }
@@ -458,8 +492,10 @@ final class Kod extends Component
                 })
                 ->where('country', $this->country)
                 ->when(! auth()->check(), function ($query) {
+                    // Guests only see non-test Kods
                     $query->where('kods.is_test', false);
                 }, function ($query) {
+                    // Auth users see their own or non-test Kods
                     $query->where(function ($subQuery) {
                         $subQuery->where('kods.user_id', auth()->id())
                             ->orWhere('kods.is_test', false);
@@ -468,103 +504,10 @@ final class Kod extends Component
                 ->first() ?? 'cached_null';
         });
 
+        // If we got 'cached_null', set it back to null so the app logic doesn't break.
         if ($this->kod === 'cached_null') {
-            $this->kod = null; // Restore `null` for application logic
+            $this->kod = null;
         }
-    }
-
-    /**
-     * Writes or updates a KodLog record, returning the log ID.
-     */
-    protected function log(array $data = [], ?string $logId = null): string
-    {
-        $kodLogSession = $this->logSession();
-
-        // Prepare base data
-        $baseData = [
-            'kod_id' => $this->kod?->id,
-            'session_id' => $kodLogSession->id,
-            'kod' => $this->inputKod,
-            'is_active' => $this->kod?->is_active,
-            'is_secure' => $this->kod?->is_secure,
-            'referer' => request()->headers->get('referer'),
-            'is_hub' => Str::startsWith($this->inputKod, '@'),
-        ];
-
-        // If not a hub code, log the action type and value.
-        if (! Str::startsWith($this->inputKod, '@')) {
-            $baseData['action_type_id'] = $this->kod?->action_type_id;
-            $baseData['value'] = $this->kod?->value;
-        }
-
-        // Merge with additional data
-        $data = array_merge($baseData, $data);
-
-        $log = KodLog::updateOrCreate(['id' => $logId], $data);
-
-        return $log->id;
-    }
-
-    /**
-     * Creates or retrieves a KodLogSession record for the current session.
-     */
-    protected function logSession(): KodLogSession
-    {
-        $location = Location::get()->toArray() ?? [];
-        unset($location['driver']);
-
-        $browser = Browser::detect();
-
-        return KodLogSession::firstOrCreate(
-            ['session_id' => Session::getId()],
-            [
-                'user_id' => Auth::id(),
-                'ref_id' => $this->getRefId(),
-                'ip' => $browser->ip ?? request()->ip(),
-                'ref_url' => request()->headers->get('referer'),
-                'location' => json_encode($location),
-                'user_agent' => $browser->userAgent(),
-                'device_type' => $browser->deviceType(),
-                'device_family' => $browser->deviceFamily(),
-                'device_model' => $browser->deviceModel(),
-                'os_name' => $browser->platformName(),
-                'os_family' => $browser->platformFamily(),
-                'os_version' => $browser->platformVersion(),
-                'browser_name' => $browser->browserName(),
-                'browser_family' => $browser->browserFamily(),
-                'browser_version' => $browser->browserVersion(),
-                'browser_engine' => $browser->browserEngine(),
-                'is_bot' => $browser->isBot(),
-            ]
-        );
-    }
-
-    /**
-     * Override this method if you have a unique referral ID system or affiliate logic.
-     *
-     * @return mixed
-     */
-    protected function getRefId(): string
-    {
-        // Could be replaced with any custom logic
-        return Auth::id();
-    }
-
-    /**
-     * Main Kod execution. Redirects or shows a modal based on the Kod's action key.
-     */
-    protected function execute(): void
-    {
-        if (Str::startsWith($this->inputKod, '@')) {
-            redirect('/'.$this->inputKod)->with('from', 'kod');
-
-            return;
-        }
-
-        match ($this->kod->key) {
-            'url' => $this->goToUrl(),
-            'modal' => $this->displayMessage(),
-        };
     }
 
     /**
@@ -583,18 +526,139 @@ final class Kod extends Component
     }
 
     /**
-     * Displays a modal message (e.g., for 'modal' action types).
+     * Creates or updates a log entry for the Kod usage, returning the log ID.
      */
-    protected function displayMessage(): void
+    protected function createOrUpdateLog(array $data, ?string $logId = null): string
     {
-        $this->dispatch('open-modal', id: 'message-dialog');
+        $logSession = $this->getLogSession();
+
+        // Base info for the log
+        $baseData = [
+            'kod_id' => $this->kod?->id,
+            'session_id' => $logSession->id,
+            'kod' => $this->inputKod,
+            'is_active' => $this->kod?->is_active,
+            'is_secure' => $this->kod?->is_secure,
+            'referer' => request()->headers->get('referer'),
+            'is_hub' => Str::startsWith($this->inputKod, '@'),
+        ];
+
+        // If this Kod isn't a hub code, record the action type and value.
+        if (! Str::startsWith($this->inputKod, '@')) {
+            $baseData['action_type_id'] = $this->kod?->action_type_id;
+            $baseData['value'] = $this->kod?->value;
+        }
+
+        // Merge base log data with the provided $data
+        $data = array_merge($baseData, $data);
+
+        $log = KodLog::updateOrCreate(['id' => $logId], $data);
+
+        return $log->id;
     }
 
     /**
-     * Sanitizes input to only the allowed characters.
+     * A helper that logs based on the method type.
+     * If an existing log is found, we update it; otherwise, we create a new one.
      */
-    protected function sanitize(string $inputKod): string
+    protected function resolveMethodLogging(string $method, ?string $logId, string $cacheKey): ?string
     {
-        return preg_replace('/[^a-zA-Z0-9~._@\/-]/', '', $inputKod);
+        switch ($method) {
+            case 'search':
+                if ($logId) {
+                    $this->createOrUpdateLog(['accessed_at' => now(), 'method' => 'search'], $logId);
+                } else {
+                    $logId = $this->createOrUpdateLog([
+                        'searched_at' => now(),
+                        'accessed_at' => now(),
+                        'method' => 'search',
+                    ]);
+                }
+                break;
+
+            case 'link':
+                // We skip hub codes for link logging
+                if (! Str::startsWith($this->inputKod, '@')) {
+                    if (request()->has('qr')) {
+                        $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => 'qr']);
+                    } else {
+                        $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => 'link']);
+                    }
+                    Cache::put($cacheKey, $logId, now()->addHours(2));
+                }
+                break;
+        }
+
+        return $logId;
+    }
+
+    /**
+     * Fetches or creates a KodLogSession for the current user session.
+     */
+    protected function getLogSession(): KodLogSession
+    {
+        // Attempt to detect geolocation and user agent details
+        $locationData = Location::get()?->toArray() ?? [];
+        unset($locationData['driver']);
+
+        $browser = Browser::detect();
+
+        return KodLogSession::firstOrCreate(
+            ['session_id' => Session::getId()],
+            [
+                'user_id' => Auth::id(),
+                'ref_id' => $this->getRefId(),
+                'ip' => $browser->ip ?? request()->ip(),
+                'ref_url' => request()->headers->get('referer'),
+                'location' => json_encode($locationData),
+                'user_agent' => $browser->userAgent(),
+                'device_type' => $browser->deviceType(),
+                'device_family' => $browser->deviceFamily(),
+                'device_model' => $browser->deviceModel(),
+                'os_name' => $browser->platformName(),
+                'os_family' => $browser->platformFamily(),
+                'os_version' => $browser->platformVersion(),
+                'browser_name' => $browser->browserName(),
+                'browser_family' => $browser->browserFamily(),
+                'browser_version' => $browser->browserVersion(),
+                'browser_engine' => $browser->browserEngine(),
+                'is_bot' => $browser->isBot(),
+            ]
+        );
+    }
+
+    /**
+     * Override this method if you have custom affiliate or referral logic.
+     */
+    protected function getRefId(): string
+    {
+        return Auth::id();
+    }
+
+    /**
+     * Builds a URL from the Kod action logic and either redirects or dispatches for client-side handling.
+     */
+    protected function doRedirectToUrl(): void
+    {
+        $actionParserClass = (new ActionTypeParser($this->kod->action))();
+        $this->goToUrl = $actionParserClass::goToUrl($this->kod);
+
+        // If direct link and an HTTP URL, do a server-side redirect immediately.
+        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
+            $this->redirect($this->goToUrl, true);
+
+            return;
+        }
+
+        // Otherwise, let the front-end handle the redirect.
+        $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
+    }
+
+    /**
+     * Displays a modal for "modal" action type Kods.
+     */
+    protected function doDisplayModal(): void
+    {
+        $this->dispatch('open-modal', id: 'message-dialog');
     }
 }
