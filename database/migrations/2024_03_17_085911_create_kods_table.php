@@ -37,25 +37,13 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index(['kod']);
-            $table->index(['sub']);
-            $table->index(['is_active']);
+            $table->index(['sub', 'country']);
         });
 
         Schema::table('kods', function (Blueprint $table) {
             $table->foreignUlid('parent_id')->nullable()->change()->constrained('kods');
 
-// Global uniqueness when parent_id and country are NULL
-            $table->unique(['kod'])
-                ->whereNull('parent_id')
-                ->whereNull('country');
-
-            // Uniqueness within the country when parent_id is NULL
-            $table->unique(['kod', 'country'])
-                ->whereNull('parent_id');
-
-            // Uniqueness within the parent_id
-            $table->unique(['kod', 'parent_id']);
+            $table->unique(['kod', 'country', 'parent_id']);
         });
     }
 

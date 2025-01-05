@@ -31,11 +31,9 @@ Route::get('cart', function () {
     //    return view('policies/privacy');
 })->name('cart');
 
+Route::get('/', Kod::class)->name('home');
+
 Route::middleware([ThrottleRequests::class.':60,1'])->group(function () {
     Route::get('@{inputKod}', Hub::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('hub');
-    Route::get('{inputKod?}', Kod::class)->where('inputKod', '[a-zA-Z0-9~._%\/-]+')->name('home');
-});
-
-Route::fallback(function () {
-    return redirect('/');
+    Route::get('{inputKod}', Kod::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('kod');
 });

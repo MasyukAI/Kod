@@ -1,17 +1,19 @@
 <?php
 
+declare(strict_types=1);
+
 return [
-	'errors' => [
-		'server_error' => 'Erro do Servidor Interno',
-		'record_not_found' => 'Não :attribute foi encontrado!',
-	],
-	'attributes' => [
-		'phone' => 'telefone|telefones',
-		'country' => 'país|países',
-		'city' => 'cidade|cidades',
-		'state' => 'estados|estado',
-		'timezone' => 'fuso horário|fusos horários',
-		'currency' => 'moeda|moedas',
-		'language' => 'língua|línguas',
-	],
+    'errors' => [
+        'server_error' => 'Erro do Servidor Interno',
+        'record_not_found' => 'Não :attribute foi encontrado!',
+    ],
+    'attributes' => [
+        'phone' => 'telefone|telefones',
+        'country' => 'país|países',
+        'city' => 'cidade|cidades',
+        'state' => 'estados|estado',
+        'timezone' => 'fuso horário|fusos horários',
+        'currency' => 'moeda|moedas',
+        'language' => 'língua|línguas',
+    ],
 ];

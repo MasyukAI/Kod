@@ -104,8 +104,8 @@
                 @click="$dispatch('clear')"
                 class="m-auto w-28 cursor-pointer lg:w-32 xl:w-36"
                 :src="$store.theme.dark ? '{{ Storage::url('images/ui/logo-dark.png') }}' : '{{ Storage::url('images/ui/logo.png') }}'"
-                alt="KOD"
-                aria-label="KOD"
+                alt="Kod"
+                aria-label="Kod"
             />
         </div>
         {{ $slot }}
@@ -129,6 +129,7 @@
                     <a href="{{ route('privacy') }}" class="mx-2 hover:text-black dark:hover:text-white">Privacy</a>
                     <a href="{{ route('terms') }}" class="mx-2 hover:text-black dark:hover:text-white">Terms</a>
                     <button
+                        dusk="darkModeToggle"
                         type="button"
                         class="mx-2 hover:text-neutral-700 dark:hover:text-gray-300"
                         @click="$store.theme.toggle()"

@@ -74,16 +74,8 @@ final class CreateKod implements ValidationRule
             return;
         }
 
-        if (strlen($value) < 5 || strlen($value) > 30) {
-            $fail('The Kod must be between 5 and 30 characters.');
-
-            return;
-        }
-
         if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', $value)) {
             $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and .');
-
-            return;
         }
     }
 }

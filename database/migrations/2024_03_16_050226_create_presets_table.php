@@ -16,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('presets', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(ActionType::class)->constrained();
+            $table->foreignIdFor(ActionType::class)->constrained('action_types');
             $table->string('name');
             $table->string('sub');
             $table->string('prefix')->nullable();

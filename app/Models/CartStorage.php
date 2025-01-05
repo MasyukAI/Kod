@@ -19,7 +19,7 @@ final class CartStorage extends Model
         'id', 'cart_data',
     ];
 
-    public function setCartDataAttribute($value)
+    public function setCartDataAttribute($value): void
     {
         $this->attributes['cart_data'] = serialize($value);
     }

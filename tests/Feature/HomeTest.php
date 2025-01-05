@@ -1,0 +1,300 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Livewire\Kod;
+use App\Models\Kod as KodModel;
+use App\Models\User;
+use Livewire\Livewire;
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+});
+
+it('renders the homepage successfully', function () {
+    Livewire::test(Kod::class)
+        ->assertStatus(200);
+
+    $response = $this->get('/');
+
+    $response
+        ->assertSeeLivewire(Kod::class)
+        ->assertStatus(200)
+        ->assertSee('img')
+        ->assertSeeHtml('dusk="more-than"')
+        ->assertSeeHtml('dusk="less-than"')
+        ->assertSee('enter kod')
+        ->assertSee('Directory')
+        ->assertSee('How Kod Works')
+        ->assertSee('About')
+        ->assertSee('Privacy')
+        ->assertSee('Terms')
+        ->assertSee('Sign In');
+
+    $html = $response->getContent();
+
+    expect($html)->toContain('contenteditable')
+        ->and($html)->toContain('placeholder="enter kod"')
+        ->and($html)->toContain('alt="Kod"');
+});
+
+it('loads page with invalid kod - link', function () {
+    Livewire::test(Kod::class, ['inputKod' => 'invalidKod'])
+        ->assertStatus(200)
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'invalidKod');
+});
+
+it('loads page with invalid kod - search', function () {
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'invalidKod')
+        ->assertStatus(200)
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'invalidKod');
+});
+
+it('shows red symbol for invalid kod - link', function () {
+    Livewire::test(Kod::class, ['inputKod' => 'invalidKod'])
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertDontSeeHtml('dusk="more-than-green"')
+        ->assertDontSeeHtml('dusk="less-than-green"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('shows red symbol for invalid kod - search', function () {
+    Livewire::test(Kod::class)
+        ->assertSeeHtml('dusk="more-than"')
+        ->assertSeeHtml('dusk="less-than"')
+        ->set('inputKod', 'invalidKod')
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'invalidKod')
+        ->call('search')
+        ->assertSet('submit', true)
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('loads page with inactive kod', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'inactive'])
+        ->assertStatus(200)
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'inactive');
+});
+
+it('shows red symbols for inactive kod - link', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'inactive'])
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertDontSeeHtml('dusk="more-than-green"')
+        ->assertDontSeeHtml('dusk="less-than-green"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('shows red symbol for inactive kod - search', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+    ]);
+
+    Livewire::test(Kod::class)
+        ->assertSeeHtml('dusk="more-than"')
+        ->assertSeeHtml('dusk="less-than"')
+        ->set('inputKod', 'inactive')
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'inactive')
+        ->call('search')
+        ->assertSet('submit', true)
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('loads page with inactive/sub kod', function () {
+    $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+    ]);
+
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'sub',
+        'sub' => 'inactive/sub',
+        'parent_id' => $inactive->id,
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'inactive/sub'])
+        ->assertStatus(200)
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'inactive/sub');
+});
+
+it('shows red symbols for inactive/sub kod - link', function () {
+    $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+    ]);
+
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'sub',
+        'sub' => 'inactive/sub',
+        'parent_id' => $inactive->id,
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'inactive/sub'])
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertDontSeeHtml('dusk="more-than-green"')
+        ->assertDontSeeHtml('dusk="less-than-green"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('shows red symbols for inactive/sub kod - search', function () {
+    $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+    ]);
+
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'sub',
+        'sub' => 'inactive/sub',
+        'parent_id' => $inactive->id,
+    ]);
+
+    Livewire::test(Kod::class)
+        ->assertSeeHtml('dusk="more-than"')
+        ->assertSeeHtml('dusk="less-than"')
+        ->set('inputKod', 'inactive/sub')
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'inactive/sub')
+        ->call('search')
+        ->assertSet('submit', true)
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('loads page with my/inactive kod', function () {
+    Livewire::test(Kod::class, ['inputKod' => 'my/inactive'])
+        ->assertStatus(200)
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'my/inactive');
+});
+
+it('shows red symbols for my/inactive kod', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+        'country' => 'my',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'my/inactive'])
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertDontSeeHtml('dusk="more-than-green"')
+        ->assertDontSeeHtml('dusk="less-than-green"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('loads page with my/inactive/sub kod', function () {
+    $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+        'country' => 'my',
+    ]);
+
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'sub',
+        'sub' => 'inactive/sub',
+        'country' => 'my',
+        'parent_id' => $inactive->id,
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'my/inactive/sub'])
+        ->assertStatus(200)
+        ->assertViewIs('livewire.kod')
+        ->assertViewHas('inputKod', 'my/inactive/sub');
+});
+
+it('shows red symbols for my/inactive/sub kod', function () {
+    $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'inactive',
+        'country' => 'my',
+    ]);
+
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid but inactive',
+        'kod' => 'sub',
+        'sub' => 'inactive/sub',
+        'country' => 'my',
+        'parent_id' => $inactive->id,
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'my/inactive/sub'])
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertDontSeeHtml('dusk="more-than-green"')
+        ->assertDontSeeHtml('dusk="less-than-green"')
+        ->assertSeeHtml('dusk="more-than-red"')
+        ->assertSeeHtml('dusk="less-than-red"');
+});
+
+it('shows green symbols & hint for active kod', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'name' => 'valid and active',
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'is_active' => true,
+        'value' => 'www.google.com',
+    ]);
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->assertViewHas('inputKod', 'active')
+        ->assertSet('hint', 'Go to Google')
+        ->assertSee('Go to Google')
+        ->assertDontSeeHtml('dusk="more-than"')
+        ->assertDontSeeHtml('dusk="less-than"')
+        ->assertSeeHtml('dusk="more-than-green"')
+        ->assertSeeHtml('dusk="less-than-green"');
+});

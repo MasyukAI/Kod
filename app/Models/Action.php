@@ -27,6 +27,11 @@ final class Action extends Model
         return $this->belongsTo(ActionType::class, 'action_type_id');
     }
 
+    public function kods(): BelongsTo
+    {
+        return $this->belongsTo(Kod::class);
+    }
+
     public function url(): Attribute
     {
         return Attribute::make(

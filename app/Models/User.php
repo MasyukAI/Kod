@@ -121,11 +121,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         return $this->ownedCompanies->merge($this->companies)->sortBy('name');
     }
 
-    public function qrCodes(): HasMany
-    {
-        return $this->hasMany(Qr::class);
-    }
-
     /**
      * Get the avatar of the user from the current provider's SocialiteUser.
      */
@@ -133,7 +128,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     {
         $socialiteUser = $this->getSocialiteUser();
 
-        return $socialiteUser ? $socialiteUser->avatar : null;
+        return $socialiteUser?->avatar;
     }
 
     /**
@@ -212,6 +207,8 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
+     *
+     * @phpstan-ignore-next-line No need to call parent::casts()
      */
     protected function casts(): array
     {
