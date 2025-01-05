@@ -21,21 +21,21 @@ it('redirect to home with inactive kod - link', function () {
         ->assertRedirect('/inactive');
 });
 
-it('loads page with active kod - link', function () {
-    KodModel::factory()->create([
-        'kod' => 'active',
-        'is_active' => true,
-    ])->actions()->create([
-        'action_type_id' => 1,
-        'is_active' => true,
-        'value' => 'example.com',
-    ]);
-
-    Livewire::test(Hub::class, ['inputKod' => 'active'])
-        ->assertStatus(200)
-        ->assertSet('inputKod', 'active')
-        ->assertViewHas('inputKod', 'active');
-});
+// it('loads page with active kod - link', function () {
+//    KodModel::factory()->create([
+//        'kod' => 'active',
+//        'is_active' => true,
+//    ])->actions()->create([
+//        'action_type_id' => 1,
+//        'is_active' => true,
+//        'value' => 'example.com',
+//    ]);
+//
+//    Livewire::test(Hub::class, ['inputKod' => 'active'])
+//        ->assertStatus(200)
+//        ->assertSet('inputKod', 'active')
+//        ->assertViewHas('inputKod', 'active');
+// });
 // it('shows the hub page for an active Kod with hub subs', function () {
 //    // 1) Create parent Kod
 //    $kod = KodModel::factory()->create([

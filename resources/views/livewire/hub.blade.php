@@ -1,4 +1,4 @@
-@phpd
+@php
     $theme = isset($hubs[0]) && $hubs[0]['theme'] === null;
 @endphp
 
