@@ -87,10 +87,10 @@ final class Kod extends Component
      * Lifecycle hook that fires upon component mount.
      * If a Kod is already provided, handle it as a direct link.
      */
-    public function mount(string $inputKod = ''): void
+    public function mount(): void
     {
         if (! empty($this->inputKod)) {
-            $this->inputKod = $this->sanitize($inputKod);
+            $this->inputKod = $this->sanitize($this->inputKod);
             $this->directLink = true;
             $this->handleInputKod();
 
@@ -222,7 +222,7 @@ final class Kod extends Component
             && ! Str::startsWith($this->goToUrl, 'http');
 
         if ($shouldUseDeepLayout) {
-            return view('livewire.kod')->extends('components.layouts.deep', [
+            return view('livewire.kod')->layout('components.layouts.deep', [
                 'goToUrl' => $this->goToUrl,
                 'action' => $this->kod->action ?? '',
             ]);
@@ -625,7 +625,7 @@ final class Kod extends Component
     /**
      * Override this method if you have custom affiliate or referral logic.
      */
-    protected function getRefId(): string
+    protected function getRefId(): ?string
     {
         return Auth::id();
     }

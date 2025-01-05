@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'AF' => 'Afghanistan',
     'AX' => 'Åland',
@@ -250,5 +252,5 @@ return [
     'SS' => 'Zuid-Soedan',
     'SE' => 'Zweden',
     'CH' => 'Zwitserland',
-	'XK' => 'Kosovo',
+    'XK' => 'Kosovo',
 ];

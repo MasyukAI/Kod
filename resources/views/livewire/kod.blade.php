@@ -18,6 +18,7 @@
         >
             @if ($this->validKod)
                 <img
+                    dusk="less-than-green"
                     @click="$dispatch('clear')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                     :src="$store.theme.dark ? '{{ Storage::url('images/ui/less-than-green-dark.svg') }}' : '{{ Storage::url('images/ui/less-than-green.svg') }}'"
@@ -25,6 +26,7 @@
                 />
             @elseif ($this->invalidKod)
                 <img
+                    dusk="less-than-red"
                     @click="$dispatch('clear')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                     :src="$store.theme.dark ? '{{ Storage::url('images/ui/less-than-red-dark.svg') }}' : '{{ Storage::url('images/ui/less-than-red.svg') }}'"
@@ -32,6 +34,7 @@
                 />
             @else
                 <img
+                    dusk="less-than"
                     @click="$dispatch('clear')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                     :src="$store.theme.dark ? '{{ Storage::url('images/ui/less-than-dark.svg') }}' : '{{ Storage::url('images/ui/less-than.svg') }}'"
@@ -52,6 +55,7 @@
         >
             @if ($this->validKod)
                 <img
+                    dusk="more-than-green"
                     @click="$wire.call('search')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                     :src="$store.theme.dark ? '{{ Storage::url('images/ui/more-than-green-dark.svg') }}' : '{{ Storage::url('images/ui/more-than-green.svg') }}'"
@@ -59,6 +63,7 @@
                 />
             @elseif ($this->invalidKod)
                 <img
+                    dusk="more-than-red"
                     @click="$wire.call('search')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                     :src="$store.theme.dark ? '{{ Storage::url('images/ui/more-than-red-dark.svg') }}' : '{{ Storage::url('images/ui/more-than-red.svg') }}'"
@@ -66,6 +71,7 @@
                 />
             @else
                 <img
+                    dusk="more-than"
                     @click="$wire.call('search')"
                     class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                     :src="$store.theme.dark ? '{{ Storage::url('images/ui/more-than-dark.svg?v=2225222') }}' : '{{ Storage::url('images/ui/more-than.svg') }}'"

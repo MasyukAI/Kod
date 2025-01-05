@@ -82,12 +82,6 @@ final class AppServiceProvider extends ServiceProvider
         });
 
         Vite::prefetch(concurrency: 3);
-        //        PostHog::init(
-        //            'phc_ezgklWdscnBRgTzwZexqwR2i3nGCR7mMQZglJ5VCBwR',
-        //            [
-        //                'host' => 'https://us.i.posthog.com',
-        //            ]
-        //        );
     }
 
     /**
@@ -95,27 +89,8 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
+        parent::register();
 
-        //        FilamentView::registerRenderHook(
-        //            PanelsRenderHook::HEAD_END,
-        //            function (): string {
-        //                return Blade::render('
-        //                    <script
-        //                        defer
-        //                        src="{{ config(\'tracking.imam_src\') }}"
-        //                        data-website-id="{{ config(\'tracking.imam_website_id\') }}">
-        //                    </script>
-        //                    <script>
-        //                      var _mtm = window._mtm = window._mtm || [];
-        //                      _mtm.push({\'mtm.startTime\': (new Date().getTime()), \'event\': \'mtm.Start\'});
-        //                      (function() {
-        //                        var d=document, g=d.createElement(\'script\'), s=d.getElementsByTagName(\'script\')[0];
-        //                        g.async=true; g.src="{{ config(\'tracking.atom_src\') }}"; s.parentNode.insertBefore(g,s);
-        //                      })();
-        //                    </script>
-        //                ');
-        //            }
-        //        );
+        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
     }
 }

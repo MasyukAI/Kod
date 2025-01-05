@@ -66,14 +66,14 @@ final class KodResource extends Resource
 
     protected static ?int $navigationSort = 0;
 
-    public static function getNavigationIcon(): string|Htmlable|null
+    public static function getNavigationIcon(): ?string
     {
         return Icon::KOD->value;
     }
 
     //    protected static ?string $tenantOwnershipRelationshipName = 'user';
 
-    //protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
+    // protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
     public static function table(Table $table): Table
     {
@@ -609,7 +609,7 @@ final class KodResource extends Resource
     {
         $key = 'q_'.$record->country.'$'.$record->kod.'$null';
         if (auth()->check()) {
-            $userkey = $key . '$'.auth()->id();
+            $userkey = $key.'$'.auth()->id();
             Cache::forget($userkey);
         }
         $hub = 'h_'.$record->country.'$'.$record->kod;
