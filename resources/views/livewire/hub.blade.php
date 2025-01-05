@@ -1,5 +1,5 @@
 @php
-    $theme = $hubs[0]['theme'] === null;
+    $theme = isset($hubs[0]) && $hubs[0]['theme'] === null;
 @endphp
 
 <!-- resources/views/livewire/hub.blade.php -->

@@ -41,6 +41,8 @@ final class Edit extends EditRecord
             Cache::forget($userkey);
         }
         Cache::forget($key);
+        $hub = 'h_'.$this->getRecord()->country.'$'.$this->getRecord()->kod;
+        Cache::forget($hub);
     }
 
     protected function getSavedNotification(): ?Notification
