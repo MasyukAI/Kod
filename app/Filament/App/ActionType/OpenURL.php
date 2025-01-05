@@ -81,9 +81,9 @@ final class OpenURL implements ActionTypeInterface
                         }
 
                         if (self::$ownerRecord->preset_id) {
-                            $url = self::$ownerRecord->preset->prefix ? self::$ownerRecord->preset->prefix.$state : $state.self::$ownerRecord->preset->suffix;
+                            $url = self::$ownerRecord->preset->prefix ? 'http://'.self::$ownerRecord->preset->prefix.$state : 'http://'.$state.self::$ownerRecord->preset->suffix;
                         } else {
-                            $url = $state;
+                            $url = 'http://'.$state;
                         }
 
                         try {

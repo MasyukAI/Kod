@@ -45,9 +45,9 @@ final class ValidateUrl implements ValidationRule
         }
 
         if ($this->record?->preset_id) {
-            $url = $this->record->preset->prefix ? 'https://'.$this->record->preset->prefix.$value : 'https://'.$value.$this->record->preset->suffix;
+            $url = $this->record->preset->prefix ? $this->protocol.$this->record->preset->prefix.$value : $this->protocol.$value.$this->record->preset->suffix;
         } else {
-            $url = 'https://'.$value;
+            $url = $this->protocol.$value;
         }
 
         try {
