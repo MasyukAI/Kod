@@ -75,7 +75,6 @@ it('shows red symbol for invalid kod - search', function () {
 
 it('loads page with inactive kod', function () {
     KodModel::factory()->create([
-        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -87,7 +86,6 @@ it('loads page with inactive kod', function () {
 
 it('shows red symbols for inactive kod - link', function () {
     KodModel::factory()->create([
-        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -102,7 +100,6 @@ it('shows red symbols for inactive kod - link', function () {
 
 it('shows red symbol for inactive kod - search', function () {
     KodModel::factory()->create([
-        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -122,7 +119,6 @@ it('shows red symbol for inactive kod - search', function () {
 
 it('loads page with inactive/sub kod', function () {
     $inactive = KodModel::factory()->create([
-        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 

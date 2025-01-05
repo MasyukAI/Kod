@@ -36,7 +36,6 @@ it('loads page with active kod - link', function () {
         ->assertSet('inputKod', 'active')
         ->assertViewHas('inputKod', 'active');
 });
-
 // it('shows the hub page for an active Kod with hub subs', function () {
 //    // 1) Create parent Kod
 //    $kod = KodModel::factory()->create([
