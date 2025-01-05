@@ -153,9 +153,9 @@ final class OpenSecureURL implements ActionTypeInterface
                         }
 
                         if (self::$ownerRecord->preset_id) {
-                            $url = self::$ownerRecord->preset->prefix ? self::$ownerRecord->preset->prefix.$state : $state.self::$ownerRecord->preset->suffix;
+                            $url = self::$ownerRecord->preset->prefix ? 'https://'.self::$ownerRecord->preset->prefix.$state : 'https://'.$state.self::$ownerRecord->preset->suffix;
                         } else {
-                            $url = $state;
+                            $url = 'https://'.$state;
                         }
 
                         try {

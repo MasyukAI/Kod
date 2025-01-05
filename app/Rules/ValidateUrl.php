@@ -38,16 +38,20 @@ final class ValidateUrl implements ValidationRule
             }
         }
 
-        $value = $this->protocol.$value;
-
-        if (! filter_var($value, FILTER_VALIDATE_URL)) {
+        if (! filter_var($this->protocol.$value, FILTER_VALIDATE_URL)) {
             $fail('The URL is not in a valid format.');
 
             return;
         }
 
+        if ($this->record?->preset_id) {
+            $url = $this->record->preset->prefix ? 'https://'.$this->record->preset->prefix.$value : 'https://'.$value.$this->record->preset->suffix;
+        } else {
+            $url = 'https://'.$value;
+        }
+
         try {
-            $response = Http::get($value);
+            $response = Http::get($url);
 
             if (! $response->successful()) {
                 $fail('The URL could not be accessed');
