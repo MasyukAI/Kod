@@ -44,6 +44,11 @@ final class Kod extends Component
     public bool $submit = false;
 
     /**
+     * @var KodModel|string|null The loaded Kod model or 'cached_null'.
+     */
+    protected $kod;
+
+    /**
      * @var string The resolved action from the Kod.
      */
     protected string $action = '';
@@ -77,11 +82,6 @@ final class Kod extends Component
      * @var string The URL to redirect to for 'url' action Kods.
      */
     protected string $goToUrl = '';
-
-    /**
-     * @var KodModel|string|null The loaded Kod model or 'cached_null'.
-     */
-    private $kod;
 
     /**
      * Lifecycle hook that fires upon component mount.
@@ -507,20 +507,20 @@ final class Kod extends Component
         }
     }
 
-    /**
-     * Determines the final URL and either redirects immediately if directLink or dispatches an event.
-     */
-    protected function goToUrl(): void
-    {
-        $classWithNamespace = (new ActionTypeParser($this->kod->action))();
-        $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
-
-        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
-            $this->redirect($this->goToUrl, true);
-        } else {
-            $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
-        }
-    }
+    //    /**
+    //     * Determines the final URL and either redirects immediately if directLink or dispatches an event.
+    //     */
+    //    protected function goToUrl(): void
+    //    {
+    //        $classWithNamespace = (new ActionTypeParser($this->kod->action))();
+    //        $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
+    //
+    //        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
+    //            $this->redirect($this->goToUrl, true);
+    //        } else {
+    //            $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
+    //        }
+    //    }
 
     /**
      * Creates or updates a log entry for the Kod usage, returning the log ID.

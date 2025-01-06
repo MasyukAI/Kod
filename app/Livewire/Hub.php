@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
@@ -272,6 +273,11 @@ final class Hub extends Component
                 // Sub Kod has a preset => use the sub KOD itself as logo
                 $item['logo'] = $item['sub'];
             } else {
+                // Ensure $item['action'] is a string
+                if (empty($item['action'])) {
+                    throw new InvalidArgumentException('Action is missing or null for item: '.json_encode($item));
+                }
+
                 // Dynamically fetch an action type parser to compute the logo
                 $classWithNamespace = (new ActionTypeParser($item['action']))();
                 $item['logo'] = $classWithNamespace::logo($item);

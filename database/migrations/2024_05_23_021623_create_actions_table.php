@@ -18,7 +18,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->foreignIdFor(ActionType::class)->nullable()->constrained();
             $table->foreignUlid('kod_id')->constrained('kods');
-            $table->string('name')->nullable();
+            $table->string('name');
             $table->text('value')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();

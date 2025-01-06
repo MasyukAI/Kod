@@ -6,6 +6,7 @@ namespace App\Filament\Hq\Pages;
 
 use App\Models\Kod;
 use App\Models\Qr;
+use App\Models\User;
 use App\Rules\CreateSub;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Actions;
@@ -92,7 +93,9 @@ final class QrTheme extends Page
                             )
                             ->createOptionModalHeading('Create QR Theme')
                             ->createOptionUsing(function (array $data) {
+
                                 return $this->kod->subs()->create([
+                                    'user_id' => User::first()->id,
                                     'kod' => $data['sub'],
                                     'name' => $data['name'],
                                     'sub' => 'qr/'.$data['sub'],
@@ -112,7 +115,7 @@ final class QrTheme extends Page
                             ])
                             ->afterStateUpdated(function ($state) {
                                 if ($state) {
-                                    $data = Qr::where('kod_id',$state)->first();
+                                    $data = Qr::where('kod_id', $state)->first();
 
                                     $this->form->fill($data->toArray());
                                 }
@@ -138,7 +141,7 @@ final class QrTheme extends Page
                                 ->modalDescription('Are you sure you want to clear these settings?')
                                 ->action(fn () => $this->clear()),
                             Action::make('publish')
-                                ->visible(fn(Get $get):bool => !$get('published_at'))
+                                ->visible(fn (Get $get): bool => ! $get('published_at'))
                                 ->color(Color::Blue)
                                 ->disabled(fn (Get $get) => ! $get('kod_id'))
                                 ->requiresConfirmation()
