@@ -294,6 +294,7 @@ it('shows green symbols & hint for active kod', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
@@ -317,6 +318,7 @@ it('shows green symbols & hint for my/active kod', function () {
         'country' => 'my',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
@@ -341,6 +343,7 @@ it('shows green symbols & hint for my/active/sub kod', function () {
         'country' => 'my',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',

@@ -36,6 +36,7 @@ it('loads page with active kod - link', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => 1,
         'is_active' => true,
         'value' => 'example.com',
@@ -52,6 +53,7 @@ it('loads page with active kod - search', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => 2,
         'is_active' => true,
         'value' => 'example.com',
@@ -78,6 +80,7 @@ it('loads page with subs', function () {
         'kod' => 'crzymind',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => 2,
         'is_active' => true,
         'value' => 'example.com',
@@ -91,6 +94,7 @@ it('loads page with subs', function () {
         'parent_id' => $action->kod->id,
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => 1,
         'is_active' => true,
         'value' => 'facebook.com',
@@ -103,6 +107,7 @@ it('loads page with subs', function () {
         'parent_id' => $action->kod->id,
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => 1,
         'is_active' => true,
         'value' => 'facebook.com',

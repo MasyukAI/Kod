@@ -501,26 +501,13 @@ final class Kod extends Component
                 ->first() ?? 'cached_null';
         });
 
+        //        dd($this->kod);
+
         // If we got 'cached_null', set it back to null so the app logic doesn't break.
         if ($this->kod === 'cached_null') {
             $this->kod = null;
         }
     }
-
-    //    /**
-    //     * Determines the final URL and either redirects immediately if directLink or dispatches an event.
-    //     */
-    //    protected function goToUrl(): void
-    //    {
-    //        $classWithNamespace = (new ActionTypeParser($this->kod->action))();
-    //        $this->goToUrl = $classWithNamespace::goToUrl($this->kod);
-    //
-    //        if ($this->directLink && Str::startsWith($this->goToUrl, 'http')) {
-    //            $this->redirect($this->goToUrl, true);
-    //        } else {
-    //            $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
-    //        }
-    //    }
 
     /**
      * Creates or updates a log entry for the Kod usage, returning the log ID.
@@ -576,12 +563,11 @@ final class Kod extends Component
             case 'link':
                 // We skip hub codes for link logging
                 if (! Str::startsWith($this->inputKod, '@')) {
-                    if (request()->has('qr')) {
-                        $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => 'qr']);
-                    } else {
-                        $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => 'link']);
+                    if (! in_array(request()->header('Purpose'), ['prefetch', 'preview']) && ! in_array(request()->header('X-Purpose'), ['prefetch', 'preview'])) {
+                        $method = request()->has('qr') ? 'qr' : 'link';
+                        $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => $method]);
+                        Cache::put($cacheKey, $logId, now()->addHours(2));
                     }
-                    Cache::put($cacheKey, $logId, now()->addHours(2));
                 }
                 break;
         }

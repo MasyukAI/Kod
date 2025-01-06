@@ -10,6 +10,7 @@ it('can redirect to open url', function () {
         'kod' => 'google',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
@@ -33,6 +34,7 @@ it('can redirect to open secure url', function () {
         'kod' => 'google',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.google.com',
@@ -56,6 +58,7 @@ it('can display message', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Display Message'),
         'is_active' => true,
         'value' => 'Active Is The Best',
@@ -78,6 +81,7 @@ it('can connect with facetime phone', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Connect with FaceTime'),
         'is_active' => true,
         'value' => '+60123456789',
@@ -98,6 +102,7 @@ it('can connect with facetime email', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Connect with FaceTime'),
         'is_active' => true,
         'value' => 'address@email.com',
@@ -118,6 +123,7 @@ it('can connect with whatsapp', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Connect with WhatsApp'),
         'is_active' => true,
         'value' => '{"whatsapp_phone":"+60123456789","whatsapp_message":null}',
@@ -136,6 +142,7 @@ it('can connect with whatsapp', function () {
         'kod' => 'activeMessage',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Connect with WhatsApp'),
         'is_active' => true,
         'value' => '{"whatsapp_phone":"+60123456789","whatsapp_message":"Hello, Assalamualaikum"}',
@@ -156,6 +163,7 @@ it('can make call standard', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Make Call'),
         'is_active' => true,
         'value' => '+60123456789',
@@ -176,6 +184,7 @@ it('can make call toll free', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Make Call'),
         'is_active' => true,
         'value' => '1-800-25-2525',
@@ -196,6 +205,7 @@ it('can compose email', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Compose Email'),
         'is_active' => true,
         'value' => 'address@email.com',
@@ -216,6 +226,7 @@ it('can connect with imessage phone', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Connect with iMessage'),
         'is_active' => true,
         'value' => '{"imessage_address":"+60123456789","imessage_message":"Hello, Assalamualaikum"}',
@@ -236,6 +247,7 @@ it('can connect with imessage email', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Connect with iMessage'),
         'is_active' => true,
         'value' => '{"imessage_address":"address@email.com","imessage_message":"Hello, Assalamualaikum"}',
@@ -256,6 +268,7 @@ it('can send sms', function () {
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
+        'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Send SMS'),
         'is_active' => true,
         'value' => '{"sms_phone":"+60123456789","sms_message":"Hello, Assalamualaikum"}',

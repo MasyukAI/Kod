@@ -4,17 +4,31 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use Database\Seeders\ActionTypeSeeder;
+use Database\Seeders\ShieldSeeder;
+use Database\Seeders\UserSeeder;
 use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Collection;
 use Laravel\Dusk\TestCase as BaseTestCase;
 use PHPUnit\Framework\Attributes\BeforeClass;
 
 abstract class DuskTestCase extends BaseTestCase
 {
-    use DatabaseTransactions;
+    use DatabaseTruncation;
+
+    protected array $tablesToTruncate = ['kods', 'actions'];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(ActionTypeSeeder::class);
+        $this->seed(ShieldSeeder::class);
+        $this->seed(UserSeeder::class);
+    }
 
     /**
      * Prepare for Dusk test execution.
