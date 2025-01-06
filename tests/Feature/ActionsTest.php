@@ -2,34 +2,271 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
+use App\Livewire\Kod;
+use App\Models\Kod as KodModel;
 
-beforeEach(function () {
-    $this->user = User::factory()->create();
+it('can redirect to open url', function () {
+    KodModel::factory()->create([
+        'kod' => 'google',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'is_active' => true,
+        'value' => 'www.google.com',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'google'])
+        ->assertRedirect('http://www.google.com');
+
+    $this->get('/google') // Simulates accessing the redirected URL
+        ->assertRedirect('http://www.google.com');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'google')
+        ->assertSet('inputKod', 'google')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'http://www.google.com', 'Open URL');
 });
 
-// it('redirect to open url', function () {
-//    KodModel::factory()->create([
-//        'user_id' => $this->user->id,
-//        'name' => 'Google',
-//        'kod' => 'google',
-//        'is_active' => true,
-//    ])->actions()->create([
-//        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
-//        'is_active' => true,
-//        'value' => 'www.google.com',
-//    ]);
-//
-//    Livewire::test(Kod::class, ['inputKod' => 'google'])
-//        ->assertRedirect('http://google.com');
-// });
+it('can redirect to open secure url', function () {
+    KodModel::factory()->create([
+        'kod' => 'google',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'is_active' => true,
+        'value' => 'www.google.com',
+    ]);
 
-// 1	url	http://	Open URL	2	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 2	url	https://	Open Secure URL	1	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 3	modal	filament-message	Display Message	9	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 4	url	facetime:	Connect with FaceTime	8	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 5	url	whatsapp:	Connect with WhatsApp	3	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 6	url	tel:	Make Call	6	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 7	url	email:	Compose Email	7	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 8	url	imessage:	Connect with iMessage	5	2025-01-04 22:32:57	2025-01-04 22:32:57
-// 9	url	sms:	Send SMS	4	2025-01-04 22:32:57	2025-01-04 22:32:57
+    Livewire::test(Kod::class, ['inputKod' => 'google'])
+        ->assertRedirect('https://www.google.com');
+
+    $this->get('/google') // Simulates accessing the redirected URL
+        ->assertRedirect('https://www.google.com');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'google')
+        ->assertSet('inputKod', 'google')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'https://www.google.com', 'Open Secure URL');
+});
+
+it('can display message', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Display Message'),
+        'is_active' => true,
+        'value' => 'Active Is The Best',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertSee('Active Is The Best');
+
+    $this->get('/active') // Simulates accessing the redirected URL
+        ->assertSee('Active Is The Best');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->call('search')
+        ->assertSee('Active Is The Best');
+});
+
+it('can connect with facetime phone', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Connect with FaceTime'),
+        'is_active' => true,
+        'value' => '+60123456789',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'facetime:+60123456789', 'Connect with FaceTime');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'facetime:+60123456789', 'Connect with FaceTime');
+});
+
+it('can connect with facetime email', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Connect with FaceTime'),
+        'is_active' => true,
+        'value' => 'address@email.com',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'facetime:address@email.com', 'Connect with FaceTime');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'facetime:address@email.com', 'Connect with FaceTime');
+});
+
+it('can connect with whatsapp', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Connect with WhatsApp'),
+        'is_active' => true,
+        'value' => '{"whatsapp_phone":"+60123456789","whatsapp_message":null}',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertRedirect('https://wa.me/60123456789');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'https://wa.me/60123456789', 'Connect with WhatsApp');
+
+    KodModel::factory()->create([
+        'kod' => 'activeMessage',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Connect with WhatsApp'),
+        'is_active' => true,
+        'value' => '{"whatsapp_phone":"+60123456789","whatsapp_message":"Hello, Assalamualaikum"}',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'activeMessage'])
+        ->assertRedirect('https://wa.me/60123456789?text=Hello%2C+Assalamualaikum');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'activeMessage')
+        ->assertSet('inputKod', 'activeMessage')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'https://wa.me/60123456789?text=Hello%2C+Assalamualaikum', 'Connect with WhatsApp');
+});
+
+it('can make call standard', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Make Call'),
+        'is_active' => true,
+        'value' => '+60123456789',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'tel://+60123456789', 'Make Call');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'tel://+60123456789', 'Make Call');
+});
+
+it('can make call toll free', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Make Call'),
+        'is_active' => true,
+        'value' => '1-800-25-2525',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'tel://1-800-25-2525', 'Make Call');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'tel://1-800-25-2525', 'Make Call');
+});
+
+it('can compose email', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Compose Email'),
+        'is_active' => true,
+        'value' => 'address@email.com',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'mailto:address@email.com', 'Compose Email');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'mailto:address@email.com', 'Compose Email');
+});
+
+it('can connect with imessage phone', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Connect with iMessage'),
+        'is_active' => true,
+        'value' => '{"imessage_address":"+60123456789","imessage_message":"Hello, Assalamualaikum"}',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'imessage:+60123456789?&body=Hello%2C+Assalamualaikum');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'imessage:+60123456789?&body=Hello%2C+Assalamualaikum');
+});
+
+it('can connect with imessage email', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Connect with iMessage'),
+        'is_active' => true,
+        'value' => '{"imessage_address":"address@email.com","imessage_message":"Hello, Assalamualaikum"}',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'imessage:address@email.com?&body=Hello%2C+Assalamualaikum');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'imessage:address@email.com?&body=Hello%2C+Assalamualaikum');
+});
+
+it('can send sms', function () {
+    KodModel::factory()->create([
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'action_type_id' => App\Enums\ActionType::getId('Send SMS'),
+        'is_active' => true,
+        'value' => '{"sms_phone":"+60123456789","sms_message":"Hello, Assalamualaikum"}',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active'])
+        ->assertDispatched('goToUrl', 'sms:+60123456789?&body=Hello%2C+Assalamualaikum');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->assertSet('inputKod', 'active')
+        ->call('search')
+        ->assertDispatched('goToUrl', 'sms:+60123456789?&body=Hello%2C+Assalamualaikum');
+});
