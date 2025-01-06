@@ -2,25 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Models\Action;
 use App\Models\Kod;
 use Laravel\Dusk\Browser;
-
-beforeAll(function () {
-    $kod = Kod::factory()
-        ->create([
-            'kod' => 'cheesypeesy',
-            'name' => 'Cheesy Peesy',
-            'is_active' => true,
-        ]);
-
-    Action::factory()->create([
-        'kod_id' => $kod->id,
-        'action_type_id' => 2,
-        'value' => 'google.com', // so final URL = "http://example.com"
-        'is_active' => true,
-    ]);
-});
 
 it('renders the homepage successfully', function () {
     $this->browse(function (Browser $browser) {
@@ -61,9 +44,19 @@ it('toggles dark mode correctly', function () {
 });
 
 it('redirected successfully', function () {
+    $kod = Kod::factory()
+        ->create([
+            'kod' => 'cheesypeesy',
+            'is_active' => true,
+        ])->actions()->create([
+            'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+            'value' => 'www.google.com',
+            'is_active' => true,
+        ]);
+
     $this->browse(function (Browser $browser) {
-        $browser->visit('/cheesypeesy')
-            ->assertPathIs('https://www.google.com');
+        $browser->visit('/cheesypeesy'))
+            ->assertUrlIs('https://www.google.com');
     });
 });
 
