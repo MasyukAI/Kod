@@ -110,9 +110,21 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
     {
         $wa = json_decode($kod->value, true);
 
-        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+        // Ensure $wa is an array and contains the necessary keys before accessing them
+        if (is_array($wa)) {
+            $text = isset($wa['whatsapp_message']) && $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
 
-        $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
+            // Check if 'whatsapp_phone' exists in the array before using it
+            if (isset($wa['whatsapp_phone'])) {
+                $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
+            } else {
+                // Handle the case where 'whatsapp_phone' is missing
+                $link = ''; // or assign a default value if necessary
+            }
+        } else {
+            // Handle the case where $wa is null or not an array
+            $link = ''; // or handle accordingly
+        }
 
         return 'https://'.$link;
     }

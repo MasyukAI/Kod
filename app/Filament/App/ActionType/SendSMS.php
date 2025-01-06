@@ -96,13 +96,23 @@ final class SendSMS implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
+        // Decode the JSON value
         $wa = json_decode($kod->value, true);
 
-        $text = $wa['sms_message'] ? '?&body='.urlencode($wa['sms_message']) : '';
+        // Ensure $wa is an array and contains the required keys
+        if (is_array($wa) && isset($wa['sms_phone'])) {
+            // Check if 'sms_message' exists and is not null
+            $text = isset($wa['sms_message']) ? '?&body='.urlencode($wa['sms_message']) : '';
 
-        $link = $wa['sms_phone'].$text;
+            // Construct the link
+            $link = $wa['sms_phone'].$text;
 
-        return 'sms:'.$link;
+            // Return the constructed SMS URL
+            return 'sms:'.$link;
+        }
+
+        // Fallback if $wa is null or does not contain required keys
+        return 'sms:';
     }
 
     public static function displaySetup($value, $ownerRecord): string

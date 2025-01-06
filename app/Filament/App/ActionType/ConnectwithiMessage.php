@@ -142,13 +142,23 @@ final class ConnectwithiMessage implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
+        // Decode the JSON value
         $wa = json_decode($kod->value, true);
 
-        $text = $wa['imessage_message'] ? '?&body='.urlencode($wa['imessage_message']) : '';
+        // Ensure $wa is an array and contains the required keys
+        if (is_array($wa) && isset($wa['imessage_address'])) {
+            // Check if 'imessage_message' exists and is not null
+            $text = isset($wa['imessage_message']) ? '?&body='.urlencode($wa['imessage_message']) : '';
 
-        $link = $wa['imessage_address'].$text;
+            // Construct the link
+            $link = $wa['imessage_address'].$text;
 
-        return 'imessage:'.$link;
+            // Return the constructed iMessage URL
+            return 'imessage:'.$link;
+        }
+
+        // Fallback if $wa is null or does not contain required keys
+        return 'imessage:';
     }
 
     public static function displaySetup($value, $ownerRecord): string
