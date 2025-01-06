@@ -48,15 +48,15 @@ enum ActionType: string implements HasLabel
     public static function getId(string $value): int
     {
         return match ($value) {
-            'Open URL' => 2,
-            'Open Secure URL' => 1,
-            'Display Message' => 9,
-            'Connect with FaceTime' => 8,
-            'Connect with WhatsApp' => 3,
+            'Open URL' => 1,
+            'Open Secure URL' => 2,
+            'Display Message' => 3,
+            'Connect with FaceTime' => 4,
+            'Connect with WhatsApp' => 5,
             'Make Call' => 6,
             'Compose Email' => 7,
-            'Connect with iMessage' => 5,
-            'Send SMS' => 4,
+            'Connect with iMessage' => 8,
+            'Send SMS' => 9,
             default => throw new InvalidArgumentException("Unknown ActionType value: {$value}"),
         };
     }
