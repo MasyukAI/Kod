@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Kod as KodModel;
+use App\Models\User;
 use Laravel\Dusk\Browser;
 
 // it('renders the homepage successfully', function () {
@@ -46,6 +47,7 @@ use Laravel\Dusk\Browser;
 it('redirected successfully', function () {
     //     Create the Kod record
     $kod = KodModel::factory()->create([
+        'user_id' => $this->user ? $this->user->id : User::first()->id,
         'kod' => 'google',
         'is_active' => true,
     ]);
@@ -59,7 +61,7 @@ it('redirected successfully', function () {
     ]);
 
     $this->browse(function (Browser $browser) {
-        $browser->visit('/flush')
+        $browser
             ->visit('/google')
             ->assertUrlIs('https://www.google.com/');
     });

@@ -19,6 +19,7 @@ it('redirect to home with invalid kod - link', function () {
 
 it('redirect to home with inactive kod - link', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -33,6 +34,7 @@ it('redirect to home with inactive kod - link', function () {
 
 it('loads page with active kod - link', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -50,6 +52,7 @@ it('loads page with active kod - link', function () {
 
 it('loads page with active kod - search', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -77,6 +80,7 @@ it('loads page with active kod - search', function () {
 it('loads page with subs', function () {
     // 1) Create parent Kod
     $action = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'crzymind',
         'is_active' => true,
     ])->actions()->create([
@@ -134,15 +138,3 @@ it('loads page with subs', function () {
         ->assertSee('crzymind/facebook')
         ->assertSee('crzymind/instagram');
 });
-//
-// it('redirects if the Kod for a hub is inactive', function () {
-//    // Inactive parent Kod
-//    $kod = KodModel::factory()->create([
-//        'kod' => 'crzymind',
-//        'is_active' => false,
-//    ]);
-//
-//    $response = get('/@crzymind');
-//    // Based on your Hub logic, it might redirect back to /crzymind or show invalid
-//    $response->assertRedirect('/crzymind'); // or check "Invalid Kod" or something
-// });

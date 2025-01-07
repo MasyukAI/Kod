@@ -63,6 +63,8 @@ final class Hub extends Component
      */
     public function mount(string $inputKod): void
     {
+        $isPrefetch = request()->header('Purpose') === 'prefetch' || request()->header('X-Purpose') === 'prefetch';
+
         // 1) Sanitize incoming kod
         $sanitizedInputKod = $this->sanitize($inputKod);
 
@@ -80,10 +82,7 @@ final class Hub extends Component
         }
 
         // 3) Log the visit (only if the user did NOT come from 'kod')
-        if (! in_array(request()->header('Purpose'), ['prefetch', 'preview']) &&
-            ! in_array(request()->header('X-Purpose'), ['prefetch', 'preview']) &&
-            session('from') !== 'kod') {
-
+        if (session('from') !== 'kod') {
             $method = request()->has('qr') ? 'qr' : 'link';
             $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
             Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));

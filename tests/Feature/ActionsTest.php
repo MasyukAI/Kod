@@ -7,6 +7,7 @@ use App\Models\Kod as KodModel;
 
 it('can redirect to open url', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'google',
         'is_active' => true,
     ])->actions()->create([
@@ -31,6 +32,7 @@ it('can redirect to open url', function () {
 
 it('can redirect to open secure url', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'google',
         'is_active' => true,
     ])->actions()->create([
@@ -55,6 +57,7 @@ it('can redirect to open secure url', function () {
 
 it('can display message', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -78,6 +81,7 @@ it('can display message', function () {
 
 it('can connect with facetime phone', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -99,6 +103,7 @@ it('can connect with facetime phone', function () {
 
 it('can connect with facetime email', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -120,6 +125,7 @@ it('can connect with facetime email', function () {
 
 it('can connect with whatsapp', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -139,6 +145,7 @@ it('can connect with whatsapp', function () {
         ->assertDispatched('goToUrl', 'https://wa.me/60123456789', 'Connect with WhatsApp');
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'activeMessage',
         'is_active' => true,
     ])->actions()->create([
@@ -160,6 +167,7 @@ it('can connect with whatsapp', function () {
 
 it('can make call standard', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -181,6 +189,7 @@ it('can make call standard', function () {
 
 it('can make call toll free', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -202,6 +211,7 @@ it('can make call toll free', function () {
 
 it('can compose email', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -223,6 +233,7 @@ it('can compose email', function () {
 
 it('can connect with imessage phone', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -244,6 +255,7 @@ it('can connect with imessage phone', function () {
 
 it('can connect with imessage email', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -265,6 +277,7 @@ it('can connect with imessage email', function () {
 
 it('can send sms', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use App\Models\User;
 use Database\Seeders\ActionTypeSeeder;
 use Database\Seeders\ShieldSeeder;
 use Database\Seeders\UserSeeder;
@@ -12,6 +13,9 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Session;
 use Laravel\Dusk\TestCase as BaseTestCase;
 use PHPUnit\Framework\Attributes\BeforeClass;
 
@@ -25,9 +29,15 @@ abstract class DuskTestCase extends BaseTestCase
     {
         parent::setUp();
 
+        $this->user = User::first();
+
         $this->seed(ActionTypeSeeder::class);
         $this->seed(ShieldSeeder::class);
         $this->seed(UserSeeder::class);
+
+        Cache::flush();
+        Session::flush();
+        Auth::logout();
     }
 
     /**

@@ -75,6 +75,7 @@ it('shows red symbol for invalid kod - search', function () {
 
 it('loads page with inactive kod', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -86,6 +87,7 @@ it('loads page with inactive kod', function () {
 
 it('shows red symbols for inactive kod - link', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -100,6 +102,7 @@ it('shows red symbols for inactive kod - link', function () {
 
 it('shows red symbol for inactive kod - search', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
@@ -119,10 +122,12 @@ it('shows red symbol for inactive kod - search', function () {
 
 it('loads page with inactive/sub kod', function () {
     $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'inactive/sub',
         'parent_id' => $inactive->id,
@@ -136,10 +141,12 @@ it('loads page with inactive/sub kod', function () {
 
 it('shows red symbols for inactive/sub kod - link', function () {
     $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'inactive/sub',
         'parent_id' => $inactive->id,
@@ -156,10 +163,12 @@ it('shows red symbols for inactive/sub kod - link', function () {
 
 it('shows red symbols for inactive/sub kod - search', function () {
     $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
     ]);
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'inactive/sub',
         'parent_id' => $inactive->id,
@@ -188,6 +197,7 @@ it('loads page with my/inactive kod', function () {
 
 it('shows red symbols for my/inactive kod - link', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
         'country' => 'my',
     ]);
@@ -203,6 +213,7 @@ it('shows red symbols for my/inactive kod - link', function () {
 
 it('shows red symbols for my/inactive kod - search', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
         'country' => 'my',
     ]);
@@ -223,11 +234,13 @@ it('shows red symbols for my/inactive kod - search', function () {
 
 it('loads page with my/inactive/sub kod', function () {
     $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
         'country' => 'my',
     ]);
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'inactive/sub',
         'country' => 'my',
@@ -242,11 +255,13 @@ it('loads page with my/inactive/sub kod', function () {
 
 it('shows red symbols for my/inactive/sub kod - link', function () {
     $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
         'country' => 'my',
     ]);
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'inactive/sub',
         'country' => 'my',
@@ -264,11 +279,13 @@ it('shows red symbols for my/inactive/sub kod - link', function () {
 
 it('shows red symbols for my/inactive/sub kod - searcb', function () {
     $inactive = KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'inactive',
         'country' => 'my',
     ]);
 
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'inactive/sub',
         'country' => 'my',
@@ -291,6 +308,7 @@ it('shows red symbols for my/inactive/sub kod - searcb', function () {
 
 it('shows green symbols & hint for active kod', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'is_active' => true,
     ])->actions()->create([
@@ -314,6 +332,7 @@ it('shows green symbols & hint for active kod', function () {
 
 it('shows green symbols & hint for my/active kod', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'active',
         'country' => 'my',
         'is_active' => true,
@@ -338,6 +357,7 @@ it('shows green symbols & hint for my/active kod', function () {
 
 it('shows green symbols & hint for my/active/sub kod', function () {
     KodModel::factory()->create([
+        'user_id' => $this->user->id,
         'kod' => 'sub',
         'sub' => 'active/sub',
         'country' => 'my',
