@@ -63,8 +63,6 @@ final class Hub extends Component
      */
     public function mount(string $inputKod): void
     {
-        $isPrefetch = request()->header('Purpose') === 'prefetch' || request()->header('X-Purpose') === 'prefetch';
-
         // 1) Sanitize incoming kod
         $sanitizedInputKod = $this->sanitize($inputKod);
 
@@ -95,8 +93,12 @@ final class Hub extends Component
             return;
         }
 
-        // 5) Query data
+        // 5) Query data & update the log with kod data
         $this->query();
+        if (isset($logId) && ! empty($this->hubs)) {
+            // Update the log with the kod data
+            $this->log([], $logId);
+        }
 
         // 6) If no hubs found, redirect
         if (is_null($this->hubs)) {

@@ -4,40 +4,28 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use App\Models\User;
-use Database\Seeders\ActionTypeSeeder;
-use Database\Seeders\ShieldSeeder;
-use Database\Seeders\UserSeeder;
 use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
-use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Laravel\Dusk\TestCase as BaseTestCase;
 use PHPUnit\Framework\Attributes\BeforeClass;
 
 abstract class DuskTestCase extends BaseTestCase
 {
-    use DatabaseTruncation;
-
-    protected array $tablesToTruncate = ['kods', 'actions'];
-
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->user = User::first();
-
-        $this->seed(ActionTypeSeeder::class);
-        $this->seed(ShieldSeeder::class);
-        $this->seed(UserSeeder::class);
-
         Cache::flush();
         Session::flush();
         Auth::logout();
+
+        $this->truncateTables(['kods', 'actions', 'kod_logs', 'kod_log_sessions']);
     }
 
     /**
@@ -49,6 +37,22 @@ abstract class DuskTestCase extends BaseTestCase
         if (! static::runningInSail()) {
             static::startChromeDriver(['--port=9515']);
         }
+    }
+
+    /**
+     * Truncate the given tables.
+     */
+    protected function truncateTables(array $tables): void
+    {
+        // Temporarily disable foreign key checks
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+
+        foreach ($tables as $table) {
+            DB::table($table)->truncate();
+        }
+
+        // Re-enable foreign key checks
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
 
     /**

@@ -6,54 +6,57 @@ use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
 
-// it('renders the homepage successfully', function () {
-//    $this->browse(function (Browser $browser) {
-//        $browser->visit('/')
-//            ->assertPresent('@inputKod')
-//            ->assertScript('document.getElementById("inputKod").getAttribute("placeholder") === "enter kod"')
-//            ->assertFocused('@inputKod')
-//            ->assertPresent('img[alt="Kod"]')
-//            ->assertScript('document.querySelector("img[alt=\'Kod\']").complete && document.querySelector("img[alt=\'Kod\']").naturalHeight > 0')
-//            ->assertSee('About')
-//            ->assertSee('How Kod Works')
-//            ->assertSee('Privacy')
-//            ->assertSee('Terms')
-//            ->assertSee('Sign In');
-//    });
-// });
-//
-// it('types only allowed characters', function () {
-//    $this->browse(function (Browser $browser) {
-//        $browser->visit('/')
-//            ->click('@inputKod')
-//            ->type('@inputKod', 'hello')
-//            ->assertScript('document.getElementById("inputKod").textContent === "hello"')
-//            ->type('@inputKod', '@~`!1@2#3$ 4%5^ 6&7* 8(9) 0_-+=')
-//            ->assertScript('document.getElementById("inputKod").textContent === "@~1234567890_-"');
-//    });
-// });
-//
-// it('toggles dark mode correctly', function () {
-//    $this->browse(function (Browser $browser) {
-//        $browser->visit('/')
-//            ->assertPresent('@darkModeToggle')
-//            ->click('@darkModeToggle')
-//            ->assertScript('!document.documentElement.classList.contains("dark")')
-//            ->click('@darkModeToggle')
-//            ->assertScript('document.documentElement.classList.contains("dark")');
-//    });
-// });
+it('renders the homepage successfully', function () {
+    $this->browse(function (Browser $browser) {
+        $browser->visit('/')
+            ->assertPresent('@inputKod')
+            ->assertScript('document.getElementById("inputKod").getAttribute("placeholder") === "enter kod"')
+            ->assertFocused('@inputKod')
+            ->assertPresent('img[alt="Kod"]')
+            ->assertSourceHas('dusk="less-than"')
+            ->assertSourceHas('dusk="more-than"')
+            ->assertScript('document.querySelector("img[alt=\'Kod\']").complete && document.querySelector("img[alt=\'Kod\']").naturalHeight > 0')
+            ->assertSee('Directory')
+            ->assertSee('How Kod Works')
+            ->assertSee('About')
+            ->assertSee('Privacy')
+            ->assertSee('Terms')
+            ->assertSee('Sign In');
+    });
+});
+
+it('types only allowed characters', function () {
+    $this->browse(function (Browser $browser) {
+        $browser->visit('/')
+            ->click('@inputKod')
+            ->type('@inputKod', 'hello')
+            ->assertScript('document.getElementById("inputKod").textContent === "hello"')
+            ->type('@inputKod', '@~`!1@2#3$ 4%5^ 6&7* 8(9) 0_-+=')
+            ->assertScript('document.getElementById("inputKod").textContent === "@~1234567890_-"');
+    });
+});
+
+it('toggles dark mode correctly', function () {
+    $this->browse(function (Browser $browser) {
+        $browser->visit('/')
+            ->assertPresent('@darkModeToggle')
+            ->click('@darkModeToggle')
+            ->assertScript('!document.documentElement.classList.contains("dark")')
+            ->click('@darkModeToggle')
+            ->assertScript('document.documentElement.classList.contains("dark")');
+    });
+});
 
 it('redirected successfully', function () {
     //     Create the Kod record
     $kod = KodModel::factory()->create([
-        'user_id' => $this->user ? $this->user->id : User::first()->id,
+        'user_id' => User::first()->id,
         'kod' => 'google',
         'is_active' => true,
     ]);
 
     // Attach the action to the Kod
-    $kod->actions()->create([
+    $action = $kod->actions()->create([
         'name' => 'action',
         'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
         'is_active' => true,

@@ -6,17 +6,16 @@ use App\Livewire\Hub;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
+use Symfony\Component\Uid\Ulid;
 
-it('record invalid kod / hub - link', function () {
+it('record invalid kod/hub - link', function () {
     Livewire::test(Kod::class, ['inputKod' => 'invalidKod']);
 
     $all = KodLog::all();
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log)->toBeTruthy()
-        ->and($log->id)->toBeString()
-//        ->and($log->session_id)->toBe(Session::getId())
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
         ->and($log->kod)->toBe('invalidKod')
         ->and($log->kod_id)->toBeNull()
         ->and($log->is_active)->toBeNull()
@@ -27,16 +26,14 @@ it('record invalid kod / hub - link', function () {
         ->and($log->action_type_id)->toBeNull()
         ->and($log->value)->toBeNull();
 
-    Livewire::test(Hub::class, ['inputKod' => 'invalidKod2']);
+    Livewire::test(Hub::class, ['inputKod' => 'invalidKod']);
 
     $all2 = KodLog::all();
     $log2 = KodLog::latest('id')->first();
 
     expect($all2->count())->toBe(2)
-        ->and($log2)->toBeTruthy()
-        ->and($log2->id)->toBeString()
-//        ->and($log2->session_id)->toBe(Session::getId())
-        ->and($log2->kod)->toBe('@invalidKod2')
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log2->kod)->toBe('@invalidKod')
         ->and($log2->kod_id)->toBeNull()
         ->and($log2->is_active)->toBeNull()
         ->and($log2->is_secure)->toBeNull()
@@ -47,7 +44,7 @@ it('record invalid kod / hub - link', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record invalid kod / hub - search', function () {
+it('record invalid kod/hub - search', function () {
     Livewire::test(Kod::class)
         ->set('inputKod', 'invalidKod')
         ->call('search');
@@ -56,9 +53,7 @@ it('record invalid kod / hub - search', function () {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log)->toBeTruthy()
-        ->and($log->id)->toBeString()
-//        ->and($log->session_id)->toBe(Session::getId())
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
         ->and($log->kod)->toBe('invalidKod')
         ->and($log->kod_id)->toBeNull()
         ->and($log->is_active)->toBeNull()
@@ -77,9 +72,7 @@ it('record invalid kod / hub - search', function () {
     $log2 = KodLog::latest('id')->first();
 
     expect($all2->count())->toBe(2)
-        ->and($log2)->toBeTruthy()
-        ->and($log2->id)->toBeString()
-//        ->and($log2->session_id)->toBe(Session::getId())
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
         ->and($log2->kod)->toBe('@invalidKod')
         ->and($log2->kod_id)->toBeNull()
         ->and($log2->is_active)->toBeNull()
@@ -91,7 +84,7 @@ it('record invalid kod / hub - search', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record inactive kod / hub - link', function () {
+it('record inactive kod/hub - link', function () {
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactiveKod',
@@ -103,11 +96,9 @@ it('record inactive kod / hub - link', function () {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log)->toBeTruthy()
-        ->and($log->id)->toBeString()
-//        ->and($log->session_id)->toBe(Session::getId())
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
         ->and($log->kod)->toBe('inactiveKod')
-        ->and($log->kod_id)->toBe($log->kod_id)
+        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
         ->and($log->is_active)->toBeFalsy()
         ->and($log->is_secure)->toBeFalsy()
         ->and($log->method)->toBe('link')
@@ -116,27 +107,26 @@ it('record inactive kod / hub - link', function () {
         ->and($log->action_type_id)->toBeNull()
         ->and($log->value)->toBeNull();
 
-    Livewire::test(Hub::class, ['inputKod' => 'inactiveKod2']);
+    Livewire::test(Hub::class, ['inputKod' => 'inactiveKod']);
 
-    $all = KodLog::all();
-    $log = KodLog::latest('id')->first();
+    $all2 = KodLog::all();
+    $log2 = KodLog::latest('id')->first();
 
-    expect($all->count())->toBe(2)
-        ->and($log)->toBeTruthy()
-        ->and($log->id)->toBeString()
-//        ->and($log->session_id)->toBe(Session::getId())
-        ->and($log->kod)->toBe('@inactiveKod2')
-        ->and($log->kod_id)->toBe($log->kod_id)
-        ->and($log->is_active)->toBeFalsy()
-        ->and($log->is_secure)->toBeFalsy()
-        ->and($log->method)->toBe('link')
-        ->and($log->referer)->toBeNull()
-        ->and($log->is_hub)->toBeTruthy()
-        ->and($log->action_type_id)->toBeNull()
-        ->and($log->value)->toBeNull();
+    expect($all2->count())->toBe(2)
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+
+        ->and($log2->kod)->toBe('@inactiveKod')
+        ->and($log2->kod_id)->toBe($log->kod_id)
+        ->and($log2->is_active)->toBeFalsy()
+        ->and($log2->is_secure)->toBeFalsy()
+        ->and($log2->method)->toBe('link')
+        ->and($log2->referer)->toBeNull()
+        ->and($log2->is_hub)->toBeTruthy()
+        ->and($log2->action_type_id)->toBeNull()
+        ->and($log2->value)->toBeNull();
 });
 
-it('record inactive kod / hub - search', function () {
+it('record inactive kod/hub - search', function () {
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactiveKod',
@@ -150,11 +140,9 @@ it('record inactive kod / hub - search', function () {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log)->toBeTruthy()
-        ->and($log->id)->toBeString()
-//        ->and($log->session_id)->toBe(Session::getId())
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
         ->and($log->kod)->toBe('inactiveKod')
-        ->and($log->kod_id)->toBe($log->kod_id)
+        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
         ->and($log->is_active)->toBeFalsy()
         ->and($log->is_secure)->toBeFalsy()
         ->and($log->method)->toBe('search')
@@ -167,20 +155,179 @@ it('record inactive kod / hub - search', function () {
         ->set('inputKod', '@inactiveKod')
         ->call('search');
 
-    $all = KodLog::all();
-    $log = KodLog::latest('id')->first();
+    $all2 = KodLog::all();
+    $log2 = KodLog::latest('id')->first();
 
-    expect($all->count())->toBe(2)
-        ->and($log)->toBeTruthy()
-        ->and($log->id)->toBeString()
-//        ->and($log->session_id)->toBe(Session::getId())
-        ->and($log->kod)->toBe('@inactiveKod')
-        ->and($log->kod_id)->toBe($log->kod_id)
-        ->and($log->is_active)->toBeFalsy()
+    expect($all2->count())->toBe(2)
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+
+        ->and($log2->kod)->toBe('@inactiveKod')
+        ->and($log2->kod_id)->toBe($log->kod_id)
+        ->and($log2->is_active)->toBeFalsy()
+        ->and($log2->is_secure)->toBeFalsy()
+        ->and($log2->method)->toBe('search')
+        ->and($log2->referer)->toBeNull()
+        ->and($log2->is_hub)->toBeTruthy()
+        ->and($log2->action_type_id)->toBeNull()
+        ->and($log2->value)->toBeNull();
+});
+
+it('record active kod/hub - link', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'active',
+        'is_active' => true,
+    ])->actions()->create([
+        'name' => 'action',
+        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'is_active' => true,
+        'value' => 'www.example.com',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active']);
+
+    $all = KodLog::all();
+    $log = KodLog::first();
+
+    expect($all->count())->toBe(1)
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log->kod)->toBe('active')
+        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and($log->is_active)->toBeTruthy()
         ->and($log->is_secure)->toBeFalsy()
+        ->and($log->method)->toBe('link')
+        ->and($log->referer)->toBeNull()
+        ->and($log->is_hub)->toBeFalsy()
+        ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
+        ->and($log->value)->toBe('www.example.com');
+
+    Livewire::test(Hub::class, ['inputKod' => 'active']);
+
+    $all2 = KodLog::all();
+    $log2 = KodLog::latest('id')->first();
+
+    expect($all2->count())->toBe(2)
+        ->and($log2->kod_id)->toEqual($log->kod_id)
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log2->kod)->toBe('@active')
+        ->and($log2->kod_id)->toBe($log->kod_id)
+        ->and($log2->is_active)->toBeTruthy()
+        ->and($log2->is_secure)->toBeFalsy()
+        ->and($log2->method)->toBe('link')
+        ->and($log2->referer)->toBeNull()
+        ->and($log2->is_hub)->toBeTruthy()
+        ->and($log2->action_type_id)->toBeNull()
+        ->and($log2->value)->toBeNull();
+});
+
+it('record active kod/hub with passcode/password - link', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'active',
+        'is_secure' => 'passcode',
+        'is_active' => true,
+    ])->actions()->create([
+        'name' => 'action',
+        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'is_active' => true,
+        'value' => 'www.example.com',
+    ]);
+
+    Livewire::test(Kod::class, ['inputKod' => 'active']);
+
+    $all = KodLog::all();
+    $log = KodLog::first();
+
+    expect($all->count())->toBe(1)
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log->kod)->toBe('active')
+        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and($log->is_active)->toBeTruthy()
+        ->and($log->is_secure)->toBe('passcode')
+        ->and($log->method)->toBe('link')
+        ->and($log->referer)->toBeNull()
+        ->and($log->is_hub)->toBeFalsy()
+        ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
+        ->and($log->value)->toBe('www.example.com');
+
+    Livewire::test(Hub::class, ['inputKod' => 'active']);
+
+    $all2 = KodLog::all();
+    $log2 = KodLog::latest('id')->first();
+
+    expect($all2->count())->toBe(2)
+        ->and($log2->kod_id)->toEqual($log->kod_id)
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log2->kod)->toBe('@active')
+        ->and($log2->kod_id)->toBe($log->kod_id)
+        ->and($log2->is_active)->toBeTruthy()
+        ->and($log2->is_secure)->toBe('passcode')
+        ->and($log2->method)->toBe('link')
+        ->and($log2->referer)->toBeNull()
+        ->and($log2->is_hub)->toBeTruthy()
+        ->and($log2->action_type_id)->toBeNull()
+        ->and($log2->value)->toBeNull();
+});
+
+it('record active kod/hub with passcode/password - search', function () {
+    KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'active',
+        'is_secure' => 'passcode',
+        'is_active' => true,
+    ])->actions()->create([
+        'name' => 'action',
+        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'is_active' => true,
+        'value' => 'www.example.com',
+    ]);
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'active')
+        ->call('search');
+
+    $all = KodLog::all();
+    $log = KodLog::first();
+
+    expect($all->count())->toBe(1)
+        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log->kod)->toBe('active')
+        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and($log->is_active)->toBeTruthy()
+        ->and($log->is_secure)->toBe('passcode')
         ->and($log->method)->toBe('search')
         ->and($log->referer)->toBeNull()
-        ->and($log->is_hub)->toBeTruthy()
-        ->and($log->action_type_id)->toBeNull()
-        ->and($log->value)->toBeNull();
+        ->and($log->is_hub)->toBeFalsy()
+        ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
+        ->and($log->value)->toBe('www.example.com');
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', '@active')
+        ->call('search');
+
+    $all2 = KodLog::all();
+    $log2 = KodLog::latest('id')->first();
+
+    expect($all2->count())->toBe(2)
+        ->and($log2->kod_id)->toEqual($log->kod_id)
+        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and($log2->kod)->toBe('@active')
+        ->and($log2->kod_id)->toBe($log->kod_id)
+        ->and($log2->is_active)->toBeTruthy()
+        ->and($log2->is_secure)->toBe('passcode')
+        ->and($log2->method)->toBe('search')
+        ->and($log2->referer)->toBeNull()
+        ->and($log2->is_hub)->toBeTruthy()
+        ->and($log2->action_type_id)->toBeNull()
+        ->and($log2->value)->toBeNull();
+});
+
+it('record refreshed access - link', function () {
+    $this->get('/invalidKod');
+
+    expect(KodLog::all()->count())->toBe(1);
+
+    $this->get('/invalidKod');
+
+    expect(KodLog::all()->count())->toBe(2);
 });
