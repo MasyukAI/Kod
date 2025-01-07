@@ -56,7 +56,7 @@ it('log update hub accessed_at/authenticated_at - link', function () {
     });
 });
 
-it('log update kod accessed_at/authenticated_at - link', function () {
+it('log update kod searched_at/accessed_at/authenticated_at - link', function () {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'google',
@@ -161,7 +161,7 @@ it('log update hub accessed_at/authenticated_at - search', function () {
     });
 });
 
-it('log update kod accessed_at/authenticated_at - search', function () {
+it('log update kod searched_at/accessed_at/authenticated_at - search', function () {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'google',
