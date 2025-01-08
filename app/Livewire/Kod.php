@@ -350,7 +350,6 @@ final class Kod extends Component
         if (Hash::check($password, $this->kod->password)) {
             $this->auth = true;
             $this->dispatch('validPassword');
-
             $this->createOrUpdateLog(['authenticated_at' => now()], Cache::pull(Session::getId().$this->inputKod));
             $this->executeKodAction();
         } else {
@@ -514,12 +513,10 @@ final class Kod extends Component
      */
     protected function createOrUpdateLog(array $data, ?string $logId = null): string
     {
-        $logSession = $this->getLogSession();
-
         // Base info for the log
         $baseData = [
             'kod_id' => $this->kod?->id,
-            'session_id' => $logSession->id,
+            'session_id' => $this->getLogSessionIdWithChanges(),
             'kod' => $this->inputKod,
             'is_active' => $this->kod?->is_active,
             'is_secure' => $this->kod?->is_secure,
@@ -536,7 +533,11 @@ final class Kod extends Component
         // Merge base log data with the provided $data
         $data = array_merge($baseData, $data);
 
-        $log = KodLog::updateOrCreate(['id' => $logId], $data);
+        if ($logId) {
+            $log = KodLog::updateOrCreate(['id' => $logId], $data);
+        } else {
+            $log = KodLog::create($data);
+        }
 
         return $log->id;
     }
@@ -576,36 +577,92 @@ final class Kod extends Component
     }
 
     /**
-     * Fetches or creates a KodLogSession for the current user session.
+     * Returns a KodLogSession ID, creating a new row only if the user/device data has changed
+     * from the last request in this session.
      */
-    protected function getLogSession(): KodLogSession
+    protected function getLogSessionIdWithChanges(): string
     {
-        // Attempt to detect geolocation and user agent details
+        $sessionId = Session::getId();
+        $cacheKey = 'kod_log_session:'.$sessionId;
+
+        // 1. Build the "snapshot" data for this request
         $locationData = Location::get()?->toArray() ?? [];
         unset($locationData['driver']);
 
-        return KodLogSession::firstOrCreate(
-            ['session_id' => Session::getId()],
-            [
-                'user_id' => Auth::id(),
-                'ref_id' => $this->getRefId(),
-                'ip' => $browser->ip ?? request()->ip(),
-                'ref_url' => request()->headers->get('referer'),
-                'location' => json_encode($locationData),
-                'user_agent' => Browser::userAgent(),
-                'device_type' => Browser::deviceType(),
-                'device_family' => Browser::deviceFamily(),
-                'device_model' => Browser::deviceModel(),
-                'os_name' => Browser::platformName(),
-                'os_family' => Browser::platformFamily(),
-                'os_version' => Browser::platformVersion(),
-                'browser_name' => Browser::browserName(),
-                'browser_family' => Browser::browserFamily(),
-                'browser_version' => Browser::browserVersion(),
-                'browser_engine' => Browser::browserEngine(),
-                'is_bot' => Browser::isBot(),
-            ]
-        );
+        $snapshot = [
+            'session_id' => $sessionId,
+            'user_id' => Auth::id(),
+            'ref_id' => $this->getRefId(),
+            'ip' => request()->ip(),
+            'ref_url' => request()->headers->get('referer'),
+            'location' => json_encode($locationData),
+            'user_agent' => Browser::userAgent(),
+            'device_type' => Browser::deviceType(),
+            'device_family' => Browser::deviceFamily(),
+            'device_model' => Browser::deviceModel(),
+            'os_name' => Browser::platformName(),
+            'os_family' => Browser::platformFamily(),
+            'os_version' => Browser::platformVersion(),
+            'browser_name' => Browser::browserName(),
+            'browser_family' => Browser::browserFamily(),
+            'browser_version' => Browser::browserVersion(),
+            'browser_engine' => Browser::browserEngine(),
+            'is_bot' => Browser::isBot(),
+        ];
+
+        // 2. Check what we have in the cache
+        $cachedData = Cache::get($cacheKey);
+        // e.g. $cachedData = ['id' => '...', 'snapshot' => [...]];
+
+        if ($cachedData) {
+            // Compare the new snapshot with the old snapshot
+            if ($this->hasChanges($cachedData['snapshot'], $snapshot)) {
+                // Something changed => create a NEW KodLogSession row
+                $newSession = KodLogSession::create($snapshot);
+
+                // Update the cache with the new row’s ID and the new snapshot
+                Cache::put($cacheKey, [
+                    'id' => $newSession->id,
+                    'snapshot' => $snapshot,
+                ], now()->addHours(2));
+
+                return $newSession->id;
+            }
+
+            // No changes => reuse the same KodLogSession row
+            return $cachedData['id'];
+        }
+
+        // 3. Nothing in cache => first time in this session => create a row
+        $newSession = KodLogSession::create($snapshot);
+
+        // Store ID + snapshot in cache
+        Cache::put($cacheKey, [
+            'id' => $newSession->id,
+            'snapshot' => $snapshot,
+        ], now()->addHours(2));
+
+        return $newSession->id;
+    }
+
+    /**
+     * A helper to detect any difference between the old data array and the new data array.
+     */
+    protected function hasChanges(array $oldData, array $newData): bool
+    {
+        // Compare each key in $newData
+        foreach ($newData as $key => $value) {
+            // If the old data doesn't have this key or the value is different, we have changes
+            if (! array_key_exists($key, $oldData)) {
+                return true;
+            }
+            if ((string) $oldData[$key] !== (string) $value) {
+                return true;
+            }
+        }
+
+        // If every field is identical, no changes
+        return false;
     }
 
     /**

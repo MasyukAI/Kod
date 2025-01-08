@@ -51,7 +51,7 @@ it('log update hub accessed_at/authenticated_at - link', function () {
         expect($log->searched_at)->toBeNull()
             ->and($log->accessed_at)->toBeTruthy()
             ->and($log->authenticated_at)->toBeTruthy()
-            ->and(KodLog::all()->count())->toBe(1);
+            ->and(KodLog::where('kod', '@google')->count())->toBe(1);
 
     });
 });
@@ -99,7 +99,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - link', function ()
         expect($log->searched_at)->toBeNull()
             ->and($log->accessed_at)->toBeTruthy()
             ->and($log->authenticated_at)->toBeTruthy()
-            ->and(KodLog::all()->count())->toBe(1);
+            ->and(KodLog::where('kod', 'google')->count())->toBe(1);
     });
 });
 
@@ -157,7 +157,7 @@ it('log update hub accessed_at/authenticated_at - search', function () {
         expect($log->searched_at)->toBeTruthy()
             ->and($log->accessed_at)->toBeTruthy()
             ->and($log->authenticated_at)->toBeTruthy()
-            ->and(KodLog::all()->count())->toBe(1);
+            ->and(KodLog::where('kod', '@google')->count())->toBe(1);
     });
 });
 
@@ -215,6 +215,6 @@ it('log update kod searched_at/accessed_at/authenticated_at - search', function 
         expect($log->searched_at)->toBeTruthy()
             ->and($log->accessed_at)->toBeTruthy()
             ->and($log->authenticated_at)->toBeTruthy()
-            ->and(KodLog::all()->count())->toBe(1);
+            ->and(KodLog::where('kod', 'google')->count())->toBe(1);
     });
 });

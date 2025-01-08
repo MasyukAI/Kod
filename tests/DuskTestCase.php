@@ -25,7 +25,7 @@ abstract class DuskTestCase extends BaseTestCase
         Session::flush();
         Auth::logout();
 
-        $this->truncateTables(['kods', 'actions', 'kod_logs', 'kod_log_sessions']);
+        $this->truncateTables(['kod_logs', 'kod_log_sessions', 'actions', 'kods']);
     }
 
     /**

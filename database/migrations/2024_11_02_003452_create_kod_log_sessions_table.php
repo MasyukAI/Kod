@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('kod_log_sessions', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('session_id')->unique();
+            $table->string('session_id');
             $table->foreignUlid('user_id')->nullable()->constrained();
             $table->foreignUlid('ref_id')->nullable()->constrained('users');
             $table->string('ip', 45);
