@@ -45,7 +45,7 @@ final class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->whereNull('parent_id'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->whereNull('parent_id')->with('user'))
             ->columns([
                 Tables\Columns\TextColumn::make('kod')
                     ->searchable()
