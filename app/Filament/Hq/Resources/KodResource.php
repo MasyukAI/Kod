@@ -78,11 +78,10 @@ final class KodResource extends Resource
                 Tables\Columns\TextColumn::make('user.name')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('parent_id')
+                Tables\Columns\TextColumn::make('primary.kod')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('preset_id')
-                    ->numeric()
+                Tables\Columns\TextColumn::make('preset.name')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('kod')
                     ->searchable(),

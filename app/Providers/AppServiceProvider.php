@@ -65,9 +65,17 @@ final class AppServiceProvider extends ServiceProvider
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch) {
             $panelSwitch
+                ->simple()
+                ->excludes(function () {
+                    if (auth()->user()->hasAnyRole(['super', 'hq'])) {
+                        return [];
+                    }
+
+                    return ['hq', 'directory'];
+                })
                 ->labels([
+                    'app' => 'Personal',
                     'company' => 'Teams',
-                    'hq' => 'HQ',
                 ]);
         });
 
