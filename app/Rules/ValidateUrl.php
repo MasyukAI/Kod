@@ -22,7 +22,7 @@ final class ValidateUrl implements ValidationRule
 
         $hostAndPath = $parsedUrl['host'].(isset($parsedUrl['path']) ? $parsedUrl['path'] : '');
 
-        $self = config('filament.domain').'/'.$this->record->fullKod;
+        $self = config('filament.domain').'/'.$this->record?->fullKod;
 
         if ($hostAndPath === $self) {
             $fail('The URL is not permitted');

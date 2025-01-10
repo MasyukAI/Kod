@@ -119,12 +119,11 @@ final class ActionsRelationManager extends RelationManager
                                 ->searchable($this->getOwnerRecord()->preset_id ? false : true)
                                 ->lineClamp(1)
                                 ->wrap()
-                                ->openUrlInNewTab()
                                 ->url(function ($state, $record) {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
                                     return $classWithNamespace::url($state, $this->ownerRecord->preset);
-                                })
+                                }, true)
                                 ->formatStateUsing(function ($state, $record) {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $this->ownerRecord);

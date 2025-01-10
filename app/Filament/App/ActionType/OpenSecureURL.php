@@ -46,7 +46,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->required()
                 ->helperText('Please ensure correct capitalization')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->afterStateUpdated(function ($state, Get $get, Set $set, $livewire) {
+                ->afterStateUpdated(function ($state, Get $get, Set $set) {
                     $prefix = $get('prefix');
                     $suffix = $get('suffix');
                     $domain = $get('domain');
@@ -64,7 +64,7 @@ final class OpenSecureURL implements ActionTypeInterface
                     new ValidateUrlWithDomain($get('domain')),
                     new ValidateUrl('https://'),
                 ] : [])
-                ->live(debounce: 250)
+                ->live(debounce: 500)
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
                 ->label('URL')
                 ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
@@ -118,14 +118,24 @@ final class OpenSecureURL implements ActionTypeInterface
             TextInput::make('secure_url')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->autocapitalize(false)
-                ->afterStateUpdated(function (Set $set, $state) {
+                ->afterStateUpdated(function (Set $set, Get $get, $state) use ($ownerRecord) {
                     if (! empty($state)) {
-                        $set('secure_url', self::processUrl($state));
+                        if ($ownerRecord->preset_id) {
+                            $domain = $ownerRecord->preset->domain;
+                            $set('secure_url', $domain ? self::processUrl($state) : self::extractUsername($state, $ownerRecord->preset->prefix, $ownerRecord->preset->suffix));
+                        } else {
+                            $set('secure_url', self::processUrl($state));
+                        }
                     }
                 })
                 ->maxLength(2000)
                 ->label('URL')
-                ->rules(fn () => new ValidateUrl('https://', record: self::$ownerRecord))
+                ->rules(fn (Get $get) => [
+                    $ownerRecord->preset?->domain
+                        ? new ValidateUrlWithDomain($ownerRecord->preset->domain)
+                        : new ValidateUrl('https://', record: self::$ownerRecord),
+                    new ValidateUrl('https://', record: self::$ownerRecord),
+                ])
                 ->hintAction(Action::make('validateURL')
                     ->hidden(fn () => self::$urlValidity)
                     ->label('Validate URL')
@@ -183,7 +193,7 @@ final class OpenSecureURL implements ActionTypeInterface
                     isInline: true
                 )
                 ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
-                ->live(debounce: 250)
+                ->live(debounce: 500)
                 ->required()
                 ->prefix(function () {
                     if (self::$ownerRecord->preset_id) {

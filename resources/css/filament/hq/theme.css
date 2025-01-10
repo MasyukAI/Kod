@@ -54,3 +54,8 @@
 .qr-select .fi-icon-btn {
     @apply dark:text-gray-100;
 }
+
+.fi-icon-btn-icon,
+.fi-topbar-item-icon {
+    @apply fill-gray-300;
+}
