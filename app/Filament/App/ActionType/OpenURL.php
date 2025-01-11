@@ -8,7 +8,6 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use App\Rules\ValidateUrl;
 use App\Services\UrlParser;
-use Exception;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
@@ -86,20 +85,18 @@ final class OpenURL implements ActionTypeInterface
                             $url = 'http://'.$state;
                         }
 
-                        try {
+                        $response = Http::get($url);
+
+                        if (! $response->successful()) {
                             $response = Http::withHeaders([
                                 'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-                                'Referer' => 'https://www.google.com/',
                             ])->get($url);
+                        }
 
-                            if ($response->successful()) {
-                                self::$urlValidity = true;
-                                self::setValidAction();
-                            }
-                        } catch (Exception $e) {
-                            self::$urlValidity = false;
-                            $response = null;
+                        self::$urlValidity = $response->successful();
+
+                        if (self::$urlValidity) {
+                            self::setValidAction();
                         }
 
                         $livewire->resetErrorBag('mountedTableActionsData.0.non_secure_url');

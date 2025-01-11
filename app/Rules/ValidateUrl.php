@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Rules;
 
 use Closure;
-use Exception;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Http;
 
@@ -30,38 +29,34 @@ final class ValidateUrl implements ValidationRule
             return;
         }
 
-        if ($this->response) {
-            if (! $this->response->successful()) {
-                $fail('The URL could not be accessed');
-
-                return;
-            }
-        }
-
         if (! filter_var($this->protocol.$value, FILTER_VALIDATE_URL)) {
             $fail('The URL is not in a valid format.');
 
             return;
         }
 
-        if ($this->record?->preset_id) {
-            $url = $this->record->preset->prefix ? $this->protocol.$this->record->preset->prefix.$value : $this->protocol.$value.$this->record->preset->suffix;
-        } else {
-            $url = $this->protocol.$value;
+        if ($this->response && ! $this->response->successful()) {
+            $fail('The URL could not be accessed');
+
+            return;
         }
 
-        try {
+        $url = $this->record?->preset_id
+            ? ($this->record->preset->prefix
+                ? $this->protocol.$this->record->preset->prefix.$value
+                : $this->protocol.$value.$this->record->preset->suffix)
+            : $this->protocol.$value;
+
+        $response = Http::get($url);
+
+        if (! $response->successful()) {
             $response = Http::withHeaders([
                 'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-                'Referer' => 'https://www.google.com/',
             ])->get($url);
 
             if (! $response->successful()) {
                 $fail('The URL could not be accessed');
             }
-        } catch (Exception $e) {
-            $fail('The URL could not be accessed');
         }
     }
 }
