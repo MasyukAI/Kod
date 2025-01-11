@@ -191,11 +191,12 @@ final class ActionsRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\EditAction::make()
+                        ->extraAttributes(['dusk' => 'action-edit'])
                         ->icon('far-edit')
                         ->color('primary')
                         ->mountUsing(function (Form $form, $record) {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
-                            $data = $classWithNamespace::getDataFillForm($record, $this->getOwnerRecord());
+                            $data = $classWithNamespace::getDataFillForm($record);
                             self::$valid = true;
                             $form->fill($data);
                         })
@@ -227,7 +228,7 @@ final class ActionsRelationManager extends RelationManager
                     Tables\Actions\DeleteAction::make()
                         ->successNotification(fn ($record) => (new ActionDeletedNotification($record))())
                         ->hidden(fn ($record) => (bool) $record->is_active),
-                ]),
+                ])->extraAttributes(['dusk' => 'actions-action']),
             ])
             ->bulkActions([
             ])

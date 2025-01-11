@@ -116,6 +116,7 @@ final class OpenSecureURL implements ActionTypeInterface
 
         return [
             TextInput::make('secure_url')
+                ->extraInputAttributes(['name' => 'mountedTableActionsData.0.secure_url'])
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, Get $get, $state) use ($ownerRecord) {
@@ -152,7 +153,7 @@ final class OpenSecureURL implements ActionTypeInterface
 
                         $parsedUrl = parse_url('https://'.$state);
 
-                        $hostAndPath = $parsedUrl['host'].(isset($parsedUrl['path']) ? $parsedUrl['path'] : '');
+                        $hostAndPath = $parsedUrl['host'].($parsedUrl['path'] ?? '');
 
                         $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
 
@@ -169,7 +170,11 @@ final class OpenSecureURL implements ActionTypeInterface
                         }
 
                         try {
-                            $response = Http::get($url);
+                            $response = Http::withHeaders([
+                                'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+                                'Referer' => 'https://www.google.com/',
+                            ])->get($url);
 
                             if ($response->successful()) {
                                 self::$urlValidity = true;
