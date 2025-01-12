@@ -14,7 +14,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use ReflectionClass;
@@ -46,7 +45,7 @@ final class OpenURL implements ActionTypeInterface
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, $state) {
                     if (! empty($state)) {
-                        $set('non_secure_url', self::processUrl($state));
+                        self::$urlValidity = null;
                     }
                 })
                 ->maxLength(2000)
@@ -56,20 +55,11 @@ final class OpenURL implements ActionTypeInterface
                 ->hintAction(Action::make('validateURL')
                     ->hidden(fn () => self::$urlValidity)
                     ->label('Validate URL')
-                    ->color(function () {
-                        return self::$urlFormat ? 'success' : 'grey';
-                    })
                     ->icon('heroicon-m-clipboard')
                     ->action(function ($state, $livewire) {
-                        if ($state === null) {
-                            self::$urlValidity = false;
-
-                            return;
-                        }
-
                         $parsedUrl = parse_url('http://'.$state);
 
-                        $hostAndPath = $parsedUrl['host'].(isset($parsedUrl['path']) ? $parsedUrl['path'] : '');
+                        $hostAndPath = $parsedUrl['host'].($parsedUrl['path'] ?? '');
 
                         $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
 
@@ -79,35 +69,48 @@ final class OpenURL implements ActionTypeInterface
                             return;
                         }
 
-                        if (self::$ownerRecord->preset_id) {
-                            $url = self::$ownerRecord->preset->prefix ? 'http://'.self::$ownerRecord->preset->prefix.$state : 'http://'.$state.self::$ownerRecord->preset->suffix;
-                        } else {
-                            $url = 'http://'.$state;
+                        $url = 'https://'.$state;
+
+                        if (! filter_var($url, FILTER_VALIDATE_URL)) {
+                            self::$urlValidity = false;
+
+                            return;
                         }
 
-                        $response = Http::get($url);
+                        self::$urlValidity = true;
 
-                        if (! $response->successful()) {
-                            $response = Http::withHeaders([
-                                'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-                                'Referer' => config('app.url'),
-                            ])->get($url);
-                        }
-
-                        self::$urlValidity = $response->successful();
-
-                        if (self::$urlValidity) {
-                            self::setValidAction();
-                        }
+                        self::setValidAction();
+                        //
+                        //                        if (self::$ownerRecord->preset_id) {
+                        //                            $url = self::$ownerRecord->preset->prefix ? 'http://'.self::$ownerRecord->preset->prefix.$state : 'http://'.$state.self::$ownerRecord->preset->suffix;
+                        //                        } else {
+                        //                            $url = 'http://'.$state;
+                        //                        }
+                        //
+                        //                        $response = Http::get($url);
+                        //
+                        //                        if (! $response->successful()) {
+                        //                            $response = Http::withHeaders([
+                        //                                'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                        //                                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+                        //                                'Referer' => config('app.url'),
+                        //                            ])->get($url);
+                        //                        }
+                        //
+                        //                        self::$urlValidity = $response->successful();
+                        //
+                        //                        if (self::$urlValidity) {
+                        //                            self::setValidAction();
+                        //                        }
 
                         $livewire->resetErrorBag('mountedTableActionsData.0.non_secure_url');
 
                         $livewire->validateOnly('mountedTableActionsData.0.non_secure_url', [
-                            'mountedTableActionsData.0.non_secure_url' => new ValidateUrl('http://', $response, self::$ownerRecord),
+                            'mountedTableActionsData.0.non_secure_url' => new ValidateUrl('http://', record: self::$ownerRecord),
                         ]);
                     }))
                 ->columnSpanFull()
+                ->dehydrateStateUsing(fn ($state) => rtrim($state, '/'))
                 ->suffixIcon(fn () => self::$urlValidity === true
                     ? 'heroicon-o-link'
                     : (self::$urlValidity === false ? 'bx-unlink' : null),
@@ -214,26 +217,6 @@ final class OpenURL implements ActionTypeInterface
         } else {
             return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
         }
-    }
-
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/'); // Remove trailing slashes
-
-        // If no protocol is present, prepend "http://" for validation purposes
-        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
-
-        // Validate the URL
-        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
-            self::$urlFormat = false;
-
-            return $url;
-        }
-
-        self::$urlFormat = true;
-
-        // Return the URL without the protocol
-        return preg_replace('(^https?://)', '', $urlWithProtocol);
     }
 
     protected static function extractWebName($url)

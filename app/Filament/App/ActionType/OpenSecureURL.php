@@ -15,7 +15,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use ReflectionClass;
@@ -23,8 +22,6 @@ use ReflectionClass;
 final class OpenSecureURL implements ActionTypeInterface
 {
     use ActionTypeTrait;
-
-    protected static ?bool $urlFormat = null;
 
     protected static ?bool $urlValidity = null;
 
@@ -122,10 +119,12 @@ final class OpenSecureURL implements ActionTypeInterface
                     if (! empty($state)) {
                         if ($ownerRecord->preset_id) {
                             $domain = $ownerRecord->preset->domain;
-                            $set('secure_url', $domain ? self::processUrl($state) : self::extractUsername($state, $ownerRecord->preset->prefix, $ownerRecord->preset->suffix));
-                        } else {
-                            $set('secure_url', self::processUrl($state));
+                            if (! $domain) {
+                                $set('secure_url', self::extractUsername($state, $ownerRecord->preset->prefix, $ownerRecord->preset->suffix));
+                            }
+                            //                            $set('secure_url', $domain ? self::processUrl($state) : self::extractUsername($state, $ownerRecord->preset->prefix, $ownerRecord->preset->suffix));
                         }
+                        self::$urlValidity = null;
                     }
                 })
                 ->maxLength(2000)
@@ -137,19 +136,10 @@ final class OpenSecureURL implements ActionTypeInterface
                     new ValidateUrl('https://', record: self::$ownerRecord),
                 ])
                 ->hintAction(Action::make('validateURL')
-                    ->hidden(fn () => self::$urlValidity)
+                    ->visible(fn ($state) => ! empty($state) && is_null(self::$urlValidity))
                     ->label('Validate URL')
-                    ->color(function () {
-                        return self::$urlFormat ? 'success' : 'grey';
-                    })
                     ->icon('heroicon-m-clipboard')
                     ->action(function ($state, $livewire) {
-                        if ($state === null) {
-                            self::$urlValidity = false;
-
-                            return;
-                        }
-
                         $parsedUrl = parse_url('https://'.$state);
 
                         $hostAndPath = $parsedUrl['host'].($parsedUrl['path'] ?? '');
@@ -168,29 +158,24 @@ final class OpenSecureURL implements ActionTypeInterface
                             $url = 'https://'.$state;
                         }
 
-                        $response = Http::get($url);
+                        if (! filter_var($url, FILTER_VALIDATE_URL)) {
+                            self::$urlValidity = false;
 
-                        if (! $response->successful()) {
-                            $response = Http::withHeaders([
-                                'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-                                'Referer' => config('app.url'),
-                            ])->get($url);
+                            return;
                         }
 
-                        self::$urlValidity = $response->successful();
+                        self::$urlValidity = true;
 
-                        if (self::$urlValidity) {
-                            self::setValidAction();
-                        }
+                        self::setValidAction();
 
                         $livewire->resetErrorBag('mountedTableActionsData.0.secure_url');
 
                         $livewire->validateOnly('mountedTableActionsData.0.secure_url', [
-                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', $response, self::$ownerRecord),
+                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', record: self::$ownerRecord),
                         ]);
                     }))
                 ->columnSpanFull()
+                ->dehydrateStateUsing(fn ($state) => rtrim($state, '/'))
                 ->suffixIcon(fn () => self::$urlValidity === true
                     ? 'heroicon-o-link'
                     : (self::$urlValidity === false ? 'bx-unlink' : null),
@@ -304,28 +289,9 @@ final class OpenSecureURL implements ActionTypeInterface
         }
     }
 
-    protected static function processUrl($url): ?string
-    {
-        $url = rtrim($url, '/'); // Remove trailing slashes
-
-        // If no protocol is present, prepend "http://" for validation purposes
-        $urlWithProtocol = preg_match('(^https?://)', $url) ? $url : 'http://'.$url;
-
-        // Validate the URL
-        if (! filter_var($urlWithProtocol, FILTER_VALIDATE_URL)) {
-            self::$urlFormat = false;
-
-            return $url;
-        }
-
-        self::$urlFormat = true;
-
-        // Return the URL without the protocol
-        return preg_replace('(^https?://)', '', $urlWithProtocol);
-    }
-
     protected static function extractWebName($url)
     {
+        $url = rtrim($url, '/');
         // Parse the URL to get the components
         $parsedUrl = parse_url($url);
 
