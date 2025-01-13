@@ -3,7 +3,8 @@
     "exclude": [
         "config",
         "bootstrap",
-        "tests"
+        "tests",
+        "app/Models/User.php"
     ],
     "rules": {
         "array_push": true,

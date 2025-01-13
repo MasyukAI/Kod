@@ -22,19 +22,14 @@
                 <!-- Check if the user has an avatar (from OAuth) or use uiAvatar -->
                 <div x-data="{ open: false }" class="relative">
                     @php
-                        // Attempt to get the avatar from Socialite or use the uiAvatar function if none exists
-                        $avatar =
-                            auth()
-                                ->user()
-                                ->getAvatar() ?:
-                            auth()
-                                ->user()
-                                ->uiAvatar(auth()->user());
+                        $user = auth()->user();
 
-                        if (Str::startsWith($avatar, 'https://ui-avatars.com')) {
-                            $ui = true;
-                        } else {
-                            $ui = false;
+                        if ($user) {
+                            // Attempt to get the avatar from Socialite or use the uiAvatar function if none exists
+                            $avatar = $user->getAvatar() ?: $user->uiAvatar($user);
+
+                            // Determine if the avatar is from ui-avatars.com
+                            $ui = Str::startsWith($avatar, 'https://ui-avatars.com');
                         }
                     @endphp
 

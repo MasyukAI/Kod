@@ -24,7 +24,7 @@ final class Actions extends ViewRecord
 
     protected static ?string $navigationIcon = 'eos-keyboard-return';
 
-    public function getTitle(): string|Htmlable
+    public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />

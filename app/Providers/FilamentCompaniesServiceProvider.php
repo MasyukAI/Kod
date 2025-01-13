@@ -70,7 +70,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ])
             ->passwordReset()
             ->homeUrl(static fn (): string => url(KodResource::getUrl()))
-            ->plugin(
+            ->plugins([
                 FilamentApexChartsPlugin::make(),
                 FilamentCompanies::make()
                     ->userPanel('app')
@@ -92,7 +92,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                 //                        features: [Feature::RememberSession, Feature::ProviderAvatars],
                 //                    ),
                 FilamentShieldPlugin::make(),
-            )
+            ])
             ->registration(Register::class)
             ->tenant(Company::class)
             ->tenantProfile(CompanySettings::class)

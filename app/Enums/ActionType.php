@@ -64,7 +64,7 @@ enum ActionType: string implements HasLabel
     /**
      * Return a human-friendly label for display.
      */
-    public function getLabel(): ?string
+    public function getLabel(): string
     {
         return match ($this) {
             self::OPEN_URL => 'Open URL',

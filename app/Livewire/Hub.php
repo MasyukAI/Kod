@@ -343,11 +343,13 @@ final class Hub extends Component
      */
     protected function log(array $data = [], ?string $logId = null): string
     {
-        $kodLogSession = $this->logSession();
+        // 1. get the KodLogSession ID (cached in DB only if changed)
+        $kodLogSessionId = $this->getLogSessionIdWithChanges();
 
+        // 2. Merge with your base data (only do this if $this->hubs isn't empty)
         $baseData = [
             'kod_id' => $this->hubs[0]['kodId'] ?? null,
-            'session_id' => $kodLogSession->id,
+            'session_id' => $kodLogSessionId,
             'kod' => '@'.$this->inputKod,
             'is_hub' => true,
             'is_active' => $this->hubs[0]['is_active'] ?? null,
@@ -355,41 +357,116 @@ final class Hub extends Component
             'referer' => request()->headers->get('referer'),
         ];
 
-        $log = KodLog::updateOrCreate(['id' => $logId], array_merge($baseData, $data));
+        // Combine with whatever additional fields you pass in $data
+        $insertData = array_merge($baseData, $data);
 
-        return $log->id;
+        // If $logId is null => create a new row (no SELECT needed)
+        if (! $logId) {
+            $log = KodLog::create($insertData);
+
+            return $log->id;
+        }
+
+        // Attempt to update directly
+        $updated = KodLog::where('id', $logId)->update($insertData);
+
+        // If no rows were updated, handle the fallback
+        if (! $updated) {
+            $log = KodLog::create($insertData);
+
+            return $log->id;
+        }
+
+        return $logId;
     }
 
     /**
-     * Create or retrieve the KodLogSession for the current user/session, attaching location & device info.
+     * Returns a KodLogSession ID, creating a new row only if the user/device data has changed
+     * from the last request in this session.
      */
-    protected function logSession(): KodLogSession
+    protected function getLogSessionIdWithChanges(): string
     {
-        $locationData = Location::get()?->toArray() ?? [];
-        unset($locationData['driver']); // remove irrelevant key
+        $sessionId = Session::getId();
+        $cacheKey = 'kod_log_session:'.$sessionId;
 
-        return KodLogSession::firstOrCreate(
-            ['session_id' => Session::getId()],
-            [
-                'user_id' => Auth::id(),
-                'ref_id' => $this->getRefId(),
-                'ip' => Location::get()->ip ?? request()->ip(),
-                'ref_url' => request()->headers->get('referer'),
-                'location' => json_encode($locationData),
-                'user_agent' => Browser::userAgent(),
-                'device_type' => Browser::deviceType(),
-                'device_family' => Browser::deviceFamily(),
-                'device_model' => Browser::deviceModel(),
-                'os_name' => Browser::platformName(),
-                'os_family' => Browser::platformFamily(),
-                'os_version' => Browser::platformVersion(),
-                'browser_name' => Browser::browserName(),
-                'browser_family' => Browser::browserFamily(),
-                'browser_version' => Browser::browserVersion(),
-                'browser_engine' => Browser::browserEngine(),
-                'is_bot' => Browser::isBot(),
-            ]
-        );
+        // 1. Build the "snapshot" data for this request
+        $locationData = Location::get()->toArray() ?? [];
+        unset($locationData['driver']);
+
+        $snapshot = [
+            'session_id' => $sessionId,
+            'user_id' => Auth::id(),
+            'ref_id' => $this->getRefId(),
+            'ip' => request()->ip(),
+            'ref_url' => request()->headers->get('referer'),
+            'location' => json_encode($locationData),
+            'user_agent' => Browser::userAgent(),
+            'device_type' => Browser::deviceType(),
+            'device_family' => Browser::deviceFamily(),
+            'device_model' => Browser::deviceModel(),
+            'os_name' => Browser::platformName(),
+            'os_family' => Browser::platformFamily(),
+            'os_version' => Browser::platformVersion(),
+            'browser_name' => Browser::browserName(),
+            'browser_family' => Browser::browserFamily(),
+            'browser_version' => Browser::browserVersion(),
+            'browser_engine' => Browser::browserEngine(),
+            'is_bot' => Browser::isBot(),
+        ];
+
+        // 2. Check what we have in the cache
+        $cachedData = Cache::get($cacheKey);
+        // e.g. $cachedData = ['id' => '...', 'snapshot' => [...]];
+
+        if ($cachedData) {
+            // Compare the new snapshot with the old snapshot
+            if ($this->hasChanges($cachedData['snapshot'], $snapshot)) {
+                // Something changed => create a NEW KodLogSession row
+                $newSession = KodLogSession::create($snapshot);
+
+                // Update the cache with the new row’s ID and the new snapshot
+                Cache::put($cacheKey, [
+                    'id' => $newSession->id,
+                    'snapshot' => $snapshot,
+                ], now()->addHours(2));
+
+                return $newSession->id;
+            }
+
+            // No changes => reuse the same KodLogSession row
+            return $cachedData['id'];
+        }
+
+        // 3. Nothing in cache => first time in this session => create a row
+        $newSession = KodLogSession::create($snapshot);
+
+        // Store ID + snapshot in cache
+        Cache::put($cacheKey, [
+            'id' => $newSession->id,
+            'snapshot' => $snapshot,
+        ], now()->addHours(2));
+
+        return $newSession->id;
+    }
+
+    /**
+     * A helper to detect any difference between the old data array and the new data array.
+     */
+    protected function hasChanges(array $oldData, array $newData): bool
+    {
+        // Compare each key in $newData
+        foreach ($newData as $key => $value) {
+            // If the old data doesn't have this key or the value is different, we have changes
+            if (! array_key_exists($key, $oldData)) {
+                return true;
+            }
+            if ((string) $oldData[$key] !== (string) $value) {
+                return true;
+            }
+        }
+
+        // If every field is identical, no changes
+        return false;
     }
 
     /**

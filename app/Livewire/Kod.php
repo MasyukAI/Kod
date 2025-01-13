@@ -534,12 +534,23 @@ final class Kod extends Component
         $data = array_merge($baseData, $data);
 
         if ($logId) {
-            $log = KodLog::updateOrCreate(['id' => $logId], $data);
-        } else {
-            $log = KodLog::create($data);
-        }
+            $updated = KodLog::where('id', $logId)->update($data);
 
-        return $log->id;
+            if (! $updated) {
+                // If no rows were updated, create a new log
+                $log = KodLog::create($data);
+
+                return $log->id;
+            }
+
+            // Return the existing log ID if the update was successful
+            return $logId;
+        } else {
+            // If no log ID is provided, create a new log
+            $log = KodLog::create($data);
+
+            return $log->id;
+        }
     }
 
     /**

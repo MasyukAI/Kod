@@ -182,6 +182,11 @@ final class Kod extends Model implements Auditable, HasMedia
         );
     }
 
+    /**
+     * Get the owner attribute.
+     *
+     * @return Attribute<User|Company, never>
+     */
     protected function owner(): Attribute
     {
         return Attribute::make(

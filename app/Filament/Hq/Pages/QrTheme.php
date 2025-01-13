@@ -23,6 +23,7 @@ use Filament\Forms\Components\Split;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
@@ -35,7 +36,8 @@ use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use SimpleSoftwareIO\QrCode\Generator;
 
-final class QrTheme extends Page
+/** @property Form $form */
+final class QrTheme extends Page implements HasForms
 {
     use InteractsWithForms;
 
@@ -53,6 +55,7 @@ final class QrTheme extends Page
 
     protected static ?string $title = 'QR Theme';
 
+    /** @property Form $form */
     public function mount(): void
     {
         $this->kod = Kod::withoutGlobalScope('owner')->first();

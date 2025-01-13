@@ -250,7 +250,7 @@ final class ActionsRelationManager extends RelationManager
                 SelectFilter::make('action_type')
                     ->visible(fn (): bool => ! $this->getOwnerRecord()->preset_id)
                     ->label('Action Type')
-                    ->options(ActionType::all()->pluck('action', 'action'))
+                    ->options(ActionType::pluck('action', 'action'))
                     ->query(function (Builder $query, array $data) {
                         if (! empty($data['value'])) {
                             $query->where('action', $data['value']);

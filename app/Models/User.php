@@ -34,7 +34,7 @@ use Wallo\FilamentCompanies\HasConnectedAccounts;
 use Wallo\FilamentCompanies\HasProfilePhoto;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
-final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
+class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
 {
     use HasApiTokens;
     use HasCompanies;
@@ -62,9 +62,9 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
             'remember_token',
         ];
 
-    protected $appends = [
-        'profile_photo_url',
-    ];
+    //    protected $appends = [
+    //        'profile_photo_url',
+    //    ];
 
     public function kods(): HasMany
     {
@@ -207,8 +207,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
-     *
-     * @phpstan-ignore-next-line No need to call parent::casts()
      */
     protected function casts(): array
     {

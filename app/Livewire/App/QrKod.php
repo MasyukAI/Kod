@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-//declare(strict_types=1);
-
 namespace App\Livewire\App;
 
 use App\Models\Kod;
@@ -41,6 +39,7 @@ use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
 
+/** @property Form $form */
 #[Lazy]
 class QrKod extends Component implements HasForms
 {

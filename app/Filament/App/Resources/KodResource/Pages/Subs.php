@@ -12,6 +12,7 @@ use App\Filament\App\ActionType\MakeCall;
 use App\Filament\App\ActionType\OpenSecureURL;
 use App\Filament\App\ActionType\SendSMS;
 use App\Filament\App\Resources\KodResource;
+use App\Models\ActionType;
 use App\Models\Kod;
 use App\Models\Preset;
 use App\Notifications\Subs\PresetAddedNotification;
@@ -244,7 +245,7 @@ final class Subs extends ManageRelatedRecords
             ->filters([
                 SelectFilter::make('action_type')
                     ->label('Action Type')
-                    ->options(\App\Models\ActionType::all()->pluck('action', 'action'))
+                    ->options(ActionType::pluck('action', 'action'))
                     ->query(function (Builder $query, array $data) {
                         if (! empty($data['value'])) {
                             $query->where('action', $data['value']);

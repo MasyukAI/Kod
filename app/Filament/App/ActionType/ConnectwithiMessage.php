@@ -12,6 +12,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
 use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
@@ -114,10 +115,16 @@ final class ConnectwithiMessage implements ActionTypeInterface
 
     public static function setMutateDataForm($data): array
     {
+        $address = null; // Initialize the variable explicitly
+
         if (array_key_exists('imessage_email', $data)) {
             $address = $data['imessage_email'];
         } elseif (array_key_exists('imessage_phone', $data)) {
             $address = $data['imessage_phone'];
+        }
+
+        if ($address === null) {
+            throw new InvalidArgumentException('Either imessage_email or imessage_phone must be provided.');
         }
 
         $dataToStore = [
@@ -127,10 +134,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
 
         $data['value'] = json_encode($dataToStore);
 
-        unset($data['imessage_email']);
-        unset($data['imessage_phone']);
-        unset($data['imessage_message']);
-        unset($data['imessage_type']);
+        unset($data['imessage_email'], $data['imessage_phone'], $data['imessage_message'], $data['imessage_type']);
 
         return $data;
     }
