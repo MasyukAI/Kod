@@ -9,7 +9,6 @@ use App\Filament\App\Traits\ActionTypeTrait;
 use App\Rules\ValidateUrl;
 use App\Rules\ValidateUrlWithDomain;
 use App\Services\UrlParser;
-use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
@@ -23,13 +22,8 @@ final class OpenSecureURL implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
-    protected static ?bool $urlValidity = null;
-
-    protected static $ownerRecord;
-
     public static function getDataFillForm($record): array
     {
-        self::$urlValidity = true;
         $record['secure_url'] = $record['value'];
 
         return $record->toArray();
@@ -43,14 +37,11 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->helperText('Please ensure correct capitalization')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->afterStateUpdated(function ($state, Get $get, Set $set) {
-                    $prefix = $get('prefix');
-                    $suffix = $get('suffix');
-                    $domain = $get('domain');
-
                     if (! empty($state)) {
-                        if ($domain) {
-                            $set('secure_url', self::processUrl($state));
-                        } else {
+                        $prefix = $get('prefix');
+                        $suffix = $get('suffix');
+                        $domain = $get('domain');
+                        if (! $domain) {
                             $set('secure_url', self::extractUsername($state, $prefix, $suffix));
                         }
                     }
@@ -108,8 +99,6 @@ final class OpenSecureURL implements ActionTypeInterface
 
     public static function getFields($ownerRecord): array
     {
-        self::$ownerRecord = $ownerRecord;
-
         return [
             TextInput::make('secure_url')
                 ->extraInputAttributes(['name' => 'mountedTableActionsData.0.secure_url'])
@@ -122,9 +111,7 @@ final class OpenSecureURL implements ActionTypeInterface
                             if (! $domain) {
                                 $set('secure_url', self::extractUsername($state, $ownerRecord->preset->prefix, $ownerRecord->preset->suffix));
                             }
-                            //                            $set('secure_url', $domain ? self::processUrl($state) : self::extractUsername($state, $ownerRecord->preset->prefix, $ownerRecord->preset->suffix));
                         }
-                        self::$urlValidity = null;
                     }
                 })
                 ->maxLength(2000)
@@ -132,68 +119,22 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->rules(fn (Get $get) => [
                     $ownerRecord->preset?->domain
                         ? new ValidateUrlWithDomain($ownerRecord->preset->domain)
-                        : new ValidateUrl('https://', record: self::$ownerRecord),
-                    new ValidateUrl('https://', record: self::$ownerRecord),
+                        : new ValidateUrl('https://', record: $ownerRecord),
+                    new ValidateUrl('https://', record: $ownerRecord),
                 ])
-                ->hintAction(Action::make('validateURL')
-                    ->visible(fn ($state) => ! empty($state) && is_null(self::$urlValidity))
-                    ->label('Validate URL')
-                    ->icon('heroicon-m-clipboard')
-                    ->action(function ($state, $livewire) {
-                        $parsedUrl = parse_url('https://'.$state);
-
-                        $hostAndPath = $parsedUrl['host'].($parsedUrl['path'] ?? '');
-
-                        $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
-
-                        if ($hostAndPath === $self) {
-                            self::$urlValidity = false;
-
-                            return;
-                        }
-
-                        if (self::$ownerRecord->preset_id) {
-                            $url = self::$ownerRecord->preset->prefix ? 'https://'.self::$ownerRecord->preset->prefix.$state : 'https://'.$state.self::$ownerRecord->preset->suffix;
-                        } else {
-                            $url = 'https://'.$state;
-                        }
-
-                        if (! filter_var($url, FILTER_VALIDATE_URL)) {
-                            self::$urlValidity = false;
-
-                            return;
-                        }
-
-                        self::$urlValidity = true;
-
-                        self::setValidAction();
-
-                        $livewire->resetErrorBag('mountedTableActionsData.0.secure_url');
-
-                        $livewire->validateOnly('mountedTableActionsData.0.secure_url', [
-                            'mountedTableActionsData.0.secure_url' => new ValidateUrl('https://', record: self::$ownerRecord),
-                        ]);
-                    }))
                 ->columnSpanFull()
-                ->dehydrateStateUsing(fn ($state) => rtrim($state, '/'))
-                ->suffixIcon(fn () => self::$urlValidity === true
-                    ? 'heroicon-o-link'
-                    : (self::$urlValidity === false ? 'bx-unlink' : null),
-                    isInline: true
-                )
-                ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
                 ->live(debounce: 500)
                 ->required()
-                ->prefix(function () {
-                    if (self::$ownerRecord->preset_id) {
-                        return self::$ownerRecord->preset->prefix ? 'https://'.self::$ownerRecord->preset->prefix : 'https://';
+                ->prefix(function () use ($ownerRecord) {
+                    if ($ownerRecord->preset_id) {
+                        return $ownerRecord->preset->prefix ? 'https://'.$ownerRecord->preset->prefix : 'https://';
                     }
 
                     return 'https://';
                 }, true)
-                ->suffix(function () {
-                    if (self::$ownerRecord->preset_id) {
-                        return self::$ownerRecord->preset->suffix ? self::$ownerRecord->preset->suffix : '';
+                ->suffix(function () use ($ownerRecord) {
+                    if ($ownerRecord->preset_id) {
+                        return $ownerRecord->preset->suffix ? $ownerRecord->preset->suffix : '';
                     }
 
                     return '';
@@ -204,11 +145,11 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->extraAttributes(['class' => 'break-all'])
                 ->columnSpanFull()
                 ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
-                ->content(function (Get $get): HtmlString {
-                    if (self::$ownerRecord->preset_id) {
-                        $link = self::$ownerRecord->preset->prefix
-                            ? 'https://'.self::$ownerRecord->preset->prefix.$get('secure_url')
-                            : 'https://'.$get('secure_url').self::$ownerRecord->preset->suffix;
+                ->content(function (Get $get) use ($ownerRecord): HtmlString {
+                    if ($ownerRecord->preset_id) {
+                        $link = $ownerRecord->preset->prefix
+                            ? 'https://'.$ownerRecord->preset->prefix.$get('secure_url')
+                            : 'https://'.$get('secure_url').$ownerRecord->preset->suffix;
                     } else {
                         $link = 'https://'.$get('secure_url');
                     }
@@ -287,32 +228,5 @@ final class OpenSecureURL implements ActionTypeInterface
         } else {
             return 'https://'.$kod->value;
         }
-    }
-
-    protected static function extractWebName($url)
-    {
-        $url = rtrim($url, '/');
-        // Parse the URL to get the components
-        $parsedUrl = parse_url($url);
-
-        // Check if a scheme (protocol) is present
-        if (isset($parsedUrl['scheme'])) {
-            $scheme = $parsedUrl['scheme'];
-
-            // Handle http and https protocols
-            if ($scheme === 'http' || $scheme === 'https') {
-                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
-
-                // Remove "www." if present and extract the domain
-                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
-
-                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
-            } else {
-                // For other protocols, return the part before the ":" symbol
-                return $scheme;
-            }
-        }
-
-        return null; // Return null if no scheme is present
     }
 }

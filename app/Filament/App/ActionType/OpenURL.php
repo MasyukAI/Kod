@@ -8,11 +8,9 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use App\Rules\ValidateUrl;
 use App\Services\UrlParser;
-use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -22,15 +20,8 @@ final class OpenURL implements ActionTypeInterface
 {
     use ActionTypeTrait;
 
-    protected static ?bool $urlFormat = null;
-
-    protected static ?bool $urlValidity = null;
-
-    protected static $ownerRecord;
-
     public static function getDataFillForm($record): array
     {
-        self::$urlValidity = true;
         $record['non_secure_url'] = $record['value'];
 
         return $record->toArray();
@@ -38,93 +29,22 @@ final class OpenURL implements ActionTypeInterface
 
     public static function getFields($ownerRecord): array
     {
-        self::$ownerRecord = $ownerRecord;
-
         return [
             TextInput::make('non_secure_url')
                 ->autocapitalize(false)
-                ->afterStateUpdated(function (Set $set, $state) {
-                    if (! empty($state)) {
-                        self::$urlValidity = null;
-                    }
-                })
                 ->maxLength(2000)
                 ->label('URL')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->rules(fn () => new ValidateUrl('http://', record: self::$ownerRecord))
-                ->hintAction(Action::make('validateURL')
-                    ->hidden(fn () => self::$urlValidity)
-                    ->label('Validate URL')
-                    ->icon('heroicon-m-clipboard')
-                    ->action(function ($state, $livewire) {
-                        $parsedUrl = parse_url('http://'.$state);
-
-                        $hostAndPath = $parsedUrl['host'].($parsedUrl['path'] ?? '');
-
-                        $self = config('filament.domain').'/'.self::$ownerRecord->fullKod;
-
-                        if ($hostAndPath === $self) {
-                            self::$urlValidity = false;
-
-                            return;
-                        }
-
-                        $url = 'https://'.$state;
-
-                        if (! filter_var($url, FILTER_VALIDATE_URL)) {
-                            self::$urlValidity = false;
-
-                            return;
-                        }
-
-                        self::$urlValidity = true;
-
-                        self::setValidAction();
-                        //
-                        //                        if (self::$ownerRecord->preset_id) {
-                        //                            $url = self::$ownerRecord->preset->prefix ? 'http://'.self::$ownerRecord->preset->prefix.$state : 'http://'.$state.self::$ownerRecord->preset->suffix;
-                        //                        } else {
-                        //                            $url = 'http://'.$state;
-                        //                        }
-                        //
-                        //                        $response = Http::get($url);
-                        //
-                        //                        if (! $response->successful()) {
-                        //                            $response = Http::withHeaders([
-                        //                                'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                        //                                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-                        //                                'Referer' => config('app.url'),
-                        //                            ])->get($url);
-                        //                        }
-                        //
-                        //                        self::$urlValidity = $response->successful();
-                        //
-                        //                        if (self::$urlValidity) {
-                        //                            self::setValidAction();
-                        //                        }
-
-                        $livewire->resetErrorBag('mountedTableActionsData.0.non_secure_url');
-
-                        $livewire->validateOnly('mountedTableActionsData.0.non_secure_url', [
-                            'mountedTableActionsData.0.non_secure_url' => new ValidateUrl('http://', record: self::$ownerRecord),
-                        ]);
-                    }))
+                ->rules(fn () => new ValidateUrl('http://', record: $ownerRecord))
                 ->columnSpanFull()
-                ->dehydrateStateUsing(fn ($state) => rtrim($state, '/'))
-                ->suffixIcon(fn () => self::$urlValidity === true
-                    ? 'heroicon-o-link'
-                    : (self::$urlValidity === false ? 'bx-unlink' : null),
-                    isInline: true
-                )
-                ->suffixIconColor(fn () => self::$urlValidity ? 'success' : 'danger')
                 ->live(debounce: 250)
                 ->required()
                 ->prefix(function () {
                     return 'http://';
                 }, true)
-                ->suffix(function () {
-                    if (self::$ownerRecord->preset_id) {
-                        return self::$ownerRecord->preset->suffix ? self::$ownerRecord->preset->suffix : '';
+                ->suffix(function () use ($ownerRecord) {
+                    if ($ownerRecord->preset_id) {
+                        return $ownerRecord->preset->suffix ? $ownerRecord->preset->suffix : '';
                     }
 
                     return '';
@@ -217,31 +137,5 @@ final class OpenURL implements ActionTypeInterface
         } else {
             return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
         }
-    }
-
-    protected static function extractWebName($url)
-    {
-        // Parse the URL to get the components
-        $parsedUrl = parse_url($url);
-
-        // Check if a scheme (protocol) is present
-        if (isset($parsedUrl['scheme'])) {
-            $scheme = $parsedUrl['scheme'];
-
-            // Handle http and https protocols
-            if ($scheme === 'http' || $scheme === 'https') {
-                $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
-
-                // Remove "www." if present and extract the domain
-                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
-
-                return $hostParts[0]; // Return the main domain name (e.g., maxxima)
-            } else {
-                // For other protocols, return the part before the ":" symbol
-                return $scheme;
-            }
-        }
-
-        return null; // Return null if no scheme is present
     }
 }
