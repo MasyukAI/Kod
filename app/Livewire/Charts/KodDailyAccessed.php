@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace App\Livewire\Charts;
 
 use App\Filament\App\Resources\KodResource\Widgets\BaseMatrixTheme;
+use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 final class KodDailyAccessed extends BaseMatrixTheme
 {
-    public Model $record;
+    public Kod $record;
 
     public ?string $filter;
 

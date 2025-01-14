@@ -27,26 +27,26 @@ final class Edit extends EditRecord
     public function getTitle(): string|Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
-            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Edit</span></span>'));
     }
 
     protected function afterSave(): void
     {
-        $kod = $this->getRecord()->sub ? $this->getRecord()->primary->kod : $this->getRecord()->kod;
-        $sub = $this->getRecord()->sub ? $this->getRecord()->kod : null;
-        $key = 'q_'.$this->getRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
+        $kod = $this->record->sub ? $this->record->primary->kod : $this->record->kod;
+        $sub = $this->record->sub ? $this->record->kod : null;
+        $key = 'q_'.$this->record->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         if (auth()->check()) {
             $userkey = $key.'$'.auth()->id();
             Cache::forget($userkey);
         }
         Cache::forget($key);
-        $hub = 'h_'.$this->getRecord()->country.'$'.$this->getRecord()->kod;
+        $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
         Cache::forget($hub);
     }
 
     protected function getSavedNotification(): ?Notification
     {
-        return (new KodUpdatedNotification($this->getRecord(), $this->getRecord()->sub))();
+        return (new KodUpdatedNotification($this->record, $this->record->sub))();
     }
 }

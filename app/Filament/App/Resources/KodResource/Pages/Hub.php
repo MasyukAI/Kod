@@ -89,17 +89,17 @@ final class Hub extends ManageRelatedRecords
     public function getTitle(): string|Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
-            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Hub</span></span>'));
     }
 
     public function table(Table $table): Table
     {
-        $error = new HtmlString('<br /><a href="/kods/'.$this->getRecord()->id.'/actions"><span class="text-red-500">Activate an action to enable this Hub</span></a>');
+        $error = new HtmlString('<br /><a href="/kods/'.$this->record->id.'/actions"><span class="text-red-500">Activate an action to enable this Hub</span></a>');
 
         return $table
-            ->description(new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">This is the Hub\'s link for <x-gmdi-chevron-left-r class="w-4 h-4" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-4 h-4" /></span>
-                {!! !$record->is_active ? $error : "" !!}', ['record' => $this->getRecord(), 'error' => $error])))
+            ->description(new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">This is the Hub\'s link for <x-gmdi-chevron-left-r class="w-4 h-4" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-4 h-4" /></span>
+                {!! !$record->is_active ? $error : "" !!}', ['record' => $this->record, 'error' => $error])))
             ->recordClasses('hub')
             ->reorderRecordsTriggerAction(
                 fn (Action $action, bool $isReordering) => $action
@@ -153,7 +153,7 @@ final class Hub extends ManageRelatedRecords
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->label('Save');
                     })
-                    ->after(fn () => Cache::put('hl-'.$this->getRecord()->id, now()->timestamp, now()->addDays(7)))
+                    ->after(fn () => Cache::put('hl-'.$this->record->id, now()->timestamp, now()->addDays(7)))
                     ->label('Upload Logo'),
                 AttachAction::make()
                     ->color('primary')
@@ -204,7 +204,7 @@ final class Hub extends ManageRelatedRecords
 
     public function forgetCache(): void
     {
-        $key = 'h_'.$this->getRecord()->country.'$'.$this->getRecord()->kod;
+        $key = 'h_'.$this->record->country.'$'.$this->record->kod;
         Cache::forget($key);
     }
 
@@ -212,12 +212,12 @@ final class Hub extends ManageRelatedRecords
     {
         return [
             SpatieMediaLibraryFileUpload::make('logo')
-                ->model($this->getRecord())
+                ->model($this->record)
                 ->collection('hub-logos')
                 ->disk('spaces')
                 ->visibility('public')
                 ->customProperties(function () {
-                    return ['country' => $this->getRecord()->country];
+                    return ['country' => $this->record->country];
                 })
                 ->image()
                 ->imageEditor()
@@ -235,9 +235,9 @@ final class Hub extends ManageRelatedRecords
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))
-                ->after(fn () => (new LogoUploadedNotification($this->getRecord()))())
+                ->after(fn () => (new LogoUploadedNotification($this->record))())
                 ->getUploadedFileNameForStorageUsing(
-                    fn (TemporaryUploadedFile $file): string => (string) $this->getRecord()->kod
+                    fn (TemporaryUploadedFile $file): string => (string) $this->record->kod
                 ),
         ];
     }

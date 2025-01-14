@@ -108,7 +108,7 @@ final class Subs extends ManageRelatedRecords
     public function getTitle(): string|Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
-            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->getRecord()->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
+            <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Subs</span></span>'));
     }
 
@@ -230,7 +230,7 @@ final class Subs extends ManageRelatedRecords
                                     ->label('Active Status')
                                     ->afterStateUpdated(function ($record, $state): void {
                                         if (! $state) {
-                                            $this->getRecord()->hub()->detach($record->id);
+                                            $this->record->hub()->detach($record->id);
                                         }
                                         $this->forgetCache($record->kod);
                                     })
@@ -391,11 +391,11 @@ final class Subs extends ManageRelatedRecords
                         $kodData = array_merge($data, [
                             'kod' => $preset->sub,
                             'name' => $preset->name,
-                            'parent_id' => $this->getRecord()->id,
-                            'sub' => "{$this->getRecord()->kod}/{$preset->sub}",
+                            'parent_id' => $this->record->id,
+                            'sub' => "{$this->record->kod}/{$preset->sub}",
                             'is_active' => true,
-                            'is_test' => $this->getRecord()->is_test,
-                            'country' => $this->getRecord()->country,
+                            'is_test' => $this->record->is_test,
+                            'country' => $this->record->country,
                         ]);
 
                         if (Filament::getCurrentPanel()->getId() === 'app') {
@@ -429,7 +429,7 @@ final class Subs extends ManageRelatedRecords
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->mountUsing(function (Form $form) {
                         $this->kodAvailability = null;
-                        $this->primary = $this->getRecord()->fullKod;
+                        $this->primary = $this->record->fullKod;
                         $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
@@ -450,15 +450,15 @@ final class Subs extends ManageRelatedRecords
                     })
                     ->successNotification(fn ($data) => (new SubCreatedNotification($data, $this->record))())
                     ->mutateFormDataUsing(function (array $data): array {
-                        $data['parent_id'] = $this->getRecord()->id;
+                        $data['parent_id'] = $this->record->id;
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
                             $data['company_id'] = auth()->user()->currentCompany->id;
                         }
-                        $data['sub'] = $this->getRecord()->kod.'/'.$data['kod'];
-                        $data['country'] = $this->getRecord()->country;
-                        $data['is_test'] = $this->getRecord()->is_test;
+                        $data['sub'] = $this->record->kod.'/'.$data['kod'];
+                        $data['country'] = $this->record->country;
+                        $data['is_test'] = $this->record->is_test;
 
                         return $data;
                     }),
@@ -470,12 +470,12 @@ final class Subs extends ManageRelatedRecords
 
     public function forgetCache($sub): void
     {
-        $key = 'q_'.$this->getRecord()->country.'$'.$this->getRecord()->kod.'$'.$sub;
+        $key = 'q_'.$this->record->country.'$'.$this->record->kod.'$'.$sub;
         if (auth()->check()) {
             $userkey = $key.'$'.auth()->id();
             Cache::forget($userkey);
         }
-        $hub = 'h_'.$this->getRecord()->country.'$'.$this->getRecord()->kod;
+        $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
         Cache::forget($key);
         Cache::forget($hub);
     }
@@ -524,7 +524,7 @@ final class Subs extends ManageRelatedRecords
                             }
 
                             $exists = Kod::where('kod', $state)
-                                ->where('parent_id', $this->getRecord()->id)
+                                ->where('parent_id', $this->record->id)
                                 ->exists();
 
                             $preset = Preset::where('sub', $state)->exists();
@@ -539,7 +539,7 @@ final class Subs extends ManageRelatedRecords
                             $livewire->resetErrorBag('data.kod');
 
                             $livewire->validateOnly('data.kod', [
-                                'data.kod' => new CreateSub($this->getRecord()->id, $exists, $preset),
+                                'data.kod' => new CreateSub($this->record->id, $exists, $preset),
                             ]);
                         })
                     )
@@ -550,14 +550,14 @@ final class Subs extends ManageRelatedRecords
                         isInline: true
                     )
                     ->suffixIconColor(fn () => $this->kodAvailability ? 'success' : 'danger')
-                    ->rules(fn () => [new CreateSub($this->getRecord()->id)])
+                    ->rules(fn () => [new CreateSub($this->record->id)])
                     ->autofocus()
                     ->autocomplete(false)
                     ->columnSpan(2)
                     ->required()
                     ->minLength(1)
                     ->maxLength(33)
-                    ->prefix(fn () => $this->getRecord()->fullKodWithSpaces.' /', isInline: true)
+                    ->prefix(fn () => $this->record->fullKodWithSpaces.' /', isInline: true)
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
                     ->label('Sub')
@@ -655,7 +655,7 @@ final class Subs extends ManageRelatedRecords
 
                     // Create a unique cache key for search results:
                     // The combination of record ID, selected IDs, and the search term.
-                    $searchKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->getRecord()->id.$search);
+                    $searchKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->record->id.$search);
 
                     return Cache::remember($searchKey, now()->addMinutes(10), function () use ($search, $selectedPresetIds) {
                         return Preset::whereNotIn('id', $selectedPresetIds)
@@ -664,7 +664,7 @@ final class Subs extends ManageRelatedRecords
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
-                                    $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
+                                    $preset->id => static::getCleanOptionString($preset, $this->record->fullKod),
                                 ];
                             })->toArray();
                     });
@@ -674,7 +674,7 @@ final class Subs extends ManageRelatedRecords
                     $selectedPresetIds = $this->getSelectedPresetIds();
 
                     // Another stable key for the options without any search term
-                    $optionsKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->getRecord()->id);
+                    $optionsKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->record->id);
 
                     return Cache::remember($optionsKey, now()->addMinutes(10), function () use ($selectedPresetIds) {
                         return Preset::whereNotIn('id', $selectedPresetIds)
@@ -682,7 +682,7 @@ final class Subs extends ManageRelatedRecords
                             ->get()
                             ->mapWithKeys(function ($preset) {
                                 return [
-                                    $preset->id => static::getCleanOptionString($preset, $this->getRecord()->fullKod),
+                                    $preset->id => static::getCleanOptionString($preset, $this->record->fullKod),
                                 ];
                             })
                             ->toArray();
@@ -694,7 +694,7 @@ final class Subs extends ManageRelatedRecords
                     // we need to bust the relevant caches.
 
                     // Bust the main selectedPresetIds cache
-                    Cache::forget('selected_preset_ids_'.$this->getRecord()->id);
+                    Cache::forget('selected_preset_ids_'.$this->record->id);
                     self::$selectedPresetIdsCache = null;
                 })
                 ->afterStateUpdated(function ($state, Set $set) {
@@ -709,7 +709,7 @@ final class Subs extends ManageRelatedRecords
                 ->getOptionLabelUsing(function ($value): string {
                     $preset = Preset::find($value);
 
-                    return static::getCleanOptionString($preset, $this->getRecord()->fullKod);
+                    return static::getCleanOptionString($preset, $this->record->fullKod);
                 }),
             Hidden::make('sub')->dehydrated(false),
             Hidden::make('prefix')->dehydrated(false),
@@ -731,11 +731,11 @@ final class Subs extends ManageRelatedRecords
         }
 
         // Construct a stable key using the record ID
-        $cacheKey = 'selected_preset_ids_'.$this->getRecord()->id;
+        $cacheKey = 'selected_preset_ids_'.$this->record->id;
 
         // Attempt to retrieve the selectedPresetIds from the persistent cache.
         $selectedPresetIds = Cache::remember($cacheKey, now()->addMinutes(10), function () {
-            return Kod::where('parent_id', $this->getRecord()->id)
+            return Kod::where('parent_id', $this->record->id)
                 ->whereNotNull('preset_id')
                 ->pluck('preset_id')
                 ->toArray();
