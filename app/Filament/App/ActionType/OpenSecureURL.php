@@ -38,6 +38,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->afterStateUpdated(function ($state, Get $get, Set $set) {
                     if (! empty($state)) {
+                        $set('secure_url', preg_replace('(^https?://)', '', $state));
                         $prefix = $get('prefix');
                         $suffix = $get('suffix');
                         $domain = $get('domain');
@@ -106,6 +107,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, Get $get, $state) use ($ownerRecord) {
                     if (! empty($state)) {
+                        $set('secure_url', preg_replace('(^https?://)', '', $state));
                         if ($ownerRecord->preset_id) {
                             $domain = $ownerRecord->preset->domain;
                             if (! $domain) {
