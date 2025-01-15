@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Livewire\Hub;
 use App\Livewire\Kod;
-use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 
 Route::domain('about.'.config('filament.domain'))->group(function () {
@@ -33,7 +32,7 @@ Route::get('cart', function () {
 
 Route::get('/', Kod::class)->name('home');
 
-Route::middleware([ThrottleRequests::class.':60,1'])->group(function () {
+//Route::middleware([ThrottleRequests::class.':60,1'])->group(function () {
     Route::get('@{inputKod}', Hub::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('hub');
     Route::get('{inputKod}', Kod::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('kod');
-});
+//});
