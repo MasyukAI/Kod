@@ -230,6 +230,16 @@ final class Hub extends Component
             ->whereNull('kods.parent_id')
             ->where('kods.country', $this->country)
             ->whereNotNull('kods.id')
+            ->when(! auth()->check(), function ($query) {
+                // Guests only see non-test Kods
+                $query->where('kods.is_test', false);
+            }, function ($query) {
+                // Auth users see their own or non-test Kods
+                $query->where(function ($subQuery) {
+                    $subQuery->where('kods.user_id', auth()->id())
+                        ->orWhere('kods.is_test', false);
+                });
+            })
             ->orderBy('hubs.sort')
             ->get();
 
@@ -246,6 +256,16 @@ final class Hub extends Component
             ->where('kod', $this->parsedKod)
             ->whereNull('parent_id')
             ->where('country', $this->country)
+            ->when(! auth()->check(), function ($query) {
+                // Guests only see non-test Kods
+                $query->where('kods.is_test', false);
+            }, function ($query) {
+                // Auth users see their own or non-test Kods
+                $query->where(function ($subQuery) {
+                    $subQuery->where('kods.user_id', auth()->id())
+                        ->orWhere('kods.is_test', false);
+                });
+            })
             ->first();
 
         if ($kod) {
