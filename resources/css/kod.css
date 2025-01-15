@@ -272,3 +272,7 @@ a {
 #menu a {
     margin: 0 !important;
 }
+
+#message-dialog {
+    @apply break-all
+}
