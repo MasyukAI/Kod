@@ -35,7 +35,7 @@
 
         <script>
             function openProtocol() {
-                window.location.href = '{{ $goToUrl }}';
+                window.location.href = '{!! $goToUrl !!}';
             }
 
             window.onload = function () {

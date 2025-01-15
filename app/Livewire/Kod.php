@@ -520,8 +520,6 @@ final class Kod extends Component
                 ->first() ?? 'cached_null';
         });
 
-        //        dd($this->kod);
-
         // If we got 'cached_null', set it back to null so the app logic doesn't break.
         if ($this->kod === 'cached_null') {
             $this->kod = null;
