@@ -324,3 +324,7 @@ table:has(.hub) thead .fi-ta-header-cell {
 .actions-setup, .kod-security {
     @apply border border-green-400 dark:border-white rounded-lg;
 }
+
+.fi-fo-rich-editor-editor {
+    @apply overflow-auto max-h-96;
+}
