@@ -11,6 +11,7 @@ use App\Services\UrlParser;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -35,6 +36,11 @@ final class OpenURL implements ActionTypeInterface
                 ->maxLength(2000)
                 ->label('URL')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
+                ->afterStateUpdated(function (Set $set, $state) {
+                    if (! empty($state)) {
+                        $set('non_secure_url', preg_replace('(^https?://)', '', $state));
+                    }
+                })
                 ->rules(fn () => new ValidateUrl('http://', record: $ownerRecord))
                 ->columnSpanFull()
                 ->live(debounce: 250)
