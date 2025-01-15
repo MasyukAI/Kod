@@ -274,5 +274,5 @@ a {
 }
 
 #message-dialog {
-    @apply break-all
+    @apply break-all max-w-[95vw] overflow-auto box-border !important;
 }
