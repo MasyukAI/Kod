@@ -203,7 +203,7 @@ input[type="password"]::placeholder {
 }
 
 .fi-modal-content {
-    @apply break-words !important;
+    @apply break-words max-w-[90vw] max-h-[90vh] overflow-auto box-border !important;
 }
 
 .sticky-bar {
@@ -227,23 +227,6 @@ input[type="password"]::placeholder {
 a {
     margin: 0 0.5rem;
 }
-
-/* Mobile responsive adjustments */
-/*@media (max-width: 640px) {*/
-/*    .sticky-bar .flex {*/
-/*        align-items: center;*/
-/*        flex-direction: column; !* Stack left and right vertically *!*/
-/*    }*/
-
-/*    .left-side, .right-side {*/
-/*        justify-content: center; !* Center the content horizontally *!*/
-/*        margin-bottom: 1rem; !* Add spacing between the sections *!*/
-/*    }*/
-
-/*    .right-side {*/
-/*        margin-bottom: 0; !* Remove margin on the last item *!*/
-/*    }*/
-/*}*/
 
 .google-sign-in-circle {
     align-items: center;
@@ -271,8 +254,4 @@ a {
 
 #menu a {
     margin: 0 !important;
-}
-
-#message-dialog {
-    @apply break-all max-w-[95vw] overflow-auto box-border !important;
 }
