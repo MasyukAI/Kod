@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\RoleResource\Pages;
+use App\Models\Company;
 use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
 use BezhanSalleh\FilamentShield\Forms\ShieldSelectAllToggle;
 use BezhanSalleh\FilamentShield\Support\Utils;
@@ -39,6 +40,9 @@ final class RoleResource extends Resource implements HasShieldPermissions
 
     public static function form(Form $form): Form
     {
+        /** @var Company|null $tenant */
+        $tenant = Filament::getTenant();
+
         return $form
             ->schema([
                 Forms\Components\Grid::make()
@@ -60,7 +64,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
                                 Forms\Components\Select::make(config('permission.column_names.team_foreign_key'))
                                     ->label(__('filament-shield::filament-shield.field.team'))
                                     ->placeholder(__('filament-shield::filament-shield.field.team.placeholder'))
-                                    ->default([Filament::getTenant()?->id])
+                                    ->default([$tenant?->id])
                                     ->options(fn (): Arrayable => Utils::getTenantModel() ? Utils::getTenantModel()::pluck('name', 'id') : collect())
                                     ->hidden(fn (): bool => ! (self::shield()->isCentralApp() && Utils::isTenancyEnabled())),
                                 //                                    ->dehydrated(fn (): bool => ! (static::shield()->isCentralApp() && Utils::isTenancyEnabled())),
@@ -164,7 +168,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
         return Utils::isResourceNavigationRegistered();
     }
 
-    public static function getNavigationGroup(): ?string
+    public static function getNavigationGroup(): string
     {
         return Utils::isResourceNavigationGroupEnabled()
             ? __('filament-shield::filament-shield.nav.group')

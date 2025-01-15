@@ -21,6 +21,17 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
+/**
+ * @property-read string $fullKod
+ * @property-read string $fullKodWithSpaces
+ * @property-read string $hubUrl
+ * @property-read string $url
+ * @property Qr|null $qr
+ * @property Qr|null $qrHub
+ * @property Kod $primary
+ * @property Kod|null $subs
+ * @property Action $action
+ */
 final class Kod extends Model implements Auditable, HasMedia
 {
     use HasFactory;
@@ -50,11 +61,21 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->belongsTo(Company::class);
     }
 
+    /**
+     * Get the associated QR.
+     *
+     * @return HasOne
+     */
     public function qr(): HasOne
     {
         return $this->hasOne(Qr::class)->where('is_hub', false);
     }
 
+    /**
+     * Get the associated QR.
+     *
+     * @return HasOne
+     */
     public function qrHub(): HasOne
     {
         return $this->hasOne(Qr::class)->where('is_hub', true);
@@ -147,6 +168,8 @@ final class Kod extends Model implements Auditable, HasMedia
     public function owned(): bool
     {
         $authenticatedUser = auth()->user();
+
+        /** @var Company|null $tenant */
         $tenant = Filament::getTenant();
 
         return $this->owner->id === $authenticatedUser->id || ($tenant && $this->owner->id === $tenant->id);
@@ -163,7 +186,9 @@ final class Kod extends Model implements Auditable, HasMedia
                 if ($panelId === 'app') {
                     $query->where('user_id', auth()->user()->id);
                 } elseif ($panelId === 'company') {
-                    $query->where('company_id', Filament::getTenant()->id);
+                    /** @var Company|null $tenant */
+                    $tenant = Filament::getTenant();
+                    $query->where('company_id', $tenant->id);
                 }
             }
         });
@@ -223,9 +248,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return Attribute::make(
             get: function (mixed $value, array $attributes) {
                 $country = isset($attributes['country']) ? $attributes['country'].'/' : '';
-                $kod = isset($attributes['sub']) && $attributes['sub'] !== null
-                    ? $attributes['sub']
-                    : $attributes['kod'];
+                $kod = $attributes['sub'] ?? $attributes['kod'];
 
                 return $country.$kod;
             }

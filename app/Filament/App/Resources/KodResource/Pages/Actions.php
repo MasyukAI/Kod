@@ -7,6 +7,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\ActionSetupKod;
+use App\Models\Kod;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
@@ -14,6 +15,9 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 
+/**
+ * @property Kod $record
+ */
 final class Actions extends ViewRecord
 {
     use BackToMain;

@@ -26,7 +26,7 @@ final class KodDailyAccessed extends BaseMatrixTheme
 
     public function defineChartData(): array
     {
-        $this->filter = Carbon::now()->month;
+        $this->filter = (string) Carbon::now()->month;
 
         $data = Trend::query(
             KodLog::where('kod_id', $this->record->id)

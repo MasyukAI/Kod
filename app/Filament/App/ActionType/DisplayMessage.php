@@ -9,6 +9,9 @@ use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Get;
 
+/**
+ * @method static RichEditor tooltip(string $text)
+ */
 final class DisplayMessage implements ActionTypeInterface
 {
     use ActionTypeTrait;
@@ -23,6 +26,7 @@ final class DisplayMessage implements ActionTypeInterface
     public static function getFields($ownerRecord): array
     {
         return [
+            /** @phpstan-ignore-next-line */
             RichEditor::make('message')
                 ->tooltip('Characters includes underlying HTML tags')
                 ->hint(fn ($state, $component) => ($state !== null ? $component->getMaxLength() - strlen($state) : $component->getMaxLength()).' characters remaining'

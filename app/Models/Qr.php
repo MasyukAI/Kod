@@ -11,6 +11,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+/**
+ * @property Kod $kod
+ * @method bool hasMedia(string $collectionName)
+ * @method \Spatie\MediaLibrary\MediaCollections\Models\Media getFirstMedia(string $collectionName)
+ * @method string getFirstMediaUrl(string $collectionName)
+ */
 final class Qr extends Model implements HasMedia
 {
     use HasUlids;
@@ -22,6 +28,9 @@ final class Qr extends Model implements HasMedia
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Get the Kod associated with the Qr.
+     */
     public function kod(): BelongsTo
     {
         return $this->belongsTo(Kod::class);

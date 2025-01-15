@@ -10,7 +10,7 @@ use App\Models\Role;
 use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Filament\Forms\Components\Actions\Action;
-use Filament\Forms\Components\Field;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
 use Illuminate\Database\Eloquent\Model;
@@ -80,7 +80,8 @@ final class AppServiceProvider extends ServiceProvider
                 ]);
         });
 
-        Field::macro('tooltip', function (string $tooltip) {
+        RichEditor::macro('tooltip', function (string $tooltip) {
+            /** @phpstan-ignore-next-line */
             return $this->hintAction(
                 Action::make('help')
                     ->icon('heroicon-o-question-mark-circle')

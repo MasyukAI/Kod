@@ -124,8 +124,6 @@ final class SendSMS implements ActionTypeInterface
     {
         $wa = json_decode($value, true);
 
-        $display = $wa['sms_phone'].($wa['sms_message'] ? ' : '.$wa['sms_message'] : '');
-
-        return $display;
+        return $wa['sms_phone'].($wa['sms_message'] ? ' : '.$wa['sms_message'] : '');
     }
 }

@@ -24,7 +24,7 @@ trait ActionTypeTrait
         ActionsRelationManager::$valid = $bool;
     }
 
-    public static function url(): string
+    public static function url($value, $preset): string
     {
         return '';
     }

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Widgets;
 
+use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 final class KodDailyAccessedMethod extends BaseMatrixTheme
 {
-    public Model $record;
+    public Kod $record;
 
     protected static ?string $chartId = 'kod-daily-accessed-method';
 

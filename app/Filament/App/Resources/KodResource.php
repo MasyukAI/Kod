@@ -16,6 +16,7 @@ use App\Filament\App\Resources\KodResource\Pages\Qr;
 use App\Filament\App\Resources\KodResource\Pages\Share;
 use App\Filament\App\Resources\KodResource\Pages\Subs;
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
+use App\Models\Company;
 use App\Models\Kod;
 use App\Models\ReservedKod;
 use App\Notifications\Kods\KodCreatedNotification;
@@ -51,7 +52,6 @@ use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
@@ -66,7 +66,7 @@ final class KodResource extends Resource
 
     protected static ?int $navigationSort = 0;
 
-    public static function getNavigationIcon(): ?string
+    public static function getNavigationIcon(): string
     {
         return Icon::KOD->value;
     }
@@ -77,6 +77,9 @@ final class KodResource extends Resource
 
     public static function table(Table $table): Table
     {
+        /** @var Company|null $tenant */
+        $tenant = Filament::getTenant();
+
         return $table
             ->emptyStateIcon('untitledui-code-snippet')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-untitledui-code-snippet class="w-4 h-4" />
@@ -220,19 +223,19 @@ final class KodResource extends Resource
                         'class' => 'kods-create',
                     ])
                     ->createAnother(false)
-                    ->successRedirectUrl(function ($record): string {
+                    ->successRedirectUrl(function ($record) use ($tenant): string {
                         return match ($record->owner_type) {
                             'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
-                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => Filament::getTenant()->id]),
+                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => $tenant->id]),
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
                     ->successNotification(fn ($record) => (new KodCreatedNotification($record))())
-                    ->mutateFormDataUsing(function (array $data): array {
+                    ->mutateFormDataUsing(function (array $data) use($tenant): array {
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
-                            $data['company_id'] = Filament::getTenant()->id;
+                            $data['company_id'] = $tenant->id;
                         }
 
                         $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
@@ -253,6 +256,10 @@ final class KodResource extends Resource
 
     public static function actions(): array
     {
+        /** @var Company|null $tenant */
+        $tenant = Filament::getTenant();
+        $currentPanelId = Filament::getCurrentPanel()->getId();
+
         return [
             Action::make('security')
                 ->fillForm(function ($record): array {
@@ -286,9 +293,9 @@ final class KodResource extends Resource
                     TextInput::make('passcode')
                         ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
                         ->columnSpan(1)
-                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                        ->required(fn (?Kod $record): bool => $record?->is_secure !== 'passcode')
                         ->password()
-                        ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                        ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
                         ->revealable()
                         ->rules('numeric|digits:6')
                         ->mask('999999')
@@ -298,9 +305,9 @@ final class KodResource extends Resource
                         ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                     TextInput::make('password')
                         ->extraFieldWrapperAttributes(['class' => 'password-field'])
-                        ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
+                        ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
                         ->columnSpan(1)
-                        ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                        ->required(fn (?Kod $record): bool => $record?->is_secure !== 'password')
                         ->password()
                         ->revealable()
                         ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
@@ -316,51 +323,122 @@ final class KodResource extends Resource
                     ->icon('bi-arrow-return-left')
                     ->color('primary')
                     ->label('Actions')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.actions',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('subs')
                     ->color('primary')
                     ->icon('untitledui-code-snippet-02')
                     ->label('Subs')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.subs',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.subs',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('hub')
                     ->color('primary')
                     ->icon('heroicon-c-at-symbol')
                     ->label('Hub')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.hub',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.hub',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('edit')
                     ->icon('far-edit')
                     ->color('primary')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.edit',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('qr')
                     ->icon('solar-qr-code-outline')
                     ->color('primary')
                     ->label('QR')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.qr',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('share')
                     ->color('primary')
                     ->icon('phosphor-share-network-bold')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.share',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('insights')
                     ->icon('carbon-ibm-aiops-insights')
                     ->color('primary')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.insights',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('analytics')
                     ->icon('majestic-analytics-plus-line')
                     ->color('primary')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.analytics',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
+
                 Action::make('overview')
                     ->icon('bi-eye')
                     ->color('primary')
-                    ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
-                        ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                    ->url(function ($record) use ($tenant, $currentPanelId) {
+                        return route(
+                            'filament.'.$currentPanelId.'.resources.kods.overview',
+                            [
+                                'record' => $record->id,
+                                'tenant' => $tenant?->id,
+                            ]
+                        );
+                    }),
             ])
                 ->dropdownPlacement('bottom-end')
                 ->label('')
@@ -487,7 +565,7 @@ final class KodResource extends Resource
                     ->hiddenOn('view')
                     ->visibleOn('create'),
                 Checkbox::make('country')
-                    ->disabled(fn () => auth()->user()?->country_code ? false : true)
+                    ->disabled(fn () => ! auth()->user()?->country_code)
                     ->live()
                     ->label(function (Get $get) {
                         $country = auth()->user()?->country_code;
@@ -581,9 +659,9 @@ final class KodResource extends Resource
                         TextInput::make('passcode')
                             ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
                             ->columnSpan(2)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->required(fn (?Kod $record): bool => $record?->is_secure !== 'passcode')
                             ->password()
-                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                            ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
                             ->revealable()
                             ->rules('numeric|digits:6')
                             ->mask('999999')
@@ -593,9 +671,9 @@ final class KodResource extends Resource
                             ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
                             ->extraFieldWrapperAttributes(['class' => 'password-field'])
-                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
+                            ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
                             ->columnSpan(2)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->required(fn (?Kod $record): bool => $record?->is_secure !== 'password')
                             ->password()
                             ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
@@ -622,7 +700,7 @@ final class KodResource extends Resource
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
     }
 
-    public static function getRecordTitle(?Model $record): string|null|Htmlable
+    public static function getRecordTitle($record): string|null|Htmlable
     {
         return $record->kod;
     }

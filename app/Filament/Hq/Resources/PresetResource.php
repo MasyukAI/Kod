@@ -25,7 +25,7 @@ final class PresetResource extends Resource
 
     public static function getBreadcrumb(): string
     {
-        return false;
+        return '';
     }
 
     public static function form(Form $form): Form

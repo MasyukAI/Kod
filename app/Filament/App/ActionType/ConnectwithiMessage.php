@@ -174,8 +174,6 @@ final class ConnectwithiMessage implements ActionTypeInterface
     {
         $wa = json_decode($value, true);
 
-        $display = $wa['imessage_address'].($wa['imessage_message'] ? ' : '.$wa['imessage_message'] : '');
-
-        return $display;
+        return $wa['imessage_address'].($wa['imessage_message'] ? ' : '.$wa['imessage_message'] : '');
     }
 }

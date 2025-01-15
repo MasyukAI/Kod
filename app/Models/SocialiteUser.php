@@ -11,6 +11,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 
+/**
+ * @property User $user
+ */
 final class SocialiteUser extends Model implements FilamentSocialiteUserContract
 {
     public static function findForProvider(string $provider, SocialiteUserContract $oauthUser): ?self
@@ -46,6 +49,7 @@ final class SocialiteUser extends Model implements FilamentSocialiteUserContract
 
     public function user(): BelongsTo
     {
+        /** @var class-string<Model&Authenticatable> $user */
         $user = FilamentSocialitePlugin::current()->getUserModelClass();
 
         return $this->belongsTo($user);

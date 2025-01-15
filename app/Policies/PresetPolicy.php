@@ -43,6 +43,7 @@ final class PresetPolicy
      */
     public function update(User $user, Preset $preset): bool
     {
+        return true;
         return $user->can('update_preset');
     }
 

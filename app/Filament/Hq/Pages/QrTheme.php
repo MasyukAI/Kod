@@ -87,6 +87,7 @@ final class QrTheme extends Page implements HasForms
                                 }])->where('is_theme', 1)->get();
 
                                 return $qr->mapWithKeys(function ($item) {
+                                    /** @var Qr $item */
                                     return [$item->kod_id => $item->kod->name];
                                 });
                             })
@@ -96,15 +97,20 @@ final class QrTheme extends Page implements HasForms
                             )
                             ->createOptionModalHeading('Create QR Theme')
                             ->createOptionUsing(function (array $data) {
-
-                                return $this->kod->subs()->create([
+                                /** @var Kod $sub */
+                                $sub = $this->kod->subs()->create([
                                     'user_id' => User::first()->id,
                                     'kod' => $data['sub'],
                                     'name' => $data['name'],
-                                    'sub' => 'qr/'.$data['sub'],
-                                ])->qr()->create([
+                                    'sub' => 'qr/' . $data['sub'],
+                                ]);
+
+                                /** @var Qr $qr */
+                                $qr = $sub->qr()->create([
                                     'is_theme' => true,
-                                ])->kod_id;
+                                ]);
+
+                                return $qr->kod_id;
                             })
                             ->searchable()
                             ->preload()
@@ -244,7 +250,7 @@ final class QrTheme extends Page implements HasForms
                                     ->label('From')
                                     ->live()
                                     ->afterStateUpdated(function ($state, Set $set) {
-                                        if (is_null($this->isValidHexColor($state))) {
+                                        if (! $this->isValidHexColor($state)) {
                                             $set('color', null);
                                         }
                                     }),
@@ -253,7 +259,7 @@ final class QrTheme extends Page implements HasForms
                                     ->label('To')
                                     ->live()
                                     ->afterStateUpdated(function ($state, Set $set) {
-                                        if (is_null($this->isValidHexColor($state))) {
+                                        if (! $this->isValidHexColor($state)) {
                                             $set('color', null);
                                         }
                                     }),
@@ -300,7 +306,7 @@ final class QrTheme extends Page implements HasForms
                                 ->label('Top Left (Inner)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_inner_0', $old);
                                     }
                                 }),
@@ -308,7 +314,7 @@ final class QrTheme extends Page implements HasForms
                                 ->label('Top Left (Outer)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_outer_0', $old);
                                     }
                                 }),
@@ -316,7 +322,7 @@ final class QrTheme extends Page implements HasForms
                                 ->label('Top Right (Inner)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_inner_1', $old);
                                     }
                                 }),
@@ -324,7 +330,7 @@ final class QrTheme extends Page implements HasForms
                                 ->label('Top Right (Outer)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_outer_1', $old);
                                     }
                                 }),
@@ -332,7 +338,7 @@ final class QrTheme extends Page implements HasForms
                                 ->label('Bottom Left (Inner)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_inner_2', $old);
                                     }
                                 }),
@@ -340,17 +346,14 @@ final class QrTheme extends Page implements HasForms
                                 ->label('Bottom Left (Outer)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_outer_2', $old);
                                     }
                                 }),
 
                         ])
 
-                            ->columns([
-                                'default' => 1,
-                                '2' => 3,
-                            ])->columnSpanFull()
+                            ->columnSpanFull()
                             ->visible(fn (Get $get) => $get('is_eye_color')),
                         Select::make('merge')
                             ->extraAttributes(['class' => 'qr-logo'])
@@ -589,11 +592,7 @@ final class QrTheme extends Page implements HasForms
 
         $data = Qr::updateOrCreate(['kod_id' => $data['kod_id'], 'is_theme' => true, 'is_hub' => false], $data);
 
-        if ($data) {
-            $this->form->fill($data->toArray());
-        } else {
-            $this->form->fill();
-        }
+        $this->form->fill($data->toArray());
 
         Cache::forget('qr_theme');
 

@@ -13,6 +13,7 @@ use App\Filament\App\ActionType\OpenSecureURL;
 use App\Filament\App\ActionType\SendSMS;
 use App\Filament\App\Resources\KodResource;
 use App\Models\ActionType;
+use App\Models\Company;
 use App\Models\Kod;
 use App\Models\Preset;
 use App\Notifications\Subs\PresetAddedNotification;
@@ -50,7 +51,6 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
@@ -58,6 +58,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
+/**
+ * @property Kod $record
+ */
 final class Subs extends ManageRelatedRecords
 {
     public array $data = [];
@@ -72,6 +75,9 @@ final class Subs extends ManageRelatedRecords
 
     public string $suffix = '';
 
+    /* @property Company $tenant */
+    protected $tenant;
+
     protected static ?array $selectedPresetIdsCache = null;
 
     protected static string $resource = KodResource::class;
@@ -79,6 +85,7 @@ final class Subs extends ManageRelatedRecords
     protected static string $relationship = 'subs';
 
     protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
+
     //    protected ?Preset $preset = null;
 
     public static function shouldRegisterNavigation(array $parameters = []): bool
@@ -105,7 +112,14 @@ final class Subs extends ManageRelatedRecords
 
     }
 
-    public function getTitle(): string|Htmlable
+    public function mount(int|string $record): void
+    {
+        parent::mount($record);
+
+        $this->tenant = Filament::getTenant();
+    }
+
+    public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
@@ -301,9 +315,9 @@ final class Subs extends ManageRelatedRecords
                         TextInput::make('passcode')
                             ->extraFieldWrapperAttributes(['class' => 'passcode-field'])
                             ->columnSpan(1)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->required(fn (?Kod $record): bool => $record?->is_secure !== 'passcode')
                             ->password()
-                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
+                            ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'passcode' ? '' : 'Leave empty to keep current passcode')
                             ->revealable()
                             ->rules('numeric|digits:6')
                             ->mask('999999')
@@ -313,9 +327,9 @@ final class Subs extends ManageRelatedRecords
                             ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
                             ->extraFieldWrapperAttributes(['class' => 'password-field'])
-                            ->placeholder(fn (?Model $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
+                            ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
                             ->columnSpan(1)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->required(fn (?Kod $record): bool => $record?->is_secure !== 'password')
                             ->password()
                             ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
@@ -332,38 +346,38 @@ final class Subs extends ManageRelatedRecords
                         ->color('primary')
                         ->label('Actions')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('edit')
                         ->icon('far-edit')
                         ->color('primary')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
                         ->color('primary')
                         ->label('QR')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('share')
                         ->color('primary')
                         ->icon('phosphor-share-network-bold')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
                         ->color('primary')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
                         ->color('primary')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
                         ->color('primary')
                         ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
-                            ['record' => $record->id, 'tenant' => Filament::getTenant()?->id])),
+                            ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                 ])
                     ->dropdownPlacement('bottom-end')
                     ->label('')
@@ -401,7 +415,7 @@ final class Subs extends ManageRelatedRecords
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $kodData['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
-                            $kodData['company_id'] = Filament::getTenant()->id;
+                            $kodData['company_id'] = $this->tenant->id;
                         }
 
                         unset($kodData['value']);
@@ -444,7 +458,7 @@ final class Subs extends ManageRelatedRecords
                     ->successRedirectUrl(function ($record): string {
                         return match ($record->owner_type) {
                             'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
-                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => auth()->user()->currentCompany?->id]),
+                            'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => $this->tenant->id]),
                             default => route('filament.dashboard'), // Optional fallback route
                         };
                     })
@@ -454,7 +468,7 @@ final class Subs extends ManageRelatedRecords
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
-                            $data['company_id'] = auth()->user()->currentCompany->id;
+                            $data['company_id'] = $this->tenant->id;
                         }
                         $data['sub'] = $this->record->kod.'/'.$data['kod'];
                         $data['country'] = $this->record->country;
@@ -600,7 +614,7 @@ final class Subs extends ManageRelatedRecords
                         TextInput::make('passcode')
                             ->columns(1)
                             ->columnStart(1)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'passcode')
+                            ->required(fn (?Kod $record): bool => $record?->is_secure !== 'passcode')
                             ->password()
                             ->revealable()
                             ->rules('numeric|digits:6')
@@ -612,7 +626,7 @@ final class Subs extends ManageRelatedRecords
                         TextInput::make('password')
                             ->columns(1)
                             ->columnStart(1)
-                            ->required(fn (?Model $record): bool => $record?->is_secure !== 'password')
+                            ->required(fn (?Kod $record): bool => $record?->is_secure !== 'password')
                             ->password()
                             ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))

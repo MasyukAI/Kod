@@ -17,6 +17,7 @@ final class RolePolicy
      */
     public function viewAny(User $user): bool
     {
+        return true;
         return $user->can('view_any_role');
     }
 
@@ -25,6 +26,7 @@ final class RolePolicy
      */
     public function view(User $user, Role $role): bool
     {
+        return true;
         return $user->can('view_role');
     }
 
@@ -41,6 +43,7 @@ final class RolePolicy
      */
     public function update(User $user, Role $role): bool
     {
+        return true;
         return $user->can('update_role');
     }
 

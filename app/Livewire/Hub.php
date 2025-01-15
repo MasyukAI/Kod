@@ -390,7 +390,7 @@ final class Hub extends Component
         $cacheKey = 'kod_log_session:'.$sessionId;
 
         // 1. Build the "snapshot" data for this request
-        $locationData = Location::get()->toArray() ?? [];
+        $locationData = Location::get()->toArray();
         unset($locationData['driver']);
 
         $snapshot = [

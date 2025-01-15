@@ -29,7 +29,6 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Support\Colors\Color;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -39,13 +38,16 @@ use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
 
-/** @property Form $form */
+/**
+ * @property Form $form
+ * @property Kod $record
+ */
 #[Lazy]
 class QrKod extends Component implements HasForms
 {
     use InteractsWithForms;
 
-    public Model $record;
+    public Kod $record;
 
     public ?array $data = [];
 
@@ -100,6 +102,7 @@ class QrKod extends Component implements HasForms
                                         ->get();
 
                                     return $qr->mapWithKeys(function ($item) {
+                                        /** @var Qr $item */
                                         return [$item->id => $item->kod->name];
                                     });
                                 });
@@ -238,7 +241,7 @@ class QrKod extends Component implements HasForms
                                     ->label('From')
                                     ->live()
                                     ->afterStateUpdated(function ($state, Set $set) {
-                                        if (is_null($this->isValidHexColor($state))) {
+                                        if (!$this->isValidHexColor($state)) {
                                             $set('color', null);
                                         }
                                     }),
@@ -247,7 +250,7 @@ class QrKod extends Component implements HasForms
                                     ->label('To')
                                     ->live()
                                     ->afterStateUpdated(function ($state, Set $set) {
-                                        if (is_null($this->isValidHexColor($state))) {
+                                        if (!$this->isValidHexColor($state)) {
                                             $set('color', null);
                                         }
                                     }),
@@ -294,7 +297,7 @@ class QrKod extends Component implements HasForms
                                 ->label('Top Left (Inner)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (!$this->isValidHexColor($state)) {
                                         $set('eye_color_inner_0', $old);
                                     }
                                 }),
@@ -302,7 +305,7 @@ class QrKod extends Component implements HasForms
                                 ->label('Top Left (Outer)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (!$this->isValidHexColor($state)) {
                                         $set('eye_color_outer_0', $old);
                                     }
                                 }),
@@ -310,7 +313,7 @@ class QrKod extends Component implements HasForms
                                 ->label('Top Right (Inner)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (!$this->isValidHexColor($state)) {
                                         $set('eye_color_inner_1', $old);
                                     }
                                 }),
@@ -318,7 +321,7 @@ class QrKod extends Component implements HasForms
                                 ->label('Top Right (Outer)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (!$this->isValidHexColor($state)) {
                                         $set('eye_color_outer_1', $old);
                                     }
                                 }),
@@ -326,7 +329,7 @@ class QrKod extends Component implements HasForms
                                 ->label('Bottom Left (Inner)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (!$this->isValidHexColor($state)) {
                                         $set('eye_color_inner_2', $old);
                                     }
                                 }),
@@ -334,15 +337,12 @@ class QrKod extends Component implements HasForms
                                 ->label('Bottom Left (Outer)')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $old, Set $set) {
-                                    if (is_null($this->isValidHexColor($state))) {
+                                    if (!$this->isValidHexColor($state)) {
                                         $set('eye_color_outer_2', $old);
                                     }
                                 }),
                         ])
-                            ->columns([
-                                'default' => 1,
-                                '2' => 3,
-                            ])->columnSpanFull()
+                            ->columnSpanFull()
                             ->visible(fn (Get $get) => $get('is_eye_color')),
                         Tabs::make('Logo')
                             ->columnStart(1)
@@ -592,14 +592,12 @@ class QrKod extends Component implements HasForms
         try {
             if ($this->is_hub) {
                 $media = $this->record->qrHub?->getFirstMedia('hub-qr-logos');
-                if ($media) {
-                    $this->record->qrHub->deleteMedia($media);
-                }
             } else {
                 $media = $this->record->qr?->getFirstMedia('qr-logos');
-                if ($media) {
-                    $this->record->qr->deleteMedia($media);
-                }
+            }
+
+            if ($media) {
+                $media->delete();
             }
 
             $this->record->refresh();
@@ -671,13 +669,9 @@ class QrKod extends Component implements HasForms
 
     protected function isValidHexColor($hex): bool
     {
-        // Regular expression to match 6-character hex color format
-        $hexColorRegex = '/^#([0-9A-Fa-f]{6})$/';
+        // Support both 3 and 6-character hex colors
+        $hexColorRegex = '/^#(?:[0-9a-fA-F]{3}){1,2}$/';
 
-        if ($hex) {
-            return preg_match($hexColorRegex, $hex) === 1;
-        } else {
-            return false;
-        }
+        return $hex && preg_match($hexColorRegex, $hex) === 1;
     }
 }

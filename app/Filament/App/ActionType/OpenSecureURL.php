@@ -29,7 +29,7 @@ final class OpenSecureURL implements ActionTypeInterface
         return $record->toArray();
     }
 
-    public static function getPresetFields()
+    public static function getPresetFields(): array
     {
         return [
             TextInput::make('secure_url')

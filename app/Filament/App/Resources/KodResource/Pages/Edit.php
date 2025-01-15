@@ -6,6 +6,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use App\Models\Kod;
 use App\Notifications\Kods\KodUpdatedNotification;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
@@ -14,6 +15,9 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 
+/**
+ * @property Kod $record
+ */
 final class Edit extends EditRecord
 {
     use BackToMain;
@@ -24,7 +28,7 @@ final class Edit extends EditRecord
 
     protected static ?string $navigationIcon = 'far-edit';
 
-    public function getTitle(): string|Htmlable
+    public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
@@ -45,7 +49,7 @@ final class Edit extends EditRecord
         Cache::forget($hub);
     }
 
-    protected function getSavedNotification(): ?Notification
+    protected function getSavedNotification(): Notification
     {
         return (new KodUpdatedNotification($this->record, $this->record->sub))();
     }

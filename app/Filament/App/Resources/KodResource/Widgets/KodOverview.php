@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Widgets;
 
+use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use Illuminate\Database\Eloquent\Model;
 
 final class KodOverview extends BaseWidget
 {
-    public Model $record;
+    public Kod $record;
 
     protected function getStats(): array
     {

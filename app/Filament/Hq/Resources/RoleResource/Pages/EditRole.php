@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Resources\RoleResource\Pages;
 
 use App\Filament\Hq\Resources\RoleResource;
+use App\Models\Role;
 use BezhanSalleh\FilamentShield\Support\Utils;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
+/**
+ * @property Role $record
+ */
 final class EditRole extends EditRecord
 {
     public Collection $permissions;

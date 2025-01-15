@@ -34,6 +34,9 @@ use Wallo\FilamentCompanies\HasConnectedAccounts;
 use Wallo\FilamentCompanies\HasProfilePhoto;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
+/**
+ * @property SocialiteUser|User $socialiteUsers
+ */
 class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
 {
     use HasApiTokens;
@@ -111,7 +114,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         return $this->hasMany(FilamentCompanies::companyModel());
     }
 
-    public function getTenants(Panel $panel): array|Collection
+    public function getTenants(Panel $panel): Collection
     {
         return $this->allCompanies();
     }
@@ -146,12 +149,17 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         return null; // Return null if no provider is found in session
     }
 
+    /**
+     * Get all socialite users associated with the user.
+     *
+     * @return HasMany<SocialiteUser, User>
+     */
     public function socialiteUsers(): HasMany
     {
         return $this->hasMany(SocialiteUser::class);
     }
 
-    public function getFilamentAvatarUrl(): ?string
+    public function getFilamentAvatarUrl(): string
     {
         // Get the Socialite user to check for an available avatar
         $socialiteUser = $this->getSocialiteUser();
@@ -162,9 +170,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         }
 
         // Otherwise, return the default avatar URL
-        return $this->avatar_url ?? null;
-
-        //        return $this->profile_photo_url;
+        return $this->uiAvatar($this);
     }
 
     public function uiAvatar(Model|Authenticatable $record): string

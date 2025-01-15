@@ -15,6 +15,7 @@ use App\Filament\App\ActionType\OpenURL;
 use App\Filament\App\ActionType\SendSMS;
 use App\Models\Action;
 use App\Models\ActionType;
+use App\Models\Kod;
 use App\Notifications\Actions\ActionCreatedNotification;
 use App\Notifications\Actions\ActionDeletedNotification;
 use App\Notifications\Actions\ActionUpdatedNotification;
@@ -44,6 +45,9 @@ use Illuminate\Support\HtmlString;
 use JaOcero\RadioDeck\Forms\Components\RadioDeck;
 use Livewire\Component as Livewire;
 
+/**
+ * @property Kod $ownerRecord
+ */
 final class ActionsRelationManager extends RelationManager
 {
     public static bool $valid = false;
@@ -109,14 +113,14 @@ final class ActionsRelationManager extends RelationManager
                     ->schema([
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
-                                ->searchable($this->getOwnerRecord()->preset_id ? false : true)
+                                ->searchable(! $this->ownerRecord->preset_id)
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('action_type')
                                 ->columnStart(1)
                                 ->formatStateUsing(fn ($state) => new HtmlString('<span class="italic">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('value')
                                 ->html()
-                                ->searchable($this->getOwnerRecord()->preset_id ? false : true)
+                                ->searchable(! $this->ownerRecord->preset_id)
                                 ->lineClamp(1)
                                 ->wrap()
                                 ->url(function ($state, $record) {
@@ -138,17 +142,17 @@ final class ActionsRelationManager extends RelationManager
                                     ->label('Active')
                                     ->beforeStateUpdated(function ($record) {
                                         if (! $record->is_active) {
-                                            if ($this->getOwnerRecord()->action) {
-                                                $this->getOwnerRecord()->action->update(['is_active' => false]);
+                                            if ($this->ownerRecord->action) {
+                                                $this->ownerRecord->action->update(['is_active' => false]);
                                             }
                                         }
                                         $this->forgetCache();
                                     })
                                     ->afterStateUpdated(function (Model $record, Livewire $livewire) {
-                                        if (empty($this->getOwnerRecord()->action)) {
-                                            $this->getOwnerRecord()->update(['is_active' => false]);
-                                            if ($this->getOwnerRecord()->sub) {
-                                                $this->getOwnerRecord()->primary->hub()->detach($this->getOwnerRecord()->id);
+                                        if (empty($this->ownerRecord->action)) {
+                                            $this->ownerRecord->update(['is_active' => false]);
+                                            if ($this->ownerRecord->sub) {
+                                                $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
                                             }
                                         }
                                         $livewire->dispatch('refreshKod');
@@ -161,7 +165,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
-                    ->hidden(fn () => $this->getOwnerRecord()->preset_id)
+                    ->hidden(fn () => $this->ownerRecord->preset_id)
                     ->icon('heroicon-m-plus')
                     ->modalSubmitAction(function (StaticAction $action, $livewire) {
                         $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
@@ -179,7 +183,7 @@ final class ActionsRelationManager extends RelationManager
                         return $data;
                     })
                     ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
-                    ->after(function (Model $record, Livewire $livewire) {
+                    ->after(function (Action $record, Livewire $livewire) {
                         if ($record->is_active) {
                             $livewire->dispatch('refreshKod');
                             $this->forgetCache();
@@ -215,10 +219,10 @@ final class ActionsRelationManager extends RelationManager
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
                         ->after(function ($record, Livewire $livewire) {
                             if (! $record->is_active) {
-                                if (empty($this->getOwnerRecord()->action)) {
-                                    $this->getOwnerRecord()->update(['is_active' => false]);
-                                    if ($this->getOwnerRecord()->sub) {
-                                        $this->getOwnerRecord()->primary->hub()->detach($this->getOwnerRecord()->id);
+                                if (empty($this->ownerRecord->action)) {
+                                    $this->ownerRecord->update(['is_active' => false]);
+                                    if ($this->ownerRecord->sub) {
+                                        $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
                                     }
                                 }
                             }
@@ -248,7 +252,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->filters([
                 SelectFilter::make('action_type')
-                    ->visible(fn (): bool => ! $this->getOwnerRecord()->preset_id)
+                    ->visible(fn (): bool => ! $this->ownerRecord->preset_id)
                     ->label('Action Type')
                     ->options(ActionType::pluck('action', 'action'))
                     ->query(function (Builder $query, array $data) {
@@ -257,19 +261,19 @@ final class ActionsRelationManager extends RelationManager
                         }
                     }),
             ])
-            ->paginated(fn (): bool => ! $this->getOwnerRecord()->preset_id);
+            ->paginated(fn (): bool => ! $this->ownerRecord->preset_id);
     }
 
     public function forgetCache(): void
     {
-        $kod = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->primary->kod : $this->getOwnerRecord()->kod;
-        $sub = $this->getOwnerRecord()->sub ? $this->getOwnerRecord()->kod : null;
-        $key = 'q_'.$this->getOwnerRecord()->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
+        $kod = $this->ownerRecord->sub ? $this->ownerRecord->primary->kod : $this->ownerRecord->kod;
+        $sub = $this->ownerRecord->sub ? $this->ownerRecord->kod : null;
+        $key = 'q_'.$this->ownerRecord->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         if (auth()->check()) {
             $userkey = $key.'$'.auth()->id();
             Cache::forget($userkey);
         }
-        $hub = 'h_'.$this->getOwnerRecord()->country.'$'.$kod;
+        $hub = 'h_'.$this->ownerRecord->country.'$'.$kod;
         Cache::forget($key);
         Cache::forget($hub);
     }
@@ -343,7 +347,7 @@ final class ActionsRelationManager extends RelationManager
                 ->required()
                 ->label('Action Name')
                 ->maxLength(255)
-                ->hidden(fn () => $this->getOwnerRecord()->preset_id)
+                ->hidden(fn () => $this->ownerRecord->preset_id)
                 ->autocapitalize('words')
                 ->columnSpan(1)
                 ->columnStart(1),
@@ -353,8 +357,8 @@ final class ActionsRelationManager extends RelationManager
                 ->default(true)
                 ->before(function ($state) {
                     if ($state) {
-                        if ($this->getOwnerRecord()->action) {
-                            $this->getOwnerRecord()->action->update(['is_active' => false]);
+                        if ($this->ownerRecord->action) {
+                            $this->ownerRecord->action->update(['is_active' => false]);
                         }
                     }
                 }),

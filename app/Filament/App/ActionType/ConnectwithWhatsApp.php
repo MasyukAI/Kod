@@ -133,9 +133,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
     {
         $wa = json_decode($value, true);
 
-        $display = $wa['whatsapp_phone'].($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
-
-        return $display;
+        return $wa['whatsapp_phone'].($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
     }
 
     public static function displaySetup($value, $ownerRecord): string

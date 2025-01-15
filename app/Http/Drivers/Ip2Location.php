@@ -21,16 +21,18 @@ final class Ip2Location extends Driver
 
     protected function hydrate(Position $position, Fluent $location): Position
     {
-        $position->ip = $location->ipNumber;
-        $position->countryName = $location->countryName;
-        $position->countryCode = $location->countryCode;
-        $position->regionName = $location->regionName;
-        $position->cityName = $location->cityName;
-        $position->zipCode = $location->zipCode;
-        $position->postalCode = $location->zipCode;
-        $position->latitude = (string) $location->latitude;
-        $position->longitude = (string) $location->longitude;
-        $position->timezone = $location->timeZone;
+        // Use ->get('key', 'fallback') to retrieve each field; cast as string (or float)
+        // so that typed properties in $position are properly initialized.
+        $position->ip          = (string) $location->get('ipNumber', '');
+        $position->countryName = (string) $location->get('countryName', '');
+        $position->countryCode = (string) $location->get('countryCode', '');
+        $position->regionName  = (string) $location->get('regionName', '');
+        $position->cityName    = (string) $location->get('cityName', '');
+        $position->zipCode     = (string) $location->get('zipCode', '');
+        $position->postalCode  = (string) $location->get('zipCode', '');
+        $position->latitude    = (string) $location->get('latitude', '');
+        $position->longitude   = (string) $location->get('longitude', '');
+        $position->timezone    = (string) $location->get('timeZone', '');
 
         return $position;
     }

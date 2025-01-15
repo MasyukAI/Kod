@@ -26,7 +26,7 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',
@@ -46,7 +46,7 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
 
     public function getFilamentAvatarUrl(): string
     {
-        return $this->owner->profile_photo_url;
+        return '';
     }
 
     public function kods(): HasMany

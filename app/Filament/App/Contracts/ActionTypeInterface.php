@@ -19,4 +19,12 @@ interface ActionTypeInterface
     public static function setHint($kod): string;
 
     public static function logo($kod): string;
+
+    public static function goToUrl($kod): string;
+
+    public static function display($value, $ownerRecord): string;
+
+    public static function displaySetup($value, $ownerRecord): string;
+
+    public static function url($value, $preset): string;
 }

@@ -30,6 +30,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
+/**
+ * @property Kod $record
+ */
 final class Hub extends ManageRelatedRecords
 {
     public array $data = [];
@@ -42,7 +45,7 @@ final class Hub extends ManageRelatedRecords
 
     protected $hubIds;
 
-    public static function getNavigationIcon(): string|Htmlable|null
+    public static function getNavigationIcon(): string
     {
         return Icon::HUB->value;
     }
@@ -86,7 +89,7 @@ final class Hub extends ManageRelatedRecords
         $this->record->update(['theme' => $value ? null : 'light']);
     }
 
-    public function getTitle(): string|Htmlable
+    public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
@@ -112,7 +115,7 @@ final class Hub extends ManageRelatedRecords
                 return 'sort';
             })
             ->recordTitleAttribute('kod')
-            ->heading(new HtmlString(Blade::render('<a class="hub-preview-link" target="_blank" href="'.config('app.url').'/@'.$this->getOwnerRecord()->fullKod.'">'.config('app.url').'/@'.$this->getOwnerRecord()->fullKod.'</a>')))
+            ->heading(new HtmlString(Blade::render('<a class="hub-preview-link" target="_blank" href="'.config('app.url').'/@'.$this->record->fullKod.'">'.config('app.url').'/@'.$this->record->fullKod.'</a>')))
             ->emptyStateHeading('')
             ->emptyStateIcon('untitledui-code-snippet-02')
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach a </span><x-untitledui-code-snippet-02 class="w-4 h-4" />

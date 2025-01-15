@@ -44,7 +44,24 @@ final class Kod extends Component
     public bool $submit = false;
 
     /**
-     * @var KodModel|string|null The loaded Kod model or 'cached_null'.
+     * @var object{
+     *     id: string,
+     *     user_id: string|null,
+     *     is_active: bool,
+     *     company_id: string|null,
+     *     preset_id: int|null,
+     *     prefix: string|null,
+     *     suffix: string|null,
+     *     value: string|null,
+     *     action_type_id: int|null,
+     *     key: string|null,
+     *     protocol?: string|null,
+     *     is_secure?: bool|null,
+     *     passcode?: string|null,
+     *     password?: string|null,
+     * }|null
+     *
+     * `null` if no Kod found or not cached yet.
      */
     protected $kod;
 
@@ -364,9 +381,11 @@ final class Kod extends Component
     {
         $this->handleInputKod();
         if (
-            $this->kod?->is_active &&
-            $this->kod?->protocol === 'filament-message' &&
-            ! $this->kod?->is_secure
+            $this->kod !== null &&
+            $this->kod->is_active &&
+            isset($this->kod->protocol) &&
+            $this->kod->protocol === 'filament-message' &&
+            empty($this->kod->is_secure)
         ) {
             $this->dispatch('open-modal', id: 'message-dialog');
         }
@@ -405,6 +424,7 @@ final class Kod extends Component
         match ($this->kod->key) {
             'url' => $this->doRedirectToUrl(),
             'modal' => $this->doDisplayModal(),
+            default => null,
         };
     }
 
@@ -597,7 +617,7 @@ final class Kod extends Component
         $cacheKey = 'kod_log_session:'.$sessionId;
 
         // 1. Build the "snapshot" data for this request
-        $locationData = Location::get()?->toArray() ?? [];
+        $locationData = Location::get()->toArray();
         unset($locationData['driver']);
 
         $snapshot = [

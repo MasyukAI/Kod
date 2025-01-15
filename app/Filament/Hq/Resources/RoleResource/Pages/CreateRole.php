@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Resources\RoleResource\Pages;
 
 use App\Filament\Hq\Resources\RoleResource;
+use App\Models\Role;
 use BezhanSalleh\FilamentShield\Support\Utils;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
+/**
+ * @property Role $record
+ */
 final class CreateRole extends CreateRecord
 {
     public Collection $permissions;

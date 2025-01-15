@@ -9,9 +9,9 @@ use App\Models\ReservedKod;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-final class CreateKod implements ValidationRule
+final readonly class CreateKod implements ValidationRule
 {
-    public function __construct(private $country, private $affix, private $exists = null, private $reserved = null) {}
+    public function __construct(private bool $country, private string $affix, private ?bool $exists = null, private ?bool $reserved = null) {}
 
     /**
      * Run the validation rule.

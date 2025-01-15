@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\App;
 
+use App\Models\Kod;
 use App\Services\ActionTypeParser;
 use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
 use Filament\Forms\Components\Fieldset;
@@ -12,7 +13,6 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
@@ -20,16 +20,19 @@ use Livewire\Attributes\Lazy;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
+/**
+ * @property Kod $record
+ */
 #[Lazy]
 final class ActionSetupKod extends Component implements HasForms
 {
     use InteractsWithForms;
 
-    public Model $record;
+    public Kod $record;
 
     public bool $is_active;
 
-    public function mount(Model $record): void
+    public function mount(Kod $record): void
     {
         $this->is_active = $record->is_active;
     }
@@ -53,11 +56,11 @@ final class ActionSetupKod extends Component implements HasForms
                             ->hiddenLabel()
                             ->content(function () {
                                 if ($this->record->action) {
-                                    $classWithNamespace = (new ActionTypeParser($this->record->action?->type->action))();
+                                    $classWithNamespace = (new ActionTypeParser($this->record->action->type->action))();
                                     $data = $classWithNamespace::displaySetup($this->record->action->value, $this->record);
-                                    $action = new HtmlString('<span class="italic">'.$this->record->action?->type->action.'</span><br><span class="kod-value-style">'.$data.'</span>');
+                                    $action = new HtmlString('<span class="italic">'.$this->record->action->type->action.'</span><br><span class="kod-value-style">'.$data.'</span>');
 
-                                    $name = $this->record->action?->name;
+                                    $name = $this->record->action->name;
 
                                     return new HtmlString($name ? '<span class="font-bold">'.$name.'</span><br>'.$action : $action);
 
