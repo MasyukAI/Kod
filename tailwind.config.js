@@ -21,4 +21,7 @@ export default {
             },
         },
     },
+    plugins: [
+        require('@tailwindcss/typography'), // Add the Typography plugin here
+    ],
 };

@@ -45,6 +45,6 @@ final class Actions extends ViewRecord
         return $infolist
             ->schema([
                 Livewire::make(ActionSetupKod::class),
-            ]);
+            ])->columns(1);
     }
 }

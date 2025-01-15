@@ -58,7 +58,7 @@ final class ActionSetupKod extends Component implements HasForms
                                 if ($this->record->action) {
                                     $classWithNamespace = (new ActionTypeParser($this->record->action->type->action))();
                                     $data = $classWithNamespace::displaySetup($this->record->action->value, $this->record);
-                                    $action = new HtmlString('<span class="italic">'.$this->record->action->type->action.'</span><br><span class="kod-value-style">'.$data.'</span>');
+                                    $action = new HtmlString('<span class="italic">'.$this->record->action->type->action.'</span><br><div class="prose dark:prose-invert">'.$data.'</div>');
 
                                     $name = $this->record->action->name;
 

@@ -326,5 +326,5 @@ table:has(.hub) thead .fi-ta-header-cell {
 }
 
 .fi-fo-rich-editor-editor {
-    @apply overflow-auto max-h-96;
+    @apply break-words overflow-auto max-h-52;
 }
