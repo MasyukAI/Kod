@@ -6,10 +6,8 @@ namespace App\Livewire;
 
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
-use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
-use hisorange\BrowserDetect\Facade as Browser;
-use Illuminate\Support\Facades\Auth;
+use App\Traits\HasLogSession;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
@@ -18,8 +16,6 @@ use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
-use Stevebauman\Location\Facades\Location;
-use App\Traits\HasLogSession;
 
 final class Kod extends Component
 {
