@@ -54,6 +54,7 @@ final class Kod extends Component
      *     suffix: string|null,
      *     value: string|null,
      *     action_type_id: int|null,
+     *     action: string|null,
      *     key: string|null,
      *     protocol?: string|null,
      *     is_secure?: bool|null,
