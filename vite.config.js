@@ -15,7 +15,7 @@ export default defineConfig({
                 'resources/css/filament/company/theme.css',
                 'resources/css/filament/directory/theme.css',
             ],
-            refresh: [...refreshPaths, 'app/Livewire/**', 'app/Filament/**'],
+            refresh: [...refreshPaths, 'app/Livewire/**', 'app/Filament/**', 'resources/**'],
         }),
     ],
 });

@@ -10,7 +10,6 @@ trait ApexMatrixTheme
     {
         return [
             'chart' => [
-                'background' => '#000000',
                 'foreColor' => '#00FF00',
                 'toolbar' => [
                     'show' => false,
