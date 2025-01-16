@@ -38,7 +38,7 @@ it('truncate preset suffix', function () {
             ->clear('mountedTableActionsData.0.secure_url')
             ->type('mountedTableActionsData.0.secure_url', 'https://www.facebook.com/GoodNight')
             ->waitUsing(3, 700, function () use ($browser) {
-                return $browser->value('mountedTableActionsData.0.secure_url') === 'GoodNight';
+                return $browser->inputValue('mountedTableActionsData.0.secure_url') === 'GoodNight';
             })
             ->assertInputValue('mountedTableActionsData.0.secure_url', 'GoodNight')
             ->press('Save')
