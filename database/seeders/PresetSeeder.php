@@ -68,9 +68,11 @@ final class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Xiaohongshu', 'sub' => 'xiaohongshu', 'prefix' => 'www.xiaohongshu.com/user/profile/'],
             ['action_type_id' => 2, 'name' => 'Bigo Live', 'sub' => 'bigolive', 'prefix' => 'www.bigo.tv/user/'], // allnumber
             ['action_type_id' => 2, 'name' => 'Picsart', 'sub' => 'picsart', 'prefix' => 'picsart.com/u/'],
+            ['action_type_id' => 2, 'name' => 'Pinkery', 'sub' => 'pinkery', 'prefix' => 'pinkary.com/@'],
             ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/'], // allnumber
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@'],
             ['action_type_id' => 2, 'name' => 'Mix', 'sub' => 'mix', 'prefix' => 'mix.com/'],
+            ['action_type_id' => 2, 'name' => 'Bluesky', 'sub' => 'bsky', 'prefix' => 'bsky.app/profile/'],
             ['action_type_id' => 2, 'name' => 'Odnoklassniki', 'sub' => 'ok.ru', 'prefix' => 'ok.ru/profile/'],
             ['action_type_id' => 2, 'name' => 'Codeforces', 'sub' => 'codeforces', 'prefix' => 'codeforces.com/profile/'],
             ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'is_hidden' => 1],
