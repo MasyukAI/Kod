@@ -30,7 +30,7 @@ it('truncate preset suffix', function () {
 
     $this->browse(function (Browser $browser) use ($fb) {
         $browser->loginAs(User::first())
-            ->visit('https://'.env('APP_DOMAIN').'/kods/'.$fb->kod->id.'/actions')
+            ->visit('https://'.config('filament.app_domain').'/kods/'.$fb->kod->id.'/actions')
             ->waitFor('@actions-action')
             ->click('@actions-action')
             ->click('@action-edit')
