@@ -1,0 +1,24 @@
+{
+    "preset": "laravel",
+    "ignore": {
+        "words": [
+            "php",
+            "kod",
+            "kods",
+            "oauth",
+            "passcode",
+            "kod's",
+            "rgb",
+            "infolist",
+            "imessage",
+            "sms",
+            "prefetch",
+            "preconnect",
+            "employeeship",
+            "connectwith",
+            "js",
+            "sizeable"
+        ],
+        "paths": []
+    }
+}

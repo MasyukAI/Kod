@@ -9,6 +9,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
+use Carbon\CarbonImmutable;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
@@ -16,6 +17,9 @@ use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContr
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Permission\PermissionRegistrar;
@@ -27,30 +31,19 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->configureCommands();
+        $this->configureModels();
+        $this->configureDates();
+        $this->configureUrls();
+        $this->configureVite();
+
         app(PermissionRegistrar::class)
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
         FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
 
-        Model::unguard();
-
         Pivot::unguard();
-
-        $this->app->isProduction() || Model::shouldBeStrict();
-
-        Model::preventLazyLoading(! $this->app->isProduction());
-
-        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
-            $class = $model::class;
-
-            info("Attempted to lazy load [{$relation}] on model [{$class}]");
-
-            if (! $this->app->isProduction()) {
-                dd($model, $relation);
-                //                dd("Attempted to lazy load [{$relation}] on model [{$class}]");
-            }
-        });
 
         Relation::morphMap([
             'kod' => 'App\Models\Kod',
@@ -90,8 +83,6 @@ final class AppServiceProvider extends ServiceProvider
                     ->tooltip($tooltip)
             );
         });
-
-        Vite::prefetch(concurrency: 3);
     }
 
     /**
@@ -102,5 +93,61 @@ final class AppServiceProvider extends ServiceProvider
         parent::register();
 
         $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
+    }
+
+    /**
+     * Configure the application's commands.
+     */
+    private function configureCommands(): void
+    {
+        DB::prohibitDestructiveCommands(
+            $this->app->isProduction(),
+        );
+    }
+
+    /**
+     * Configure the application's dates.
+     */
+    private function configureDates(): void
+    {
+        Date::use(CarbonImmutable::class);
+    }
+
+    /**
+     * Configure the application's models.
+     */
+    private function configureModels(): void
+    {
+        Model::unguard();
+
+        Model::shouldBeStrict();
+
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+            $class = $model::class;
+
+            info("Attempted to lazy load [{$relation}] on model [{$class}]");
+
+            if (! $this->app->isProduction()) {
+                dd($model, $relation);
+            }
+        });
+    }
+
+    /**
+     * Configure the application's URLs.
+     */
+    private function configureUrls(): void
+    {
+        URL::forceScheme('https');
+    }
+
+    /**
+     * Configure the application's Vite instance.
+     */
+    private function configureVite(): void
+    {
+        Vite::useAggressivePrefetching();
     }
 }
