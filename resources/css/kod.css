@@ -202,7 +202,7 @@ input[type="password"]::placeholder {
     text-align: center !important;
 }
 
-.fi-modal-content {
+.fi-modal-content, .fi-modal-heading {
     @apply break-words overflow-auto box-border prose-invert prose;
 }
 

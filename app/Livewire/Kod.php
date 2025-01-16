@@ -54,6 +54,7 @@ final class Kod extends Component
      *     value: string|null,
      *     action_type_id: int|null,
      *     action: string|null,
+     *     action_name: string|null,
      *     key: string|null,
      *     protocol?: string|null,
      *     is_secure?: bool|null,
@@ -207,10 +208,18 @@ final class Kod extends Component
     /**
      * Returns the Kod's stored message if not secure, or if the user is authenticated.
      */
-    public function getMessage(): ?string
+    public function getMessage($name = false): ?string
     {
         if (! $this->kod) {
             return null;
+        }
+
+        if ($name) {
+            if ($this->kod->is_secure) {
+                return $this->auth ? $this->kod->action_name : '';
+            }
+
+            return $this->kod->action_name;
         }
 
         if ($this->kod->is_secure) {
@@ -494,6 +503,7 @@ final class Kod extends Component
                     'presets.suffix',
                     'actions.action_type_id',
                     'actions.value',
+                    'actions.name as action_name',
                     'action_types.key',
                     'action_types.protocol',
                     'action_types.action',
