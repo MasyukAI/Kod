@@ -7,12 +7,10 @@ namespace App\Livewire;
 use App\Models\Hub as HubModel;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
-use App\Models\KodLogSession;
 use App\Services\ActionTypeParser;
+use App\Traits\HasLogSession;
 use Exception;
-use hisorange\BrowserDetect\Facade as Browser;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
@@ -22,8 +20,6 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
-use Stevebauman\Location\Facades\Location;
-use App\Traits\HasLogSession;
 
 #[Layout('components.layouts.hub')]
 final class Hub extends Component
@@ -92,7 +88,7 @@ final class Hub extends Component
 
         // 4) Query data & log with kod data
         $this->query();
-        $this->logAndCache();
+        $logId = $this->logAndCache();
 
         // 5) If no hubs found, redirect
         if (is_null($this->hubs)) {
@@ -127,13 +123,17 @@ final class Hub extends Component
     /**
      * Log the visit and cache the log ID.
      */
-    protected function logAndCache(): void
+    protected function logAndCache(): ?string
     {
         if (session('from') !== 'kod') {
             $method = request()->has('qr') ? 'qr' : 'link';
             $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
             Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
+
+            return $logId;
         }
+
+        return null;
     }
 
     /**

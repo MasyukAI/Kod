@@ -7,6 +7,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property string $id
+ */
 final class KodLogSession extends Model
 {
     use HasUlids;

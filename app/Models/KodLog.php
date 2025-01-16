@@ -6,10 +6,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $aggregate
  * @property string $date
+ * @property string $id
  */
 final class KodLog extends Model
 {
@@ -21,12 +23,12 @@ final class KodLog extends Model
         'is_valid' => 'boolean',
     ];
 
-    public function kod()
+    public function kod(): BelongsTo
     {
         return $this->belongsTo(Kod::class);
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

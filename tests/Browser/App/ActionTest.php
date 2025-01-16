@@ -11,7 +11,7 @@ it('truncate preset suffix', function () {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'testkod',
-        'is_active' => false,
+        'is_active' => true,
     ]);
 
     $fb = KodModel::factory()->create([

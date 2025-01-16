@@ -18,7 +18,7 @@ pest()->extend(Tests\DuskTestCase::class)
 */
 
 pest()->extend(Tests\TestCase::class)
-    ->in('Feature');
+    ->in('Feature', 'Unit');
 
 /*
 |--------------------------------------------------------------------------
