@@ -91,6 +91,7 @@ final class PresetSeeder extends Seeder
             ['action_type_id' => 2, 'name' => 'Skype', 'sub' => 'skype', 'prefix' => 'www.skype.com/', 'is_hidden' => 1],
             ['action_type_id' => 2, 'name' => 'Address', 'sub' => 'address', 'is_hidden' => 1],
             ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Goo', 'sub' => 'goo', 'is_hidden' => 1],
         ];
 
         $counter = 1;
