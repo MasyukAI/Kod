@@ -19,9 +19,12 @@ use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Stevebauman\Location\Facades\Location;
+use App\Traits\HasLogSession;
 
 final class Kod extends Component
 {
+    use HasLogSession;
+
     /**
      * @var string The type of input (e.g., 'kod', 'passcode', or 'password').
      */
@@ -604,103 +607,6 @@ final class Kod extends Component
         }
 
         return $logId;
-    }
-
-    /**
-     * Returns a KodLogSession ID, creating a new row only if the user/device data has changed
-     * from the last request in this session.
-     */
-    protected function getLogSessionIdWithChanges(): string
-    {
-        $sessionId = Session::getId();
-        $cacheKey = 'kod_log_session:'.$sessionId;
-
-        // 1. Build the "snapshot" data for this request
-        $locationData = Location::get()->toArray();
-        unset($locationData['driver']);
-
-        $snapshot = [
-            'session_id' => $sessionId,
-            'user_id' => Auth::id(),
-            'ref_id' => $this->getRefId(),
-            'ip' => request()->ip(),
-            'ref_url' => request()->headers->get('referer'),
-            'location' => json_encode($locationData),
-            'user_agent' => Browser::userAgent(),
-            'device_type' => Browser::deviceType(),
-            'device_family' => Browser::deviceFamily(),
-            'device_model' => Browser::deviceModel(),
-            'os_name' => Browser::platformName(),
-            'os_family' => Browser::platformFamily(),
-            'os_version' => Browser::platformVersion(),
-            'browser_name' => Browser::browserName(),
-            'browser_family' => Browser::browserFamily(),
-            'browser_version' => Browser::browserVersion(),
-            'browser_engine' => Browser::browserEngine(),
-            'is_bot' => Browser::isBot(),
-        ];
-
-        // 2. Check what we have in the cache
-        $cachedData = Cache::get($cacheKey);
-        // e.g. $cachedData = ['id' => '...', 'snapshot' => [...]];
-
-        if ($cachedData) {
-            // Compare the new snapshot with the old snapshot
-            if ($this->hasChanges($cachedData['snapshot'], $snapshot)) {
-                // Something changed => create a NEW KodLogSession row
-                $newSession = KodLogSession::create($snapshot);
-
-                // Update the cache with the new row’s ID and the new snapshot
-                Cache::put($cacheKey, [
-                    'id' => $newSession->id,
-                    'snapshot' => $snapshot,
-                ], now()->addHours(2));
-
-                return $newSession->id;
-            }
-
-            // No changes => reuse the same KodLogSession row
-            return $cachedData['id'];
-        }
-
-        // 3. Nothing in cache => first time in this session => create a row
-        $newSession = KodLogSession::create($snapshot);
-
-        // Store ID + snapshot in cache
-        Cache::put($cacheKey, [
-            'id' => $newSession->id,
-            'snapshot' => $snapshot,
-        ], now()->addHours(2));
-
-        return $newSession->id;
-    }
-
-    /**
-     * A helper to detect any difference between the old data array and the new data array.
-     */
-    protected function hasChanges(array $oldData, array $newData): bool
-    {
-        // Compare each key in $newData
-        foreach ($newData as $key => $value) {
-            // If the old data doesn't have this key or the value is different, we have changes
-            if (! array_key_exists($key, $oldData)) {
-                return true;
-            }
-            if ((string) $oldData[$key] !== (string) $value) {
-                return true;
-            }
-        }
-
-        // If every field is identical, no changes
-        return false;
-    }
-
-    /**
-     * Override this method if you have custom affiliate or referral logic.
-     */
-    protected function getRefId(): ?string
-    {
-        return Auth::id();
     }
 
     /**
