@@ -120,7 +120,8 @@
     </div>
 
     <x-filament::modal
-        width="{{ \Filament\Support\Enums\MaxWidth::Prose }}"
+        :close-button="true"
+        width="max-w-[90vw] sm:max-w-md md:max-w-prose"
         displayClasses="displayClasses"
         id="message-dialog"
         :extraModalWindowAttributeBag="new \Illuminate\View\ComponentAttributeBag([
@@ -131,7 +132,7 @@
     </x-filament::modal>
 
     <x-filament::modal
-        width="{{ \Filament\Support\Enums\MaxWidth::Prose }}"
+        width="max-w-[90vw] sm:max-w-md md:max-w-prose"
         displayClasses="displayClasses"
         id="action-unsupported"
         :extraModalWindowAttributeBag="new \Illuminate\View\ComponentAttributeBag([
