@@ -683,16 +683,18 @@ final class KodResource extends Resource
             ]);
     }
 
-    public static function forgetCache($record, $sub = null): void
+    public static function forgetCache($record): void
     {
         $key = 'q_'.$record->country.'$'.$record->kod.'$null';
-        if (auth()->check()) {
-            $userkey = $key.'$'.auth()->id();
-            Cache::forget($userkey);
-        }
         $hub = 'h_'.$record->country.'$'.$record->kod;
+
         Cache::forget($key);
         Cache::forget($hub);
+
+        if (auth()->check()) {
+            Cache::forget($key.'$'.auth()->id());
+            Cache::forget($hub.'$'.auth()->id());
+        }
     }
 
     public static function fullKod($record): string

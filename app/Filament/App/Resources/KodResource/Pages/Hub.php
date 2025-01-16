@@ -207,8 +207,13 @@ final class Hub extends ManageRelatedRecords
 
     public function forgetCache(): void
     {
-        $key = 'h_'.$this->record->country.'$'.$this->record->kod;
-        Cache::forget($key);
+        $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
+
+        Cache::forget($hub);
+
+        if (auth()->check()) {
+            Cache::forget($hub.'$'.auth()->id());
+        }
     }
 
     public function uploadLogo()

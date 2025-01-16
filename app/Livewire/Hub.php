@@ -185,6 +185,10 @@ final class Hub extends Component
         //        $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
+        if (auth()->check()) {
+            $cacheKey .= '$'.auth()->id();
+        }
+
         // Check cache
         $cached = Cache::get($cacheKey);
 

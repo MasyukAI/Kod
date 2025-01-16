@@ -485,13 +485,15 @@ final class Subs extends ManageRelatedRecords
     public function forgetCache($sub): void
     {
         $key = 'q_'.$this->record->country.'$'.$this->record->kod.'$'.$sub;
-        if (auth()->check()) {
-            $userkey = $key.'$'.auth()->id();
-            Cache::forget($userkey);
-        }
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
+
         Cache::forget($key);
         Cache::forget($hub);
+
+        if (auth()->check()) {
+            Cache::forget($key.'$'.auth()->id());
+            Cache::forget($hub.'$'.auth()->id());
+        }
     }
 
     public function form(Form $form): Form

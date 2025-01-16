@@ -40,13 +40,15 @@ final class Edit extends EditRecord
         $kod = $this->record->sub ? $this->record->primary->kod : $this->record->kod;
         $sub = $this->record->sub ? $this->record->kod : null;
         $key = 'q_'.$this->record->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
-        if (auth()->check()) {
-            $userkey = $key.'$'.auth()->id();
-            Cache::forget($userkey);
-        }
-        Cache::forget($key);
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
+
+        Cache::forget($key);
         Cache::forget($hub);
+
+        if (auth()->check()) {
+            Cache::forget($key.'$'.auth()->id());
+            Cache::forget($hub.'$'.auth()->id());
+        }
     }
 
     protected function getSavedNotification(): Notification
