@@ -24,7 +24,7 @@
 
         <span class="w-[70%] break-words text-center">
             <div>{{ $sub->name }}</div>
-{{--            <div>< {{ $inputKod . '/' . $sub->sub }} ></div>--}}
+            <div class="text-gray-400 text-xs">< {{ $inputKod . '/' . $sub->sub }} ></div>
         </span>
     </a>
 </div>

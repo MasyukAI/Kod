@@ -24,9 +24,9 @@
             loading="lazy"
         />
 
-        <span class="min-w-0 flex-1 flex-shrink-0 whitespace-normal text-center">
+        <span class="break-words min-w-0 flex-1 flex-shrink-0 whitespace-normal text-center">
             <div>{{ $getRecord()->name }}</div>
-            <div><span class="break-words">< {{ $getRecord()->fullKod }} ></span></div>
+            <div><span class="text-gray-400 text-xs">< {{ $getRecord()->fullKod }} ></span></div>
         </span>
     </a>
 </div>

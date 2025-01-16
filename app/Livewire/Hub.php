@@ -79,54 +79,57 @@ final class Hub extends Component
             $this->validate();
         }
 
-        // 3) Log the visit (only if the user did NOT come from 'kod')
-        if (session('from') !== 'kod') {
-            $method = request()->has('qr') ? 'qr' : 'link';
-            $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
-            Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
-        }
-
-        // 4) Parse and/or redirect if the format is invalid
+        // 3) Parse and/or redirect if the format is invalid
         if (! $this->parseKodInput()) {
+            $this->logAndCache();
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        // 5) Query data & update the log with kod data
+        // 4) Query data & log with kod data
         $this->query();
-        if (isset($logId) && ! empty($this->hubs)) {
-            // Update the log with the kod data
-            $this->log([], $logId);
-        }
+        $this->logAndCache();
 
-        // 6) If no hubs found, redirect
+        // 5) If no hubs found, redirect
         if (is_null($this->hubs)) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        // 7) Check if the kod is active
+        // 6) Check if the kod is active
         if (! $this->hubs[0]->is_active) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        // 8) Check if the kod is secure (and user is not from 'kod')
+        // 7) Check if the kod is secure (and user is not from 'kod')
         if ($this->hubs[0]->is_secure && session('from') !== 'kod') {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
-        // 9) Compute the image/logo URL
+        // 8) Compute the image/logo URL
         $this->imageUrl = $this->buildImageUrl($this->hubs[0]['kodId']);
 
-        // 10) Clean up any old log session cache
+        // 9) Clean up any old log session cache
         if (isset($logId)) {
             Cache::forget(Session::getId().$this->inputKod);
+        }
+    }
+
+    /**
+     * Log the visit and cache the log ID.
+     */
+    protected function logAndCache(): void
+    {
+        if (session('from') !== 'kod') {
+            $method = request()->has('qr') ? 'qr' : 'link';
+            $logId = $this->log(['accessed_at' => now(), 'method' => $method]);
+            Cache::put(Session::getId().'@'.$this->inputKod, $logId, now()->addHours(2));
         }
     }
 
