@@ -8,10 +8,10 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
-use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
@@ -42,7 +42,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->columnStart(1)
                 ->ipLookup(function () {
-                    return rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false);
+                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
                 })
                 ->live(debounce: 500)
                 ->validationAttribute('phone')

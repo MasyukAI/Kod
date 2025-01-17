@@ -1,0 +1,8 @@
+[
+    {
+        "level": "SEVERE",
+        "message": "https:\/\/kod.test\/livewire\/livewire.min.js?id=38dc8241 0:0 Uncaught SyntaxError: Unexpected token '<'",
+        "source": "javascript",
+        "timestamp": 1737078396192
+    }
+]

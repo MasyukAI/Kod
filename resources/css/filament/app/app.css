@@ -329,4 +329,11 @@ table:has(.hub) thead .fi-ta-header-cell {
     @apply break-words overflow-auto max-h-52;
 }
 
+.prose a {
+    text-decoration: none; /* Remove underline */
+}
+.prose a:hover {
+    text-decoration: underline; /* Add underline on hover */
+}
+
 

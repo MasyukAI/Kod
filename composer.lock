@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2a56e347c9518f78bedd72f88c84122f",
+    "content-hash": "8c0f5f7c4195a8849a151e0df2402127",
     "packages": [
         {
             "name": "andreiio/blade-iconoir",
@@ -265,16 +265,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.337.0",
+            "version": "3.337.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "7e40cecb3ce66749bbd5eaa9f370de48c16acd6c"
+                "reference": "fa70febad922e9868c83bfe03c6d078fc2633e17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/7e40cecb3ce66749bbd5eaa9f370de48c16acd6c",
-                "reference": "7e40cecb3ce66749bbd5eaa9f370de48c16acd6c",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/fa70febad922e9868c83bfe03c6d078fc2633e17",
+                "reference": "fa70febad922e9868c83bfe03c6d078fc2633e17",
                 "shasum": ""
             },
             "require": {
@@ -357,9 +357,9 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.337.0"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.337.1"
             },
-            "time": "2025-01-15T19:58:52+00:00"
+            "time": "2025-01-16T19:12:46+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -1489,16 +1489,16 @@
         },
         {
             "name": "codeat3/blade-simple-icons",
-            "version": "5.22.0",
+            "version": "6.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/codeat3/blade-simple-icons.git",
-                "reference": "36f91b93afe8d8557bfde37bca38245492231b53"
+                "reference": "f2e18bbc6b2ab693191d09be321545b2f8e7c3c4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/codeat3/blade-simple-icons/zipball/36f91b93afe8d8557bfde37bca38245492231b53",
-                "reference": "36f91b93afe8d8557bfde37bca38245492231b53",
+                "url": "https://api.github.com/repos/codeat3/blade-simple-icons/zipball/f2e18bbc6b2ab693191d09be321545b2f8e7c3c4",
+                "reference": "f2e18bbc6b2ab693191d09be321545b2f8e7c3c4",
                 "shasum": ""
             },
             "require": {
@@ -1548,7 +1548,7 @@
             ],
             "support": {
                 "issues": "https://github.com/codeat3/blade-simple-icons/issues",
-                "source": "https://github.com/codeat3/blade-simple-icons/tree/5.22.0"
+                "source": "https://github.com/codeat3/blade-simple-icons/tree/6.2.0"
             },
             "funding": [
                 {
@@ -1556,7 +1556,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-01-13T11:29:57+00:00"
+            "time": "2025-01-13T12:18:53+00:00"
         },
         {
             "name": "codeat3/blade-solar-icons",
@@ -6979,22 +6979,21 @@
         },
         {
             "name": "malzariey/filament-daterangepicker-filter",
-            "version": "2.8.0",
+            "version": "3.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/malzariey/filament-daterangepicker-filter.git",
-                "reference": "8a6950002fe906682a09a4137cf04d3c2a89525a"
+                "reference": "54662f0633f896570ffb9b438bf831845934724f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/malzariey/filament-daterangepicker-filter/zipball/8a6950002fe906682a09a4137cf04d3c2a89525a",
-                "reference": "8a6950002fe906682a09a4137cf04d3c2a89525a",
+                "url": "https://api.github.com/repos/malzariey/filament-daterangepicker-filter/zipball/54662f0633f896570ffb9b438bf831845934724f",
+                "reference": "54662f0633f896570ffb9b438bf831845934724f",
                 "shasum": ""
             },
             "require": {
-                "filament/filament": "^2.0|^3.0",
+                "filament/filament": "^3.0",
                 "illuminate/contracts": "^8.0|^9.0|^10.0|^11.0",
-                "php": "^8.0",
                 "spatie/laravel-package-tools": "^1.16.4"
             },
             "type": "library",
@@ -7034,7 +7033,7 @@
             ],
             "support": {
                 "issues": "https://github.com/malzariey/filament-daterangepicker-filter/issues",
-                "source": "https://github.com/malzariey/filament-daterangepicker-filter/tree/2.8.0"
+                "source": "https://github.com/malzariey/filament-daterangepicker-filter/tree/3.1.2"
             },
             "funding": [
                 {
@@ -7042,7 +7041,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-07-01T22:18:22+00:00"
+            "time": "2025-01-02T06:36:33+00:00"
         },
         {
             "name": "masterminds/html5",
@@ -14236,16 +14235,16 @@
         },
         {
             "name": "ysfkaya/filament-phone-input",
-            "version": "v2.3.7",
+            "version": "v3.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ysfkaya/filament-phone-input.git",
-                "reference": "86eb648fd316b9b167a0f4d3f87ff2359ecf1d68"
+                "reference": "f3ec86f521a9dfbb404defd4ff8117c02e275b04"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ysfkaya/filament-phone-input/zipball/86eb648fd316b9b167a0f4d3f87ff2359ecf1d68",
-                "reference": "86eb648fd316b9b167a0f4d3f87ff2359ecf1d68",
+                "url": "https://api.github.com/repos/ysfkaya/filament-phone-input/zipball/f3ec86f521a9dfbb404defd4ff8117c02e275b04",
+                "reference": "f3ec86f521a9dfbb404defd4ff8117c02e275b04",
                 "shasum": ""
             },
             "require": {
@@ -14294,9 +14293,9 @@
             ],
             "support": {
                 "issues": "https://github.com/ysfkaya/filament-phone-input/issues",
-                "source": "https://github.com/ysfkaya/filament-phone-input/tree/v2.3.7"
+                "source": "https://github.com/ysfkaya/filament-phone-input/tree/v3.1.4"
             },
-            "time": "2024-08-14T11:44:05+00:00"
+            "time": "2024-12-17T16:54:03+00:00"
         }
     ],
     "packages-dev": [
@@ -18462,16 +18461,16 @@
         },
         {
             "name": "wire-elements/wire-spy",
-            "version": "v0.0.9",
+            "version": "v0.0.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wire-elements/wire-spy.git",
-                "reference": "a53ae56255da5d498d58f45d5fedc4abb547de09"
+                "reference": "f65436e622001698fce79f34f984c25067d957c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wire-elements/wire-spy/zipball/a53ae56255da5d498d58f45d5fedc4abb547de09",
-                "reference": "a53ae56255da5d498d58f45d5fedc4abb547de09",
+                "url": "https://api.github.com/repos/wire-elements/wire-spy/zipball/f65436e622001698fce79f34f984c25067d957c2",
+                "reference": "f65436e622001698fce79f34f984c25067d957c2",
                 "shasum": ""
             },
             "require": {
@@ -18503,7 +18502,7 @@
             "description": "Devtools for Livewire",
             "support": {
                 "issues": "https://github.com/wire-elements/wire-spy/issues",
-                "source": "https://github.com/wire-elements/wire-spy/tree/v0.0.9"
+                "source": "https://github.com/wire-elements/wire-spy/tree/v0.0.12"
             },
             "funding": [
                 {
@@ -18511,7 +18510,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-10-15T14:56:26+00:00"
+            "time": "2025-01-03T12:44:33+00:00"
         }
     ],
     "aliases": [],
