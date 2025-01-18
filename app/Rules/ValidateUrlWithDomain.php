@@ -34,7 +34,7 @@ final class ValidateUrlWithDomain implements ValidationRule
         }
 
         // Check if the URL has a meaningful trailing path or resource
-        if (empty($parsedPath) || rtrim($parsedPath, '/') === '' || strlen($parsedPath) <= 1) {
+        if (empty($parsedPath) || rtrim($parsedPath, '/') === '' || mb_strlen($parsedPath) <= 1) {
             $fail('The URL must must include a meaningful trailing path or resource.');
         }
     }
@@ -51,7 +51,7 @@ final class ValidateUrlWithDomain implements ValidationRule
             $allowedPath = $domainParts[1] ?? null;
 
             // Check if the parsed domain matches the allowed domain
-            if (stripos($parsedDomain, $allowedDomainName) !== false) {
+            if (mb_stripos($parsedDomain, $allowedDomainName) !== false) {
                 // If no specific path is required, the domain alone is sufficient
                 if (! $allowedPath) {
                     return true;

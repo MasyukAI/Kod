@@ -19,11 +19,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use Laravel\Sanctum\HasApiTokens;
+use Override;
 use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -164,7 +164,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         $socialiteUser = $this->getSocialiteUser();
 
         // If there's a socialite user and it has an avatar, return that avatar URL
-        if ($socialiteUser instanceof \App\Models\SocialiteUser && $socialiteUser->avatar) {
+        if ($socialiteUser instanceof SocialiteUser && $socialiteUser->avatar) {
             return $socialiteUser->avatar; // Return the avatar from the socialite user
         }
 
@@ -195,7 +195,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         return $this->currentCompany;
     }
 
-    #[\Override]
+    #[Override]
     protected static function booted(): void
     {
         parent::booted();

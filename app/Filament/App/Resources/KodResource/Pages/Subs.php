@@ -57,6 +57,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @property Kod $record
@@ -88,13 +89,13 @@ final class Subs extends ManageRelatedRecords
 
     //    protected ?Preset $preset = null;
 
-    #[\Override]
+    #[Override]
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
         return $parameters['record']->parent_id === null;
     }
 
-    #[\Override]
+    #[Override]
     public static function getNavigationLabel(): string
     {
         return 'Subs';
@@ -114,7 +115,7 @@ final class Subs extends ManageRelatedRecords
 
     }
 
-    #[\Override]
+    #[Override]
     public function mount(int|string $record): void
     {
         parent::mount($record);
@@ -122,7 +123,7 @@ final class Subs extends ManageRelatedRecords
         $this->tenant = Filament::getTenant();
     }
 
-    #[\Override]
+    #[Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -195,7 +196,7 @@ final class Subs extends ManageRelatedRecords
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
-                                    ->icon(fn($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
+                                    ->icon(fn ($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
@@ -215,7 +216,7 @@ final class Subs extends ManageRelatedRecords
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
                                 ->label('Action Type')
-                                ->formatStateUsing(fn($state, $record): \Illuminate\Support\HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
+                                ->formatStateUsing(fn ($state, $record): \Illuminate\Support\HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
@@ -225,7 +226,7 @@ final class Subs extends ManageRelatedRecords
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
-                                ->formatStateUsing(function ($state, $record): \Illuminate\Support\HtmlString {
+                                ->formatStateUsing(function ($state, $record): HtmlString {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $record);
 
@@ -280,7 +281,7 @@ final class Subs extends ManageRelatedRecords
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->actions([
                 Action::make('security')
-                    ->fillForm(fn($record): array => [
+                    ->fillForm(fn ($record): array => [
                         'is_secure' => $record->is_secure,
                         'passcode' => $record->passcode,
                         'password' => $record->password,
@@ -451,7 +452,7 @@ final class Subs extends ManageRelatedRecords
                         'class' => 'subs-create',
                     ])
                     ->createAnother(false)
-                    ->successRedirectUrl(fn($record): string => match ($record->owner_type) {
+                    ->successRedirectUrl(fn ($record): string => match ($record->owner_type) {
                         'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
                         'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => $this->tenant->id]),
                         default => route('filament.dashboard'), // Optional fallback route
@@ -490,7 +491,7 @@ final class Subs extends ManageRelatedRecords
         }
     }
 
-    #[\Override]
+    #[Override]
     public function form(Form $form): Form
     {
         return $form
@@ -528,7 +529,7 @@ final class Subs extends ManageRelatedRecords
                         ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')
                         ->icon('tabler-checkup-list')
                         ->action(function ($state, $livewire, Get $get): void {
-                            if (strlen($state) < 1 || strlen($state) > 33) {
+                            if (mb_strlen($state) < 1 || mb_strlen($state) > 33) {
                                 $this->kodAvailability = false;
 
                                 return;
@@ -667,11 +668,11 @@ final class Subs extends ManageRelatedRecords
                     // The combination of record ID, selected IDs, and the search term.
                     $searchKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->record->id.$search);
 
-                    return Cache::remember($searchKey, now()->addMinutes(10), fn() => Preset::whereNotIn('id', $selectedPresetIds)
+                    return Cache::remember($searchKey, now()->addMinutes(10), fn () => Preset::whereNotIn('id', $selectedPresetIds)
                         ->where('name', 'like', '%'.$search.'%')
                         ->where('is_hidden', 0)
                         ->get()
-                        ->mapWithKeys(fn($preset) => [
+                        ->mapWithKeys(fn ($preset) => [
                             $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
                         ])->toArray());
                 })
@@ -682,10 +683,10 @@ final class Subs extends ManageRelatedRecords
                     // Another stable key for the options without any search term
                     $optionsKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->record->id);
 
-                    return Cache::remember($optionsKey, now()->addMinutes(10), fn() => Preset::whereNotIn('id', $selectedPresetIds)
+                    return Cache::remember($optionsKey, now()->addMinutes(10), fn () => Preset::whereNotIn('id', $selectedPresetIds)
                         ->where('is_hidden', 0)
                         ->get()
-                        ->mapWithKeys(fn($preset) => [
+                        ->mapWithKeys(fn ($preset) => [
                             $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
                         ])
                         ->toArray());
@@ -736,7 +737,7 @@ final class Subs extends ManageRelatedRecords
         $cacheKey = 'selected_preset_ids_'.$this->record->id;
 
         // Attempt to retrieve the selectedPresetIds from the persistent cache.
-        $selectedPresetIds = Cache::remember($cacheKey, now()->addMinutes(10), fn() => Kod::where('parent_id', $this->record->id)
+        $selectedPresetIds = Cache::remember($cacheKey, now()->addMinutes(10), fn () => Kod::where('parent_id', $this->record->id)
             ->whereNotNull('preset_id')
             ->pluck('preset_id')
             ->toArray());

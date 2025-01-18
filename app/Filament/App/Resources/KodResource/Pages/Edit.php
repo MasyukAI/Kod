@@ -14,6 +14,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
+use Override;
 
 /**
  * @property Kod $record
@@ -28,7 +29,7 @@ final class Edit extends EditRecord
 
     protected static ?string $navigationIcon = 'far-edit';
 
-    #[\Override]
+    #[Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -52,7 +53,7 @@ final class Edit extends EditRecord
         }
     }
 
-    #[\Override]
+    #[Override]
     protected function getSavedNotification(): Notification
     {
         return (new KodUpdatedNotification($this->record, $this->record->sub))();

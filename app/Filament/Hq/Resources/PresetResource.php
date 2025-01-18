@@ -16,6 +16,7 @@ use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
+use Override;
 
 final class PresetResource extends Resource
 {
@@ -23,13 +24,13 @@ final class PresetResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[\Override]
+    #[Override]
     public static function getBreadcrumb(): string
     {
         return '';
     }
 
-    #[\Override]
+    #[Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -43,7 +44,7 @@ final class PresetResource extends Resource
                     ->directory('images/presets')
                     ->visibility('public')
                     ->acceptedFileTypes(['image/svg+xml'])
-                    ->getUploadedFileNameForStorageUsing(fn ($record): string => strtolower(str_replace(' ', '', $record->name)).'.svg'),
+                    ->getUploadedFileNameForStorageUsing(fn ($record): string => mb_strtolower(str_replace(' ', '', $record->name)).'.svg'),
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -56,14 +57,14 @@ final class PresetResource extends Resource
             ]);
     }
 
-    #[\Override]
+    #[Override]
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
                 ImageColumn::make('logo')
                     ->defaultImageUrl(function ($record) {
-                        $name = strtolower(str_replace(' ', '', $record->name));
+                        $name = mb_strtolower(str_replace(' ', '', $record->name));
                         $timestamp = \Carbon\Carbon::now()->timestamp; // Get the current timestamp
 
                         return Storage::url('images/presets/'.$name.'.svg');
@@ -106,7 +107,7 @@ final class PresetResource extends Resource
             ]);
     }
 
-    #[\Override]
+    #[Override]
     public static function getRelations(): array
     {
         return [
@@ -114,7 +115,7 @@ final class PresetResource extends Resource
         ];
     }
 
-    #[\Override]
+    #[Override]
     public static function getPages(): array
     {
         return [

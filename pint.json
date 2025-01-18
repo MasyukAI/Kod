@@ -1,9 +1,6 @@
 {
     "preset": "laravel",
-    "exclude": [
-        "config",
-        "bootstrap",
-        "tests",
+    "notPath": [
         "app/Models/User.php",
         "app/Livewire/App/QrKod.php"
     ],

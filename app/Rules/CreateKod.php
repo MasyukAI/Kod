@@ -18,7 +18,7 @@ final readonly class CreateKod implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (strlen((string) $value) < 5 || strlen((string) $value) > 30) {
+        if (mb_strlen((string) $value) < 5 || mb_strlen((string) $value) > 30) {
             $fail('The Kod must be between 5 and 30 characters.');
 
             return;

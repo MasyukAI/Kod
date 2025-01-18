@@ -6,12 +6,13 @@ namespace App\Filament\Hq\Resources\ProductResource\Pages;
 
 use App\Filament\Hq\Resources\ProductResource;
 use Filament\Resources\Pages\CreateRecord;
+use Override;
 
 final class CreateProduct extends CreateRecord
 {
     protected static string $resource = ProductResource::class;
 
-    #[\Override]
+    #[Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['price'] *= 100;

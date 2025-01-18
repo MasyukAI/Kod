@@ -478,7 +478,7 @@ final class Kod extends Component
             $cacheKey .= '$'.auth()->id();
         }
 
-        $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn() => KodModel::withoutGlobalScope('owner')
+        $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn () => KodModel::withoutGlobalScope('owner')
             ->leftJoin('actions', function ($join): void {
                 $join->on('kods.id', '=', 'actions.kod_id')
                     ->where('actions.is_active', true);

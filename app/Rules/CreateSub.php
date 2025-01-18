@@ -18,7 +18,7 @@ final class CreateSub implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (strlen((string) $value) < 1 || strlen((string) $value) > 33) {
+        if (mb_strlen((string) $value) < 1 || mb_strlen((string) $value) > 33) {
             $fail('The Sub must not exceed 33 characters.');
         }
 

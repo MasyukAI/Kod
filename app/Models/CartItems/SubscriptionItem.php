@@ -8,9 +8,7 @@ use App\Contracts\CartItemInterface;
 
 final class SubscriptionItem implements CartItemInterface
 {
-    public function __construct(private $id, private $name, private $price, private $duration = 'monthly')
-    {
-    }
+    public function __construct(private $id, private $name, private $price, private $duration = 'monthly') {}
 
     public function getCartData(): array
     {

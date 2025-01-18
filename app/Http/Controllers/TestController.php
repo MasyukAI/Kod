@@ -8,7 +8,7 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 
 final class TestController extends Controller
 {
-    //Create a lookup function for display
+    // Create a lookup function for display
     public function lookup(): void
     {
         //        dd(request()->server());

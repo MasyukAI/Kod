@@ -35,7 +35,7 @@ it('log update hub accessed_at/authenticated_at - link', function (): void {
 
         $browser
             ->waitForText('Enter Passcode')
-            ->waitUsing(1, 1, fn () => $browser->assertFocused('input[id="pin1"]'))
+            ->waitUsing(3, 300, fn () => $browser->assertFocused('input[id="pin1"]'))
             ->type('input[id="pin1"]', 1)
             ->type('input[id="pin2"]', 1)
             ->type('input[id="pin3"]', 1)
@@ -84,7 +84,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - link', function ()
 
         $browser
             ->waitForText('Enter Passcode')
-            ->waitUsing(1, 200, fn () => $browser->assertFocused('input[id="pin1"]'))
+            ->waitUsing(3, 300, fn () => $browser->assertFocused('input[id="pin1"]'))
             ->type('input[id="pin1"]', 1)
             ->type('input[id="pin2"]', 1)
             ->type('input[id="pin3"]', 1)

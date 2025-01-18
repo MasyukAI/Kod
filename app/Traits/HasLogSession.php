@@ -34,7 +34,7 @@ trait HasLogSession
 
     protected function createSessionSnapshot(): array
     {
-        $locationData = Location::get()->toArray() ?? [];
+        $locationData = Location::get()->toArray();
         unset($locationData['driver']);
 
         return [

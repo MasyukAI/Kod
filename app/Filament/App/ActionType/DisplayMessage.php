@@ -26,10 +26,10 @@ final class DisplayMessage implements ActionTypeInterface
     public static function getFields($ownerRecord): array
     {
         return [
-            /** @phpstan-ignore-next-line */
+            /** @phpstan-ignore method.notFound */
             RichEditor::make('message')
                 ->tooltip('Characters includes underlying HTML tags')
-                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - strlen((string) $state) : $component->getMaxLength()).' characters remaining'
+                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - mb_strlen((string) $state) : $component->getMaxLength()).' characters remaining'
                 )
                 ->maxLength(3000)
                 ->label('Message')
@@ -39,7 +39,7 @@ final class DisplayMessage implements ActionTypeInterface
                     // Ensure $state is always a string
                     $state = (string) $state;
 
-                    if (strlen($state) > 0 && strlen($state) <= 3000) {
+                    if (mb_strlen($state) > 0 && mb_strlen($state) <= 3000) {
                         self::setValidAction();
                     } else {
                         self::setValidAction(false);

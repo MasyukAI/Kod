@@ -30,7 +30,7 @@ trait BackToMain
                 ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.subs',
                     [
                         'record' => $record->primary->id,
-                        'tenant' => $tenant?->id
+                        'tenant' => $tenant?->id,
                     ])),
         ];
     }

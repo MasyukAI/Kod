@@ -20,9 +20,7 @@ final readonly class DeleteUser implements DeletesUsers
          * The company deleter implementation.
          */
         private DeletesCompanies $deletesCompanies
-    )
-    {
-    }
+    ) {}
 
     /**
      * Delete the given user.
@@ -45,7 +43,7 @@ final readonly class DeleteUser implements DeletesUsers
     {
         $user->companies()->detach();
 
-        $user->ownedCompanies->each(function (Company $company): void {
+        $user->ownedCompanies->each(function ($company): void {
             $this->deletesCompanies->delete($company);
         });
     }

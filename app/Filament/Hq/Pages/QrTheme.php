@@ -86,7 +86,7 @@ final class QrTheme extends Page implements HasForms
                                     $query->withoutGlobalScope('owner');
                                 }])->where('is_theme', 1)->get();
 
-                                return $qr->mapWithKeys(fn($item) =>
+                                return $qr->mapWithKeys(fn ($item) =>
                                     /** @var Qr $item */
                                     [$item->kod_id => $item->kod->name]);
                             })
@@ -101,7 +101,7 @@ final class QrTheme extends Page implements HasForms
                                     'user_id' => User::first()->id,
                                     'kod' => $data['sub'],
                                     'name' => $data['name'],
-                                    'sub' => 'qr/' . $data['sub'],
+                                    'sub' => 'qr/'.$data['sub'],
                                 ]);
 
                                 /** @var Qr $qr */
@@ -133,7 +133,7 @@ final class QrTheme extends Page implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->extraAttributes(['class' => 'mx-auto'])
-                            ->content(fn(): \Illuminate\Support\HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
+                            ->content(fn (): \Illuminate\Support\HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
@@ -360,17 +360,17 @@ final class QrTheme extends Page implements HasForms
                             ->live()
                             ->preload()
                             ->searchable()
-                            ->options(fn() => Cache::remember('system_qr_logos', now()->addWeek(), fn() => $this->kod->getMedia('system-qr-logos')
-                                ->mapWithKeys(fn($item) => [
+                            ->options(fn () => Cache::remember('system_qr_logos', now()->addWeek(), fn () => $this->kod->getMedia('system-qr-logos')
+                                ->mapWithKeys(fn ($item) => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
                                         'name' => $item->name,
                                     ])->render(),
                                 ])->toArray()))
                             ->afterStateUpdated(fn (): null => $this->tempLogo = null)
-                            ->getSearchResultsUsing(fn(string $search) => $this->kod->getMedia('system-qr-logos')
-                                ->filter(fn($item): bool => str_contains($item->name, $search))
-                                ->mapWithKeys(fn($item) => [
+                            ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('system-qr-logos')
+                                ->filter(fn ($item): bool => str_contains($item->name, $search))
+                                ->mapWithKeys(fn ($item) => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
                                         'name' => $item->name,
@@ -547,7 +547,7 @@ final class QrTheme extends Page implements HasForms
             'merge' => $merge,
         ]));
 
-        return Cache::remember($cacheKey, now()->addMinutes(30), fn() => $gen->generate('qr-design'));
+        return Cache::remember($cacheKey, now()->addMinutes(30), fn () => $gen->generate('qr-design'));
     }
 
     public function save(): void
@@ -606,9 +606,9 @@ final class QrTheme extends Page implements HasForms
     {
         $hex = ltrim((string) $hex, '#');
 
-        $r = hexdec(substr($hex, 0, 2));
-        $g = hexdec(substr($hex, 2, 2));
-        $b = hexdec(substr($hex, 4, 2));
+        $r = hexdec(mb_substr($hex, 0, 2));
+        $g = hexdec(mb_substr($hex, 2, 2));
+        $b = hexdec(mb_substr($hex, 4, 2));
 
         return [
             'r' => $r,
@@ -625,6 +625,7 @@ final class QrTheme extends Page implements HasForms
         if ($hex) {
             return preg_match($hexColorRegex, (string) $hex) === 1;
         }
+
         return false;
     }
 }

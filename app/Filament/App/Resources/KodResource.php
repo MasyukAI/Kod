@@ -57,6 +57,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
+use Override;
 
 final class KodResource extends Resource
 {
@@ -66,7 +67,7 @@ final class KodResource extends Resource
 
     protected static ?int $navigationSort = 0;
 
-    #[\Override]
+    #[Override]
     public static function getNavigationIcon(): string
     {
         return Icon::KOD->value;
@@ -76,7 +77,7 @@ final class KodResource extends Resource
 
     // protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
-    #[\Override]
+    #[Override]
     public static function table(Table $table): Table
     {
         /** @var Company|null $tenant */
@@ -145,7 +146,7 @@ final class KodResource extends Resource
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
-                                    ->icon(fn($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
+                                    ->icon(fn ($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
@@ -172,7 +173,7 @@ final class KodResource extends Resource
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
-                                ->formatStateUsing(function ($state, $record): \Illuminate\Support\HtmlString {
+                                ->formatStateUsing(function ($state, $record): HtmlString {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $record);
 
@@ -205,7 +206,7 @@ final class KodResource extends Resource
                     ->mountUsing(function ($livewire): void {
                         $livewire->kodAvailability = null;
                     })
-                    ->fillForm(fn(): array => [
+                    ->fillForm(fn (): array => [
                         'affix' => 'suffix',
                     ])
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
@@ -219,13 +220,13 @@ final class KodResource extends Resource
                         'class' => 'kods-create',
                     ])
                     ->createAnother(false)
-                    ->successRedirectUrl(fn($record): string => match ($record->owner_type) {
+                    ->successRedirectUrl(fn ($record): string => match ($record->owner_type) {
                         'user' => route('filament.app.resources.kods.actions', ['record' => $record->id]),
                         'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => $tenant->id]),
                         default => route('filament.dashboard'), // Optional fallback route
                     })
                     ->successNotification(fn ($record) => (new KodCreatedNotification($record))())
-                    ->mutateFormDataUsing(function (array $data) use($tenant): array {
+                    ->mutateFormDataUsing(function (array $data) use ($tenant): array {
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
                         } elseif (Filament::getCurrentPanel()->getId() === 'company') {
@@ -256,7 +257,7 @@ final class KodResource extends Resource
 
         return [
             Action::make('security')
-                ->fillForm(fn($record): array => [
+                ->fillForm(fn ($record): array => [
                     'is_secure' => $record->is_secure,
                 ])
                 ->action(function (array $data, $record): void {
@@ -315,7 +316,7 @@ final class KodResource extends Resource
                     ->icon('bi-arrow-return-left')
                     ->color('primary')
                     ->label('Actions')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.actions',
                         [
                             'record' => $record->id,
@@ -327,7 +328,7 @@ final class KodResource extends Resource
                     ->color('primary')
                     ->icon('untitledui-code-snippet-02')
                     ->label('Subs')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.subs',
                         [
                             'record' => $record->id,
@@ -339,7 +340,7 @@ final class KodResource extends Resource
                     ->color('primary')
                     ->icon('heroicon-c-at-symbol')
                     ->label('Hub')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.hub',
                         [
                             'record' => $record->id,
@@ -350,7 +351,7 @@ final class KodResource extends Resource
                 Action::make('edit')
                     ->icon('far-edit')
                     ->color('primary')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.edit',
                         [
                             'record' => $record->id,
@@ -362,7 +363,7 @@ final class KodResource extends Resource
                     ->icon('solar-qr-code-outline')
                     ->color('primary')
                     ->label('QR')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.qr',
                         [
                             'record' => $record->id,
@@ -373,7 +374,7 @@ final class KodResource extends Resource
                 Action::make('share')
                     ->color('primary')
                     ->icon('phosphor-share-network-bold')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.share',
                         [
                             'record' => $record->id,
@@ -384,7 +385,7 @@ final class KodResource extends Resource
                 Action::make('insights')
                     ->icon('carbon-ibm-aiops-insights')
                     ->color('primary')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.insights',
                         [
                             'record' => $record->id,
@@ -395,7 +396,7 @@ final class KodResource extends Resource
                 Action::make('analytics')
                     ->icon('majestic-analytics-plus-line')
                     ->color('primary')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.analytics',
                         [
                             'record' => $record->id,
@@ -406,7 +407,7 @@ final class KodResource extends Resource
                 Action::make('overview')
                     ->icon('bi-eye')
                     ->color('primary')
-                    ->url(fn($record) => route(
+                    ->url(fn ($record) => route(
                         'filament.'.$currentPanelId.'.resources.kods.overview',
                         [
                             'record' => $record->id,
@@ -422,7 +423,7 @@ final class KodResource extends Resource
         ];
     }
 
-    #[\Override]
+    #[Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -466,7 +467,7 @@ final class KodResource extends Resource
 //                        ->color(fn ($livewire) => dd($livewire))
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $livewire, string $state): void {
-                            if (strlen($state) < 5 || strlen($state) > 30) {
+                            if (mb_strlen($state) < 5 || mb_strlen($state) > 30) {
                                 $livewire->kodAvailability = false;
 
                                 $livewire->resetErrorBag('data.kod');
@@ -522,6 +523,7 @@ final class KodResource extends Resource
                         if ($affix === 'prefix') {
                             return $country ? $country.' / kod' : 'kod';
                         }
+
                         return $country ? $country.' / ' : '';
                     }, isInline: true)
                     ->suffix(fn (Get $get): string => $get('affix') === 'suffix' ? 'kod' : '', isInline: true)
@@ -537,17 +539,18 @@ final class KodResource extends Resource
                 Checkbox::make('country')
                     ->disabled(fn (): bool => ! auth()->user()?->country_code)
                     ->live()
-                    ->label(function (Get $get): string|\Illuminate\Support\HtmlString {
+                    ->label(function (Get $get): string|HtmlString {
                         $country = auth()->user()?->country_code;
 
                         if ($country) {
                             return 'Country Prefix ('.$country.')';
                         }
+
                         return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');
                     })
                     ->afterStateUpdated(function (Get $get, $livewire): void {
                         $livewire->kodAvailability = null;
-                        if (strlen((string) $get('kod')) > 5) {
+                        if (mb_strlen((string) $get('kod')) > 5) {
                             $livewire->checkAvailability = true;
                         }
                     })
@@ -564,7 +567,7 @@ final class KodResource extends Resource
                     ->live()
                     ->afterStateUpdated(function (Get $get, $livewire): void {
                         $livewire->kodAvailability = null;
-                        if (strlen((string) $get('kod')) > 5) {
+                        if (mb_strlen((string) $get('kod')) > 5) {
                             $livewire->checkAvailability = true;
                         }
                     })
@@ -671,13 +674,13 @@ final class KodResource extends Resource
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
     }
 
-    #[\Override]
+    #[Override]
     public static function getRecordTitle($record): string|null|Htmlable
     {
         return $record->kod;
     }
 
-    #[\Override]
+    #[Override]
     public static function getRecordSubNavigation(Page $page): array
     {
         return $page->generateNavigationItems([
@@ -694,7 +697,7 @@ final class KodResource extends Resource
         ]);
     }
 
-    #[\Override]
+    #[Override]
     public static function getPages(): array
     {
         return [
@@ -711,7 +714,7 @@ final class KodResource extends Resource
         ];
     }
 
-    #[\Override]
+    #[Override]
     public static function getRelations(): array
     {
         return [

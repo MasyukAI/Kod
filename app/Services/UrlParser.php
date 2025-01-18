@@ -6,10 +6,10 @@ namespace App\Services;
 
 final class UrlParser
 {
-    public static function urlToHost($value): string
+    public static function urlToHost(string $value): string
     {
         // Parse the URL and get the host
-        $host = parse_url((string) $value)['host'] ?? '';
+        $host = parse_url($value)['host'] ?? '';
 
         // Split the host into parts
         $parts = explode('.', $host);

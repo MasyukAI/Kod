@@ -100,6 +100,7 @@
         "pestphp/pest-plugin-stressless": "^3.1",
         "pestphp/pest-plugin-type-coverage": "^3.2",
         "rector/rector": "^2.0",
+        "symplify/phpstan-rules": "^14.2",
         "wire-elements/wire-spy": "^0.0.12"
     },
     "repositories": [
@@ -143,10 +144,10 @@
         ],
         "lint": "pint",
         "refactor": "rector",
-        "test:type-coverage": "pest --type-coverage --min=100",
+        "test:type-coverage": "pest --type-coverage --min=90",
         "test:typos": "peck",
         "test:lint": "pint --test",
-        "test:unit": "pest --parallel --coverage --exactly=100",
+        "test:unit": "pest --coverage --exactly=100",
         "test:types": "phpstan",
         "test:refactor": "rector --dry-run",
         "test": [

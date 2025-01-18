@@ -27,7 +27,7 @@ final class CompanyPolicy
     {
         return true;
 
-        return $user->can('view_team');
+        //        return $user->can('view_team');
     }
 
     /**

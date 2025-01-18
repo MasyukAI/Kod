@@ -8,9 +8,7 @@ use App\Contracts\CartItemInterface;
 
 final class KodItem implements CartItemInterface
 {
-    public function __construct(private $id, private $name, private $price, private $duration = 'lifetime')
-    {
-    }
+    public function __construct(private $id, private $name, private $price, private $duration = 'lifetime') {}
 
     public function getCartData(): array
     {

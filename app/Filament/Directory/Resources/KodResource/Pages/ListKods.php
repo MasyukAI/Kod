@@ -7,6 +7,7 @@ namespace App\Filament\Directory\Resources\KodResource\Pages;
 use App\Filament\Directory\Resources\KodResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Override;
 
 final class ListKods extends ListRecords
 {
@@ -14,7 +15,7 @@ final class ListKods extends ListRecords
 
     protected static ?string $title = '';
 
-    #[\Override]
+    #[Override]
     public static function canAccess(array $parameters = []): bool
     {
         return true;

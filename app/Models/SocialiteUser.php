@@ -57,8 +57,6 @@ final class SocialiteUser extends Model implements FilamentSocialiteUserContract
 
     public function getUser(): Authenticatable
     {
-        assert($this->user instanceof Authenticatable);
-
         return $this->user;
     }
 }

@@ -7,6 +7,7 @@ namespace App\Filament\Hq\Resources\ProductResource\Pages;
 use App\Filament\Hq\Resources\ProductResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Override;
 
 final class EditProduct extends EditRecord
 {
@@ -19,7 +20,7 @@ final class EditProduct extends EditRecord
         ];
     }
 
-    #[\Override]
+    #[Override]
     protected function mutateFormDataBeforeFill(array $data): array
     {
         $data['price'] /= 100;
@@ -27,7 +28,7 @@ final class EditProduct extends EditRecord
         return $data;
     }
 
-    #[\Override]
+    #[Override]
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $data['price'] *= 100;

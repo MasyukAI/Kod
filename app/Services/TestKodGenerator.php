@@ -37,11 +37,11 @@ final class TestKodGenerator
         for ($i = 0; $i < $middlePartLength; $i++) {
             if ($i === $numberPosition) {
                 // Add a number at the designated position
-                $middlePart .= $numbers[random_int(0, strlen($numbers) - 1)];
+                $middlePart .= $numbers[random_int(0, mb_strlen($numbers) - 1)];
             } else {
                 // Add either a letter or a number
                 $pool = $letters.$numbers;
-                $middlePart .= $pool[random_int(0, strlen($pool) - 1)];
+                $middlePart .= $pool[random_int(0, mb_strlen($pool) - 1)];
             }
         }
 
@@ -49,15 +49,15 @@ final class TestKodGenerator
         $middlePart = str_shuffle($middlePart);
 
         // Ensure the first and last characters are always letters
-        $firstChar = $letters[random_int(0, strlen($letters) - 1)];
-        $lastChar = $letters[random_int(0, strlen($letters) - 1)];
+        $firstChar = $letters[random_int(0, mb_strlen($letters) - 1)];
+        $lastChar = $letters[random_int(0, mb_strlen($letters) - 1)];
 
         // Construct the final random string
         $randomString = $firstChar.$middlePart.$lastChar;
 
         // Append a random special character to the end
-        $specialChar = $specialCharacters[random_int(0, strlen($specialCharacters) - 1)];
-        $specialChar2 = $specialCharacters[random_int(0, strlen($specialCharacters) - 1)];
+        $specialChar = $specialCharacters[random_int(0, mb_strlen($specialCharacters) - 1)];
+        $specialChar2 = $specialCharacters[random_int(0, mb_strlen($specialCharacters) - 1)];
         $randomString .= $specialChar;
 
         return $randomString.'test'.$specialChar2.'kod';

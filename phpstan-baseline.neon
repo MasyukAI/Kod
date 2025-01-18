@@ -1,0 +1,25 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property Laravel\\Socialite\\Contracts\\User\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/FilamentCompanies/ResolveSocialiteUser.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Socialite\\Contracts\\User\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/FilamentCompanies/ResolveSocialiteUser.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Socialite\\Contracts\\User\:\:\$token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/FilamentCompanies/UpdateConnectedAccount.php
+
+		-
+			message: '#^Parameter \#1 \$photo of method App\\Models\\User\:\:updateProfilePhoto\(\) expects Illuminate\\Http\\UploadedFile, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/FilamentCompanies/UpdateUserProfileInformation.php

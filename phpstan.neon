@@ -1,6 +1,7 @@
 includes:
     - vendor/larastan/larastan/extension.neon
     - vendor/nesbot/carbon/extension.neon
+    - phpstan-baseline.neon
 
 parameters:
 
@@ -10,13 +11,16 @@ parameters:
     # Level 10 is the highest level
     level: 5
 
-    treatPhpDocTypesAsCertain: false
+
 
     ignoreErrors:
-            - '#Method App\\Models\\User::socialiteUsers\(\) should return.*#'
+        - '#Method App\\Models\\User::socialiteUsers\(\) should return.*#'
+
+
 
 #    ignoreErrors:
 #        - '#PHPDoc tag @var#'
-#
+#    - '#Call to an undefined method Illuminate\\Support\\HigherOrder#'
+#    treatPhpDocTypesAsCertain: false
 #    excludePaths:
 #        - ./*/*/FileToBeExcluded.php

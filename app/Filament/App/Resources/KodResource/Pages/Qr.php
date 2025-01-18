@@ -14,6 +14,7 @@ use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
+use Override;
 
 final class Qr extends ViewRecord
 {
@@ -25,7 +26,7 @@ final class Qr extends ViewRecord
 
     protected static ?string $navigationIcon = 'solar-qr-code-outline';
 
-    #[\Override]
+    #[Override]
     public function getTitle(): HtmlString
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -33,7 +34,7 @@ final class Qr extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">QR</span></span>'));
     }
 
-    #[\Override]
+    #[Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist

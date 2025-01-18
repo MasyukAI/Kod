@@ -13,6 +13,7 @@ use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
+use Override;
 
 /**
  * @property Kod $record
@@ -27,7 +28,7 @@ final class Share extends ViewRecord
 
     protected static ?string $navigationIcon = 'phosphor-share-network-bold';
 
-    #[\Override]
+    #[Override]
     public function getTitle(): HtmlString
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -35,7 +36,7 @@ final class Share extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">Share</span></span>'));
     }
 
-    #[\Override]
+    #[Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist

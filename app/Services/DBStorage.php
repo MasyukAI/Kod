@@ -9,11 +9,12 @@ use Wearepixel\Cart\CartCollection;
 
 final class DBStorage
 {
-    public function get($key): \Wearepixel\Cart\CartCollection|array
+    public function get($key): CartCollection|array
     {
         if ($this->has($key)) {
             return new CartCollection(CartStorage::find($key)->cart_data);
         }
+
         return [];
     }
 

@@ -10,11 +10,12 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Pages\Auth\EditProfile as BaseEditProfile;
+use Override;
 use Stevebauman\Location\Facades\Location;
 
 final class EditProfile extends BaseEditProfile
 {
-    #[\Override]
+    #[Override]
     public function form(Form $form): Form
     {
         return $form
@@ -35,18 +36,18 @@ final class EditProfile extends BaseEditProfile
                     ->required()
                     ->afterStateUpdated(function (Set $set, $state): void {
                         $country = Country::where('name', $state)->value('iso2');
-                        $set('country_code', strtolower($country));
+                        $set('country_code', mb_strtolower($country));
                     }),
                 Hidden::make('country_code'),
             ]);
     }
 
-    #[\Override]
+    #[Override]
     protected function mutateFormDataBeforeFill(array $data): array
     {
         if (empty($data['country_code'])) {
             $data['country'] = Location::get()->countryName;
-            $data['country_code'] = strtolower(Location::get()->countryCode);
+            $data['country_code'] = mb_strtolower(Location::get()->countryCode);
         }
 
         return $data;

@@ -11,6 +11,7 @@ use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Override;
 
 /**
  * @property Role $record
@@ -28,11 +29,11 @@ final class EditRole extends EditRecord
         ];
     }
 
-    #[\Override]
+    #[Override]
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $this->permissions = collect($data)
-            ->reject(fn($permission, $key): bool => in_array($key, ['name', 'guard_name', 'select_all', Utils::getTenantModelForeignKey()]))
+            ->reject(fn ($permission, $key): bool => in_array($key, ['name', 'guard_name', 'select_all', Utils::getTenantModelForeignKey()]))
             ->values()
             ->flatten()
             ->unique();

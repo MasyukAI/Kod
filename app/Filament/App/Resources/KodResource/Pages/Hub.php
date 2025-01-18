@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Override;
 
 /**
  * @property Kod $record
@@ -45,19 +46,19 @@ final class Hub extends ManageRelatedRecords
 
     protected $hubIds;
 
-    #[\Override]
+    #[Override]
     public static function getNavigationIcon(): string
     {
         return Icon::HUB->value;
     }
 
-    #[\Override]
+    #[Override]
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
         return $parameters['record']->parent_id === null;
     }
 
-    #[\Override]
+    #[Override]
     public static function getNavigationLabel(): string
     {
         return 'Hub';
@@ -81,7 +82,7 @@ final class Hub extends ManageRelatedRecords
 
     }
 
-    #[\Override]
+    #[Override]
     public function mount(int|string $record): void
     {
         parent::mount($record);
@@ -93,7 +94,7 @@ final class Hub extends ManageRelatedRecords
         $this->record->update(['theme' => $value ? null : 'light']);
     }
 
-    #[\Override]
+    #[Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -174,7 +175,7 @@ final class Hub extends ManageRelatedRecords
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => (new SubAttachedNotification($record, $this->record))())
-                    ->recordSelect(function (Select $select): \Filament\Forms\Components\Select {
+                    ->recordSelect(function (Select $select): Select {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
                         return $select->placeholder(fn (): \Illuminate\Support\HtmlString => new HtmlString('Select </>'))
@@ -189,15 +190,15 @@ final class Hub extends ManageRelatedRecords
                                     ->whereNotIn('id', $this->hubIds)
                                     ->get();
 
-                                return $subs->mapWithKeys(fn($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
+                                return $subs->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
                             })
-                            ->options(fn() => collect(
+                            ->options(fn () => collect(
                                 $this->record->subs()->where('kods.is_active', true)
                                     ->with('preset')
                                     ->whereNotIn('id', $this->hubIds)
                                     ->with('action')
                                     ->get()
-                            )->mapWithKeys(fn($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray());
+                            )->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray());
                     }),
             ])
             ->defaultSort('sort', 'asc')
@@ -223,7 +224,7 @@ final class Hub extends ManageRelatedRecords
                 ->collection('hub-logos')
                 ->disk('spaces')
                 ->visibility('public')
-                ->customProperties(fn(): array => ['country' => $this->record->country])
+                ->customProperties(fn (): array => ['country' => $this->record->country])
                 ->image()
                 ->imageEditor()
                 ->required()

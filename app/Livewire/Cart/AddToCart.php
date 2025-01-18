@@ -40,13 +40,13 @@ final class AddToCart extends Component
             ->get($this->name);
     }
 
-    private function findItem($itemId, $itemType)
-    {
-        // Logic to find item based on its type
-        return match ($itemType) {
-            'kod' => Kod::find($itemId),
-            'subscription' => Subscription::find($itemId),
-            default => null,
-        };
-    }
+    //    private function findItem($itemId, $itemType)
+    //    {
+    //        // Logic to find item based on its type
+    //        return match ($itemType) {
+    //            'kod' => Kod::find($itemId),
+    //            'subscription' => Subscription::find($itemId),
+    //            default => null,
+    //        };
+    //    }
 }

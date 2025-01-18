@@ -184,6 +184,7 @@ final class OpenSecureURL implements ActionTypeInterface
         if ($ownerRecord->preset_id) {
             return $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
         }
+
         return $value;
     }
 
@@ -194,6 +195,7 @@ final class OpenSecureURL implements ActionTypeInterface
 
             return '<a target="_blank" href="https://'.$link.'">'.$link.'</a>';
         }
+
         return '<a target="_blank" href="https://'.$value.'">'.$value.'</a>';
     }
 
@@ -201,14 +203,15 @@ final class OpenSecureURL implements ActionTypeInterface
     {
         $value = $kod->value ?? $kod->action->value;
 
-        $host = strtolower((string) self::extractWebName('https://'.$value));
+        $host = mb_strtolower((string) self::extractWebName('https://'.$value));
 
         $imagePath = 'images/presets/'.$host.'.svg';
 
         if (Storage::exists($imagePath)) {
             return $host;
         }
-        return strtolower((new ReflectionClass(self::class))->getShortName());
+
+        return mb_strtolower((new ReflectionClass(self::class))->getShortName());
     }
 
     public static function url($value, $preset): string
@@ -216,6 +219,7 @@ final class OpenSecureURL implements ActionTypeInterface
         if ($preset) {
             return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
         }
+
         return 'https://'.$value;
     }
 
@@ -224,6 +228,7 @@ final class OpenSecureURL implements ActionTypeInterface
         if ($kod->preset_id) {
             return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
         }
+
         return 'https://'.$kod->value;
     }
 }

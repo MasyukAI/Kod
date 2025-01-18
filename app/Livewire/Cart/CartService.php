@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Livewire\Cart;
 
 use App\Contracts\CartItemInterface;
+use App\Models\CartItems\KodItem;
+use App\Models\CartItems\SubscriptionItem;
 use Exception;
 use Livewire\Component;
 use Wearepixel\Cart\Facades\CartFacade as Cart;
@@ -14,7 +16,7 @@ final class CartService extends Component
     public static function removeItem($id): void
     {
         Cart::session(auth()->id())->remove($id);
-        self::dispatch('cartUpdated');
+        (new self())->dispatch('cartUpdated');
     }
 
     public function mount(): void {}
@@ -60,7 +62,7 @@ final class CartService extends Component
         return Cart::getContent();
     }
 
-    private function createCartItemInstance(string $type, $item): CartItemInterface
+    private function createCartItemInstance(string $type, $item): KodItem|SubscriptionItem
     {
         // Example: Create an instance based on the item type.
         return match ($type) {

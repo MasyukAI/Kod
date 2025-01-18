@@ -12,13 +12,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Session;
+use Override;
 
 abstract class TestCase extends BaseTestCase
 {
-    public $user;
     use DatabaseTransactions;
 
-    #[\Override]
+    public $user;
+
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

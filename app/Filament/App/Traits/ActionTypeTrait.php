@@ -31,7 +31,7 @@ trait ActionTypeTrait
 
     public static function logo($kod): string
     {
-        return strtolower((new ReflectionClass(self::class))->getShortName());
+        return mb_strtolower((new ReflectionClass(self::class))->getShortName());
     }
 
     protected static function extractWebName($url)
@@ -51,10 +51,11 @@ trait ActionTypeTrait
                 $hostParts = explode('.', (string) preg_replace('/^www\./', '', $host));
 
                 return $hostParts[0]; // Return the main domain name (e.g., maxxima)
-            } else {
-                // For other protocols, return the part before the ":" symbol
-                return $scheme;
             }
+
+            // For other protocols, return the part before the ":" symbol
+            return $scheme;
+
         }
 
         return null; // Return null if no scheme is present

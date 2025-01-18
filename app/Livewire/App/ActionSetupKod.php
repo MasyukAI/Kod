@@ -54,8 +54,8 @@ final class ActionSetupKod extends Component implements HasForms
                         Placeholder::make('placeholder')
                             ->columnSpanFull()
                             ->hiddenLabel()
-                            ->content(function (): \Illuminate\Support\HtmlString {
-                                if ($this->record->action) {
+                            ->content(function (): HtmlString {
+                                if ($this->record->action()->exists()) {
                                     $classWithNamespace = (new ActionTypeParser($this->record->action->type->action))();
                                     $data = $classWithNamespace::displaySetup($this->record->action->value, $this->record);
                                     $action = new HtmlString('<span class="italic prose dark:prose-invert">'.$this->record->action->type->action.'</span><br><div class="break-words prose dark:prose-invert">'.$data.'</div>');
@@ -65,6 +65,7 @@ final class ActionSetupKod extends Component implements HasForms
                                     return new HtmlString($name ? '<span class="font-bold prose dark:prose-invert">'.$name.'</span><br>'.$action : $action);
 
                                 }
+
                                 return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">No action</span><x-eos-keyboard-return class="w-4 h-4" />
                                         <span class="ml-1 align-middle">has been setup yet :</span></span><span class="block h-4"></span>'.
                                     '<span class="inline-flex items-center"><span class="mr-1 align-middle">1. Create an action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
@@ -82,23 +83,23 @@ final class ActionSetupKod extends Component implements HasForms
                                 $this->forgetCache();
                                 $this->dispatch('badgeUpdated');
                             })
-                            ->disabled(fn(): bool => !(bool) $this->record->action),
+                            ->disabled(fn (): bool => ! (bool) $this->record->action()->exists()),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
                             ->warning()
                             ->columnSpanFull()
-                            ->visible(fn (): bool => !(bool) $this->record->action)
+                            ->visible(fn (): bool => ! (bool) $this->record->action()->exists())
                             ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
                             ->columnSpanFull()
                             ->visible(function (): bool {
-                                if (!$this->record->action) {
+                                if (! $this->record->action()->exists()) {
                                     return false;
                                 }
 
-                                return !$this->record->is_active;
+                                return ! $this->record->is_active;
                             })
                             ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Don\'t forget to activate your action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />here</span>'))),
                     ]),

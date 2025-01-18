@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Override;
 use OwenIt\Auditing\Contracts\Auditable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -95,7 +95,7 @@ final class Kod extends Model implements Auditable, HasMedia
 
     public function subs(): HasMany
     {
-        return $this->hasMany(Kod::class, 'parent_id');
+        return $this->hasMany(self::class, 'parent_id');
     }
 
     public function preset(): BelongsTo
@@ -132,12 +132,12 @@ final class Kod extends Model implements Auditable, HasMedia
 
     public function primary(): BelongsTo
     {
-        return $this->belongsTo(Kod::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     public function hub(): BelongsToMany
     {
-        return $this->belongsToMany(Kod::class, 'hubs', 'kod_id', 'sub_id', 'id', 'id')
+        return $this->belongsToMany(self::class, 'hubs', 'kod_id', 'sub_id', 'id', 'id')
             ->with('preset')
             ->withPivot('sort')
             ->using(Hub::class);
@@ -145,7 +145,7 @@ final class Kod extends Model implements Auditable, HasMedia
 
     public function kods(): HasMany
     {
-        return $this->hasMany(Kod::class, 'parent_id');
+        return $this->hasMany(self::class, 'parent_id');
     }
 
     public function action(): HasOne
@@ -170,7 +170,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->owner->id === $authenticatedUser->id || ($tenant && $this->owner->id === $tenant->id);
     }
 
-    #[\Override]
+    #[Override]
     protected static function booted(): void
     {
         parent::booted();

@@ -45,7 +45,7 @@ final class OpenURL implements ActionTypeInterface
                 ->columnSpanFull()
                 ->live(debounce: 250)
                 ->required()
-                ->prefix(fn(): string => 'http://', true)
+                ->prefix(fn (): string => 'http://', true)
                 ->suffix(function () use ($ownerRecord) {
                     if ($ownerRecord->preset_id) {
                         return $ownerRecord->preset->suffix ?: '';
@@ -76,14 +76,15 @@ final class OpenURL implements ActionTypeInterface
     {
         $value = $kod->value ?? $kod->action->value;
 
-        $host = strtolower((string) self::extractWebName('https://'.$value));
+        $host = mb_strtolower((string) self::extractWebName('https://'.$value));
 
         $imagePath = 'images/presets/'.$host.'.svg';
 
         if (Storage::exists($imagePath)) {
             return $host;
         }
-        return strtolower((new ReflectionClass(self::class))->getShortName());
+
+        return mb_strtolower((new ReflectionClass(self::class))->getShortName());
     }
 
     public static function url($value, $preset): string
@@ -91,6 +92,7 @@ final class OpenURL implements ActionTypeInterface
         if ($preset) {
             return 'http://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
         }
+
         return 'http://'.$value;
     }
 
@@ -117,6 +119,7 @@ final class OpenURL implements ActionTypeInterface
         if ($kod->preset_id) {
             return 'http://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
         }
+
         return 'http://'.$kod->value;
     }
 
@@ -125,6 +128,7 @@ final class OpenURL implements ActionTypeInterface
         if ($ownerRecord->preset_id) {
             return $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
         }
+
         return $value;
     }
 
@@ -135,6 +139,7 @@ final class OpenURL implements ActionTypeInterface
 
             return '<a target="_blank" href="http://'.$link.'">'.$link.'</a>';
         }
+
         return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
     }
 }

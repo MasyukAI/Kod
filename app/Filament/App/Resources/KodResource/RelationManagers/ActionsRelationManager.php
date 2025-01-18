@@ -44,6 +44,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
 use JaOcero\RadioDeck\Forms\Components\RadioDeck;
 use Livewire\Component as Livewire;
+use Override;
 
 /**
  * @property Kod $ownerRecord
@@ -60,19 +61,19 @@ final class ActionsRelationManager extends RelationManager
 
     protected static ?bool $urlValidity = null;
 
-    #[\Override]
+    #[Override]
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
         return class_basename($pageClass) === 'Actions';
     }
 
-    #[\Override]
+    #[Override]
     public function isReadOnly(): bool
     {
         return false;
     }
 
-    #[\Override]
+    #[Override]
     public function form(Form $form): Form
     {
         $fields = $this->selectField();
@@ -131,7 +132,7 @@ final class ActionsRelationManager extends RelationManager
 
                                     return $classWithNamespace::url($state, $this->ownerRecord->preset);
                                 }, true)
-                                ->formatStateUsing(function ($state, $record): \Illuminate\Support\HtmlString {
+                                ->formatStateUsing(function ($state, $record): HtmlString {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $this->ownerRecord);
 
@@ -144,7 +145,7 @@ final class ActionsRelationManager extends RelationManager
                                     ->alignEnd()
                                     ->label('Active')
                                     ->beforeStateUpdated(function ($record): void {
-                                        if (!$record->is_active && $this->ownerRecord->action) {
+                                        if (! $record->is_active && $this->ownerRecord->action()->exists()) {
                                             $this->ownerRecord->action->update(['is_active' => false]);
                                         }
                                         $this->forgetCache();
@@ -218,7 +219,7 @@ final class ActionsRelationManager extends RelationManager
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
                         ->after(function ($record, Livewire $livewire): void {
-                            if (!$record->is_active && empty($this->ownerRecord->action)) {
+                            if (! $record->is_active && empty($this->ownerRecord->action)) {
                                 $this->ownerRecord->update(['is_active' => false]);
                                 if ($this->ownerRecord->sub) {
                                     $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
@@ -236,7 +237,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->emptyStateHeading('')
             ->emptyStateIcon('eos-keyboard-return')
-            ->emptyStateDescription(fn(): \Illuminate\Support\HtmlString => $this->ownerRecord->parent_id
+            ->emptyStateDescription(fn (): \Illuminate\Support\HtmlString => $this->ownerRecord->parent_id
                 ? new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
                 <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet-02 class="w-4 h-4" /></span>'))
                 : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
@@ -281,7 +282,7 @@ final class ActionsRelationManager extends RelationManager
         return [
             RadioDeck::make('action_type_id')
                 ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->options(Cache::remember('action_type', now()->addWeek(), fn() => ActionType::ordered()->pluck('action', 'id')->toArray()))
+                ->options(Cache::remember('action_type', now()->addWeek(), fn () => ActionType::ordered()->pluck('action', 'id')->toArray()))
                 ->icons([
                     1 => 'bi-globe',
                     2 => 'fluentui-globe-shield-24-o',
@@ -319,19 +320,6 @@ final class ActionsRelationManager extends RelationManager
                 ->hiddenOn('edit')
                 ->color('primary') // supports all color custom or not// Select multiple card (it will also returns an array of selected card values)
                 ->columnSpanFull(),
-            //            Forms\Components\Select::make('action_type_id')
-            //                ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-            //                ->columnSpanFull()
-            //                ->required()
-            //                ->live()
-            // // //                ->relationship('type', 'action', fn ($query) => $query->orderBy('id', 'asc'))
-            //                ->options(Cache::remember('action_type', 60 * 24 * 7, function () {
-            //                    return ActionType::ordered()->pluck('action', 'id')->toArray();
-            //                }))
-            //                ->afterStateUpdated(function ($state, Set $set) {
-            //                    $set('action_type', ActionType::find($state)?->action);
-            //                })
-            //                ->hiddenOn('edit'),
             Hidden::make('action_type'),
         ];
     }
@@ -352,7 +340,7 @@ final class ActionsRelationManager extends RelationManager
                 ->label('Active')
                 ->default(true)
                 ->before(function ($state): void {
-                    if ($state && $this->ownerRecord->action) {
+                    if ($state && $this->ownerRecord->action()->exists()) {
                         $this->ownerRecord->action->update(['is_active' => false]);
                     }
                 }),

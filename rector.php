@@ -13,7 +13,27 @@ return RectorConfig::configure()
         __DIR__.'/public',
         __DIR__.'/resources',
         __DIR__.'/routes',
+        __DIR__.'/tests',
     ])
+    ->withSkip([
+        __DIR__.'/app/Policies/*',
+    ])
+    ->withRootFiles()
+    ->withPhpSets()
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        //        codingStyle: true,
+        //        privatization: true,
+        typeDeclarations: true,
+        //        naming: true,
+        instanceOf: true,
+        earlyReturn: true,
+        //        strictBooleans: true,
+        carbon: true,
+        //        rectorPreset: true,
+        phpunitCodeQuality: true,
+    )
     ->withSets([
         LaravelSetList::LARAVEL_CODE_QUALITY,
         LaravelSetList::LARAVEL_COLLECTION,
@@ -21,13 +41,3 @@ return RectorConfig::configure()
         LaravelSetList::LARAVEL_ARRAYACCESS_TO_METHOD_CALL,
         LaravelSetList::LARAVEL_IF_HELPERS,
     ]);
-
-//    ->withPreparedSets(
-//        deadCode: true,
-//        codeQuality: true,
-//        typeDeclarations: true,
-//        privatization: true,
-//        earlyReturn: true,
-//        strictBooleans: true,
-//    )
-//

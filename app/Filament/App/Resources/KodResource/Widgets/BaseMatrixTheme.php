@@ -6,6 +6,7 @@ namespace App\Filament\App\Resources\KodResource\Widgets;
 
 use App\Filament\App\Traits\ApexMatrixTheme;
 use Leandrocfe\FilamentApexCharts\Widgets\ApexChartWidget;
+use Override;
 
 abstract class BaseMatrixTheme extends ApexChartWidget
 {
@@ -20,7 +21,7 @@ abstract class BaseMatrixTheme extends ApexChartWidget
      */
     abstract protected function defineChartData(): array;
 
-    #[\Override]
+    #[Override]
     protected function getOptions(): array
     {
         if (! $this->readyToLoad) {

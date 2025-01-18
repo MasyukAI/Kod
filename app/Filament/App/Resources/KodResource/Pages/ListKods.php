@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
+use Override;
 
 final class ListKods extends ListRecords
 {
@@ -20,7 +21,7 @@ final class ListKods extends ListRecords
 
     protected static string $resource = KodResource::class;
 
-    #[\Override]
+    #[Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-10 h-10" /><span class="ml-2 align-middle">Kods</span></span>'));

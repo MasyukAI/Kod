@@ -14,6 +14,7 @@ use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
+use Override;
 
 /**
  * @property Kod $record
@@ -28,7 +29,7 @@ final class Actions extends ViewRecord
 
     protected static ?string $navigationIcon = 'eos-keyboard-return';
 
-    #[\Override]
+    #[Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -41,7 +42,7 @@ final class Actions extends ViewRecord
         return $this->record->kod;
     }
 
-    #[\Override]
+    #[Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist
