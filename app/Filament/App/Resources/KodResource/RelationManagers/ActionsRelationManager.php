@@ -215,9 +215,8 @@ final class ActionsRelationManager extends RelationManager
                         ->modalHeading(fn ($record) => 'Edit '.$record->action_type)
                         ->mutateFormDataUsing(function ($data, $record) {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
-                            $data = $classWithNamespace::setMutateDataForm($data);
 
-                            return $data;
+                            return $classWithNamespace::setMutateDataForm($data);
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
                         ->after(function ($record, Livewire $livewire) {

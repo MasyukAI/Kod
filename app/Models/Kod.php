@@ -62,8 +62,6 @@ final class Kod extends Model implements Auditable, HasMedia
 
     /**
      * Get the associated QR.
-     *
-     * @return HasOne
      */
     public function qr(): HasOne
     {
@@ -72,8 +70,6 @@ final class Kod extends Model implements Auditable, HasMedia
 
     /**
      * Get the associated QR.
-     *
-     * @return HasOne
      */
     public function qrHub(): HasOne
     {

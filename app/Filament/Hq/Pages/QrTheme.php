@@ -43,7 +43,7 @@ final class QrTheme extends Page implements HasForms
 
     public ?array $data = [];
 
-    public $tempLogo = null;
+    public $tempLogo;
 
     public Kod $kod;
 

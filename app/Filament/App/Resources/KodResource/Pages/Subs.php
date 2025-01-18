@@ -643,9 +643,8 @@ final class Subs extends ManageRelatedRecords
         $fields = array_merge($fields, ComposeEmail::getFields());
         $fields = array_merge($fields, MakeCall::getFields());
         $fields = array_merge($fields, ConnectwithiMessage::getFields());
-        $fields = array_merge($fields, SendSMS::getFields());
 
-        return $fields;
+        return array_merge($fields, SendSMS::getFields());
     }
 
     protected function selectPresetsField(): array
