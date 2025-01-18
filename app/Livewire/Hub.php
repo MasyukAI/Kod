@@ -306,10 +306,7 @@ final class Hub extends Component
                 // Sub Kod has a preset => use the sub KOD itself as logo
                 $item['logo'] = $item['sub'];
             } else {
-                // Ensure $item['action'] is a string
-                if (empty($item['action'])) {
-                    throw new InvalidArgumentException('Action is missing or null for item: '.json_encode($item));
-                }
+                throw_if(empty($item['action']), new InvalidArgumentException('Action is missing or null for item: '.json_encode($item)));
 
                 // Dynamically fetch an action type parser to compute the logo
                 $classWithNamespace = (new ActionTypeParser($item['action']))();

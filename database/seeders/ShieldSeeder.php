@@ -30,7 +30,7 @@ final class ShieldSeeder extends Seeder
 
     public function run(): void
     {
-        app()[PermissionRegistrar::class]->forgetCachedPermissions();
+        app()->make(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $rolesWithPermissions = '[
             {"name":"system","guard_name":"web","permissions":["view_kod"]},

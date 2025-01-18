@@ -37,10 +37,8 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
      */
     private function authorize(User $user, Company $company, User $companyEmployee): void
     {
-        if (! Gate::forUser($user)->check('removeCompanyEmployee', $company) &&
-            $user->id !== $companyEmployee->id) {
-            throw new AuthorizationException;
-        }
+        throw_if(! Gate::forUser($user)->check('removeCompanyEmployee', $company) &&
+            $user->id !== $companyEmployee->id, new AuthorizationException);
     }
 
     /**
@@ -48,10 +46,8 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
      */
     private function ensureUserDoesNotOwnCompany(User $companyEmployee, Company $company): void
     {
-        if ($companyEmployee->id === $company->owner->id) {
-            throw ValidationException::withMessages([
-                'company' => [__('filament-companies::default.errors.cannot_leave_company')],
-            ])->errorBag('removeCompanyEmployee');
-        }
+        throw_if($companyEmployee->id === $company->owner->id, ValidationException::withMessages([
+            'company' => [__('filament-companies::default.errors.cannot_leave_company')],
+        ])->errorBag('removeCompanyEmployee'));
     }
 }

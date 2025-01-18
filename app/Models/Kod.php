@@ -193,9 +193,7 @@ final class Kod extends Model implements Auditable, HasMedia
         });
 
         self::saving(function ($kod) {
-            if (is_null($kod->user_id) && is_null($kod->company_id)) {
-                throw new Exception('Either user_id or company_id must be set.');
-            }
+            throw_if(is_null($kod->user_id) && is_null($kod->company_id), new Exception('Either user_id or company_id must be set.'));
         });
     }
 

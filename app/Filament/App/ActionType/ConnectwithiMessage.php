@@ -123,9 +123,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
             $address = $data['imessage_phone'];
         }
 
-        if ($address === null) {
-            throw new InvalidArgumentException('Either imessage_email or imessage_phone must be provided.');
-        }
+        throw_if($address === null, new InvalidArgumentException('Either imessage_email or imessage_phone must be provided.'));
 
         $dataToStore = [
             'imessage_address' => $address,

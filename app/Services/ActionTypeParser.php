@@ -16,15 +16,11 @@ final class ActionTypeParser
     {
         $className = 'App\\Filament\\App\\ActionType\\'.str_replace(' ', '', $this->actionType);
 
-        if (! class_exists($className)) {
-            throw new InvalidArgumentException("Class $className does not exist.");
-        }
+        throw_unless(class_exists($className), new InvalidArgumentException("Class $className does not exist."));
 
         $instance = new $className;
 
-        if (! $instance instanceof ActionTypeInterface) {
-            throw new LogicException("Class $className must implement ActionTypeInterface.");
-        }
+        throw_unless($instance instanceof ActionTypeInterface, new LogicException("Class $className must implement ActionTypeInterface."));
 
         return $instance;
     }
