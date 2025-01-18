@@ -11,7 +11,7 @@ final class SubAttachedNotification
 {
     public function __construct(private $data, private $record) {}
 
-    public function __invoke()
+    public function __invoke(): void
     {
 
         Notification::make()

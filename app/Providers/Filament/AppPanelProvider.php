@@ -77,10 +77,10 @@ final class AppPanelProvider extends PanelProvider
                     ->icon('heroicon-o-building-office'),
                 //                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
                 MenuItem::make()
-                    ->visible(fn () => ! Auth::user()->personalCompany())
+                    ->visible(fn (): bool => ! Auth::user()->personalCompany())
                     ->label('Company No')
                     ->icon('heroicon-o-building-office')
-                    ->url(static fn () => 'https://teams.kod.test'),
+                    ->url(static fn (): string => 'https://teams.kod.test'),
             ])
 //            ->navigationItems([
 //                NavigationItem::make('Personal Access Tokens')
@@ -166,7 +166,7 @@ final class AppPanelProvider extends PanelProvider
             ->spa();
     }
 
-    public function boot()
+    public function boot(): void
     {
         Filament::registerRenderHook(
             PanelsRenderHook::USER_MENU_BEFORE,

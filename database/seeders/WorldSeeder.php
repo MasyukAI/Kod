@@ -9,7 +9,7 @@ use Nnjeim\World\Actions\SeedAction;
 
 final class WorldSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->call([
             SeedAction::class,

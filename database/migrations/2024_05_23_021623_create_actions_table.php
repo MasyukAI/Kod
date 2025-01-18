@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('actions', function (Blueprint $table) {
+        Schema::create('actions', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->foreignId('action_type_id')->nullable()->constrained();
             $table->foreignUlid('kod_id')->constrained('kods');

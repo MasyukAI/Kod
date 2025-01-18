@@ -48,7 +48,7 @@ final class MakeCall implements ActionTypeInterface
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->validationAttribute('toll free')
                 ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE], false)
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,toll_free'] // AUTO detects country from the phone number
@@ -61,7 +61,7 @@ final class MakeCall implements ActionTypeInterface
                     }
                 })
                 ->countryStatePath('call_phone_country')
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 
@@ -83,7 +83,7 @@ final class MakeCall implements ActionTypeInterface
                     'call_phone' => 'Standard',
                     'call_custom' => 'Toll-Free',
                 ])
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && (
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')) && (
                     $get('sub') !== 'tollfree' && $ownerRecord?->preset?->sub !== 'tollfree'
                 )
                 ),
@@ -98,7 +98,7 @@ final class MakeCall implements ActionTypeInterface
                 ->validationAttribute('phone')
                 ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,!toll_free'] // AUTO detects country from the phone number
@@ -110,7 +110,7 @@ final class MakeCall implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) &&
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')) &&
                     (
                         $get('sub') !== 'tollfree' &&
                         $ownerRecord?->preset?->sub !== 'tollfree'
@@ -130,7 +130,7 @@ final class MakeCall implements ActionTypeInterface
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->validationAttribute('toll free')
                 ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE], false)
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:toll_free'] // AUTO detects country from the phone number
@@ -143,7 +143,7 @@ final class MakeCall implements ActionTypeInterface
                     }
                 })
                 ->countryStatePath('call_phone_country')
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) &&
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')) &&
                     ($get('phone_type') === 'call_custom' || $get('sub') === 'tollfree')
                 ),
         ];

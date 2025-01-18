@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 
 final class PresetSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $platforms = [
             ['action_type_id' => 7, 'name' => 'Email', 'sub' => 'email'],

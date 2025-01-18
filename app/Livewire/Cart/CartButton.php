@@ -17,12 +17,12 @@ final class CartButton extends Component
 
     protected $listeners = ['cartUpdated' => 'updateCart'];
 
-    public function mount(CartService $cart)
+    public function mount(CartService $cart): void
     {
         $this->updateCart($cart);
     }
 
-    public function updateCart(CartService $cart)
+    public function updateCart(CartService $cart): void
     {
         $this->itemCount = $cart->getItemsTotal();
         $this->totalPrice = Cart::getTotal();

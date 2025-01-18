@@ -6,7 +6,7 @@ use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use Livewire\Livewire;
 
-it('renders the homepage successfully', function () {
+it('renders the homepage successfully', function (): void {
     Livewire::test(Kod::class)
         ->assertStatus(200);
 
@@ -33,14 +33,14 @@ it('renders the homepage successfully', function () {
         ->and($html)->toContain('alt="Kod"');
 });
 
-it('loads page with invalid kod - link', function () {
+it('loads page with invalid kod - link', function (): void {
     Livewire::test(Kod::class, ['inputKod' => 'invalidKod'])
         ->assertStatus(200)
         ->assertViewIs('livewire.kod')
         ->assertViewHas('inputKod', 'invalidKod');
 });
 
-it('loads page with invalid kod - search', function () {
+it('loads page with invalid kod - search', function (): void {
     Livewire::test(Kod::class)
         ->set('inputKod', 'invalidKod')
         ->assertStatus(200)
@@ -48,7 +48,7 @@ it('loads page with invalid kod - search', function () {
         ->assertViewHas('inputKod', 'invalidKod');
 });
 
-it('shows red symbol for invalid kod - link', function () {
+it('shows red symbol for invalid kod - link', function (): void {
     Livewire::test(Kod::class, ['inputKod' => 'invalidKod'])
         ->assertDontSeeHtml('dusk="more-than"')
         ->assertDontSeeHtml('dusk="less-than"')
@@ -58,7 +58,7 @@ it('shows red symbol for invalid kod - link', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('shows red symbol for invalid kod - search', function () {
+it('shows red symbol for invalid kod - search', function (): void {
     Livewire::test(Kod::class)
         ->assertSeeHtml('dusk="more-than"')
         ->assertSeeHtml('dusk="less-than"')
@@ -73,7 +73,7 @@ it('shows red symbol for invalid kod - search', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('loads page with inactive kod', function () {
+it('loads page with inactive kod', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -85,7 +85,7 @@ it('loads page with inactive kod', function () {
         ->assertViewHas('inputKod', 'inactive');
 });
 
-it('shows red symbols for inactive kod - link', function () {
+it('shows red symbols for inactive kod - link', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -100,7 +100,7 @@ it('shows red symbols for inactive kod - link', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('shows red symbol for inactive kod - search', function () {
+it('shows red symbol for inactive kod - search', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -120,7 +120,7 @@ it('shows red symbol for inactive kod - search', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('loads page with inactive/sub kod', function () {
+it('loads page with inactive/sub kod', function (): void {
     $inactive = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -139,7 +139,7 @@ it('loads page with inactive/sub kod', function () {
         ->assertViewHas('inputKod', 'inactive/sub');
 });
 
-it('shows red symbols for inactive/sub kod - link', function () {
+it('shows red symbols for inactive/sub kod - link', function (): void {
     $inactive = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -161,7 +161,7 @@ it('shows red symbols for inactive/sub kod - link', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('shows red symbols for inactive/sub kod - search', function () {
+it('shows red symbols for inactive/sub kod - search', function (): void {
     $inactive = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -188,14 +188,14 @@ it('shows red symbols for inactive/sub kod - search', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('loads page with my/inactive kod', function () {
+it('loads page with my/inactive kod', function (): void {
     Livewire::test(Kod::class, ['inputKod' => 'my/inactive'])
         ->assertStatus(200)
         ->assertViewIs('livewire.kod')
         ->assertViewHas('inputKod', 'my/inactive');
 });
 
-it('shows red symbols for my/inactive kod - link', function () {
+it('shows red symbols for my/inactive kod - link', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -211,7 +211,7 @@ it('shows red symbols for my/inactive kod - link', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('shows red symbols for my/inactive kod - search', function () {
+it('shows red symbols for my/inactive kod - search', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -232,7 +232,7 @@ it('shows red symbols for my/inactive kod - search', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('loads page with my/inactive/sub kod', function () {
+it('loads page with my/inactive/sub kod', function (): void {
     $inactive = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -253,7 +253,7 @@ it('loads page with my/inactive/sub kod', function () {
         ->assertViewHas('inputKod', 'my/inactive/sub');
 });
 
-it('shows red symbols for my/inactive/sub kod - link', function () {
+it('shows red symbols for my/inactive/sub kod - link', function (): void {
     $inactive = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -277,7 +277,7 @@ it('shows red symbols for my/inactive/sub kod - link', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('shows red symbols for my/inactive/sub kod - searcb', function () {
+it('shows red symbols for my/inactive/sub kod - searcb', function (): void {
     $inactive = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -306,7 +306,7 @@ it('shows red symbols for my/inactive/sub kod - searcb', function () {
         ->assertSeeHtml('dusk="less-than-red"');
 });
 
-it('shows green symbols & hint for active kod', function () {
+it('shows green symbols & hint for active kod', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -330,7 +330,7 @@ it('shows green symbols & hint for active kod', function () {
         ->assertSeeHtml('dusk="less-than-green"');
 });
 
-it('shows green symbols & hint for my/active kod', function () {
+it('shows green symbols & hint for my/active kod', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -355,7 +355,7 @@ it('shows green symbols & hint for my/active kod', function () {
         ->assertSeeHtml('dusk="less-than-green"');
 });
 
-it('shows green symbols & hint for my/active/sub kod', function () {
+it('shows green symbols & hint for my/active/sub kod', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'sub',

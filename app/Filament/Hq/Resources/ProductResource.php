@@ -44,7 +44,7 @@ final class ProductResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('price')
                     ->money('USD')
-                    ->formatStateUsing(fn ($state) => $state / 100)
+                    ->formatStateUsing(fn ($state): int|float => $state / 100)
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()

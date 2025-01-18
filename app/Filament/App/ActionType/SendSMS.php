@@ -44,7 +44,7 @@ final class SendSMS implements ActionTypeInterface
                 ->live(debounce: 250)
                 ->validationAttribute('phone')
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
@@ -58,12 +58,12 @@ final class SendSMS implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
             Textarea::make('sms_message')
                 ->maxLength(2000)
                 ->label('Message')
                 ->columnStart(1)
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 

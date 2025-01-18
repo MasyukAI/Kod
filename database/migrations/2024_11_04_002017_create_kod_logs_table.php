@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('kod_logs', function (Blueprint $table) {
+        Schema::create('kod_logs', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->foreignUlid('session_id')->constrained('kod_log_sessions');
             $table->string('kod', 70);

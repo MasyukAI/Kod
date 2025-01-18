@@ -31,7 +31,7 @@ final class ComposeEmail implements ActionTypeInterface
                 ->live(debounce: 250)
                 ->email()
                 ->rules(['email:rfc,dns'])
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['email' => $state],
                         ['email' => 'email:rfc,dns']
@@ -43,7 +43,7 @@ final class ComposeEmail implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 

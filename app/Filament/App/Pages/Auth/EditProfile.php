@@ -33,7 +33,7 @@ final class EditProfile extends BaseEditProfile
                     ->options(Country::all()->pluck('name', 'name'))
                     ->live()
                     ->required()
-                    ->afterStateUpdated(function (Set $set, $state) {
+                    ->afterStateUpdated(function (Set $set, $state): void {
                         $country = Country::where('name', $state)->value('iso2');
                         $set('country_code', strtolower($country));
                     }),

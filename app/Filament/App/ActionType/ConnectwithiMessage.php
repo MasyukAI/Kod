@@ -52,7 +52,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
                     'phone' => 'Phone',
                     'email' => 'Email',
                 ])
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
             PhoneInput::make('imessage_phone')
                 ->label('Phone Number')
                 ->columnStart(1)
@@ -64,7 +64,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
                 ->live(debounce: 500)
                 ->validationAttribute('phone')
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
@@ -76,7 +76,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
                         self::setValidAction();
                     }
                 })
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('imessage_type') === 'phone'),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')) && $get('imessage_type') === 'phone'),
             TextInput::make('imessage_email')
                 ->label('Email')
                 ->email()
@@ -84,7 +84,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
                 ->columnStart(1)
                 ->required()
                 ->rules(['email:rfc,dns'])
-                ->afterStateUpdated(function ($state, callable $set) {
+                ->afterStateUpdated(function ($state, callable $set): void {
                     $validator = Validator::make(
                         ['email' => $state],
                         ['email' => 'email:rfc,dns']
@@ -97,12 +97,12 @@ final class ConnectwithiMessage implements ActionTypeInterface
                     }
                 })
                 ->live(debounce: 250)
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')) && $get('imessage_type') === 'email'),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')) && $get('imessage_type') === 'email'),
             Textarea::make('imessage_message')
                 ->maxLength(2000)
                 ->label('Message')
                 ->columnStart(1)
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 

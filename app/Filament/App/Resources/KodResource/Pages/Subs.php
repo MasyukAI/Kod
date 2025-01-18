@@ -100,7 +100,7 @@ final class Subs extends ManageRelatedRecords
         return 'Subs';
     }
 
-    public static function getCleanOptionString($preset, $primary): string
+    public static function getCleanOptionString($preset, string $primary): string
     {
         $image = Str::of($preset->name)->replace(' ', '')->lower();
         $sub = $primary.'/'.$preset->sub;
@@ -145,16 +145,16 @@ final class Subs extends ManageRelatedRecords
             ->recordClasses('subs')
             ->recordUrl(null)
             ->recordAction(null)
-            ->modifyQueryUsing(function (Builder $query) {
+            ->modifyQueryUsing(function (Builder $query): void {
                 $query->with('preset')
-                    ->leftjoin('actions', function (JoinClause $join) {
+                    ->leftjoin('actions', function (JoinClause $join): void {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true)
-                            ->leftJoin('action_types', function (JoinClause $join) {
+                            ->leftJoin('action_types', function (JoinClause $join): void {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
                     })
-                    ->leftJoin('presets', function (JoinClause $join) {
+                    ->leftJoin('presets', function (JoinClause $join): void {
                         $join->on('presets.id', '=', 'kods.preset_id');
                     })
                     ->select(
@@ -181,7 +181,7 @@ final class Subs extends ManageRelatedRecords
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($record) => '< '.$record->fullKod.' >')
+                                    ->copyableState(fn ($record): string => '< '.$record->fullKod.' >')
                                     ->copyable()
                                     ->copyMessage('</> copied')
                                     ->searchable()
@@ -195,15 +195,15 @@ final class Subs extends ManageRelatedRecords
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
-                                    ->icon(fn($record) => $record->is_premium ? 'heroicon-c-check-badge' : null)
+                                    ->icon(fn($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
-                                ->searchable(query: function (Builder $query, string $search) {
+                                ->searchable(query: function (Builder $query, string $search): void {
                                     $query->where('kods.name', 'LIKE', "%{$search}%");
                                 })
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)
@@ -211,11 +211,11 @@ final class Subs extends ManageRelatedRecords
                                 ->copyable()
                                 ->copyMessage('</> link copied')
                                 ->lineClamp(1)
-                                ->copyableState(fn ($state) => 'https://'.$state)
+                                ->copyableState(fn ($state): string => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
                                 ->label('Action Type')
-                                ->formatStateUsing(fn($state, $record) => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
+                                ->formatStateUsing(fn($state, $record): \Illuminate\Support\HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
@@ -225,7 +225,7 @@ final class Subs extends ManageRelatedRecords
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
-                                ->formatStateUsing(function ($state, $record) {
+                                ->formatStateUsing(function ($state, $record): \Illuminate\Support\HtmlString {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $record);
 
@@ -246,7 +246,7 @@ final class Subs extends ManageRelatedRecords
                                         }
                                         $this->forgetCache($record->kod);
                                     })
-                                    ->disabled(fn ($record) => ! $record?->action_active),
+                                    ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
                     ]),
             ])
@@ -258,7 +258,7 @@ final class Subs extends ManageRelatedRecords
                 SelectFilter::make('action_type')
                     ->label('Action Type')
                     ->options(ActionType::pluck('action', 'action'))
-                    ->query(function (Builder $query, array $data) {
+                    ->query(function (Builder $query, array $data): void {
                         if (! empty($data['value'])) {
                             $query->where('action', $data['value']);
                         }
@@ -267,14 +267,14 @@ final class Subs extends ManageRelatedRecords
                     ->queries(
                         true: fn (Builder $query) => $query->whereNotNull('kods.preset_id'),
                         false: fn (Builder $query) => $query->whereNull('kods.preset_id'),
-                        blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
+                        blank: fn (Builder $query): \Illuminate\Database\Eloquent\Builder => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
                 TernaryFilter::make('kods.is_active')->label('Active'),
                 TernaryFilter::make('kods.is_secure')->label('Security')
                     ->queries(
                         true: fn (Builder $query) => $query->whereNotNull('kods.is_secure'),
                         false: fn (Builder $query) => $query->where('kods.is_secure', '0'),
-                        blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
+                        blank: fn (Builder $query): \Illuminate\Database\Eloquent\Builder => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
@@ -320,7 +320,7 @@ final class Subs extends ManageRelatedRecords
                             ->hint('Enter a 6-digit number')
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                            ->visible(fn (Get $get): bool => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
                             ->extraFieldWrapperAttributes(['class' => 'password-field'])
                             ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
@@ -330,12 +330,12 @@ final class Subs extends ManageRelatedRecords
                             ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                            ->visible(fn (Get $get): bool => $get('is_secure') === 'password'),
                     ])
                     ->after(function ($record): void {
                         $this->forgetCache($record->kod);
                     })
-                    ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
+                    ->icon(fn ($record): string => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 ActionGroup::make([
                     Action::make('actions')
                         ->icon('eos-keyboard-return')
@@ -386,7 +386,7 @@ final class Subs extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'subs-preset',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action) {
+                    ->modalSubmitAction(function (StaticAction $action): void {
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -437,12 +437,12 @@ final class Subs extends ManageRelatedRecords
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
-                    ->mountUsing(function (Form $form) {
+                    ->mountUsing(function (Form $form): void {
                         $this->kodAvailability = null;
                         $this->primary = $this->record->fullKod;
                         $form->fill();
                     })
-                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
@@ -476,7 +476,7 @@ final class Subs extends ManageRelatedRecords
             ->extremePaginationLinks();
     }
 
-    public function forgetCache($sub): void
+    public function forgetCache(string $sub): void
     {
         $key = 'q_'.$this->record->country.'$'.$this->record->kod.'$'.$sub;
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
@@ -555,20 +555,20 @@ final class Subs extends ManageRelatedRecords
                         })
                     )
                     ->helperText('1-33 Characters (A-Z a-z 0-9 _-.~)')
-                    ->suffixIcon(fn () => $this->kodAvailability === true
+                    ->suffixIcon(fn (): ?string => $this->kodAvailability === true
                         ? 'mdi-code-tags-check'
                         : ($this->kodAvailability === false ? 'gmdi-code-off' : null),
                         isInline: true
                     )
-                    ->suffixIconColor(fn () => $this->kodAvailability ? 'success' : 'danger')
-                    ->rules(fn () => [new CreateSub($this->record->id)])
+                    ->suffixIconColor(fn (): string => $this->kodAvailability ? 'success' : 'danger')
+                    ->rules(fn (): array => [new CreateSub($this->record->id)])
                     ->autofocus()
                     ->autocomplete(false)
                     ->columnSpan(2)
                     ->required()
                     ->minLength(1)
                     ->maxLength(33)
-                    ->prefix(fn () => $this->record->fullKodWithSpaces.' /', isInline: true)
+                    ->prefix(fn (): string => $this->record->fullKodWithSpaces.' /', isInline: true)
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
                     ->label('Sub')
@@ -619,7 +619,7 @@ final class Subs extends ManageRelatedRecords
                             ->hint('Enter a 6-digit passcode')
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                            ->visible(fn (Get $get): bool => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
                             ->columns(1)
                             ->columnStart(1)
@@ -628,7 +628,7 @@ final class Subs extends ManageRelatedRecords
                             ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                            ->visible(fn (Get $get): bool => $get('is_secure') === 'password'),
                     ]),
             ]);
     }
@@ -699,7 +699,7 @@ final class Subs extends ManageRelatedRecords
                     Cache::forget('selected_preset_ids_'.$this->record->id);
                     self::$selectedPresetIdsCache = null;
                 })
-                ->afterStateUpdated(function ($state, Set $set) {
+                ->afterStateUpdated(function ($state, Set $set): void {
                     $preset = Preset::find($state);
                     $set('sub', $preset?->sub);
                     $set('prefix', $preset?->prefix);

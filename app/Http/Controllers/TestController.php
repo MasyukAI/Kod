@@ -9,7 +9,7 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 final class TestController extends Controller
 {
     //Create a lookup function for display
-    public function lookup()
+    public function lookup(): void
     {
         //        dd(request()->server());
         $records = IP2LocationLaravel::get('2001:d08:e9:d81e:a4ef:8b70:2b9:be19', 'bin');

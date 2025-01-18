@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('connected_accounts', function (Blueprint $table) {
+        Schema::create('connected_accounts', function (Blueprint $table): void {
             $table->id();
             $table->foreignUlid('user_id')->constrained();
             $table->string('provider');

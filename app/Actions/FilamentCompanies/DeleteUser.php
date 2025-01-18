@@ -29,7 +29,7 @@ final readonly class DeleteUser implements DeletesUsers
      */
     public function delete(User $user): void
     {
-        DB::transaction(function () use ($user) {
+        DB::transaction(function () use ($user): void {
             $this->deleteCompanies($user);
             $user->deleteProfilePhoto();
             $user->connectedAccounts->each(static fn ($account) => $account->delete());
@@ -45,7 +45,7 @@ final readonly class DeleteUser implements DeletesUsers
     {
         $user->companies()->detach();
 
-        $user->ownedCompanies->each(function (Company $company) {
+        $user->ownedCompanies->each(function (Company $company): void {
             $this->deletesCompanies->delete($company);
         });
     }

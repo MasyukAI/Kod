@@ -76,7 +76,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->hasOne(Qr::class)->where('is_hub', true);
     }
 
-    public function getLastMedia(string $collectionName = 'default', $filters = []): ?Media
+    public function getLastMedia(string $collectionName = 'default', array|callable $filters = []): ?Media
     {
         $media = $this->getMedia($collectionName, $filters);
 
@@ -175,7 +175,7 @@ final class Kod extends Model implements Auditable, HasMedia
     {
         parent::booted();
 
-        self::addGlobalScope('owner', function ($query) {
+        self::addGlobalScope('owner', function ($query): void {
             if (auth()->check()) {
                 $panelId = Filament::getCurrentPanel()->getId();
 
@@ -189,7 +189,7 @@ final class Kod extends Model implements Auditable, HasMedia
             }
         });
 
-        self::saving(function ($kod) {
+        self::saving(function ($kod): void {
             throw_if(is_null($kod->user_id) && is_null($kod->company_id), new Exception('Either user_id or company_id must be set.'));
         });
     }
@@ -197,7 +197,7 @@ final class Kod extends Model implements Auditable, HasMedia
     protected function ownerType(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->user ? 'user' : ($this->company ? 'company' : null)
+            get: fn (): ?string => $this->user ? 'user' : ($this->company ? 'company' : null)
         );
     }
 
@@ -216,7 +216,7 @@ final class Kod extends Model implements Auditable, HasMedia
     protected function url(): Attribute
     {
         return Attribute::make(
-            get: function (mixed $value, array $attributes) {
+            get: function (mixed $value, array $attributes): string {
                 $country = $attributes['country'] ? $attributes['country'].'/' : '';
                 $kod = $attributes['sub'] ?: $attributes['kod'];
 
@@ -228,7 +228,7 @@ final class Kod extends Model implements Auditable, HasMedia
     protected function hubUrl(): Attribute
     {
         return Attribute::make(
-            get: function (mixed $value, array $attributes) {
+            get: function (mixed $value, array $attributes): string {
                 $country = $attributes['country'] ? $attributes['country'].'/' : '';
                 $kod = $attributes['sub'] ?: $attributes['kod'];
 
@@ -240,7 +240,7 @@ final class Kod extends Model implements Auditable, HasMedia
     protected function fullKod(): Attribute
     {
         return Attribute::make(
-            get: function (mixed $value, array $attributes) {
+            get: function (mixed $value, array $attributes): string {
                 $country = isset($attributes['country']) ? $attributes['country'].'/' : '';
                 $kod = $attributes['sub'] ?? $attributes['kod'];
 
@@ -252,7 +252,7 @@ final class Kod extends Model implements Auditable, HasMedia
     protected function fullKodWithSpaces(): Attribute
     {
         return Attribute::make(
-            get: function (mixed $value, array $attributes) {
+            get: function (mixed $value, array $attributes): string {
                 $country = $attributes['country'] ? $attributes['country'].' / ' : '';
                 $kod = $attributes['sub'] ?: $attributes['kod'];
 
@@ -264,7 +264,7 @@ final class Kod extends Model implements Auditable, HasMedia
     protected function link(): Attribute
     {
         return Attribute::make(
-            get: function (mixed $value, array $attributes) {
+            get: function (mixed $value, array $attributes): string {
                 $kod = $attributes['sub'] ?: $attributes['kod'];
                 $country = $attributes['country'] ? $attributes['country'].'/' : '';
 

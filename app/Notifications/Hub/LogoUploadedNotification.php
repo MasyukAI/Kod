@@ -11,7 +11,7 @@ final class LogoUploadedNotification
 {
     public function __construct(private $record) {}
 
-    public function __invoke()
+    public function __invoke(): void
     {
         $replaced = $this->record->hasMedia('hub-logos');
 

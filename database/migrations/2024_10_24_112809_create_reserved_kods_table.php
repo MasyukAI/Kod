@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('reserved_kods', function (Blueprint $table) {
+        Schema::create('reserved_kods', function (Blueprint $table): void {
             $table->id();
             $table->foreignUlid('user_id')->nullable()->constrained('users');
             $table->foreignUlid('company_id')->nullable()->constrained('companies');

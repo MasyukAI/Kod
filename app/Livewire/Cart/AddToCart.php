@@ -19,7 +19,7 @@ final class AddToCart extends Component
 
     public $year = 1;
 
-    public function addToCart()
+    public function addToCart(): void
     {
         Cart::session(auth()->id())
             ->add([

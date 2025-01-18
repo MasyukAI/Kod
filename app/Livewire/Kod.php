@@ -479,11 +479,11 @@ final class Kod extends Component
         }
 
         $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn() => KodModel::withoutGlobalScope('owner')
-            ->leftJoin('actions', function ($join) {
+            ->leftJoin('actions', function ($join): void {
                 $join->on('kods.id', '=', 'actions.kod_id')
                     ->where('actions.is_active', true);
             })
-            ->leftJoin('presets', function ($join) {
+            ->leftJoin('presets', function ($join): void {
                 $join->on('kods.preset_id', '=', 'presets.id');
             })
             ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
@@ -505,7 +505,7 @@ final class Kod extends Component
                 'action_types.protocol',
                 'action_types.action',
             ])
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 if (! is_null($this->theSub)) {
                     $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
                 } else {
@@ -514,12 +514,12 @@ final class Kod extends Component
                 }
             })
             ->where('country', $this->country)
-            ->when(! auth()->check(), function ($query) {
+            ->when(! auth()->check(), function ($query): void {
                 // Guests only see non-test Kods
                 $query->where('kods.is_test', false);
-            }, function ($query) {
+            }, function ($query): void {
                 // Auth users see their own or non-test Kods
-                $query->where(function ($subQuery) {
+                $query->where(function ($subQuery): void {
                     $subQuery->where('kods.user_id', auth()->id())
                         ->orWhere('kods.is_test', false);
                 });

@@ -67,7 +67,7 @@ final class Search extends Page implements HasForms
         }
     }
 
-    public function addToCart($product_id, $name, $price)
+    public function addToCart($product_id, $name, $price): void
     {
         Cart::session(auth()->id())
             ->add([
@@ -93,7 +93,7 @@ final class Search extends Page implements HasForms
         return (bool) $item;
     }
 
-    public function purchase($kod)
+    public function purchase($kod): void
     {
         // Logic to handle the Kod purchase
         session()->flash('message', "You've successfully purchased {$kod}");

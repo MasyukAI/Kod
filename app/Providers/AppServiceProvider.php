@@ -51,15 +51,15 @@ final class AppServiceProvider extends ServiceProvider
             'qr' => \App\Models\Qr::class,
         ]);
 
-        TextInput::configureUsing(function (TextInput $input) {
+        TextInput::configureUsing(function (TextInput $input): void {
             $input->autocomplete(false);
             $input->extraAlpineAttributes(['@keydown.enter.prevent' => '']);
         });
 
-        PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch) {
+        PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch
                 ->simple()
-                ->excludes(function () {
+                ->excludes(function (): array {
                     if (auth()->user()->hasAnyRole(['super', 'hq'])) {
                         return [];
                     }
@@ -124,7 +124,7 @@ final class AppServiceProvider extends ServiceProvider
 
         Model::preventLazyLoading(! $this->app->isProduction());
 
-        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation): void {
             $class = $model::class;
 
             info("Attempted to lazy load [{$relation}] on model [{$class}]");

@@ -73,7 +73,7 @@ final class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(function ($query) {
+            ->modifyQueryUsing(function ($query): void {
                 $query->withoutGlobalScopes(['owner']);
             })
             ->columns([

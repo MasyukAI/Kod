@@ -82,7 +82,7 @@ final class QrTheme extends Page implements HasForms
                             ->extraAttributes(['class' => 'qr-select'])
                             ->label('Name')
                             ->options(function () {
-                                $qr = Qr::with(['kod' => function ($query) {
+                                $qr = Qr::with(['kod' => function ($query): void {
                                     $query->withoutGlobalScope('owner');
                                 }])->where('is_theme', 1)->get();
 
@@ -92,7 +92,7 @@ final class QrTheme extends Page implements HasForms
                             })
                             ->live()
                             ->createOptionAction(
-                                fn (Action $action) => $action->modalWidth('sm'),
+                                fn (Action $action): \Filament\Forms\Components\Actions\Action => $action->modalWidth('sm'),
                             )
                             ->createOptionModalHeading('Create QR Theme')
                             ->createOptionUsing(function (array $data) {
@@ -115,13 +115,13 @@ final class QrTheme extends Page implements HasForms
                             ->preload()
                             ->createOptionForm([
                                 TextInput::make('sub')
-                                    ->rules(fn () => [new CreateSub($this->kod->id)])
+                                    ->rules(fn (): array => [new CreateSub($this->kod->id)])
                                     ->prefix('qr / ', true)
                                     ->required(),
                                 TextInput::make('name')
                                     ->required(),
                             ])
-                            ->afterStateUpdated(function ($state) {
+                            ->afterStateUpdated(function ($state): void {
                                 if ($state) {
                                     $data = Qr::where('kod_id', $state)->first();
 
@@ -133,13 +133,13 @@ final class QrTheme extends Page implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->extraAttributes(['class' => 'mx-auto'])
-                            ->content(fn() => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
+                            ->content(fn(): \Illuminate\Support\HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to save these settings?')
                                 ->color('primary')
-                                ->disabled(fn (Get $get) => ! $get('kod_id'))
+                                ->disabled(fn (Get $get): bool => ! $get('kod_id'))
                                 ->action(fn () => $this->save()),
                             Action::make('clear')
                                 ->color(Color::Red)
@@ -149,7 +149,7 @@ final class QrTheme extends Page implements HasForms
                             Action::make('publish')
                                 ->visible(fn (Get $get): bool => ! $get('published_at'))
                                 ->color(Color::Blue)
-                                ->disabled(fn (Get $get) => ! $get('kod_id'))
+                                ->disabled(fn (Get $get): bool => ! $get('kod_id'))
                                 ->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to publish this theme?')
                                 ->action(fn () => $this->publish()),
@@ -215,7 +215,7 @@ final class QrTheme extends Page implements HasForms
                             }),
                         ColorPicker::make('background_color')
                             ->live()
-                            ->afterStateUpdated(function ($state, $old, Set $set) {
+                            ->afterStateUpdated(function ($state, $old, Set $set): void {
                                 if ($state === '') {
                                     $state = null;
                                     $set('background_color', null);
@@ -231,7 +231,7 @@ final class QrTheme extends Page implements HasForms
                             ->columnSpan([
                                 'sm' => 1,
                                 //                                'lg' => 2,
-                            ])->afterStateUpdated(function ($state, Get $get, Set $set) {
+                            ])->afterStateUpdated(function ($state, Get $get, Set $set): void {
                                 if ($state) {
                                     $set('color', null);
                                 } else {
@@ -246,7 +246,7 @@ final class QrTheme extends Page implements HasForms
                                 ColorPicker::make('gradient_from')
                                     ->label('From')
                                     ->live()
-                                    ->afterStateUpdated(function ($state, Set $set) {
+                                    ->afterStateUpdated(function ($state, Set $set): void {
                                         if (! $this->isValidHexColor($state)) {
                                             $set('color', null);
                                         }
@@ -255,7 +255,7 @@ final class QrTheme extends Page implements HasForms
                                 ColorPicker::make('gradient_to')
                                     ->label('To')
                                     ->live()
-                                    ->afterStateUpdated(function ($state, Set $set) {
+                                    ->afterStateUpdated(function ($state, Set $set): void {
                                         if (! $this->isValidHexColor($state)) {
                                             $set('color', null);
                                         }
@@ -277,7 +277,7 @@ final class QrTheme extends Page implements HasForms
                                 'default' => 3,
                                 'sm' => 3,
                             ])->columnSpanFull()
-                            ->visible(fn (Get $get) => $get('is_gradient')),
+                            ->visible(fn (Get $get): mixed => $get('is_gradient')),
 
                         Toggle::make('is_eye_color')
                             ->label('Has Eye Color')
@@ -287,7 +287,7 @@ final class QrTheme extends Page implements HasForms
                                 'sm' => 1,
                                 //                                'lg' => 2,
                             ])
-                            ->afterStateUpdated(function ($state, Get $get, Set $set) {
+                            ->afterStateUpdated(function ($state, Get $get, Set $set): void {
                                 if (! $state) {
                                     $set('eye_color_inner_0', $get('color'));
                                     $set('eye_color_outer_0', $get('color'));
@@ -302,7 +302,7 @@ final class QrTheme extends Page implements HasForms
                             ColorPicker::make('eye_color_inner_0')
                                 ->label('Top Left (Inner)')
                                 ->live()
-                                ->afterStateUpdated(function ($state, $old, Set $set) {
+                                ->afterStateUpdated(function ($state, $old, Set $set): void {
                                     if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_inner_0', $old);
                                     }
@@ -310,7 +310,7 @@ final class QrTheme extends Page implements HasForms
                             ColorPicker::make('eye_color_outer_0')
                                 ->label('Top Left (Outer)')
                                 ->live()
-                                ->afterStateUpdated(function ($state, $old, Set $set) {
+                                ->afterStateUpdated(function ($state, $old, Set $set): void {
                                     if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_outer_0', $old);
                                     }
@@ -318,7 +318,7 @@ final class QrTheme extends Page implements HasForms
                             ColorPicker::make('eye_color_inner_1')
                                 ->label('Top Right (Inner)')
                                 ->live()
-                                ->afterStateUpdated(function ($state, $old, Set $set) {
+                                ->afterStateUpdated(function ($state, $old, Set $set): void {
                                     if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_inner_1', $old);
                                     }
@@ -326,7 +326,7 @@ final class QrTheme extends Page implements HasForms
                             ColorPicker::make('eye_color_outer_1')
                                 ->label('Top Right (Outer)')
                                 ->live()
-                                ->afterStateUpdated(function ($state, $old, Set $set) {
+                                ->afterStateUpdated(function ($state, $old, Set $set): void {
                                     if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_outer_1', $old);
                                     }
@@ -334,7 +334,7 @@ final class QrTheme extends Page implements HasForms
                             ColorPicker::make('eye_color_inner_2')
                                 ->label('Bottom Left (Inner)')
                                 ->live()
-                                ->afterStateUpdated(function ($state, $old, Set $set) {
+                                ->afterStateUpdated(function ($state, $old, Set $set): void {
                                     if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_inner_2', $old);
                                     }
@@ -342,7 +342,7 @@ final class QrTheme extends Page implements HasForms
                             ColorPicker::make('eye_color_outer_2')
                                 ->label('Bottom Left (Outer)')
                                 ->live()
-                                ->afterStateUpdated(function ($state, $old, Set $set) {
+                                ->afterStateUpdated(function ($state, $old, Set $set): void {
                                     if (! $this->isValidHexColor($state)) {
                                         $set('eye_color_outer_2', $old);
                                     }
@@ -351,7 +351,7 @@ final class QrTheme extends Page implements HasForms
                         ])
 
                             ->columnSpanFull()
-                            ->visible(fn (Get $get) => $get('is_eye_color')),
+                            ->visible(fn (Get $get): mixed => $get('is_eye_color')),
                         Select::make('merge')
                             ->extraAttributes(['class' => 'qr-logo'])
                             ->label('Logo')
@@ -367,9 +367,9 @@ final class QrTheme extends Page implements HasForms
                                         'name' => $item->name,
                                     ])->render(),
                                 ])->toArray()))
-                            ->afterStateUpdated(fn () => $this->tempLogo = null)
+                            ->afterStateUpdated(fn (): null => $this->tempLogo = null)
                             ->getSearchResultsUsing(fn(string $search) => $this->kod->getMedia('system-qr-logos')
-                                ->filter(fn($item) => str_contains($item->name, $search))
+                                ->filter(fn($item): bool => str_contains($item->name, $search))
                                 ->mapWithKeys(fn($item) => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
@@ -395,10 +395,10 @@ final class QrTheme extends Page implements HasForms
                                         '2:1',
                                         '1:1',
                                     ])
-                                    ->afterStateUpdated(function ($state) {
+                                    ->afterStateUpdated(function ($state): void {
                                         $this->tempLogo = $state->getRealPath();
                                     })
-                                    ->saveRelationshipsUsing(static function (SpatieMediaLibraryFileUpload $component) {
+                                    ->saveRelationshipsUsing(static function (SpatieMediaLibraryFileUpload $component): void {
                                         $component->saveUploadedFiles();
                                         Cache::forget('system_qr_logos');
                                     })
@@ -411,8 +411,8 @@ final class QrTheme extends Page implements HasForms
                                     ))
                                     ->label('Upload Logo'),
                             ])
-                            ->createOptionAction(function (Action $action) {
-                                $action->modalSubmitAction(function (StaticAction $action, $livewire) {
+                            ->createOptionAction(function (Action $action): void {
+                                $action->modalSubmitAction(function (StaticAction $action, $livewire): void {
                                     $action->label('Save');
                                 });
                             })
@@ -550,7 +550,7 @@ final class QrTheme extends Page implements HasForms
         return Cache::remember($cacheKey, now()->addMinutes(30), fn() => $gen->generate('qr-design'));
     }
 
-    public function save()
+    public function save(): void
     {
         $data = $this->form->getState();
 
@@ -567,7 +567,7 @@ final class QrTheme extends Page implements HasForms
             ->send();
     }
 
-    public function publish()
+    public function publish(): void
     {
         $data = $this->form->getState();
 
@@ -602,7 +602,7 @@ final class QrTheme extends Page implements HasForms
         }
     }
 
-    protected function hexToRgb($hex)
+    protected function hexToRgb($hex): array
     {
         $hex = ltrim((string) $hex, '#');
 

@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('hubs', function (Blueprint $table) {
+        Schema::create('hubs', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->foreignUlid('kod_id')->constrained('kods');
             $table->foreignUlid('sub_id')->constrained('kods');

@@ -32,7 +32,7 @@ final class CreateNewUser implements CreatesNewUsers
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-        ]), function (User $user) {
+        ]), function (User $user): void {
             $this->createCompany($user);
         }));
     }

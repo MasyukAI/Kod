@@ -38,7 +38,7 @@ final class Action extends Model
     public function url(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->type->protocol.$this->value
+            get: fn (): string => $this->type->protocol.$this->value
         );
     }
 }

@@ -9,7 +9,7 @@ use Wearepixel\Cart\CartCollection;
 
 final class DBStorage
 {
-    public function get($key)
+    public function get($key): \Wearepixel\Cart\CartCollection|array
     {
         if ($this->has($key)) {
             return new CartCollection(CartStorage::find($key)->cart_data);
@@ -23,7 +23,7 @@ final class DBStorage
         return CartStorage::find($key);
     }
 
-    public function put($key, $value)
+    public function put($key, $value): void
     {
         if ($row = CartStorage::find($key)) {
             $row->cart_data = $value;

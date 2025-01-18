@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 
-it('can redirect to open url', function () {
+it('can redirect to open url', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'google',
@@ -30,7 +30,7 @@ it('can redirect to open url', function () {
         ->assertDispatched('goToUrl', 'http://www.google.com', 'Open URL');
 });
 
-it('can redirect to open secure url', function () {
+it('can redirect to open secure url', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'google',
@@ -55,7 +55,7 @@ it('can redirect to open secure url', function () {
         ->assertDispatched('goToUrl', 'https://www.google.com', 'Open Secure URL');
 });
 
-it('can display message', function () {
+it('can display message', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -79,7 +79,7 @@ it('can display message', function () {
         ->assertSee('Active Is The Best');
 });
 
-it('can connect with facetime phone', function () {
+it('can connect with facetime phone', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -101,7 +101,7 @@ it('can connect with facetime phone', function () {
         ->assertDispatched('goToUrl', 'facetime:+60123456789', 'Connect with FaceTime');
 });
 
-it('can connect with facetime email', function () {
+it('can connect with facetime email', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -123,7 +123,7 @@ it('can connect with facetime email', function () {
         ->assertDispatched('goToUrl', 'facetime:address@email.com', 'Connect with FaceTime');
 });
 
-it('can connect with whatsapp', function () {
+it('can connect with whatsapp', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -165,7 +165,7 @@ it('can connect with whatsapp', function () {
         ->assertDispatched('goToUrl', 'https://wa.me/60123456789?text=Hello%2C+Assalamualaikum', 'Connect with WhatsApp');
 });
 
-it('can make call standard', function () {
+it('can make call standard', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -187,7 +187,7 @@ it('can make call standard', function () {
         ->assertDispatched('goToUrl', 'tel://+60123456789', 'Make Call');
 });
 
-it('can make call toll free', function () {
+it('can make call toll free', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -209,7 +209,7 @@ it('can make call toll free', function () {
         ->assertDispatched('goToUrl', 'tel://1-800-25-2525', 'Make Call');
 });
 
-it('can compose email', function () {
+it('can compose email', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -231,7 +231,7 @@ it('can compose email', function () {
         ->assertDispatched('goToUrl', 'mailto:address@email.com', 'Compose Email');
 });
 
-it('can connect with imessage phone', function () {
+it('can connect with imessage phone', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -253,7 +253,7 @@ it('can connect with imessage phone', function () {
         ->assertDispatched('goToUrl', 'imessage:+60123456789?&body=Hello%2C+Assalamualaikum');
 });
 
-it('can connect with imessage email', function () {
+it('can connect with imessage email', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -275,7 +275,7 @@ it('can connect with imessage email', function () {
         ->assertDispatched('goToUrl', 'imessage:address@email.com?&body=Hello%2C+Assalamualaikum');
 });
 
-it('can send sms', function () {
+it('can send sms', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',

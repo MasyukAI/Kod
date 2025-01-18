@@ -43,7 +43,7 @@ final class PresetResource extends Resource
                     ->directory('images/presets')
                     ->visibility('public')
                     ->acceptedFileTypes(['image/svg+xml'])
-                    ->getUploadedFileNameForStorageUsing(fn ($record) => strtolower(str_replace(' ', '', $record->name)).'.svg'),
+                    ->getUploadedFileNameForStorageUsing(fn ($record): string => strtolower(str_replace(' ', '', $record->name)).'.svg'),
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -84,7 +84,7 @@ final class PresetResource extends Resource
                     ->sortable(),
             ])
             ->reorderRecordsTriggerAction(
-                fn (Action $action, bool $isReordering) => $action
+                fn (Action $action, bool $isReordering): \Filament\Tables\Actions\Action => $action
                     ->button()
                     ->label($isReordering ? 'Disable reordering' : 'Enable reordering'),
             )

@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 
 final class ActionTypeSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         ActionType::factory()
             ->create([

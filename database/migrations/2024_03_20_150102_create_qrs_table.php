@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('qrs', function (Blueprint $table) {
+        Schema::create('qrs', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->foreignUlid('qr_id')->nullable();
             $table->foreignUlid('kod_id')->nullable()->constrained('kods');
@@ -45,7 +45,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::table('qrs', function (Blueprint $table) {
+        Schema::table('qrs', function (Blueprint $table): void {
             $table->foreignUlid('qr_id')->nullable()->change()->constrained('qrs');
         });
     }

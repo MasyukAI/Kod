@@ -44,12 +44,12 @@ final class KodDailyAccessed extends BaseMatrixTheme
             'series' => [
                 [
                     'name' => '<> ',
-                    'data' => $data->map(fn (TrendValue $value) => $value->aggregate),
+                    'data' => $data->map(fn (TrendValue $value): mixed => $value->aggregate),
                     'type' => 'column',
                 ],
             ],
             'xaxis' => [
-                'categories' => $data->map(fn (TrendValue $value) => Carbon::parse($value->date)->format('j M')),
+                'categories' => $data->map(fn (TrendValue $value): string => Carbon::parse($value->date)->format('j M')),
             ],
             'colors' => ['#FFFFFF'],
         ];

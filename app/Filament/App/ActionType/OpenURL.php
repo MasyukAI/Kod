@@ -36,16 +36,16 @@ final class OpenURL implements ActionTypeInterface
                 ->maxLength(2000)
                 ->label('URL')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->afterStateUpdated(function (Set $set, $state) {
+                ->afterStateUpdated(function (Set $set, $state): void {
                     if (! empty($state)) {
                         $set('non_secure_url', preg_replace('(^https?://)', '', $state));
                     }
                 })
-                ->rules(fn () => new ValidateUrl('http://', record: $ownerRecord))
+                ->rules(fn (): \App\Rules\ValidateUrl => new ValidateUrl('http://', record: $ownerRecord))
                 ->columnSpanFull()
                 ->live(debounce: 250)
                 ->required()
-                ->prefix(fn() => 'http://', true)
+                ->prefix(fn(): string => 'http://', true)
                 ->suffix(function () use ($ownerRecord) {
                     if ($ownerRecord->preset_id) {
                         return $ownerRecord->preset->suffix ?: '';
@@ -53,12 +53,12 @@ final class OpenURL implements ActionTypeInterface
 
                     return '';
                 }, true)
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
             Placeholder::make('test_url')
                 ->label('Test Link')
                 ->extraAttributes(['class' => 'break-all'])
                 ->columnSpanFull()
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')))
                 ->content(function (Get $get): HtmlString {
                     $link = 'http://'.$get('non_secure_url');
 

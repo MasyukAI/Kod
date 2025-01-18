@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware) {
+    ->withMiddleware(function (Middleware $middleware): void {
         $middleware->replace(
             Illuminate\Http\Middleware\TrustProxies::class,
             Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
@@ -29,6 +29,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth' => Filament\Http\Middleware\Authenticate::class,
         ]);
     })
-    ->withExceptions(function (Exceptions $exceptions) {
+    ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

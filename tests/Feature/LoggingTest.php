@@ -8,7 +8,7 @@ use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use Symfony\Component\Uid\Ulid;
 
-it('record invalid kod/hub - link', function () {
+it('record invalid kod/hub - link', function (): void {
     Livewire::test(Kod::class, ['inputKod' => 'invalidKod']);
 
     $all = KodLog::all();
@@ -44,7 +44,7 @@ it('record invalid kod/hub - link', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record invalid kod/hub - search', function () {
+it('record invalid kod/hub - search', function (): void {
     Livewire::test(Kod::class)
         ->set('inputKod', 'invalidKod')
         ->call('search');
@@ -84,7 +84,7 @@ it('record invalid kod/hub - search', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record inactive kod/hub - link', function () {
+it('record inactive kod/hub - link', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactiveKod',
@@ -126,7 +126,7 @@ it('record inactive kod/hub - link', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record inactive kod/hub - search', function () {
+it('record inactive kod/hub - search', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactiveKod',
@@ -172,7 +172,7 @@ it('record inactive kod/hub - search', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record active kod/hub - link', function () {
+it('record active kod/hub - link', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -220,7 +220,7 @@ it('record active kod/hub - link', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record active kod/hub with passcode/password - link', function () {
+it('record active kod/hub with passcode/password - link', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -269,7 +269,7 @@ it('record active kod/hub with passcode/password - link', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record active kod/hub with passcode/password - search', function () {
+it('record active kod/hub with passcode/password - search', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -322,7 +322,7 @@ it('record active kod/hub with passcode/password - search', function () {
         ->and($log2->value)->toBeNull();
 });
 
-it('record refreshed access - link', function () {
+it('record refreshed access - link', function (): void {
     $this->get('/invalidKod');
 
     expect(KodLog::all()->count())->toBe(1);

@@ -88,7 +88,7 @@ final class Hub extends ManageRelatedRecords
         $this->theme = $this->record->theme === null;
     }
 
-    public function updatedTheme($value)
+    public function updatedTheme($value): void
     {
         $this->record->update(['theme' => $value ? null : 'light']);
     }
@@ -110,11 +110,11 @@ final class Hub extends ManageRelatedRecords
                 {!! !$record->is_active ? $error : "" !!}', ['record' => $this->record, 'error' => $error])))
             ->recordClasses('hub')
             ->reorderRecordsTriggerAction(
-                fn (Action $action, bool $isReordering) => $action
+                fn (Action $action, bool $isReordering): \Filament\Tables\Actions\Action => $action
                     ->button()
                     ->label($isReordering ? 'Disable reordering' : 'Enable reordering'),
             )
-            ->reorderable(function () {
+            ->reorderable(function (): string {
                 $this->forgetCache();
 
                 return 'sort';
@@ -130,7 +130,7 @@ final class Hub extends ManageRelatedRecords
                     ->label('')
                     ->view('filament.app.pages.hub.subs'),
             ])
-            ->modifyQueryUsing(function (Builder $query) {
+            ->modifyQueryUsing(function (Builder $query): void {
                 $query->with('action');
             })
             ->actions([
@@ -147,7 +147,7 @@ final class Hub extends ManageRelatedRecords
                     ->after(fn () => $this->forgetCache())
                     ->action(fn ($record) => $record->pivot->moveOrderDown()),
                 DetachAction::make()
-                    ->modalHeading(fn ($record) => 'Detach '.$record->name)
+                    ->modalHeading(fn ($record): string => 'Detach '.$record->name)
                     ->after(fn () => $this->forgetCache())
                     ->successNotification(fn ($record) => (new SubDetachedNotification($record, $this->record))())
                     ->modalDescription('Are you sure you want to detach this Sub?'),
@@ -158,7 +158,7 @@ final class Hub extends ManageRelatedRecords
                         'class' => 'upload-logo',
                     ])
                     ->form($this->uploadLogo())
-                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->label('Save');
                     })
                     ->after(fn () => Cache::put('hl-'.$this->record->id, now()->timestamp, now()->addDays(7)))
@@ -174,16 +174,16 @@ final class Hub extends ManageRelatedRecords
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => (new SubAttachedNotification($record, $this->record))())
-                    ->recordSelect(function (Select $select) {
+                    ->recordSelect(function (Select $select): \Filament\Forms\Components\Select {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
-                        return $select->placeholder(fn () => new HtmlString('Select </>'))
+                        return $select->placeholder(fn (): \Illuminate\Support\HtmlString => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
                             ->getSearchResultsUsing(function (string $search) {
                                 $subs = Kod::where('parent_id', $this->record->id)
                                     ->where('is_active', true)
-                                    ->when($search !== '' && $search !== '0', function ($query) use ($search) {
+                                    ->when($search !== '' && $search !== '0', function ($query) use ($search): void {
                                         $query->whereAny(['kod', 'name'], 'like', '%'.$search.'%');
                                     })
                                     ->whereNotIn('id', $this->hubIds)
@@ -215,7 +215,7 @@ final class Hub extends ManageRelatedRecords
         }
     }
 
-    public function uploadLogo()
+    public function uploadLogo(): array
     {
         return [
             SpatieMediaLibraryFileUpload::make('logo')
@@ -223,7 +223,7 @@ final class Hub extends ManageRelatedRecords
                 ->collection('hub-logos')
                 ->disk('spaces')
                 ->visibility('public')
-                ->customProperties(fn() => ['country' => $this->record->country])
+                ->customProperties(fn(): array => ['country' => $this->record->country])
                 ->image()
                 ->imageEditor()
                 ->required()

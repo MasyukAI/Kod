@@ -67,7 +67,7 @@ final class InviteCompanyEmployee implements InvitesCompanyEmployees
         return array_filter([
             'email' => [
                 'required', 'email',
-                Rule::unique('company_invitations')->where(static function (Builder $query) use ($company) {
+                Rule::unique('company_invitations')->where(static function (Builder $query) use ($company): void {
                     $query->where('company_id', $company->id);
                 }),
             ],
@@ -82,7 +82,7 @@ final class InviteCompanyEmployee implements InvitesCompanyEmployees
      */
     private function ensureUserIsNotAlreadyOnCompany(Company $company, string $email): Closure
     {
-        return static function ($validator) use ($company, $email) {
+        return static function ($validator) use ($company, $email): void {
             $validator->errors()->addIf(
                 $company->hasUserWithEmail($email),
                 'email',

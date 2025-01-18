@@ -103,8 +103,8 @@ final class ActionsRelationManager extends RelationManager
             ->recordAction(null)
             ->heading(null)
             ->recordClasses('actions-action')
-            ->modifyQueryUsing(function (Builder $query) {
-                $query->leftJoin('action_types', function (JoinClause $join) {
+            ->modifyQueryUsing(function (Builder $query): void {
+                $query->leftJoin('action_types', function (JoinClause $join): void {
                     $join->on('actions.action_type_id', '=', 'action_types.id');
                 })->select('actions.*', 'action_types.action as action_type');
             })
@@ -117,21 +117,21 @@ final class ActionsRelationManager extends RelationManager
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
                                 ->searchable(! $this->ownerRecord->preset_id)
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('action_type')
                                 ->columnStart(1)
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="italic">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="italic">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('value')
                                 ->html()
                                 ->searchable(! $this->ownerRecord->preset_id)
                                 ->lineClamp(1)
                                 ->wrap()
-                                ->url(function ($state, $record) {
+                                ->url(function ($state, $record): string {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
                                     return $classWithNamespace::url($state, $this->ownerRecord->preset);
                                 }, true)
-                                ->formatStateUsing(function ($state, $record) {
+                                ->formatStateUsing(function ($state, $record): \Illuminate\Support\HtmlString {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $this->ownerRecord);
 
@@ -143,13 +143,13 @@ final class ActionsRelationManager extends RelationManager
                                 Tables\Columns\ToggleColumn::make('is_active')
                                     ->alignEnd()
                                     ->label('Active')
-                                    ->beforeStateUpdated(function ($record) {
+                                    ->beforeStateUpdated(function ($record): void {
                                         if (!$record->is_active && $this->ownerRecord->action) {
                                             $this->ownerRecord->action->update(['is_active' => false]);
                                         }
                                         $this->forgetCache();
                                     })
-                                    ->afterStateUpdated(function (Model $record, Livewire $livewire) {
+                                    ->afterStateUpdated(function (Model $record, Livewire $livewire): void {
                                         if (empty($this->ownerRecord->action)) {
                                             $this->ownerRecord->update(['is_active' => false]);
                                             if ($this->ownerRecord->sub) {
@@ -168,7 +168,7 @@ final class ActionsRelationManager extends RelationManager
                 Tables\Actions\CreateAction::make()
                     ->hidden(fn () => $this->ownerRecord->preset_id)
                     ->icon('heroicon-m-plus')
-                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
                         //                        $action->disabled(fn (): bool => ! self::$valid !== false);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
@@ -176,7 +176,7 @@ final class ActionsRelationManager extends RelationManager
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
-                    ->mutateFormDataUsing(function ($data) {
+                    ->mutateFormDataUsing(function ($data): array {
                         $classWithNamespace = (new ActionTypeParser($data['action_type']))();
                         $data = $classWithNamespace::setMutateDataForm($data);
                         unset($data['action_type']);
@@ -184,7 +184,7 @@ final class ActionsRelationManager extends RelationManager
                         return $data;
                     })
                     ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
-                    ->after(function (Action $record, Livewire $livewire) {
+                    ->after(function (Action $record, Livewire $livewire): void {
                         if ($record->is_active) {
                             $livewire->dispatch('refreshKod');
                             $this->forgetCache();
@@ -199,25 +199,25 @@ final class ActionsRelationManager extends RelationManager
                         ->extraAttributes(['dusk' => 'action-edit'])
                         ->icon('far-edit')
                         ->color('primary')
-                        ->mountUsing(function (Form $form, $record) {
+                        ->mountUsing(function (Form $form, $record): void {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
                             $data = $classWithNamespace::getDataFillForm($record);
                             self::$valid = true;
                             $form->fill($data);
                         })
-                        ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                        ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                             $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
                             //                            $action->disabled(fn (): bool => ! self::$valid !== false);
                             $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                         })
-                        ->modalHeading(fn ($record) => 'Edit '.$record->action_type)
-                        ->mutateFormDataUsing(function ($data, $record) {
+                        ->modalHeading(fn ($record): string => 'Edit '.$record->action_type)
+                        ->mutateFormDataUsing(function ($data, $record): array {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
                             return $classWithNamespace::setMutateDataForm($data);
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
-                        ->after(function ($record, Livewire $livewire) {
+                        ->after(function ($record, Livewire $livewire): void {
                             if (!$record->is_active && empty($this->ownerRecord->action)) {
                                 $this->ownerRecord->update(['is_active' => false]);
                                 if ($this->ownerRecord->sub) {
@@ -229,14 +229,14 @@ final class ActionsRelationManager extends RelationManager
                         }),
                     Tables\Actions\DeleteAction::make()
                         ->successNotification(fn ($record) => (new ActionDeletedNotification($record))())
-                        ->hidden(fn ($record) => (bool) $record->is_active),
+                        ->hidden(fn ($record): bool => (bool) $record->is_active),
                 ])->extraAttributes(['dusk' => 'actions-action']),
             ])
             ->bulkActions([
             ])
             ->emptyStateHeading('')
             ->emptyStateIcon('eos-keyboard-return')
-            ->emptyStateDescription(fn() => $this->ownerRecord->parent_id
+            ->emptyStateDescription(fn(): \Illuminate\Support\HtmlString => $this->ownerRecord->parent_id
                 ? new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
                 <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet-02 class="w-4 h-4" /></span>'))
                 : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
@@ -251,7 +251,7 @@ final class ActionsRelationManager extends RelationManager
                     ->visible(fn (): bool => ! $this->ownerRecord->preset_id)
                     ->label('Action Type')
                     ->options(ActionType::pluck('action', 'action'))
-                    ->query(function (Builder $query, array $data) {
+                    ->query(function (Builder $query, array $data): void {
                         if (! empty($data['value'])) {
                             $query->where('action', $data['value']);
                         }
@@ -276,7 +276,7 @@ final class ActionsRelationManager extends RelationManager
         }
     }
 
-    protected function selectField()
+    protected function selectField(): array
     {
         return [
             RadioDeck::make('action_type_id')
@@ -313,7 +313,7 @@ final class ActionsRelationManager extends RelationManager
                 ])
                 ->live()
                 ->columns(3)
-                ->afterStateUpdated(function ($state, Set $set) {
+                ->afterStateUpdated(function ($state, Set $set): void {
                     $set('action_type', ActionType::find($state)?->action);
                 })
                 ->hiddenOn('edit')
@@ -336,7 +336,7 @@ final class ActionsRelationManager extends RelationManager
         ];
     }
 
-    protected function bottomField()
+    protected function bottomField(): array
     {
         return [
             Forms\Components\TextInput::make('name')
@@ -351,7 +351,7 @@ final class ActionsRelationManager extends RelationManager
                 ->columnStart(1)
                 ->label('Active')
                 ->default(true)
-                ->before(function ($state) {
+                ->before(function ($state): void {
                     if ($state && $this->ownerRecord->action) {
                         $this->ownerRecord->action->update(['is_active' => false]);
                     }

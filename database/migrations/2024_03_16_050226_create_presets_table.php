@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('presets', function (Blueprint $table) {
+        Schema::create('presets', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('action_type_id')->constrained('action_types');
             $table->string('name');

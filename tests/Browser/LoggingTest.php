@@ -7,7 +7,7 @@ use App\Models\KodLog;
 use App\Models\User;
 use Laravel\Dusk\Browser;
 
-it('log update hub accessed_at/authenticated_at - link', function () {
+it('log update hub accessed_at/authenticated_at - link', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'google',
@@ -23,7 +23,7 @@ it('log update hub accessed_at/authenticated_at - link', function () {
         'value' => 'www.google.com',
     ]);
 
-    $this->browse(function (Browser $browser) {
+    $this->browse(function (Browser $browser): void {
         $browser
             ->visit('/@google');
 
@@ -56,7 +56,7 @@ it('log update hub accessed_at/authenticated_at - link', function () {
     });
 });
 
-it('log update kod searched_at/accessed_at/authenticated_at - link', function () {
+it('log update kod searched_at/accessed_at/authenticated_at - link', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'google',
@@ -72,7 +72,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - link', function ()
         'value' => 'www.google.com',
     ]);
 
-    $this->browse(function (Browser $browser) {
+    $this->browse(function (Browser $browser): void {
         $browser
             ->visit('/google');
 
@@ -103,7 +103,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - link', function ()
     });
 });
 
-it('log update hub accessed_at/authenticated_at - search', function () {
+it('log update hub accessed_at/authenticated_at - search', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'google',
@@ -119,7 +119,7 @@ it('log update hub accessed_at/authenticated_at - search', function () {
         'value' => 'www.google.com',
     ]);
 
-    $this->browse(function (Browser $browser) {
+    $this->browse(function (Browser $browser): void {
         $browser
             ->visit('/')
             ->type('@inputKod', '@google')
@@ -161,7 +161,7 @@ it('log update hub accessed_at/authenticated_at - search', function () {
     });
 });
 
-it('log update kod searched_at/accessed_at/authenticated_at - search', function () {
+it('log update kod searched_at/accessed_at/authenticated_at - search', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'google',
@@ -177,7 +177,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - search', function 
         'value' => 'www.google.com',
     ]);
 
-    $this->browse(function (Browser $browser) {
+    $this->browse(function (Browser $browser): void {
         $browser
             ->visit('/')
             ->type('@inputKod', 'google')

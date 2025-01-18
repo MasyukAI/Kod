@@ -11,7 +11,7 @@ final class LogoDeletedNotification
 {
     public function __construct(private $record) {}
 
-    public function __invoke()
+    public function __invoke(): void
     {
         Notification::make()
             ->success()

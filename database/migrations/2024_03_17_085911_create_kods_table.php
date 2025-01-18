@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('kods', function (Blueprint $table) {
+        Schema::create('kods', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->foreignUlid('parent_id')->nullable();
             $table->foreignUlid('user_id')->nullable()->constrained('users');
@@ -39,7 +39,7 @@ return new class extends Migration
             $table->index(['sub', 'country']);
         });
 
-        Schema::table('kods', function (Blueprint $table) {
+        Schema::table('kods', function (Blueprint $table): void {
             $table->foreignUlid('parent_id')->nullable()->change()->constrained('kods');
 
             $table->unique(['kod', 'country', 'parent_id']);

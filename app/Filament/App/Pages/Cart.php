@@ -20,19 +20,19 @@ final class Cart extends Page
 
     protected ?string $heading = '';
 
-    public function mount()
+    public function mount(): void
     {
         $this->content = \Cart::session(auth()->id())->getContent();
     }
 
-    public function removeItem($id)
+    public function removeItem($id): void
     {
         \Cart::session(auth()->id())->remove($id);
         $this->updateCart();
         $this->dispatch('cartUpdated');
     }
 
-    public function updateCart()
+    public function updateCart(): void
     {
         $this->content = \Cart::getContent();
     }

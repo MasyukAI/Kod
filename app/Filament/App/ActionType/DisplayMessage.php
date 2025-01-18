@@ -29,13 +29,13 @@ final class DisplayMessage implements ActionTypeInterface
             /** @phpstan-ignore-next-line */
             RichEditor::make('message')
                 ->tooltip('Characters includes underlying HTML tags')
-                ->hint(fn ($state, $component) => ($state !== null ? $component->getMaxLength() - strlen((string) $state) : $component->getMaxLength()).' characters remaining'
+                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - strlen((string) $state) : $component->getMaxLength()).' characters remaining'
                 )
                 ->maxLength(3000)
                 ->label('Message')
                 ->columnSpanFull()
                 ->live(debounce: 250)
-                ->afterStateUpdated(function ($state) {
+                ->afterStateUpdated(function ($state): void {
                     // Ensure $state is always a string
                     $state = (string) $state;
 
@@ -47,7 +47,7 @@ final class DisplayMessage implements ActionTypeInterface
                 })
                 ->disableToolbarButtons(['attachFiles', 'codeBlock'])
                 ->required()
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 

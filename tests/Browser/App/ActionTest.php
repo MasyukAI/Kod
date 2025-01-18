@@ -7,7 +7,7 @@ use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
 
-it('truncate preset suffix', function () {
+it('truncate preset suffix', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
         'kod' => 'testkod',
@@ -28,7 +28,7 @@ it('truncate preset suffix', function () {
         'value' => 'GoodMorning',
     ]);
 
-    $this->browse(function (Browser $browser) use ($fb) {
+    $this->browse(function (Browser $browser) use ($fb): void {
         $browser->loginAs(User::first())
             ->visit('https://'.config('filament.app_domain').'/kods/'.$fb->kod->id.'/actions')
             ->waitFor('@actions-action')
@@ -37,7 +37,7 @@ it('truncate preset suffix', function () {
             ->waitForInput('mountedTableActionsData.0.secure_url')
             ->clear('mountedTableActionsData.0.secure_url')
             ->type('mountedTableActionsData.0.secure_url', 'https://www.facebook.com/GoodNight')
-            ->waitUsing(3, 700, fn() => $browser->inputValue('mountedTableActionsData.0.secure_url') === 'GoodNight')
+            ->waitUsing(3, 700, fn(): bool => $browser->inputValue('mountedTableActionsData.0.secure_url') === 'GoodNight')
             ->assertInputValue('mountedTableActionsData.0.secure_url', 'GoodNight')
             ->press('Save')
             ->waitForText('Action Updated', 10);

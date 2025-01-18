@@ -24,7 +24,7 @@ final class CartStorage extends Model
         $this->attributes['cart_data'] = serialize($value);
     }
 
-    public function getCartDataAttribute($value)
+    public function getCartDataAttribute($value): mixed
     {
         return unserialize($value);
     }

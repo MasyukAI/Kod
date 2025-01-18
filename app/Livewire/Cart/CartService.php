@@ -17,9 +17,9 @@ final class CartService extends Component
         self::dispatch('cartUpdated');
     }
 
-    public function mount() {}
+    public function mount(): void {}
 
-    public function addItem(CartItemInterface $item)
+    public function addItem(CartItemInterface $item): void
     {
         $cartData = $item->getCartData();
         Cart::add($cartData);
@@ -37,7 +37,7 @@ final class CartService extends Component
         return Cart::getContent();
     }
 
-    public function processCheckout()
+    public function processCheckout(): void
     {
         $cartItems = $this->getCartItems();
 

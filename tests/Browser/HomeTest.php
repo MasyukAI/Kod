@@ -6,8 +6,8 @@ use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
 
-it('renders the homepage successfully', function () {
-    $this->browse(function (Browser $browser) {
+it('renders the homepage successfully', function (): void {
+    $this->browse(function (Browser $browser): void {
         $browser->visit('/')
             ->assertPresent('@inputKod')
             ->assertScript('document.getElementById("inputKod").getAttribute("placeholder") === "enter kod"')
@@ -25,8 +25,8 @@ it('renders the homepage successfully', function () {
     });
 });
 
-it('types only allowed characters', function () {
-    $this->browse(function (Browser $browser) {
+it('types only allowed characters', function (): void {
+    $this->browse(function (Browser $browser): void {
         $browser->visit('/')
             ->click('@inputKod')
             ->type('@inputKod', 'hello')
@@ -36,8 +36,8 @@ it('types only allowed characters', function () {
     });
 });
 
-it('toggles dark mode correctly', function () {
-    $this->browse(function (Browser $browser) {
+it('toggles dark mode correctly', function (): void {
+    $this->browse(function (Browser $browser): void {
         $browser->visit('/')
             ->assertPresent('@darkModeToggle')
             ->click('@darkModeToggle')
@@ -47,7 +47,7 @@ it('toggles dark mode correctly', function () {
     });
 });
 
-it('redirected successfully', function () {
+it('redirected successfully', function (): void {
     //     Create the Kod record
     $kod = KodModel::factory()->create([
         'user_id' => User::first()->id,
@@ -63,7 +63,7 @@ it('redirected successfully', function () {
         'value' => 'www.google.com', // Use HTTPS to avoid mismatched expectations
     ]);
 
-    $this->browse(function (Browser $browser) {
+    $this->browse(function (Browser $browser): void {
         $browser
             ->visit('/google')
             ->assertUrlIs('https://www.google.com/');

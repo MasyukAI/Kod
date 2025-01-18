@@ -212,11 +212,11 @@ final class Hub extends Component
         // Otherwise, attempt a fresh DB query
         $result = HubModel::leftJoin('kods', 'kods.id', '=', 'hubs.kod_id')
             ->where('kods.kod', $this->parsedKod)
-            ->leftJoin('kods as subs', function ($join) {
+            ->leftJoin('kods as subs', function ($join): void {
                 $join->on('hubs.sub_id', '=', 'subs.id')
                     ->where('subs.is_active', true); // Ensure the sub is not deleted
             })
-            ->leftJoin('actions', function ($join) {
+            ->leftJoin('actions', function ($join): void {
                 $join->on('subs.id', '=', 'actions.kod_id')
                     ->where('actions.is_active', true);
             })
@@ -238,12 +238,12 @@ final class Hub extends Component
             ->whereNull('kods.parent_id')
             ->where('kods.country', $this->country)
             ->whereNotNull('kods.id')
-            ->when(! auth()->check(), function ($query) {
+            ->when(! auth()->check(), function ($query): void {
                 // Guests only see non-test Kods
                 $query->where('kods.is_test', false);
-            }, function ($query) {
+            }, function ($query): void {
                 // Auth users see their own or non-test Kods
-                $query->where(function ($subQuery) {
+                $query->where(function ($subQuery): void {
                     $subQuery->where('kods.user_id', auth()->id())
                         ->orWhere('kods.is_test', false);
                 });
@@ -264,12 +264,12 @@ final class Hub extends Component
             ->where('kod', $this->parsedKod)
             ->whereNull('parent_id')
             ->where('country', $this->country)
-            ->when(! auth()->check(), function ($query) {
+            ->when(! auth()->check(), function ($query): void {
                 // Guests only see non-test Kods
                 $query->where('kods.is_test', false);
-            }, function ($query) {
+            }, function ($query): void {
                 // Auth users see their own or non-test Kods
-                $query->where(function ($subQuery) {
+                $query->where(function ($subQuery): void {
                     $subQuery->where('kods.user_id', auth()->id())
                         ->orWhere('kods.is_test', false);
                 });

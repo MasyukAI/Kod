@@ -57,7 +57,7 @@ final class Qr extends ViewRecord
                     ])
                     ->persistTab()
                     ->id('qr-tabs')
-                    ->visible(fn () => $this->record->parent_id === null)
+                    ->visible(fn (): bool => $this->record->parent_id === null)
                     ->contained(false),
                 Livewire::make(QrKodComponent::class)->key('qr')
                     ->visible(fn () => $this->record->parent_id),

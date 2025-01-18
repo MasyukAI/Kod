@@ -54,11 +54,11 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
     }
 
     #[\Override]
-    protected static function boot()
+    protected static function boot(): void
     {
         parent::boot();
 
-        self::addGlobalScope('withOwner', function ($query) {
+        self::addGlobalScope('withOwner', function ($query): void {
             $query->with('owner');
         });
     }

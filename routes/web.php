@@ -6,19 +6,19 @@ use App\Livewire\Hub;
 use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
 
-Route::domain('about.'.config('filament.domain'))->group(function () {
+Route::domain('about.'.config('filament.domain'))->group(function (): void {
     Route::get('/', fn() => view('about.about'))->name('about');
 
     Route::get('/howkodworks', fn() => view('about.howkodworks'))->name('howkodworks');
 
-    Route::prefix('policies')->group(function () {
+    Route::prefix('policies')->group(function (): void {
         Route::get('/terms', fn() => view('about.policies.terms'))->name('terms');
 
         Route::get('/privacy', fn() => view('about.policies.privacy'))->name('privacy');
     });
 });
 
-Route::get('cart', function () {
+Route::get('cart', function (): void {
     //    return view('policies/privacy');
 })->name('cart');
 

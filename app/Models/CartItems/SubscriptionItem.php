@@ -26,7 +26,7 @@ final class SubscriptionItem implements CartItemInterface
         ];
     }
 
-    public function processForCheckout()
+    public function processForCheckout(): void
     {
         // Example: Create a new subscription record in the database.
         // Subscription::create(['user_id' => auth()->id(), 'plan' => $this->id, 'duration' => $this->duration]);

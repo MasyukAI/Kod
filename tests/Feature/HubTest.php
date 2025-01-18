@@ -7,7 +7,7 @@ use App\Livewire\Kod;
 use App\Models\Hub as HubPivot;
 use App\Models\Kod as KodModel;
 
-it('redirect to home with invalid kod - link', function () {
+it('redirect to home with invalid kod - link', function (): void {
     Livewire::test(Hub::class, ['inputKod' => 'invalidKod'])
         ->assertStatus(302)
         ->assertRedirect('/invalidKod');
@@ -17,7 +17,7 @@ it('redirect to home with invalid kod - link', function () {
         ->assertSee('invalidKod');
 });
 
-it('redirect to home with inactive kod - link', function () {
+it('redirect to home with inactive kod - link', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'inactive',
@@ -32,7 +32,7 @@ it('redirect to home with inactive kod - link', function () {
         ->assertSee('inactiveKod');
 });
 
-it('loads page with active kod - link', function () {
+it('loads page with active kod - link', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -50,7 +50,7 @@ it('loads page with active kod - link', function () {
         ->assertViewHas('inputKod', 'active');
 });
 
-it('loads page with active kod - search', function () {
+it('loads page with active kod - search', function (): void {
     KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'active',
@@ -77,7 +77,7 @@ it('loads page with active kod - search', function () {
         ->assertViewHas('inputKod', 'active');
 });
 
-it('loads page with subs', function () {
+it('loads page with subs', function (): void {
     // 1) Create parent Kod
     $action = KodModel::factory()->create([
         'user_id' => $this->user->id,

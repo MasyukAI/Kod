@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 final class MediaSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $kod = Kod::first();
 

@@ -35,7 +35,7 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
         return DB::transaction(fn() => tap(User::create([
             'name' => $providerUser->getName(),
             'email' => $providerUser->getEmail(),
-        ]), function (User $user) use ($providerUser, $provider) {
+        ]), function (User $user) use ($providerUser, $provider): void {
             $user->markEmailAsVerified();
 
             if ($this->shouldSetProfilePhoto($providerUser)) {

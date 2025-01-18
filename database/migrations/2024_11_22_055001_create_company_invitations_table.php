@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('company_invitations', function (Blueprint $table) {
+        Schema::create('company_invitations', function (Blueprint $table): void {
             $table->id();
             $table->foreignUlid('company_id')->constrained()->cascadeOnDelete();
             $table->string('email');

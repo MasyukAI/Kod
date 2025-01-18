@@ -26,7 +26,7 @@ final class KodItem implements CartItemInterface
         ];
     }
 
-    public function processForCheckout()
+    public function processForCheckout(): void
     {
         // Example: Generate access code for the Kod and store it in the database.
         // AccessCode::create(['kod_id' => $this->id, 'user_id' => auth()->id()]);

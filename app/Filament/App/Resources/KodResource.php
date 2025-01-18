@@ -95,17 +95,17 @@ final class KodResource extends Resource
             ->recordClasses('mykods')
             ->recordUrl(null)
             ->recordAction(null)
-            ->modifyQueryUsing(function (Builder $query) {
+            ->modifyQueryUsing(function (Builder $query): void {
                 $query->whereNull('parent_id')
                     ->with('preset')
-                    ->leftJoin('actions', function (JoinClause $join) {
+                    ->leftJoin('actions', function (JoinClause $join): void {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true)
-                            ->leftJoin('action_types', function (JoinClause $join) {
+                            ->leftJoin('action_types', function (JoinClause $join): void {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
                     })
-                    ->leftJoin('presets', function (JoinClause $join) {
+                    ->leftJoin('presets', function (JoinClause $join): void {
                         $join->on('presets.id', '=', 'kods.preset_id');
                     })
                     ->select(
@@ -131,7 +131,7 @@ final class KodResource extends Resource
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($record) => '< '.self::fullKod($record).' >')
+                                    ->copyableState(fn ($record): string => '< '.self::fullKod($record).' >')
                                     ->copyable()
 //                                    ->searchable()
                                     ->copyMessage('<> copied')
@@ -145,12 +145,12 @@ final class KodResource extends Resource
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
-                                    ->icon(fn($record) => $record->is_premium ? 'heroicon-c-check-badge' : null)
+                                    ->icon(fn($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
                                 ->grow(false)
@@ -159,11 +159,11 @@ final class KodResource extends Resource
                                 ->copyable()
                                 ->copyMessage('<> link copied')
                                 ->lineClamp(1)
-                                ->copyableState(fn ($state) => 'https://'.$state)
+                                ->copyableState(fn ($state): string => 'https://'.$state)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
 //                                ->sortable()
-                                ->formatStateUsing(fn ($state) => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
                                 ->url(function ($record, $state) {
                                     if ($record?->action_type) {
@@ -172,7 +172,7 @@ final class KodResource extends Resource
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
                                 })
-                                ->formatStateUsing(function ($state, $record) {
+                                ->formatStateUsing(function ($state, $record): \Illuminate\Support\HtmlString {
                                     $classWithNamespace = (new ActionTypeParser($record->action_type))();
                                     $data = $classWithNamespace::display($state, $record);
 
@@ -185,13 +185,13 @@ final class KodResource extends Resource
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
                                 ToggleSizeable::make('is_active')
-                                    ->tooltip(fn ($record) => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
+                                    ->tooltip(fn ($record): string => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
                                     ->afterStateUpdated(function ($record): void {
                                         self::forgetCache($record);
                                     })
-                                    ->disabled(fn ($record) => ! $record?->action_active),
+                                    ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
                     ]),
             ])
@@ -202,13 +202,13 @@ final class KodResource extends Resource
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
-                    ->mountUsing(function ($livewire) {
+                    ->mountUsing(function ($livewire): void {
                         $livewire->kodAvailability = null;
                     })
                     ->fillForm(fn(): array => [
                         'affix' => 'suffix',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action, $livewire) {
+                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
@@ -245,7 +245,7 @@ final class KodResource extends Resource
             ])
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
             ->actions(self::actions())
-            ->paginated(fn () => auth()->id() === 1 ? [6, 14, 30] : false);
+            ->paginated(fn (): array|false => auth()->id() === 1 ? [6, 14, 30] : false);
     }
 
     public static function actions(): array
@@ -294,7 +294,7 @@ final class KodResource extends Resource
                         ->hint('Enter a 6-digit number')
                         ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                         ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                        ->visible(fn (Get $get): bool => $get('is_secure') === 'passcode'),
                     TextInput::make('password')
                         ->extraFieldWrapperAttributes(['class' => 'password-field'])
                         ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
@@ -304,12 +304,12 @@ final class KodResource extends Resource
                         ->revealable()
                         ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                         ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                        ->visible(fn (Get $get): bool => $get('is_secure') === 'password'),
                 ])
                 ->after(function ($record): void {
                     self::forgetCache($record);
                 })
-                ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
+                ->icon(fn ($record): string => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
             ActionGroup::make([
                 Action::make('actions')
                     ->icon('bi-arrow-return-left')
@@ -465,7 +465,7 @@ final class KodResource extends Resource
                         ->label('Check Availability')
 //                        ->color(fn ($livewire) => dd($livewire))
                         ->icon('tabler-checkup-list')
-                        ->action(function (Get $get, $livewire, $state): void {
+                        ->action(function (Get $get, $livewire, string $state): void {
                             if (strlen($state) < 5 || strlen($state) > 30) {
                                 $livewire->kodAvailability = false;
 
@@ -510,12 +510,12 @@ final class KodResource extends Resource
                     )
                     ->helperText('5-30 Characters (A-Z a-z 0-9 _-.~)')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
-                    ->rules(fn (Get $get) => new CreateKod($get('country'), $get('affix')))
+                    ->rules(fn (Get $get): \App\Rules\CreateKod => new CreateKod($get('country'), $get('affix')))
                     ->autofocus()
                     ->required()
                     ->maxLength(30)
                     ->minLength(5)
-                    ->prefix(function (Get $get) {
+                    ->prefix(function (Get $get): string {
                         $country = $get('country') ? auth()->user()?->country_code : null;
                         $affix = $get('affix');
 
@@ -525,20 +525,20 @@ final class KodResource extends Resource
                             return $country ? $country.' / ' : '';
                         }
                     }, isInline: true)
-                    ->suffix(fn (Get $get) => $get('affix') === 'suffix' ? 'kod' : '', isInline: true)
-                    ->suffixIcon(fn ($livewire) => $livewire->kodAvailability === true
+                    ->suffix(fn (Get $get): string => $get('affix') === 'suffix' ? 'kod' : '', isInline: true)
+                    ->suffixIcon(fn ($livewire): ?string => $livewire->kodAvailability === true
                         ? 'mdi-code-tags-check'
                         : ($livewire->kodAvailability === false ? 'gmdi-code-off' : null),
                         isInline: true
                     )
-                    ->suffixIconColor(fn ($livewire) => $livewire->kodAvailability ? 'success' : 'danger')
+                    ->suffixIconColor(fn ($livewire): string => $livewire->kodAvailability ? 'success' : 'danger')
                     ->columnSpan(2)
                     ->hiddenOn('view')
                     ->visibleOn('create'),
                 Checkbox::make('country')
-                    ->disabled(fn () => ! auth()->user()?->country_code)
+                    ->disabled(fn (): bool => ! auth()->user()?->country_code)
                     ->live()
-                    ->label(function (Get $get) {
+                    ->label(function (Get $get): string|\Illuminate\Support\HtmlString {
                         $country = auth()->user()?->country_code;
 
                         if ($country) {
@@ -547,7 +547,7 @@ final class KodResource extends Resource
                             return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');
                         }
                     })
-                    ->afterStateUpdated(function (Get $get, $livewire) {
+                    ->afterStateUpdated(function (Get $get, $livewire): void {
                         $livewire->kodAvailability = null;
                         if (strlen((string) $get('kod')) > 5) {
                             $livewire->checkAvailability = true;
@@ -564,7 +564,7 @@ final class KodResource extends Resource
                         'suffix' => 'Suffix',
                     ])
                     ->live()
-                    ->afterStateUpdated(function (Get $get, $livewire) {
+                    ->afterStateUpdated(function (Get $get, $livewire): void {
                         $livewire->kodAvailability = null;
                         if (strlen((string) $get('kod')) > 5) {
                             $livewire->checkAvailability = true;
@@ -605,7 +605,7 @@ final class KodResource extends Resource
                     ->maxLength(255)
                     ->required()
                     ->hiddenOn('view')
-                    ->columnSpan(fn ($operation) => $operation === 'create' ? 2 : 1),
+                    ->columnSpan(fn ($operation): int => $operation === 'create' ? 2 : 1),
                 RichEditor::make('desc')
                     ->hiddenOn(['create', 'view'])
                     ->label('Description')
@@ -639,7 +639,7 @@ final class KodResource extends Resource
                             ->hint('Enter a 6-digit number')
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'passcode'),
+                            ->visible(fn (Get $get): bool => $get('is_secure') === 'passcode'),
                         TextInput::make('password')
                             ->extraFieldWrapperAttributes(['class' => 'password-field'])
                             ->placeholder(fn (?Kod $record): string => $record?->is_secure !== 'password' ? '' : 'Leave empty to keep current password')
@@ -649,7 +649,7 @@ final class KodResource extends Resource
                             ->revealable()
                             ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->visible(fn (Get $get) => $get('is_secure') === 'password'),
+                            ->visible(fn (Get $get): bool => $get('is_secure') === 'password'),
                     ]),
             ]);
     }

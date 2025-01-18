@@ -36,7 +36,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->required()
                 ->helperText('Please ensure correct capitalization')
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
-                ->afterStateUpdated(function ($state, Get $get, Set $set) {
+                ->afterStateUpdated(function ($state, Get $get, Set $set): void {
                     if (! empty($state)) {
                         $set('secure_url', preg_replace('(^https?://)', '', $state));
                         $prefix = $get('prefix');
@@ -48,20 +48,20 @@ final class OpenSecureURL implements ActionTypeInterface
                     }
                 })
                 ->maxLength(2000)
-                ->rules(fn (Get $get) => $get('domain') ? [
+                ->rules(fn (Get $get): array => $get('domain') ? [
                     new ValidateUrlWithDomain($get('domain')),
                     new ValidateUrl('https://'),
                 ] : [])
                 ->live(debounce: 500)
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')))
                 ->label('URL')
-                ->prefix(fn (Get $get) => $get('protocol').$get('prefix'), isInline: true)
-                ->suffix(fn (Get $get) => $get('suffix'), isInline: true),
+                ->prefix(fn (Get $get): string => $get('protocol').$get('prefix'), isInline: true)
+                ->suffix(fn (Get $get): mixed => $get('suffix'), isInline: true),
             Placeholder::make('test_link')
                 ->label('Test Link')
                 ->extraAttributes(['class' => 'break-all'])
                 ->columnSpanFull()
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')))
                 ->content(function (Get $get): HtmlString {
                     $link = $get('protocol').$get('prefix').$get('secure_url').$get('suffix');
 
@@ -105,7 +105,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->extraInputAttributes(['name' => 'mountedTableActionsData.0.secure_url'])
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->autocapitalize(false)
-                ->afterStateUpdated(function (Set $set, Get $get, $state) use ($ownerRecord) {
+                ->afterStateUpdated(function (Set $set, Get $get, $state) use ($ownerRecord): void {
                     if (! empty($state)) {
                         $set('secure_url', preg_replace('(^https?://)', '', $state));
                         if ($ownerRecord->preset_id) {
@@ -118,7 +118,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 })
                 ->maxLength(2000)
                 ->label('URL')
-                ->rules(fn (Get $get) => [
+                ->rules(fn (Get $get): array => [
                     $ownerRecord->preset?->domain
                         ? new ValidateUrlWithDomain($ownerRecord->preset->domain)
                         : new ValidateUrl('https://', record: $ownerRecord),
@@ -127,7 +127,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 ->columnSpanFull()
                 ->live(debounce: 500)
                 ->required()
-                ->prefix(function () use ($ownerRecord) {
+                ->prefix(function () use ($ownerRecord): string {
                     if ($ownerRecord->preset_id) {
                         return $ownerRecord->preset->prefix ? 'https://'.$ownerRecord->preset->prefix : 'https://';
                     }
@@ -141,12 +141,12 @@ final class OpenSecureURL implements ActionTypeInterface
 
                     return '';
                 }, true)
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type'))),
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
             Placeholder::make('test_secure_url')
                 ->label('Test Link')
                 ->extraAttributes(['class' => 'break-all'])
                 ->columnSpanFull()
-                ->visible(fn (Get $get) => self::visibleTo($get('action_type')))
+                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type')))
                 ->content(function (Get $get) use ($ownerRecord): HtmlString {
                     if ($ownerRecord->preset_id) {
                         $link = $ownerRecord->preset->prefix
