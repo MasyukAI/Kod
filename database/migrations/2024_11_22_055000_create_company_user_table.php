@@ -19,7 +19,6 @@ return new class extends Migration
             $table->foreignUlid('user_id')->constrained('users');
             $table->string('role')->nullable();
             $table->timestamps();
-            $table->softDeletes();
 
             $table->unique(['company_id', 'user_id']);
         });

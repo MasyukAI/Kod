@@ -21,7 +21,6 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
     use HasFactory;
     use HasUlids;
     use InteractsWithMedia;
-    use SoftDeletes;
 
     /**
      * The attributes that are mass assignable.

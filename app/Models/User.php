@@ -52,7 +52,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
     use InteractsWithMedia;
     use Notifiable;
     use SetsProfilePhotoFromUrl;
-    use SoftDeletes;
 
     /**
      * The attributes that should be hidden for serialization.

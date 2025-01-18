@@ -19,7 +19,6 @@ final class Action extends Model
 {
     use HasFactory;
     use HasUlids;
-    use SoftDeletes;
 
     public function scopeActive($query)
     {

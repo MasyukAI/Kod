@@ -43,7 +43,6 @@ return new class extends Migration
             $table->string('error_correction')->nullable();
             $table->dateTime('published_at')->nullable();
             $table->timestamps();
-            $table->softDeletes();
         });
 
         Schema::table('qrs', function (Blueprint $table) {

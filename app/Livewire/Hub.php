@@ -214,13 +214,11 @@ final class Hub extends Component
             ->where('kods.kod', $this->parsedKod)
             ->leftJoin('kods as subs', function ($join) {
                 $join->on('hubs.sub_id', '=', 'subs.id')
-                    ->where('subs.is_active', true) // Ensure the sub is active
-                    ->whereNull('subs.deleted_at'); // Ensure the sub is not deleted
+                    ->where('subs.is_active', true); // Ensure the sub is not deleted
             })
             ->leftJoin('actions', function ($join) {
                 $join->on('subs.id', '=', 'actions.kod_id')
-                    ->where('actions.is_active', true)
-                    ->whereNull('actions.deleted_at');
+                    ->where('actions.is_active', true);
             })
             ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
             ->select([

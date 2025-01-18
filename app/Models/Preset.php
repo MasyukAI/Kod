@@ -17,7 +17,6 @@ use Spatie\EloquentSortable\SortableTrait;
 final class Preset extends Model implements Sortable
 {
     use HasFactory;
-    use SoftDeletes;
     use SortableTrait;
 
     public function actionType(): BelongsTo

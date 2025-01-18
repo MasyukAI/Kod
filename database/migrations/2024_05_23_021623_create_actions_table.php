@@ -22,7 +22,6 @@ return new class extends Migration
             $table->text('value')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();
-            $table->softDeletes();
 
             $table->index('is_active');
         });

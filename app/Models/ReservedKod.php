@@ -12,6 +12,4 @@ final class ReservedKod extends Model
 {
     /** @use HasFactory<\Database\Factories\ReservedKodFactory> */
     use HasFactory;
-
-    use SoftDeletes;
 }

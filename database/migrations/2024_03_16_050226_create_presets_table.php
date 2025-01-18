@@ -25,7 +25,6 @@ return new class extends Migration
             $table->boolean('is_hidden')->default(false);
             $table->unsignedSmallInteger('sort')->nullable();
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 

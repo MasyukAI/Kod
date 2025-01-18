@@ -35,7 +35,6 @@ return new class extends Migration
             $table->string('country', 2)->nullable();
             $table->string('status')->nullable();
             $table->timestamps();
-            $table->softDeletes();
 
             $table->index(['sub', 'country']);
         });

@@ -38,7 +38,6 @@ final class Kod extends Model implements Auditable, HasMedia
     use HasUlids;
     use InteractsWithMedia;
     use \OwenIt\Auditing\Auditable;
-    use SoftDeletes;
 
     protected $hidden = [
         'passcode',

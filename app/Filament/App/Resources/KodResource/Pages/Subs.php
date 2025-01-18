@@ -146,14 +146,12 @@ final class Subs extends ManageRelatedRecords
                     ->leftjoin('actions', function (JoinClause $join) {
                         $join->on('actions.kod_id', '=', 'kods.id')
                             ->where('actions.is_active', true)
-                            ->whereNull('actions.deleted_at')
                             ->leftJoin('action_types', function (JoinClause $join) {
                                 $join->on('actions.action_type_id', '=', 'action_types.id');
                             });
                     })
                     ->leftJoin('presets', function (JoinClause $join) {
-                        $join->on('presets.id', '=', 'kods.preset_id')
-                            ->whereNull('presets.deleted_at');
+                        $join->on('presets.id', '=', 'kods.preset_id');
                     })
                     ->select(
                         'kods.*',

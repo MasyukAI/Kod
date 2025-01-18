@@ -57,7 +57,7 @@ final class Kod extends Component
      *     action_name: string|null,
      *     key: string|null,
      *     protocol?: string|null,
-     *     is_secure?: bool|null,
+     *     is_secure?: string,
      *     passcode?: string|null,
      *     password?: string|null,
      * }|null
@@ -442,7 +442,7 @@ final class Kod extends Component
      */
     protected function parseInputKod(): void
     {
-        $kodWithoutAt = ltrim($this->inputKod, '@');
+        $kodWithoutAt = mb_ltrim($this->inputKod, '@');
         $parts = explode('/', $kodWithoutAt);
 
         match (count($parts)) {
@@ -482,12 +482,10 @@ final class Kod extends Component
             return KodModel::withoutGlobalScope('owner')
                 ->leftJoin('actions', function ($join) {
                     $join->on('kods.id', '=', 'actions.kod_id')
-                        ->where('actions.is_active', true)
-                        ->whereNull('actions.deleted_at');
+                        ->where('actions.is_active', true);
                 })
                 ->leftJoin('presets', function ($join) {
-                    $join->on('kods.preset_id', '=', 'presets.id')
-                        ->whereNull('presets.deleted_at');
+                    $join->on('kods.preset_id', '=', 'presets.id');
                 })
                 ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
                 ->select([
@@ -573,12 +571,12 @@ final class Kod extends Component
 
             // Return the existing log ID if the update was successful
             return $logId;
-        } else {
-            // If no log ID is provided, create a new log
-            $log = KodLog::create($data);
-
-            return $log->id;
         }
+        // If no log ID is provided, create a new log
+        $log = KodLog::create($data);
+
+        return $log->id;
+
     }
 
     /**

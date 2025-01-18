@@ -21,7 +21,6 @@ final class Qr extends Model implements HasMedia
 {
     use HasUlids;
     use InteractsWithMedia;
-    use SoftDeletes;
 
     public function user(): BelongsTo
     {

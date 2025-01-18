@@ -23,7 +23,6 @@ return new class extends Migration
             $table->unsignedBigInteger('price')->nullable();
             $table->unsignedBigInteger('min_price')->nullable();
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 

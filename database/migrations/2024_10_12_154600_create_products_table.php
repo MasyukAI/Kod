@@ -19,7 +19,6 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->unsignedBigInteger('price');
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 
