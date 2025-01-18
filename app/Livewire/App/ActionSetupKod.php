@@ -64,14 +64,13 @@ final class ActionSetupKod extends Component implements HasForms
 
                                     return new HtmlString($name ? '<span class="font-bold prose dark:prose-invert">'.$name.'</span><br>'.$action : $action);
 
-                                } else {
-                                    return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">No action</span><x-eos-keyboard-return class="w-4 h-4" />
-                                        <span class="ml-1 align-middle">has been setup yet :</span></span><span class="block h-4"></span>'.
-                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">1. Create an action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
-                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">2. Activate the action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
-                                        '<span class="inline-flex items-center"><span class="mr-1 align-middle">3. Activate this kod</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'
-                                    ));
                                 }
+                                return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">No action</span><x-eos-keyboard-return class="w-4 h-4" />
+                                        <span class="ml-1 align-middle">has been setup yet :</span></span><span class="block h-4"></span>'.
+                                    '<span class="inline-flex items-center"><span class="mr-1 align-middle">1. Create an action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
+                                    '<span class="inline-flex items-center"><span class="mr-1 align-middle">2. Activate the action</span><x-eos-keyboard-return class="w-4 h-4" /></span><span class="block h-2"></span>'.
+                                    '<span class="inline-flex items-center"><span class="mr-1 align-middle">3. Activate this kod</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'
+                                ));
                             }),
                         Toggle::make('is_active')
                             ->label('Active')
@@ -95,15 +94,11 @@ final class ActionSetupKod extends Component implements HasForms
                             ->warning()
                             ->columnSpanFull()
                             ->visible(function (): bool {
-                                if ($this->record->action) {
-                                    if ($this->record->is_active) {
-                                        return false;
-                                    } else {
-                                        return true;
-                                    }
+                                if (!$this->record->action) {
+                                    return false;
                                 }
 
-                                return false;
+                                return !$this->record->is_active;
                             })
                             ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Don\'t forget to activate your action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />here</span>'))),
                     ]),

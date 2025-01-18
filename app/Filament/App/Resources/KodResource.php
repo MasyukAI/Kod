@@ -521,9 +521,8 @@ final class KodResource extends Resource
 
                         if ($affix === 'prefix') {
                             return $country ? $country.' / kod' : 'kod';
-                        } else {
-                            return $country ? $country.' / ' : '';
                         }
+                        return $country ? $country.' / ' : '';
                     }, isInline: true)
                     ->suffix(fn (Get $get): string => $get('affix') === 'suffix' ? 'kod' : '', isInline: true)
                     ->suffixIcon(fn ($livewire): ?string => $livewire->kodAvailability === true
@@ -543,9 +542,8 @@ final class KodResource extends Resource
 
                         if ($country) {
                             return 'Country Prefix ('.$country.')';
-                        } else {
-                            return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');
                         }
+                        return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');
                     })
                     ->afterStateUpdated(function (Get $get, $livewire): void {
                         $livewire->kodAvailability = null;

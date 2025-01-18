@@ -17,11 +17,13 @@ final class UrlParser
         // Check for specific handling of WordPress and Blogspot
         if (count($parts) >= 2) {
             $rootDomain = implode('.', array_slice($parts, -2));
-
             // Only return names for these specific domains
             if ($rootDomain === 'wordpress.com') {
                 return 'WordPress';
-            } elseif ($rootDomain === 'blogspot.com') {
+            }
+
+            // Only return names for these specific domains
+            if ($rootDomain === 'blogspot.com') {
                 return 'Blogger';
             }
         }

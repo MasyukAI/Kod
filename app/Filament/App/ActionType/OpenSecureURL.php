@@ -183,9 +183,8 @@ final class OpenSecureURL implements ActionTypeInterface
     {
         if ($ownerRecord->preset_id) {
             return $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
-        } else {
-            return $value;
         }
+        return $value;
     }
 
     public static function displaySetup($value, $ownerRecord): string
@@ -194,9 +193,8 @@ final class OpenSecureURL implements ActionTypeInterface
             $link = $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
 
             return '<a target="_blank" href="https://'.$link.'">'.$link.'</a>';
-        } else {
-            return '<a target="_blank" href="https://'.$value.'">'.$value.'</a>';
         }
+        return '<a target="_blank" href="https://'.$value.'">'.$value.'</a>';
     }
 
     public static function logo($kod): string
@@ -209,26 +207,23 @@ final class OpenSecureURL implements ActionTypeInterface
 
         if (Storage::exists($imagePath)) {
             return $host;
-        } else {
-            return strtolower((new ReflectionClass(self::class))->getShortName());
         }
+        return strtolower((new ReflectionClass(self::class))->getShortName());
     }
 
     public static function url($value, $preset): string
     {
         if ($preset) {
             return 'https://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
-        } else {
-            return 'https://'.$value;
         }
+        return 'https://'.$value;
     }
 
     public static function goToUrl($kod): string
     {
         if ($kod->preset_id) {
             return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
-        } else {
-            return 'https://'.$kod->value;
         }
+        return 'https://'.$kod->value;
     }
 }

@@ -82,18 +82,16 @@ final class OpenURL implements ActionTypeInterface
 
         if (Storage::exists($imagePath)) {
             return $host;
-        } else {
-            return strtolower((new ReflectionClass(self::class))->getShortName());
         }
+        return strtolower((new ReflectionClass(self::class))->getShortName());
     }
 
     public static function url($value, $preset): string
     {
         if ($preset) {
             return 'http://'.($preset->prefix ? $preset->prefix.$value : $value.$preset->suffix);
-        } else {
-            return 'http://'.$value;
         }
+        return 'http://'.$value;
     }
 
     public static function setMutateDataForm($data): array
@@ -118,18 +116,16 @@ final class OpenURL implements ActionTypeInterface
     {
         if ($kod->preset_id) {
             return 'http://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
-        } else {
-            return 'http://'.$kod->value;
         }
+        return 'http://'.$kod->value;
     }
 
     public static function display($value, $ownerRecord): string
     {
         if ($ownerRecord->preset_id) {
             return $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
-        } else {
-            return $value;
         }
+        return $value;
     }
 
     public static function displaySetup($value, $ownerRecord): string
@@ -138,8 +134,7 @@ final class OpenURL implements ActionTypeInterface
             $link = $ownerRecord->preset->prefix ? $ownerRecord->preset->prefix.$value : $value.$ownerRecord->preset->suffix;
 
             return '<a target="_blank" href="http://'.$link.'">'.$link.'</a>';
-        } else {
-            return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
         }
+        return '<a target="_blank" href="http://'.$value.'">'.$value.'</a>';
     }
 }

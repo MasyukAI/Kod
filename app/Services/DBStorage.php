@@ -13,9 +13,8 @@ final class DBStorage
     {
         if ($this->has($key)) {
             return new CartCollection(CartStorage::find($key)->cart_data);
-        } else {
-            return [];
         }
+        return [];
     }
 
     public function has($key)

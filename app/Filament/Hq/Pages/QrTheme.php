@@ -624,8 +624,7 @@ final class QrTheme extends Page implements HasForms
 
         if ($hex) {
             return preg_match($hexColorRegex, (string) $hex) === 1;
-        } else {
-            return false;
         }
+        return false;
     }
 }
