@@ -36,7 +36,7 @@ enum ActionType: string implements HasLabel
             'Connect with iMessage' => self::CONNECT_IMESSAGE,
             'Send SMS' => self::SEND_SMS,
             default => throw new InvalidArgumentException(
-                "Unknown ActionType value: {$value}"
+                "Unknown ActionType value: $value"
             ),
         };
     }
@@ -57,7 +57,7 @@ enum ActionType: string implements HasLabel
             'Compose Email' => 7,
             'Connect with iMessage' => 8,
             'Send SMS' => 9,
-            default => throw new InvalidArgumentException("Unknown ActionType value: {$value}"),
+            default => throw new InvalidArgumentException("Unknown ActionType value: $value"),
         };
     }
 
