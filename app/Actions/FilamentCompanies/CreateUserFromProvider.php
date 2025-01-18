@@ -16,16 +16,15 @@ use Wallo\FilamentCompanies\FilamentCompanies;
 final class CreateUserFromProvider implements CreatesUserFromProvider
 {
     /**
-     * The creates connected accounts instance.
-     */
-    public CreatesConnectedAccounts $createsConnectedAccounts;
-
-    /**
      * Create a new action instance.
      */
-    public function __construct(CreatesConnectedAccounts $createsConnectedAccounts)
+    public function __construct(
+        /**
+         * The creates connected accounts instance.
+         */
+        public CreatesConnectedAccounts $createsConnectedAccounts
+    )
     {
-        $this->createsConnectedAccounts = $createsConnectedAccounts;
     }
 
     /**
@@ -33,24 +32,22 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
      */
     public function create(string $provider, ProviderUserContract $providerUser): User
     {
-        return DB::transaction(function () use ($providerUser, $provider) {
-            return tap(User::create([
-                'name' => $providerUser->getName(),
-                'email' => $providerUser->getEmail(),
-            ]), function (User $user) use ($providerUser, $provider) {
-                $user->markEmailAsVerified();
+        return DB::transaction(fn() => tap(User::create([
+            'name' => $providerUser->getName(),
+            'email' => $providerUser->getEmail(),
+        ]), function (User $user) use ($providerUser, $provider) {
+            $user->markEmailAsVerified();
 
-                if ($this->shouldSetProfilePhoto($providerUser)) {
-                    $user->setProfilePhotoFromUrl($providerUser->getAvatar());
-                }
+            if ($this->shouldSetProfilePhoto($providerUser)) {
+                $user->setProfilePhotoFromUrl($providerUser->getAvatar());
+            }
 
-                $user->switchConnectedAccount(
-                    $this->createsConnectedAccounts->create($user, $provider, $providerUser)
-                );
+            $user->switchConnectedAccount(
+                $this->createsConnectedAccounts->create($user, $provider, $providerUser)
+            );
 
-                $this->createCompany($user);
-            });
-        });
+            $this->createCompany($user);
+        }));
     }
 
     private function shouldSetProfilePhoto(ProviderUserContract $providerUser): bool

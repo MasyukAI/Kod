@@ -25,6 +25,7 @@ final class Qr extends ViewRecord
 
     protected static ?string $navigationIcon = 'solar-qr-code-outline';
 
+    #[\Override]
     public function getTitle(): HtmlString
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -32,6 +33,7 @@ final class Qr extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">QR</span></span>'));
     }
 
+    #[\Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist

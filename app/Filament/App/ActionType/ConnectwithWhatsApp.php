@@ -23,7 +23,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
 
     public static function getDataFillForm($record): array
     {
-        $dataToFill = json_decode($record['value'], true);
+        $dataToFill = json_decode((string) $record['value'], true);
 
         $record['whatsapp_phone'] = $dataToFill['whatsapp_phone'];
         $record['whatsapp_message'] = $dataToFill['whatsapp_message'];
@@ -41,9 +41,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->columnStart(1)
-                ->ipLookup(function () {
-                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
-                })
+                ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->live(debounce: 500)
                 ->validationAttribute('phone')
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
@@ -97,9 +95,9 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
 
     public static function url($value, $ownerRecord): string
     {
-        $wa = json_decode($value, true);
+        $wa = json_decode((string) $value, true);
 
-        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+        $text = $wa['whatsapp_message'] ? '?text='.urlencode((string) $wa['whatsapp_message']) : '';
 
         $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
 
@@ -112,7 +110,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
 
         // Ensure $wa is an array and contains the necessary keys before accessing them
         if (is_array($wa)) {
-            $text = isset($wa['whatsapp_message']) && $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+            $text = isset($wa['whatsapp_message']) && $wa['whatsapp_message'] ? '?text='.urlencode((string) $wa['whatsapp_message']) : '';
 
             // Check if 'whatsapp_phone' exists in the array before using it
             if (isset($wa['whatsapp_phone'])) {
@@ -131,16 +129,16 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
 
     public static function display($value, $ownerRecord): string
     {
-        $wa = json_decode($value, true);
+        $wa = json_decode((string) $value, true);
 
         return $wa['whatsapp_phone'].($wa['whatsapp_message'] ? ' : '.$wa['whatsapp_message'] : '');
     }
 
     public static function displaySetup($value, $ownerRecord): string
     {
-        $wa = json_decode($value, true);
+        $wa = json_decode((string) $value, true);
 
-        $text = $wa['whatsapp_message'] ? '?text='.urlencode($wa['whatsapp_message']) : '';
+        $text = $wa['whatsapp_message'] ? '?text='.urlencode((string) $wa['whatsapp_message']) : '';
 
         $link = 'wa.me/'.Str::ltrim($wa['whatsapp_phone'], '+').$text;
 

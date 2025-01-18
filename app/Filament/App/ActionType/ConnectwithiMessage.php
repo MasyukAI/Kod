@@ -24,7 +24,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
 
     public static function getDataFillForm($record): array
     {
-        $dataToFill = json_decode($record['value'], true);
+        $dataToFill = json_decode((string) $record['value'], true);
 
         if (Str::contains($dataToFill['imessage_address'], '@')) {
             $record['imessage_type'] = 'email';
@@ -60,9 +60,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
                 ->focusNumberFormat(PhoneInputNumberType::E164)
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
-                ->ipLookup(function () {
-                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
-                })
+                ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->live(debounce: 500)
                 ->validationAttribute('phone')
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
@@ -150,7 +148,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
         // Ensure $wa is an array and contains the required keys
         if (is_array($wa) && isset($wa['imessage_address'])) {
             // Check if 'imessage_message' exists and is not null
-            $text = isset($wa['imessage_message']) ? '?&body='.urlencode($wa['imessage_message']) : '';
+            $text = isset($wa['imessage_message']) ? '?&body='.urlencode((string) $wa['imessage_message']) : '';
 
             // Construct the link
             $link = $wa['imessage_address'].$text;
@@ -170,7 +168,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
 
     public static function display($value, $ownerRecord): string
     {
-        $wa = json_decode($value, true);
+        $wa = json_decode((string) $value, true);
 
         return $wa['imessage_address'].($wa['imessage_message'] ? ' : '.$wa['imessage_message'] : '');
     }

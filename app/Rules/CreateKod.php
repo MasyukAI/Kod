@@ -18,13 +18,13 @@ final readonly class CreateKod implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (strlen($value) < 5 || strlen($value) > 30) {
+        if (strlen((string) $value) < 5 || strlen((string) $value) > 30) {
             $fail('The Kod must be between 5 and 30 characters.');
 
             return;
         }
 
-        if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', $value)) {
+        if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', (string) $value)) {
             $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and .');
 
             return;
@@ -74,7 +74,7 @@ final readonly class CreateKod implements ValidationRule
             return;
         }
 
-        if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', $value)) {
+        if (! preg_match('/^[A-Za-z0-9~\-_.]+$/', (string) $value)) {
             $fail('The Kod may only contain letters, numbers, and the symbols ~, -, _, and .');
         }
     }

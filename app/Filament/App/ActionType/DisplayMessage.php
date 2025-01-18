@@ -29,7 +29,7 @@ final class DisplayMessage implements ActionTypeInterface
             /** @phpstan-ignore-next-line */
             RichEditor::make('message')
                 ->tooltip('Characters includes underlying HTML tags')
-                ->hint(fn ($state, $component) => ($state !== null ? $component->getMaxLength() - strlen($state) : $component->getMaxLength()).' characters remaining'
+                ->hint(fn ($state, $component) => ($state !== null ? $component->getMaxLength() - strlen((string) $state) : $component->getMaxLength()).' characters remaining'
                 )
                 ->maxLength(3000)
                 ->label('Message')

@@ -38,6 +38,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
         ];
     }
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         /** @var Company|null $tenant */
@@ -85,6 +86,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -126,6 +128,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
             ]);
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -133,6 +136,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [
@@ -143,31 +147,37 @@ final class RoleResource extends Resource implements HasShieldPermissions
         ];
     }
 
+    #[\Override]
     public static function getCluster(): ?string
     {
         return Utils::getResourceCluster() ?? self::$cluster;
     }
 
+    #[\Override]
     public static function getModel(): string
     {
         return Utils::getRoleModel();
     }
 
+    #[\Override]
     public static function getModelLabel(): string
     {
         return __('filament-shield::filament-shield.resource.label.role');
     }
 
+    #[\Override]
     public static function getPluralModelLabel(): string
     {
         return __('filament-shield::filament-shield.resource.label.roles');
     }
 
+    #[\Override]
     public static function shouldRegisterNavigation(): bool
     {
         return Utils::isResourceNavigationRegistered();
     }
 
+    #[\Override]
     public static function getNavigationGroup(): string
     {
         return Utils::isResourceNavigationGroupEnabled()
@@ -175,21 +185,25 @@ final class RoleResource extends Resource implements HasShieldPermissions
             : '';
     }
 
+    #[\Override]
     public static function getNavigationLabel(): string
     {
         return __('filament-shield::filament-shield.nav.role.label');
     }
 
+    #[\Override]
     public static function getNavigationIcon(): string
     {
         return __('filament-shield::filament-shield.nav.role.icon');
     }
 
+    #[\Override]
     public static function getNavigationSort(): ?int
     {
         return Utils::getResourceNavigationSort();
     }
 
+    #[\Override]
     public static function getSlug(): string
     {
         return Utils::getResourceSlug();
@@ -202,11 +216,13 @@ final class RoleResource extends Resource implements HasShieldPermissions
             : null;
     }
 
+    #[\Override]
     public static function isScopedToTenant(): bool
     {
         return Utils::isScopedToTenant();
     }
 
+    #[\Override]
     public static function canGloballySearch(): bool
     {
         return Utils::isResourceGloballySearchable() && count(self::getGloballySearchableAttributes()) && self::canViewAny();

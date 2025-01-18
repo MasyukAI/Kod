@@ -23,6 +23,7 @@ final class Overview extends ViewRecord
 
     protected static ?string $navigationIcon = 'bi-eye';
 
+    #[\Override]
     public function getTitle(): HtmlString
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -30,6 +31,7 @@ final class Overview extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">Overview</span></span>'));
     }
 
+    #[\Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist

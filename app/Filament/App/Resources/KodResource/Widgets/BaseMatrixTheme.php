@@ -20,6 +20,7 @@ abstract class BaseMatrixTheme extends ApexChartWidget
      */
     abstract protected function defineChartData(): array;
 
+    #[\Override]
     protected function getOptions(): array
     {
         if (! $this->readyToLoad) {

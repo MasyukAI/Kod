@@ -79,7 +79,7 @@ final class OpenSecureURL implements ActionTypeInterface
         }
 
         if ($suffix) {
-            $parsedUrl = parse_url($value);
+            $parsedUrl = parse_url((string) $value);
             $host = $parsedUrl['host'] ?? '';
 
             $hostParts = explode('.', $host);
@@ -136,7 +136,7 @@ final class OpenSecureURL implements ActionTypeInterface
                 }, true)
                 ->suffix(function () use ($ownerRecord) {
                     if ($ownerRecord->preset_id) {
-                        return $ownerRecord->preset->suffix ? $ownerRecord->preset->suffix : '';
+                        return $ownerRecord->preset->suffix ?: '';
                     }
 
                     return '';
@@ -203,14 +203,14 @@ final class OpenSecureURL implements ActionTypeInterface
     {
         $value = $kod->value ?? $kod->action->value;
 
-        $host = strtolower(self::extractWebName('https://'.$value));
+        $host = strtolower((string) self::extractWebName('https://'.$value));
 
         $imagePath = 'images/presets/'.$host.'.svg';
 
         if (Storage::exists($imagePath)) {
             return $host;
         } else {
-            return strtolower((new ReflectionClass(__CLASS__))->getShortName());
+            return strtolower((new ReflectionClass(self::class))->getShortName());
         }
     }
 

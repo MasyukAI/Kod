@@ -174,6 +174,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->owner->id === $authenticatedUser->id || ($tenant && $this->owner->id === $tenant->id);
     }
 
+    #[\Override]
     protected static function booted(): void
     {
         parent::booted();
@@ -221,7 +222,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return Attribute::make(
             get: function (mixed $value, array $attributes) {
                 $country = $attributes['country'] ? $attributes['country'].'/' : '';
-                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+                $kod = $attributes['sub'] ?: $attributes['kod'];
 
                 return config('app.url').'/'.$country.$kod;
             }
@@ -233,7 +234,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return Attribute::make(
             get: function (mixed $value, array $attributes) {
                 $country = $attributes['country'] ? $attributes['country'].'/' : '';
-                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+                $kod = $attributes['sub'] ?: $attributes['kod'];
 
                 return config('app.url').'/@'.$country.$kod;
             }
@@ -257,7 +258,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return Attribute::make(
             get: function (mixed $value, array $attributes) {
                 $country = $attributes['country'] ? $attributes['country'].' / ' : '';
-                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+                $kod = $attributes['sub'] ?: $attributes['kod'];
 
                 return $country.$kod;
             }
@@ -268,7 +269,7 @@ final class Kod extends Model implements Auditable, HasMedia
     {
         return Attribute::make(
             get: function (mixed $value, array $attributes) {
-                $kod = $attributes['sub'] ? $attributes['sub'] : $attributes['kod'];
+                $kod = $attributes['sub'] ?: $attributes['kod'];
                 $country = $attributes['country'] ? $attributes['country'].'/' : '';
 
                 return config('filament.domain').'/'.$country.$kod;

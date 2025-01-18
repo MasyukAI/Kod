@@ -86,10 +86,9 @@ final class QrTheme extends Page implements HasForms
                                     $query->withoutGlobalScope('owner');
                                 }])->where('is_theme', 1)->get();
 
-                                return $qr->mapWithKeys(function ($item) {
+                                return $qr->mapWithKeys(fn($item) =>
                                     /** @var Qr $item */
-                                    return [$item->kod_id => $item->kod->name];
-                                });
+                                    [$item->kod_id => $item->kod->name]);
                             })
                             ->live()
                             ->createOptionAction(
@@ -134,9 +133,7 @@ final class QrTheme extends Page implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->extraAttributes(['class' => 'mx-auto'])
-                            ->content(function () {
-                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()->__toString()).'" alt="qr" />');
-                            }),
+                            ->content(fn() => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
@@ -363,34 +360,22 @@ final class QrTheme extends Page implements HasForms
                             ->live()
                             ->preload()
                             ->searchable()
-                            ->options(function () {
-                                return Cache::remember('system_qr_logos', now()->addWeek(), function () {
-                                    return $this->kod->getMedia('system-qr-logos')
-                                        ->mapWithKeys(function ($item) {
-                                            return [
-                                                $item->file_name => view('filament.hq.pages.qr-theme-logo', [
-                                                    'filename' => $item->file_name,
-                                                    'name' => $item->name,
-                                                ])->render(),
-                                            ];
-                                        })->toArray();
-                                });
-                            })
+                            ->options(fn() => Cache::remember('system_qr_logos', now()->addWeek(), fn() => $this->kod->getMedia('system-qr-logos')
+                                ->mapWithKeys(fn($item) => [
+                                    $item->file_name => view('filament.hq.pages.qr-theme-logo', [
+                                        'filename' => $item->file_name,
+                                        'name' => $item->name,
+                                    ])->render(),
+                                ])->toArray()))
                             ->afterStateUpdated(fn () => $this->tempLogo = null)
-                            ->getSearchResultsUsing(function (string $search) {
-                                return $this->kod->getMedia('system-qr-logos')
-                                    ->filter(function ($item) use ($search) {
-                                        return str_contains($item->name, $search);
-                                    })
-                                    ->mapWithKeys(function ($item) {
-                                        return [
-                                            $item->file_name => view('filament.hq.pages.qr-theme-logo', [
-                                                'filename' => $item->file_name,
-                                                'name' => $item->name,
-                                            ])->render(),
-                                        ];
-                                    })->toArray();
-                            })
+                            ->getSearchResultsUsing(fn(string $search) => $this->kod->getMedia('system-qr-logos')
+                                ->filter(fn($item) => str_contains($item->name, $search))
+                                ->mapWithKeys(fn($item) => [
+                                    $item->file_name => view('filament.hq.pages.qr-theme-logo', [
+                                        'filename' => $item->file_name,
+                                        'name' => $item->name,
+                                    ])->render(),
+                                ])->toArray())
                             ->createOptionForm([
                                 SpatieMediaLibraryFileUpload::make('logo')
                                     ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
@@ -562,9 +547,7 @@ final class QrTheme extends Page implements HasForms
             'merge' => $merge,
         ]));
 
-        return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
-            return $gen->generate('qr-design');
-        });
+        return Cache::remember($cacheKey, now()->addMinutes(30), fn() => $gen->generate('qr-design'));
     }
 
     public function save()
@@ -621,7 +604,7 @@ final class QrTheme extends Page implements HasForms
 
     protected function hexToRgb($hex)
     {
-        $hex = ltrim($hex, '#');
+        $hex = ltrim((string) $hex, '#');
 
         $r = hexdec(substr($hex, 0, 2));
         $g = hexdec(substr($hex, 2, 2));
@@ -640,7 +623,7 @@ final class QrTheme extends Page implements HasForms
         $hexColorRegex = '/^#([0-9A-Fa-f]{6})$/';
 
         if ($hex) {
-            return preg_match($hexColorRegex, $hex) === 1;
+            return preg_match($hexColorRegex, (string) $hex) === 1;
         } else {
             return false;
         }

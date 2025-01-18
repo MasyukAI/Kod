@@ -478,55 +478,53 @@ final class Kod extends Component
             $cacheKey .= '$'.auth()->id();
         }
 
-        $this->kod = Cache::remember($cacheKey, now()->addDays(7), function () {
-            return KodModel::withoutGlobalScope('owner')
-                ->leftJoin('actions', function ($join) {
-                    $join->on('kods.id', '=', 'actions.kod_id')
-                        ->where('actions.is_active', true);
-                })
-                ->leftJoin('presets', function ($join) {
-                    $join->on('kods.preset_id', '=', 'presets.id');
-                })
-                ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
-                ->select([
-                    'kods.id',
-                    'kods.user_id',
-                    'kods.is_active',
-                    'kods.company_id',
-                    'kods.is_secure',
-                    'kods.passcode',
-                    'kods.password',
-                    'kods.preset_id',
-                    'presets.prefix',
-                    'presets.suffix',
-                    'actions.action_type_id',
-                    'actions.value',
-                    'actions.name as action_name',
-                    'action_types.key',
-                    'action_types.protocol',
-                    'action_types.action',
-                ])
-                ->where(function ($query) {
-                    if (! is_null($this->theSub)) {
-                        $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
-                    } else {
-                        $query->where('kod', $this->theKod)
-                            ->whereNull('parent_id');
-                    }
-                })
-                ->where('country', $this->country)
-                ->when(! auth()->check(), function ($query) {
-                    // Guests only see non-test Kods
-                    $query->where('kods.is_test', false);
-                }, function ($query) {
-                    // Auth users see their own or non-test Kods
-                    $query->where(function ($subQuery) {
-                        $subQuery->where('kods.user_id', auth()->id())
-                            ->orWhere('kods.is_test', false);
-                    });
-                })
-                ->first() ?? 'cached_null';
-        });
+        $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn() => KodModel::withoutGlobalScope('owner')
+            ->leftJoin('actions', function ($join) {
+                $join->on('kods.id', '=', 'actions.kod_id')
+                    ->where('actions.is_active', true);
+            })
+            ->leftJoin('presets', function ($join) {
+                $join->on('kods.preset_id', '=', 'presets.id');
+            })
+            ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
+            ->select([
+                'kods.id',
+                'kods.user_id',
+                'kods.is_active',
+                'kods.company_id',
+                'kods.is_secure',
+                'kods.passcode',
+                'kods.password',
+                'kods.preset_id',
+                'presets.prefix',
+                'presets.suffix',
+                'actions.action_type_id',
+                'actions.value',
+                'actions.name as action_name',
+                'action_types.key',
+                'action_types.protocol',
+                'action_types.action',
+            ])
+            ->where(function ($query) {
+                if (! is_null($this->theSub)) {
+                    $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
+                } else {
+                    $query->where('kod', $this->theKod)
+                        ->whereNull('parent_id');
+                }
+            })
+            ->where('country', $this->country)
+            ->when(! auth()->check(), function ($query) {
+                // Guests only see non-test Kods
+                $query->where('kods.is_test', false);
+            }, function ($query) {
+                // Auth users see their own or non-test Kods
+                $query->where(function ($subQuery) {
+                    $subQuery->where('kods.user_id', auth()->id())
+                        ->orWhere('kods.is_test', false);
+                });
+            })
+            ->first() ?? 'cached_null');
 
         // If we got 'cached_null', set it back to null so the app logic doesn't break.
         if ($this->kod === 'cached_null') {

@@ -63,14 +63,10 @@ final class CartService extends Component
     private function createCartItemInstance(string $type, $item): CartItemInterface
     {
         // Example: Create an instance based on the item type.
-        switch ($type) {
-            case 'kod':
-                return new KodItem($item->id, $item->name, $item->price, $item->attributes->duration);
-            case 'subscription':
-                return new SubscriptionItem($item->id, $item->name, $item->price, $item->attributes->duration);
-                // Add cases for other item types.
-            default:
-                throw new Exception('Unknown item type.');
-        }
+        return match ($type) {
+            'kod' => new KodItem($item->id, $item->name, $item->price, $item->attributes->duration),
+            'subscription' => new SubscriptionItem($item->id, $item->name, $item->price, $item->attributes->duration),
+            default => throw new Exception('Unknown item type.'),
+        };
     }
 }

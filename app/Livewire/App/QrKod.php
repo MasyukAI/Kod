@@ -87,31 +87,24 @@ class QrKod extends Component implements HasForms
                     Section::make([
                         Placeholder::make('qr')
                             ->hiddenLabel()
-                            ->content(function () {
-                                return new HtmlString('<img src="data:image/png;base64,'.base64_encode($this->qr()->__toString()).'" alt="qr" />');
-                            }),
+                            ->content(fn() => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
                         Select::make('qr_id')
                             ->label('Theme')
-                            ->options(function () {
-                                return Cache::remember('qr_theme', now()->addDays(7), function () {
-                                    $qr = Qr::with(['kod' => function ($query) {
-                                        $query->withoutGlobalScope('owner');
-                                    }])
-                                        ->where('is_theme', 1)
-                                        ->whereNotNull('published_at')
-                                        ->get();
+                            ->options(fn() => Cache::remember('qr_theme', now()->addDays(7), function () {
+                                $qr = Qr::with(['kod' => function ($query) {
+                                    $query->withoutGlobalScope('owner');
+                                }])
+                                    ->where('is_theme', 1)
+                                    ->whereNotNull('published_at')
+                                    ->get();
 
-                                    return $qr->mapWithKeys(function ($item) {
-                                        /** @var Qr $item */
-                                        return [$item->id => $item->kod->name];
-                                    });
-                                });
-                            })
+                                return $qr->mapWithKeys(fn($item) =>
+                                    /** @var Qr $item */
+                                    [$item->id => $item->kod->name]);
+                            }))
                             ->afterStateUpdated(function ($state) {
                                 if ($state) {
-                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), function () use ($state) {
-                                        return Qr::find($state);
-                                    });
+                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn() => Qr::find($state));
 
                                     if ($data) {
                                         $data['qr_id'] = $state;
@@ -361,26 +354,16 @@ class QrKod extends Component implements HasForms
                                                 $this->tempLogo = null;
                                                 $set('logo', null);
                                             })
-                                            ->options(function () {
-                                                return $this->kod->getMedia('system-qr-logos')
-                                                    ->mapWithKeys(function ($item) {
-                                                        return [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()];
-                                                    })->toArray();
-                                            })
-                                            ->getSearchResultsUsing(function (string $search) {
-                                                return $this->kod->getMedia('system-qr-logos')
-                                                    ->filter(function ($item) use ($search) {
-                                                        return str_contains($item->name, $search);
-                                                    })
-                                                    ->mapWithKeys(function ($item) {
-                                                        return [
-                                                            $item->file_name => view('filament.hq.pages.qr-theme-logo', [
-                                                                'filename' => $item->file_name,
-                                                                'name' => $item->name,
-                                                            ])->render(),
-                                                        ];
-                                                    })->toArray();
-                                            }),
+                                            ->options(fn() => $this->kod->getMedia('system-qr-logos')
+                                                ->mapWithKeys(fn($item) => [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()])->toArray())
+                                            ->getSearchResultsUsing(fn(string $search) => $this->kod->getMedia('system-qr-logos')
+                                                ->filter(fn($item) => str_contains($item->name, $search))
+                                                ->mapWithKeys(fn($item) => [
+                                                    $item->file_name => view('filament.hq.pages.qr-theme-logo', [
+                                                        'filename' => $item->file_name,
+                                                        'name' => $item->name,
+                                                    ])->render(),
+                                                ])->toArray()),
                                     ]),
                                 Tabs\Tab::make('Upload Logo')
                                     ->schema([
@@ -392,9 +375,7 @@ class QrKod extends Component implements HasForms
                                             ->preserveFilenames()
                                             ->disk('spaces')
                                             ->visibility('public')
-                                            ->customProperties(function () {
-                                                return ['country' => $this->record->country];
-                                            })
+                                            ->customProperties(fn() => ['country' => $this->record->country])
                                             ->acceptedFileTypes(['image/png'])
                                             ->imageEditor()
                                             ->maxSize(50)
@@ -558,9 +539,7 @@ class QrKod extends Component implements HasForms
             'merge' => $merge,
         ]));
 
-        return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($gen) {
-            return $gen->generate($this->link.'?qr');
-        });
+        return Cache::remember($cacheKey, now()->addMinutes(30), fn() => $gen->generate($this->link.'?qr'));
     }
 
     public function save(): void
@@ -670,6 +649,6 @@ class QrKod extends Component implements HasForms
         // Support both 3 and 6-character hex colors
         $hexColorRegex = '/^#(?:[0-9a-fA-F]{3}){1,2}$/';
 
-        return $hex && preg_match($hexColorRegex, $hex) === 1;
+        return $hex && preg_match($hexColorRegex, (string) $hex) === 1;
     }
 }

@@ -62,7 +62,7 @@ final class Search extends Page implements HasForms
 
             $this->available = ! ($this->global && $this->country);
 
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (\Illuminate\Validation\ValidationException) {
             $this->available = false;
         }
     }

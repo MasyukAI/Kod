@@ -60,16 +60,19 @@ final class ActionsRelationManager extends RelationManager
 
     protected static ?bool $urlValidity = null;
 
+    #[\Override]
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
         return class_basename($pageClass) === 'Actions';
     }
 
+    #[\Override]
     public function isReadOnly(): bool
     {
         return false;
     }
 
+    #[\Override]
     public function form(Form $form): Form
     {
         $fields = $this->selectField();
@@ -238,13 +241,11 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->emptyStateHeading('')
             ->emptyStateIcon('eos-keyboard-return')
-            ->emptyStateDescription(function () {
-                return $this->ownerRecord->parent_id
-                    ? new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
+            ->emptyStateDescription(fn() => $this->ownerRecord->parent_id
+                ? new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
                 <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet-02 class="w-4 h-4" /></span>'))
-                    : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
-                <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet class="w-4 h-4" /></span>'));
-            })
+                : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
+                <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet class="w-4 h-4" /></span>')))
             ->emptyStateActions([
                 Tables\Actions\CreateAction::make('create')
                     ->icon('heroicon-m-plus')
@@ -285,9 +286,7 @@ final class ActionsRelationManager extends RelationManager
         return [
             RadioDeck::make('action_type_id')
                 ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-eos-keyboard-return class="w-4 h-4" /><span class="ml-1 align-middle">Action Type</span></span>')))
-                ->options(Cache::remember('action_type', now()->addWeek(), function () {
-                    return ActionType::ordered()->pluck('action', 'id')->toArray();
-                }))
+                ->options(Cache::remember('action_type', now()->addWeek(), fn() => ActionType::ordered()->pluck('action', 'id')->toArray()))
                 ->icons([
                     1 => 'bi-globe',
                     2 => 'fluentui-globe-shield-24-o',

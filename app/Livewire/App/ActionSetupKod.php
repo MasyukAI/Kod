@@ -83,9 +83,7 @@ final class ActionSetupKod extends Component implements HasForms
                                 $this->forgetCache();
                                 $this->dispatch('badgeUpdated');
                             })
-                            ->disabled(function () {
-                                return $this->record->action ? false : true;
-                            }),
+                            ->disabled(fn() => $this->record->action ? false : true),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
                             ->warning()

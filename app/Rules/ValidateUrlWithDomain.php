@@ -16,17 +16,17 @@ final class ValidateUrlWithDomain implements ValidationRule
         // Ensure the URL has a protocol (http/https)
         $url = $value;
 
-        if (! preg_match('/^https?:\/\//', $url)) {
+        if (! preg_match('/^https?:\/\//', (string) $url)) {
             $url = 'http://'.$url;
         }
 
         // Parse the domain and path from the given URL
-        $parsedDomain = parse_url($url, PHP_URL_HOST);
-        $parsedPath = parse_url($url, PHP_URL_PATH);
+        $parsedDomain = parse_url((string) $url, PHP_URL_HOST);
+        $parsedPath = parse_url((string) $url, PHP_URL_PATH);
 
         // Retrieve allowed domains and paths
         $allowedDomains = $this->domain; // e.g., ['maps.app.goo.gl', 'www.google.com/maps']
-        $domains = explode(',', $allowedDomains); // Convert to an array if needed
+        $domains = explode(',', (string) $allowedDomains); // Convert to an array if needed
 
         // Check if the parsed domain and path are allowed
         if (! $parsedDomain || ! $this->isDomainAllowed($parsedDomain, $domains, $parsedPath)) {
@@ -46,7 +46,7 @@ final class ValidateUrlWithDomain implements ValidationRule
     {
         foreach ($domains as $allowedDomain) {
             // Split domain and path (if any) from the allowed domains
-            $domainParts = explode('/', $allowedDomain, 2);
+            $domainParts = explode('/', (string) $allowedDomain, 2);
             $allowedDomainName = $domainParts[0];
             $allowedPath = $domainParts[1] ?? null;
 

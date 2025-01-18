@@ -27,6 +27,7 @@ final class Share extends ViewRecord
 
     protected static ?string $navigationIcon = 'phosphor-share-network-bold';
 
+    #[\Override]
     public function getTitle(): HtmlString
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -34,6 +35,7 @@ final class Share extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">Share</span></span>'));
     }
 
+    #[\Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist

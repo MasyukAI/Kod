@@ -22,7 +22,7 @@ final class SendSMS implements ActionTypeInterface
 
     public static function getDataFillForm($record): array
     {
-        $dataToFill = json_decode($record['value'], true);
+        $dataToFill = json_decode((string) $record['value'], true);
 
         $record['sms_phone'] = $dataToFill['sms_phone'];
         $record['sms_message'] = $dataToFill['sms_message'];
@@ -40,9 +40,7 @@ final class SendSMS implements ActionTypeInterface
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->columnStart(1)
-                ->ipLookup(function () {
-                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
-                })
+                ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->live(debounce: 250)
                 ->validationAttribute('phone')
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
@@ -102,7 +100,7 @@ final class SendSMS implements ActionTypeInterface
         // Ensure $wa is an array and contains the required keys
         if (is_array($wa) && isset($wa['sms_phone'])) {
             // Check if 'sms_message' exists and is not null
-            $text = isset($wa['sms_message']) ? '?&body='.urlencode($wa['sms_message']) : '';
+            $text = isset($wa['sms_message']) ? '?&body='.urlencode((string) $wa['sms_message']) : '';
 
             // Construct the link
             $link = $wa['sms_phone'].$text;
@@ -122,7 +120,7 @@ final class SendSMS implements ActionTypeInterface
 
     public static function display($value, $ownerRecord): string
     {
-        $wa = json_decode($value, true);
+        $wa = json_decode((string) $value, true);
 
         return $wa['sms_phone'].($wa['sms_message'] ? ' : '.$wa['sms_message'] : '');
     }

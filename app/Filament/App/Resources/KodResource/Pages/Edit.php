@@ -28,6 +28,7 @@ final class Edit extends EditRecord
 
     protected static ?string $navigationIcon = 'far-edit';
 
+    #[\Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -51,6 +52,7 @@ final class Edit extends EditRecord
         }
     }
 
+    #[\Override]
     protected function getSavedNotification(): Notification
     {
         return (new KodUpdatedNotification($this->record, $this->record->sub))();

@@ -43,14 +43,10 @@ final class AddToCart extends Component
     private function findItem($itemId, $itemType)
     {
         // Logic to find item based on its type
-        switch ($itemType) {
-            case 'kod':
-                return Kod::find($itemId);
-            case 'subscription':
-                return Subscription::find($itemId);
-                // Add other cases for different item types as needed
-            default:
-                return null;
-        }
+        return match ($itemType) {
+            'kod' => Kod::find($itemId),
+            'subscription' => Subscription::find($itemId),
+            default => null,
+        };
     }
 }

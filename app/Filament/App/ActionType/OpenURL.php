@@ -45,12 +45,10 @@ final class OpenURL implements ActionTypeInterface
                 ->columnSpanFull()
                 ->live(debounce: 250)
                 ->required()
-                ->prefix(function () {
-                    return 'http://';
-                }, true)
+                ->prefix(fn() => 'http://', true)
                 ->suffix(function () use ($ownerRecord) {
                     if ($ownerRecord->preset_id) {
-                        return $ownerRecord->preset->suffix ? $ownerRecord->preset->suffix : '';
+                        return $ownerRecord->preset->suffix ?: '';
                     }
 
                     return '';
@@ -78,14 +76,14 @@ final class OpenURL implements ActionTypeInterface
     {
         $value = $kod->value ?? $kod->action->value;
 
-        $host = strtolower(self::extractWebName('https://'.$value));
+        $host = strtolower((string) self::extractWebName('https://'.$value));
 
         $imagePath = 'images/presets/'.$host.'.svg';
 
         if (Storage::exists($imagePath)) {
             return $host;
         } else {
-            return strtolower((new ReflectionClass(__CLASS__))->getShortName());
+            return strtolower((new ReflectionClass(self::class))->getShortName());
         }
     }
 

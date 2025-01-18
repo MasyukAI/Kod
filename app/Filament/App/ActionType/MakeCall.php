@@ -42,9 +42,7 @@ final class MakeCall implements ActionTypeInterface
                 ->columnStart(1)
                 ->live(debounce: 500)
                 ->showFlags(true)
-                ->ipLookup(function () {
-                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
-                })
+                ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->focusNumberFormat(PhoneInputNumberType::E164)
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
@@ -98,9 +96,7 @@ final class MakeCall implements ActionTypeInterface
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->validationAttribute('phone')
-                ->ipLookup(function () {
-                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
-                })
+                ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
                 ->afterStateUpdated(function ($state, callable $set) {
                     $validator = Validator::make(
@@ -128,9 +124,7 @@ final class MakeCall implements ActionTypeInterface
                 ->columnStart(1)
                 ->live(debounce: 500)
                 ->showFlags(true)
-                ->ipLookup(function () {
-                    return rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false);
-                })
+                ->ipLookup(fn() => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->focusNumberFormat(PhoneInputNumberType::E164)
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)

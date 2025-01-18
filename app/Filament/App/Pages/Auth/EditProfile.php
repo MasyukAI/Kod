@@ -14,6 +14,7 @@ use Stevebauman\Location\Facades\Location;
 
 final class EditProfile extends BaseEditProfile
 {
+    #[\Override]
     public function form(Form $form): Form
     {
         return $form
@@ -40,6 +41,7 @@ final class EditProfile extends BaseEditProfile
             ]);
     }
 
+    #[\Override]
     protected function mutateFormDataBeforeFill(array $data): array
     {
         if (empty($data['country_code'])) {

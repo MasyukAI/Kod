@@ -53,6 +53,7 @@ final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMe
         return $this->hasMany(Kod::class)->whereNull('parent_id');
     }
 
+    #[\Override]
     protected static function boot()
     {
         parent::boot();

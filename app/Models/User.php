@@ -195,6 +195,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         return $this->currentCompany;
     }
 
+    #[\Override]
     protected static function booted(): void
     {
         parent::booted();

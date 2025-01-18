@@ -16,7 +16,7 @@ final class HubDailyAccessed extends BaseMatrixTheme
 {
     public Kod $record;
 
-    public ?string $filter;
+    public ?string $filter = null;
 
     protected static ?string $chartId = 'user-kod-accesses-chart';
 

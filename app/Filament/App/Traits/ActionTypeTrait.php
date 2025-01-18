@@ -31,13 +31,13 @@ trait ActionTypeTrait
 
     public static function logo($kod): string
     {
-        return strtolower((new ReflectionClass(__CLASS__))->getShortName());
+        return strtolower((new ReflectionClass(self::class))->getShortName());
     }
 
     protected static function extractWebName($url)
     {
         // Parse the URL to get the components
-        $parsedUrl = parse_url($url);
+        $parsedUrl = parse_url((string) $url);
 
         // Check if a scheme (protocol) is present
         if (isset($parsedUrl['scheme'])) {
@@ -48,7 +48,7 @@ trait ActionTypeTrait
                 $host = $parsedUrl['host']; // Extract the host part (e.g., www.maxxima.my)
 
                 // Remove "www." if present and extract the domain
-                $hostParts = explode('.', preg_replace('/^www\./', '', $host));
+                $hostParts = explode('.', (string) preg_replace('/^www\./', '', $host));
 
                 return $hostParts[0]; // Return the main domain name (e.g., maxxima)
             } else {

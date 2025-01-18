@@ -17,6 +17,7 @@ abstract class TestCase extends BaseTestCase
 {
     use DatabaseTransactions;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

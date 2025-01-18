@@ -46,9 +46,9 @@ final class AppServiceProvider extends ServiceProvider
         Pivot::unguard();
 
         Relation::morphMap([
-            'kod' => 'App\Models\Kod',
-            'user' => 'App\Models\User',
-            'qr' => 'App\Models\Qr',
+            'kod' => \App\Models\Kod::class,
+            'user' => \App\Models\User::class,
+            'qr' => \App\Models\Qr::class,
         ]);
 
         TextInput::configureUsing(function (TextInput $input) {
@@ -73,21 +73,21 @@ final class AppServiceProvider extends ServiceProvider
                 ]);
         });
 
-        RichEditor::macro('tooltip', function (string $tooltip) {
+        RichEditor::macro('tooltip', fn(string $tooltip) =>
             /** @phpstan-ignore-next-line */
-            return $this->hintAction(
-                Action::make('help')
-                    ->icon('heroicon-o-question-mark-circle')
-                    ->extraAttributes(['class' => 'text-gray-500'])
-                    ->label('')
-                    ->tooltip($tooltip)
-            );
-        });
+            $this->hintAction(
+            Action::make('help')
+                ->icon('heroicon-o-question-mark-circle')
+                ->extraAttributes(['class' => 'text-gray-500'])
+                ->label('')
+                ->tooltip($tooltip)
+        ));
     }
 
     /**
      * Register any application services.
      */
+    #[\Override]
     public function register(): void
     {
         parent::register();

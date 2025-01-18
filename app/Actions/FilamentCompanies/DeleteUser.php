@@ -10,19 +10,18 @@ use Illuminate\Support\Facades\DB;
 use Wallo\FilamentCompanies\Contracts\DeletesCompanies;
 use Wallo\FilamentCompanies\Contracts\DeletesUsers;
 
-final class DeleteUser implements DeletesUsers
+final readonly class DeleteUser implements DeletesUsers
 {
-    /**
-     * The company deleter implementation.
-     */
-    private DeletesCompanies $deletesCompanies;
-
     /**
      * Create a new action instance.
      */
-    public function __construct(DeletesCompanies $deletesCompanies)
+    public function __construct(
+        /**
+         * The company deleter implementation.
+         */
+        private DeletesCompanies $deletesCompanies
+    )
     {
-        $this->deletesCompanies = $deletesCompanies;
     }
 
     /**

@@ -45,16 +45,19 @@ final class Hub extends ManageRelatedRecords
 
     protected $hubIds;
 
+    #[\Override]
     public static function getNavigationIcon(): string
     {
         return Icon::HUB->value;
     }
 
+    #[\Override]
     public static function shouldRegisterNavigation(array $parameters = []): bool
     {
         return $parameters['record']->parent_id === null;
     }
 
+    #[\Override]
     public static function getNavigationLabel(): string
     {
         return 'Hub';
@@ -78,6 +81,7 @@ final class Hub extends ManageRelatedRecords
 
     }
 
+    #[\Override]
     public function mount(int|string $record): void
     {
         parent::mount($record);
@@ -89,6 +93,7 @@ final class Hub extends ManageRelatedRecords
         $this->record->update(['theme' => $value ? null : 'light']);
     }
 
+    #[\Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -184,21 +189,15 @@ final class Hub extends ManageRelatedRecords
                                     ->whereNotIn('id', $this->hubIds)
                                     ->get();
 
-                                return $subs->mapWithKeys(function ($sub) {
-                                    return [$sub->getKey() => static::getCleanOptionString($sub)];
-                                })->toArray();
+                                return $subs->mapWithKeys(fn($sub) => [$sub->getKey() => static::getCleanOptionString($sub)])->toArray();
                             })
-                            ->options(function () {
-                                return collect(
-                                    $this->record->subs()->where('kods.is_active', true)
-                                        ->with('preset')
-                                        ->whereNotIn('id', $this->hubIds)
-                                        ->with('action')
-                                        ->get()
-                                )->mapWithKeys(function ($sub) {
-                                    return [$sub->getKey() => static::getCleanOptionString($sub)];
-                                })->toArray();
-                            });
+                            ->options(fn() => collect(
+                                $this->record->subs()->where('kods.is_active', true)
+                                    ->with('preset')
+                                    ->whereNotIn('id', $this->hubIds)
+                                    ->with('action')
+                                    ->get()
+                            )->mapWithKeys(fn($sub) => [$sub->getKey() => static::getCleanOptionString($sub)])->toArray());
                     }),
             ])
             ->defaultSort('sort', 'asc')
@@ -224,9 +223,7 @@ final class Hub extends ManageRelatedRecords
                 ->collection('hub-logos')
                 ->disk('spaces')
                 ->visibility('public')
-                ->customProperties(function () {
-                    return ['country' => $this->record->country];
-                })
+                ->customProperties(fn() => ['country' => $this->record->country])
                 ->image()
                 ->imageEditor()
                 ->required()

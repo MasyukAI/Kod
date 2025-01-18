@@ -9,7 +9,7 @@ final class UrlParser
     public static function urlToHost($value): string
     {
         // Parse the URL and get the host
-        $host = parse_url($value)['host'] ?? '';
+        $host = parse_url((string) $value)['host'] ?? '';
 
         // Split the host into parts
         $parts = explode('.', $host);

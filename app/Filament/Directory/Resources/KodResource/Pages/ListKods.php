@@ -14,6 +14,7 @@ final class ListKods extends ListRecords
 
     protected static ?string $title = '';
 
+    #[\Override]
     public static function canAccess(array $parameters = []): bool
     {
         return true;

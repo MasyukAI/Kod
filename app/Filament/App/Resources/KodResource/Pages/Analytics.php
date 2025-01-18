@@ -25,6 +25,7 @@ final class Analytics extends ViewRecord
 
     protected static ?string $navigationIcon = 'majestic-analytics-plus-line';
 
+    #[\Override]
     public function getTitle(): HtmlString
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
@@ -32,6 +33,7 @@ final class Analytics extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">Analytics</span></span>'));
     }
 
+    #[\Override]
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist;
@@ -42,6 +44,7 @@ final class Analytics extends ViewRecord
         return $this->record->kod;
     }
 
+    #[\Override]
     protected function getHeaderWidgets(): array
     {
         return [

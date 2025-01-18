@@ -7,22 +7,14 @@ use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
 
 Route::domain('about.'.config('filament.domain'))->group(function () {
-    Route::get('/', function () {
-        return view('about.about');
-    })->name('about');
+    Route::get('/', fn() => view('about.about'))->name('about');
 
-    Route::get('/howkodworks', function () {
-        return view('about.howkodworks');
-    })->name('howkodworks');
+    Route::get('/howkodworks', fn() => view('about.howkodworks'))->name('howkodworks');
 
     Route::prefix('policies')->group(function () {
-        Route::get('/terms', function () {
-            return view('about.policies.terms');
-        })->name('terms');
+        Route::get('/terms', fn() => view('about.policies.terms'))->name('terms');
 
-        Route::get('/privacy', function () {
-            return view('about.policies.privacy');
-        })->name('privacy');
+        Route::get('/privacy', fn() => view('about.policies.privacy'))->name('privacy');
     });
 });
 

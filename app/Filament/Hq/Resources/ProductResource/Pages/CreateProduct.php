@@ -11,6 +11,7 @@ final class CreateProduct extends CreateRecord
 {
     protected static string $resource = ProductResource::class;
 
+    #[\Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['price'] = $data['price'] * 100;
