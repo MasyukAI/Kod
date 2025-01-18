@@ -11,12 +11,7 @@ Alpine.store('theme', {
 
         if (userPreference === 'dark') {
             this.dark = true;
-        } else if (userPreference === 'light') {
-            this.dark = false;
-        } else {
-            // No preference stored, default to light (you can change this if needed)
-            this.dark = true;
-        }
+        } else this.dark = userPreference !== 'light';
 
         this.updateDOM();
 

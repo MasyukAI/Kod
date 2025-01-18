@@ -1,11 +1,9 @@
 @props([
     'sub' => $sub,
     'inputKod' => $inputKod,
-    'theme' => $theme,
 ])
 
 <div class="border-green-500 border-[0.5px] page-item-wrap animate-glow-border bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-2xl">
-    {{-- <div class="page-item absolute flex items-center justify-center"></div> --}}
     <a
         target="_blank"
         class="text-decoration-none z-10 flex min-h-[60px] items-center justify-center rounded-lg py-2.5 font-inter"

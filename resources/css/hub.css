@@ -57,3 +57,16 @@
 .page-item-wrap {
     transition: transform .15s cubic-bezier(.17, .67, .29, 2.71) 0s;
 }
+
+.sticky-bar {
+    align-items: center;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    padding: 1rem;
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+    flex-wrap: wrap;
+}

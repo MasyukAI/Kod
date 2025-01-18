@@ -28,15 +28,15 @@
         class="absolute right-0 mt-2 w-36 overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ease-in-out"
     >
         <div id="menu" class="bg-gradient-to-br from-teal-300 to-lime-300 p-1">
-            <x-menu-link href="https://{{ config('filament.app_domain') }}">
+            <x-app.menu-link href="https://{{ config('filament.app_domain') }}">
                 App
-            </x-menu-link>
+            </x-app.menu-link>
             <form method="POST" action="https://{{ config('filament.app_domain') }}/logout">
                 @csrf
-                <x-menu-button type="submit">
+                <x-app.menu-button type="submit">
                     Log out
-                </x-menu-button>
+                </x-app.menu-button>
             </form>
         </div>
     </div>
-</div> 
+</div>

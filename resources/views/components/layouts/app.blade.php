@@ -18,21 +18,21 @@
         {{-- User Menu Component --}}
         <div class="fixed right-0 top-0 m-4 md:mr-6 lg:mr-8">
             @auth
-                <x-user-menu :user="auth()->user()" />
+                <x-app.user-menu :user="auth()->user()" />
             @else
-                <x-sign-in-button />
+                <x-app.sign-in-button />
             @endauth
         </div>
 
         {{-- Logo Component --}}
         <div class="self-end">
-            <x-logo />
+            <x-app.logo />
         </div>
 
         {{ $slot }}
 
         {{-- Footer Component --}}
-        <x-footer />
+        <x-app.footer />
 
         @livewireScriptConfig
     </body>

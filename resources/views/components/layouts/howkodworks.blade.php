@@ -66,15 +66,7 @@
                     />
                 </a>
                 <div class="flex items-center">
-                    <button
-                        type="button"
-                        class="mx-2 hover:text-neutral-700 dark:hover:text-gray-300"
-                        @click="$store.theme.toggle()"
-                        aria-label="Toggle Dark Mode"
-                    >
-                        <x-heroicon-o-sun class="h-5 w-5" x-show="$store.theme.dark" />
-                        <x-heroicon-o-moon class="h-5 w-5" x-show="!$store.theme.dark" />
-                    </button>
+                    <x-app.dark-mode-toggle />
                 </div>
             </div>
         </nav>

@@ -332,8 +332,13 @@ table:has(.hub) thead .fi-ta-header-cell {
 .prose a {
     text-decoration: none; /* Remove underline */
 }
+
 .prose a:hover {
     text-decoration: underline; /* Add underline on hover */
+}
+
+#detach-action span {
+    @apply hidden sm:block;
 }
 
 

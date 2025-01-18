@@ -46,7 +46,26 @@ final class KodPathGenerator implements PathGenerator
             return 'images/system-qr-logos';
         }
 
-        if ($media->collection_name === 'hub-logos') {
+        if ($media->collection_name === 'hub-logos-light') {
+            $country = $media->custom_properties['country'] ?? null;
+
+            $basePath = $media->collection_name;
+
+            if ($media->custom_properties['country']) {
+                $basePath .= '/'.$country;
+            }
+
+            if (Str::startsWith($media->file_name, 'kod') || Str::endsWith($media->file_name, 'kod')) {
+                $position = Str::startsWith($media->file_name, 'kod') ? 3 : 0;
+                $basePath .= '/kod/'.Str::lower(Str::substr($media->file_name, $position, 1));
+            } else {
+                $basePath .= '/'.Str::lower(Str::substr($media->file_name, 0, 1));
+            }
+
+            return $basePath;
+        }
+
+        if ($media->collection_name === 'hub-logos-dark') {
             $country = $media->custom_properties['country'] ?? null;
 
             $basePath = $media->collection_name;

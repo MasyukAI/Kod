@@ -14,12 +14,12 @@
     </template>
     <form>
         <div id="passcode" class="grid grid-cols-6 gap-x-1.5" :class="{ 'invalid-passcode': invalidPasscode }">
-            <x-passcode index="0" autofocus />
-            <x-passcode index="1" />
-            <x-passcode index="2" />
-            <x-passcode index="3" />
-            <x-passcode index="4" />
-            <x-passcode index="5" />
+            <x-app.passcode index="0" autofocus />
+            <x-app.passcode index="1" />
+            <x-app.passcode index="2" />
+            <x-app.passcode index="3" />
+            <x-app.passcode index="4" />
+            <x-app.passcode index="5" />
         </div>
         <div x-show="validPasscode" class="mt-1 select-none text-center text-sm text-gray-500">
             Redirecting ...

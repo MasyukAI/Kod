@@ -29,9 +29,14 @@ final class Hub extends Component
     public ?Collection $hubs = null;
 
     /**
-     * @var string The URL for the displayed image/logo.
+     * @var string|null The URL for the displayed light logo.
      */
-    public string $imageUrl = '';
+    public ?string $lightLogoUrl = null;
+
+    /**
+     * @var string|null The URL for the displayed dark logo.
+     */
+    public ?string $darkLogoUrl = null;
 
     /**
      * @var string The raw input from the user (e.g., 'US/kod123').
@@ -42,10 +47,10 @@ final class Hub extends Component
     public string $inputKod = '';
 
     /**
-     * @var mixed Used internally for logging; do not mutate directly.
+     * @var string|null Used internally for logging; do not mutate directly.
      */
     #[Locked]
-    public mixed $logId = null;
+    public ?string $logId = null;
 
     /**
      * @var string|null The parsed kod from (e.g., 'kod123').
@@ -112,7 +117,8 @@ final class Hub extends Component
         }
 
         // 8) Compute the image/logo URL
-        $this->imageUrl = $this->buildImageUrl($this->hubs[0]['kodId']);
+        $this->lightLogoUrl = $this->buildImageUrl($this->hubs[0]['kodId'], 'light');
+        $this->darkLogoUrl = $this->buildImageUrl($this->hubs[0]['kodId'], 'dark');
 
         // 9) Clean up any old log session cache
         if (isset($logId)) {
@@ -227,7 +233,6 @@ final class Hub extends Component
                 'kods.is_active',
                 'kods.is_secure',
                 'kods.company_id',
-                'kods.theme',
                 'subs.preset_id',
                 'hubs.sort',
                 'subs.kod as sub',
@@ -281,7 +286,6 @@ final class Hub extends Component
             $this->hubs = collect([
                 new HubModel([
                     'kodId' => $kod->id,
-                    'theme' => $kod->theme,
                     'is_active' => $kod->is_active,
                     'is_secure' => $kod->is_secure,
                     'user_id' => $kod->user_id,
@@ -320,12 +324,12 @@ final class Hub extends Component
     /**
      * Build or retrieve the logo/image URL for the current kod.
      *
-     * @param  mixed  $kodId  The internal Kod ID.
+     * @param  string  $kodId  The internal Kod ID.
      */
-    protected function buildImageUrl(mixed $kodId): string
+    protected function buildImageUrl(string $kodId, $mode): ?string
     {
         $endpoint = config('filesystems.disks.spaces.url').'/';
-        $logoPath = 'hub-logos';
+        $logoPath = 'hub-logos-'.$mode;
 
         // If we have a country code, nest that
         if ($this->country) {
@@ -352,15 +356,13 @@ final class Hub extends Component
             $fileExists = false;
         }
 
-        $fallback = $this->hubs[0]['theme'] === null ? 'images/ui/logo-dark.png' : 'images/ui/logo.png';
-
         // Attempt to fetch version from cache
         $version = Cache::get('hl-'.$kodId, '1');
 
         // If file exists on Spaces, append ?v=xxx to use correct cached version
         return $fileExists
             ? $endpoint.$logoPath.'?v='.$version
-            : Storage::url($fallback);
+            : null;
     }
 
     /**

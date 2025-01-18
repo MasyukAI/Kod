@@ -14,7 +14,7 @@
         @livewireStyles
         @vite('resources/js/deep.js')
     </head>
-    <body class="subpixel-antialiase grid h-dvh items-center justify-center overflow-hidden bg-black text-white">
+    <body class="subpixel-antialiased grid h-dvh items-center justify-center overflow-hidden bg-black text-white">
         <div class="text-center">
             <div class="max-w-lg rounded-lg bg-gray-900 p-8 shadow-lg">
                 <h1 class="mb-6 text-3xl font-bold text-white">You're almost there!</h1>
@@ -27,7 +27,7 @@
                 </p>
                 <p class="mt-6 text-lg text-gray-300">
                     You can return to
-                    <a href="https://kod.to" class="text-green-500 hover:text-green-400">Kod</a>
+                    <a href="{{ config('app.url') }}" class="text-green-500 hover:text-green-400">Kod</a>
                     at any time.
                 </p>
             </div>

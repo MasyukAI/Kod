@@ -38,8 +38,6 @@ final class Hub extends ManageRelatedRecords
 {
     public array $data = [];
 
-    public bool $theme;
-
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
@@ -80,18 +78,6 @@ final class Hub extends ManageRelatedRecords
                 ->with('image', $image)
                 ->render();
 
-    }
-
-    #[Override]
-    public function mount(int|string $record): void
-    {
-        parent::mount($record);
-        $this->theme = $this->record->theme === null;
-    }
-
-    public function updatedTheme($value): void
-    {
-        $this->record->update(['theme' => $value ? null : 'light']);
     }
 
     #[Override]
@@ -148,22 +134,33 @@ final class Hub extends ManageRelatedRecords
                     ->after(fn () => $this->forgetCache())
                     ->action(fn ($record) => $record->pivot->moveOrderDown()),
                 DetachAction::make()
+                    ->extraAttributes(['id' => 'detach-action'])
                     ->modalHeading(fn ($record): string => 'Detach '.$record->name)
                     ->after(fn () => $this->forgetCache())
                     ->successNotification(fn ($record) => (new SubDetachedNotification($record, $this->record))())
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([
-                Action::make('upload-logo')
+                Action::make('upload-logo-light')
                     ->extraAttributes([
                         'class' => 'upload-logo',
                     ])
-                    ->form($this->uploadLogo())
+                    ->form($this->uploadLogo('light'))
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->label('Save');
                     })
                     ->after(fn () => Cache::put('hl-'.$this->record->id, now()->timestamp, now()->addDays(7)))
-                    ->label('Upload Logo'),
+                    ->label('Upload Logo Light'),
+                Action::make('upload-logo-dark')
+                    ->extraAttributes([
+                        'class' => 'upload-logo',
+                    ])
+                    ->form($this->uploadLogo('dark'))
+                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                        $action->label('Save');
+                    })
+                    ->after(fn () => Cache::put('hl-'.$this->record->id, now()->timestamp, now()->addDays(7)))
+                    ->label('Upload Logo Dark'),
                 AttachAction::make()
                     ->color('primary')
                     ->extraModalWindowAttributes([
@@ -216,12 +213,12 @@ final class Hub extends ManageRelatedRecords
         }
     }
 
-    public function uploadLogo(): array
+    public function uploadLogo($mode): array
     {
         return [
             SpatieMediaLibraryFileUpload::make('logo')
                 ->model($this->record)
-                ->collection('hub-logos')
+                ->collection('hub-logos-'.$mode)
                 ->disk('spaces')
                 ->visibility('public')
                 ->customProperties(fn (): array => ['country' => $this->record->country])
@@ -248,12 +245,12 @@ final class Hub extends ManageRelatedRecords
         ];
     }
 
-    public function delete(): void
+    public function delete($mode): void
     {
         $this->authorize('deleteHubLogo', $this->record);
 
         try {
-            $media = $this->record->getFirstMedia('hub-logos');
+            $media = $this->record->getFirstMedia('hub-logos-'.$mode);
             if ($media) {
                 $this->record->deleteMedia($media);
             }

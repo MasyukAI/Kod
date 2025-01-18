@@ -29,7 +29,6 @@ return new class extends Migration
             $table->boolean('is_premium')->default(false);
             $table->boolean('is_test')->default(false);
             $table->boolean('is_private')->default(false);
-            $table->string('theme')->nullable();
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
             $table->string('country', 2)->nullable();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data>
     <head>
         <meta charset="utf-8" />
         <meta name="application-name" content="<>" />
@@ -14,5 +14,10 @@
         @livewireStyles
         @vite('resources/js/hub.js')
     </head>
-    {{ $slot }}
+    <body class="grid h-dvh items-center overflow-hidden bg-white text-black subpixel-antialiased dark:bg-black dark:text-white">
+
+        {{ $slot }}
+
+        <x-hub.footer />
+    </body>
 </html>

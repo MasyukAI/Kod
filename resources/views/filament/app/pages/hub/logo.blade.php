@@ -1,42 +1,75 @@
 @php
     $record = \Livewire\Livewire::current()->record;
 
-    $theme = $record->theme === null;
+    $lightImageUrl = $record->hasMedia('hub-logos-light')
+        ? $record->getFirstMediaUrl('hub-logos-light') . '?v=' . now()->timestamp
+        : Storage::url('images/ui/logo.png');
 
-    $img = $theme ? 'images/ui/logo-dark.png' : 'images/ui/logo.png';
-
-    $imageUrl = $record->hasMedia('hub-logos') ? $record->getFirstMediaUrl('hub-logos') . '?v=' . now()->timestamp : Storage::url($img);
+    $darkImageUrl = $record->hasMedia('hub-logos-dark')
+        ? $record->getFirstMediaUrl('hub-logos-dark') . '?v=' . now()->timestamp
+        : Storage::url('images/ui/logo-dark.png');
 @endphp
 
-<div
-    class="{{ $theme ? 'bg-black' : 'bg-white' }} mx-auto items-center rounded-lg border-white px-10 pb-5 text-center"
->
-    <img class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px] py-4" src="{{ $imageUrl }}" alt="Kod" />
+<div class="flex flex-col gap-6 sm:flex-row sm:gap-8">
+    {{-- Light Mode Logo --}}
+    <div class="flex-1 rounded-lg bg-white px-10 pb-5 text-center">
+        <h3 class="py-2 text-sm font-medium text-black">Light Mode Logo</h3>
+        <img
+            class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px] py-4"
+            src="{{ $lightImageUrl }}"
+            alt="Light Mode Logo"
+        />
 
-    <div class="flex flex-col items-center space-y-2">
-        <div class="mb-3 flex gap-x-3">
-            <x-filament::button wire:loading.attr="disabled" wire:click="mountTableAction('upload-logo')">
-                @if ($record->hasMedia('hub-logos'))
-                    {{ __('Replace Logo') }}
-                @else
-                    {{ __('Upload Logo') }}
-                @endif
-            </x-filament::button>
-
-            @if ($record->hasMedia('hub-logos'))
-                <x-filament::button wire:click="delete" wire:confirm="Are you sure you want to delete this logo?">
-                    {{ __('Delete') }}
+        <div class="flex flex-col items-center space-y-2">
+            <div class="mb-3 flex gap-x-3">
+                <x-filament::button wire:loading.attr="disabled" wire:click="mountTableAction('upload-logo-light')">
+                    @if ($record->hasMedia('hub-logos-light'))
+                        {{ __('Replace Logo') }}
+                    @else
+                        {{ __('Upload Logo') }}
+                    @endif
                 </x-filament::button>
-            @endif
+
+                @if ($record->hasMedia('hub-logos-light'))
+                    <x-filament::button
+                        wire:click="delete('light')"
+                        wire:confirm="Are you sure you want to delete the light mode logo?"
+                    >
+                        {{ __('Delete') }}
+                    </x-filament::button>
+                @endif
+            </div>
         </div>
-        {{-- <input type="checkbox" wire:model.live="theme" /> --}}
-        <label class="inline-flex cursor-pointer">
-            <input type="checkbox" wire:model.live="theme" class="peer sr-only" />
-            <div
-                class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-0.5 after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#33cc33] peer-checked:after:translate-x-full peer-checked:after:border-white rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700"
-            ></div>
-            <span class="{{ $theme ? 'text-white' : 'text-black' }} ms-3 text-sm font-medium">Dark Theme</span>
-        </label>
-        {{-- <input type="checkbox" wire:click="mountTableAction('toggle-theme')" /> --}}
+    </div>
+
+    {{-- Dark Mode Logo --}}
+    <div class="flex-1 rounded-lg bg-black px-10 pb-5 text-center">
+        <h3 class="py-2 text-sm font-medium text-white">Dark Mode Logo</h3>
+        <img
+            class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px] py-4"
+            src="{{ $darkImageUrl }}"
+            alt="Dark Mode Logo"
+        />
+
+        <div class="flex flex-col items-center space-y-2">
+            <div class="mb-3 flex gap-x-3">
+                <x-filament::button wire:loading.attr="disabled" wire:click="mountTableAction('upload-logo-dark')">
+                    @if ($record->hasMedia('hub-logos-dark'))
+                        {{ __('Replace Logo') }}
+                    @else
+                        {{ __('Upload Logo') }}
+                    @endif
+                </x-filament::button>
+
+                @if ($record->hasMedia('hub-logos-dark'))
+                    <x-filament::button
+                        wire:click="delete('dark')"
+                        wire:confirm="Are you sure you want to delete the dark mode logo?"
+                    >
+                        {{ __('Delete') }}
+                    </x-filament::button>
+                @endif
+            </div>
+        </div>
     </div>
 </div>
