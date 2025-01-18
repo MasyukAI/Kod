@@ -164,7 +164,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         $socialiteUser = $this->getSocialiteUser();
 
         // If there's a socialite user and it has an avatar, return that avatar URL
-        if ($socialiteUser && $socialiteUser->avatar) {
+        if ($socialiteUser instanceof \App\Models\SocialiteUser && $socialiteUser->avatar) {
             return $socialiteUser->avatar; // Return the avatar from the socialite user
         }
 
