@@ -64,7 +64,7 @@ final class PresetResource extends Resource
                 ImageColumn::make('logo')
                     ->defaultImageUrl(function ($record) {
                         $name = strtolower(str_replace(' ', '', $record->name));
-                        $timestamp = time(); // Get the current timestamp
+                        $timestamp = \Carbon\Carbon::now()->timestamp; // Get the current timestamp
 
                         return Storage::url('images/presets/'.$name.'.svg');
                     }),
