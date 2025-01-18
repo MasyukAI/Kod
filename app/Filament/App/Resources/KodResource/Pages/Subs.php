@@ -672,7 +672,7 @@ final class Subs extends ManageRelatedRecords
                         ->where('is_hidden', 0)
                         ->get()
                         ->mapWithKeys(fn($preset) => [
-                            $preset->id => static::getCleanOptionString($preset, $this->record->fullKod),
+                            $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
                         ])->toArray());
                 })
                 ->options(function () {
@@ -686,7 +686,7 @@ final class Subs extends ManageRelatedRecords
                         ->where('is_hidden', 0)
                         ->get()
                         ->mapWithKeys(fn($preset) => [
-                            $preset->id => static::getCleanOptionString($preset, $this->record->fullKod),
+                            $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
                         ])
                         ->toArray());
                 })
@@ -711,7 +711,7 @@ final class Subs extends ManageRelatedRecords
                 ->getOptionLabelUsing(function ($value): string {
                     $preset = Preset::find($value);
 
-                    return static::getCleanOptionString($preset, $this->record->fullKod);
+                    return self::getCleanOptionString($preset, $this->record->fullKod);
                 }),
             Hidden::make('sub')->dehydrated(false),
             Hidden::make('prefix')->dehydrated(false),

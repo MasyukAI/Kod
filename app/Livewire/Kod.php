@@ -107,7 +107,7 @@ final class Kod extends Component
      */
     public function mount(): void
     {
-        if (! empty($this->inputKod)) {
+        if ($this->inputKod !== '' && $this->inputKod !== '0') {
             $this->inputKod = $this->sanitize($this->inputKod);
             $this->directLink = true;
             $this->handleInputKod();
@@ -131,7 +131,7 @@ final class Kod extends Component
             $this->inputKod = '@'.$this->inputKod;
         }
 
-        if (! empty($this->inputKod)) {
+        if ($this->inputKod !== '' && $this->inputKod !== '0') {
             $this->validate();
             $this->parseInputKod();
             $this->queryKod();
@@ -243,7 +243,7 @@ final class Kod extends Component
      */
     public function render()
     {
-        $shouldUseDeepLayout = ! empty($this->goToUrl)
+        $shouldUseDeepLayout = $this->goToUrl !== '' && $this->goToUrl !== '0'
             && $this->directLink
             && ! Str::startsWith($this->goToUrl, 'http');
 
@@ -327,7 +327,7 @@ final class Kod extends Component
     #[Computed]
     public function invalidKod(): bool
     {
-        return ! $this->kod?->is_active && $this->inputKod !== '' && $this->submit === true;
+        return ! $this->kod?->is_active && $this->inputKod !== '' && $this->submit;
     }
 
     /**

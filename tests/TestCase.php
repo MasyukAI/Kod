@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Session;
 
 abstract class TestCase extends BaseTestCase
 {
+    public $user;
     use DatabaseTransactions;
 
     #[\Override]

@@ -307,7 +307,7 @@ final class KodResource extends Resource
                         ->visible(fn (Get $get) => $get('is_secure') === 'password'),
                 ])
                 ->after(function ($record): void {
-                    static::forgetCache($record);
+                    self::forgetCache($record);
                 })
                 ->icon(fn ($record) => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
             ActionGroup::make([
@@ -497,11 +497,7 @@ final class KodResource extends Resource
                                     ->exists();
                             }
 
-                            if ($exists || $reserved) {
-                                $livewire->kodAvailability = false;
-                            } else {
-                                $livewire->kodAvailability = true;
-                            }
+                            $livewire->kodAvailability = $exists || $reserved ? false : true;
 
                             $livewire->checkAvailability = false;
 

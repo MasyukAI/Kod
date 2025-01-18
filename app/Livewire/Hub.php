@@ -74,7 +74,7 @@ final class Hub extends Component
 
         // 2) Validate the sanitized kod against the Livewire rules
         $this->inputKod = $sanitizedInputKod;
-        if (! empty($this->inputKod)) {
+        if ($this->inputKod !== '' && $this->inputKod !== '0') {
             $this->validate();
         }
 

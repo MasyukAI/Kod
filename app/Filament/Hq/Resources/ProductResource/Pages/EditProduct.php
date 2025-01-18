@@ -22,7 +22,7 @@ final class EditProduct extends EditRecord
     #[\Override]
     protected function mutateFormDataBeforeFill(array $data): array
     {
-        $data['price'] = $data['price'] / 100;
+        $data['price'] /= 100;
 
         return $data;
     }
@@ -30,7 +30,7 @@ final class EditProduct extends EditRecord
     #[\Override]
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $data['price'] = $data['price'] * 100;
+        $data['price'] *= 100;
 
         return $data;
     }

@@ -14,7 +14,7 @@ final class CreateProduct extends CreateRecord
     #[\Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $data['price'] = $data['price'] * 100;
+        $data['price'] *= 100;
 
         return $data;
     }

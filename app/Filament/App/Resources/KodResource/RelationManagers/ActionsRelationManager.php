@@ -144,10 +144,8 @@ final class ActionsRelationManager extends RelationManager
                                     ->alignEnd()
                                     ->label('Active')
                                     ->beforeStateUpdated(function ($record) {
-                                        if (! $record->is_active) {
-                                            if ($this->ownerRecord->action) {
-                                                $this->ownerRecord->action->update(['is_active' => false]);
-                                            }
+                                        if (!$record->is_active && $this->ownerRecord->action) {
+                                            $this->ownerRecord->action->update(['is_active' => false]);
                                         }
                                         $this->forgetCache();
                                     })
@@ -220,12 +218,10 @@ final class ActionsRelationManager extends RelationManager
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
                         ->after(function ($record, Livewire $livewire) {
-                            if (! $record->is_active) {
-                                if (empty($this->ownerRecord->action)) {
-                                    $this->ownerRecord->update(['is_active' => false]);
-                                    if ($this->ownerRecord->sub) {
-                                        $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
-                                    }
+                            if (!$record->is_active && empty($this->ownerRecord->action)) {
+                                $this->ownerRecord->update(['is_active' => false]);
+                                if ($this->ownerRecord->sub) {
+                                    $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
                                 }
                             }
                             $livewire->dispatch('refreshKod');
@@ -356,10 +352,8 @@ final class ActionsRelationManager extends RelationManager
                 ->label('Active')
                 ->default(true)
                 ->before(function ($state) {
-                    if ($state) {
-                        if ($this->ownerRecord->action) {
-                            $this->ownerRecord->action->update(['is_active' => false]);
-                        }
+                    if ($state && $this->ownerRecord->action) {
+                        $this->ownerRecord->action->update(['is_active' => false]);
                     }
                 }),
         ];

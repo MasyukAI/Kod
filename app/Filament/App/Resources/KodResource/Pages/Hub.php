@@ -183,13 +183,13 @@ final class Hub extends ManageRelatedRecords
                             ->getSearchResultsUsing(function (string $search) {
                                 $subs = Kod::where('parent_id', $this->record->id)
                                     ->where('is_active', true)
-                                    ->when(! empty($search), function ($query) use ($search) {
+                                    ->when($search !== '' && $search !== '0', function ($query) use ($search) {
                                         $query->whereAny(['kod', 'name'], 'like', '%'.$search.'%');
                                     })
                                     ->whereNotIn('id', $this->hubIds)
                                     ->get();
 
-                                return $subs->mapWithKeys(fn($sub) => [$sub->getKey() => static::getCleanOptionString($sub)])->toArray();
+                                return $subs->mapWithKeys(fn($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
                             })
                             ->options(fn() => collect(
                                 $this->record->subs()->where('kods.is_active', true)
@@ -197,7 +197,7 @@ final class Hub extends ManageRelatedRecords
                                     ->whereNotIn('id', $this->hubIds)
                                     ->with('action')
                                     ->get()
-                            )->mapWithKeys(fn($sub) => [$sub->getKey() => static::getCleanOptionString($sub)])->toArray());
+                            )->mapWithKeys(fn($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray());
                     }),
             ])
             ->defaultSort('sort', 'asc')
