@@ -338,7 +338,7 @@ table:has(.hub) thead .fi-ta-header-cell {
 }
 
 #detach-action span {
-    @apply hidden sm:block;
+    @apply hidden md:block;
 }
 
 #up-order, #down-order {
