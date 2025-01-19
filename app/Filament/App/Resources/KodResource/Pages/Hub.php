@@ -215,7 +215,7 @@ final class Hub extends ManageRelatedRecords
         }
     }
 
-    public function uploadLogo($mode): array
+    public function uploadLogo(string $mode): array
     {
         return [
             SpatieMediaLibraryFileUpload::make('logo')
@@ -247,7 +247,7 @@ final class Hub extends ManageRelatedRecords
         ];
     }
 
-    public function delete($mode): void
+    public function delete(string $mode): void
     {
         $this->authorize('deleteHubLogo', $this->record);
 

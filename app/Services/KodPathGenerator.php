@@ -10,9 +10,9 @@ use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
 final class KodPathGenerator implements PathGenerator
 {
-    private const SYSTEM_QR_LOGOS = 'system-qr-logos';
-    private const HUB_LOGOS_LIGHT = 'hub-logos-light';
-    private const HUB_LOGOS_DARK = 'hub-logos-dark';
+    private const string SYSTEM_QR_LOGOS = 'system-qr-logos';
+    private const string HUB_LOGOS_LIGHT = 'hub-logos-light';
+    private const string HUB_LOGOS_DARK = 'hub-logos-dark';
 
     /*
      * Get the path for the given media, relative to the root storage path.
@@ -62,9 +62,7 @@ final class KodPathGenerator implements PathGenerator
             $basePath .= "/{$country}";
         }
 
-        $basePath .= $this->getFileNameSubPath($media->file_name);
-
-        return $basePath;
+        return $basePath . $this->getFileNameSubPath($media->file_name);
     }
 
     private function getFileNameSubPath(string $fileName): string

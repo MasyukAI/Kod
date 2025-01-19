@@ -541,11 +541,7 @@ final class Subs extends ManageRelatedRecords
 
                             $preset = Preset::where('sub', $state)->exists();
 
-                            if ($exists || $preset) {
-                                $this->kodAvailability = false;
-                            } else {
-                                $this->kodAvailability = true;
-                            }
+                            $this->kodAvailability = $exists || $preset ? false : true;
 
                             $this->checkAvailability = false;
 

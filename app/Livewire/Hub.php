@@ -326,7 +326,7 @@ final class Hub extends Component
      *
      * @param  string  $kodId  The internal Kod ID.
      */
-    protected function buildImageUrl(string $kodId, $mode): ?string
+    protected function buildImageUrl(string $kodId, string $mode): ?string
     {
         $endpoint = config('filesystems.disks.spaces.url').'/';
         $logoPath = 'hub-logos-'.$mode;
