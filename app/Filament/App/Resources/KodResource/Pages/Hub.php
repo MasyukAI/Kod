@@ -122,12 +122,14 @@ final class Hub extends ManageRelatedRecords
             })
             ->actions([
                 Action::make('Up')
+                    ->extraAttributes(['id' => 'up-order'])
                     ->hidden(fn ($record) => $record->pivot->isFirstInOrder())
                     ->hiddenLabel()
                     ->icon('bxs-up-arrow')
                     ->after(fn () => $this->forgetCache())
                     ->action(fn ($record) => $record->pivot->moveOrderUp()),
                 Action::make('Down')
+                    ->extraAttributes(['id' => 'down-order'])
                     ->hidden(fn ($record) => $record->pivot->isLastInOrder())
                     ->hiddenLabel()
                     ->icon('bxs-down-arrow')

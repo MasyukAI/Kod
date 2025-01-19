@@ -341,4 +341,8 @@ table:has(.hub) thead .fi-ta-header-cell {
     @apply hidden sm:block;
 }
 
+#up-order, #down-order {
+    @apply hidden md:block;
+}
+
 
