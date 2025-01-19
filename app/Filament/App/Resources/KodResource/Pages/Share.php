@@ -41,7 +41,7 @@ final class Share extends ViewRecord
     {
         return $infolist
             ->schema([
-                Livewire::make(ComingSoon::class),
+                Livewire::make(\App\Livewire\Share::class),
             ])->columns(1);
     }
 

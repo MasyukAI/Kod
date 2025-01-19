@@ -37,7 +37,7 @@ final class Overview extends ViewRecord
     {
         return $infolist
             ->schema([
-                Livewire::make(ComingSoon::class),
+                Livewire::make(\App\Livewire\Overview::class),
             ])->columns(1);
     }
 
