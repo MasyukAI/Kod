@@ -545,8 +545,9 @@ final class Subs extends ManageRelatedRecords
                                 $this->kodAvailability = false;
                             } else {
                                 $this->kodAvailability = true;
-                                $this->checkAvailability = false;
                             }
+
+                            $this->checkAvailability = false;
 
                             $livewire->resetErrorBag('data.kod');
 
