@@ -10,6 +10,10 @@ use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
 final class KodPathGenerator implements PathGenerator
 {
+    private const SYSTEM_QR_LOGOS = 'system-qr-logos';
+    private const HUB_LOGOS_LIGHT = 'hub-logos-light';
+    private const HUB_LOGOS_DARK = 'hub-logos-dark';
+
     /*
      * Get the path for the given media, relative to the root storage path.
      */
@@ -42,54 +46,45 @@ final class KodPathGenerator implements PathGenerator
 
     private function getBasePath(Media $media): string
     {
-        if ($media->collection_name === 'system-qr-logos') {
-            return 'images/system-qr-logos';
+        return match ($media->collection_name) {
+            self::SYSTEM_QR_LOGOS => 'images/system-qr-logos',
+            self::HUB_LOGOS_LIGHT, self::HUB_LOGOS_DARK => $this->getHubLogoPath($media),
+            default => $this->getDefaultPath($media),
+        };
+    }
+
+    private function getHubLogoPath(Media $media): string
+    {
+        $basePath = $media->collection_name;
+        $country = $media->custom_properties['country'] ?? null;
+
+        if ($country) {
+            $basePath .= "/{$country}";
         }
 
-        if ($media->collection_name === 'hub-logos-light') {
-            $country = $media->custom_properties['country'] ?? null;
+        $basePath .= $this->getFileNameSubPath($media->file_name);
 
-            $basePath = $media->collection_name;
+        return $basePath;
+    }
 
-            if ($media->custom_properties['country']) {
-                $basePath .= '/'.$country;
-            }
-
-            if (Str::startsWith($media->file_name, 'kod') || Str::endsWith($media->file_name, 'kod')) {
-                $position = Str::startsWith($media->file_name, 'kod') ? 3 : 0;
-                $basePath .= '/kod/'.Str::lower(Str::substr($media->file_name, $position, 1));
-            } else {
-                $basePath .= '/'.Str::lower(Str::substr($media->file_name, 0, 1));
-            }
-
-            return $basePath;
+    private function getFileNameSubPath(string $fileName): string
+    {
+        $isKodFile = Str::startsWith($fileName, 'kod') || Str::endsWith($fileName, 'kod');
+        
+        if ($isKodFile) {
+            $position = Str::startsWith($fileName, 'kod') ? 3 : 0;
+            return '/kod/' . Str::lower(Str::substr($fileName, $position, 1));
         }
 
-        if ($media->collection_name === 'hub-logos-dark') {
-            $country = $media->custom_properties['country'] ?? null;
+        return '/' . Str::lower(Str::substr($fileName, 0, 1));
+    }
 
-            $basePath = $media->collection_name;
-
-            if ($media->custom_properties['country']) {
-                $basePath .= '/'.$country;
-            }
-
-            if (Str::startsWith($media->file_name, 'kod') || Str::endsWith($media->file_name, 'kod')) {
-                $position = Str::startsWith($media->file_name, 'kod') ? 3 : 0;
-                $basePath .= '/kod/'.Str::lower(Str::substr($media->file_name, $position, 1));
-            } else {
-                $basePath .= '/'.Str::lower(Str::substr($media->file_name, 0, 1));
-            }
-
-            return $basePath;
-        }
-
+    private function getDefaultPath(Media $media): string
+    {
         $prefix = config('media-library.prefix', '');
 
-        if ($prefix !== '') {
-            return $prefix.'/'.$media->getKey();
-        }
-
-        return $media->getKey();
+        return $prefix !== '' 
+            ? $prefix . '/' . $media->getKey() 
+            : $media->getKey();
     }
 }
