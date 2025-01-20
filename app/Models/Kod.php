@@ -46,7 +46,6 @@ final class Kod extends Model implements Auditable, HasMedia
 
     protected $casts = [
         'is_active' => 'boolean',
-        //        'is_premium' => 'boolean',
         'is_test' => 'boolean',
     ];
 
@@ -125,8 +124,8 @@ final class Kod extends Model implements Auditable, HasMedia
     public function accessMethodsDistribution()
     {
         return $this->accessLogs()
-            ->select('access_method', DB::raw('COUNT(*) as count'))
-            ->groupBy('access_method')
+            ->select('method', DB::raw('COUNT(*) as count'))
+            ->groupBy('method')
             ->get();
     }
 
@@ -151,7 +150,7 @@ final class Kod extends Model implements Auditable, HasMedia
     public function action(): HasOne
     {
         return $this->hasOne(Action::class)
-            ->where('is_active', true) // Filter by is_active
+            ->where('is_active', true)
             ->with('type');
     }
 
