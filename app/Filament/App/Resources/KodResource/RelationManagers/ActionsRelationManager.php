@@ -167,6 +167,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()
+                    ->extraAttributes(['dusk' => 'create-action'])
                     ->hidden(fn () => $this->ownerRecord->preset_id)
                     ->icon('heroicon-m-plus')
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
@@ -197,7 +198,7 @@ final class ActionsRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\EditAction::make()
-                        ->extraAttributes(['dusk' => 'action-edit'])
+                        ->extraAttributes(['dusk' => 'edit-action'])
                         ->icon('far-edit')
                         ->color('primary')
                         ->mountUsing(function (Form $form, $record): void {

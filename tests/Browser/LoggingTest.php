@@ -9,7 +9,7 @@ use Laravel\Dusk\Browser;
 
 it('log update hub accessed_at/authenticated_at - link', function (): void {
     $kod = KodModel::factory()->create([
-        'user_id' => User::first()->id,
+        'user_id' => $this->user->id,
         'kod' => 'google',
         'is_secure' => 'passcode',
         'passcode' => Hash::make('111222'),
@@ -58,7 +58,7 @@ it('log update hub accessed_at/authenticated_at - link', function (): void {
 
 it('log update kod searched_at/accessed_at/authenticated_at - link', function (): void {
     $kod = KodModel::factory()->create([
-        'user_id' => User::first()->id,
+        'user_id' => $this->user->id,
         'kod' => 'google',
         'is_secure' => 'passcode',
         'passcode' => Hash::make('111222'),
@@ -105,7 +105,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - link', function ()
 
 it('log update hub accessed_at/authenticated_at - search', function (): void {
     $kod = KodModel::factory()->create([
-        'user_id' => User::first()->id,
+        'user_id' => $this->user->id,
         'kod' => 'google',
         'is_secure' => 'passcode',
         'passcode' => Hash::make('111222'),
@@ -163,7 +163,7 @@ it('log update hub accessed_at/authenticated_at - search', function (): void {
 
 it('log update kod searched_at/accessed_at/authenticated_at - search', function (): void {
     $kod = KodModel::factory()->create([
-        'user_id' => User::first()->id,
+        'user_id' => $this->user->id,
         'kod' => 'google',
         'is_secure' => 'passcode',
         'passcode' => Hash::make('111222'),

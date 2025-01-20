@@ -33,7 +33,7 @@ it('truncate preset suffix', function (): void {
             ->visit('https://'.config('filament.app_domain').'/kods/'.$fb->kod->id.'/actions')
             ->waitFor('@actions-action')
             ->click('@actions-action')
-            ->click('@action-edit')
+            ->click('@edit-action')
             ->waitForInput('mountedTableActionsData.0.secure_url')
             ->clear('mountedTableActionsData.0.secure_url')
             ->type('mountedTableActionsData.0.secure_url', 'https://www.facebook.com/GoodNight')
