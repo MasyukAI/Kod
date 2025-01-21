@@ -6,6 +6,11 @@
 @tailwind utilities;
 @tailwind variants;
 
+/* Alpine.js cloak to prevent flicker */
+[x-cloak] {
+    display: none !important;
+}
+
 :root {
     font-family: Inter, sans-serif;
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
@@ -48,7 +53,6 @@
     border-width: 0;
     box-sizing: border-box;
 }
-
 
 .page-item-wrap:hover {
     transform: translate3d(0px, 0px, 0px) scale(1.015);
