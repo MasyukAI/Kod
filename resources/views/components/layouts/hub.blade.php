@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data>
     <head>
         <meta charset="utf-8" />
-        <meta name="application-name" content="<>" />
+        <meta name="application-name" content="< @Hub >" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta
             name="viewport"
@@ -19,5 +19,7 @@
         {{ $slot }}
 
         <x-hub.footer />
+
+        @livewireScriptConfig
     </body>
 </html>
