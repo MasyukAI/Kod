@@ -11,12 +11,6 @@
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 
-@supports (font-variation-settings: normal) {
-    :root {
-        font-family: InterVariable, sans-serif;
-    }
-}
-
 input.not-focus {
     /*@apply dark:bg-[#202124] bg-[#202124];*/
     @apply dark:bg-gray-900 bg-gray-100;

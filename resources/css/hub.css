@@ -11,12 +11,6 @@
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 
-@supports (font-variation-settings: normal) {
-    :root {
-        font-family: InterVariable, sans-serif;
-    }
-}
-
 .no-scroll-chaining {
     -ms-scroll-chaining: none; /* Prevent scroll chaining in IE/Edge */
 }
