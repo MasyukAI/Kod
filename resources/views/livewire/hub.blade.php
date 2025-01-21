@@ -10,6 +10,7 @@
                 @endphp
 
                 <img
+                    x-cloak
                     class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]"
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
                     alt="Kod"
