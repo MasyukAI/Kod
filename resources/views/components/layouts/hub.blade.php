@@ -10,11 +10,6 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ Storage::url('images/ui/favicon.ico') }}" type="image/x-icon" />
-        
-        {{-- Preload fonts and styles --}}
-        <link rel="preload" href="https://rsms.me/inter/inter.css" as="style" crossorigin />
-        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" crossorigin />
-        
         <title>@ Hub</title>
         @livewireStyles
         @vite('resources/js/hub.js')
