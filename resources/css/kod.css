@@ -9,6 +9,11 @@
 :root {
     font-family: Inter, sans-serif;
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+    @apply bg-white dark:bg-black;
+}
+
+[x-cloak] {
+    display: none !important;
 }
 
 @supports (font-variation-settings: normal) {

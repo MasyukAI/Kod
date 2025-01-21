@@ -15,6 +15,7 @@
         @endphp
 
         <img
+            x-cloak
             class="absolute left-[12px] block h-[43px] w-[43px] rounded-[8px] object-cover align-middle"
             src="{{ Storage::url($imagePath) }}"
             alt="{{ strtolower($sub->name) }}"
