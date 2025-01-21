@@ -21,37 +21,37 @@ class Share extends Component
         'facebook' => [
             'name' => 'Facebook',
             'color' => 'primary',
-            'icon' => 'facebook',
+            'icon' => 'share',
         ],
         'twitter' => [
             'name' => 'Twitter (X)',
             'color' => 'success',
-            'icon' => 'twitter',
+            'icon' => 'share',
         ],
         'linkedin' => [
             'name' => 'LinkedIn',
             'color' => 'secondary',
-            'icon' => 'linkedin',
+            'icon' => 'share',
         ],
         'whatsapp' => [
             'name' => 'WhatsApp',
             'color' => 'warning',
-            'icon' => 'whatsapp',
+            'icon' => 'share',
         ],
         'telegram' => [
             'name' => 'Telegram',
             'color' => 'info',
-            'icon' => 'telegram',
+            'icon' => 'share',
         ],
         'reddit' => [
             'name' => 'Reddit',
             'color' => 'danger',
-            'icon' => 'reddit',
+            'icon' => 'share',
         ],
         'email' => [
             'name' => 'Email',
             'color' => 'gray',
-            'icon' => 'mail',
+            'icon' => 'envelope',
         ],
     ];
 

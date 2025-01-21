@@ -1,13 +1,13 @@
 <div x-data="{
-    previewMode: false,
-    previewText: '',
-    copied: false,
-    async copyToClipboard(text) {
-        await navigator.clipboard.writeText(text);
-        this.copied = true;
-        setTimeout(() => this.copied = false, 1500);
-    }
-}">
+        previewMode: false,
+        previewText: '',
+        copied: false,
+        async copyToClipboard(text) {
+            await navigator.clipboard.writeText(text);
+            this.copied = true;
+            setTimeout(() => this.copied = false, 1500);
+        }
+    }">
     {{-- PAGE HEADER --}}
     <x-filament::card>
         <div class="space-y-1">
@@ -188,8 +188,11 @@
                                 class="w-full justify-center"
                             >
                                 <span class="mr-2">
-                                    <x-dynamic-component 
-                                        :component="'heroicon-o-' . $config['icon']"
+                                    @php
+                                        $iconClass = $config['icon'] === 'envelope' ? 'heroicon-o-envelope' : 'heroicon-o-share';
+                                    @endphp
+                                    <x-dynamic-component
+                                        :component="$iconClass"
                                         class="w-4 h-4"
                                     />
                                 </span>
@@ -313,7 +316,8 @@
                     class="w-full text-sm border rounded p-2"
                     rows="6"
                     readonly
-                >{{ $emailSignature }}</textarea>
+                >{{-- $emailSignature --}}
+                </textarea>
 
                 <div class="mt-2">
                     <x-filament::button
@@ -339,129 +343,14 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 @foreach($shareClicks as $platform => $count)
                     <div class="bg-gray-50 rounded-lg p-4">
-                    outlined
-                    class="mt-1"
-                    x-data="{ copiedHtml: false }"
-                    x-on:click.prevent="
-                        navigator.clipboard.writeText($refs.htmlSnippet.value);
-                        copiedHtml = true;
-                        setTimeout(() => copiedHtml = false, 1500);
-                    "
-                >
-                    <span x-show="!copiedHtml">Copy HTML</span>
-                    <span x-show="copiedHtml">Copied!</span>
-                </x-filament::button>
-            </div>
-
-            <!-- Markdown Snippet -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Markdown</label>
-                <textarea
-                    x-ref="mdSnippet"
-                    class="w-full text-sm border rounded p-2"
-                    rows="2"
-                    readonly
-                >{{ $mdSnippet }}</textarea>
-
-                <x-filament::button
-                    color="secondary"
-                    outlined
-                    class="mt-1"
-                    x-data="{ copiedMd: false }"
-                    x-on:click.prevent="
-                        navigator.clipboard.writeText($refs.mdSnippet.value);
-                        copiedMd = true;
-                        setTimeout(() => copiedMd = false, 1500);
-                    "
-                >
-                    <span x-show="!copiedMd">Copy Markdown</span>
-                    <span x-show="copiedMd">Copied!</span>
-                </x-filament::button>
-            </div>
-
-            <!-- BBCode Snippet -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">BBCode</label>
-                <textarea
-                    x-ref="bbSnippet"
-                    class="w-full text-sm border rounded p-2"
-                    rows="2"
-                    readonly
-                >{{ $bbSnippet }}</textarea>
-
-                <x-filament::button
-                    color="secondary"
-                    outlined
-                    class="mt-1"
-                    x-data="{ copiedBb: false }"
-                    x-on:click.prevent="
-                        navigator.clipboard.writeText($refs.bbSnippet.value);
-                        copiedBb = true;
-                        setTimeout(() => copiedBb = false, 1500);
-                    "
-                >
-                    <span x-show="!copiedBb">Copy BBCode</span>
-                    <span x-show="copiedBb">Copied!</span>
-                </x-filament::button>
-            </div>
-        </div>
-    </x-filament::card>
-
-    {{-- 5. EMAIL SIGNATURE --}}
-    <x-filament::card class="mt-4">
-        <h3 class="text-md font-semibold">5) Email Signature</h3>
-        <p class="text-sm text-gray-600 mt-1">Embed your Kod link in your email signature.</p>
-        @php
-            $emailSignature = <<<HTML
-            <div>
-                <p>Best Regards,<br>
-                Your Name<br>
-                <a href="{$recordUrl}" target="_blank">{$record->name}</a>
-                </p>
-            </div>
-            HTML;
-        @endphp
-        <div class="mt-4">
-            <textarea
-                x-ref="signatureSnippet"
-                class="w-full text-sm border rounded p-2"
-                rows="5"
-                readonly
-            >{{ $emailSignature }}</textarea>
-
-            <x-filament::button
-                color="secondary"
-                outlined
-                class="mt-2"
-                x-data="{ copiedSig: false }"
-                x-on:click.prevent="
-                    navigator.clipboard.writeText($refs.signatureSnippet.value);
-                    copiedSig = true;
-                    setTimeout(() => copiedSig = false, 1500);
-                "
-            >
-                <span x-show="!copiedSig">Copy Signature</span>
-                <span x-show="copiedSig">Copied!</span>
-            </x-filament::button>
-        </div>
-    </x-filament::card>
-
-    {{-- 6. ANALYTICS --}}
-    <x-filament::card class="mt-4">
-        <h3 class="text-md font-semibold">6) Share Analytics</h3>
-        <p class="text-sm text-gray-600 mt-1">
-            Track the performance of your shared links.
-        </p>
-
-        <div class="mt-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                @foreach($shareClicks as $platform => $count)
-                    <div class="bg-gray-50 rounded-lg p-4">
                         <p class="font-medium">{{ ucfirst($platform) }}</p>
                         <div class="flex items-center justify-between mt-2">
                             <span class="text-2xl font-bold">{{ $count }}</span>
+                            @php
+                                $analyticsIconClass = $socialPlatforms[$platform]['icon'] === 'envelope' ? 'heroicon-o-envelope' : 'heroicon-o-share';
+                            @endphp
                             <x-dynamic-component
-                                :component="'heroicon-o-' . ($socialPlatforms[$platform]['icon'] ?? 'share')"
+                                :component="$analyticsIconClass"
                                 class="w-6 h-6 text-gray-400"
                             />
                         </div>
@@ -498,23 +387,23 @@
         <h3 class="text-md font-semibold">7) Help & Tips</h3>
         <div class="mt-2 space-y-3">
             <div class="flex items-start space-x-3">
-                <x-heroicon-o-light-bulb class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
+                <x-dynamic-component :component="'heroicon-o-light-bulb'" class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
                 <p class="text-sm text-gray-600">
                     Share your Kod using angle brackets (e.g. <code>< {{ $record->kod }} ></code>) to make it instantly recognizable.
                 </p>
             </div>
             <div class="flex items-start space-x-3">
-                <x-heroicon-o-globe-alt class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
+                <x-dynamic-component :component="'heroicon-o-globe-alt'" class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
                 <p class="text-sm text-gray-600">
                     Your Hub (<code>< @{{ $record->kod }} ></code>) showcases all your Sub Kods in one place.
                 </p>
             </div>
             <div class="flex items-start space-x-3">
-                <x-heroicon-o-qr-code class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
+                <x-dynamic-component :component="'heroicon-o-qr-code'" class="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
                 <p class="text-sm text-gray-600">
                     Use QR codes for easy offline-to-online sharing at events or in print materials.
                 </p>
             </div>
         </div>
     </x-filament::card>
-</div>
+</div>{{-- Close x-data wrapper (root element) --}}

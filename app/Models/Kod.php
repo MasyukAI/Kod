@@ -156,7 +156,7 @@ final class Kod extends Model implements Auditable, HasMedia
 
     public function actions(): HasMany
     {
-        return $this->hasMany(Action::class);
+        return $this->hasMany(Action::class)->with('type');
     }
 
     public function owned(): bool

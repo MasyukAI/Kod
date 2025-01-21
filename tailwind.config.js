@@ -19,18 +19,7 @@ export default {
             fontFamily: {
                 inter: ['Inter', 'sans-serif'],
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-            },
-
-            animation: {
-                'glow-border': 'glow-border 2s linear infinite',
-            },
-            keyframes: {
-                'glow-border': {
-                '0%': { borderColor: '#10b981' }, // Vibrant Green (Green 500)
-                '50%': { borderColor: '#FFFFFF' }, // White
-                '100%': { borderColor: '#10b981' }, // Vibrant Green (Green 500)
-                },
-            },
+            }
         },
     },
     plugins: [
