@@ -41,7 +41,8 @@ final class TeamPolicy
      */
     public function update(User $user, Team $team): bool
     {
-        return $user->can('update_team');
+        return true;
+//        return $user->can('update_team');
     }
 
     /**

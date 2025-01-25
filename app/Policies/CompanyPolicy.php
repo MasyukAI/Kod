@@ -12,6 +12,11 @@ final class CompanyPolicy
 {
     use HandlesAuthorization;
 
+    public function addCompanyEmployee(User $user): bool
+    {
+        return true;
+    }
+
     /**
      * Determine whether the user can view any models.
      */
@@ -43,7 +48,8 @@ final class CompanyPolicy
      */
     public function update(User $user, Company $company): bool
     {
-        return $user->can('update_team');
+        return true;
+//        return $user->can('update_team');
     }
 
     /**
