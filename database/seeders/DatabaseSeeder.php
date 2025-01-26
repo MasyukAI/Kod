@@ -19,16 +19,16 @@ final class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            ShieldSeeder::class,
+//            ShieldSeeder::class,
             UserSeeder::class,
-            CompanySeeder::class,
-            EmployeeshipSeeder::class,
+//            CompanySeeder::class,
+//            EmployeeshipSeeder::class,
             ActionTypeSeeder::class,
             PresetSeeder::class,
-            KodSeeder::class,
-            QrSeeder::class,
-            MediaSeeder::class,
-            WorldSeeder::class,
+//            KodSeeder::class,
+//            QrSeeder::class,
+//            MediaSeeder::class,
+//            WorldSeeder::class,
         ]);
     }
 }

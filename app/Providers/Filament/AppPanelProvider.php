@@ -147,7 +147,7 @@ final class AppPanelProvider extends PanelProvider
                     ->switchable(false)
                     ->enabled(app()->environment('local'))
                     ->users([
-                        'Admin' => 'saiffil@maxx.my',
+                        'Admin' => 'saiffil@masyuk.com',
                         'User' => 'fariz@maxx.my',
                     ]),
             ])
