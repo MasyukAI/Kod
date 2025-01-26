@@ -11,7 +11,7 @@
     "require": {
         "php": "~8.3.0",
         "andreiio/blade-iconoir": "^4.6",
-        "andrewdwallo/filament-companies": "^4.0",
+        "andrewdwallo/filament-companies": "dev-patch-1",
         "bezhansalleh/filament-panel-switch": "1.0.5",
         "bezhansalleh/filament-shield": "^3.2",
         "calebporzio/sushi": "^2.5",
@@ -108,6 +108,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/filament-companies"
         }
     ],
     "autoload": {

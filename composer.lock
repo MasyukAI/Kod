@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "54440017cdf9e4dd4344bb2260ce5be4",
+    "content-hash": "0ed84e1fd0d97a1b24a45d4a165b5c38",
     "packages": [
         {
             "name": "andreiio/blade-iconoir",
@@ -66,16 +66,16 @@
         },
         {
             "name": "andrewdwallo/filament-companies",
-            "version": "v4.0.6",
+            "version": "dev-patch-1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/andrewdwallo/filament-companies.git",
-                "reference": "d45c96f2a1baff0b1579513e4ef176b59322b8bb"
+                "url": "https://github.com/sairiz/filament-companies.git",
+                "reference": "6bff7044315101b5ce636f8fdca41de03c1c7d11"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/andrewdwallo/filament-companies/zipball/d45c96f2a1baff0b1579513e4ef176b59322b8bb",
-                "reference": "d45c96f2a1baff0b1579513e4ef176b59322b8bb",
+                "url": "https://api.github.com/repos/sairiz/filament-companies/zipball/6bff7044315101b5ce636f8fdca41de03c1c7d11",
+                "reference": "6bff7044315101b5ce636f8fdca41de03c1c7d11",
                 "shasum": ""
             },
             "require": {
@@ -109,7 +109,12 @@
                     "Wallo\\FilamentCompanies\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "App\\": "stubs/app/",
+                    "Database\\Factories\\": "database/factories/"
+                }
+            },
             "license": [
                 "MIT"
             ],
@@ -123,12 +128,12 @@
             "description": "A comprehensive Laravel authentication and authorization system designed for Filament, focusing on multi-tenant company management.",
             "homepage": "https://github.com/andrewdwallo/filament-companies",
             "keywords": [
-                "Authentication",
-                "ERP",
                 "andrewdwallo",
+                "authentication",
                 "business management",
                 "company management",
                 "crm",
+                "erp",
                 "filament",
                 "filament companies",
                 "filament-companies",
@@ -138,10 +143,9 @@
                 "socialite"
             ],
             "support": {
-                "issues": "https://github.com/andrewdwallo/filament-companies/issues",
-                "source": "https://github.com/andrewdwallo/filament-companies/tree/v4.0.6"
+                "source": "https://github.com/sairiz/filament-companies/tree/patch-1"
             },
-            "time": "2024-11-13T23:20:24+00:00"
+            "time": "2025-01-26T21:06:23+00:00"
         },
         {
             "name": "anourvalar/eloquent-serialize",
@@ -9829,16 +9833,16 @@
         },
         {
             "name": "secondnetwork/blade-tabler-icons",
-            "version": "v3.29.0",
+            "version": "v3.29.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/secondnetwork/blade-tabler-icons.git",
-                "reference": "b16366884241871d9e61edd1a08c2007526745a6"
+                "reference": "f64dd956fa39e82b7a7f6f86dd2c1c396be1d684"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/secondnetwork/blade-tabler-icons/zipball/b16366884241871d9e61edd1a08c2007526745a6",
-                "reference": "b16366884241871d9e61edd1a08c2007526745a6",
+                "url": "https://api.github.com/repos/secondnetwork/blade-tabler-icons/zipball/f64dd956fa39e82b7a7f6f86dd2c1c396be1d684",
+                "reference": "f64dd956fa39e82b7a7f6f86dd2c1c396be1d684",
                 "shasum": ""
             },
             "require": {
@@ -9881,9 +9885,9 @@
             ],
             "support": {
                 "issues": "https://github.com/secondnetwork/blade-tabler-icons/issues",
-                "source": "https://github.com/secondnetwork/blade-tabler-icons/tree/v3.29.0"
+                "source": "https://github.com/secondnetwork/blade-tabler-icons/tree/v3.29.1"
             },
-            "time": "2025-01-25T16:36:13+00:00"
+            "time": "2025-01-26T16:00:46+00:00"
         },
         {
             "name": "simplesoftwareio/simple-qrcode",
@@ -18681,6 +18685,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "andrewdwallo/filament-companies": 20,
         "simplesoftwareio/simple-qrcode": 20
     },
     "prefer-stable": true,

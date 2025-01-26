@@ -11,6 +11,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Wallo\FilamentCompanies\Contracts\AddsCompanyEmployees;
 use Wallo\FilamentCompanies\Events\AddingCompanyEmployee;
 use Wallo\FilamentCompanies\Events\CompanyEmployeeAdded;
@@ -36,7 +37,7 @@ final class AddCompanyEmployee implements AddsCompanyEmployees
 
         $company->users()->attach(
             $newCompanyEmployee,
-            ['role' => $role]
+            ['id' => Str::ulid(), 'role' => $role]
         );
 
         CompanyEmployeeAdded::dispatch($company, $newCompanyEmployee);

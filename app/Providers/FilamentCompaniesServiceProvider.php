@@ -69,7 +69,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                 'primary' => '#33cc33',
             ])
             ->passwordReset()
-            ->homeUrl(static fn (): string => url(KodResource::getUrl()))
+            ->homeUrl('https://'.config('filament.team_domain'))
             ->plugins([
                 FilamentApexChartsPlugin::make(),
                 FilamentCompanies::make()
@@ -84,7 +84,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->profilePhotos()
                     ->api()
                     ->companies(invitations: true)
-                    ->termsAndPrivacyPolicy()
+//                    ->termsAndPrivacyPolicy()
                     ->notifications()
                     ->modals(),
                 //                    ->socialite(
@@ -175,6 +175,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
         FilamentCompanies::setUserPasswordsUsing(SetUserPassword::class);
         FilamentCompanies::handlesInvalidStateUsing(HandleInvalidState::class);
         FilamentCompanies::generatesProvidersRedirectsUsing(GenerateRedirectForProvider::class);
+//        FilamentCompanies::comp
     }
 
     /**

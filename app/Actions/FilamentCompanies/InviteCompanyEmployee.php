@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Wallo\FilamentCompanies\Contracts\InvitesCompanyEmployees;
+use function Illuminate\Support\defer;
 use Wallo\FilamentCompanies\Events\InvitingCompanyEmployee;
 use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\Mail\CompanyInvitation;
@@ -39,7 +40,7 @@ final class InviteCompanyEmployee implements InvitesCompanyEmployees
             'role' => $role,
         ]);
 
-        Mail::to($email)->send(new CompanyInvitation($invitation));
+        defer(fn () => Mail::to($email)->send(new CompanyInvitation($invitation)));
     }
 
     /**

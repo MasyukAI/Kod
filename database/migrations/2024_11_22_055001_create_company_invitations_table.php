@@ -14,7 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('company_invitations', function (Blueprint $table): void {
-            $table->id();
+            $table->ulid('id')->primary();
             $table->foreignUlid('company_id')->constrained()->cascadeOnDelete();
             $table->string('email');
             $table->string('role')->nullable();
