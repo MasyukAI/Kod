@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Http\Responses\LogoutResponse;
+use App\Models\Company;
 use App\Models\Permission;
 use App\Models\Role;
 use BezhanSalleh\FilamentShield\FilamentShield;
@@ -41,6 +42,8 @@ final class AppServiceProvider extends ServiceProvider
         app(PermissionRegistrar::class)
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
+
+        setPermissionsTeamId(Company::first()->id);
 
         FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
 

@@ -76,14 +76,10 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
     public function canAccessPanel(Panel $panel): bool
     {
         if ($panel->getId() === 'app') {
-            setPermissionsTeamId(1);
-
             return true;
         }
 
         if ($panel->getId() === 'hq') {
-            setPermissionsTeamId(1);
-
             return $this->hasAnyRole([
                 'super',
                 'hq',
@@ -99,7 +95,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
     public function companies(): BelongsToMany
     {
         return $this->belongsToMany(FilamentCompanies::companyModel(), FilamentCompanies::employeeshipModel())
-            ->wherePivot('company_id', '!=', 1)
             ->withPivot('role')
             ->withTimestamps()
             ->as('employeeship');

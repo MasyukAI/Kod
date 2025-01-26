@@ -22,7 +22,7 @@ final class UserSeeder extends Seeder
         $company = Company::factory()
             ->create([
                 'user_id' => $user->id,
-                'name' => 'app',
+                'name' => 'Kod',
                 'personal_company' => true,
             ]);
 

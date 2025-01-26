@@ -28,7 +28,6 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
@@ -71,16 +70,6 @@ final class AppPanelProvider extends PanelProvider
                     ->label('Profile')
                     ->icon('heroicon-o-user-circle')
                     ->url(static fn () => url(Profile::getUrl())),
-                MenuItem::make()
-                    ->visible(fn () => Auth::user()->personalCompany())
-                    ->label('Company P')
-                    ->icon('heroicon-o-building-office'),
-                //                    ->url(static fn () => url(Dashboard::getUrl(panel: 'company', tenant: Auth::user()->personalCompany()))),
-                MenuItem::make()
-                    ->visible(fn (): bool => ! Auth::user()->personalCompany())
-                    ->label('Company No')
-                    ->icon('heroicon-o-building-office')
-                    ->url(static fn (): string => 'https://teams.kod.test'),
             ])
 //            ->navigationItems([
 //                NavigationItem::make('Personal Access Tokens')
@@ -148,7 +137,7 @@ final class AppPanelProvider extends PanelProvider
                     ->enabled(app()->environment('local'))
                     ->users([
                         'Admin' => 'saiffil@masyuk.com',
-                        'User' => 'fariz@maxx.my',
+                        'User' => 'fariz@email.com',
                     ]),
             ])
             ->authMiddleware([

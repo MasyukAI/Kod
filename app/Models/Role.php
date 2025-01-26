@@ -16,4 +16,9 @@ final class Role extends SpatieRole
     {
         return $this->belongsTo(Company::class);
     }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'team_id');
+    }
 }
