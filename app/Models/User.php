@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Observers\UserObserver;
 use App\Services\TestKodGenerator;
+use App\Traits\CachedHasRoles;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
 use Filament\Facades\Filament;
 use Filament\Models\Contracts\FilamentUser;
@@ -14,6 +16,7 @@ use Filament\Models\Contracts\HasDefaultTenant;
 use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentColor;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,7 +30,6 @@ use Override;
 use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\Permission\Traits\HasRoles;
 use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\HasCompanies;
 use Wallo\FilamentCompanies\HasConnectedAccounts;
@@ -37,6 +39,7 @@ use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 /**
  * @property SocialiteUser|User $socialiteUsers
  */
+#[ObservedBy(UserObserver::class)]
 class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
 {
     use HasApiTokens;
@@ -47,7 +50,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
     use HasFactory;
     use HasPanelShield;
     use HasProfilePhoto;
-    use HasRoles;
+    use CachedHasRoles;
     use HasUlids;
     use InteractsWithMedia;
     use Notifiable;
