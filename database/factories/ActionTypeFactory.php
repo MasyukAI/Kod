@@ -19,7 +19,10 @@ final class ActionTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'key' => fake()->unique()->word(),
+            'protocol' => fake()->randomElement(['http', 'https', null]),
+            'action' => fake()->word(),
+            'sort' => fake()->numberBetween(1, 100),
         ];
     }
 }

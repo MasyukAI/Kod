@@ -34,17 +34,21 @@ final class UserSeeder extends Seeder
 
         Role::create(['name' => 'admin', 'team_id' => $company->id]);
 
-        Role::create(['name' => 'koder', 'team_id' => $company->id]);
-
         setPermissionsTeamId($company->id);
 
         $user->assignRole('system');
 
-        $user = User::factory()->create([
-            'name' => 'Saiffil',
-            'email' => 'saiffil@masyuk.com',
+        User::factory()->create([
+            'name' => 'Super',
+            'email' => 'super@kod.to',
             'password' => bcrypt('123'),
         ])->assignRole('super');
+
+        User::factory()->create([
+            'name' => 'User',
+            'email' => 'user@kod.to',
+            'password' => bcrypt('123'),
+        ]);
 
 //        CompanyUser::factory()
 //            ->create([

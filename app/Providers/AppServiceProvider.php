@@ -54,7 +54,7 @@ final class AppServiceProvider extends ServiceProvider
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
-        setPermissionsTeamId(Company::first()->id);
+        setPermissionsTeamId(Company::first()?->id);
 
         FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
 

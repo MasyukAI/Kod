@@ -1,0 +1,100 @@
+# Kod Model Rules
+
+## Path Structure
+- When constructing full paths:
+  - kod: Contains the base section (e.g., 'subsection')
+  - sub: Contains the full sub path (e.g., 'testkod/subsection')
+
+## Examples
+1. Basic path:
+   - kod: 'example'
+   - sub: null
+   - Result: 'example'
+
+2. Path with sub:
+   - kod: 'subsection'
+   - sub: 'testkod/subsection'
+   - Result: 'testkod/subsection'
+
+## Testing Guidelines
+Reference file: tests/Unit/Models/KodTest.php
+
+### Parallel Testing Rules
+1. Create seeded data in beforeEach block to ensure consistent state across parallel tests
+2. Match seeder IDs exactly when creating test data
+   Example:
+   ```php
+   ActionType::factory()->create([
+       'id' => 1,
+       'key' => 'url',
+       'protocol' => 'http://',
+       'action' => 'Open URL',
+   ]);
+   ```
+
+### Relationship Testing
+1. Check model properties for correct relationship names
+   Example: Action model uses 'type' not 'actionType' for the relationship
+
+2. Properly load nested relationships using dot notation
+   ```php
+   $kod->load('action.type');
+   $kod->load('actions.type');
+   ```
+
+3. Refresh models after relationship changes
+   ```php
+   $kod->refresh();
+   ```
+
+4. Test relationship existance and type
+   ```php
+   expect($kod->action)->not->toBeNull();
+   expect($kod->action)->toBeInstanceOf(Action::class);
+   ```
+
+### Testing with Seeder Data
+1. Use hardcoded values from seeders for consistency:
+   - ActionTypes:
+     - ID 1: Open URL (http://)
+     - ID 2: Open Secure URL (https://)
+   - Presets:
+     - Facebook with specific properties
+     - Must link to correct ActionType ID
+
+2. Always create dependencies in the correct order
+   Example: Create ActionType before creating Actions that reference it
+
+### Test Organization
+1. Group related tests using describe blocks:
+   ```php
+   describe('Relationship Tests', function () {
+       it('belongs to a user', function () {
+           // test code
+       });
+   });
+   ```
+
+2. Use beforeEach for common setup code
+
+3. Test structure pattern:
+   - Setup: Create necessary models and relationships
+   - Action: Perform the operation being tested
+   - Refresh: Reload models if relationships changed
+   - Assert: Verify expected outcomes
+
+### Best Practices
+1. Test both success and failure cases
+2. Verify relationship types and attributes
+3. Use realistic test data that matches production patterns
+4. Include tests for all model features:
+   - Relationships (hasOne, belongsTo, etc.)
+   - Scopes
+   - Attribute accessors/mutators
+   - Model methods
+
+### Common Gotchas
+1. Missing relationship definitions in models
+2. Incorrect relationship names
+3. Foreign key constraints in parallel tests
+4. Not refreshing models after relationship changes

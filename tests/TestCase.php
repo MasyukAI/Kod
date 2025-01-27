@@ -18,17 +18,18 @@ abstract class TestCase extends BaseTestCase
 {
     use DatabaseTransactions;
 
-    public $user;
+    // public $user;
 
     #[Override]
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->user = User::first();
-        Cache::flush();
-        Session::flush();
-        Auth::logout();
+        // $this->user = User::first();
+
+        // Cache::flush();
+        // Session::flush();
+        // Auth::logout();
 
         // Ensure the database is migrated and seeded
         if (! Schema::hasTable('users')) {

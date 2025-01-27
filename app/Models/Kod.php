@@ -253,9 +253,8 @@ final class Kod extends Model implements Auditable, HasMedia
         return Attribute::make(
             get: function (mixed $value, array $attributes): string {
                 $country = $attributes['country'] ? $attributes['country'].' / ' : '';
-                $kod = $attributes['sub'] ?: $attributes['kod'];
 
-                return $country.$kod;
+                return $country.$attributes['kod'];
             }
         );
     }
