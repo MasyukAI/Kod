@@ -9,13 +9,13 @@ use Laravel\Dusk\Browser;
 
 it('truncate preset suffix', function (): void {
     $kod = KodModel::factory()->create([
-        'user_id' => User::first()->id,
+        'user_id' => $this->user->id,
         'kod' => 'testkod',
         'is_active' => true,
     ]);
 
     $fb = KodModel::factory()->create([
-        'user_id' => User::first()->id,
+        'user_id' => $this->user->id,
         'parent_id' => $kod->id,
         'kod' => 'facebook',
         'sub' => 'testkod/facebook',
@@ -29,7 +29,7 @@ it('truncate preset suffix', function (): void {
     ]);
 
     $this->browse(function (Browser $browser) use ($fb): void {
-        $browser->loginAs(User::first())
+        $browser->loginAs($this->user->id)
             ->visit('https://'.config('filament.app_domain').'/kods/'.$fb->kod->id.'/actions')
             ->waitFor('@actions-action')
             ->click('@actions-action')

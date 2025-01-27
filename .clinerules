@@ -19,18 +19,26 @@
 ## Testing Guidelines
 Reference file: tests/Unit/Models/KodTest.php
 
-### Parallel Testing Rules
-1. Create seeded data in beforeEach block to ensure consistent state across parallel tests
-2. Match seeder IDs exactly when creating test data
-   Example:
-   ```php
-   ActionType::factory()->create([
-       'id' => 1,
-       'key' => 'url',
-       'protocol' => 'http://',
-       'action' => 'Open URL',
-   ]);
+### Pre-Change Testing
+1. Before making any code changes, always run the relevant tests first:
+   ```bash
+   # For specific test file
+   php artisan test tests/path/to/TestFile.php
+   
+   # For specific test method
+   php artisan test --filter=testMethodName
    ```
+
+2. Analyze test failures before making changes to understand if:
+   - Tests are failing due to setup issues (missing data, incorrect state)
+   - Tests are failing due to actual code issues
+   - Tests themselves need to be updated
+
+3. Only after confirming test status, proceed with code changes
+
+### Parallel Testing Rules
+1. Create test data in beforeEach block to ensure consistent state across parallel tests
+2. Use existing seeded data when available, do not recreate seeded data like ActionTypes or Presets
 
 ### Relationship Testing
 1. Check model properties for correct relationship names
@@ -54,16 +62,54 @@ Reference file: tests/Unit/Models/KodTest.php
    ```
 
 ### Testing with Seeder Data
-1. Use hardcoded values from seeders for consistency:
-   - ActionTypes:
-     - ID 1: Open URL (http://)
-     - ID 2: Open Secure URL (https://)
-   - Presets:
-     - Facebook with specific properties
-     - Must link to correct ActionType ID
+1. Use predefined seeded data - DO NOT CREATE NEW ONES:
+   - ActionTypes are already seeded with exact values:
+     ```php
+     [
+         'id' => 1,
+         'key' => 'url',
+         'protocol' => 'http://',
+         'action' => 'Open URL',
+         'sort' => 2
+     ]
 
-2. Always create dependencies in the correct order
-   Example: Create ActionType before creating Actions that reference it
+     [
+         'id' => 2,
+         'key' => 'url',
+         'protocol' => 'https://',
+         'action' => 'Open Secure URL',
+         'sort' => 1
+     ]
+     ```
+   - Presets are already seeded with exact values:
+     ```php
+     [
+         'id' => 1,
+         'name' => 'Email',
+         'action_type_id' => 7,
+         'sub' => 'email'
+     ]
+
+     [
+         'id' => 2,
+         'name' => 'Call',
+         'action_type_id' => 6,
+         'sub' => 'call'
+     ]
+
+     [
+         'id' => 13,
+         'name' => 'Facebook',
+         'sub' => 'facebook',
+         'prefix' => 'www.facebook.com/',
+         'action_type_id' => 2  // Links to HTTPS action type
+     ]
+     ```
+
+2. Always reference existing seeded data in tests:
+   - Use the seeded ActionType IDs (1 or 2)
+   - Use the seeded Preset IDs (1 for Email, 2 for Call, 13 for Facebook)
+   - Do not create new ActionTypes or Presets in tests
 
 ### Test Organization
 1. Group related tests using describe blocks:

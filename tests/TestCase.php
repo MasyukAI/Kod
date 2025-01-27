@@ -16,23 +16,17 @@ use Override;
 
 abstract class TestCase extends BaseTestCase
 {
-    use DatabaseTransactions;
-
-    // public $user;
-
     #[Override]
     protected function setUp(): void
     {
         parent::setUp();
 
-        // $this->user = User::first();
-
-        // Cache::flush();
-        // Session::flush();
-        // Auth::logout();
+        Cache::flush();
+        Session::flush();
+        Auth::logout();
 
         // Ensure the database is migrated and seeded
-        if (! Schema::hasTable('users')) {
+        if (! Schema::hasTable('presets')) {
             Artisan::call('migrate:fresh');
             Artisan::call('db:seed');
         }

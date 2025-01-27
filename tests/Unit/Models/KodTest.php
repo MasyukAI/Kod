@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Models\Action;
 use App\Models\ActionType;
 use App\Models\Company;
@@ -10,32 +10,14 @@ use App\Models\Preset;
 use App\Models\Qr;
 use App\Models\User;
 
-beforeEach(function () {
-    // Create the user
-    $this->user = User::factory()->create();
-
-    // Create ActionTypes in the correct order to match seeder IDs
-    ActionType::factory()->create([
-        'id' => 1,
-        'key' => 'url',
-        'protocol' => 'http://',
-        'action' => 'Open URL',
-        'sort' => 2,
-    ]);
-
-    ActionType::factory()->create([
-        'id' => 2,
-        'key' => 'url',
-        'protocol' => 'https://',
-        'action' => 'Open Secure URL',
-        'sort' => 1,
-    ]);
-});
+uses(DatabaseTransactions::class);
 
 describe('Relationship Tests', function () {
     it('belongs to a user', function () {
+        $user = User::factory()->create();
+        
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         expect($kod->user)->toBeInstanceOf(User::class);
@@ -52,8 +34,9 @@ describe('Relationship Tests', function () {
     });
 
     it('has one regular qr', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         Qr::factory()->create([
@@ -68,8 +51,9 @@ describe('Relationship Tests', function () {
     });
 
     it('has one hub qr', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         Qr::factory()->create([
@@ -86,12 +70,13 @@ describe('Relationship Tests', function () {
 
 describe('Sub Kod Tests', function () {
     it('has many subs', function () {
+        $user = User::factory()->create();
         $parentKod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         $subKod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'parent_id' => $parentKod->id,
         ]);
 
@@ -101,18 +86,19 @@ describe('Sub Kod Tests', function () {
     });
 
     it('only returns active subs', function () {
+        $user = User::factory()->create();
         $parentKod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         $activeSubKod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'parent_id' => $parentKod->id,
             'is_active' => true,
         ]);
 
         $inactiveSubKod = Kod::factory()->inactive()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'parent_id' => $parentKod->id,
         ]);
 
@@ -124,8 +110,9 @@ describe('Sub Kod Tests', function () {
     });
 
     it('covers full kod with country and sub', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->sub('testkod/subsection')->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'country' => 'us',
             'kod' => 'mainkod',
         ]);
@@ -136,8 +123,9 @@ describe('Sub Kod Tests', function () {
 
 describe('Action Tests', function () {
     it('has one active action', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         $activeAction = Action::factory()->create([
@@ -165,8 +153,9 @@ describe('Action Tests', function () {
 
 describe('Attribute Tests', function () {
     it('generates full kod with country', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'country' => 'us',
             'kod' => 'testkod',
             'sub' => null,
@@ -176,8 +165,9 @@ describe('Attribute Tests', function () {
     });
 
     it('generates full kod with country and sub', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->sub('testkod/subsection')->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'country' => 'us',
             'kod' => 'subsection',
         ]);
@@ -186,8 +176,9 @@ describe('Attribute Tests', function () {
     });
 
     it('generates url with country', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'country' => 'us',
             'kod' => 'testkod',
             'sub' => null,
@@ -197,8 +188,9 @@ describe('Attribute Tests', function () {
     });
 
     it('generates hub url with @ symbol', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'country' => 'us',
             'kod' => 'testkod',
             'sub' => null,
@@ -208,8 +200,9 @@ describe('Attribute Tests', function () {
     });
 
     it('generates full kod with country and sub variation', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->sub('demo/examplekod')->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'country' => 'ca',
             'kod' => 'examplekod',
         ]);
@@ -220,8 +213,9 @@ describe('Attribute Tests', function () {
 
 describe('Owner Tests', function () {
     it('detects correct owner type', function () {
+        $user = User::factory()->create();
         $userKod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
             'company_id' => null,
         ]);
 
@@ -247,8 +241,9 @@ describe('Validation Tests', function () {
 
 describe('Statistics Tests', function () {
     it('counts total accesses correctly', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         KodLog::factory()->count(3)->create(['kod_id' => $kod->id]);
@@ -257,8 +252,9 @@ describe('Statistics Tests', function () {
     });
 
     it('tracks accesses over time', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         $today = now();
@@ -283,8 +279,9 @@ describe('Statistics Tests', function () {
     });
 
     it('calculates access methods distribution', function () {
+        $user = User::factory()->create();
         $kod = Kod::factory()->create([
-            'user_id' => $this->user->id,
+            'user_id' => $user->id,
         ]);
 
         KodLog::factory()->count(2)->create([
@@ -360,32 +357,26 @@ describe('Statistics Tests', function () {
         });
         
         it('belongs to a preset', function () {
-            $preset = Preset::factory()->create([
-                'action_type_id' => 2,
-                'name' => 'Facebook',
-                'sub' => 'facebook',
-                'prefix' => 'www.facebook.com/',
-            ]);
-            
             $kod = Kod::factory()->preset()->create([
-                'preset_id' => $preset->id,
+                'preset_id' => 13,
             ]);
 
             $kod->load('preset');
             
             expect($kod->preset)->toBeInstanceOf(Preset::class);
-            expect($kod->preset->id)->toBe($preset->id);
+            expect($kod->preset->id)->toBe(13);
             expect($kod->preset->name)->toBe('Facebook');
             expect($kod->preset->sub)->toBe('facebook');
             expect($kod->preset->prefix)->toBe('www.facebook.com/');
         });
         
         it('checks if kod is owned', function () {
+            $user = User::factory()->create();
             $kod = Kod::factory()->create([
-                'user_id' => $this->user->id,
+                'user_id' => $user->id,
             ]);
 
-            auth()->login($this->user);
+            auth()->login($user);
             expect($kod->owned())->toBeTrue();
 
             $otherKod = Kod::factory()->create([

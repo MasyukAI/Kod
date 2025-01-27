@@ -22,7 +22,6 @@ final class ActionFactory extends Factory
             'name' => fake()->name,
             'action_type_id' => 2, // Assuming ActionType has a factory
             'value' => $this->faker->url(),            // Generate a random URL
-            'is_active' => $this->faker->boolean(),    // Random true/false for is_active
         ];
     }
 }

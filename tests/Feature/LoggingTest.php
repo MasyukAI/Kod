@@ -2,11 +2,19 @@
 
 declare(strict_types=1);
 
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
+use App\Models\User;
 use App\Models\KodLog;
 use Symfony\Component\Uid\Ulid;
+
+uses(DatabaseTransactions::class);
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+});
 
 it('record invalid kod/hub - link', function (): void {
     Livewire::test(Kod::class, ['inputKod' => 'invalidKod']);

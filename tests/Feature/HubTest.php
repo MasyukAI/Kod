@@ -2,10 +2,18 @@
 
 declare(strict_types=1);
 
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
+use App\Models\User;
 use App\Models\Hub as HubPivot;
 use App\Models\Kod as KodModel;
+
+uses(DatabaseTransactions::class);
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+});
 
 it('redirect to home with invalid kod - link', function (): void {
     Livewire::test(Hub::class, ['inputKod' => 'invalidKod'])

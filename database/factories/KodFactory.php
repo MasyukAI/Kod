@@ -26,15 +26,13 @@ final class KodFactory extends Factory
             'sub' => null,
             'name' => fake()->name(),
             'desc' => fake()->sentence(),
-            'is_active' => true,
+            'is_active' => false,
             'is_secure' => '0',
             'is_premium' => false,
             'is_test' => false,
             'is_private' => false,
             'passcode' => null,
             'password' => null,
-            'country' => fake()->randomElement(['us', 'ca', 'gb']),
-            'status' => 'active',
         ];
     }
 

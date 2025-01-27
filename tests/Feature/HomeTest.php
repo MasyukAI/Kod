@@ -2,9 +2,17 @@
 
 declare(strict_types=1);
 
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
+use App\Models\User;
 use Livewire\Livewire;
+
+uses(DatabaseTransactions::class);
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+});
 
 it('renders the homepage successfully', function (): void {
     Livewire::test(Kod::class)
