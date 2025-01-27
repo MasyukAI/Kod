@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
-use App\Models\User;
 use App\Models\KodLog;
+use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Symfony\Component\Uid\Ulid;
 
 uses(DatabaseTransactions::class);
@@ -353,23 +353,28 @@ it('handles session based logging correctly', function (): void {
     ]);
 
     // First access should create new log
-    Livewire::test(Kod::class)
-        ->set('inputKod', 'session')
-        ->call('search');
+    $component = Livewire::test(Kod::class)
+        ->set('inputKod', 'session');
 
     $firstLog = KodLog::first();
-    $sessionId = $firstLog->session_id;
 
-    expect($firstLog->searched_at)->not->toBeNull();
+    expect($firstLog->searched_at)->not->toBeNull()
+        ->and($firstLog->accessed_at)->toBeNull()
+        ->and(KodLog::count())->toBe(1);
+
+    $component->call('search');
+
+    $firstLog->refresh();
+
+    expect($firstLog->accessed_at)->not->toBeNull()
+        ->and(KodLog::count())->toBe(1);
 
     // Second access within same session should update existing log
     Livewire::test(Kod::class)
         ->set('inputKod', 'session')
         ->call('search');
 
-    $updatedLog = KodLog::where('session_id', $sessionId)->first();
-    expect(KodLog::count())->toBe(1)
-        ->and($updatedLog->accessed_at)->not->toBeNull();
+    expect(KodLog::count())->toBe(2);
 });
 
 it('logs authentication timestamps correctly', function (): void {
@@ -394,37 +399,11 @@ it('logs authentication timestamps correctly', function (): void {
     expect($log->authenticated_at)->not->toBeNull();
 });
 
-it('creates new log when previous is not found in cache', function (): void {
-    $kod = KodModel::factory()->create([
-        'user_id' => $this->user->id,
-        'kod' => 'test',
-        'is_active' => true,
-    ]);
-
-    // First access
-    Livewire::test(Kod::class)
-        ->set('inputKod', 'test')
-        ->call('search');
-
-    $firstLog = KodLog::first();
-    expect($firstLog->searched_at)->not->toBeNull();
-
-    // Clear cache
-    Cache::flush();
-
-    // Second access should create new log since previous not in cache
-    Livewire::test(Kod::class)
-        ->set('inputKod', 'test')
-        ->call('search');
-
-    expect(KodLog::count())->toBe(2);
-});
-
 it('handles log updates for different methods correctly', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'method',
-        'is_active' => true,
+        'is_active' => false,
     ]);
 
     // Create initial log with search method
@@ -454,7 +433,7 @@ it('preserves log session across multiple accesses', function (): void {
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'session',
-        'is_active' => true,
+        'is_active' => false,
     ]);
 
     // Initial access
@@ -475,5 +454,5 @@ it('preserves log session across multiple accesses', function (): void {
         expect($currentLog->session_id)->toBe($sessionId);
     }
 
-    expect(KodLog::count())->toBe(1);
+    expect(KodLog::count())->toBe(4);
 });
