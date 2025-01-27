@@ -1,4 +1,11 @@
 # Kod Model Rules
+- Dont edit app/Livewire/Kod.php
+
+## Communication Guidelines
+- Feel free to ask questions about the code - the developer knows it best
+- Asking questions can reveal important context and information
+- Questions can help reduce time and tokens spent trying to figure things out
+- Don't hesitate to ask about specific behaviors, patterns, or requirements
 
 ## Path Structure
 - When constructing full paths:

@@ -339,3 +339,141 @@ it('record refreshed access - link', function (): void {
 
     expect(KodLog::all()->count())->toBe(2);
 });
+
+it('handles session based logging correctly', function (): void {
+    $kod = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'session',
+        'is_active' => true,
+    ])->actions()->create([
+        'name' => 'Session Action',
+        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'is_active' => true,
+        'value' => 'www.example.com',
+    ]);
+
+    // First access should create new log
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'session')
+        ->call('search');
+
+    $firstLog = KodLog::first();
+    $sessionId = $firstLog->session_id;
+
+    expect($firstLog->searched_at)->not->toBeNull();
+
+    // Second access within same session should update existing log
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'session')
+        ->call('search');
+
+    $updatedLog = KodLog::where('session_id', $sessionId)->first();
+    expect(KodLog::count())->toBe(1)
+        ->and($updatedLog->accessed_at)->not->toBeNull();
+});
+
+it('logs authentication timestamps correctly', function (): void {
+    $kod = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'secure',
+        'is_active' => true,
+        'is_secure' => 'passcode',
+        'passcode' => Hash::make('1234'),
+    ])->actions()->create([
+        'name' => 'Secure Action',
+        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'is_active' => true,
+        'value' => 'www.example.com',
+    ]);
+
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'secure')
+        ->call('handlePasscode', ['1', '2', '3', '4']);
+
+    $log = KodLog::first();
+    expect($log->authenticated_at)->not->toBeNull();
+});
+
+it('creates new log when previous is not found in cache', function (): void {
+    $kod = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'test',
+        'is_active' => true,
+    ]);
+
+    // First access
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'test')
+        ->call('search');
+
+    $firstLog = KodLog::first();
+    expect($firstLog->searched_at)->not->toBeNull();
+
+    // Clear cache
+    Cache::flush();
+
+    // Second access should create new log since previous not in cache
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'test')
+        ->call('search');
+
+    expect(KodLog::count())->toBe(2);
+});
+
+it('handles log updates for different methods correctly', function (): void {
+    $kod = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'method',
+        'is_active' => true,
+    ]);
+
+    // Create initial log with search method
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'method')
+        ->call('search');
+
+    $firstLog = KodLog::first();
+    expect($firstLog->method)->toBe('search');
+
+    // Access via link should create new log
+    Livewire::test(Kod::class, ['inputKod' => 'method']);
+
+    $secondLog = KodLog::latest('id')->first();
+    expect($secondLog->method)->toBe('link')
+        ->and($secondLog->id)->not->toBe($firstLog->id);
+
+    // QR access should create new log
+    $this->get('/method?qr=1');
+
+    $thirdLog = KodLog::latest('id')->first();
+    expect($thirdLog->method)->toBe('qr')
+        ->and($thirdLog->id)->not->toBe($secondLog->id);
+});
+
+it('preserves log session across multiple accesses', function (): void {
+    $kod = KodModel::factory()->create([
+        'user_id' => $this->user->id,
+        'kod' => 'session',
+        'is_active' => true,
+    ]);
+
+    // Initial access
+    Livewire::test(Kod::class)
+        ->set('inputKod', 'session')
+        ->call('search');
+
+    $firstLog = KodLog::first();
+    $sessionId = $firstLog->session_id;
+
+    // Multiple subsequent accesses
+    for ($i = 0; $i < 3; $i++) {
+        Livewire::test(Kod::class)
+            ->set('inputKod', 'session')
+            ->call('search');
+
+        $currentLog = KodLog::first();
+        expect($currentLog->session_id)->toBe($sessionId);
+    }
+
+    expect(KodLog::count())->toBe(1);
+});
