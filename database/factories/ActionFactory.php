@@ -20,8 +20,19 @@ final class ActionFactory extends Factory
     {
         return [
             'name' => fake()->name,
-            'action_type_id' => 2, // Assuming ActionType has a factory
-            'value' => $this->faker->url(),            // Generate a random URL
+            'action_type_id' => 2, // Using seeded HTTPS action type
+            'value' => $this->faker->url(),
+            'is_active' => true, // Default to active
         ];
+    }
+
+    /**
+     * Set action as inactive.
+     */
+    public function inactive(): self
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_active' => false,
+        ]);
     }
 }
