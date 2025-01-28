@@ -8,6 +8,7 @@ use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\Login;
 use App\Http\Middleware\JsFilamentData;
 use App\Models\SocialiteUser;
+use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
@@ -33,6 +34,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 use Livewire\Livewire;
+use Wallo\FilamentCompanies\Pages\Auth\Register;
 use Wallo\FilamentCompanies\Pages\User\PersonalAccessTokens;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 
@@ -45,11 +47,11 @@ final class AppPanelProvider extends PanelProvider
             ->id('app')
             ->domain(config('filament.app_domain'))
             ->path('')
-            ->registration()
+            ->registration(Register::class)
             ->profile(EditProfile::class)
 //            ->tenant(Company::class)
             ->brandLogoHeight('2.5rem')
-            ->darkMode(true)
+            ->darkMode()
             ->defaultThemeMode(ThemeMode::Light)
             ->brandLogo(Storage::url('images/ui/logo.png'))
             ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
@@ -103,6 +105,7 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
+                LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
                 FilamentApexChartsPlugin::make(),
