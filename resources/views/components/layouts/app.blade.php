@@ -15,25 +15,7 @@
         @vite('resources/js/kod.js')
     </head>
     <body class="grid h-dvh items-center justify-center overflow-hidden bg-white text-black subpixel-antialiased dark:bg-black dark:text-white">
-        {{-- User Menu Component --}}
-        <div class="fixed right-0 top-0 m-4 md:mr-6 lg:mr-8">
-            @auth
-                <x-app.user-menu :user="auth()->user()" />
-            @else
-                <x-app.sign-in-button />
-            @endauth
-        </div>
-
-        {{-- Logo Component --}}
-        <div class="self-end">
-            <x-app.logo />
-        </div>
-
         {{ $slot }}
-
-        {{-- Footer Component --}}
-        <x-app.footer />
-
         @livewireScriptConfig
     </body>
 </html>

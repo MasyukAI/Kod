@@ -12,7 +12,7 @@
         class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-gray-600 shadow-lg focus:outline-none"
     >
         @if ($avatar)
-            <span class="{{ $ui ? 'p-0.5' : '' }} relative overflow-hidden rounded-full bg-gradient-to-br from-teal-300 to-lime-300">
+            <span x-cloak class="{{ $ui ? 'p-0.5' : '' }} relative overflow-hidden rounded-full bg-gradient-to-br from-teal-300 to-lime-300">
                 <img
                     class="h-full w-full rounded-full transition-all duration-75 ease-in"
                     src="{{ $avatar }}"

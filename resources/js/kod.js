@@ -1,12 +1,12 @@
 import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import inputKod from './inputKod.js';
+import imageUpload from './imageUpload.js';
 
 Alpine.store('theme', {
     dark: true,
 
     init() {
-        // Check localStorage for user preference
         let userPreference = localStorage.getItem('theme');
 
         if (userPreference === 'dark') {
@@ -15,7 +15,6 @@ Alpine.store('theme', {
 
         this.updateDOM();
 
-        // Listen for changes in localStorage (e.g., from other tabs)
         window.addEventListener('storage', (event) => {
             if (event.key === 'theme') {
                 this.dark = event.newValue === 'dark';
@@ -30,23 +29,21 @@ Alpine.store('theme', {
     },
 
     updateDOM() {
-        // Add/remove the 'dark' class on <html>
         document.documentElement.classList.toggle('dark', this.dark);
-        // Store user preference in localStorage
         localStorage.setItem('theme', this.dark ? 'dark' : 'light');
 
         const inputKod = document.getElementById('inputKod');
-
-        this.setCaretToEnd(inputKod);
-
-        inputKod.focus();
+        if (inputKod) {
+            this.setCaretToEnd(inputKod);
+            inputKod.focus();
+        }
     },
 
     setCaretToEnd(inputKod) {
         const range = document.createRange();
         const selection = window.getSelection();
         range.selectNodeContents(inputKod);
-        range.collapse(false); // Move cursor to the end
+        range.collapse(false);
         selection.removeAllRanges();
         selection.addRange(range);
     },
@@ -54,8 +51,20 @@ Alpine.store('theme', {
 
 Alpine.data('kod', kodComponent);
 Alpine.data('inputKod', inputKod);
+Alpine.data('imageUpload', imageUpload);
 
 Livewire.on('preconnect', preconnect);
+Livewire.on('resetAll', () => {
+    const inputKod = document.getElementById('inputKod');
+    if (inputKod) {
+        inputKod.textContent = '';
+        inputKod.classList.add('empty');
+        setTimeout(() => {
+            inputKod.focus();
+        }, 100);
+    }
+});
+
 Livewire.start();
 
 function kodComponent() {
@@ -64,8 +73,6 @@ function kodComponent() {
             this.$nextTick(() => {
                 this.$wire.getDisplayMessage();
             });
-
-            // document.addEventListener('visibilitychange', () => this.visibilityPageChange());
 
             document.addEventListener('clear', () => {
                 if (this.inputKod.classList.contains('empty')) {
@@ -89,7 +96,6 @@ function kodComponent() {
                     this.inputKod.focus();
                 });
 
-                // Update the URL in the browser's address bar
                 window.history.replaceState({}, document.title, window.location.origin);
             });
 
@@ -106,9 +112,6 @@ function kodComponent() {
 
             Livewire.on('validPasscode', () => {
                 this.validPasscode = true;
-                setTimeout(() => {
-                    // this.validPasscode = false;
-                }, 500);
             });
 
             Livewire.on('invalidPassword', () => {
@@ -127,15 +130,6 @@ function kodComponent() {
                 }, 500);
             });
 
-            Livewire.on('resetAll', () => {
-                this.inputKod.classList.add('empty');
-                this.inputKod.textContent = '';
-                this.$wire.set('inputKod', '');
-                setTimeout(() => {
-                    this.$wire.set('inputType', 'kod');
-                }, 500);
-            });
-
             let modalTimeout;
 
             Livewire.on('goToUrl', (data) => {
@@ -150,27 +144,18 @@ function kodComponent() {
         },
 
         get dark() {
-            return Alpine.store('theme').dark; // Access the global Alpine.js store
+            return Alpine.store('theme').dark;
         },
 
         inputKod: document.getElementById('inputKod'),
-
         notFocus: false,
-
         inputPassword: '',
-
         validPasscode: false,
-
         validPassword: false,
-
         invalidPasscode: false,
-
         invalidPassword: false,
-
         displayClasses: 'hidden',
-
         passcode: [],
-
         currentId: 'pin1',
 
         closeModal() {
@@ -241,7 +226,6 @@ function kodComponent() {
         isDeleteOrBackspaceKey(event) {
             const deleteKeys = ['Delete', 'Backspace'];
             const codes = [46, 8];
-
             return deleteKeys.includes(event.key) || codes.includes(event.keyCode) || codes.includes(event.which);
         },
 
@@ -266,3 +250,5 @@ function preconnect(url) {
     preconnectLink.setAttribute('crossorigin', '');
     document.head.appendChild(preconnectLink);
 }
+
+
