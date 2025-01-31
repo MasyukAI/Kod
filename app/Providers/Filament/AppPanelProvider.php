@@ -43,8 +43,8 @@ final class AppPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         return $panel
-            ->default()
             ->id('app')
+            ->default()
             ->domain(config('filament.app_domain'))
             ->path('')
             ->registration(Register::class)
@@ -109,32 +109,6 @@ final class AppPanelProvider extends PanelProvider
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
                 FilamentApexChartsPlugin::make(),
-                FilamentSocialitePlugin::make()
-                    // (required) Add providers corresponding with providers in `config/services.php`.
-                    ->providers([
-                        // Create a provider 'gitlab' corresponding to the Socialite driver with the same name.
-                        Provider::make('github')
-                            ->label('Github')
-                            ->icon('fab-github')
-                            ->scopes(['read:user'])
-                            ->color(Color::hex('#2f2a6b'))
-                            ->outlined(false),
-                        Provider::make('google')
-                            ->label('Google')
-                            ->icon('fab-google')
-                            ->scopes(['openid', 'profile', 'email'])
-                            ->color(Color::hex('#2f2a6b'))
-                            ->outlined(false),
-                    ])
-                    // (optional) Enable/disable registration of new (socialite-) users.
-                    ->registration()
-                    ->socialiteUserModelClass(SocialiteUser::class),
-                //                    // (optional) Enable/disable registration of new (socialite-) users using a callback.
-                //                    // In this example, a login flow can only continue if there exists a user (Authenticatable) already.
-                //                    ->registration(fn (string $provider, SocialiteUserContract $oauthUser, ?Authenticatable $user) => (bool) $user)
-                //                    // (optional) Change the associated model class.
-                //                    ->userModelClass(\App\Models\User::class),
-                //                FilamentShieldPlugin::make(),
                 FilamentDeveloperLoginsPlugin::make()
                     ->switchable(false)
                     ->enabled(app()->environment('local'))

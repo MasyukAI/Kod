@@ -199,7 +199,7 @@ input[type="password"]::placeholder {
 .modal-open [contentEditable=true].empty:before,
 .modal-open [contentEditable=true]:not(.empty)
 {
-    display: none !important;
+    visibility: hidden;
 }
 
 .fi-modal-content, .fi-modal-heading {

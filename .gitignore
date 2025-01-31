@@ -29,3 +29,4 @@ yarn-error.log
 frankenphp
 frankenphp-worker.php
 database/ip2location/*.BIN
+/packages/

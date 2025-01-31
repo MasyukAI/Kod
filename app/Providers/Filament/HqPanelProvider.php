@@ -62,26 +62,6 @@ final class HqPanelProvider extends PanelProvider
                 Widgets\FilamentInfoWidget::class,
             ])
             ->plugins([
-                FilamentSocialitePlugin::make()
-                    // (required) Add providers corresponding with providers in `config/services.php`.
-                    ->providers([
-                        // Create a provider 'gitlab' corresponding to the Socialite driver with the same name.
-                        Provider::make('github')
-                            ->label('Github')
-                            ->icon('fab-github')
-                            ->scopes(['read:user'])
-                            ->color(Color::hex('#2f2a6b'))
-                            ->outlined(false),
-                        Provider::make('google')
-                            ->label('Google')
-                            ->icon('fab-google')
-                            ->scopes(['openid', 'profile', 'email'])
-                            ->color(Color::hex('#2f2a6b'))
-                            ->outlined(false),
-                    ])
-                    // (optional) Enable/disable registration of new (socialite-) users.
-                    ->registration()
-                    ->socialiteUserModelClass(SocialiteUser::class),
                 FilamentShieldPlugin::make()
                     ->centralApp()
                     ->gridColumns([

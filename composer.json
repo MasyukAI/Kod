@@ -11,7 +11,7 @@
     "require": {
         "php": "~8.3.0",
         "andreiio/blade-iconoir": "^4.6",
-        "andrewdwallo/filament-companies": "^4.0.7",
+        "andrewdwallo/filament-companies": "dev-add-apple-microsoft",
         "awcodes/light-switch": "^1.0",
         "bezhansalleh/filament-panel-switch": "1.0.5",
         "bezhansalleh/filament-shield": "^3.2",
@@ -31,7 +31,6 @@
         "codewithdennis/filament-theme-inspector": "^0.0.7",
         "davidhsianturi/blade-bootstrap-icons": "^1.5",
         "dutchcodingcompany/filament-developer-logins": "^1.2",
-        "dutchcodingcompany/filament-socialite": "^2.2",
         "eduard9969/blade-polaris-icons": "^2.7",
         "fahlisaputra/laravel-minify": "^1.1",
         "filament/filament": "^3.2.130",
@@ -66,8 +65,10 @@
         "saade/blade-iconsax": "^1.2",
         "secondnetwork/blade-tabler-icons": "^3.28",
         "simplesoftwareio/simple-qrcode": "dev-develop",
+        "socialiteproviders/apple": "^5.6",
         "socialiteproviders/github": "^4.1",
         "socialiteproviders/google": "^4.1",
+        "socialiteproviders/microsoft": "^4.6",
         "socialiteproviders/twitter": "^4.1",
         "spatie/browsershot": "^5.0.3",
         "spatie/eloquent-sortable": "^4.4",
@@ -109,6 +110,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
+        },
+        {
+            "type": "path",
+            "url": "packages/filament-companies"
         }
     ],
     "autoload": {

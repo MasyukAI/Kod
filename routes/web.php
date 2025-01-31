@@ -5,6 +5,12 @@ declare(strict_types=1);
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
+use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
+
+Route::domain('app.'.config('filament.domain'))->group(function (): void {
+    Route::get('/oauth/{provider}', [OAuthController::class, 'redirectToProvider'])->name('oauth.redirect');
+    Route::get('/oauth/{provider}/callback', [OAuthController::class, 'handleProviderCallback'])->name('oauth.callback');
+});
 
 Route::domain('about.'.config('filament.domain'))->group(function (): void {
     Route::get('/', fn () => view('about.about'))->name('about');
@@ -17,7 +23,6 @@ Route::domain('about.'.config('filament.domain'))->group(function (): void {
         Route::get('/privacy', fn () => view('about.policies.privacy'))->name('privacy');
     });
 });
-
 
 // QR Code Download Routes
 Route::get('/qr/download/{type}/{slug}', function ($type, $slug) {
@@ -39,4 +44,3 @@ Route::get('/', Kod::class)->name('home');
 Route::get('@{inputKod}', Hub::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('hub');
 Route::get('{inputKod}', Kod::class)->where('inputKod', '[a-zA-Z0-9~._@\/-]+')->name('kod');
 // });
-

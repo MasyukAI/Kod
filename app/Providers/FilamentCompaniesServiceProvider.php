@@ -65,7 +65,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->brandLogo(Storage::url('images/ui/logo.png'))
             ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
             ->favicon(Storage::url('images/ui/favicon.ico'))
-            ->login(Login::class)
+//            ->login(Login::class)
             ->colors([
                 'gray' => '#081c15',
                 'primary' => '#33cc33',
@@ -94,21 +94,19 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                             Provider::Github,
                             Provider::Google,
                             Provider::Facebook,
-                            Provider::LinkedIn,
-                            Provider::LinkedInOpenId,
-                            Provider::Bitbucket,
-                            Provider::Slack,
-                            Provider::Twitter,
                             Provider::TwitterOAuth2,
                         ],
                         features: [
                             Feature::RememberSession,
-                            Feature::ProviderAvatars
+                            Feature::ProviderAvatars,
+                            Feature::GenerateMissingEmails,
+                            Feature::LoginOnRegistration,
+                            Feature::CreateAccountOnFirstLogin,
                         ],
                     ),
                 FilamentShieldPlugin::make(),
             ])
-            ->registration(Register::class)
+//            ->registration(Register::class)
             ->tenant(Company::class)
             ->tenantProfile(CompanySettings::class)
             ->tenantRegistration(CreateCompany::class)
@@ -190,7 +188,6 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
         FilamentCompanies::setUserPasswordsUsing(SetUserPassword::class);
         FilamentCompanies::handlesInvalidStateUsing(HandleInvalidState::class);
         FilamentCompanies::generatesProvidersRedirectsUsing(GenerateRedirectForProvider::class);
-        //        FilamentCompanies::comp
     }
 
     /**
