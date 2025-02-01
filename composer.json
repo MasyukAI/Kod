@@ -33,6 +33,7 @@
         "dutchcodingcompany/filament-developer-logins": "^1.2",
         "eduard9969/blade-polaris-icons": "^2.7",
         "fahlisaputra/laravel-minify": "^1.1",
+        "filafly/phosphor-icon-replacement": "^0.2.0",
         "filament/filament": "^3.2.130",
         "filament/spatie-laravel-google-fonts-plugin": "^3.2",
         "filament/spatie-laravel-media-library-plugin": "^3.2",

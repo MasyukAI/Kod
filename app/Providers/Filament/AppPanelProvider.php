@@ -12,6 +12,7 @@ use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
+use Filafly\PhosphorIconReplacement;
 use Filament\Enums\ThemeMode;
 use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
@@ -105,6 +106,7 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
+                PhosphorIconReplacement::make(),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),

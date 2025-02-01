@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2883f4ecd85df9bdd53c74f9977f27f2",
+    "content-hash": "108f7785e91e3d80b2b40a4e298e8e8e",
     "packages": [
         {
             "name": "andreiio/blade-iconoir",
@@ -3077,6 +3077,63 @@
                 }
             ],
             "time": "2024-03-14T02:52:29+00:00"
+        },
+        {
+            "name": "filafly/phosphor-icon-replacement",
+            "version": "v0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/filafly/phosphor-icon-replacement.git",
+                "reference": "725fc1dba63aecb5e9000cc267cd451412ea28bb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/filafly/phosphor-icon-replacement/zipball/725fc1dba63aecb5e9000cc267cd451412ea28bb",
+                "reference": "725fc1dba63aecb5e9000cc267cd451412ea28bb",
+                "shasum": ""
+            },
+            "require": {
+                "codeat3/blade-phosphor-icons": "^2.2",
+                "filament/filament": "^3.2.3",
+                "illuminate/support": "*",
+                "php": "^8.1",
+                "spatie/laravel-package-tools": "^1.9"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.20"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Filafly\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nolan Nordlund",
+                    "email": "nolan@filafly.com",
+                    "homepage": "https://www.filafly.com/",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Replace the default Filament icons with Phosphor icons.",
+            "homepage": "https://filafly.com/packages/phosphor-icon-replacement",
+            "keywords": [
+                "Phosphor",
+                "filament",
+                "icons",
+                "laravel",
+                "replace"
+            ],
+            "support": {
+                "issues": "https://github.com/filafly/phosphor-icon-replacement/issues",
+                "source": "https://github.com/filafly/phosphor-icon-replacement/tree/v0.2.0"
+            },
+            "time": "2025-01-21T15:52:03+00:00"
         },
         {
             "name": "filament/actions",
