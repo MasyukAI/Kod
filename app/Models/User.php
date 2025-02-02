@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Override;
 use Spatie\Color\Rgb;
@@ -34,11 +35,9 @@ use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\HasCompanies;
 use Wallo\FilamentCompanies\HasConnectedAccounts;
 use Wallo\FilamentCompanies\HasProfilePhoto;
+use Wallo\FilamentCompanies\Pages\User\Profile;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
-/**
- * @property SocialiteUser|User $socialiteUsers
- */
 #[ObservedBy(UserObserver::class)]
 class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
 {
@@ -67,10 +66,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
             'remember_token',
         ];
 
-    //    protected $appends = [
-    //        'profile_photo_url',
-    //    ];
-
     public function kods(): HasMany
     {
         return $this->hasMany(Kod::class)->whereNull('parent_id');
@@ -93,6 +88,24 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
     }
 
     /**
+     * Delete the user's profile photo.
+     */
+    public function deleteProfilePhoto(): void
+    {
+        if ($this->profile_photo_path === null || ! FilamentCompanies::managesProfilePhotos()) {
+            return;
+        }
+
+        Storage::disk($this->profilePhotoDisk())->delete($this->profile_photo_path);
+
+        $this->forceFill([
+            'profile_photo_path' => null,
+        ])->save();
+
+        redirect(Profile::getUrl());
+    }
+
+    /**
      * Get all the companies the user belongs to.
      */
     public function companies(): BelongsToMany
@@ -111,11 +124,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         return $this->hasMany(FilamentCompanies::companyModel());
     }
 
-    public function getTenants(Panel $panel): Collection
-    {
-        return $this->allCompanies();
-    }
-
     public function allCompanies(): Collection
     {
         return $this->ownedCompanies->merge($this->companies)->sortBy('name');
@@ -126,48 +134,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
      */
     public function getAvatar(): ?string
     {
-        $socialiteUser = $this->getSocialiteUser();
-
-        return $socialiteUser?->avatar;
-    }
-
-    /**
-     * Get the SocialiteUser for the currently logged-in provider.
-     */
-    public function getSocialiteUser(): ?SocialiteUser
-    {
-        $provider = session('auth_provider');
-
-        // Retrieve the socialite user based on the current provider
-        if ($provider) {
-            return $this->socialiteUsers()->where('provider', $provider)->first();
-        }
-
-        return null; // Return null if no provider is found in session
-    }
-
-    /**
-     * Get all socialite users associated with the user.
-     *
-     * @return HasMany<SocialiteUser, User>
-     */
-    public function socialiteUsers(): HasMany
-    {
-        return $this->hasMany(SocialiteUser::class);
-    }
-
-    public function getFilamentAvatarUrl(): string
-    {
-        // Get the Socialite user to check for an available avatar
-        $socialiteUser = $this->getSocialiteUser();
-
-        // If there's a socialite user and it has an avatar, return that avatar URL
-        if ($socialiteUser instanceof SocialiteUser && $socialiteUser->avatar) {
-            return $socialiteUser->avatar; // Return the avatar from the socialite user
-        }
-
-        // Otherwise, return the default avatar URL
-        return $this->uiAvatar($this);
+        return $this->profile_photo_url;
     }
 
     public function uiAvatar(Model|Authenticatable $record): string
@@ -181,16 +148,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         $backgroundColor = Rgb::fromString('rgb('.FilamentColor::getColors()['gray'][950].')')->toHex();
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background='.str($backgroundColor)->after('#');
-    }
-
-    public function canAccessTenant(Model $tenant): bool
-    {
-        return $this->belongsToCompany($tenant);
-    }
-
-    public function getDefaultTenant(Panel $panel): ?Model
-    {
-        return $this->currentCompany;
     }
 
     #[Override]
@@ -219,5 +176,25 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
                 'email_verified_at' => 'datetime',
                 'password' => 'hashed',
             ];
+    }
+
+    public function canAccessTenant(Model $tenant): bool
+    {
+        return $this->belongsToCompany($tenant);
+    }
+
+    public function getTenants(Panel $panel): array | Collection
+    {
+        return $this->allCompanies();
+    }
+
+    public function getDefaultTenant(Panel $panel): ?Model
+    {
+        return $this->currentCompany;
+    }
+
+    public function getFilamentAvatarUrl(): string
+    {
+        return $this->profile_photo_url;
     }
 }

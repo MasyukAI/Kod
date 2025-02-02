@@ -13,7 +13,7 @@
             <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700 transform hover:scale-102 transition-all duration-200">
                 <x-dynamic-component :component="'heroicon-o-globe-alt'" class="w-6 h-6 text-lime-500 flex-shrink-0 mt-1" />
                 <p class="text-lg text-gray-700 dark:text-gray-300">
-                    Your Hub (<code class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded font-mono">< @{{ $record->kod }} ></code>) showcases all your Sub Kods in one place.
+                    Your Hub < @<code class="bg-gray-100 dark:bg-gray-700 rounded font-mono">{{ $record->kod }} ></code> showcases all your Sub Kods in one place.
                 </p>
             </div>
             <div class="flex items-start space-x-4 bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700 transform hover:scale-102 transition-all duration-200">

@@ -13,7 +13,7 @@
                 <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">Kod QR</p>
                 <div class="bg-white dark:bg-gray-900 p-6 rounded-xl border-2 border-gray-100 dark:border-gray-700 shadow-lg flex justify-center">
                     <div class="inline-block transform hover:scale-105 transition-transform duration-200">
-                        {!! $kodQr !!}
+                        <img src="data:image/png;base64,{{ base64_encode($kodQr) }}" alt="Kod QR Code">
                     </div>
                 </div>
                 <x-filament::button
@@ -34,7 +34,7 @@
                 <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">Hub QR</p>
                 <div class="bg-white dark:bg-gray-900 p-6 rounded-xl border-2 border-gray-100 dark:border-gray-700 shadow-lg flex justify-center">
                     <div class="inline-block transform hover:scale-105 transition-transform duration-200">
-                        {!! $hubQr !!}
+                        <img src="data:image/png;base64,{{ base64_encode($hubQr) }}" alt="Hub QR Code">
                     </div>
                 </div>
                 <x-filament::button

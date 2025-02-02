@@ -31,7 +31,7 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
     public function create(string $provider, ProviderUserContract $providerUser): User
     {
         return DB::transaction(fn () => tap(User::create([
-            'name' => $providerUser->getName(),
+            'name' => $providerUser->getName() ?? $providerUser->nickname ?? explode('@', $providerUser->email)[0],
             'email' => $providerUser->getEmail(),
         ]), function (User $user) use ($providerUser, $provider): void {
             $user->markEmailAsVerified();
@@ -44,7 +44,7 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
                 $this->createsConnectedAccounts->create($user, $provider, $providerUser)
             );
 
-            $this->createCompany($user);
+//            $this->createCompany($user);
         }));
     }
 

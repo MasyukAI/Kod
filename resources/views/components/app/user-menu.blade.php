@@ -2,7 +2,7 @@
 
 <div x-data="{ open: false }" class="relative">
     @php
-        $avatar = $user->getAvatar() ?: $user->uiAvatar($user);
+        $avatar = $user->getAvatar();
         $ui = Str::startsWith($avatar, 'https://ui-avatars.com');
     @endphp
 
