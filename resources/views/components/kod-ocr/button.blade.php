@@ -1,6 +1,6 @@
 <button
-    wire:click="$dispatch('open-modal', { id: 'image-upload-modal' })"
-    id="imageUploadButton"
+    wire:click="$dispatch('open-modal', { id: 'kod-ocr-modal' })"
+    id="kodOcrButton"
     type="button"
     class="group relative mb-2 ms-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal-300 to-lime-300 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
 >

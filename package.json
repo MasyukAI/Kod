@@ -23,6 +23,7 @@
     },
     "dependencies": {
         "puppeteer": "^22.6.5",
+        "tesseract.js": "^6.0.0",
         "tippy.js": "^6.3.7"
     }
 }
