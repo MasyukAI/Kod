@@ -106,7 +106,6 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
-                PhosphorIconReplacement::make(),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
