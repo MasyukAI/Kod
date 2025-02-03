@@ -5,7 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
-class KodOCR extends Component
+class KodOcr extends Component
 {
     use WithFileUploads;
 
@@ -31,10 +31,5 @@ class KodOCR extends Component
         $this->addError($field, $message);
         $this->processing = false;
         $this->image = null;
-    }
-
-    public function render()
-    {
-        return view('livewire.kod-ocr');
     }
 }

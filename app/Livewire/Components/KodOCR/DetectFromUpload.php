@@ -1,7 +1,7 @@
 <?php
 
 /*******************************************************************
- * File: app/Livewire/Components/KodOCR/DetectFromUpload.php
+ * File: app/Livewire/Components/KodOcr/DetectFromUpload.php
  *******************************************************************/
 
 namespace App\Livewire\Components\KodOCR;
