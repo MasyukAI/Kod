@@ -4,12 +4,10 @@
  * File: app/Livewire/Components/KodOcr/DetectFromUpload.php
  *******************************************************************/
 
-namespace App\Livewire\Components\KodOcr;
+namespace App\Livewire\Ocr;
 
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class DetectFromUpload extends Component
 {
@@ -71,13 +69,5 @@ class DetectFromUpload extends Component
         $this->addError($field, $message);
         $this->processing = false;
         $this->image = null;
-    }
-
-    /**
-     * Render the Blade view
-     */
-    public function render()
-    {
-        return view('livewire.components.kod-ocr.detect-from-upload');
     }
 }

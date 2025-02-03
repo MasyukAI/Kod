@@ -36,7 +36,7 @@
     <div class="space-y-6">
         {{-- Upload Section --}}
         <div class="px-4 py-3">
-            @livewire('components.kod-ocr.detect-from-upload')
+            @livewire('ocr.detect-from-upload')
         </div>
 
         <div class="relative px-4">
@@ -50,7 +50,7 @@
 
         {{-- URL Section --}}
         <div class="px-4 py-3">
-            <livewire:components.kod-ocr.detect-from-url />
+            <livewire:ocr.detect-from-url />
         </div>
 
         <div class="relative px-4">

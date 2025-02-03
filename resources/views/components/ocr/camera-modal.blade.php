@@ -9,5 +9,5 @@
         Take Photo
     </x-slot>
 
-    <livewire:components.kod-o-c-r.detect-from-camera />
+    <livewire:ocr.detect-from-camera />
 </x-filament::modal>

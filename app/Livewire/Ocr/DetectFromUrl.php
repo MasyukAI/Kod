@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Livewire\Components\KodOcr;
+namespace App\Livewire\Ocr;
 
-use Livewire\Component;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Livewire\Component;
 
 class DetectFromUrl extends Component
 {
@@ -64,10 +64,5 @@ class DetectFromUrl extends Component
             $this->processing = false;
             $this->imageUrl = '';
         }
-    }
-
-    public function render()
-    {
-        return view('livewire.components.kod-ocr.detect-from-url');
     }
 }

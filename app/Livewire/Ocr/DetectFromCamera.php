@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Livewire\Components\KodOcr;
+namespace App\Livewire\Ocr;
 
-use Livewire\Component;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Livewire\Component;
 
 class DetectFromCamera extends Component
 {
@@ -60,10 +60,5 @@ class DetectFromCamera extends Component
         } finally {
             $this->processing = false;
         }
-    }
-
-    public function render()
-    {
-        return view('livewire.components.kod-ocr.detect-from-camera');
     }
 }
