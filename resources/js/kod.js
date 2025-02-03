@@ -1,7 +1,6 @@
 import '../css/kod.css';
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import inputKod from './inputKod.js';
-import imageUpload from './imageUpload.js';
 
 Alpine.store('theme', {
     dark: true,
@@ -51,7 +50,6 @@ Alpine.store('theme', {
 
 Alpine.data('kod', kodComponent);
 Alpine.data('inputKod', inputKod);
-Alpine.data('imageUpload', imageUpload);
 
 Livewire.on('preconnect', preconnect);
 Livewire.on('resetAll', () => {

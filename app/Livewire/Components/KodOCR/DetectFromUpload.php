@@ -1,5 +1,9 @@
 <?php
 
+/*******************************************************************
+ * File: app/Livewire/Components/KodOCR/DetectFromUpload.php
+ *******************************************************************/
+
 namespace App\Livewire\Components\KodOCR;
 
 use Livewire\Component;
@@ -11,74 +15,69 @@ class DetectFromUpload extends Component
 {
     use WithFileUploads;
 
-    public $image = null;
-    public $processing = false;
-    public $detectedKods = [];
+    public $image = null;       // Bound to <input type="file">
+    public $processing = false; // Track state
+    public $detectedKods = [];  // Holds recognized Kods
 
-    protected $listeners = ['kod-detected' => 'handleKodDetected'];
-
+    // Basic validation rules
     protected $rules = [
-        'image' => 'required|image|max:10240', // 10MB max
+        'image' => 'required|image|max:10240', // up to 10MB
     ];
 
     protected $messages = [
         'image.required' => 'Please select an image to upload.',
-        'image.image' => 'The file must be an image.',
-        'image.max' => 'The image must not be larger than 10MB.',
+        'image.image'    => 'The file must be an image.',
+        'image.max'      => 'The image must not be larger than 10MB.',
     ];
 
-    public function updatedImage()
+    /**
+     * Called when the front-end script finishes OCR
+     * and has an array (or single string) of codes to pass in.
+     */
+    public function handleKodDetected($codes)
     {
-        try {
-            $this->validate();
-            
-            $this->processing = true;
-            
-            // Store the image temporarily
-            $path = $this->image->store('captures', 'public');
-            
-            // Process the image here...
-            // You might want to dispatch an event or call a service to process the image
-            
-            $this->processing = false;
-        } catch (\Exception $e) {
-            $this->addError('image', $e->getMessage());
-            $this->image = null;
-            $this->processing = false;
+        if (!is_array($codes)) {
+            $codes = [$codes];
         }
-    }
 
-    public function mount()
-    {
-        // Create temp directory if it doesn't exist
-        if (!Storage::disk('public')->exists('captures')) {
-            Storage::disk('public')->makeDirectory('captures');
+        // Append any new Kods to $detectedKods
+        foreach ($codes as $kod) {
+            if (! in_array($kod, $this->detectedKods)) {
+                $this->detectedKods[] = $kod;
+                logger()->info('Detected Kod via OCR', [
+                    'kod' => $kod,
+                    'time' => now()->toDateTimeString(),
+                ]);
+
+                // Bubble event up if a parent or something else listens
+                $this->dispatch('kod-detected', $kod);
+            }
         }
+
+        $count = count($codes);
+        $message = $count === 1
+            ? "Successfully detected kod: {$codes[0]}"
+            : "Successfully detected {$count} kods";
+
+        session()->flash('message', $message);
     }
 
-    public function handleKodDetected($kod)
-    {
-        $this->detectedKods[] = $kod;
-        
-        // For now, just dump the detected kod to see it working
-        logger()->info('Detected Kod:', ['kod' => $kod]);
-        
-        // Close the modal
-        $this->dispatch('close-modal', id: 'camera-modal');
-        
-        // Re-dispatch the event to the parent component
-        $this->dispatch('kod-detected', $kod);
-    }
-
-    public function render()
-    {
-        return view('livewire.components.kod-ocr.detect-from-upload');
-    }
-
+    /**
+     * If an OCR or validation error occurs, you call this
+     * from JavaScript using $wire.setError('processing', 'message')
+     */
     public function setError($field, $message)
     {
         $this->addError($field, $message);
         $this->processing = false;
         $this->image = null;
+    }
+
+    /**
+     * Render the Blade view
+     */
+    public function render()
+    {
+        return view('livewire.components.kod-ocr.detect-from-upload');
     }
 }
