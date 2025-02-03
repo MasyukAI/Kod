@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire\Components\KodOCR;
+namespace App\Livewire\Components\KodOcr;
 
 use Livewire\Component;
 use Illuminate\Support\Facades\Http;
@@ -35,17 +35,17 @@ class DetectFromUrl extends Component
                 if (str_starts_with($contentType, 'image/')) {
                     // Generate unique filename
                     $filename = 'url_' . Str::uuid() . '.jpg';
-                    
+
                     // Store in captures directory
                     Storage::disk('public')->put('captures/' . $filename, $response->body());
-                    
+
                     // Simulate processing
                     $this->processing = true;
                     sleep(1);
-                    
+
                     // Cleanup
                     Storage::disk('public')->delete('captures/' . $filename);
-                    
+
                     // For demo, randomly show success
                     if (rand(0, 1)) {
                         $this->dispatch('kod-detected', 'DEMO' . rand(100, 999));

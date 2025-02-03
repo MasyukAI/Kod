@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire\Components\KodOCR;
+namespace App\Livewire\Components\KodOcr;
 
 use Livewire\Component;
 use Illuminate\Support\Facades\Storage;
@@ -23,25 +23,25 @@ class DetectFromCamera extends Component
         try {
             // Strip out data URL header
             $base64Image = preg_replace('#^data:image/\w+;base64,#i', '', $base64Image);
-            
+
             // Decode base64 image
             $imageData = base64_decode($base64Image);
-            
+
             // Generate unique filename
             $filename = 'capture_' . Str::uuid() . '.jpg';
-            
+
             // Store in captures directory
             Storage::disk('public')->put('captures/' . $filename, $imageData);
-            
+
             // For demo, simulate processing
             $this->processing = true;
-            
+
             // Dispatch processing event to show loading state
             $this->dispatch('image-processing');
-            
+
             // Wait 1 second to simulate processing
             sleep(1);
-            
+
             // Randomly decide if we found a kod
             if (rand(0, 1)) {
                 $this->dispatch('kod-detected', 'DEMO' . rand(100, 999));
@@ -51,10 +51,10 @@ class DetectFromCamera extends Component
 
             // Close camera modal
             $this->dispatch('close-modal', id: 'camera-modal');
-            
+
             // Cleanup temp file after processing
             Storage::disk('public')->delete('captures/' . $filename);
-            
+
         } catch (\Exception $e) {
             $this->addError('capture', 'Failed to save captured image.');
         } finally {

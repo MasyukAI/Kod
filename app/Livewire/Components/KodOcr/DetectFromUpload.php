@@ -4,7 +4,7 @@
  * File: app/Livewire/Components/KodOcr/DetectFromUpload.php
  *******************************************************************/
 
-namespace App\Livewire\Components\KodOCR;
+namespace App\Livewire\Components\KodOcr;
 
 use Livewire\Component;
 use Livewire\WithFileUploads;
