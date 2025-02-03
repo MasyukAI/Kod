@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "108f7785e91e3d80b2b40a4e298e8e8e",
+    "content-hash": "b3adb9f1420b4ab3baf222d17723c143",
     "packages": [
         {
             "name": "andreiio/blade-iconoir",
@@ -66,11 +66,17 @@
         },
         {
             "name": "andrewdwallo/filament-companies",
-            "version": "dev-add-apple-microsoft",
-            "dist": {
-                "type": "path",
-                "url": "packages/filament-companies",
+            "version": "v4.0.7",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/andrewdwallo/filament-companies.git",
                 "reference": "4de8c488162e2435658555db013f28c4ebb19f22"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/andrewdwallo/filament-companies/zipball/4de8c488162e2435658555db013f28c4ebb19f22",
+                "reference": "4de8c488162e2435658555db013f28c4ebb19f22",
+                "shasum": ""
             },
             "require": {
                 "ext-json": "*",
@@ -103,12 +109,7 @@
                     "Wallo\\FilamentCompanies\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "App\\": "stubs/app/",
-                    "Database\\Factories\\": "database/factories/"
-                }
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -122,12 +123,12 @@
             "description": "A comprehensive Laravel authentication and authorization system designed for Filament, focusing on multi-tenant company management.",
             "homepage": "https://github.com/andrewdwallo/filament-companies",
             "keywords": [
+                "Authentication",
+                "ERP",
                 "andrewdwallo",
-                "authentication",
                 "business management",
                 "company management",
                 "crm",
-                "erp",
                 "filament",
                 "filament companies",
                 "filament-companies",
@@ -136,9 +137,11 @@
                 "saas",
                 "socialite"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/andrewdwallo/filament-companies/issues",
+                "source": "https://github.com/andrewdwallo/filament-companies/tree/v4.0.7"
+            },
+            "time": "2025-01-28T02:32:00+00:00"
         },
         {
             "name": "anourvalar/eloquent-serialize",
@@ -18980,7 +18983,6 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "andrewdwallo/filament-companies": 20,
         "simplesoftwareio/simple-qrcode": 20
     },
     "prefer-stable": true,
