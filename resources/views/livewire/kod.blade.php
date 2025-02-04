@@ -6,7 +6,7 @@
 >
     {{-- Image Upload Button Component --}}
     <div class="fixed left-0 top-0 m-4 md:ml-6 lg:ml-8">
-        @livewire('kod-ocr')
+        @livewire('ocr')
     </div>
 
     {{-- User Menu Component --}}

@@ -5,7 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
-class KodOcr extends Component
+class Ocr extends Component
 {
     use WithFileUploads;
 
