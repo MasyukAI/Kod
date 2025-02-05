@@ -6,12 +6,12 @@
     width="md"
 >
     <x-slot name="heading">
-        Upload Image
+        Upload Image / File
     </x-slot>
 
     <div class="space-y-6">
         {{-- Upload Section --}}
-        <div class="px-4 py-3">
+        <div class="px-4 py-1">
             @livewire('ocr.detect-from-upload')
         </div>
 
@@ -25,7 +25,7 @@
         </div>
 
         {{-- URL Section --}}
-        <div class="px-4 py-3">
+        <div class="px-4 py-1">
             <livewire:ocr.detect-from-url />
         </div>
 
@@ -39,10 +39,10 @@
         </div>
 
         {{-- Camera Button --}}
-        <div class="p-4">
+        <div class="p-1">
             <button
                 type="button"
-                class="inline-flex w-full items-center justify-center rounded-lg bg-lime-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:bg-lime-500 dark:hover:bg-lime-600 dark:focus:ring-offset-gray-800"
+                class="inline-flex w-full items-center justify-center rounded-lg bg-lime-600 px-4 py-1 text-sm font-medium text-white transition-colors hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:bg-lime-500 dark:hover:bg-lime-600 dark:focus:ring-offset-gray-800"
                 @click="$dispatch('open-modal', { id: 'camera-modal' })"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"

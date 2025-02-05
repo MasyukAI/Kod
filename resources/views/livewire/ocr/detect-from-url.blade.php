@@ -3,7 +3,7 @@
         <div class="flex items-center gap-2">
             <div class="relative flex-1">
                 <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" 
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                         class="h-5 w-5 text-gray-400">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                     </svg>
@@ -48,7 +48,7 @@
             <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
                 <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Detected Text</h4>
                 <pre class="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-wrap">{{ $detectedText }}</pre>
-                
+
                 @if(count($detectedKods))
                     <div class="mt-4">
                         <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Found Kods</h4>

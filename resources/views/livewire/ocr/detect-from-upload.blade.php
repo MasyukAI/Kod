@@ -18,7 +18,7 @@
     >
         <!-- Drag-and-Drop Area -->
         <div
-            class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 transition-colors duration-200"
+            class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-5 transition-colors duration-200"
             :class="{
                 'border-gray-300 hover:border-gray-400 dark:border-gray-700 dark:hover:border-gray-600': !isDragging && !isProcessing,
                 'border-lime-500 bg-lime-50 dark:border-lime-400 dark:bg-lime-950': isDragging,
@@ -26,7 +26,7 @@
             }"
             @click="!isProcessing && $refs.fileInput.click()"
         >
-            <div class="mb-3 rounded-full" :class="isProcessing ? 'bg-yellow-100 dark:bg-yellow-900' : 'bg-lime-100 dark:bg-lime-900'">
+            <div class="rounded-full" :class="isProcessing ? 'bg-yellow-100 dark:bg-yellow-900' : 'bg-lime-100 dark:bg-lime-900'">
                 <!-- Idle Icon -->
                 <div class="p-3" x-show="!isProcessing">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-lime-600 dark:text-lime-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -42,7 +42,7 @@
                 </div>
             </div>
 
-            <p class="mb-2 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></p>
+            <div class="pt-5 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></div>
 
             <input
                 type="file"
