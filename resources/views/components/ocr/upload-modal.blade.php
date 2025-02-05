@@ -6,7 +6,7 @@
     width="md"
 >
     <x-slot name="heading">
-        Upload Image / File
+        <span class="text-gray-700 dark:text-white">Upload Image / File</span>
     </x-slot>
 
     <div class="space-y-6">
