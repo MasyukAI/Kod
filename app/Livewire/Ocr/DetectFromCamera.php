@@ -8,11 +8,13 @@ use Livewire\Component;
 
 class DetectFromCamera extends Component
 {
-    public $processing = false;
+    public $processing;
+
+    public $detectedText;
 
     public function mount()
     {
-        // Create temp directory if it doesn't exist
+        // Ensure temp directory exists
         if (!Storage::disk('public')->exists('captures')) {
             Storage::disk('public')->makeDirectory('captures');
         }
@@ -21,44 +23,43 @@ class DetectFromCamera extends Component
     public function handleCapturedImage($base64Image)
     {
         try {
-            // Strip out data URL header
-            $base64Image = preg_replace('#^data:image/\w+;base64,#i', '', $base64Image);
 
-            // Decode base64 image
-            $imageData = base64_decode($base64Image);
+            $this->processing = true;
+            $this->processingStep = 'Processing captured image...';
+
+            // Strip out data URL header and decode base64 image
+            $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $base64Image));
 
             // Generate unique filename
             $filename = 'capture_' . Str::uuid() . '.jpg';
+            $path = Storage::path('temp/' . $filename);
 
-            // Store in captures directory
-            Storage::disk('public')->put('captures/' . $filename, $imageData);
+            // Save image to temporary file
+            file_put_contents($path, $imageData);
 
-            // For demo, simulate processing
-            $this->processing = true;
+            // Process the image using the parent's method
+            $this->processImage($path);
 
-            // Dispatch processing event to show loading state
-            $this->dispatch('image-processing');
-
-            // Wait 1 second to simulate processing
-            sleep(1);
-
-            // Randomly decide if we found a kod
-            if (rand(0, 1)) {
-                $this->dispatch('kod-detected', 'DEMO' . rand(100, 999));
-            } else {
-                $this->addError('processing', 'No kod detected in image.');
-            }
-
-            // Close camera modal
+            // Close camera modal after processing
             $this->dispatch('close-modal', id: 'camera-modal');
 
-            // Cleanup temp file after processing
-            Storage::disk('public')->delete('captures/' . $filename);
-
         } catch (\Exception $e) {
-            $this->addError('capture', 'Failed to save captured image.');
+            $this->addError('capture', 'Failed to process captured image: ' . $e->getMessage());
+            logger()->error('Camera Capture Error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
         } finally {
+            // Cleanup temp file
+            if (isset($path) && file_exists($path)) {
+                unlink($path);
+            }
             $this->processing = false;
         }
     }
+
+//    public function render()
+//    {
+//        return view('livewire.ocr.detect-from-camera');
+//    }
 }

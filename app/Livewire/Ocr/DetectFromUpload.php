@@ -1,73 +1,95 @@
 <?php
 
-/*******************************************************************
- * File: app/Livewire/Components/KodOcr/DetectFromUpload.php
- *******************************************************************/
+declare(strict_types=1);
 
 namespace App\Livewire\Ocr;
 
+use App\Services\GoogleVisionService;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
-class DetectFromUpload extends Component
+final class DetectFromUpload extends Component
 {
     use WithFileUploads;
 
-    public $image = null;       // Bound to <input type="file">
-    public $processing = false; // Track state
-    public $detectedKods = [];  // Holds recognized Kods
+    #[Validate('required|image|max:10240', as: 'image')] // max 10MB
+    public $image = null;  // Bound to file input
 
-    // Basic validation rules
-    protected $rules = [
-        'image' => 'required|image|max:10240', // up to 10MB
-    ];
+    public $detectedKods = [];
 
-    protected $messages = [
-        'image.required' => 'Please select an image to upload.',
-        'image.image'    => 'The file must be an image.',
-        'image.max'      => 'The image must not be larger than 10MB.',
-    ];
+    public $processingStep;
 
-    /**
-     * Called when the front-end script finishes OCR
-     * and has an array (or single string) of codes to pass in.
-     */
-    public function handleKodDetected($codes)
+    public $detectedText;
+
+    protected ?GoogleVisionService $visionService = null;
+
+    // Automatically upload/scan when $image is updated
+    public function updatedImage()
     {
-        if (!is_array($codes)) {
-            $codes = [$codes];
+        if ($this->image) {
+            $this->upload();
         }
-
-        // Append any new Kods to $detectedKods
-        foreach ($codes as $kod) {
-            if (! in_array($kod, $this->detectedKods)) {
-                $this->detectedKods[] = $kod;
-                logger()->info('Detected Kod via OCR', [
-                    'kod' => $kod,
-                    'time' => now()->toDateTimeString(),
-                ]);
-
-                // Bubble event up if a parent or something else listens
-                $this->dispatch('kod-detected', $kod);
-            }
-        }
-
-        $count = count($codes);
-        $message = $count === 1
-            ? "Successfully detected kod: {$codes[0]}"
-            : "Successfully detected {$count} kods";
-
-        session()->flash('message', $message);
     }
 
-    /**
-     * If an OCR or validation error occurs, you call this
-     * from JavaScript using $wire.setError('processing', 'message')
-     */
-    public function setError($field, $message)
+    public function upload()
     {
-        $this->addError($field, $message);
-        $this->processing = false;
-        $this->image = null;
+        $this->validate();
+
+        try {
+            $this->processing = true;
+            $this->processingStep = 'Uploading image...';
+
+            // Store the uploaded file
+            $path = $this->image->store('temp');
+
+            // Process the image using the parent's method
+            $this->processImage(Storage::path($path));
+
+        } finally {
+            // Clean up temporary file
+            if (isset($path)) {
+                Storage::delete($path);
+            }
+            $this->image = null;
+        }
+    }
+
+    protected function processImage($imagePath)
+    {
+        $this->visionService = new GoogleVisionService();
+        $this->processing = true;
+        $this->reset(['detectedText', 'detectedKods']);
+
+        try {
+            $this->processingStep = 'Analyzing image with Google Vision API...';
+
+            $result = $this->visionService->detectKods($imagePath);
+
+            dd($result);
+
+            $this->detectedText = $result['fullText'];
+            $this->detectedKods = $result['kods'];
+
+            if (! empty($this->detectedKods)) {
+                foreach ($this->detectedKods as $kod) {
+                    $this->handleKodDetected($kod);
+                }
+                // Close modal after successful detection
+                $this->dispatch('close-modal', ['id' => 'kod-ocr-modal']);
+            } else {
+                $this->addError('processing', 'No kods detected in image.');
+            }
+        } catch (Exception $e) {
+            $this->addError('processing', 'Failed to process image: '.$e->getMessage());
+            logger()->error('Vision API Error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+        } finally {
+            $this->processing = false;
+            $this->processingStep = '';
+        }
     }
 }

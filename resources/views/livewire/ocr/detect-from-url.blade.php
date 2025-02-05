@@ -14,12 +14,13 @@
                     required
                     class="w-full rounded-lg border border-gray-300 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-500 focus:border-lime-500 focus:outline-none focus:ring-1 focus:ring-lime-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-lime-400 dark:focus:ring-lime-400"
                     wire:model="imageUrl"
+                    :disabled="$processing"
                 >
             </div>
             <button
                 type="submit"
                 class="inline-flex items-center justify-center rounded-lg bg-lime-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:bg-lime-500 dark:hover:bg-lime-600 dark:focus:ring-offset-gray-800"
-                @if($processing) disabled @endif
+                :disabled="$processing"
             >
                 @if($processing)
                     <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -34,12 +35,41 @@
             </button>
         </div>
 
-        @error('imageUrl')
-            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-        @enderror
+        {{-- Processing State --}}
+        @if($processing)
+            <div class="text-center py-4">
+                <div class="inline-block animate-spin rounded-full h-5 w-5 border-2 border-lime-600 border-t-transparent"></div>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ $processingStep }}</p>
+            </div>
+        @endif
 
+        {{-- Results (if any) --}}
+        @if($detectedText && !$processing)
+            <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
+                <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Detected Text</h4>
+                <pre class="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-wrap">{{ $detectedText }}</pre>
+                
+                @if(count($detectedKods))
+                    <div class="mt-4">
+                        <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Found Kods</h4>
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            @foreach($detectedKods as $kod)
+                                <div class="inline-flex items-center rounded-full bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700 dark:bg-primary-400/10 dark:text-primary-400">
+                                    {{ $kod }}
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            </div>
+        @endif
+
+        {{-- Error Messages --}}
+        @error('imageUrl')
+            <p class="text-sm text-danger-600">{{ $message }}</p>
+        @enderror
         @error('processing')
-            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            <p class="text-sm text-danger-600">{{ $message }}</p>
         @enderror
     </form>
 </div>

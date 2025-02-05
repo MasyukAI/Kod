@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
@@ -44,19 +43,27 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
         'scopes' => ['openid', 'profile', 'email'],
+        'cloud' => [
+            'project_id' => env('GOOGLE_CLOUD_PROJECT_ID'),
+            'credentials_path' => env('GOOGLE_CLOUD_CREDENTIALS_PATH'),
+            'vision_api' => [
+                'enabled' => env('GOOGLE_CLOUD_VISION_ENABLED', true),
+                'region' => env('GOOGLE_CLOUD_REGION', 'global'),
+            ],
+        ],
     ],
 
     'apple' => [
         'client_id' => env('APPLE_CLIENT_ID'),
         'client_secret' => env('APPLE_CLIENT_SECRET'),
-        'redirect' => env('APPLE_REDIRECT_URI')
+        'redirect' => env('APPLE_REDIRECT_URI'),
     ],
 
     'microsoft' => [
         'client_id' => env('MICROSOFT_CLIENT_ID'),
         'client_secret' => env('MICROSOFT_CLIENT_SECRET'),
         'redirect' => env('MICROSOFT_REDIRECT_URI'),
-        'proxy' => env('MICROSOFT_PROXY')  // Optional, will be used for all requests
+        'proxy' => env('MICROSOFT_PROXY'),  // Optional, will be used for all requests
     ],
 
     'slack' => [

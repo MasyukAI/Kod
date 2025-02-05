@@ -10,23 +10,36 @@ use Livewire\Component;
 class DetectFromUrl extends Component
 {
     public $imageUrl = '';
-    public $processing = false;
+
+    public $processing;
+
+    public $detectedText;
+
+    protected $rules = [
+        'imageUrl' => ['required', 'url']
+    ];
+
+    protected $messages = [
+        'imageUrl.required' => 'Please enter an image URL.',
+        'imageUrl.url' => 'Please enter a valid URL.'
+    ];
 
     public function mount()
     {
-        // Create temp directory if it doesn't exist
-        if (!Storage::disk('public')->exists('captures')) {
-            Storage::disk('public')->makeDirectory('captures');
+        // Ensure temp directory exists
+        if (!Storage::exists('temp')) {
+            Storage::makeDirectory('temp');
         }
     }
 
     public function processUrl()
     {
-        $this->validate([
-            'imageUrl' => ['required', 'url']
-        ]);
+        $this->validate();
 
         try {
+            $this->processing = true;
+            $this->processingStep = 'Downloading image...';
+
             $response = Http::get($this->imageUrl);
 
             if ($response->successful()) {
@@ -35,23 +48,13 @@ class DetectFromUrl extends Component
                 if (str_starts_with($contentType, 'image/')) {
                     // Generate unique filename
                     $filename = 'url_' . Str::uuid() . '.jpg';
+                    $path = Storage::path('temp/' . $filename);
 
-                    // Store in captures directory
-                    Storage::disk('public')->put('captures/' . $filename, $response->body());
+                    // Save downloaded image
+                    file_put_contents($path, $response->body());
 
-                    // Simulate processing
-                    $this->processing = true;
-                    sleep(1);
-
-                    // Cleanup
-                    Storage::disk('public')->delete('captures/' . $filename);
-
-                    // For demo, randomly show success
-                    if (rand(0, 1)) {
-                        $this->dispatch('kod-detected', 'DEMO' . rand(100, 999));
-                    } else {
-                        $this->addError('processing', 'No kod detected in image.');
-                    }
+                    // Process the image using the parent's method
+                    $this->processImage($path);
                 } else {
                     $this->addError('imageUrl', 'The URL must point to an image file.');
                 }
@@ -59,10 +62,24 @@ class DetectFromUrl extends Component
                 $this->addError('imageUrl', 'Could not download the image from the URL.');
             }
         } catch (\Exception $e) {
-            $this->addError('imageUrl', 'An error occurred while processing the image URL.');
+            $this->addError('imageUrl', 'Failed to process the image URL: ' . $e->getMessage());
+            logger()->error('URL Processing Error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'url' => $this->imageUrl
+            ]);
         } finally {
+            // Cleanup
+            if (isset($path) && file_exists($path)) {
+                unlink($path);
+            }
             $this->processing = false;
             $this->imageUrl = '';
         }
     }
+
+//    public function render()
+//    {
+//        return view('livewire.ocr.detect-from-url');
+//    }
 }
