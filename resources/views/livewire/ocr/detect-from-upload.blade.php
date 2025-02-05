@@ -42,7 +42,7 @@
                 </div>
             </div>
 
-            <p class="mb-2 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop your image / file here or browse'"></p>
+            <p class="mb-2 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></p>
 
             <input
                 type="file"
