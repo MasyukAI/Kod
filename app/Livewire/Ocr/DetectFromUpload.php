@@ -74,12 +74,10 @@ final class DetectFromUpload extends Component
             $this->processingStep = 'Uploading image...';
             try {
                 // Store the uploaded file
-                $relativePath = $this->image->store('temp');
-                $this->imagePath = Storage::path($relativePath);
+                $this->imagePath = Storage::path($this->image->store('temp'));
 
                 logger()->info('File storage', [
-                    'relative_path' => $relativePath,
-                    'absolute_path' => $this->imagePath,
+                    'path' => $this->imagePath,
                     'exists' => file_exists($this->imagePath),
                 ]);
 
@@ -155,20 +153,15 @@ final class DetectFromUpload extends Component
 
         return $results;
     }
-protected function getMimeType(string $imagePath): string
-{
-    if (!file_exists($imagePath)) {
-        $relativePath = str_replace(storage_path('app') . '/', '', $imagePath);
-        $imagePath = storage_path('app/' . $relativePath);
-        logger()->info('Corrected file path', ['original' => $imagePath, 'corrected' => $imagePath]);
+
+    protected function getMimeType(string $imagePath): string
+    {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime = finfo_file($finfo, $imagePath);
+        finfo_close($finfo);
+
+        return $mime;
     }
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mime = finfo_file($finfo, $imagePath);
-    finfo_close($finfo);
-
-    return $mime;
-}
-
 
     protected function analyzeImage($imagePath)
     {
