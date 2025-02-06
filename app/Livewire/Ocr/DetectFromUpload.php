@@ -73,98 +73,100 @@ final class DetectFromUpload extends Component
             $this->processing = true;
             $this->processingStep = 'Uploading image...';
             try {
-                // Store the uploaded file
-                $this->imagePath = Storage::path($this->image->store('temp'));
+                // Store the uploaded file and get its relative path
+                $relativePath = $this->image->store('temp');
+                $this->imagePath = Storage::path($relativePath);
 
                 logger()->info('File storage', [
                     'path' => $this->imagePath,
                     'exists' => file_exists($this->imagePath),
                 ]);
 
-                $this->mime = $this->getMimeType($this->imagePath);
+                $this->mime = $this->getMimeType($relativePath);
 
                 logger()->info('File details', [
                     'size' => $this->image->getSize(),
                     'mime' => $this->mime,
                     'path' => $this->imagePath,
                 ]);
-    
+
                 $this->imagePath = $this->convert($this->imagePath);
-            // Process the image using the parent's method
-            $this->analyzeImage($this->imagePath);
-        } catch (RuntimeException $e) {
-            $this->processing = false;
-        } finally {
-            // Clean up temporary file
-            if (isset($this->imagePath)) {
-                Storage::delete($this->imagePath);
+                // Process the image using the parent's method
+                $this->analyzeImage($this->imagePath);
+            } catch (RuntimeException $e) {
+                $this->processing = false;
+            } finally {
+                // Clean up temporary file
+                if (isset($relativePath)) {
+                    Storage::delete($relativePath);
+                }
+                $this->image = null;
+                $this->processing = false;
+                $this->processingStep = '';
             }
-            $this->image = null;
-            $this->processing = false;
-            $this->processingStep = '';
-        }
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getAcceptableMimes(): array
-    {
-        $acceptableMimes = [
-            'image/jpeg',
-            'image/webp',
-            'image/png',
-            'image/gif',
-            'image/tiff',
-            'image/bmp',
-            'image/raw',
-            'image/ico',
-            'image/pdf',
-        ];
-
-        return $acceptableMimes;
-    }
-
-    /**
-     * Extract "kods" from a block of text.
-     */
-    public function extractKodsFromText(?string $texts): array
-    {
-        if (empty($texts)) {
-            return [];
         }
 
-        $results = [];
+        /**
+         * @return string[]
+         */
+        public function getAcceptableMimes(): array
+        {
+            $acceptableMimes = [
+                'image/jpeg',
+                'image/webp',
+                'image/png',
+                'image/gif',
+                'image/tiff',
+                'image/bmp',
+                'image/raw',
+                'image/ico',
+                'image/pdf',
+            ];
 
-        // This pattern captures any text inside angle brackets
-        $pattern = '/<([^>]*)>/';
+            return $acceptableMimes;
+        }
 
-        if (preg_match_all($pattern, $texts, $matches)) {
-            foreach ($matches[1] as $innerText) {
-                // Remove all whitespace from the captured text
-                $innerNoSpace = preg_replace('/\s+/', '', $innerText);
+        /**
+         * Extract "kods" from a block of text.
+         */
+        public function extractKodsFromText(?string $texts): array
+        {
+            if (empty($texts)) {
+                return [];
+            }
 
-                // Validate that the stripped text contains only allowed characters
-                if (preg_match('/^[a-zA-Z0-9~._@\/-]+$/', $innerNoSpace)) {
-                    $results[] = $innerNoSpace;
+            $results = [];
+
+            // This pattern captures any text inside angle brackets
+            $pattern = '/<([^>]*)>/';
+
+            if (preg_match_all($pattern, $texts, $matches)) {
+                foreach ($matches[1] as $innerText) {
+                    // Remove all whitespace from the captured text
+                    $innerNoSpace = preg_replace('/\s+/', '', $innerText);
+
+                    // Validate that the stripped text contains only allowed characters
+                    if (preg_match('/^[a-zA-Z0-9~._@\/-]+$/', $innerNoSpace)) {
+                        $results[] = $innerNoSpace;
+                    }
                 }
             }
+
+            return $results;
         }
 
-        return $results;
-    }
+        protected function getMimeType(string $relativePath): string
+        {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $content = Storage::get($relativePath);
+            $mime = finfo_buffer($finfo, $content);
+            finfo_close($finfo);
 
-    protected function getMimeType(string $imagePath): string
-    {
-        $finfo = finfo_open(FILEINFO_MIME_TYPE);
-        $mime = finfo_file($finfo, $imagePath);
-        finfo_close($finfo);
+            return $mime;
+        }
 
-        return $mime;
-    }
-
-    protected function analyzeImage($imagePath)
-    {
+        protected function analyzeImage($imagePath)
+        {
         $visionService = new GoogleVisionService();
 
         $this->reset(['detectedText', 'detectedKods']);
