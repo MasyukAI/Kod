@@ -32,15 +32,10 @@ final class DetectFromUpload extends Component
 
     public string $mime = '';
 
-    public function updatedImage()
+    public function startProcessing()
     {
-        $this->processing = true;
-        $this->processingStep = 'Uploading image...';
-
-        if ($this->image) {
-            $this->validate();
-            $this->process();
-        }
+        $this->validate();
+        $this->process();
     }
 
     public function convert($imagePath)
@@ -69,12 +64,14 @@ final class DetectFromUpload extends Component
         return $imagePath;
     }
 
-    public function process(): void
-    {
-        try {
-            // Store the uploaded file
-            $this->imagePath = Storage::path($this->image->store('temp'));
-
+    
+        public function process(): void
+        {
+            $this->processing = true;
+            $this->processingStep = 'Uploading image...';
+            try {
+                // Store the uploaded file
+                $this->imagePath = Storage::path($this->image->store('temp'));
             $this->mime = $this->getMimeType($this->imagePath);
 
             $this->imagePath = $this->convert($this->imagePath);

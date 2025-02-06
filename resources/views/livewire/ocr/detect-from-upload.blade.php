@@ -44,16 +44,57 @@
 
             <div class="pt-5 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></div>
 
-            <input
-                type="file"
-                class="hidden"
-{{--                accept="image/*"--}}
-                x-ref="fileInput"
-                wire:model="image"
-                :disabled="$processing"
-            />
-        </div>
-
+            
+                        <input
+                            type="file"
+                            class="hidden"
+                            accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.raw,.pdf"
+                            x-ref="fileInput"
+                            wire:model.defer="image"
+                            @change="checkFileType"
+                            :disabled="$processing"
+                        />
+                    </div>
+            
+                    <script>
+                        function checkFileType(event) {
+                            const fileInput = event.target;
+                            if (fileInput.files.length > 0) {
+                                const file = fileInput.files[0];
+                                const allowedMimes = [
+                                    'image/jpeg',
+                                    'image/webp',
+                                    'image/png',
+                                    'image/gif',
+                                    'image/tiff',
+                                    'image/bmp',
+                                    'image/raw',
+                                    'image/ico',
+                                    'image/pdf',
+                                ];
+            
+                                if (!allowedMimes.includes(file.type)) {
+                                    alert('Invalid file type. Please upload an image.');
+                                    fileInput.value = ''; // Clear the file input
+                                    return;
+                                }
+            
+                                // If the file type is valid, set the Livewire property
+                                @this.upload('image', file, (uploadedFilename) => {
+                                    // Success callback
+                                    @this.call('startProcessing');
+                                }, () => {
+                                    // Error callback (optional)
+                                    alert('Upload failed.');
+                                    fileInput.value = '';
+                                }, (event) => {
+                                    // Progress callback (optional)
+                                    // You can update a progress bar here if needed
+                                });
+                            }
+                        }
+                    </script>
+            
         <!-- Upload Progress -->
         <div x-show="uploading" class="space-y-2">
             <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
