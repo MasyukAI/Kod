@@ -83,9 +83,10 @@
                                 @this.upload('image', file, (uploadedFilename) => {
                                     // Success callback
                                     @this.call('startProcessing');
-                                }, () => {
-                                    // Error callback (optional)
-                                    alert('Upload failed.');
+                                }, (error) => {
+                                    // Error callback
+                                    console.error('Upload failed:', error);
+                                    alert('Upload failed: ' + error);
                                     fileInput.value = '';
                                 }, (event) => {
                                     // Progress callback (optional)

@@ -44,14 +44,17 @@ final class DetectFromUpload extends Component
         if (mb_stripos($this->mime, 'heic') !== false) {
             try {
                 $this->processingStep = 'Converting image...';
+                logger()->info('Converting HEIC to JPEG', ['path' => $imagePath]);
                 if (PHP_OS_FAMILY === 'Darwin') {
                     HeicToJpg::convertOnMac($imagePath)->saveAs($imagePath.'.jpg');
                 } else {
                     HeicToJpg::convert($imagePath)->saveAs($imagePath.'.jpg');
                 }
+                logger()->info('HEIC to JPEG conversion successful', ['path' => $imagePath.'.jpg']);
 
                 return $imagePath.'.jpg';
             } catch (Exception $e) {
+                logger()->error('HEIC to JPEG conversion failed', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
                 throw new RuntimeException('Failed to convert HEIC to JPEG: '.$e->getMessage());
             }
         } elseif (! in_array($this->mime, $this->getAcceptableMimes())) {
@@ -72,10 +75,15 @@ final class DetectFromUpload extends Component
             try {
                 // Store the uploaded file
                 $this->imagePath = Storage::path($this->image->store('temp'));
-            $this->mime = $this->getMimeType($this->imagePath);
-
-            $this->imagePath = $this->convert($this->imagePath);
-
+                $this->mime = $this->getMimeType($this->imagePath);
+    
+                logger()->info('File details', [
+                    'size' => $this->image->getSize(),
+                    'mime' => $this->mime,
+                    'path' => $this->imagePath,
+                ]);
+    
+                $this->imagePath = $this->convert($this->imagePath);
             // Process the image using the parent's method
             $this->analyzeImage($this->imagePath);
         } catch (RuntimeException $e) {
