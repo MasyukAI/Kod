@@ -75,8 +75,14 @@ final class DetectFromUpload extends Component
             try {
                 // Store the uploaded file
                 $this->imagePath = Storage::path($this->image->store('temp'));
+
+                logger()->info('File storage', [
+                    'path' => $this->imagePath,
+                    'exists' => file_exists($this->imagePath),
+                ]);
+
                 $this->mime = $this->getMimeType($this->imagePath);
-    
+
                 logger()->info('File details', [
                     'size' => $this->image->getSize(),
                     'mime' => $this->mime,

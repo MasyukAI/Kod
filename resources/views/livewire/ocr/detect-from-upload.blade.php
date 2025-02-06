@@ -82,7 +82,9 @@
                                 // If the file type is valid, set the Livewire property
                                 @this.upload('image', file, (uploadedFilename) => {
                                     // Success callback
-                                    @this.call('startProcessing');
+                                    setTimeout(() => {
+                                        @this.call('startProcessing');
+                                    }, 500); // 500ms delay
                                 }, (error) => {
                                     // Error callback
                                     console.error('Upload failed:', error);
