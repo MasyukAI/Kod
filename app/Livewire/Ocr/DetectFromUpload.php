@@ -97,7 +97,7 @@ final class DetectFromUpload extends Component
                 $this->processing = false;
             } finally {
                 // Clean up temporary file
-                if (isset($relativePath)) {
+                if (isset($relativePath) && Storage::exists($relativePath)) {
                     Storage::delete($relativePath);
                 }
                 $this->image = null;
@@ -154,16 +154,19 @@ final class DetectFromUpload extends Component
 
             return $results;
         }
+protected function getMimeType(string $relativePath): string
+{
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $content = Storage::get($relativePath);
+    if ($content !== null) {
+        $mime = finfo_buffer($finfo, $content);
+    } else {
+        $mime = 'application/octet-stream'; // Default MIME type if file not found
+    }
+    finfo_close($finfo);
 
-        protected function getMimeType(string $relativePath): string
-        {
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $content = Storage::get($relativePath);
-            $mime = finfo_buffer($finfo, $content);
-            finfo_close($finfo);
-
-            return $mime;
-        }
+    return $mime;
+}
 
         protected function analyzeImage($imagePath)
         {
