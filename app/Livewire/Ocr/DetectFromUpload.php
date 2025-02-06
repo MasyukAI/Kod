@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Ocr;
 
 use App\Services\GoogleVisionService;
+use Exception;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -14,7 +15,7 @@ final class DetectFromUpload extends Component
 {
     use WithFileUploads;
 
-    #[Validate('required|image|max:10240', as: 'image')] // max 10MB
+    #[Validate('required|max:10240')] // max 10MB
     public $image = null;  // Bound to file input
 
     public $detectedKods = [];
@@ -67,10 +68,13 @@ final class DetectFromUpload extends Component
 
             $result = $this->visionService->detectKods($imagePath);
 
-            dd($result);
+            $this->detectedKods = $result;
 
-            $this->detectedText = $result['fullText'];
-            $this->detectedKods = $result['kods'];
+            if (count($this->detectedKods) === 1) {
+                redirect()->to(config('app.url').'/'.$this->detectedKods[0]);
+
+                return;
+            }
 
             if (! empty($this->detectedKods)) {
                 foreach ($this->detectedKods as $kod) {

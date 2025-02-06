@@ -47,7 +47,7 @@
             <input
                 type="file"
                 class="hidden"
-                accept="image/*"
+{{--                accept="image/*"--}}
                 x-ref="fileInput"
                 wire:model="image"
                 :disabled="$processing"
