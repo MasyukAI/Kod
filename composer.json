@@ -85,7 +85,8 @@
         "tapp/filament-auditing": "^3.0",
         "tightenco/parental": "^1.4",
         "wearepixel/laravel-cart": "^1.0",
-        "ysfkaya/filament-phone-input": "^3.1.4"
+        "ysfkaya/filament-phone-input": "^3.1.4",
+        "ext-fileinfo": "*"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",

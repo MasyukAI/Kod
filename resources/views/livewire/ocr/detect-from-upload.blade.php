@@ -48,14 +48,14 @@
                         <input
                             type="file"
                             class="hidden"
-                            accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.raw,.pdf"
+                            accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf"
                             x-ref="fileInput"
                             wire:model.defer="image"
                             @change="checkFileType"
                             :disabled="isProcessing"
                         />
                     </div>
-            
+
                     <script>
                         function checkFileType(event) {
                             const fileInput = event.target;
@@ -63,22 +63,32 @@
                                 const file = fileInput.files[0];
                                 const allowedMimes = [
                                     'image/jpeg',
-                                    'image/webp',
                                     'image/png',
+                                    'image/webp',
                                     'image/gif',
                                     'image/tiff',
+                                    'image/tif',
                                     'image/bmp',
-                                    'image/raw',
+                                    'image/x-ms-bmp',
+                                    'image/x-icon',
                                     'image/ico',
-                                    'image/pdf',
+                                    'image/heic',
+                                    'image/heif',
+                                    'image/x-canon-cr2',  // Canon RAW
+                                    'image/x-nikon-nef',   // Nikon RAW
+                                    'image/x-sony-arw',    // Sony RAW
+                                    'image/x-fuji-raf',    // Fujifilm RAW
+                                    'image/x-panasonic-rw2', // Panasonic RAW
+                                    'image/x-adobe-dng',   // Adobe RAW
+                                    'application/pdf'
                                 ];
-            
+
                                 if (!allowedMimes.includes(file.type)) {
                                     alert('Invalid file type. Please upload an image.');
                                     fileInput.value = ''; // Clear the file input
                                     return;
                                 }
-            
+
                                 // If the file type is valid, set the Livewire property
                                 @this.upload('image', file, (uploadedFilename) => {
                                     // Success callback
@@ -97,7 +107,7 @@
                             }
                         }
                     </script>
-            
+
         <!-- Upload Progress -->
         <div x-show="uploading" class="space-y-2">
             <div class="h-2 bg-gray-200 rounded-full overflow-hidden">

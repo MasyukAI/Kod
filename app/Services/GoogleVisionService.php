@@ -8,6 +8,7 @@ use Exception;
 use Google\Cloud\Vision\V1\Feature\Type;
 use Google\Cloud\Vision\V1\ImageAnnotatorClient;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
 use RuntimeException;
 
@@ -25,18 +26,17 @@ final class GoogleVisionService
     }
 
     /**
-     * Detect text in an image by path.
+     * Detect text in an image by relative path.
      */
-    public function detectText(string $imagePath, string $mime): ?string
+    public function detectText(string $relativePath, string $mime): ?string
     {
         try {
-            // Validate that the file exists
-            if (! file_exists($imagePath)) {
-                throw new RuntimeException("Image file does not exist: {$imagePath}");
-            }
 
-            // Prepare the image resource for annotation
-            $imageResource = fopen($imagePath, 'r');
+            $imageResource = Storage::disk('local')->get($relativePath);
+
+            if ($imageResource === null) {
+                throw new RuntimeException("Image file not found: {$relativePath}");
+            }
 
             // Request text detection (OCR)
             $response = $this->client->annotateImage(
@@ -62,14 +62,8 @@ final class GoogleVisionService
 
             return $fullText;
         } catch (Exception $e) {
-            // Log the error
-            Log::error('Google Vision API Error', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
             throw $e; // Rethrow or handle as needed
         } finally {
-            // Ensure we always close the client connection
             $this->client->close();
         }
     }
