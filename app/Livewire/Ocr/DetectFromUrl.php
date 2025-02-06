@@ -37,6 +37,7 @@ class DetectFromUrl extends Component
         $this->validate();
 
         try {
+            $this->dispatch('set-processing', true)->to(DetectFromUrl::class);
             $this->processing = true;
             $this->processingStep = 'Downloading image...';
 
@@ -73,6 +74,7 @@ class DetectFromUrl extends Component
             if (isset($path) && file_exists($path)) {
                 unlink($path);
             }
+            $this->dispatch('set-processing', false)->to(DetectFromUrl::class);
             $this->processing = false;
             $this->imageUrl = '';
         }

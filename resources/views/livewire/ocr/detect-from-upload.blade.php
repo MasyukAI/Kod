@@ -4,12 +4,12 @@
             uploading: false,
             progress: 0,
             isDragging: false,
-            isProcessing: false
+            isProcessing: false,
         }"
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
         @drop.prevent="isDragging = false"
-        x-on:livewire-upload-start="uploading = true"
+        x-on:livewire-upload-start="uploading = true; isProcessing = false"
         x-on:livewire-upload-finish="uploading = false; isProcessing = true"
         x-on:livewire-upload-cancel="uploading = false; isProcessing = false"
         x-on:livewire-upload-error="uploading = false; isProcessing = false"
@@ -18,6 +18,7 @@
     >
         <!-- Drag-and-Drop Area -->
         <div
+            wire:ignore
             class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-5 transition-colors duration-200"
             :class="{
                 'border-gray-300 hover:border-gray-400 dark:border-gray-700 dark:hover:border-gray-600': !isDragging && !isProcessing,
@@ -44,7 +45,6 @@
 
             <div class="pt-5 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></div>
 
-            
                         <input
                             type="file"
                             class="hidden"
@@ -52,7 +52,7 @@
                             x-ref="fileInput"
                             wire:model.defer="image"
                             @change="checkFileType"
-                            :disabled="$processing"
+                            :disabled="isProcessing"
                         />
                     </div>
             
