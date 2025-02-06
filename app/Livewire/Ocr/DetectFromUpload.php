@@ -71,7 +71,7 @@ final class DetectFromUpload extends Component
 
         try {
             // Store the uploaded file and get its relative path, explicitly using the 'local' disk
-            $relativePath = $this->image->store('temp', 'local');
+            $relativePath = $this->image->store('temp');
             $this->imagePath = Storage::disk('local')->path($relativePath);
 
             // Determine MIME type based on extension

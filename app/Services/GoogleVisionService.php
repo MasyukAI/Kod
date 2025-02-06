@@ -38,10 +38,18 @@ final class GoogleVisionService
                 throw new RuntimeException("Image file not found: {$relativePath}");
             }
 
+            // Determine the feature type based on MIME type
+            $documentMimeTypes = [
+                'application/pdf' => true,
+            ];
+
+            $featureType = isset($documentMimeTypes[$mime]) ? Type::DOCUMENT_TEXT_DETECTION : Type::TEXT_DETECTION;
+
+
             // Request text detection (OCR)
             $response = $this->client->annotateImage(
                 $imageResource,
-                [Type::TEXT_DETECTION]
+                [$featureType]
             );
 
             // Check for top-level errors in the response
