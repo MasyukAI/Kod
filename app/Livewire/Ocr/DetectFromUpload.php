@@ -26,8 +26,6 @@ final class DetectFromUpload extends Component
 
     public bool $processing = false;
 
-    public string $processingStep = '';
-
     public $detectedText;
 
     public string $mime = '';
