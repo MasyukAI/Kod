@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Maestroerror\HeicToJpg;
+use RuntimeException;
 
 final class DetectFromUpload extends Component
 {
@@ -18,79 +20,165 @@ final class DetectFromUpload extends Component
     #[Validate('required|max:10240')] // max 10MB
     public $image = null;  // Bound to file input
 
-    public $detectedKods = [];
+    public array $detectedKods = [];
 
-    public $processingStep;
+    public string $imagePath = '';
+
+    public bool $processing = false;
+
+    public string $processingStep = '';
 
     public $detectedText;
 
-    protected ?GoogleVisionService $visionService = null;
+    public string $mime = '';
 
-    // Automatically upload/scan when $image is updated
     public function updatedImage()
     {
+        $this->processing = true;
+        $this->processingStep = 'Uploading image...';
+
         if ($this->image) {
-            $this->upload();
+            $this->validate();
+            $this->process();
         }
     }
 
-    public function upload()
+    public function convert($imagePath)
     {
-        $this->validate();
+        // If the image is HEIC, convert it to JPEG
+        if (mb_stripos($this->mime, 'heic') !== false) {
+            try {
+                $this->processingStep = 'Converting image...';
+                if (PHP_OS_FAMILY === 'Darwin') {
+                    HeicToJpg::convertOnMac($imagePath)->saveAs($imagePath.'.jpg');
+                } else {
+                    HeicToJpg::convert($imagePath)->saveAs($imagePath.'.jpg');
+                }
 
+                return $imagePath.'.jpg';
+            } catch (Exception $e) {
+                throw new RuntimeException('Failed to convert HEIC to JPEG: '.$e->getMessage());
+            }
+        } elseif (! in_array($this->mime, $this->getAcceptableMimes())) {
+            // If not HEIC and not in the list of acceptable formats, throw an error
+            $errorMessage = "Unsupported image format: {$this->mime}";
+            $this->addError('image', $errorMessage);
+            throw new RuntimeException($errorMessage);
+        }
+
+        return $imagePath;
+    }
+
+    public function process(): void
+    {
         try {
-            $this->processing = true;
-            $this->processingStep = 'Uploading image...';
-
             // Store the uploaded file
-            $path = $this->image->store('temp');
+            $this->imagePath = Storage::path($this->image->store('temp'));
+
+            $this->mime = $this->getMimeType($this->imagePath);
+
+            $this->imagePath = $this->convert($this->imagePath);
 
             // Process the image using the parent's method
-            $this->processImage(Storage::path($path));
-
+            $this->analyzeImage($this->imagePath);
+        } catch (RuntimeException $e) {
+            $this->processing = false;
         } finally {
             // Clean up temporary file
-            if (isset($path)) {
-                Storage::delete($path);
+            if (isset($this->imagePath)) {
+                Storage::delete($this->imagePath);
             }
             $this->image = null;
+            $this->processing = false;
+            $this->processingStep = '';
         }
     }
 
-    protected function processImage($imagePath)
+    /**
+     * @return string[]
+     */
+    public function getAcceptableMimes(): array
     {
-        $this->visionService = new GoogleVisionService();
-        $this->processing = true;
+        $acceptableMimes = [
+            'image/jpeg',
+            'image/webp',
+            'image/png',
+            'image/gif',
+            'image/tiff',
+            'image/bmp',
+            'image/raw',
+            'image/ico',
+            'image/pdf',
+        ];
+
+        return $acceptableMimes;
+    }
+
+    /**
+     * Extract "kods" from a block of text.
+     */
+    public function extractKodsFromText(?string $texts): array
+    {
+        if (empty($texts)) {
+            return [];
+        }
+
+        $results = [];
+
+        // This pattern captures any text inside angle brackets
+        $pattern = '/<([^>]*)>/';
+
+        if (preg_match_all($pattern, $texts, $matches)) {
+            foreach ($matches[1] as $innerText) {
+                // Remove all whitespace from the captured text
+                $innerNoSpace = preg_replace('/\s+/', '', $innerText);
+
+                // Validate that the stripped text contains only allowed characters
+                if (preg_match('/^[a-zA-Z0-9~._@\/-]+$/', $innerNoSpace)) {
+                    $results[] = $innerNoSpace;
+                }
+            }
+        }
+
+        return $results;
+    }
+
+    protected function getMimeType(string $imagePath): string
+    {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime = finfo_file($finfo, $imagePath);
+        finfo_close($finfo);
+
+        return $mime;
+    }
+
+    protected function analyzeImage($imagePath)
+    {
+        $visionService = new GoogleVisionService();
+
         $this->reset(['detectedText', 'detectedKods']);
 
         try {
-            $this->processingStep = 'Analyzing image with Google Vision API...';
+            $this->processingStep = 'Analyzing image...';
 
-            $result = $this->visionService->detectKods($imagePath);
+            $result = $visionService->detectText($imagePath, $this->mime);
 
-            $this->detectedKods = $result;
+            $this->detectedKods = $this->extractKodsFromText($result);
 
             if (count($this->detectedKods) === 1) {
                 redirect()->to(config('app.url').'/'.$this->detectedKods[0]);
 
                 return;
             }
+            if (count($this->detectedKods) > 1) {
+                dd('count more than 1');
 
-            if (! empty($this->detectedKods)) {
-                foreach ($this->detectedKods as $kod) {
-                    $this->handleKodDetected($kod);
-                }
-                // Close modal after successful detection
-                $this->dispatch('close-modal', ['id' => 'kod-ocr-modal']);
-            } else {
-                $this->addError('processing', 'No kods detected in image.');
+                return;
             }
+            $this->addError('processing', 'No kods detected in image.');
+
         } catch (Exception $e) {
             $this->addError('processing', 'Failed to process image: '.$e->getMessage());
-            logger()->error('Vision API Error', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
         } finally {
             $this->processing = false;
             $this->processingStep = '';

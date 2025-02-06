@@ -74,15 +74,15 @@
         </div>
 
         @error('image')
-            <p class="text-sm text-danger-600">{{ $message }}</p>
+            <p class="text-sm text-center text-red-600">{{ $message }}</p>
         @enderror
     </div>
 
     <!-- Livewire Loading Indicator -->
-    <div wire:loading wire:target="image" class="text-center py-4">
-        <div class="inline-block animate-spin rounded-full h-5 w-5 border-2 border-blue-600 border-t-transparent"></div>
-        <p class="mt-2 text-sm text-gray-600">{{ $processingStep }}</p>
-    </div>
+{{--    <div wire:loading wire:target="image" class="text-center py-4">--}}
+{{--        <div class="inline-block animate-spin rounded-full h-5 w-5 border-2 border-blue-600 border-t-transparent"></div>--}}
+{{--        <p class="mt-2 text-sm text-gray-600">{{ $processingStep }}</p>--}}
+{{--    </div>--}}
 
     <!-- Show Results (if any) -->
     @if($detectedText && !$processing)
