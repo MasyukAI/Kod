@@ -18,11 +18,14 @@ final class GoogleVisionService
 
     public ImageManager $imageManager;
 
-    public function __construct()
+    private OcrLoggerService $logger;
+
+    public function __construct(OcrLoggerService $logger)
     {
         $this->client = new ImageAnnotatorClient([
             'credentials' => config('services.google.cloud.credentials_path'),
         ]);
+        $this->logger = $logger;
     }
 
     /**
@@ -31,11 +34,14 @@ final class GoogleVisionService
     public function detectText(string $relativePath, string $mime): ?string
     {
         try {
+            $this->logger->logOcrStart($relativePath);
 
             $imageResource = Storage::disk('local')->get($relativePath);
 
             if ($imageResource === null) {
-                throw new RuntimeException("Image file not found: {$relativePath}");
+                $error = "Image file not found: {$relativePath}";
+                $this->logger->logOcrError($error);
+                throw new RuntimeException($error);
             }
 
             // Determine the feature type based on MIME type
@@ -44,7 +50,6 @@ final class GoogleVisionService
             ];
 
             $featureType = isset($documentMimeTypes[$mime]) ? Type::DOCUMENT_TEXT_DETECTION : Type::TEXT_DETECTION;
-
 
             // Request text detection (OCR)
             $response = $this->client->annotateImage(
@@ -55,7 +60,9 @@ final class GoogleVisionService
             // Check for top-level errors in the response
             if ($response->hasError()) {
                 $message = $response->getError()->getMessage() ?? 'Unknown error';
-                throw new RuntimeException('Vision API Error: '.$message);
+                $error = 'Vision API Error: ' . $message;
+                $this->logger->logOcrError($error);
+                throw new RuntimeException($error);
             }
 
             // Retrieve text annotations from the response
@@ -65,11 +72,18 @@ final class GoogleVisionService
 
             // Only run extractKodsFromText if $fullText is not empty
             if (empty($fullText)) {
+                $this->logger->logOcrComplete($relativePath, null);
                 return null;
             }
 
+            $this->logger->logOcrComplete($relativePath, $fullText);
             return $fullText;
         } catch (Exception $e) {
+            $this->logger->logOcrError($e->getMessage(), [
+                'exception' => get_class($e),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
             throw $e; // Rethrow or handle as needed
         } finally {
             $this->client->close();

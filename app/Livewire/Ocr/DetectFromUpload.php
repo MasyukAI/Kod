@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Ocr;
 
 use App\Services\GoogleVisionService;
+use App\Services\OcrLoggerService;
 use Exception;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
@@ -16,6 +17,8 @@ use RuntimeException;
 final class DetectFromUpload extends Component
 {
     use WithFileUploads;
+
+    private OcrLoggerService $logger;
 
     #[Validate('required|max:10240')] // max 10MB
     public $image = null;  // Bound to file input
@@ -30,6 +33,11 @@ final class DetectFromUpload extends Component
 
     public string $mime = '';
 
+    public function boot(OcrLoggerService $logger)
+    {
+        $this->logger = $logger;
+    }
+
     public function startProcessing(): void
     {
         $this->validate();
@@ -38,29 +46,48 @@ final class DetectFromUpload extends Component
 
     public function convert($imagePath)
     {
-        // If the image is HEIC, convert it to JPEG
-        if (mb_stripos($this->mime, 'heic') !== false) {
-            try {
-                $jpgPath = $imagePath.'.jpg';
+        try {
+            $this->logger->logConversionStart($imagePath, $this->mime);
 
-                if (PHP_OS_FAMILY === 'Darwin') {
-                    HeicToJpg::convertOnMac($imagePath)->saveAs($jpgPath);
-                } else {
-                    HeicToJpg::convert($imagePath)->saveAs($jpgPath);
+            // If the image is HEIC, convert it to JPEG
+            if (mb_stripos($this->mime, 'heic') !== false) {
+                try {
+                    $jpgPath = $imagePath.'.jpg';
+
+                    if (PHP_OS_FAMILY === 'Darwin') {
+                        HeicToJpg::convertOnMac($imagePath)->saveAs($jpgPath);
+                    } else {
+                        HeicToJpg::convert($imagePath)->saveAs($jpgPath);
+                    }
+
+                    $this->logger->logConversionComplete($jpgPath);
+                    return $jpgPath;
+                } catch (Exception $e) {
+                    $error = 'Failed to convert HEIC to JPEG: '.$e->getMessage();
+                    $this->logger->logConversionError($error, [
+                        'exception' => get_class($e),
+                        'file' => $e->getFile(),
+                        'line' => $e->getLine(),
+                    ]);
+                    throw new RuntimeException($error);
                 }
-
-                return $jpgPath;
-            } catch (Exception $e) {
-                throw new RuntimeException('Failed to convert HEIC to JPEG: '.$e->getMessage());
+            } elseif (! in_array($this->mime, $this->getAcceptableMimes())) {
+                // If not HEIC and not in the list of acceptable formats, throw an error
+                $errorMessage = "Unsupported image format: {$this->mime}";
+                $this->addError('image', $errorMessage);
+                $this->logger->logConversionError($errorMessage);
+                throw new RuntimeException($errorMessage);
             }
-        } elseif (! in_array($this->mime, $this->getAcceptableMimes())) {
-            // If not HEIC and not in the list of acceptable formats, throw an error
-            $errorMessage = "Unsupported image format: {$this->mime}";
-            $this->addError('image', $errorMessage);
-            throw new RuntimeException($errorMessage);
-        }
 
-        return $imagePath;
+            return $imagePath;
+        } catch (Exception $e) {
+            $this->logger->logConversionError($e->getMessage(), [
+                'exception' => get_class($e),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+            throw $e;
+        }
     }
 
     public function process(): void
@@ -71,6 +98,8 @@ final class DetectFromUpload extends Component
             // Store the uploaded file and get its relative path, explicitly using the 'local' disk
             $relativePath = $this->image->store('temp');
             $this->imagePath = Storage::disk('local')->path($relativePath);
+
+            $this->logger->logImageUpload($relativePath, $this->mime);
 
             // Determine MIME type based on extension
             $this->mime = $this->getMimeType($this->imagePath);
@@ -157,12 +186,13 @@ final class DetectFromUpload extends Component
             }
         }
 
+        $this->logger->logKodExtraction($results);
         return $results;
     }
 
     protected function analyzeImage($imagePath)
     {
-        $visionService = new GoogleVisionService();
+        $visionService = app(GoogleVisionService::class);
 
         $this->reset(['detectedText', 'detectedKods']);
 
