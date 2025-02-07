@@ -41,6 +41,7 @@ final class DetectFromUpload extends Component
     public function startProcessing(): void
     {
         $this->validate();
+        $this->logger->logProcessingState('started');
         $this->process();
     }
 
@@ -106,9 +107,10 @@ final class DetectFromUpload extends Component
 
             $this->imagePath = $this->convert($this->imagePath);
 
-            // Process the image using the parent's method
+            // Process the image
             $this->analyzeImage($this->imagePath);
         } catch (RuntimeException $e) {
+            $this->logger->logProcessingState('failed', ['error' => $e->getMessage()]);
             $this->processing = false;
         }
     }
@@ -116,11 +118,13 @@ final class DetectFromUpload extends Component
     public function cleanup($relativePath)
     {
         if (isset($relativePath) && Storage::disk('local')->exists($relativePath)) {
+            $this->logger->logCleanup($relativePath);
             Storage::disk('local')->delete($relativePath);
         }
 
         $this->image = null;
         $this->processing = false;
+        $this->logger->logProcessingState('completed');
     }
 
     /**
@@ -166,6 +170,7 @@ final class DetectFromUpload extends Component
     public function extractKodsFromText(?string $texts): array
     {
         if (empty($texts)) {
+            $this->logger->logKodExtractionFailure($texts ?? '');
             return [];
         }
 
@@ -186,7 +191,12 @@ final class DetectFromUpload extends Component
             }
         }
 
-        $this->logger->logKodExtraction($results);
+        if (empty($results)) {
+            $this->logger->logKodExtractionFailure($texts);
+        } else {
+            $this->logger->logKodExtraction($results);
+        }
+
         return $results;
     }
 
@@ -200,24 +210,39 @@ final class DetectFromUpload extends Component
             $relativePath = str_replace(Storage::disk('local')->path(''), '', $imagePath);
 
             $result = $visionService->detectText($relativePath, $this->mime);
-
-            defer(fn () => $this->cleanup($relativePath));
+            
+            $this->detectedText = $result;
+            
+            if (empty($result)) {
+                $this->logger->logProcessingState('no_text_detected');
+                $this->addError('processing', 'No text detected in image.');
+                $this->processing = false;
+                return;
+            }
 
             $this->detectedKods = $this->extractKodsFromText($result);
 
             if (count($this->detectedKods) === 1) {
+                $this->logger->logRedirect($this->detectedKods[0]);
                 redirect()->to(config('app.url').'/'.$this->detectedKods[0]);
-
                 return;
             }
+            
             if (count($this->detectedKods) > 1) {
+                $this->logger->logMultipleKods($this->detectedKods);
                 dd('count more than 1');
-
                 return;
             }
+
+            $this->logger->logProcessingState('no_kods_detected');
             $this->addError('processing', 'No kods detected in image.');
             $this->processing = false;
         } catch (Exception $e) {
+            $this->logger->logProcessingState('error', [
+                'error' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
+            ]);
             $this->addError('processing', 'Failed to process image: '.$e->getMessage());
         }
     }

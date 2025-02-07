@@ -4,15 +4,21 @@
             uploading: false,
             progress: 0,
             isDragging: false,
-            isProcessing: false,
+            isProcessing: @entangle('processing'),
+            resetState() {
+                this.uploading = false;
+                this.progress = 0;
+                this.isDragging = false;
+                this.isProcessing = false;
+            }
         }"
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
         @drop.prevent="isDragging = false"
         x-on:livewire-upload-start="uploading = true; isProcessing = false"
         x-on:livewire-upload-finish="uploading = false; isProcessing = true"
-        x-on:livewire-upload-cancel="uploading = false; isProcessing = false"
-        x-on:livewire-upload-error="uploading = false; isProcessing = false"
+        x-on:livewire-upload-cancel="resetState()"
+        x-on:livewire-upload-error="resetState()"
         x-on:livewire-upload-progress="progress = $event.detail.progress"
         class="space-y-4"
     >
@@ -45,68 +51,68 @@
 
             <div class="pt-5 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></div>
 
-                        <input
-                            type="file"
-                            class="hidden"
-                            accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf"
-                            x-ref="fileInput"
-                            wire:model.defer="image"
-                            @change="checkFileType"
-                            :disabled="isProcessing"
-                        />
-                    </div>
+            <input
+                type="file"
+                class="hidden"
+                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf"
+                x-ref="fileInput"
+                wire:model.defer="image"
+                @change="checkFileType"
+                :disabled="isProcessing"
+            />
+        </div>
 
-                    <script>
-                        function checkFileType(event) {
-                            const fileInput = event.target;
-                            if (fileInput.files.length > 0) {
-                                const file = fileInput.files[0];
-                                const allowedMimes = [
-                                    'image/jpeg',
-                                    'image/png',
-                                    'image/webp',
-                                    'image/gif',
-                                    'image/tiff',
-                                    'image/tif',
-                                    'image/bmp',
-                                    'image/x-ms-bmp',
-                                    'image/x-icon',
-                                    'image/ico',
-                                    'image/heic',
-                                    'image/heif',
-                                    'image/x-canon-cr2',  // Canon RAW
-                                    'image/x-nikon-nef',   // Nikon RAW
-                                    'image/x-sony-arw',    // Sony RAW
-                                    'image/x-fuji-raf',    // Fujifilm RAW
-                                    'image/x-panasonic-rw2', // Panasonic RAW
-                                    'image/x-adobe-dng',   // Adobe RAW
-                                    'application/pdf'
-                                ];
+        <script>
+            function checkFileType(event) {
+                const fileInput = event.target;
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const allowedMimes = [
+                        'image/jpeg',
+                        'image/png',
+                        'image/webp',
+                        'image/gif',
+                        'image/tiff',
+                        'image/tif',
+                        'image/bmp',
+                        'image/x-ms-bmp',
+                        'image/x-icon',
+                        'image/ico',
+                        'image/heic',
+                        'image/heif',
+                        'image/x-canon-cr2',  // Canon RAW
+                        'image/x-nikon-nef',   // Nikon RAW
+                        'image/x-sony-arw',    // Sony RAW
+                        'image/x-fuji-raf',    // Fujifilm RAW
+                        'image/x-panasonic-rw2', // Panasonic RAW
+                        'image/x-adobe-dng',   // Adobe RAW
+                        'application/pdf'
+                    ];
 
-                                if (!allowedMimes.includes(file.type)) {
-                                    alert('Invalid file type. Please upload an image.');
-                                    fileInput.value = ''; // Clear the file input
-                                    return;
-                                }
+                    if (!allowedMimes.includes(file.type)) {
+                        alert('Invalid file type. Please upload an image.');
+                        fileInput.value = ''; // Clear the file input
+                        return;
+                    }
 
-                                // If the file type is valid, set the Livewire property
-                                @this.upload('image', file, (uploadedFilename) => {
-                                    // Success callback
-                                    setTimeout(() => {
-                                        @this.call('startProcessing');
-                                    }, 500); // 500ms delay
-                                }, (error) => {
-                                    // Error callback
-                                    console.error('Upload failed:', error);
-                                    alert('Upload failed: ' + error);
-                                    fileInput.value = '';
-                                }, (event) => {
-                                    // Progress callback (optional)
-                                    // You can update a progress bar here if needed
-                                });
-                            }
-                        }
-                    </script>
+                    // If the file type is valid, set the Livewire property
+                    @this.upload('image', file, (uploadedFilename) => {
+                        // Success callback
+                        setTimeout(() => {
+                            @this.call('startProcessing');
+                        }, 500); // 500ms delay
+                    }, (error) => {
+                        // Error callback
+                        console.error('Upload failed:', error);
+                        alert('Upload failed: ' + error);
+                        fileInput.value = '';
+                    }, (event) => {
+                        // Progress callback (optional)
+                        // You can update a progress bar here if needed
+                    });
+                }
+            }
+        </script>
 
         <!-- Upload Progress -->
         <div x-show="uploading" class="space-y-2">
@@ -120,7 +126,7 @@
                 <button type="button"
                         class="text-sm text-red-600 hover:text-red-500"
                         x-show="uploading"
-                        wire:click="$cancelUpload('image')"
+                        @click="$wire.cancel('image'); resetState()"
                 >
                     Cancel
                 </button>
@@ -131,12 +137,6 @@
             <p class="text-sm text-center text-red-600">{{ $message }}</p>
         @enderror
     </div>
-
-    <!-- Livewire Loading Indicator -->
-{{--    <div wire:loading wire:target="image" class="text-center py-4">--}}
-{{--        <div class="inline-block animate-spin rounded-full h-5 w-5 border-2 border-blue-600 border-t-transparent"></div>--}}
-{{--        <p class="mt-2 text-sm text-gray-600">{{ $processingStep }}</p>--}}
-{{--    </div>--}}
 
     <!-- Show Results (if any) -->
     @if($detectedText && !$processing)

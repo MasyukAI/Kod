@@ -66,4 +66,42 @@ final class OcrLoggerService
             'kods' => $kods,
         ]);
     }
+
+    public function logKodExtractionFailure(string $text): void
+    {
+        Log::channel(self::CHANNEL)->warning('No kods extracted from text', [
+            'text_length' => strlen($text ?? ''),
+            'text_preview' => substr($text ?? '', 0, 100),
+        ]);
+    }
+
+    public function logRedirect(string $kod): void
+    {
+        Log::channel(self::CHANNEL)->info('Redirecting to kod', [
+            'kod' => $kod,
+        ]);
+    }
+
+    public function logMultipleKods(array $kods): void
+    {
+        Log::channel(self::CHANNEL)->warning('Multiple kods detected', [
+            'count' => count($kods),
+            'kods' => $kods,
+        ]);
+    }
+
+    public function logProcessingState(string $state, array $context = []): void
+    {
+        Log::channel(self::CHANNEL)->info('Processing state changed', [
+            'state' => $state,
+            ...$context,
+        ]);
+    }
+
+    public function logCleanup(string $relativePath): void
+    {
+        Log::channel(self::CHANNEL)->info('Cleaning up temporary files', [
+            'path' => $relativePath,
+        ]);
+    }
 }
