@@ -12,6 +12,8 @@ uses(DatabaseTransactions::class);
 
 beforeEach(function () {
     $this->user = User::factory()->create();
+
+    mockGoogleVisionService();
 });
 
 it('handles reset operations correctly', function (): void {

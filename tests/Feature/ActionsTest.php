@@ -9,10 +9,15 @@ use App\Models\Kod as KodModel;
 use App\Models\User;
 use Livewire\Livewire;
 
+require_once 'TestHelpers.php';
+
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
     $this->user = User::factory()->create();
+
+    // Mock the Google Vision Service
+    mockGoogleVisionService();
 });
 
 it('can redirect to open url', function (): void {

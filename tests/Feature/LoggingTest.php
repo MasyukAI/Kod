@@ -14,6 +14,8 @@ uses(DatabaseTransactions::class);
 
 beforeEach(function () {
     $this->user = User::factory()->create();
+
+    mockGoogleVisionService();
 });
 
 it('record invalid kod/hub - link', function (): void {

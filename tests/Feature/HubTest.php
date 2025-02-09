@@ -13,6 +13,8 @@ uses(DatabaseTransactions::class);
 
 beforeEach(function () {
     $this->user = User::factory()->create();
+
+    mockGoogleVisionService();
 });
 
 it('redirect to home with invalid kod - link', function (): void {

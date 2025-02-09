@@ -12,6 +12,8 @@ uses(DatabaseTransactions::class);
 
 beforeEach(function () {
     $this->user = User::factory()->create();
+    // Mock the Google Vision Service
+    mockGoogleVisionService();
 });
 
 it('renders the homepage successfully', function (): void {
