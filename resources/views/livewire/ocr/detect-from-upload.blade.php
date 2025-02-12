@@ -54,7 +54,7 @@
             <input
                 type="file"
                 class="hidden"
-                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf"
+                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf,.svg"
                 x-ref="fileInput"
                 wire:model.defer="image"
                 @change="checkFileType"
@@ -80,6 +80,7 @@
                         'image/ico',
                         'image/heic',
                         'image/heif',
+                        'image/svg+xml',      // SVG format
                         'image/x-canon-cr2',  // Canon RAW
                         'image/x-nikon-nef',   // Nikon RAW
                         'image/x-sony-arw',    // Sony RAW

@@ -13,6 +13,8 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use Maestroerror\HeicToJpg;
 use RuntimeException;
+use Imagick;
+use ImagickPixel;
 
 final class DetectFromUpload extends Component
 {
@@ -50,7 +52,7 @@ final class DetectFromUpload extends Component
         try {
             $this->logger->logConversionStart($imagePath, $this->mime);
 
-            // If the image is HEIC, convert it to JPEG
+            // If the image is HEIC or SVG, convert it to JPEG
             if (mb_stripos($this->mime, 'heic') !== false) {
                 try {
                     $jpgPath = $imagePath.'.jpg';
@@ -65,6 +67,33 @@ final class DetectFromUpload extends Component
                     return $jpgPath;
                 } catch (Exception $e) {
                     $error = 'Failed to convert HEIC to JPEG: '.$e->getMessage();
+                    $this->logger->logConversionError($error, [
+                        'exception' => get_class($e),
+                        'file' => $e->getFile(),
+                        'line' => $e->getLine(),
+                    ]);
+                    throw new RuntimeException($error);
+                }
+            } elseif (mb_stripos($this->mime, 'svg') !== false) {
+                try {
+                    $jpgPath = $imagePath.'.jpg';
+                    
+                    // Create Imagick instance
+                    $image = new Imagick();
+                    $image->readImage($imagePath);
+                    
+                    // Set background to white for transparency
+                    $image->setBackgroundColor(new ImagickPixel('white'));
+                    $image->setImageFormat('jpg');
+                    
+                    // Write the converted image
+                    $image->writeImage($jpgPath);
+                    $image->clear();
+                    
+                    $this->logger->logConversionComplete($jpgPath);
+                    return $jpgPath;
+                } catch (Exception $e) {
+                    $error = 'Failed to convert SVG to JPEG: '.$e->getMessage();
                     $this->logger->logConversionError($error, [
                         'exception' => get_class($e),
                         'file' => $e->getFile(),
@@ -145,6 +174,7 @@ final class DetectFromUpload extends Component
             'image/ico',
             'image/heic',
             'image/heif',
+            'image/svg+xml',      // SVG format
             'image/x-canon-cr2',  // Canon RAW
             'image/x-nikon-nef',   // Nikon RAW
             'image/x-sony-arw',    // Sony RAW
