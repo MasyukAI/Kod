@@ -29,9 +29,27 @@
             capturePhoto() {
                 const video = this.$refs.video;
                 const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                
+                // Set canvas size to match video
                 canvas.width = video.videoWidth;
                 canvas.height = video.videoHeight;
-                canvas.getContext('2d').drawImage(video, 0, 0);
+                
+                // Draw video frame
+                ctx.drawImage(video, 0, 0);
+                
+                // Draw the angle brackets overlay
+                ctx.fillStyle = 'rgba(132, 204, 22, 0.75)'; // lime-500 with 75% opacity
+                ctx.font = 'bold 72px system-ui';
+                
+                // Calculate positions for overlay elements
+                const centerY = canvas.height / 2;
+                const leftX = canvas.width * 0.25;
+                const rightX = canvas.width * 0.75;
+                
+                // Draw the angle brackets
+                ctx.fillText('<', leftX, centerY);
+                ctx.fillText('>', rightX, centerY);
                 
                 const image = canvas.toDataURL('image/jpeg');
                 this.$wire.handleCapturedImage(image);
