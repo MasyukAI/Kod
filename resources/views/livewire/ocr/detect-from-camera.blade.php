@@ -3,22 +3,22 @@
             stream: null,
             error: false,
             isActive: false,
-
             async startCamera() {
                 try {
                     this.error = false;
-                    this.stream = await navigator.mediaDevices.getUserMedia({ 
+                    this.stream = await navigator.mediaDevices.getUserMedia({
                         video: { facingMode: 'environment' }
                     });
-                    this.$refs.video.srcObject = this.stream;
-                    this.$refs.video.play();
                     this.isActive = true;
+                    this.$nextTick(() => {
+                        this.$refs.video.srcObject = this.stream;
+                        this.$refs.video.play();
+                    });
                 } catch (err) {
                     console.error('Error accessing camera:', err);
                     this.error = true;
                 }
             },
-
             stopCamera() {
                 if (this.stream) {
                     this.stream.getTracks().forEach(track => track.stop());
@@ -26,7 +26,6 @@
                 }
                 this.isActive = false;
             },
-
             capturePhoto() {
                 const video = this.$refs.video;
                 const canvas = document.createElement('canvas');
@@ -38,9 +37,7 @@
                 this.$wire.handleCapturedImage(image);
                 this.stopCamera();
             }
-        }"
-        @deactivated.window="stopCamera"
-        class="space-y-4"
+        }" x-init="setTimeout(() => startCamera(), 100)" @deactivated.window="stopCamera" class="space-y-4"
     >
         {{-- Error State --}}
         <div x-show="error" class="rounded-lg bg-red-50 p-4 dark:bg-red-900/50">
@@ -54,38 +51,34 @@
                     <h3 class="text-sm font-medium text-red-800 dark:text-red-200">Camera Access Required</h3>
                     <div class="mt-2 text-sm text-red-700 dark:text-red-100">
                         <p>Please allow camera access to take a photo. Check your browser settings if you previously denied access.</p>
+                        <div class="mt-2">
+                            <button type="button" @click="startCamera" class="inline-flex items-center rounded bg-blue-500 text-white px-3 py-1 text-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                Retry
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- Camera UI --}}
-        <template x-if="!isActive">
-            <div class="flex justify-center">
-                <button 
-                    @click="startCamera"
-                    type="button"
-                    class="inline-flex items-center gap-2 justify-center rounded-lg bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-lg transition hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:bg-lime-500 dark:hover:bg-lime-600 dark:focus:ring-offset-gray-800"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
-                    </svg>
-                    Start Camera
-                </button>
-            </div>
-        </template>
 
         {{-- Camera Feed --}}
         <template x-if="isActive">
             <div>
-                <div class="aspect-video w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
-                    <video 
+                <div class="relative aspect-video w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
+                    <video
                         x-ref="video"
-                        autoplay 
+                        autoplay
                         playsinline
+                        muted
                         class="h-full w-full object-cover"
                     ></video>
+                    <div class="absolute inset-0 flex items-center pointer-events-none">
+                        <div class="w-full flex justify-between items-center px-4">
+                          <span class="text-7xl font-bold drop-shadow-lg text-lime-500 opacity-75">&lt;</span>
+                          <span class="text-7xl font-bold drop-shadow-lg text-lime-500 opacity-75">&gt;</span>
+                        </div>
+                      </div>
                 </div>
 
                 {{-- Camera Controls --}}
@@ -94,7 +87,7 @@
                         @click="capturePhoto"
                         type="button"
                         class="inline-flex items-center justify-center rounded-full bg-lime-600 p-3 text-white shadow-lg transition hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:bg-lime-500 dark:hover:bg-lime-600 dark:focus:ring-offset-gray-800"
-                        :disabled="$processing"
+                        wire:loading.attr="disabled"
                     >
                         @if($processing)
                             <svg class="animate-spin h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
