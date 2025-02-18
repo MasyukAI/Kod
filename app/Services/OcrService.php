@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
-use RuntimeException;
+use Illuminate\Support\Facades\Storage;
 use Imagick;
 use ImagickPixel;
 use Maestroerror\HeicToJpg;
-use Illuminate\Support\Facades\Storage;
 
-class OcrService
+final class OcrService
 {
-    protected OcrLoggerService $logger;
-    protected GoogleVisionService $visionService;
+    private OcrLoggerService $logger;
+
+    private GoogleVisionService $visionService;
 
     public function __construct(OcrLoggerService $logger, GoogleVisionService $visionService)
     {
@@ -26,16 +26,17 @@ class OcrService
     {
         try {
             $relativePath = str_replace(Storage::disk('local')->path(''), '', $imagePath);
-            
+
             $result = $this->visionService->detectText($relativePath, $mime);
-            
+
             if (empty($result)) {
                 $this->logger->logProcessingState('no_text_detected');
+
                 return [
                     'success' => false,
                     'error' => 'No text detected in image.',
                     'detectedText' => '',
-                    'detectedKods' => []
+                    'detectedKods' => [],
                 ];
             }
 
@@ -44,20 +45,20 @@ class OcrService
             return [
                 'success' => true,
                 'detectedText' => $result,
-                'detectedKods' => $kods
+                'detectedKods' => $kods,
             ];
         } catch (Exception $e) {
             $this->logger->logProcessingState('error', [
                 'error' => $e->getMessage(),
                 'file' => $e->getFile(),
-                'line' => $e->getLine()
+                'line' => $e->getLine(),
             ]);
-            
+
             return [
                 'success' => false,
                 'error' => 'Failed to process image: '.$e->getMessage(),
                 'detectedText' => '',
-                'detectedKods' => []
+                'detectedKods' => [],
             ];
         }
     }
@@ -66,13 +67,14 @@ class OcrService
     {
         if (empty($texts)) {
             $this->logger->logKodExtractionFailure($texts ?? '');
+
             return [];
         }
 
         $results = [];
 
         // This pattern captures any text inside angle brackets
-        $pattern = '/<([^>]*)>/';
+        $pattern = '/<([a-zA-Z0-9~._@\/\h-]+)>/';
 
         if (preg_match_all($pattern, $texts, $matches)) {
             foreach ($matches[1] as $innerText) {
@@ -147,9 +149,10 @@ class OcrService
                     }
 
                     $this->logger->logConversionComplete($jpgPath);
+
                     return [
                         'success' => true,
-                        'path' => $jpgPath
+                        'path' => $jpgPath,
                     ];
                 } catch (Exception $e) {
                     $error = 'Failed to convert HEIC to JPEG: '.$e->getMessage();
@@ -158,31 +161,33 @@ class OcrService
                         'file' => $e->getFile(),
                         'line' => $e->getLine(),
                     ]);
+
                     return [
                         'success' => false,
-                        'error' => $error
+                        'error' => $error,
                     ];
                 }
             } elseif (mb_stripos($mime, 'svg') !== false) {
                 try {
                     $jpgPath = $imagePath.'.jpg';
-                    
+
                     // Create Imagick instance
                     $image = new Imagick();
                     $image->readImage($imagePath);
-                    
+
                     // Set background to white for transparency
                     $image->setBackgroundColor(new ImagickPixel('white'));
                     $image->setImageFormat('jpg');
-                    
+
                     // Write the converted image
                     $image->writeImage($jpgPath);
                     $image->clear();
-                    
+
                     $this->logger->logConversionComplete($jpgPath);
+
                     return [
                         'success' => true,
-                        'path' => $jpgPath
+                        'path' => $jpgPath,
                     ];
                 } catch (Exception $e) {
                     $error = 'Failed to convert SVG to JPEG: '.$e->getMessage();
@@ -191,24 +196,26 @@ class OcrService
                         'file' => $e->getFile(),
                         'line' => $e->getLine(),
                     ]);
+
                     return [
                         'success' => false,
-                        'error' => $error
+                        'error' => $error,
                     ];
                 }
             } elseif (! in_array($mime, $this->getAcceptableMimes())) {
                 // If not HEIC and not in the list of acceptable formats, throw an error
                 $errorMessage = "Unsupported image format: {$mime}";
                 $this->logger->logConversionError($errorMessage);
+
                 return [
                     'success' => false,
-                    'error' => $errorMessage
+                    'error' => $errorMessage,
                 ];
             }
 
             return [
                 'success' => true,
-                'path' => $imagePath
+                'path' => $imagePath,
             ];
         } catch (Exception $e) {
             $this->logger->logConversionError($e->getMessage(), [
@@ -216,9 +223,10 @@ class OcrService
                 'file' => $e->getFile(),
                 'line' => $e->getLine(),
             ]);
+
             return [
                 'success' => false,
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
             ];
         }
     }

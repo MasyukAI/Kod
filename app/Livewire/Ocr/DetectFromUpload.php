@@ -16,8 +16,6 @@ final class DetectFromUpload extends Component
 {
     use WithFileUploads;
 
-    private OcrService $ocrService;
-
     #[Validate('required|max:10240')] // max 10MB
     public $image = null;  // Bound to file input
 
@@ -31,7 +29,9 @@ final class DetectFromUpload extends Component
 
     public string $mime = '';
 
-    public function boot(OcrService $ocrService)
+    private OcrService $ocrService;
+
+    public function boot(OcrService $ocrService): void
     {
         $this->ocrService = $ocrService;
     }
@@ -56,15 +56,15 @@ final class DetectFromUpload extends Component
 
             // Convert image if needed
             $conversionResult = $this->ocrService->convert($this->imagePath, $this->mime);
-            if (!$conversionResult['success']) {
+            if (! $conversionResult['success']) {
                 throw new RuntimeException($conversionResult['error']);
             }
             $this->imagePath = $conversionResult['path'];
 
             // Process the image
             $result = $this->ocrService->processImage($this->imagePath, $this->mime);
-            
-            if (!$result['success']) {
+
+            if (! $result['success']) {
                 throw new RuntimeException($result['error']);
             }
 

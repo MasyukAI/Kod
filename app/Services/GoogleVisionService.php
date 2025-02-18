@@ -7,14 +7,13 @@ namespace App\Services;
 use Exception;
 use Google\Cloud\Vision\V1\Feature\Type;
 use Google\Cloud\Vision\V1\ImageAnnotatorClient;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
 use RuntimeException;
 
 final class GoogleVisionService
 {
-    public ImageAnnotatorClient $client;
+    private ImageAnnotatorClient $client;
 
     public ImageManager $imageManager;
 
@@ -60,7 +59,7 @@ final class GoogleVisionService
             // Check for top-level errors in the response
             if ($response->hasError()) {
                 $message = $response->getError()->getMessage() ?? 'Unknown error';
-                $error = 'Vision API Error: ' . $message;
+                $error = 'Vision API Error: '.$message;
                 $this->logger->logOcrError($error);
                 throw new RuntimeException($error);
             }
@@ -73,10 +72,12 @@ final class GoogleVisionService
             // Only run extractKodsFromText if $fullText is not empty
             if (empty($fullText)) {
                 $this->logger->logOcrComplete($relativePath, null);
+
                 return null;
             }
 
             $this->logger->logOcrComplete($relativePath, $fullText);
+
             return $fullText;
         } catch (Exception $e) {
             $this->logger->logOcrError($e->getMessage(), [
