@@ -72,11 +72,13 @@ final class DetectFromUpload extends Component
             $this->detectedKods = $result['detectedKods'];
 
             // Handle detected kods
-            if (count($this->detectedKods) > 0) {
-                foreach ($this->detectedKods as $kod) {
-                    $this->dispatch('kod-detected', $kod);
-                }
-                $this->dispatch('close-modal', ['id' => 'kod-ocr-modal']);
+            if (count($this->detectedKods) == 1) {
+                redirect()->to(config('app.url').'/'.$this->detectedKods[0]);
+                return;
+//                foreach ($this->detectedKods as $kod) {
+//                    $this->dispatch('kod-detected', $kod);
+//                }
+//                $this->dispatch('close-modal', ['id' => 'kod-ocr-modal']);
             }
 
         } catch (Exception $e) {

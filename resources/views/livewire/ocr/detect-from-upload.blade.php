@@ -139,26 +139,30 @@
         @enderror
     </div>
 
-    <!-- Show Results (if any) -->
-    @if($detectedText && !$processing)
-        <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
-            <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Detected Text</h4>
-            <pre class="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-wrap">{{ $detectedText }}</pre>
-
-            @if(count($detectedKods))
-                <div class="mt-4">
-                    <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Found Kods</h4>
-                    <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach($detectedKods as $kod)
-                            <div class="inline-flex items-center rounded-full bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700 dark:bg-primary-400/10 dark:text-primary-400">
-                                {{ $kod }}
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-        </div>
+    @if(!count($detectedKods) && $detectedText)
+        <h4 class="text-sm justify-center text-center font-medium !text-red-600 !dark:text-red-600">No Kod Detected</h4>
     @endif
+
+    <!-- Show Results (if any) -->
+{{--    @if($detectedText && !$processing)--}}
+{{--        <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">--}}
+{{--            <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Detected Text</h4>--}}
+{{--            <pre class="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-wrap">{{ $detectedText }}</pre>--}}
+
+{{--            @if(count($detectedKods))--}}
+{{--                <div class="mt-4">--}}
+{{--                    <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Found Kods</h4>--}}
+{{--                    <div class="mt-2 flex flex-wrap gap-2">--}}
+{{--                        @foreach($detectedKods as $kod)--}}
+{{--                            <div class="inline-flex items-center rounded-full bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700 dark:bg-primary-400/10 dark:text-primary-400">--}}
+{{--                                {{ $kod }}--}}
+{{--                            </div>--}}
+{{--                        @endforeach--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            @endif--}}
+{{--        </div>--}}
+{{--    @endif--}}
 
     @error('processing')
         <p class="text-sm text-danger-600">{{ $message }}</p>
