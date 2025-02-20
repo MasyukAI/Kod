@@ -50,7 +50,6 @@ final class AppPanelProvider extends PanelProvider
             ->path('')
             ->registration(Register::class)
             ->profile(EditProfile::class)
-//            ->tenant(Company::class)
             ->brandLogoHeight('2.5rem')
             ->darkMode()
             ->defaultThemeMode(ThemeMode::Light)
@@ -145,6 +144,5 @@ final class AppPanelProvider extends PanelProvider
             fn () => view('filament.app.pages.hub.logo'),
             scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
         );
-
     }
 }

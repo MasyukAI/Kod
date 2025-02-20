@@ -65,7 +65,6 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->brandLogo(Storage::url('images/ui/logo.png'))
             ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
             ->favicon(Storage::url('images/ui/favicon.ico'))
-//            ->login(Login::class)
             ->colors([
                 'gray' => '#081c15',
                 'primary' => '#33cc33',
@@ -86,7 +85,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->profilePhotos()
                     ->api()
                     ->companies(invitations: true)
-//                    ->termsAndPrivacyPolicy()
+                    ->autoAcceptInvitations()
                     ->notifications()
                     ->modals()
                     ->socialite(
@@ -106,7 +105,6 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ),
                 FilamentShieldPlugin::make(),
             ])
-//            ->registration(Register::class)
             ->tenant(Company::class)
             ->tenantProfile(CompanySettings::class)
             ->tenantRegistration(CreateCompany::class)
@@ -115,9 +113,6 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ], isPersistent: true)
             ->discoverResources(in: app_path('Filament/Company/Resources'), for: 'App\\Filament\\Company\\Resources')
             ->discoverPages(in: app_path('Filament/Company/Pages'), for: 'App\\Filament\\Company\\Pages')
-            ->pages([
-                //                Pages\Dashboard::class,
-            ])
             ->resources([
                 KodResource::class,
             ])
@@ -127,7 +122,6 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->icon('heroicon-o-user-circle')
                     ->url(static fn () => route(Profile::getRouteName(panel: 'app'))),
             ])
-//            ->tenantMenu(false)
             ->authGuard('web')
             ->discoverWidgets(in: app_path('Filament/Company/Widgets'), for: 'App\\Filament\\Company\\Widgets')
             ->widgets([
