@@ -40,6 +40,7 @@ final class DetectFromUpload extends Component
 
     public function startProcessing(): void
     {
+        $this->reset(['detectedText', 'detectedKods', 'multipleDetectedKods']);
         $this->validate();
         $this->process();
     }
@@ -87,6 +88,8 @@ final class DetectFromUpload extends Component
                 $this->multipleDetectedKods = $this->detectedKods;
             } elseif (count($this->detectedKods) === 1) {
                 $this->dispatch('kod-detected', $this->detectedKods[0]);
+            } else {
+                $this->processing = false;
             }
 
 

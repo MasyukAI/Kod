@@ -135,7 +135,7 @@
         </div>
 
         @error('image')
-            <p class="text-sm text-center text-red-600">{{ $message }}</p>
+            <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
         @enderror
     </div>
 
@@ -181,6 +181,6 @@
 {{--    @endif--}}
 
     @error('processing')
-        <p class="text-sm text-danger-600">{{ $message }}</p>
+        <p class="text-sm text-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
     @enderror
 </div>

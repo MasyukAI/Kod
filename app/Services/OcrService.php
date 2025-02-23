@@ -45,25 +45,26 @@ final class OcrService
             // Try Tesseract first
             $result = $this->processWithTesseract($mime, $imageResource);
 
-            // Fallback to Google Vision if Tesseract fails to detect text
-            if (empty($result)) {
+            $kods = $this->extractKodsFromText($result);
+
+            // Fallback to Google Vision if no KODs are detected by Tesseract
+            if (empty($kods)) {
                 $this->logger->logProcessingState('fallback_to_google');
                 $result = $this->googleVisionService->detectText($imageResource, $mime);
+                $kods = $this->extractKodsFromText($result); // Extract KODs again from Google result
             }
 
-            if (empty($result)) {
+            if (empty($result) && empty($kods)) {
                 $this->logger->logProcessingState('no_text_detected');
                 $this->logger->logOcrComplete($relativePath, null, $service);
 
                 return [
                     'success' => false,
-                    'error' => 'No text detected in image.',
+                    'error' => 'No Kod Detected',
                     'detectedText' => '',
                     'detectedKods' => [],
                 ];
             }
-
-            $kods = $this->extractKodsFromText($result);
 
             $this->logger->logOcrComplete($relativePath, $result, $service);
 
