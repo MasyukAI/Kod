@@ -25,6 +25,8 @@ final class DetectFromUpload extends Component
 
     public array $detectedKods = [];
 
+    public array $multipleDetectedKods = [];
+
     public string $imagePath = '';
 
     public string $mime = '';
@@ -45,11 +47,14 @@ final class DetectFromUpload extends Component
     public function process(): void
     {
         $this->processing = true;
+        $originalPath = null;
+        $wasConverted = false;
 
         try {
             // Store the uploaded file and get its relative path
             $relativePath = $this->image->store('temp');
             $this->imagePath = Storage::disk('local')->path($relativePath);
+            $originalPath = $this->imagePath;
 
             // Get MIME type
             $this->mime = $this->ocrService->getMimeType($this->imagePath);
@@ -59,7 +64,12 @@ final class DetectFromUpload extends Component
             if (! $conversionResult['success']) {
                 throw new RuntimeException($conversionResult['error']);
             }
-            $this->imagePath = $conversionResult['path'];
+
+            // If path changed, it means conversion happened
+            if ($conversionResult['path'] !== $this->imagePath) {
+                $wasConverted = true;
+                $this->imagePath = $conversionResult['path'];
+            }
 
             // Process the image
             $result = $this->ocrService->processImage($this->imagePath, $this->mime);
@@ -72,14 +82,13 @@ final class DetectFromUpload extends Component
             $this->detectedKods = $result['detectedKods'];
 
             // Handle detected kods
-            if (count($this->detectedKods) == 1) {
-                redirect()->to(config('app.url').'/'.$this->detectedKods[0]);
-                return;
-//                foreach ($this->detectedKods as $kod) {
-//                    $this->dispatch('kod-detected', $kod);
-//                }
-//                $this->dispatch('close-modal', ['id' => 'kod-ocr-modal']);
+            if (count($this->detectedKods) > 1) {
+                $this->processing = false;
+                $this->multipleDetectedKods = $this->detectedKods;
+            } elseif (count($this->detectedKods) === 1) {
+                $this->dispatch('kod-detected', $this->detectedKods[0]);
             }
+
 
         } catch (Exception $e) {
             $this->addError('processing', $e->getMessage());
@@ -91,18 +100,16 @@ final class DetectFromUpload extends Component
         }
     }
 
-    public function cleanup($relativePath)
+    public function cleanup($relativePath): void
     {
         if (isset($relativePath) && Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
         }
 
-        $this->image = null;
-        $this->processing = false;
-    }
+        if (Storage::disk('local')->exists($this->imagePath)) {
+            Storage::disk('local')->delete($this->imagePath);
+        }
 
-    public function render()
-    {
-        return view('livewire.ocr.detect-from-upload');
+        $this->image = null;
     }
 }

@@ -9,28 +9,51 @@ use Illuminate\Support\Facades\Storage;
 use Imagick;
 use ImagickPixel;
 use Maestroerror\HeicToJpg;
+use RuntimeException;
 
 final class OcrService
 {
     private OcrLoggerService $logger;
 
-    private GoogleVisionService $visionService;
+    private GoogleVisionService $googleVisionService;
 
-    public function __construct(OcrLoggerService $logger, GoogleVisionService $visionService)
+    private TesseractService $tesseractService;
+
+    public function __construct(OcrLoggerService $logger, GoogleVisionService $googleVisionService, TesseractService $tesseractService)
     {
         $this->logger = $logger;
-        $this->visionService = $visionService;
+        $this->googleVisionService = $googleVisionService;
+        $this->tesseractService = $tesseractService;
     }
 
-    public function processImage($imagePath, $mime)
+    public function processImage($imagePath, $mime, string $service = 'fallback')
     {
-        try {
-            $relativePath = str_replace(Storage::disk('local')->path(''), '', $imagePath);
+        $relativePath = str_replace(Storage::disk('local')->path(''), '', $imagePath);
+        $imageResource = Storage::disk('local')->get($relativePath);
 
-            $result = $this->visionService->detectText($relativePath, $mime);
+        if ($imageResource === null) {
+            $error = "Image file not found: {$relativePath}";
+            $this->logger->logOcrError($error);
+            throw new RuntimeException($error);
+        }
+
+        $this->logger->logOcrStart($relativePath, $service);
+
+        try {
+            $result = null;
+
+            // Try Tesseract first
+            $result = $this->processWithTesseract($mime, $imageResource);
+
+            // Fallback to Google Vision if Tesseract fails to detect text
+            if (empty($result)) {
+                $this->logger->logProcessingState('fallback_to_google');
+                $result = $this->googleVisionService->detectText($imageResource, $mime);
+            }
 
             if (empty($result)) {
                 $this->logger->logProcessingState('no_text_detected');
+                $this->logger->logOcrComplete($relativePath, null, $service);
 
                 return [
                     'success' => false,
@@ -42,12 +65,19 @@ final class OcrService
 
             $kods = $this->extractKodsFromText($result);
 
+            $this->logger->logOcrComplete($relativePath, $result, $service);
+
             return [
                 'success' => true,
                 'detectedText' => $result,
                 'detectedKods' => $kods,
             ];
         } catch (Exception $e) {
+            $this->logger->logOcrError($e->getMessage(), [
+                'exception' => get_class($e),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ], $service);
             $this->logger->logProcessingState('error', [
                 'error' => $e->getMessage(),
                 'file' => $e->getFile(),
@@ -60,6 +90,7 @@ final class OcrService
                 'detectedText' => '',
                 'detectedKods' => [],
             ];
+        } finally {
         }
     }
 
@@ -228,6 +259,19 @@ final class OcrService
                 'success' => false,
                 'error' => $e->getMessage(),
             ];
+        }
+    }
+
+    private function processWithTesseract(string $mime, string $imageResource): ?string
+    {
+        // Create a temporary file for Tesseract
+        $tempImagePath = tempnam(sys_get_temp_dir(), 'tesseract_image');
+        file_put_contents($tempImagePath, $imageResource);
+
+        try {
+            return $this->tesseractService->detectText($imageResource, $mime);
+        } finally {
+            @unlink($tempImagePath); // Ensure temporary file is always deleted
         }
     }
 }

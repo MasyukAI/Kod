@@ -6,14 +6,13 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class Ocr extends Component
+final class Ocr extends Component
 {
     protected $listeners = ['kod-detected' => 'handleKodDetected'];
 
-    public function handleKodDetected($kod)
+    public function handleKodDetected($kod): void
     {
-        // Maintain existing event bubbling behavior
-        $this->dispatch('kod-detected', $kod);
+        redirect()->to(config('app.url').'/'.$kod);
     }
 
     public function render()
