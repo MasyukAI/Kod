@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Ocr;
 
 use App\Services\OcrService;
@@ -7,13 +9,14 @@ use Exception;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Livewire\Attributes\On;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use RuntimeException;
 
 final class DetectFromUrl extends Component
 {
-    private OcrService $ocrService;
-
+    #[Validate('required|url')]
     public $imageUrl = '';
 
     public bool $processing = false;
@@ -22,39 +25,36 @@ final class DetectFromUrl extends Component
 
     public array $detectedKods = [];
 
+    public array $multipleDetectedKods = [];
+
     public string $imagePath = '';
 
     public string $mime = '';
 
-    protected $rules = [
-        'imageUrl' => ['required', 'url']
-    ];
+    private OcrService $ocrService;
 
-    protected $messages = [
-        'imageUrl.required' => 'Please enter an image URL.',
-        'imageUrl.url' => 'Please enter a valid URL.'
-    ];
+    #[On('resetOcr')]
+    public function resetOcr(): void
+    {
+        $this->resetExcept('imageUrl');
+    }
 
-    public function boot(OcrService $ocrService)
+    public function boot(OcrService $ocrService): void
     {
         $this->ocrService = $ocrService;
     }
 
-    public function mount()
-    {
-        // Ensure temp directory exists
-        if (!Storage::exists('temp')) {
-            Storage::makeDirectory('temp');
-        }
-    }
-
-    public function processUrl()
+    public function processUrl(): void
     {
         $this->validate();
+        $this->process();
+    }
+
+    private function process(): void
+    {
+        $this->processing = true;
 
         try {
-            $this->processing = true;
-            
             $response = Http::get($this->imageUrl);
 
             if (!$response->successful()) {
@@ -81,7 +81,11 @@ final class DetectFromUrl extends Component
             if (!$conversionResult['success']) {
                 throw new RuntimeException($conversionResult['error']);
             }
-            $this->imagePath = $conversionResult['path'];
+
+            // If path changed, it means conversion happened
+            if ($conversionResult['path'] !== $this->imagePath) {
+                $this->imagePath = $conversionResult['path'];
+            }
 
             // Process the image
             $result = $this->ocrService->processImage($this->imagePath, $this->mime);
@@ -94,31 +98,35 @@ final class DetectFromUrl extends Component
             $this->detectedKods = $result['detectedKods'];
 
             // Handle detected kods
-            if (count($this->detectedKods) > 0) {
-                foreach ($this->detectedKods as $kod) {
-                    $this->dispatch('kod-detected', $kod);
-                }
-                $this->dispatch('close-modal', ['id' => 'kod-ocr-modal']);
+            if (count($this->detectedKods) > 1) {
+                $this->processing = false;
+                $this->dispatch('multiple-kods-detected', multipleDetectedKods: $this->detectedKods);
+            } elseif (count($this->detectedKods) === 1) {
+                $this->dispatch('kod-detected', $this->detectedKods[0]);
+            } else {
+                $this->processing = false;
             }
 
         } catch (Exception $e) {
-            $this->addError('imageUrl', 'Failed to process the image URL: ' . $e->getMessage());
+            $this->addError('processing', $e->getMessage());
+            $this->processing = false;
         } finally {
             if (isset($relativePath)) {
                 $this->cleanup($relativePath);
             }
-            $this->processing = false;
             $this->imageUrl = '';
         }
     }
 
-    public function cleanup($relativePath)
+    public function cleanup($relativePath): void
     {
         if (isset($relativePath) && Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
         }
 
-        $this->processing = false;
+        if (Storage::disk('local')->exists($this->imagePath)) {
+            Storage::disk('local')->delete($this->imagePath);
+        }
     }
 
     public function render()
