@@ -1,29 +1,45 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Ocr;
 
 use App\Services\OcrService;
 use Exception;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Livewire\Attributes\On;
 use Livewire\Component;
+use RuntimeException;
 
-class DetectFromCamera extends Component
+final class DetectFromCamera extends Component
 {
     private OcrService $ocrService;
 
-    public $processing = false;
-    public $processingStep = '';
+    public bool $processing = false;
+
     public $detectedText;
-    public $detectedKods = [];
+
+    public array $detectedKods = [];
+
+    public array $multipleDetectedKods = [];
+
+    public string $imagePath = '';
+
     public string $mime = 'image/jpeg'; // Camera captures are always JPEG
 
-    public function boot(OcrService $ocrService)
+    #[On('resetOcr')]
+    public function resetOcr(): void
+    {
+        $this->reset(['processing', 'detectedText', 'detectedKods', 'multipleDetectedKods', 'imagePath']);
+    }
+
+    public function boot(OcrService $ocrService): void
     {
         $this->ocrService = $ocrService;
     }
 
-    public function mount()
+    public function mount(): void
     {
         // Ensure temp directory exists
         if (!Storage::disk('public')->exists('captures')) {
@@ -31,62 +47,78 @@ class DetectFromCamera extends Component
         }
     }
 
-    public function handleCapturedImage($base64Image)
+    public function handleCapturedImage($base64Image): void
     {
-        try {
-            $this->processing = true;
-            $this->processingStep = 'Processing captured image...';
+        $relativePath = null;
+        $this->processing = true;
 
+        try {
             // Strip out data URL header and decode base64 image
             $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $base64Image));
 
-            // Generate unique filename
+            // Generate unique filename and store
             $filename = 'capture_' . Str::uuid() . '.jpg';
-            $path = Storage::disk('local')->path('temp/' . $filename);
+            $relativePath = 'temp/' . $filename;
+            Storage::disk('local')->put($relativePath, $imageData);
+            
+            $this->imagePath = Storage::disk('local')->path($relativePath);
 
-            // Save image to temporary file
-            file_put_contents($path, $imageData);
+            // Convert image if needed
+            $conversionResult = $this->ocrService->convert($this->imagePath, $this->mime);
+            if (!$conversionResult['success']) {
+                throw new RuntimeException($conversionResult['error']);
+            }
+
+            // If path changed, it means conversion happened
+            if ($conversionResult['path'] !== $this->imagePath) {
+                $this->imagePath = $conversionResult['path'];
+            }
 
             // Process the image
-            $result = $this->ocrService->processImage($path, $this->mime);
+            $result = $this->ocrService->processImage($this->imagePath, $this->mime);
             
             if (!$result['success']) {
-                throw new Exception($result['error']);
+                throw new RuntimeException($result['error']);
             }
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
 
             // Handle detected kods
-            if (count($this->detectedKods) === 1) {
+            if (count($this->detectedKods) > 1) {
+                $this->processing = false;
+                $this->dispatch('multiple-kods-detected', multipleDetectedKods: $this->detectedKods);
+                $this->dispatch('close-modal', ['id' => 'camera-modal']);
+            } elseif (count($this->detectedKods) === 1) {
                 $this->dispatch('kod-detected', $this->detectedKods[0]);
                 $this->dispatch('close-modal', ['id' => 'camera-modal']);
-                return;
+            } else {
+                $this->processing = false;
+                $this->addError('processing', 'No kods detected in image.');
             }
-            
-            if (count($this->detectedKods) > 1) {
-                foreach ($this->detectedKods as $kod) {
-                    $this->dispatch('kod-detected', $kod);
-                }
-                $this->dispatch('close-modal', ['id' => 'camera-modal']);
-                return;
-            }
-
-            $this->addError('processing', 'No kods detected in image.');
 
         } catch (Exception $e) {
-            $this->addError('capture', 'Failed to process captured image: ' . $e->getMessage());
+            $this->addError('processing', $e->getMessage());
             logger()->error('Camera Capture Error', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
-        } finally {
-            // Cleanup temp file
-            if (isset($path) && file_exists($path)) {
-                unlink($path);
-            }
             $this->processing = false;
-            $this->processingStep = '';
+        } finally {
+            if (isset($relativePath)) {
+                $this->cleanup($relativePath);
+            }
+        }
+    }
+
+    public function cleanup($relativePath): void
+    {
+        if (isset($relativePath) && Storage::disk('local')->exists($relativePath)) {
+            Storage::disk('local')->delete($relativePath);
+        }
+
+        if (Storage::disk('local')->exists($this->imagePath)) {
+            Storage::disk('local')->delete($this->imagePath);
         }
     }
 
