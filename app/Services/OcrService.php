@@ -10,6 +10,7 @@ use Imagick;
 use ImagickPixel;
 use Maestroerror\HeicToJpg;
 use RuntimeException;
+use Spatie\PdfToText\Pdf;
 
 final class OcrService
 {
@@ -42,16 +43,23 @@ final class OcrService
         try {
             $result = null;
 
-            // Try Tesseract first
-            $result = $this->processWithTesseract($mime, $imageResource);
+            // If it's PDF, use spatie/pdf-to-text, no fallback to tesseract
+            if ($mime === 'application/pdf') {
+                $this->logger->logProcessingState('pdf_detected_using_pdf_to_text');
+                $result = Pdf::getText($imagePath);
+                $kods = $this->extractKodsFromText($result);
+            } else {
+                // Try Tesseract first for non-PDF files
+                $result = $this->processWithTesseract($mime, $imageResource);
 
-            $kods = $this->extractKodsFromText($result);
+                $kods = $this->extractKodsFromText($result);
 
-            // Fallback to Google Vision if no KODs are detected by Tesseract
-            if (empty($kods)) {
-                $this->logger->logProcessingState('fallback_to_google');
-                $result = $this->googleVisionService->detectText($imageResource, $mime);
-                $kods = $this->extractKodsFromText($result); // Extract KODs again from Google result
+                // Fallback to Google Vision if still no KODs are detected (after all methods)
+                if (empty($kods)) {
+                    $this->logger->logProcessingState('fallback_to_google');
+                    $result = $this->googleVisionService->detectText($imageResource, $mime);
+                    $kods = $this->extractKodsFromText($result); // Extract KODs again from Google result
+                }
             }
 
             if (empty($result) && empty($kods)) {
@@ -87,9 +95,7 @@ final class OcrService
 
             return [
                 'success' => false,
-                'error' => 'Failed to process image: '.$e->getMessage(),
-                'detectedText' => '',
-                'detectedKods' => [],
+                'error' => $e->getMessage(),
             ];
         } finally {
         }
@@ -274,5 +280,23 @@ final class OcrService
         } finally {
             @unlink($tempImagePath); // Ensure temporary file is always deleted
         }
+    }
+
+    private function uploadPdfToGcs(string $relativePath, string $imageResource): string
+    {
+        $bucketName = config('services.google.cloud.storage_bucket'); // Get bucket name from config
+        if (! $bucketName) {
+            throw new RuntimeException('Google Cloud Storage bucket name is not configured.');
+        }
+
+        $objectName = 'ocr-pdfs/'.$relativePath; // Define object path in bucket
+
+        // Use Laravel's Storage facade with the 'gcs' disk - Implemented GCS Upload using Flysystem
+        Storage::disk('gcs')->put($objectName, $imageResource);
+
+        // Get the GCS path (URI) of the uploaded file - Construct GCS URI manually
+        $gcsUri = sprintf('gs://%s/%s', $bucketName, $objectName);
+
+        return $gcsUri; // Return GCS URI
     }
 }

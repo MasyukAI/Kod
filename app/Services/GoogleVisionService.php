@@ -26,30 +26,40 @@ final class GoogleVisionService
     public function detectText(string $imageResource, string $mime): ?string
     {
         try {
-            // Determine the feature type based on MIME type
-            $documentMimeTypes = [
-                'application/pdf' => true,
-            ];
-
-            $featureType = isset($documentMimeTypes[$mime]) ? Type::DOCUMENT_TEXT_DETECTION : Type::TEXT_DETECTION;
-
-            // Request text detection (OCR)
+            // 1. Try DOCUMENT_TEXT_DETECTION (optimized for documents like PDFs)
             $response = $this->client->annotateImage(
                 $imageResource,
-                [$featureType]
+                [Type::DOCUMENT_TEXT_DETECTION]
             );
 
             // Check for top-level errors in the response
             if ($response->hasError()) {
                 $message = $response->getError()->getMessage() ?? 'Unknown error';
-                $error = 'Detecting texts failed : '.$message;
+                $error = 'DOCUMENT_TEXT_DETECTION failed: '.$message;
                 throw new RuntimeException($error);
             }
 
-            // Retrieve text annotations from the response
             $texts = $response->getTextAnnotations();
-
             $fullText = isset($texts[0]) ? $texts[0]->getDescription() : '';
+
+            // If no text detected with DOCUMENT_TEXT_DETECTION, fallback to TEXT_DETECTION (general images)
+            if (empty($fullText)) {
+                $this->logger->logProcessingState('google_vision_fallback_to_text_detection');
+                $response = $this->client->annotateImage(
+                    $imageResource,
+                    [Type::TEXT_DETECTION] // Fallback to TEXT_DETECTION
+                );
+
+                // Check for errors in fallback response
+                if ($response->hasError()) {
+                    $message = $response->getError()->getMessage() ?? 'Unknown error';
+                    $error = 'TEXT_DETECTION fallback failed: '.$message;
+                    throw new RuntimeException($error);
+                }
+
+                $texts = $response->getTextAnnotations();
+                $fullText = isset($texts[0]) ? $texts[0]->getDescription() : '';
+            }
 
             return empty($fullText) ? null : $fullText;
         } catch (Exception $e) {
