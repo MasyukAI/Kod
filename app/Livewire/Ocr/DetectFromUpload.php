@@ -7,6 +7,7 @@ namespace App\Livewire\Ocr;
 use App\Services\OcrService;
 use Exception;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -33,6 +34,12 @@ final class DetectFromUpload extends Component
 
     private OcrService $ocrService;
 
+    #[On('resetOcr')]
+    public function resetOcr(): void
+    {
+        $this->resetExcept();
+    }
+
     public function boot(OcrService $ocrService): void
     {
         $this->ocrService = $ocrService;
@@ -40,7 +47,7 @@ final class DetectFromUpload extends Component
 
     public function startProcessing(): void
     {
-        $this->reset(['detectedText', 'detectedKods', 'multipleDetectedKods']);
+        $this->resetExcept('image');
         $this->validate();
         $this->process();
     }
@@ -85,13 +92,12 @@ final class DetectFromUpload extends Component
             // Handle detected kods
             if (count($this->detectedKods) > 1) {
                 $this->processing = false;
-                $this->multipleDetectedKods = $this->detectedKods;
+                $this->dispatch('multiple-kods-detected', multipleDetectedKods: $this->detectedKods);
             } elseif (count($this->detectedKods) === 1) {
                 $this->dispatch('kod-detected', $this->detectedKods[0]);
             } else {
                 $this->processing = false;
             }
-
 
         } catch (Exception $e) {
             $this->addError('processing', $e->getMessage());

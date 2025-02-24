@@ -14,7 +14,7 @@
         }"
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
-        @drop.prevent="isDragging = false"
+        @drop.prevent="isDragdging = false"
         x-on:livewire-upload-start="uploading = true; isProcessing = false"
         x-on:livewire-upload-finish="uploading = false; isProcessing = true"
         x-on:livewire-upload-cancel="resetState()"
@@ -143,21 +143,10 @@
         <h4 class="text-sm justify-center text-center font-medium !text-red-600 !dark:text-red-600">No Kod Detected</h4>
     @endif
 
-    <!-- Multiple Kod Options -->
-    @if(count($multipleDetectedKods ?? []) > 1)
-        <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
-            <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">Multiple Kods Detected</h4>
-            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Please select which KOD you want to run:</p>
-            <div class="mt-2 flex flex-wrap gap-2">
-                @foreach($multipleDetectedKods as $kod)
-                    <button wire:click="$dispatch('kod-detected', { kod: '{{ $kod }}' })"
-                            class="inline-flex items-center rounded-full bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700 dark:bg-primary-400/10 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/10">
-                        < {{ $kod }} >
-                    </button>
-                @endforeach
-            </div>
-        </div>
-    @endif
+    <!-- Multiple Kod Options Modal -->
+    {{-- @if(count($multipleDetectedKods ?? []) > 1)
+        <livewire:ocr.ocr-kod-selection-modal :multipleDetectedKods="$multipleDetectedKods" />
+    @endif --}}
 
     <!-- Show Results (if any) -->
 {{--    @if($detectedText && !$processing)--}}

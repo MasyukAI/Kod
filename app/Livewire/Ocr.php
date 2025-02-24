@@ -8,15 +8,17 @@ use Livewire\Component;
 
 final class Ocr extends Component
 {
-    protected $listeners = ['kod-detected' => 'handleKodDetected'];
+    protected $listeners = [
+        'kod-detected' => 'handleKodDetected',
+    ];
 
     public function handleKodDetected($kod): void
     {
-        redirect()->to(config('app.url').'/'.$kod);
+        redirect()->to(config('app.url').'/'.$kod.'?ocr');
     }
 
     public function render()
     {
-        return view('livewire.ocr');
+        return view('livewire.ocr'); // Pass to view
     }
 }
