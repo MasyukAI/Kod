@@ -4,6 +4,7 @@
     :close-button="true"
     :close-by-clicking-away="false"
     width="md"
+    class="custom-camera-modal"
 >
     <x-slot name="heading">
         Take Photo

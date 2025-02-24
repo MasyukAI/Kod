@@ -60,7 +60,7 @@
         @error('imageUrl')
             <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
         @enderror
-        
+
         @error('processing')
             <p class="text-sm text-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
         @enderror

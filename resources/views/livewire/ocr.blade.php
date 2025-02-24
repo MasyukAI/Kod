@@ -4,6 +4,6 @@
 >
     <x-ocr.button />
     <x-ocr.upload-modal />
-    <x-ocr.camera-modal />
+{{--    <x-ocr.camera-modal />--}}
     <x-ocr.kod-selection-modal />
 </div>
