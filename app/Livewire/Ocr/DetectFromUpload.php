@@ -54,14 +54,11 @@ final class DetectFromUpload extends Component
     public function process(): void
     {
         $this->processing = true;
-        $originalPath = null;
-        $wasConverted = false;
 
         try {
             // Store the uploaded file and get its relative path
             $relativePath = $this->image->store('temp');
             $this->imagePath = Storage::disk('local')->path($relativePath);
-            $originalPath = $this->imagePath;
 
             // Get MIME type
             $this->mime = $this->ocrService->getMimeType($this->imagePath);
@@ -74,7 +71,6 @@ final class DetectFromUpload extends Component
 
             // If path changed, it means conversion happened
             if ($conversionResult['path'] !== $this->imagePath) {
-                $wasConverted = true;
                 $this->imagePath = $conversionResult['path'];
             }
 

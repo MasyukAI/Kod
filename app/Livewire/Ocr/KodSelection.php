@@ -1,25 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Ocr;
 
+use Livewire\Attributes\On;
 use Livewire\Component;
 
-class KodSelection extends Component
+final class KodSelection extends Component
 {
     public array $multipleDetectedKods = [];
 
-    protected $listeners = [
-        'multiple-kods-detected' => 'handleMultipleKodsDetected', // New listener
-    ];
-
+    #[On('multiple-kods-detected')]
     public function handleMultipleKodsDetected(array $multipleDetectedKods): void // Handler method
     {
         $this->multipleDetectedKods = $multipleDetectedKods; // Set the public property
-        $this->dispatch('open-modal', id:'kod-selection-modal'); // Emit event
-    }
-
-    public function render()
-    {
-        return view('livewire.ocr.kod-selection');
+        $this->dispatch('close-modal', id: 'kod-ocr-modal'); // Emit event
+        $this->dispatch('open-modal', id: 'kod-selection-modal'); // Emit event
     }
 }
