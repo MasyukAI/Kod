@@ -31,7 +31,7 @@
                 'border-lime-500 bg-lime-50 dark:border-lime-400 dark:bg-lime-950': isDragging,
                 'border-yellow-500 bg-yellow-50 dark:border-yellow-400 dark:bg-yellow-950': isProcessing
             }"
-            @click="!isProcessing && $refs.fileInput.click()"
+            @click="!isProcessing && $refs.fileInput.click(); $wire.resetOcr();"
         >
             <div class="rounded-full" :class="isProcessing ? 'bg-yellow-100 dark:bg-yellow-900' : 'bg-lime-100 dark:bg-lime-900'">
                 <!-- Idle Icon -->

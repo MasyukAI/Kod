@@ -37,7 +37,7 @@ final class DetectFromUpload extends Component
     #[On('resetOcr')]
     public function resetOcr(): void
     {
-        $this->resetExcept();
+        $this->resetExcept('image');
     }
 
     public function boot(OcrService $ocrService): void
@@ -47,7 +47,6 @@ final class DetectFromUpload extends Component
 
     public function startProcessing(): void
     {
-        $this->resetExcept('image');
         $this->validate();
         $this->process();
     }
