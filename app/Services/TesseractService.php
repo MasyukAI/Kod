@@ -33,6 +33,7 @@ final class TesseractService
             }
 
             $fullText = trim($process->getOutput());
+            $this->logger->logDetectedText('tesseract', $imageResource, $fullText); // Log Tesseract result
 
             return empty($fullText) ? null : $fullText;
         } catch (Exception $e) {

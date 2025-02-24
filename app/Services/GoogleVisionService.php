@@ -12,7 +12,6 @@ use RuntimeException;
 final class GoogleVisionService
 {
     private ImageAnnotatorClient $client;
-
     private OcrLoggerService $logger;
 
     public function __construct()
@@ -45,6 +44,7 @@ final class GoogleVisionService
 
             $texts = $response->getTextAnnotations();
             $fullText = isset($texts[0]) ? $texts[0]->getDescription() : '';
+            $this->logger->logDetectedText('google-vision-document-text-detection', $imageResource, $fullText); // Log DOCUMENT_TEXT_DETECTION result
 
             // If no text detected with DOCUMENT_TEXT_DETECTION, fallback to TEXT_DETECTION (general images)
             if (empty($fullText)) {
@@ -63,10 +63,16 @@ final class GoogleVisionService
 
                 $texts = $response->getTextAnnotations();
                 $fullText = isset($texts[0]) ? $texts[0]->getDescription() : '';
+                $this->logger->logDetectedText('google-vision-text-detection', $imageResource, $fullText); // Log TEXT_DETECTION result
             }
 
             return empty($fullText) ? null : $fullText;
         } catch (Exception $e) {
+            $this->logger->logOcrError($e->getMessage(), [
+                'exception' => get_class($e),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ], 'google-vision');
             throw $e; // Rethrow or handle as needed
         } finally {
             $this->client->close();

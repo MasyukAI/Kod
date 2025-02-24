@@ -47,10 +47,12 @@ final class OcrService
             if ($mime === 'application/pdf') {
                 $this->logger->logProcessingState('pdf_detected_using_pdf_to_text');
                 $result = Pdf::getText($imagePath);
+                $this->logger->logDetectedText('pdf-to-text', $relativePath, $result); // Log pdf-to-text result
                 $kods = $this->extractKodsFromText($result);
             } else {
                 // Try Tesseract first for non-PDF files
                 $result = $this->processWithTesseract($mime, $imageResource);
+                $this->logger->logDetectedText('tesseract', $relativePath, $result); // Log tesseract result
 
                 $kods = $this->extractKodsFromText($result);
 
