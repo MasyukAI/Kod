@@ -13,11 +13,15 @@ final class GoogleVisionService
 {
     private ImageAnnotatorClient $client;
 
+    private OcrLoggerService $logger;
+
     public function __construct()
     {
         $this->client = new ImageAnnotatorClient([
             'credentials' => config('services.google.cloud.credentials_path'),
         ]);
+
+        $this->logger = new OcrLoggerService();
     }
 
     /**
