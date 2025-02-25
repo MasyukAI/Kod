@@ -53,6 +53,7 @@ final class GoogleVisionService
     public function getAcceptableMimes(): array
     {
         return [
+            'image/jpg',
             'image/jpeg',
             'image/png',
             'image/webp',

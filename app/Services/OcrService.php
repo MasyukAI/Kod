@@ -37,9 +37,6 @@ final class OcrService
         // Get MIME type
         $mime = $this->getMimeType($relativePath);
 
-        // Convert image if needed
-        $this->convert($imagePath, $mime);
-
         $imageResource = Storage::disk('local')->get($relativePath);
 
         if ($imageResource === null) {
@@ -53,6 +50,9 @@ final class OcrService
                 $kods = $this->extractKodsFromText($text);
                 $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text');
             } else {
+                // Convert image if needed
+                $this->convert($imagePath, $mime);
+
                 // Try Tesseract first for non-PDF files
                 $text = $this->tesseractService->detectText($imagePath, $mime);
                 $kods = $this->extractKodsFromText($text);
@@ -93,6 +93,7 @@ final class OcrService
     public function getAcceptableMimes(): array
     {
         return [
+            'image/jpg',
             'image/jpeg',
             'image/png',
             'image/webp',

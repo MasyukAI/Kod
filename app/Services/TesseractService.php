@@ -46,6 +46,7 @@ final class TesseractService
     public function getAcceptableMimes(): array
     {
         return [
+            'image/jpg',
             'image/jpeg',
             'image/png',
             'image/webp',

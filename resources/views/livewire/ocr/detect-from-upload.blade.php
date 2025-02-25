@@ -68,6 +68,7 @@
                 if (fileInput.files.length > 0) {
                     const file = fileInput.files[0];
                     const allowedMimes = [
+                        'image/jpg',
                         'image/jpeg',
                         'image/png',
                         'image/webp',
