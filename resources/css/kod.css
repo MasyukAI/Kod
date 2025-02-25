@@ -255,3 +255,7 @@ a {
 #menu a {
     margin: 0 !important;
 }
+
+.unstyled-link {
+    all: unset;
+}

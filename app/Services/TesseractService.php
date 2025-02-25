@@ -10,34 +10,50 @@ use Symfony\Component\Process\Process;
 
 final class TesseractService
 {
-    /**
-     * Detect text in an image by resource using Tesseract OCR.
-     */
-    public function detectText(string $imageResource): ?string
+    public function detectText(string $imagePath, string $mime): ?string
     {
-        try {
-            // Create a temporary file
-            $tempImagePath = tempnam(sys_get_temp_dir(), 'tesseract_image');
-            file_put_contents($tempImagePath, $imageResource);
+        if (! in_array($mime, $this->getAcceptableMimes(), true)) {
+            return null;
+        }
 
-            // Execute tesseract command
-            $process = new Process(['tesseract', $tempImagePath, 'stdout']);
+        try {
+            $process = new Process([
+                'tesseract',
+                $imagePath,
+                'stdout',
+                '--oem',
+                '1', // LSTM only
+                '-l',
+                'eng+msa', // English language
+                '--psm',
+                '3', // Fully automatic page segmentation, but no OSD (default)
+            ]);
+
             $process->run();
 
-            // Delete the temporary file
-            unlink($tempImagePath);
-
             if (! $process->isSuccessful()) {
-                $error = 'Detecting texts failed : '.$process->getErrorOutput();
-                throw new RuntimeException($error);
+                throw new RuntimeException($process->getErrorOutput());
             }
 
             $fullText = trim($process->getOutput());
-            $this->logger->logDetectedText('tesseract', $imageResource, $fullText); // Log Tesseract result
 
             return empty($fullText) ? null : $fullText;
         } catch (Exception $e) {
-            throw $e; // Rethrow or handle as needed
+            throw new RuntimeException($e->getMessage());
         }
+    }
+
+    public function getAcceptableMimes(): array
+    {
+        return [
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+            'image/gif',
+            'image/tiff',
+            'image/x-tiff',
+            'image/bmp',
+            'image/x-ms-bmp',
+        ];
     }
 }

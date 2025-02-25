@@ -54,7 +54,7 @@
             <input
                 type="file"
                 class="hidden"
-                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf,.svg"
+                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf,.svg"
                 x-ref="fileInput"
                 wire:model.defer="image"
                 @change="checkFileType"
@@ -72,8 +72,6 @@
                         'image/png',
                         'image/webp',
                         'image/gif',
-                        'image/tiff',
-                        'image/tif',
                         'image/bmp',
                         'image/x-ms-bmp',
                         'image/x-icon',

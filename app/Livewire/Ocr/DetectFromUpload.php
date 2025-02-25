@@ -10,27 +10,23 @@ use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
-use RuntimeException;
 
 final class DetectFromUpload extends Component
 {
     use WithFileUploads;
 
-    #[Validate('required|max:10240')] // max 10MB
-    public $image = null;  // Bound to file input
+    #[Validate('required|max:20480')] // max 20MB
+    public ?TemporaryUploadedFile $image = null;  // Bound to file input
 
     public bool $processing = false;
 
-    public $detectedText;
+    public string $detectedText = '';
 
     public array $detectedKods = [];
 
-    public array $multipleDetectedKods = [];
-
-    public string $imagePath = '';
-
-    public string $mime = '';
+    private string $imagePath = '';
 
     private OcrService $ocrService;
 
@@ -58,60 +54,31 @@ final class DetectFromUpload extends Component
         try {
             // Store the uploaded file and get its relative path
             $relativePath = $this->image->store('temp');
-            $this->imagePath = Storage::disk('local')->path($relativePath);
-
-            // Get MIME type
-            $this->mime = $this->ocrService->getMimeType($this->imagePath);
-
-            // Convert image if needed
-            $conversionResult = $this->ocrService->convert($this->imagePath, $this->mime);
-            if (! $conversionResult['success']) {
-                throw new RuntimeException($conversionResult['error']);
-            }
-
-            // If path changed, it means conversion happened
-            if ($conversionResult['path'] !== $this->imagePath) {
-                $this->imagePath = $conversionResult['path'];
-            }
 
             // Process the image
-            $result = $this->ocrService->processImage($this->imagePath, $this->mime);
-
-            if (! $result['success']) {
-                throw new RuntimeException($result['error']);
-            }
+            $result = $this->ocrService->processImage($relativePath);
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
 
-            // Handle detected kods
-            if (count($this->detectedKods) > 1) {
-                $this->processing = false;
-                $this->dispatch('multiple-kods-detected', multipleDetectedKods: $this->detectedKods);
-            } elseif (count($this->detectedKods) === 1) {
-                $this->dispatch('kod-detected', $this->detectedKods[0]);
-            } else {
-                $this->processing = false;
+            $this->processing = false;
+
+            if (count($this->detectedKods) > 0) {
+                $this->dispatch('kod-detected', $this->detectedKods);
             }
 
         } catch (Exception $e) {
             $this->addError('processing', $e->getMessage());
             $this->processing = false;
         } finally {
-            if (isset($relativePath)) {
-                $this->cleanup($relativePath);
-            }
+            $this->cleanup($relativePath);
         }
     }
 
     public function cleanup($relativePath): void
     {
-        if (isset($relativePath) && Storage::disk('local')->exists($relativePath)) {
+        if (Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
-        }
-
-        if (Storage::disk('local')->exists($this->imagePath)) {
-            Storage::disk('local')->delete($this->imagePath);
         }
 
         $this->image = null;

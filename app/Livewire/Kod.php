@@ -600,7 +600,7 @@ final class Kod extends Component
                 // We skip hub codes for link logging
                 if (! Str::startsWith($this->inputKod, '@')) {
                     //                    if (! in_array(request()->header('Purpose'), ['prefetch', 'preview']) && ! in_array(request()->header('X-Purpose'), ['prefetch', 'preview'])) {
-                    $method = request()->has('qr') ? 'qr' : 'link';
+                    $method = request()->has('qr') ? 'qr' : (request()->has('image') ? 'image' : 'link');
                     $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => $method]);
                     Cache::put($cacheKey, $logId, now()->addHours(2));
                     //                    }

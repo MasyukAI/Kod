@@ -10,8 +10,13 @@ use Livewire\Component;
 final class Ocr extends Component
 {
     #[On('kod-detected')]
-    public function handleKodDetected($kod): void
+    public function handleKodDetected(array $kods): void
     {
-        redirect()->to(config('app.url').'/'.$kod.'?ocr');
+        // Handle detected kods
+        if (count($kods) > 1) {
+            $this->dispatch('multiple-kods-detected', $kods);
+        } else {
+            redirect()->to(config('app.url').'/'.$kods[0].'?ocr');
+        }
     }
 }
