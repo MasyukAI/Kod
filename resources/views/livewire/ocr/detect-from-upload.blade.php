@@ -15,7 +15,51 @@
         }"
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
-        @drop.prevent="isDragdging = false"
+        @drop.prevent="
+            $dispatch('resetOcr');
+            isDragging = false;
+            const file = $event.dataTransfer.files[0];
+            if (file) {
+                const allowedMimes = [
+                    'image/jpg', 'image/jpeg', 'image/png', 'image/webp',
+                    'image/gif', 'image/bmp', 'image/x-ms-bmp', 'image/x-icon',
+                    'image/ico', 'image/heic', 'image/heif', 'image/svg+xml',
+                    'image/x-canon-cr2', 'image/x-nikon-nef', 'image/x-sony-arw',
+                    'image/x-fuji-raf', 'image/x-panasonic-rw2', 'image/x-adobe-dng',
+                    'application/pdf'
+                ];
+
+                if (!allowedMimes.includes(file.type)) {
+                    console.error('OCR Upload: Invalid file type', file.type);
+                    alert('Invalid file type. Please upload an image.');
+                    return;
+                }
+
+                uploading = true;
+                isProcessing = false;
+                progress = 0;
+                console.debug('OCR Upload: Starting upload');
+
+                @this.upload('image', file,
+                    (uploadedFilename) => {
+                        console.debug('OCR Upload: File uploaded successfully', uploadedFilename);
+                        uploading = false;
+                        isProcessing = true;
+                        console.debug('OCR Upload: Starting processing');
+                        @this.call('startProcessing');
+                    },
+                    (error) => {
+                        console.error('OCR Upload: Upload failed', error);
+                        alert('Upload failed: ' + error);
+                        resetState();
+                    },
+                    (event) => {
+                        progress = event.detail.progress;
+                        console.debug('OCR Upload: Upload progress', progress + '%');
+                    }
+                );
+            }
+        "
         x-on:livewire-upload-start="uploading = true; isProcessing = false; console.debug('OCR Upload: Starting upload')"
         x-on:livewire-upload-finish="uploading = false; isProcessing = true; console.debug('OCR Upload: Upload finished')"
         x-on:livewire-upload-cancel="resetState(); console.debug('OCR Upload: Upload cancelled')"
@@ -146,7 +190,7 @@
         </div>
 
         @error('image')
-            <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
+            <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">An error occurred: Please try again</p>
         @enderror
     </div>
 
