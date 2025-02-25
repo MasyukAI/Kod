@@ -53,31 +53,34 @@ final class OcrService
                 $kods = $this->extractKodsFromText($text);
                 $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text');
             } else {
-                //                 Try Tesseract first for non-PDF files
+                // Try Tesseract first for non-PDF files
                 $text = $this->tesseractService->detectText($imagePath, $mime);
                 $kods = $this->extractKodsFromText($text);
                 $this->logger->logOcrProcess($mime, $text, $kods, 'tesseract');
 
-                // Fallback to Google Vision if no KODs are detected
+                // Fallback to Google Vision Document Detection if no KODs are detected
                 if (empty($kods) && ($mime !== 'image/tiff' && $mime !== 'image/x-tiff')) {
-                    $result = $this->googleVisionService->detectText($imageResource, $mime);
-                    $text = $result[0];
+                    $text = $this->googleVisionService->detectText($imageResource, $mime, 'document');
                     $kods = $this->extractKodsFromText($text);
-                    $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision-'.$result[1]);
+                    $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision-document');
+                }
+
+                // Fallback to Google Vision Text Detection if no KODs are detected
+                if (empty($kods) && ($mime !== 'image/tiff' && $mime !== 'image/x-tiff')) {
+                    $text = $this->googleVisionService->detectText($imageResource, $mime, 'text');
+                    $kods = $this->extractKodsFromText($text);
+                    $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision-text');
                 }
             }
 
             if (empty($kods)) {
                 return [
-                    'success' => false,
-                    'error' => 'No Text Detected',
                     'detectedText' => '',
                     'detectedKods' => [],
                 ];
             }
 
             return [
-                'success' => true,
                 'detectedText' => $text,
                 'detectedKods' => $kods,
             ];

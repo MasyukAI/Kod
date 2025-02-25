@@ -13,52 +13,34 @@ final class GoogleVisionService
 {
     private ?ImageAnnotatorClient $client = null;
 
-    private function getClient(): ImageAnnotatorClient
-    {
-        if ($this->client === null) {
-            $this->client = new ImageAnnotatorClient([
-                'credentials' => config('services.google.cloud.credentials_path'),
-            ]);
-        }
-
-        return $this->client;
-    }
-
     /**
      * Detect text in an image by resource.
      */
-    public function detectText(string $imageResource, string $mime): ?array
+    public function detectText(string $imageResource, string $mime, string $type): ?string
     {
         if (! in_array($mime, $this->getAcceptableMimes(), true)) {
-            return [null];
+            return null;
         }
 
-        $detectionTypes = [
-            Type::DOCUMENT_TEXT_DETECTION => 'document',
-            Type::TEXT_DETECTION => 'text',
-        ];
-
         try {
-            foreach ($detectionTypes as $type => $version) {
-                $response = $this->getClient()->annotateImage(
-                    $imageResource,
-                    [$type]
-                );
+            $response = $this->getClient()->annotateImage(
+                $imageResource,
+                [$type === 'document' ? Type::DOCUMENT_TEXT_DETECTION : Type::TEXT_DETECTION]
+            );
 
-                if ($response->hasError()) {
-                    $message = $response->getError()->getMessage() ?? 'Unknown error';
-                    throw new RuntimeException('Text Detection Failed : '.$message);
-                }
-
-                $texts = $response->getTextAnnotations();
-                $fullText = isset($texts[0]) ? $texts[0]->getDescription() : '';
-
-                if (! empty($fullText)) {
-                    return [$fullText, $version];
-                }
+            if ($response->hasError()) {
+                $message = $response->getError()->getMessage() ?? 'Unknown error';
+                throw new RuntimeException('Text Detection Failed : '.$message);
             }
 
-            return [null]; // No text found after trying both detection types
+            $texts = $response->getTextAnnotations();
+            $fullText = isset($texts[0]) ? $texts[0]->getDescription() : '';
+
+            if (! empty($fullText)) {
+                return $fullText;
+            }
+
+            return null; // No text found after trying both detection types
 
         } catch (Exception $e) {
             throw new RuntimeException($e->getMessage());
@@ -75,6 +57,8 @@ final class GoogleVisionService
             'image/png',
             'image/webp',
             'image/gif',
+            'image/heic',
+            'image/heif',
             'image/bmp',
             'image/x-ms-bmp',
             'image/x-icon',
@@ -98,5 +82,16 @@ final class GoogleVisionService
             $this->client->close();
             $this->client = null;
         }
+    }
+
+    private function getClient(): ImageAnnotatorClient
+    {
+        if ($this->client === null) {
+            $this->client = new ImageAnnotatorClient([
+                'credentials' => config('services.google.cloud.credentials_path'),
+            ]);
+        }
+
+        return $this->client;
     }
 }
