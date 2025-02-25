@@ -17,19 +17,13 @@ use RuntimeException;
 final class DetectFromUrl extends Component
 {
     #[Validate('required|url')]
-    public $imageUrl = '';
+    public string $imageUrl = '';
 
     public bool $processing = false;
 
-    public $detectedText;
+    public ?string $detectedText = null;
 
     public array $detectedKods = [];
-
-    public array $multipleDetectedKods = [];
-
-    public string $imagePath = '';
-
-    public string $mime = '';
 
     private OcrService $ocrService;
 
@@ -57,80 +51,72 @@ final class DetectFromUrl extends Component
         try {
             $response = Http::get($this->imageUrl);
 
-            if (!$response->successful()) {
+            if (! $response->successful()) {
                 throw new RuntimeException('Could not download the image from the URL.');
             }
 
             $contentType = $response->header('Content-Type');
-            if (!str_starts_with($contentType, 'image/')) {
-                throw new RuntimeException('The URL must point to an image file.');
+            $mime = mb_strtolower(trim(explode(';', $contentType)[0]));
+
+            if (! in_array($mime, $this->getAcceptableMimes(), true)) {
+                throw new RuntimeException('The URL must point to an image or PDF file');
             }
 
             // Generate unique filename and save downloaded image
-            $filename = 'url_' . Str::uuid();
-            $relativePath = 'temp/' . $filename;
+            $filename = 'url_'.Str::uuid();
+            $relativePath = 'temp/'.$filename;
             Storage::put($relativePath, $response->body());
-            
-            $this->imagePath = Storage::disk('local')->path($relativePath);
-
-            // Get MIME type
-            $this->mime = $this->ocrService->getMimeType($this->imagePath);
-
-            // Convert image if needed
-            $conversionResult = $this->ocrService->convert($this->imagePath, $this->mime);
-            if (!$conversionResult['success']) {
-                throw new RuntimeException($conversionResult['error']);
-            }
-
-            // If path changed, it means conversion happened
-            if ($conversionResult['path'] !== $this->imagePath) {
-                $this->imagePath = $conversionResult['path'];
-            }
 
             // Process the image
-            $result = $this->ocrService->processImage($this->imagePath, $this->mime);
-            
-            if (!$result['success']) {
-                throw new RuntimeException($result['error']);
-            }
+            $result = $this->ocrService->processImage($relativePath);
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
 
-            // Handle detected kods
-            if (count($this->detectedKods) > 1) {
-                $this->processing = false;
-                $this->dispatch('multiple-kods-detected', multipleDetectedKods: $this->detectedKods);
-            } elseif (count($this->detectedKods) === 1) {
-                $this->dispatch('kod-detected', $this->detectedKods[0]);
-            } else {
-                $this->processing = false;
+            $this->processing = false;
+
+            if (count($this->detectedKods) > 0) {
+                $this->dispatch('kod-detected', $this->detectedKods);
             }
 
         } catch (Exception $e) {
             $this->addError('processing', $e->getMessage());
             $this->processing = false;
         } finally {
-            if (isset($relativePath)) {
+            if (isset($relativePath)) { // Only clean up if the variable was set
                 $this->cleanup($relativePath);
             }
-            $this->imageUrl = '';
         }
     }
 
-    public function cleanup($relativePath): void
+    private function cleanup($relativePath): void
     {
-        if (isset($relativePath) && Storage::disk('local')->exists($relativePath)) {
+        if (Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
         }
-
-        if (Storage::disk('local')->exists($this->imagePath)) {
-            Storage::disk('local')->delete($this->imagePath);
-        }
     }
 
-    public function render()
+    private function getAcceptableMimes(): array
     {
-        return view('livewire.ocr.detect-from-url');
+        return [
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+            'image/gif',
+            'image/bmp',
+            'image/x-ms-bmp',
+            'image/x-icon',
+            'image/ico',
+            'image/heic',
+            'image/heif',
+            'image/svg+xml',      // SVG format
+            'image/x-canon-cr2',  // Canon RAW
+            'image/x-nikon-nef',   // Nikon RAW
+            'image/x-sony-arw',    // Sony RAW
+            'image/x-fuji-raf',    // Fuji film RAW
+            'image/x-panasonic-rw2', // Panasonic RAW
+            'image/x-adobe-dng',   // Adobe RAW
+            'application/pdf',
+        ];
     }
 }

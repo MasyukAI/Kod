@@ -47,7 +47,7 @@ final class DetectFromUpload extends Component
         $this->process();
     }
 
-    public function process(): void
+    private function process(): void
     {
         $this->processing = true;
 
@@ -71,11 +71,13 @@ final class DetectFromUpload extends Component
             $this->addError('processing', $e->getMessage());
             $this->processing = false;
         } finally {
-            $this->cleanup($relativePath);
+            if (isset($relativePath)) { // Only clean up if the variable was set
+                $this->cleanup($relativePath);
+            }
         }
     }
 
-    public function cleanup($relativePath): void
+    private function cleanup($relativePath): void
     {
         if (Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
