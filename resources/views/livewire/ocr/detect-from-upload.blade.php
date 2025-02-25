@@ -6,6 +6,7 @@
             isDragging: false,
             isProcessing: @entangle('processing'),
             resetState() {
+                console.debug('OCR Upload: Resetting state');
                 this.uploading = false;
                 this.progress = 0;
                 this.isDragging = false;
@@ -15,11 +16,11 @@
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
         @drop.prevent="isDragdging = false"
-        x-on:livewire-upload-start="uploading = true; isProcessing = false"
-        x-on:livewire-upload-finish="uploading = false; isProcessing = true"
-        x-on:livewire-upload-cancel="resetState()"
-        x-on:livewire-upload-error="resetState()"
-        x-on:livewire-upload-progress="progress = $event.detail.progress"
+        x-on:livewire-upload-start="uploading = true; isProcessing = false; console.debug('OCR Upload: Starting upload')"
+        x-on:livewire-upload-finish="uploading = false; isProcessing = true; console.debug('OCR Upload: Upload finished')"
+        x-on:livewire-upload-cancel="resetState(); console.debug('OCR Upload: Upload cancelled')"
+        x-on:livewire-upload-error="resetState(); console.error('OCR Upload: Upload failed')"
+        x-on:livewire-upload-progress="progress = $event.detail.progress; console.debug('OCR Upload: Progress', progress + '%')"
         class="space-y-4"
     >
         <!-- Drag-and-Drop Area -->
@@ -64,9 +65,16 @@
 
         <script>
             function checkFileType(event) {
+                console.debug('OCR Upload: Checking file type');
                 const fileInput = event.target;
                 if (fileInput.files.length > 0) {
                     const file = fileInput.files[0];
+                    console.debug('OCR Upload: File details', {
+                        name: file.name,
+                        type: file.type,
+                        size: file.size
+                    });
+
                     const allowedMimes = [
                         'image/jpg',
                         'image/jpeg',
@@ -90,25 +98,29 @@
                     ];
 
                     if (!allowedMimes.includes(file.type)) {
+                        console.error('OCR Upload: Invalid file type', file.type);
                         alert('Invalid file type. Please upload an image.');
                         fileInput.value = ''; // Clear the file input
                         return;
                     }
 
                     // If the file type is valid, set the Livewire property
+                    console.debug('OCR Upload: Starting Livewire upload');
                     @this.upload('image', file, (uploadedFilename) => {
                         // Success callback
+                        console.debug('OCR Upload: File uploaded successfully', uploadedFilename);
                         setTimeout(() => {
+                            console.debug('OCR Upload: Starting processing');
                             @this.call('startProcessing');
                         }, 500); // 500ms delay
                     }, (error) => {
                         // Error callback
-                        console.error('Upload failed:', error);
+                        console.error('OCR Upload: Upload failed', error);
                         alert('Upload failed: ' + error);
                         fileInput.value = '';
                     }, (event) => {
-                        // Progress callback (optional)
-                        // You can update a progress bar here if needed
+                        // Progress callback
+                        console.debug('OCR Upload: Upload progress', event.detail.progress + '%');
                     });
                 }
             }

@@ -6,12 +6,15 @@ namespace App\Livewire;
 
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Illuminate\Support\Facades\Log;
 
 final class Ocr extends Component
 {
     #[On('kod-detected')]
     public function handleKodDetected(array $kods): void
     {
+        Log::debug('Ocr.php: handleKodDetected method called', ['kods' => $kods]);
+
         // Handle detected kods
         if (count($kods) > 1) {
             $this->dispatch('multiple-kods-detected', $kods);
