@@ -145,7 +145,7 @@ final class Subs extends ManageRelatedRecords
             ])
             ->recordClasses('subs')
             ->recordUrl(null)
-            ->recordAction(null)
+            ->recordAction('viewAction')
             ->modifyQueryUsing(function (Builder $query): void {
                 $query->with('preset')
                     ->leftjoin('actions', function (JoinClause $join): void {
@@ -204,7 +204,7 @@ final class Subs extends ManageRelatedRecords
                                 ->searchable(query: function (Builder $query, string $search): void {
                                     $query->where('kods.name', 'LIKE', "%{$search}%");
                                 })
-                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this </> link')
                                 ->weight(FontWeight::SemiBold)
@@ -216,7 +216,7 @@ final class Subs extends ManageRelatedRecords
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
                                 ->label('Action Type')
-                                ->formatStateUsing(fn ($state, $record): \Illuminate\Support\HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
+                                ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
                             TextColumn::make('value')
                                 ->searchable()
                                 ->url(function ($record, $state) {
@@ -268,14 +268,14 @@ final class Subs extends ManageRelatedRecords
                     ->queries(
                         true: fn (Builder $query) => $query->whereNotNull('kods.preset_id'),
                         false: fn (Builder $query) => $query->whereNull('kods.preset_id'),
-                        blank: fn (Builder $query): \Illuminate\Database\Eloquent\Builder => $query, // In this example, we do not want to filter the query when it is blank.
+                        blank: fn (Builder $query): Builder => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
                 TernaryFilter::make('kods.is_active')->label('Active'),
                 TernaryFilter::make('kods.is_secure')->label('Security')
                     ->queries(
                         true: fn (Builder $query) => $query->whereNotNull('kods.is_secure'),
                         false: fn (Builder $query) => $query->where('kods.is_secure', '0'),
-                        blank: fn (Builder $query): \Illuminate\Database\Eloquent\Builder => $query, // In this example, we do not want to filter the query when it is blank.
+                        blank: fn (Builder $query): Builder => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
@@ -743,5 +743,10 @@ final class Subs extends ManageRelatedRecords
         self::$selectedPresetIdsCache = $selectedPresetIds;
 
         return $selectedPresetIds;
+    }
+
+    public function viewAction($record): void
+    {
+        redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
     }
 }

@@ -94,7 +94,7 @@ final class KodResource extends Resource
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>'))),
             ])
             ->recordClasses('mykods')
-            ->recordUrl(null)
+            ->recordUrl(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record]))
             ->recordAction(null)
             ->modifyQueryUsing(function (Builder $query): void {
                 $query->whereNull('parent_id')
@@ -151,7 +151,7 @@ final class KodResource extends Resource
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
-                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
                                 ->tooltip('Click to copy this <> link')
                                 ->grow(false)
@@ -164,7 +164,7 @@ final class KodResource extends Resource
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-link-style">'.$state.'</span>')),
                             TextColumn::make('action_type')
 //                                ->sortable()
-                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
                                 ->url(function ($record, $state) {
                                     if ($record?->action_type) {
@@ -511,7 +511,7 @@ final class KodResource extends Resource
                     )
                     ->helperText('5-30 Characters (A-Z a-z 0-9 _-.~)')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-5 h-5" /><span class="ml-1 align-middle">Kod</span></span>')))
-                    ->rules(fn (Get $get): \App\Rules\CreateKod => new CreateKod($get('country'), $get('affix')))
+                    ->rules(fn (Get $get): CreateKod => new CreateKod($get('country'), $get('affix')))
                     ->autofocus()
                     ->required()
                     ->maxLength(30)
