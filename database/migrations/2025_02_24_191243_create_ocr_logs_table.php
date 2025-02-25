@@ -15,7 +15,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->foreignUlid('user_id')->nullable()->constrained('users'); // User ID
             $table->text('text')->nullable(); // Detected text content
-            $table->string('kods')->nullable(); // Detected KODs (array or JSON)
+            $table->text('kods')->nullable(); // Detected KODs (array or JSON)
             $table->string('service')->nullable(); // Service used for detection (e.g., tesseract, google-vision)
             $table->string('mime_type'); // MIME type of processed image
             $table->timestamps();

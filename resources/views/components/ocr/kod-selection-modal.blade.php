@@ -1,16 +1,13 @@
-<div
-    @open-modal="document.body.classList.add('modal-open');"
-    @close-modal="document.body.classList.remove('modal-open'); "
->
+<div>
     <x-filament::modal
         id="kod-selection-modal"
-        display-classes="block"
+        width="max-w-[90vw] sm:max-w-md md:max-w-prose"
+        display-classes="displayClasses"
         :close-button="true"
         :close-by-clicking-away="true"
-        width="md"
     >
         <x-slot name="heading">
-            Which Kod do you want to execute?
+            <span class="text-gray-700 dark:text-white">Which Kod do you want to execute?</span>
         </x-slot>
 
         <livewire:ocr.kod-selection />

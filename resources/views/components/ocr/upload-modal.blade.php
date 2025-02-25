@@ -3,7 +3,7 @@
     display-classes="block"
     :close-button="true"
     :close-by-clicking-away="true"
-    width="md"
+    width="max-w-[90vw] sm:max-w-md md:max-w-prose"
 >
     <x-slot name="heading">
         <span class="text-gray-700 dark:text-white">Upload Image / File</span>

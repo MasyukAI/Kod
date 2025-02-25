@@ -196,12 +196,6 @@ input[type="password"]::placeholder {
     text-align: center !important;
 }
 
-.modal-open [contentEditable=true].empty:before,
-.modal-open [contentEditable=true]:not(.empty)
-{
-    visibility: hidden;
-}
-
 .fi-modal-content, .fi-modal-heading {
     @apply break-words overflow-auto box-border prose-invert prose;
 }
