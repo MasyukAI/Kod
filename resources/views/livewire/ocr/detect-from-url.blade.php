@@ -1,11 +1,4 @@
-<div
-    x-data="{
-        isProcessing: @entangle('processing'),
-        resetState() {
-            this.isProcessing = false;
-        }
-    }"
->
+<div wire:init="$set('initialized', true)">
     <form class="space-y-4" wire:submit.prevent="processUrl">
         <div class="flex items-center gap-2">
             <div class="relative flex-1">
@@ -21,24 +14,24 @@
                     required
                     class="w-full rounded-lg border border-gray-300 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-500 focus:border-lime-500 focus:outline-none focus:ring-1 focus:ring-lime-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-lime-400 dark:focus:ring-lime-400"
                     wire:model.defer="imageUrl"
-                    :disabled="isProcessing"
-                    @click="$wire.resetOcr();"
+                    wire:loading.attr="disabled"
+                    wire:target="processUrl"
+                    @click="$dispatch('resetOcr')"
                 >
             </div>
             <button
                 type="submit"
                 class="inline-flex items-center justify-center rounded-lg bg-lime-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 dark:bg-lime-500 dark:hover:bg-lime-600 dark:focus:ring-offset-gray-800"
-                :disabled="isProcessing"
+                wire:loading.attr="disabled"
+                wire:target="processUrl"
             >
-                <!-- Submit Icon -->
-                <div x-show="!isProcessing">
+                <div wire:loading.remove wire:target="processUrl">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                     </svg>
                 </div>
-                <!-- Processing Spinner -->
-                <div class="animate-spin" x-show="isProcessing">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                <div wire:loading wire:target="processUrl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
                     </svg>
@@ -47,9 +40,33 @@
         </div>
 
         <!-- Processing State -->
-        <div x-show="isProcessing" class="text-center py-4" wire:ignore>
-            <div class="inline-block animate-spin rounded-full h-5 w-5 border-2 border-yellow-600 border-t-transparent dark:border-yellow-400"></div>
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Processing image...</p>
+        <div wire:loading wire:target="processUrl" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <div class="flex min-h-screen items-end justify-center px-4 pb-20 pt-4 text-center sm:block sm:p-0">
+                <!-- Background overlay -->
+                <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+
+                <!-- Center the spinner -->
+                <div class="inline-block align-bottom bg-white rounded-lg px-4 pb-4 pt-5 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-sm sm:w-full sm:p-6 dark:bg-gray-800">
+                    <div class="text-center">
+                        <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 dark:bg-yellow-900">
+                            <svg class="h-6 w-6 text-yellow-600 dark:text-yellow-400 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-5">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white" id="modal-title">
+                                Processing Image
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    Please wait while we analyze your image...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         @if(!count($detectedKods) && !is_null($detectedText))

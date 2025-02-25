@@ -7,6 +7,7 @@ namespace App\Livewire\Ocr;
 use App\Services\OcrService;
 use Exception;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
@@ -21,6 +22,8 @@ final class DetectFromUrl extends Component
 
     public bool $processing = false;
 
+    public bool $initialized = false;
+
     public ?string $detectedText = null;
 
     public array $detectedKods = [];
@@ -30,7 +33,17 @@ final class DetectFromUrl extends Component
     #[On('resetOcr')]
     public function resetOcr(): void
     {
-        $this->resetExcept('imageUrl');
+        Log::debug('DetectFromUrl: Resetting OCR state');
+        $this->resetValidation();
+        $this->detectedText = null;
+        $this->detectedKods = [];
+        $this->processing = false;
+        $this->initialized = false;
+    }
+
+    public function mount(): void
+    {
+        Log::debug('DetectFromUrl: Component mounted');
     }
 
     public function boot(OcrService $ocrService): void
@@ -40,50 +53,79 @@ final class DetectFromUrl extends Component
 
     public function processUrl(): void
     {
+        Log::debug('DetectFromUrl: Starting URL processing', [
+            'url' => $this->imageUrl
+        ]);
+
         $this->validate();
+        $this->resetValidation();
         $this->process();
     }
 
     private function process(): void
     {
-        $this->processing = true;
-
         try {
+            Log::debug('DetectFromUrl: Fetching image from URL');
             $response = Http::get($this->imageUrl);
 
             if (! $response->successful()) {
+                Log::error('DetectFromUrl: Failed to download image', [
+                    'status' => $response->status(),
+                    'url' => $this->imageUrl
+                ]);
                 throw new RuntimeException('Could not download the image from the URL.');
             }
 
             $contentType = $response->header('Content-Type');
             $mime = mb_strtolower(trim(explode(';', $contentType)[0]));
 
+            Log::debug('DetectFromUrl: Image downloaded', [
+                'contentType' => $contentType,
+                'mime' => $mime
+            ]);
+
             if (! in_array($mime, $this->getAcceptableMimes(), true)) {
+                Log::error('DetectFromUrl: Invalid mime type', ['mime' => $mime]);
                 throw new RuntimeException('The URL must point to an image or PDF file');
             }
 
             // Generate unique filename and save downloaded image
             $filename = 'url_'.Str::uuid();
             $relativePath = 'temp/'.$filename;
+
+            Log::debug('DetectFromUrl: Saving downloaded image', [
+                'path' => $relativePath
+            ]);
+
             Storage::put($relativePath, $response->body());
 
             // Process the image
+            Log::debug('DetectFromUrl: Starting OCR processing');
             $result = $this->ocrService->processImage($relativePath);
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
 
-            $this->processing = false;
+            Log::debug('DetectFromUrl: OCR processing complete', [
+                'textFound' => !empty($result['detectedText']),
+                'kodsFound' => count($result['detectedKods'])
+            ]);
 
             if (count($this->detectedKods) > 0) {
+                Log::debug('DetectFromUrl: Dispatching kod-detected event', [
+                    'kodCount' => count($this->detectedKods)
+                ]);
                 $this->dispatch('kod-detected', $this->detectedKods);
             }
 
         } catch (Exception $e) {
+            Log::error('DetectFromUrl: Error during processing', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
             $this->addError('processing', $e->getMessage());
-            $this->processing = false;
         } finally {
-            if (isset($relativePath)) { // Only clean up if the variable was set
+            if (isset($relativePath)) {
                 $this->cleanup($relativePath);
             }
         }
@@ -91,6 +133,10 @@ final class DetectFromUrl extends Component
 
     private function cleanup($relativePath): void
     {
+        Log::debug('DetectFromUrl: Cleaning up temporary file', [
+            'path' => $relativePath
+        ]);
+
         if (Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
         }
