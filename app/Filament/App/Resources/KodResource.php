@@ -94,8 +94,8 @@ final class KodResource extends Resource
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>'))),
             ])
             ->recordClasses('mykods')
-            ->recordUrl(fn ($record) => route('filament.app.resources.kods.actions', ['record' => $record]))
-            ->recordAction(null)
+            ->recordUrl(null)
+            ->recordAction('viewAction')
             ->modifyQueryUsing(function (Builder $query): void {
                 $query->whereNull('parent_id')
                     ->with('preset')

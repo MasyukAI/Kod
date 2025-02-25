@@ -31,4 +31,9 @@ final class ListKods extends ListRecords
     {
         return [];
     }
+
+    public function viewAction($record): void
+    {
+        redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
+    }
 }
