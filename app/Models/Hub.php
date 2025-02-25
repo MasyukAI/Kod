@@ -14,9 +14,7 @@ final class Hub extends Pivot implements Sortable
 {
     use HasUlids;
     use SortableTrait;
-
-    public $timestamps = false;
-
+    
     protected $table = 'hubs';
 
     public function buildSortQuery(): Builder

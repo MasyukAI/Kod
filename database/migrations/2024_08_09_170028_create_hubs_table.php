@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignUlid('kod_id')->constrained('kods');
             $table->foreignUlid('sub_id')->constrained('kods');
             $table->unsignedSmallInteger('sort')->nullable();
+            $table->timestamps();
         });
     }
 

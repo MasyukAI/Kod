@@ -139,6 +139,7 @@ final class Kod extends Model implements Auditable, HasMedia
         return $this->belongsToMany(self::class, 'hubs', 'kod_id', 'sub_id', 'id', 'id')
             ->with('preset')
             ->withPivot('sort')
+            ->withTimestamps()
             ->using(Hub::class);
     }
 
@@ -269,5 +270,13 @@ final class Kod extends Model implements Auditable, HasMedia
                 return config('filament.domain').'/'.$country.$kod;
             }
         );
+    }
+
+    /**
+     * Get the hub zone associated with this kod.
+     */
+    public function hubZone(): HasOne
+    {
+        return $this->hasOne(HubZone::class);
     }
 }

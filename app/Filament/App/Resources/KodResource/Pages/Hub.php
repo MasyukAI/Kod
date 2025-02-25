@@ -6,6 +6,7 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Enums\Icon;
 use App\Filament\App\Resources\KodResource;
+use App\Models\HubZone;
 use App\Models\Kod;
 use App\Notifications\Hub\LogoDeletedNotification;
 use App\Notifications\Hub\LogoUploadedNotification;
@@ -14,8 +15,12 @@ use App\Notifications\Hub\SubDetachedNotification;
 use App\Services\ActionTypeParser;
 use Exception;
 use Filament\Actions\StaticAction;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Forms\Form;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
@@ -34,9 +39,13 @@ use Override;
 /**
  * @property Kod $record
  */
-final class Hub extends ManageRelatedRecords
+final class Hub extends ManageRelatedRecords implements HasForms
 {
-    public array $data = [];
+    use InteractsWithForms;
+
+    public array $headerData = [];
+
+    public array $footerData = [];
 
     protected static string $resource = KodResource::class;
 
@@ -80,12 +89,59 @@ final class Hub extends ManageRelatedRecords
 
     }
 
+    public function mount(int|string $record): void
+    {
+        parent::mount($record);
+
+        $hubZone = HubZone::where('kod_id', $this->record->id)->first();
+
+        $this->headerForm->fill($hubZone?->toArray());
+
+        $this->footerForm->fill($hubZone?->toArray());
+    }
+
     #[Override]
     public function getTitle(): Htmlable
     {
         return new HtmlString(Blade::render('<span class="kod-value-style inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-10 h-10" /><span class="align-middle">'.$this->record->fullKod.'</span><x-gmdi-chevron-right-r class="w-10 h-10" />
             <span class="mr-2 hidden sm:block align-middle">Hub</span></span>'));
+    }
+
+    public function headerForm(Form $form): Form
+    {
+        return $form
+            ->schema([
+                RichEditor::make('header'),
+            ])
+            ->statePath('headerData')
+            ->model(HubZone::class);
+    }
+
+    public function footerForm(Form $form): Form
+    {
+        return $form
+            ->schema([
+                RichEditor::make('footer'),
+            ])
+            ->statePath('footerData')
+            ->model(HubZone::class);
+    }
+
+    public function saveHeader(): void
+    {
+        HubZone::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            $this->headerForm->getState()
+        );
+    }
+
+    public function saveFooter(): void
+    {
+        HubZone::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            $this->footerForm->getState()
+        );
     }
 
     public function table(Table $table): Table
@@ -97,7 +153,7 @@ final class Hub extends ManageRelatedRecords
                 {!! !$record->is_active ? $error : "" !!}', ['record' => $this->record, 'error' => $error])))
             ->recordClasses('hub')
             ->reorderRecordsTriggerAction(
-                fn (Action $action, bool $isReordering): \Filament\Tables\Actions\Action => $action
+                fn (Action $action, bool $isReordering): Action => $action
                     ->button()
                     ->label($isReordering ? 'Disable reordering' : 'Enable reordering'),
             )
@@ -177,7 +233,7 @@ final class Hub extends ManageRelatedRecords
                     ->recordSelect(function (Select $select): Select {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
-                        return $select->placeholder(fn (): \Illuminate\Support\HtmlString => new HtmlString('Select </>'))
+                        return $select->placeholder(fn (): HtmlString => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
                             ->getSearchResultsUsing(function (string $search) {
@@ -265,5 +321,13 @@ final class Hub extends ManageRelatedRecords
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
             // Optionally rethrow or handle further
         }
+    }
+
+    protected function getForms(): array
+    {
+        return [
+            'headerForm',
+            'footerForm',
+        ];
     }
 }

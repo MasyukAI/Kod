@@ -7,7 +7,6 @@ namespace App\Providers\Filament;
 use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\Login;
 use App\Http\Middleware\JsFilamentData;
-use App\Models\SocialiteUser;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
@@ -21,7 +20,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -142,6 +140,12 @@ final class AppPanelProvider extends PanelProvider
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,
             fn () => view('filament.app.pages.hub.logo'),
+            scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
+        );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_AFTER,
+            fn () => view('filament.app.pages.hub.footer'),
             scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
         );
     }

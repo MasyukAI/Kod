@@ -1,4 +1,8 @@
-<div class="flex min-h-screen flex-col">
+<div class="flex min-h-screen flex-col"
+    @if($hubZone && $hubZone->styles)
+        style="{{ $this->generateCssFromStyles($hubZone->styles) }}"
+    @endif
+>
     <!-- Main Content -->
     <div class="flex-grow">
         <!-- Your existing content -->
@@ -26,10 +30,24 @@
                     </a>
                 </h1>
 
+                <!-- Header -->
+                @if($hubZone && $hubZone->show_header && $hubZone->header)
+                    <div class="hub-header">
+                        {!! $hubZone->header !!}
+                    </div>
+                @endif
+
                 @if (isset($hubs[0]['sub']))
                     @foreach ($hubs as $sub)
                         <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
                     @endforeach
+                @endif
+
+                <!-- Footer -->
+                @if($hubZone && $hubZone->show_footer && $hubZone->footer)
+                    <div class="hub-footer">
+                        {!! $hubZone->footer !!}
+                    </div>
                 @endif
             </div>
         </div>

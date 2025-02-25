@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire;
 
 use App\Models\Hub as HubModel;
+use App\Models\HubZone;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Services\ActionTypeParser;
@@ -51,6 +52,8 @@ final class Hub extends Component
      */
     #[Locked]
     public ?string $logId = null;
+
+    public ?HubZone $hubZone = null;
 
     /**
      * @var string|null The parsed kod from (e.g., 'kod123').
@@ -198,7 +201,7 @@ final class Hub extends Component
             $cacheKey .= '$'.auth()->id();
         }
 
-        // Check cache
+        // Check if we have a cached result
         $cached = Cache::get($cacheKey);
 
         // If cache says "cached_null", we have no hubs
@@ -211,6 +214,12 @@ final class Hub extends Component
         // If we actually have a collection cached, use it
         if ($cached instanceof Collection) {
             $this->hubs = $cached;
+
+            // Load the hub zone data for the primary kod
+            if ($this->hubs->isNotEmpty()) {
+                $primaryKodId = $this->hubs[0]['kodId'];
+                $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
+            }
 
             return;
         }
@@ -260,6 +269,12 @@ final class Hub extends Component
             // Found hubs
             $this->hubs = $this->addLogoName($result);
             Cache::put($cacheKey, $this->hubs, now()->addDays(7));
+
+            // Load the hub zone data for the primary kod
+            if ($this->hubs->isNotEmpty()) {
+                $primaryKodId = $this->hubs[0]['kodId'];
+                $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
+            }
 
             return;
         }
@@ -405,5 +420,23 @@ final class Hub extends Component
         }
 
         return $logId;
+    }
+
+    /**
+     * Generate CSS from the styles array.
+     */
+    protected function generateCssFromStyles(array $styles): string
+    {
+        $css = '';
+
+        foreach ($styles as $property => $value) {
+            // Convert camelCase to kebab-case for CSS properties
+            $property = preg_replace('/([a-z])([A-Z])/', '$1-$2', $property);
+            $property = mb_strtolower($property);
+
+            $css .= "{$property}: {$value}; ";
+        }
+
+        return $css;
     }
 }
