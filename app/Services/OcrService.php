@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Imagick;
 use ImagickPixel;
 use Maestroerror\HeicToJpg;
 use RuntimeException;
 use Spatie\PdfToText\Pdf;
-use Illuminate\Support\Facades\Log;
 
 final class OcrService
 {
@@ -38,12 +38,6 @@ final class OcrService
         // Get MIME type
         $mime = $this->getMimeType($relativePath);
 
-        $imageResource = Storage::disk('local')->get($relativePath);
-
-        if ($imageResource === null) {
-            throw new RuntimeException('Image file not found');
-        }
-
         Log::debug('OcrService.php: processImage method called', ['relativePath' => $relativePath, 'mime' => $mime]);
 
         try {
@@ -58,6 +52,12 @@ final class OcrService
                 // Convert image if needed
                 Log::debug('OcrService.php: Converting image if needed', ['mime' => $mime, 'imagePath' => $imagePath]);
                 $this->convert($imagePath, $mime);
+
+                $imageResource = Storage::disk('local')->get($relativePath);
+
+                if ($imageResource === null) {
+                    throw new RuntimeException('Image file not found');
+                }
 
                 // Try Tesseract first for non-PDF files
                 Log::debug('OcrService.php: Trying Tesseract OCR', ['mime' => $mime, 'imagePath' => $imagePath]);

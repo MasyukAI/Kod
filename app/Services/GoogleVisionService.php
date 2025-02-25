@@ -7,8 +7,8 @@ namespace App\Services;
 use Exception;
 use Google\Cloud\Vision\V1\Feature\Type;
 use Google\Cloud\Vision\V1\ImageAnnotatorClient;
-use RuntimeException;
 use Illuminate\Support\Facades\Log;
+use RuntimeException;
 
 final class GoogleVisionService
 {
@@ -31,10 +31,10 @@ final class GoogleVisionService
 
         try {
             Log::debug('GoogleVisionService.php: Initializing Vision API client');
-            
+
             $response = $this->getClient()->annotateImage(
                 $imageResource,
-                [$type === 'document' ? Type::DOCUMENT_TEXT_DETECTION : Type::TEXT_DETECTION]
+                [Type::DOCUMENT_TEXT_DETECTION]
             );
 
             Log::debug('GoogleVisionService.php: API request completed', [
