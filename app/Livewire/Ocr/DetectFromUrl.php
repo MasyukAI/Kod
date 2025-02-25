@@ -36,7 +36,6 @@ final class DetectFromUrl extends Component
         $this->detectedText = null;
         $this->detectedKods = [];
         $this->processing = false;
-        $this->initialized = false;
     }
 
     public function mount(): void
@@ -52,7 +51,7 @@ final class DetectFromUrl extends Component
     public function processUrl(): void
     {
         Log::debug('DetectFromUrl: Starting URL processing', [
-            'url' => $this->imageUrl
+            'url' => $this->imageUrl,
         ]);
 
         $this->validate();
@@ -69,7 +68,7 @@ final class DetectFromUrl extends Component
             if (! $response->successful()) {
                 Log::error('DetectFromUrl: Failed to download image', [
                     'status' => $response->status(),
-                    'url' => $this->imageUrl
+                    'url' => $this->imageUrl,
                 ]);
                 throw new RuntimeException('Could not download the image from the URL.');
             }
@@ -79,7 +78,7 @@ final class DetectFromUrl extends Component
 
             Log::debug('DetectFromUrl: Image downloaded', [
                 'contentType' => $contentType,
-                'mime' => $mime
+                'mime' => $mime,
             ]);
 
             if (! in_array($mime, $this->getAcceptableMimes(), true)) {
@@ -92,7 +91,7 @@ final class DetectFromUrl extends Component
             $relativePath = 'temp/'.$filename;
 
             Log::debug('DetectFromUrl: Saving downloaded image', [
-                'path' => $relativePath
+                'path' => $relativePath,
             ]);
 
             Storage::put($relativePath, $response->body());
@@ -105,13 +104,13 @@ final class DetectFromUrl extends Component
             $this->detectedKods = $result['detectedKods'];
 
             Log::debug('DetectFromUrl: OCR processing complete', [
-                'textFound' => !empty($result['detectedText']),
-                'kodsFound' => count($result['detectedKods'])
+                'textFound' => ! empty($result['detectedText']),
+                'kodsFound' => count($result['detectedKods']),
             ]);
 
             if (count($this->detectedKods) > 0) {
                 Log::debug('DetectFromUrl: Dispatching kod-detected event', [
-                    'kodCount' => count($this->detectedKods)
+                    'kodCount' => count($this->detectedKods),
                 ]);
                 $this->dispatch('kod-detected', $this->detectedKods);
             }
@@ -119,7 +118,7 @@ final class DetectFromUrl extends Component
         } catch (Exception $e) {
             Log::error('DetectFromUrl: Error during processing', [
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
+                'trace' => $e->getTraceAsString(),
             ]);
             $this->addError('processing', $e->getMessage());
         } finally {
@@ -132,7 +131,7 @@ final class DetectFromUrl extends Component
     private function cleanup($relativePath): void
     {
         Log::debug('DetectFromUrl: Cleaning up temporary file', [
-            'path' => $relativePath
+            'path' => $relativePath,
         ]);
 
         if (Storage::disk('local')->exists($relativePath)) {
