@@ -11,13 +11,17 @@ use RuntimeException;
 
 final class GoogleVisionService
 {
-    private ImageAnnotatorClient $client;
+    private ?ImageAnnotatorClient $client = null;
 
-    public function __construct()
+    private function getClient(): ImageAnnotatorClient
     {
-        $this->client = new ImageAnnotatorClient([
-            'credentials' => config('services.google.cloud.credentials_path'),
-        ]);
+        if ($this->client === null) {
+            $this->client = new ImageAnnotatorClient([
+                'credentials' => config('services.google.cloud.credentials_path'),
+            ]);
+        }
+
+        return $this->client;
     }
 
     /**
@@ -36,7 +40,7 @@ final class GoogleVisionService
 
         try {
             foreach ($detectionTypes as $type => $version) {
-                $response = $this->client->annotateImage(
+                $response = $this->getClient()->annotateImage(
                     $imageResource,
                     [$type]
                 );
@@ -60,6 +64,7 @@ final class GoogleVisionService
             throw new RuntimeException($e->getMessage());
         } finally {
             $this->client->close();
+            $this->client = null;
         }
     }
 
@@ -82,5 +87,16 @@ final class GoogleVisionService
             'image/x-panasonic-rw2', // Panasonic RAW
             'image/x-adobe-dng',   // Adobe RAW
         ];
+    }
+
+    /**
+     * Reset the service state for Octane worker reuse
+     */
+    public function reset(): void
+    {
+        if (isset($this->client)) {
+            $this->client->close();
+            $this->client = null;
+        }
     }
 }
