@@ -22,7 +22,7 @@ final class DetectFromUpload extends Component
 
     public bool $processing = false;
 
-    public string $detectedText = '';
+    public ?string $detectedText = null;
 
     public array $detectedKods = [];
 

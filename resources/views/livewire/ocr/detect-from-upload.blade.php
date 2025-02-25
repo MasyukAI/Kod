@@ -137,7 +137,7 @@
         @enderror
     </div>
 
-    @if(!count($detectedKods) && $detectedText)
+    @if(!count($detectedKods) && !is_null($detectedText))
         <h4 class="text-sm justify-center text-center font-medium !text-red-600 !dark:text-red-600">No Kod Detected</h4>
     @endif
 
