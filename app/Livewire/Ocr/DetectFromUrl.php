@@ -38,11 +38,6 @@ final class DetectFromUrl extends Component
         $this->processing = false;
     }
 
-    public function mount(): void
-    {
-        Log::debug('DetectFromUrl: Component mounted');
-    }
-
     public function boot(OcrService $ocrService): void
     {
         $this->ocrService = $ocrService;
