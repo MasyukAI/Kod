@@ -1,10 +1,10 @@
-<div wire:init="$set('initialized', true)">
+<div>
     <form class="space-y-4" wire:submit.prevent="processUrl">
         <div class="flex items-center gap-2">
             <div class="relative flex-1">
                 <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                        class="h-5 w-5 text-gray-400">
+                         class="h-5 w-5 text-gray-400">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                     </svg>
                 </div>
@@ -41,12 +41,12 @@
 
         <!-- Processing State -->
         <div wire:loading wire:target="processUrl" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-            <div class="flex min-h-screen items-end justify-center px-4 pb-20 pt-4 text-center sm:block sm:p-0">
+            <div class="absolute inset-0 flex items-center justify-center px-4 text-center">
                 <!-- Background overlay -->
-                <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
 
-                <!-- Center the spinner -->
-                <div class="inline-block align-bottom bg-white rounded-lg px-4 pb-4 pt-5 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-sm sm:w-full sm:p-6 dark:bg-gray-800">
+                <!-- Spinner -->
+                <div class="inline-block bg-white rounded-lg px-4 pb-4 pt-5 text-left overflow-hidden shadow-xl transform transition-all sm:max-w-sm sm:w-full sm:p-6 dark:bg-gray-800">
                     <div class="text-center">
                         <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 dark:bg-yellow-900">
                             <svg class="h-6 w-6 text-yellow-600 dark:text-yellow-400 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -75,11 +75,11 @@
 
         <!-- Error Messages -->
         @error('imageUrl')
-            <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
+        <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
         @enderror
 
         @error('processing')
-            <p class="text-sm text-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
+        <p class="text-sm text-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
         @enderror
     </form>
 </div>

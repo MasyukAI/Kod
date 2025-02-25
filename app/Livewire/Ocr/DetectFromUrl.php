@@ -22,8 +22,6 @@ final class DetectFromUrl extends Component
 
     public bool $processing = false;
 
-    public bool $initialized = false;
-
     public ?string $detectedText = null;
 
     public array $detectedKods = [];
