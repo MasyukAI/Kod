@@ -59,7 +59,6 @@ final class DetectFromUrl extends Component
             $mime = mb_strtolower(trim(explode(';', $contentType)[0]));
 
             if (! in_array($mime, $this->getAcceptableMimes(), true)) {
-                dd($mime);
                 throw new RuntimeException('The URL must point to an image or PDF file');
             }
 
