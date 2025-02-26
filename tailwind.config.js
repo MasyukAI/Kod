@@ -15,11 +15,15 @@ export default {
         extend: {
             boxShadow: {
                 'fi-modal': '0 4px 30px rgba(0, 0, 0, 0.1)', // Add custom shadow
+                'footer': '0 -2px 10px rgba(0, 0, 0, 0.1)',
             },
             fontFamily: {
                 inter: ['Inter', 'sans-serif'],
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-            }
+            },
+            zIndex: {
+                '20': '20',
+            },
         },
     },
     plugins: [

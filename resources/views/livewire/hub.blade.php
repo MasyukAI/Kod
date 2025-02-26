@@ -1,13 +1,13 @@
-<div class="flex min-h-screen flex-col"
+<div class="flex min-h-screen flex-col hub-container"
     @if($hubZone && $hubZone->styles)
         style="{{ $this->generateCssFromStyles($hubZone->styles) }}"
     @endif
 >
     <!-- Main Content -->
-    <div class="flex-grow">
+    <div class="flex-grow overflow-y-auto scrollable-content">
         <!-- Your existing content -->
-        <div class="mt-5 flex justify-center">
-            <div class="relative z-10 w-11/12 pb-10 md:w-2/5">
+        <div class="mt-5 flex justify-center pb-0"> <!-- Added pb-16 for footer space -->
+            <div class="relative z-10 w-11/12 pb-0 md:w-2/5">
                 @php
                     $lightLogoUrl = $lightLogoUrl ?: Storage::url('images/ui/logo.png');
                     $darkLogoUrl = $darkLogoUrl ?: Storage::url('images/ui/logo-dark.png');
@@ -37,11 +37,13 @@
                     </div>
                 @endif
 
-                @if (isset($hubs[0]['sub']))
-                    @foreach ($hubs as $sub)
-                        <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
-                    @endforeach
-                @endif
+                <div class="subs-list">
+                    @if (isset($hubs[0]['sub']))
+                        @foreach ($hubs as $sub)
+                            <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
+                        @endforeach
+                    @endif
+                </div>
 
                 <!-- Footer -->
                 @if($hubZone && $hubZone->show_footer && $hubZone->footer)

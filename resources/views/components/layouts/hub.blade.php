@@ -14,9 +14,11 @@
         @livewireStyles
         @vite('resources/js/hub.js')
     </head>
-    <body class="grid h-dvh items-center overflow-hidden bg-white text-black subpixel-antialiased dark:bg-black dark:text-white">
+    <body class="h-dvh flex flex-col bg-white text-black subpixel-antialiased dark:bg-black dark:text-white">
 
-        {{ $slot }}
+        <div class="flex-grow overflow-auto">
+            {{ $slot }}
+        </div>
 
         <x-hub.footer />
 

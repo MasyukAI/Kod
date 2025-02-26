@@ -11,6 +11,33 @@
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 
+/* Override body styles for proper scrolling */
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+.hub-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.scrollable-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 70px; /* Space for footer */
+    position: relative; /* Establish stacking context */
+    z-index: 1; /* Lower than footer */
+}
+
+.subs-list {
+    overflow-y: auto;
+    width: 100%;
+}
+
 .no-scroll-chaining {
     -ms-scroll-chaining: none; /* Prevent scroll chaining in IE/Edge */
 }
@@ -43,7 +70,6 @@
     box-sizing: border-box;
 }
 
-
 .page-item-wrap:hover {
     transform: translate3d(0px, 0px, 0px) scale(1.015);
 }
@@ -61,6 +87,20 @@
     padding: 1rem;
     position: fixed;
     width: 100%;
-    z-index: 10;
+    z-index: 20; /* Higher than content */
     flex-wrap: wrap;
+    background: inherit; /* Inherit from parent (should be white/black) */
+    backdrop-filter: blur(8px); /* Optional: adds a slight blur effect */
+}
+
+/* Ensure footer stays at the bottom */
+.fixed-footer {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Shadow for footer to make it stand out */
+.shadow-footer {
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); 
 }
