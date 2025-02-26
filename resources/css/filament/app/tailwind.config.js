@@ -9,5 +9,6 @@ export default {
         './vendor/filament/**/*.blade.php',
         './vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php',
         './node_modules/flowbite/**/*.js',
+        '/vendor/awcodes/filament-tiptap-editor/resources/**/*.blade.php',
     ],
 };

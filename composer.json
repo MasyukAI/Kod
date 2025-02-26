@@ -10,8 +10,10 @@
     "license": "MIT",
     "require": {
         "php": "~8.3.0",
+        "ext-imagick": "*",
         "andreiio/blade-iconoir": "^4.6",
         "andrewdwallo/filament-companies": "^4.1.0",
+        "awcodes/filament-tiptap-editor": "^3.0",
         "awcodes/light-switch": "^1.0",
         "bezhansalleh/filament-panel-switch": "1.0.5",
         "bezhansalleh/filament-shield": "^3.2",
@@ -85,8 +87,7 @@
         "tapp/filament-auditing": "^3.0",
         "tightenco/parental": "^1.4",
         "wearepixel/laravel-cart": "^1.0",
-        "ysfkaya/filament-phone-input": "^3.1.4",
-        "ext-imagick": "*"
+        "ysfkaya/filament-phone-input": "^3.1.4"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",

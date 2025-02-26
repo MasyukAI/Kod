@@ -15,7 +15,6 @@ use App\Notifications\Hub\SubDetachedNotification;
 use App\Services\ActionTypeParser;
 use Exception;
 use Filament\Actions\StaticAction;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -27,6 +26,7 @@ use Filament\Tables\Actions\AttachAction;
 use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
+use FilamentTiptapEditor\TiptapEditor;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
@@ -112,7 +112,15 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return $form
             ->schema([
-                RichEditor::make('header'),
+                TiptapEditor::make('header')
+                    ->profile('default'),
+//                    ->tools([]) // individual tools to use in the editor, overwrites profile
+//                    ->disk('string') // optional, defaults to config setting
+//                    ->directory('string or Closure returning a string') // optional, defaults to config setting
+//                    ->acceptedFileTypes(['array of file types']) // optional, defaults to config setting
+//                    ->maxSize(2048) // optional, defaults to config setting
+//                    ->output(TiptapOutput::Html) // optional, change the format for saved data, default is html
+//                    ->maxContentWidth('5xl')
             ])
             ->statePath('headerData')
             ->model(HubZone::class);
@@ -122,7 +130,15 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return $form
             ->schema([
-                RichEditor::make('footer'),
+                TiptapEditor::make('footer')
+                    ->profile('default'),
+//                    ->tools([]) // individual tools to use in the editor, overwrites profile
+//                    ->disk('string') // optional, defaults to config setting
+//                    ->directory('string or Closure returning a string') // optional, defaults to config setting
+//                    ->acceptedFileTypes(['array of file types']) // optional, defaults to config setting
+//                    ->maxSize(2048) // optional, defaults to config setting
+//                    ->output(TiptapOutput::Html) // optional, change the format for saved data, default is html
+//                    ->maxContentWidth('5xl')
             ])
             ->statePath('footerData')
             ->model(HubZone::class);
