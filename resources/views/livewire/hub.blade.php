@@ -7,7 +7,7 @@
     <div class="flex-grow overflow-y-auto scrollable-content">
         <!-- Your existing content -->
         <div class="mt-5 flex justify-center pb-0"> <!-- Added pb-16 for footer space -->
-            <div class="relative z-10 w-11/12 pb-0 md:w-2/5">
+            <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12">
                 @php
                     $lightLogoUrl = $lightLogoUrl ?: Storage::url('images/ui/logo.png');
                     $darkLogoUrl = $darkLogoUrl ?: Storage::url('images/ui/logo-dark.png');
@@ -32,12 +32,12 @@
 
                 <!-- Header -->
                 @if($hubZone && $hubZone->show_header && $hubZone->header)
-                    <div class="hub-header">
+                    <div class="hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
                         {!! $hubZone->header !!}
                     </div>
                 @endif
 
-                <div class="subs-list">
+                <div class="subs-list p-1.5">
                     @if (isset($hubs[0]['sub']))
                         @foreach ($hubs as $sub)
                             <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
@@ -47,7 +47,7 @@
 
                 <!-- Footer -->
                 @if($hubZone && $hubZone->show_footer && $hubZone->footer)
-                    <div class="hub-footer">
+                    <div class="hub-footer p-1.5 prose dark:prose-invert dark:text-white text-black">
                         {!! $hubZone->footer !!}
                     </div>
                 @endif

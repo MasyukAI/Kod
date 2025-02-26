@@ -113,7 +113,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('header')
-                    ->profile('default'),
+                    ->maxContentWidth('3xl'),
 //                    ->tools([]) // individual tools to use in the editor, overwrites profile
 //                    ->disk('string') // optional, defaults to config setting
 //                    ->directory('string or Closure returning a string') // optional, defaults to config setting
@@ -131,7 +131,8 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('footer')
-                    ->profile('default'),
+                    ->profile('default')
+                    ->maxContentWidth('3xl'),
 //                    ->tools([]) // individual tools to use in the editor, overwrites profile
 //                    ->disk('string') // optional, defaults to config setting
 //                    ->directory('string or Closure returning a string') // optional, defaults to config setting

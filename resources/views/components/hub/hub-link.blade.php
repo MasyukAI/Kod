@@ -3,7 +3,7 @@
     'inputKod' => $inputKod,
 ])
 
-<div class="page-item-wrap bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-2xl">
+<div class="page-item-wrap bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-lg">
     <a
         target="_blank"
         class="text-decoration-none z-10 flex min-h-[60px] items-center justify-center rounded-lg py-2.5 font-inter"
@@ -15,7 +15,7 @@
         @endphp
 
         <img
-            class="absolute left-[12px] block h-[43px] w-[43px] rounded-[8px] object-cover align-middle"
+            class="absolute left-[18px] block h-[43px] w-[43px] rounded-[8px] object-cover align-middle"
             src="{{ Storage::url($imagePath) }}"
             alt="{{ strtolower($sub->name) }}"
         />
