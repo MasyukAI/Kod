@@ -12,8 +12,6 @@ use App\Models\Role;
 use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
-use Filament\Forms\Components\Actions\Action;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
 use Illuminate\Database\Eloquent\Model;
@@ -23,7 +21,6 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
@@ -89,15 +86,15 @@ final class AppServiceProvider extends ServiceProvider
                 ]);
         });
 
-        RichEditor::macro('tooltip', fn (string $tooltip) =>
-            /** @phpstan-ignore method.notFound */
-            $this->hintAction(
-                Action::make('help')
-                    ->icon('heroicon-o-question-mark-circle')
-                    ->extraAttributes(['class' => 'text-gray-500'])
-                    ->label('')
-                    ->tooltip($tooltip)
-            ));
+//        TiptapEditor::macro('tooltip', fn (string $tooltip) =>
+//            /** @phpstan-ignore method.notFound */
+//            $this->hintAction(
+//                Action::make('help')
+//                    ->icon('heroicon-o-question-mark-circle')
+//                    ->extraAttributes(['class' => 'text-gray-500'])
+//                    ->label('')
+//                    ->tooltip($tooltip)
+//            ));
     }
 
     /**

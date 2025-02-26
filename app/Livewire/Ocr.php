@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\On;
 use Livewire\Component;
-use Illuminate\Support\Facades\Log;
 
 final class Ocr extends Component
 {
@@ -19,7 +19,7 @@ final class Ocr extends Component
         if (count($kods) > 1) {
             $this->dispatch('multiple-kods-detected', $kods);
         } else {
-            redirect()->to(config('app.url').'/'.$kods[0].'?ocr');
+            redirect()->to(config('app.url').'/'.$kods[0].'?image');
         }
     }
 }

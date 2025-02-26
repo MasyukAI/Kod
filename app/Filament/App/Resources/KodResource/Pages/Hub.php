@@ -20,6 +20,7 @@ use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\AttachAction;
@@ -151,6 +152,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ['kod_id' => $this->record->id],
             $this->headerForm->getState()
         );
+
+        Notification::make()
+            ->title('Hub Header Saved successfully')
+            ->success()
+            ->send();
     }
 
     public function saveFooter(): void
@@ -159,6 +165,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ['kod_id' => $this->record->id],
             $this->footerForm->getState()
         );
+
+        Notification::make()
+            ->title('Hub Footer Saved successfully')
+            ->success()
+            ->send();
     }
 
     public function table(Table $table): Table

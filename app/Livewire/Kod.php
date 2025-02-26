@@ -227,7 +227,7 @@ final class Kod extends Component
             return $this->auth ? $this->kod->value : '';
         }
 
-        return str($this->kod->value)->sanitizeHtml();
+        return $this->kod->value;
     }
 
     /**

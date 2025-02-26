@@ -345,4 +345,12 @@ table:has(.hub) thead .fi-ta-header-cell {
     @apply hidden md:block;
 }
 
+.tiptap-editor .tiptap-wrapper {
+    @apply bg-white dark:bg-white text-black dark:text-black !important;
+}
+
+.dark .tiptap-editor .ProseMirror {
+    color: #000000 !important;
+}
+
 

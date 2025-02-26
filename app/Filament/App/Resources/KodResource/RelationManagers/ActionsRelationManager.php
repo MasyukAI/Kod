@@ -118,10 +118,10 @@ final class ActionsRelationManager extends RelationManager
                         Stack::make([
                             Tables\Columns\TextColumn::make('name')
                                 ->searchable(! $this->ownerRecord->preset_id)
-                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('action_type')
                                 ->columnStart(1)
-                                ->formatStateUsing(fn ($state): \Illuminate\Support\HtmlString => new HtmlString('<span class="italic">'.$state.'</span>')),
+                                ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="italic">'.$state.'</span>')),
                             Tables\Columns\TextColumn::make('value')
                                 ->html()
                                 ->searchable(! $this->ownerRecord->preset_id)
@@ -238,7 +238,7 @@ final class ActionsRelationManager extends RelationManager
             ])
             ->emptyStateHeading('')
             ->emptyStateIcon('eos-keyboard-return')
-            ->emptyStateDescription(fn (): \Illuminate\Support\HtmlString => $this->ownerRecord->parent_id
+            ->emptyStateDescription(fn (): HtmlString => $this->ownerRecord->parent_id
                 ? new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
                 <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet-02 class="w-4 h-4" /></span>'))
                 : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />

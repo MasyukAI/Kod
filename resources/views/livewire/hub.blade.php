@@ -37,7 +37,7 @@
                     </div>
                 @endif
 
-                <div class="subs-list p-1.5">
+                <div class="subs-list p-1.5 overflow-hidden">
                     @if (isset($hubs[0]['sub']))
                         @foreach ($hubs as $sub)
                             <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />

@@ -8,6 +8,7 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Get;
+use FilamentTiptapEditor\TiptapEditor;
 
 /**
  * @method static RichEditor tooltip(string $text)
@@ -26,28 +27,48 @@ final class DisplayMessage implements ActionTypeInterface
     public static function getFields($ownerRecord): array
     {
         return [
-            /** @phpstan-ignore method.notFound */
-            RichEditor::make('message')
-                ->tooltip('Characters includes underlying HTML tags')
-                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - mb_strlen((string) $state) : $component->getMaxLength()).' characters remaining'
-                )
-                ->maxLength(3000)
+            TiptapEditor::make('message')
+//                ->tooltip('Characters includes underlying HTML tags')
+//                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - mb_strlen((string) $state) : $component->getMaxLength()).' characters remaining')
+//                ->maxLength(3000)
                 ->label('Message')
                 ->columnSpanFull()
-                ->live(debounce: 250)
-                ->afterStateUpdated(function ($state): void {
-                    // Ensure $state is always a string
-                    $state = (string) $state;
-
-                    if (mb_strlen($state) > 0 && mb_strlen($state) <= 3000) {
-                        self::setValidAction();
-                    } else {
-                        self::setValidAction(false);
-                    }
-                })
-                ->disableToolbarButtons(['attachFiles', 'codeBlock'])
+//                ->live(debounce: 250)
+//                ->afterStateUpdated(function ($state): void {
+//                    // Ensure $state is always a string
+//                    dd($state);
+//                    $state = (string) $state;
+//
+//                    if (mb_strlen($state) > 0 && mb_strlen($state) <= 3000) {
+//                        self::setValidAction();
+//                    } else {
+//                        self::setValidAction(false);
+//                    }
+//                })
                 ->required()
                 ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
+        /** @phpstan-ignore method.notFound */
+            //            RichEditor::make('message')
+            //                ->tooltip('Characters includes underlying HTML tags')
+            //                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - mb_strlen((string) $state) : $component->getMaxLength()).' characters remaining'
+            //                )
+            //                ->maxLength(3000)
+            //                ->label('Message')
+            //                ->columnSpanFull()
+            //                ->live(debounce: 250)
+            //                ->afterStateUpdated(function ($state): void {
+            //                    // Ensure $state is always a string
+            //                    $state = (string) $state;
+            //
+            //                    if (mb_strlen($state) > 0 && mb_strlen($state) <= 3000) {
+            //                        self::setValidAction();
+            //                    } else {
+            //                        self::setValidAction(false);
+            //                    }
+            //                })
+            //                ->disableToolbarButtons(['attachFiles', 'codeBlock'])
+            //                ->required()
+            //                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 
