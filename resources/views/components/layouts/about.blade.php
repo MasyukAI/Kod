@@ -21,6 +21,11 @@
                 color: #00ff00;
             }
 
+            a.link-green {
+                margin: 0 !important;
+                text-decoration: none;
+            }
+
             /* Custom scrollbar */
             ::-webkit-scrollbar {
                 width: 8px;
@@ -70,19 +75,19 @@
                         href="{{ route('about') }}"
                         class="link-green mx-2 hover:text-green-600 dark:hover:text-green-400"
                     >
-                        About
+                        <span class="mx-2">About</span>
                     </a>
                     <a
                         href="{{ route('privacy') }}"
                         class="link-green mx-2 hover:text-green-600 dark:hover:text-green-400"
                     >
-                        Privacy
+                        <span class="mx-2">Privacy</span>
                     </a>
                     <a
                         href="{{ route('terms') }}"
                         class="link-green mx-2 hover:text-green-600 dark:hover:text-green-400"
                     >
-                        Terms
+                        <span class="mx-2">Terms</span>
                     </a>
                     <x-app.dark-mode-toggle />
                 </div>

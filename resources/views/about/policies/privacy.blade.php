@@ -1,276 +1,179 @@
 @extends('components.layouts.about')
 
 @section('content')
-    <div id="privacy-policy" class="p-6">
-        <h1 class="mb-10 text-center text-2xl font-bold">Privacy Policy</h1>
+    <div class="prose dark:prose-invert mx-auto">
+    <h1 class="accent-green text-center">Privacy Policy</h1>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">1. Introduction</h2>
-        <p class="mb-4">
-            At
-            <strong>KOD</strong>
-            , we value your privacy and are committed to protecting your personal information. This Privacy Policy
-            outlines our practices regarding the
-            <strong>collection</strong>
-            ,
-            <strong>use</strong>
-            ,
-            <strong>disclosure</strong>
-            , and
-            <strong>protection</strong>
-            of your information when you use our services. By accessing or using
-            <strong>KOD services</strong>
-            , you agree to the terms of this policy.
-        </p>
+    <h2>Introduction</h2>
+    <p>
+        This Privacy Policy explains how Kod.to ("we", "us", or "our") collects, uses, shares, and protects your personal information
+        when you use our service at <a href="https://kod.to" class="link-green">https://kod.to</a> (the "Service"). We are committed
+        to protecting your privacy and ensuring the security of your personal information.
+    </p>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">2. Scope</h2>
-        <p class="mb-4">
-            This Privacy Policy applies to all users of
-            <strong>KOD services</strong>
-            and visitors interacting with our platform. It covers all
-            <strong>personal</strong>
-            and
-            <strong>technical data</strong>
-            collected during your engagement with our services, whether through a web browser, mobile application, or
-            other means.
-        </p>
+    <h2>Information We Collect</h2>
+    <h3>Personal Information</h3>
+    <p>We may collect the following types of personal information:</p>
+    <ul>
+        <li><strong>Account Information:</strong> When you register for an account, we collect your name, email address, and password.</li>
+        <li><strong>Profile Information:</strong> Information you provide in your user profile, including profile pictures and descriptions.</li>
+        <li><strong>Kod Information:</strong> Data related to Kods you create, including names, descriptions, actions, and associated content.</li>
+        <li><strong>Payment Information:</strong> If you purchase services, we collect payment details.</li>
+        <li><strong>Team Information:</strong> If you create or join a team, we collect information about team members and their roles.</li>
+    </ul>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">3. Information We Collect</h2>
-        <p class="mb-4">We collect different types of information in connection with the services we provide:</p>
+    <h3>Usage Information</h3>
+    <ul>
+        <li><strong>Device Information:</strong> Information about the device you use, including device type, operating system, and browser.</li>
+        <li><strong>Log Data:</strong> Information about your use of the Service, including IP address, access times, and pages viewed.</li>
+        <li><strong>Location Information:</strong> General location information derived from your IP address.</li>
+        <li><strong>Analytics Data:</strong> Information about how you interact with our Service, including which Kods you access.</li>
+    </ul>
 
-        <h3 class="mb-2 text-lg font-medium">Personal Information</h3>
-        <p class="mb-4">
-            When you register or use our services, we may collect personal information that you provide directly, such
-            as:
-        </p>
-        <ul class="mb-4 list-inside list-disc space-y-2">
-            <li><strong>Name</strong></li>
-            <li><strong>Email address</strong></li>
-            <li>
-                <strong>Phone number</strong>
-                (if applicable)
-            </li>
-            <li>
-                <strong>Country</strong>
-                (if applicable)
-            </li>
-        </ul>
+    <h3>Information from Third Parties</h3>
+    <p>We may receive information about you from third parties, such as social media platforms, partners, and publicly available sources.</p>
 
-        <h3 class="mb-2 text-lg font-medium">Technical Data</h3>
-        <p class="mb-4">When you access our services, we automatically collect technical information, including:</p>
-        <ul class="mb-4 list-inside list-disc space-y-2">
-            <li><strong>IP address</strong></li>
-            <li>
-                <strong>Device type</strong>
-                and operating system
-            </li>
-            <li>
-                <strong>Browser type</strong>
-                and version
-            </li>
-            <li><strong>Time zone settings</strong></li>
-            <li><strong>Country</strong></li>
-            <li>
-                <strong>Pages visited</strong>
-                on our website
-            </li>
-            <li>
-                <strong>Usage data</strong>
-                (how you interact with our services)
-            </li>
-        </ul>
+    <h2>How We Use Your Information</h2>
+    <h3>Providing and Improving the Service</h3>
+    <ul>
+        <li>To create and manage your account.</li>
+        <li>To process and fulfill your requests for Kods and associated actions.</li>
+        <li>To provide customer support and respond to your inquiries.</li>
+        <li>To improve and develop new features for our Service.</li>
+    </ul>
 
-        <h3 class="mb-2 text-lg font-medium">Visitor Data</h3>
-        <p class="mb-4">
-            When visitors explore
-            <strong>KODs</strong>
-            , scan
-            <strong>QR codes</strong>
-            , or visit our
-            <strong>hubs</strong>
-            and applications, we collect device information and use this to enhance the user experience. Geolocation
-            information may be collected to execute
-            <em>location-based actions</em>
-            . This data helps ensure that
-            <strong>KOD</strong>
-            actions work as intended. We share only
-            <strong>necessary information</strong>
-            with third parties when users are redirected to external links.
-        </p>
+    <h3>Analytics and Personalization</h3>
+    <ul>
+        <li>To analyze usage patterns and personalize your experience.</li>
+        <li>To provide AI-driven insights and recommendations.</li>
+    </ul>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">4. How We Use Your Information</h2>
-        <p class="mb-4">We use your information for various purposes:</p>
-        <ul class="mb-4 list-inside list-disc space-y-2">
-            <li>
-                To
-                <strong>provide</strong>
-                ,
-                <strong>maintain</strong>
-                , and
-                <strong>improve</strong>
-                our services
-            </li>
-            <li>
-                To manage accounts and provide
-                <strong>customer support</strong>
-            </li>
-            <li>
-                To analyze
-                <strong>usage patterns</strong>
-                and improve
-                <em>user experience</em>
-            </li>
-            <li>To communicate with you regarding your account or our services</li>
-            <li>
-                To ensure
-                <strong>compliance</strong>
-                with legal obligations and protect against unauthorized activities
-            </li>
-        </ul>
+    <h3>Communications</h3>
+    <ul>
+        <li>To send administrative messages about your account or the Service.</li>
+        <li>To provide updates about new features or services.</li>
+        <li>To respond to your inquiries and support requests.</li>
+    </ul>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">5. Data Retention</h2>
-        <p class="mb-4">
-            We retain your personal data only for as long as
-            <strong>necessary</strong>
-            to fulfill the purposes outlined in this policy or as required by law. When your data is no longer needed,
-            it will be securely
-            <strong>deleted</strong>
-            or
-            <em>anonymized</em>
-            .
-        </p>
+    <h3>Legal and Security Purposes</h3>
+    <ul>
+        <li>To verify your identity and prevent fraud.</li>
+        <li>To protect the security and integrity of our Service.</li>
+        <li>To comply with applicable laws and regulations.</li>
+    </ul>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">6. Data Sharing and Disclosure</h2>
-        <p class="mb-4">
-            We do not sell or trade your personal data for
-            <strong>commercial purposes</strong>
-            . However, we may share your information:
-        </p>
-        <ul class="mb-4 list-inside list-disc space-y-2">
-            <li>
-                With
-                <strong>service providers</strong>
-                who help us operate our services (e.g., cloud services, analytics)
-            </li>
-            <li>
-                To comply with
-                <strong>legal obligations</strong>
-                or respond to legal requests
-            </li>
-            <li>
-                To protect our
-                <strong>rights</strong>
-                or the rights of others
-            </li>
-        </ul>
+    <h2>Cookies and Similar Technologies</h2>
+    <p>
+        We use cookies and similar tracking technologies to collect and store information about how you interact with our Service.
+    </p>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">7. Data Security</h2>
-        <p class="mb-4">
-            We use
-            <strong>industry-standard</strong>
-            security measures to protect your personal data. However, no method of transmission over the Internet is
-            completely secure, and we cannot guarantee
-            <strong>absolute security</strong>
-            .
-        </p>
+    <h3>What Are Cookies?</h3>
+    <p>
+        Cookies are small text files that are placed on your device when you visit a website. They are widely used to make websites work more efficiently and provide information to the website owners.
+    </p>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">8. Children’s Privacy</h2>
-        <p class="mb-4">
-            <strong>KOD services</strong>
-            are not intended for individuals under the age of
-            <strong>thirteen (13)</strong>
-            . We do not knowingly collect personal data from children. If such data is discovered, we will
-            <em>delete it promptly</em>
-            .
-        </p>
+    <h3>Types of Cookies We Use</h3>
+    <ul>
+        <li><strong>Essential Cookies:</strong> Required for the operation of our Service. They enable core functionality such as security, network management, and account access. You cannot opt out of these cookies.</li>
+        <li><strong>Functional Cookies:</strong> Allow us to remember choices you make and provide enhanced features. For instance, these cookies can remember your theme preferences and customize your experience.</li>
+        <li><strong>Analytics Cookies:</strong> Help us understand how visitors interact with our Service by collecting and reporting information anonymously. This helps us improve our Service.</li>
+    </ul>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">9. Changes to the Privacy Policy</h2>
-        <p class="mb-4">
-            We may update this Privacy Policy periodically.
-            <strong>Significant changes</strong>
-            will be communicated via email or posted on our website. Continued use of
-            <strong>KOD services</strong>
-            after such updates will constitute your acceptance of the updated policy.
-        </p>
+    <h3>Cookie Duration</h3>
+    <ul>
+        <li><strong>Session Cookies:</strong> Temporary cookies that remain on your device until you leave the Service.</li>
+        <li><strong>Persistent Cookies:</strong> Remain on your device for a set period or until you delete them manually.</li>
+    </ul>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">10. Contact Information</h2>
-        <p class="mb-4">
-            For any questions or concerns, please contact us:
-            <strong>Email:</strong>
-            <a href="mailto:kod@masyuk.com" class="text-blue-500 hover:underline">kod@masyuk.com</a>
-        </p>
+    <h3>Third-Party Cookies</h3>
+    <p>
+        Some cookies are placed by third parties on our behalf. These third parties may include analytics providers, advertising networks, and social media platforms. Their use of cookies is subject to their own privacy policies.
+    </p>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">11. Governing Law</h2>
-        <p class="mb-4">
-            This Privacy Policy is governed by the
-            <strong>laws</strong>
-            of the relevant jurisdiction. Any disputes arising from or related to this policy will be subject to the
-            <strong>exclusive jurisdiction</strong>
-            of the applicable courts.
-        </p>
+    <h3>Managing Cookies</h3>
+    <p>
+        Most web browsers allow you to control cookies through their settings. You can:
+    </p>
+    <ul>
+        <li>Delete cookies from your device</li>
+        <li>Block cookies by activating the setting on your browser that allows you to refuse all or some cookies</li>
+        <li>Set your browser to notify you when you receive a cookie</li>
+    </ul>
+    <p>
+        Please note that if you choose to block or delete cookies, you may not be able to access certain areas or features of our Service, and some functionality may be impaired.
+    </p>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">12. Consent</h2>
-        <p class="mb-4">
-            By using our services, you
-            <em>consent</em>
-            to the collection and use of your information as described in this Privacy Policy.
-        </p>
+{{--    <h3>Cookie Consent</h3>--}}
+{{--    <p>--}}
+{{--        When you first visit our Service, you will be presented with a cookie banner that allows you to accept or decline non-essential cookies. You can change your preferences at any time by clicking on the "Cookie Settings" link in the footer of our website.--}}
+{{--    </p>--}}
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">13. Privacy and Data Ownership at KOD</h2>
-        <p class="mb-4">
-            We prioritize safeguarding your
-            <strong>privacy</strong>
-            and the privacy of your profile visitors. Our Privacy Notice outlines how we handle your data internally. If
-            the
-            <strong>DPA (Data Processing Addendum)</strong>
-            applies, you confirm that you have read, understood, and consented to it by creating an account. All data
-            generated by the
-            <strong>KOD platform</strong>
-            from your use, including any
-            <strong>intellectual property rights</strong>
-            , will be owned by
-            <strong>KOD</strong>
-            . While we strive to ensure the accuracy of
-            <strong>Data Analytics</strong>
-            , we do not make warranties regarding its completeness.
-        </p>
+    <h2>Kod Analytics and Insights</h2>
+    <p>
+        Our Service includes analytics features that track how your Kods are accessed and used, including access time, location,
+        device information, and access methods.
+    </p>
+    <p>
+        For subscribers to our Insights feature, AI-driven analysis provides recommendations and insights based on user behavior.
+    </p>
 
-        <h2 class="mb-2 mt-6 text-xl font-semibold">14. Use of Cookies and Tracking Technologies</h2>
-        <p class="mb-4">
-            At
-            <strong>KOD</strong>
-            , we use
-            <strong>cookies</strong>
-            and other similar technologies to enhance your experience, improve the functionality of our services, and
-            gather statistical information.
-            <strong>Cookies</strong>
-            are small text files stored on your device when you visit our platform, which allow us to recognize your
-            device and remember certain information about your visit. We use cookies for the following purposes:
-        </p>
-        <ul class="mb-4 list-inside list-disc space-y-2">
-            <li>
-                <strong>Essential cookies</strong>
-                to enable core functionality, such as security and accessibility.
-            </li>
-            <li>
-                <strong>Analytical cookies</strong>
-                to track usage patterns, helping us improve the performance and user experience of our services.
-            </li>
-            <li>
-                <strong>Functional cookies</strong>
-                to remember your preferences, such as language settings or login details.
-            </li>
-            <li>
-                <strong>Advertising cookies</strong>
-                to provide personalized advertisements that are relevant to your interests.
-            </li>
-        </ul>
-        <p class="mb-4">
-            You have control over your cookie preferences. Most browsers allow you to manage or block cookies through
-            the settings. Please note that disabling cookies may affect the functionality and performance of
-            <strong>KOD services</strong>
-            . By using our platform, you consent to the use of
-            <strong>cookies</strong>
-            as described in this policy. If you do not agree, you can disable cookies via your browser settings.
-        </p>
-    </div>
+    <h2>How We Share Your Information</h2>
+    <ul>
+        <li><strong>With Your Consent:</strong> When you give us explicit consent.</li>
+        <li><strong>Service Providers:</strong> With providers who perform services on our behalf.</li>
+        <li><strong>Business Transfers:</strong> In case of mergers or acquisitions.</li>
+        <li><strong>Legal Requirements:</strong> When required by law.</li>
+        <li><strong>Protection of Rights:</strong> To protect the rights, property, or safety of Kod.to, users, or the public.</li>
+    </ul>
+
+    <h2>Data Security</h2>
+    <p>
+        We implement appropriate measures to protect your information. However, no method of transmission over the Internet is
+        100% secure.
+    </p>
+
+    <h2>Data Retention</h2>
+    <p>
+        We retain your personal information as long as necessary to fulfill the purposes outlined in this Privacy Policy, considering
+        sensitivity, risk, and legal requirements.
+    </p>
+
+    <h2>Your Rights and Choices</h2>
+    <ul>
+        <li>Access and update your account information through settings.</li>
+{{--        <li>Request data portability in a machine-readable format.</li>--}}
+{{--        <li>Object to or restrict data processing in certain circumstances.</li>--}}
+{{--        <li>Opt-out of marketing communications at any time.</li>--}}
+    </ul>
+
+    <h2>Children's Privacy</h2>
+    <p>
+        Our Service is not directed to children under 13. If we learn of personal data collected from a child under 13, we will
+        delete it immediately.
+    </p>
+
+    <h2>International Data Transfers</h2>
+    <p>
+        Your information may be transferred to countries with data protection laws that differ from those in your country. We take
+        appropriate measures to ensure its protection.
+    </p>
+
+    <h2>Changes to This Privacy Policy</h2>
+    <p>
+        We may update this Privacy Policy from time to time. Material changes will be notified by posting the updated version on this
+        page with the "Last Updated" date.
+    </p>
+
+    <h2>Contact Us</h2>
+    <p>
+        If you have any questions, contact us at:
+    </p>
+    <ul>
+        <li>Email : <a href="mailto:privacy@kod.to" class="link-green">privacy@kod.to</a></li>
+    </ul>
+
+    <h2>Last Updated</h2>
+    <p>27 February 2025</p>
+</div>
 @endsection
+
