@@ -47,6 +47,7 @@ final class AppPanelProvider extends PanelProvider
             ->domain(config('filament.app_domain'))
             ->path('')
             ->registration(Register::class)
+            ->passwordReset()
             ->profile(EditProfile::class)
             ->brandLogoHeight('2.5rem')
             ->darkMode()

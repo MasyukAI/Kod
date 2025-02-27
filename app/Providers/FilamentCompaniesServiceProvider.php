@@ -22,6 +22,7 @@ use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -45,8 +46,6 @@ use Wallo\FilamentCompanies\Actions\GenerateRedirectForProvider;
 use Wallo\FilamentCompanies\Enums\Feature;
 use Wallo\FilamentCompanies\Enums\Provider;
 use Wallo\FilamentCompanies\FilamentCompanies;
-use Wallo\FilamentCompanies\Pages\Auth\Login;
-use Wallo\FilamentCompanies\Pages\Auth\Register;
 use Wallo\FilamentCompanies\Pages\Company\CompanySettings;
 use Wallo\FilamentCompanies\Pages\Company\CreateCompany;
 use Wallo\FilamentCompanies\Pages\User\Profile;
@@ -90,10 +89,10 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->modals()
                     ->socialite(
                         providers: [
-                            Provider::Github,
+//                            Provider::Github,
                             Provider::Google,
-                            Provider::Facebook,
-                            Provider::TwitterOAuth2,
+//                            Provider::Facebook,
+//                            Provider::TwitterOAuth2,
                         ],
                         features: [
                             Feature::RememberSession,
@@ -104,6 +103,13 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                         ],
                     ),
                 FilamentShieldPlugin::make(),
+                FilamentDeveloperLoginsPlugin::make()
+                    ->switchable(false)
+                    ->enabled(app()->environment('local'))
+                    ->users([
+                        'Super' => 'super@kod.to',
+                        'User' => 'user@kod.to',
+                    ]),
             ])
             ->tenant(Company::class)
             ->tenantProfile(CompanySettings::class)

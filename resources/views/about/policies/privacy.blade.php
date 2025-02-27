@@ -169,7 +169,7 @@
         If you have any questions, contact us at:
     </p>
     <ul>
-        <li>Email : <a href="mailto:privacy@kod.to" class="link-green">privacy@kod.to</a></li>
+        <li>Email : <a href="mailto:support@kod.to" class="link-green">support@kod.to</a></li>
     </ul>
 
     <h2>Last Updated</h2>

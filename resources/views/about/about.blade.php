@@ -69,7 +69,7 @@
                 {{ config('app.url') }}
             </a>.
             For business inquiries or partnership opportunities, contact us at
-            <a href="mailto:hello@kod.to" class="link-green hover:text-green-600 dark:hover:text-green-400">hello@kod.to</a>.
+            <a href="mailto:info@kod.to" class="link-green hover:text-green-600 dark:hover:text-green-400">info@kod.to</a>.
         </p>
     </section>
 </div>

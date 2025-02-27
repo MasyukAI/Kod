@@ -89,6 +89,13 @@
                     >
                         <span class="mx-2">Terms</span>
                     </a>
+                    <span class="mx-2">|</span>
+                    <a
+                        href="{{ route('howkodworks') }}"
+                        class="link-green mx-2 hover:text-green-600 dark:hover:text-green-400"
+                    >
+                        <span class="mx-2">How Kod Works</span>
+                    </a>
                     <x-app.dark-mode-toggle />
                 </div>
             </div>

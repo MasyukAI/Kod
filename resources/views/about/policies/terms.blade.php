@@ -160,7 +160,7 @@
         For questions, contact us at:
     </p>
     <ul>
-        <li>Email : <a href="mailto:legal@kod.to" class="link-green">legal@kod.to</a></li>
+        <li>Email : <a href="mailto:support@kod.to" class="link-green">support@kod.to</a></li>
     </ul>
 
     <h2>20. Last Updated</h2>
