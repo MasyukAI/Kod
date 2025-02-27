@@ -11,6 +11,7 @@
     "require": {
         "php": "~8.3.0",
         "ext-imagick": "*",
+        "aaronfrancis/fast-paginate": "^2.0",
         "andreiio/blade-iconoir": "^4.6",
         "andrewdwallo/filament-companies": "^4.1.0",
         "awcodes/filament-tiptap-editor": "^3.0",
@@ -41,7 +42,6 @@
         "filament/spatie-laravel-media-library-plugin": "^3.2",
         "flowframe/laravel-trend": "^0.3.0",
         "google/cloud-vision": "^1.10.3",
-        "hammerstone/fast-paginate": "^1.1",
         "hisorange/browser-detect": "^5.0",
         "hugomyb/filament-media-action": "^3.1",
         "intervention/image-laravel": "^1.5",
