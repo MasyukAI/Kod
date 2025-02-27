@@ -55,7 +55,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.10.1",
-        "league/flysystem-aws-s3-v3": "^3.29",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "leandrocfe/filament-apex-charts": "^3.1",
         "maestroerror/php-heic-to-jpg": "^1.0",
         "mallardduck/blade-boxicons": "^2.4",
