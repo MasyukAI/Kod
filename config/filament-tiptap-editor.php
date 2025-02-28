@@ -2,7 +2,7 @@
 
 return [
     'direction' => 'ltr',
-    'max_content_width' => '5xl',
+    'max_content_width' => '3xl',
     'disable_stylesheet' => false,
     'disable_link_as_button' => false,
 
@@ -64,8 +64,8 @@ return [
     |
     */
     'accepted_file_types' => ['image/jpeg', 'image/jpg', 'image/gif', 'image/png', 'image/webp', 'image/svg+xml', 'application/pdf'],
-    'disk' => 'public',
-    'directory' => 'images',
+    'disk' => 'spaces',
+    'directory' => 'images/hubs',
     'visibility' => 'public',
     'preserve_file_names' => false,
     'max_file_size' => 2042,
