@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Auth\Providers\CachedEloquentUserProvider;
 use App\Http\Responses\LogoutResponse;
 use App\Models\Company;
 use App\Models\Permission;
@@ -17,8 +16,6 @@ use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContr
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -36,12 +33,12 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Register the cached auth provider
-        Auth::provider('cachedEloquent', function (Application $app, array $config) {
-            return new CachedEloquentUserProvider(
-                $app['hash'],
-                $config['model']
-            );
-        });
+//        Auth::provider('cachedEloquent', function (Application $app, array $config) {
+//            return new CachedEloquentUserProvider(
+//                $app['hash'],
+//                $config['model']
+//            );
+//        });
 
         $this->configureCommands();
         $this->configureModels();
