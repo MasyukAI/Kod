@@ -86,6 +86,11 @@ final class HubDailyAccessedMethod extends BaseMatrixTheme
                     'type' => 'column',
                 ],
                 [
+                    'name' => 'Image',
+                    'data' => array_values($qrData),
+                    'type' => 'column',
+                ],
+                [
                     'name' => 'QR',
                     'data' => array_values($qrData),
                     'type' => 'column',

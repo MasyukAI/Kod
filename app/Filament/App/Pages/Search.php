@@ -103,4 +103,9 @@ final class Search extends Page implements HasForms
     {
         return preg_replace('/[^a-zA-Z0-9~._-]/', '', $searchKod);
     }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 }

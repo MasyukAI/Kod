@@ -79,7 +79,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->updatePasswords()
                     ->setPasswords()
                     ->connectedAccounts()
-                    ->manageBrowserSessions()
+//                    ->manageBrowserSessions()
                     ->accountDeletion()
                     ->profilePhotos()
                     ->api()

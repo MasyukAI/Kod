@@ -15,4 +15,9 @@ final class Checkout extends Page
     protected static ?int $navigationSort = 40;
 
     protected ?string $heading = '';
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 }

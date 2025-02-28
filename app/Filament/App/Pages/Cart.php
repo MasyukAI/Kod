@@ -46,4 +46,9 @@ final class Cart extends Page
     {
         return \Cart::getTotal();
     }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 }

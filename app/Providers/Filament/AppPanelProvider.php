@@ -13,7 +13,6 @@ use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
 use Filafly\PhosphorIconReplacement;
 use Filament\Enums\ThemeMode;
-use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -32,7 +31,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
-use Livewire\Livewire;
 use Wallo\FilamentCompanies\Pages\Auth\Register;
 use Wallo\FilamentCompanies\Pages\User\PersonalAccessTokens;
 use Wallo\FilamentCompanies\Pages\User\Profile;
@@ -133,10 +131,10 @@ final class AppPanelProvider extends PanelProvider
 
     public function boot(): void
     {
-        Filament::registerRenderHook(
-            PanelsRenderHook::USER_MENU_BEFORE,
-            fn () => Livewire::mount('cart.cart-button')
-        );
+//        Filament::registerRenderHook(
+//            PanelsRenderHook::USER_MENU_BEFORE,
+//            fn () => Livewire::mount('cart.cart-button')
+//        );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,

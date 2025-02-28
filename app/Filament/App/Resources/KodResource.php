@@ -9,7 +9,6 @@ use App\Filament\App\Resources\KodResource\Pages\Actions;
 use App\Filament\App\Resources\KodResource\Pages\Analytics;
 use App\Filament\App\Resources\KodResource\Pages\Edit;
 use App\Filament\App\Resources\KodResource\Pages\Hub;
-use App\Filament\App\Resources\KodResource\Pages\HubZoneSettings;
 use App\Filament\App\Resources\KodResource\Pages\Insights;
 use App\Filament\App\Resources\KodResource\Pages\ListKods;
 use App\Filament\App\Resources\KodResource\Pages\Overview;
@@ -693,8 +692,8 @@ final class KodResource extends Resource
             Share::class,
             Insights::class,
             Analytics::class,
-            Overview::class,
-            HubZoneSettings::class,
+//            Overview::class,
+//            HubZoneSettings::class,
         ]);
     }
 
@@ -705,7 +704,7 @@ final class KodResource extends Resource
             'index' => ListKods::route('/'),
             'edit' => Edit::route('/{record}/edit'),
             'hub' => Hub::route('/{record}/hub'),
-            'hub-zones' => HubZoneSettings::route('/{record}/hub-zones'),
+//            'hub-zones' => HubZoneSettings::route('/{record}/hub-zones'),
             'overview' => Overview::route('/{record}/overview'),
             'actions' => Actions::route('/{record}/actions'),
             'analytics' => Analytics::route('/{record}/analytics'),

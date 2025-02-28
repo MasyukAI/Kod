@@ -42,7 +42,7 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
         // Perform a single query that groups by date and method
         $logs = KodLog::where('kod_id', $this->record->id)
             ->whereNotNull('accessed_at')
-            ->whereIn('method', ['search', 'link', 'qr'])
+            ->whereIn('method', ['search', 'link', 'image','qr'])
             ->where('is_hub', false)
             ->whereBetween('accessed_at', [$startDate, $endDate])
             ->select(
@@ -82,6 +82,11 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
                 ],
                 [
                     'name' => 'Link',
+                    'data' => array_values($linkData),
+                    'type' => 'column',
+                ],
+                [
+                    'name' => 'Image',
                     'data' => array_values($linkData),
                     'type' => 'column',
                 ],
