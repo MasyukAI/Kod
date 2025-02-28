@@ -21,6 +21,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
@@ -52,7 +53,14 @@ final class AppServiceProvider extends ServiceProvider
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
-        setPermissionsTeamId(Company::first()?->id);
+        try {
+            if (Schema::hasTable('companies')) {
+                setPermissionsTeamId(Company::first()?->id);
+            }
+        } catch (\Exception $e) {
+            // Handle or log the error if needed
+            // For now, we'll silently continue
+        }
 
         FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
 
