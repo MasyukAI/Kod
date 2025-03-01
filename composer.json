@@ -50,7 +50,6 @@
         "jaocero/radio-deck": "^1.2",
         "lab404/laravel-impersonate": "^1.7.6",
         "laravel/framework": "^11.44",
-        "laravel/horizon": "^5.30",
         "laravel/octane": "^2.3",
         "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.16",

@@ -12,6 +12,15 @@ Route::domain('app.'.config('filament.domain'))->group(function (): void {
     Route::get('/oauth/{provider}/callback', [OAuthController::class, 'handleProviderCallback'])->name('oauth.callback');
 });
 
+Route::get('cf', function () {
+    $clientIp = request()->header('CF-Connecting-IP');
+
+    // Fallback to the default IP if the header isn't present
+    $ip = $clientIp ?: request()->ip();
+
+    return $ip;
+})->name('cf');
+
 Route::domain('about.'.config('filament.domain'))->group(function (): void {
     Route::get('/', fn () => view('about.about'))->name('about');
 
