@@ -18,7 +18,7 @@ Route::get('cf', function () {
     // Fallback to the default IP if the header isn't present
     $ip = $clientIp ?: request()->ip();
 
-    return $ip;
+    return [request()->ip(), $clientIp];
 })->name('cf');
 
 Route::domain('about.'.config('filament.domain'))->group(function (): void {
