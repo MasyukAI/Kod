@@ -39,32 +39,31 @@ use Wallo\FilamentCompanies\Pages\User\Profile;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
 #[ObservedBy(UserObserver::class)]
-class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
+final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
 {
+    use CachedHasRoles;
     use HasApiTokens;
     use HasCompanies;
-    use HasConnectedAccounts;
 
+    use HasConnectedAccounts;
     //    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
     use HasPanelShield;
     use HasProfilePhoto;
-    use CachedHasRoles;
     use HasUlids;
     use InteractsWithMedia;
     use Notifiable;
     use SetsProfilePhotoFromUrl;
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden =
-        [
-            'password',
-            'remember_token',
-        ];
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
 
     public function kods(): HasMany
     {
@@ -150,12 +149,32 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background='.str($backgroundColor)->after('#');
     }
 
+    public function canAccessTenant(Model $tenant): bool
+    {
+        return $this->belongsToCompany($tenant);
+    }
+
+    public function getTenants(Panel $panel): array|Collection
+    {
+        return $this->allCompanies();
+    }
+
+    public function getDefaultTenant(Panel $panel): ?Model
+    {
+        return $this->currentCompany;
+    }
+
+    public function getFilamentAvatarUrl(): string
+    {
+        return $this->profile_photo_url;
+    }
+
     #[Override]
     protected static function booted(): void
     {
         parent::booted();
 
-        static::created(function ($user): void {
+        self::created(function ($user): void {
             $user->kods()->create([
                 'kod' => (new TestKodGenerator(5))(),
                 'name' => 'Test Kod',
@@ -176,25 +195,5 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaul
                 'email_verified_at' => 'datetime',
                 'password' => 'hashed',
             ];
-    }
-
-    public function canAccessTenant(Model $tenant): bool
-    {
-        return $this->belongsToCompany($tenant);
-    }
-
-    public function getTenants(Panel $panel): array | Collection
-    {
-        return $this->allCompanies();
-    }
-
-    public function getDefaultTenant(Panel $panel): ?Model
-    {
-        return $this->currentCompany;
-    }
-
-    public function getFilamentAvatarUrl(): string
-    {
-        return $this->profile_photo_url;
     }
 }
