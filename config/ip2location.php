@@ -23,5 +23,5 @@ return [
         'database' => database_path('ip2location'),
     ],
 
-    'download_url' => 'http://www.ip2location.com/download',
+    'download_url' => env('IP2LOCATION_DOWNLOAD_URL'),
 ];
