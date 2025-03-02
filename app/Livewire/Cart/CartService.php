@@ -8,8 +8,8 @@ use App\Contracts\CartItemInterface;
 use App\Models\CartItems\KodItem;
 use App\Models\CartItems\SubscriptionItem;
 use Exception;
+use Joelwmale\Cart\Facades\CartFacade as Cart;
 use Livewire\Component;
-use Wearepixel\Cart\Facades\CartFacade as Cart;
 
 final class CartService extends Component
 {

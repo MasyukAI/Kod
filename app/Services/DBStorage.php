@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\CartStorage;
-use Wearepixel\Cart\CartCollection;
+use Joelwmale\Cart\CartCollection;
 
 final class DBStorage
 {

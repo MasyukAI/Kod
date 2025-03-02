@@ -1,5 +1,6 @@
 <div class="sm:w-lg md:w-xl lg:w-4xl flex h-[60px] items-center border-none outline-none">
     <form wire:submit.prevent="search">
+        @csrf
         <div
             x-data="inputKod"
             x-resize.document="
