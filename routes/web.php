@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
+use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
+use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
 Route::domain('app.'.config('filament.domain'))->group(function (): void {
@@ -14,11 +16,39 @@ Route::domain('app.'.config('filament.domain'))->group(function (): void {
 
 Route::get('cf', function () {
     $clientIp = request()->header('CF-Connecting-IP');
-
-    // Fallback to the default IP if the header isn't present
     $ip = $clientIp ?: request()->ip();
 
-    return [request()->ip(), $clientIp];
+    // Get IP2Location data
+    $ip2LocationData = IP2LocationLaravel::get($ip, 'bin');
+
+    // Get Location data from stevebauman/location package (uses our custom IP2Location driver)
+    $locationData = Location::get($ip);
+
+    return [
+        'request_ip' => request()->ip(),
+        'cf_ip' => $clientIp,
+        'used_ip' => $ip,
+        'ip2location' => [
+            'ip_number' => $ip2LocationData['ipNumber'] ?? null,
+            'ip_version' => $ip2LocationData['ipVersion'] ?? null,
+            'ip_address' => $ip2LocationData['ipAddress'] ?? null,
+            'country_code' => $ip2LocationData['countryCode'] ?? null,
+            'country_name' => $ip2LocationData['countryName'] ?? null,
+            'region_name' => $ip2LocationData['regionName'] ?? null,
+            'city_name' => $ip2LocationData['cityName'] ?? null,
+            'latitude' => $ip2LocationData['latitude'] ?? null,
+            'longitude' => $ip2LocationData['longitude'] ?? null,
+        ],
+        'location' => $locationData ? [
+            'ip' => $locationData->ip,
+            'country_name' => $locationData->countryName,
+            'country_code' => $locationData->countryCode,
+            'region_name' => $locationData->regionName,
+            'city_name' => $locationData->cityName,
+            'latitude' => $locationData->latitude,
+            'longitude' => $locationData->longitude,
+        ] : null,
+    ];
 })->name('cf');
 
 Route::domain('about.'.config('filament.domain'))->group(function (): void {
