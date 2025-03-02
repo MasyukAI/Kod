@@ -6,6 +6,7 @@ namespace App\Actions\FilamentCompanies;
 
 use App\Models\Company;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Wallo\FilamentCompanies\Contracts\CreatesNewUsers;
@@ -27,19 +28,13 @@ final class CreateNewUser implements CreatesNewUsers
             'terms' => FilamentCompanies::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        return User::create([
+        return DB::transaction(fn () => tap(User::create([
             'name' => $input['name'],
             'email' => $input['email'],
-            'password' => Hash::make($input['password'])
-        ]);
-
-//        return DB::transaction(fn () => tap(User::create([
-//            'name' => $input['name'],
-//            'email' => $input['email'],
-//            'password' => Hash::make($input['password']),
-//        ]), function (User $user): void {
-////            $this->createCompany($user);
-//        }));
+            'password' => Hash::make($input['password']),
+        ]), function (User $user): void {
+//            $this->createCompany($user);
+        }));
     }
 
     /**
