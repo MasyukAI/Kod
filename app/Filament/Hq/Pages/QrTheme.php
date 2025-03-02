@@ -384,7 +384,7 @@ final class QrTheme extends Page implements HasForms
                                     ->collection('system-qr-logos')
                                     ->columnStart(1)
                                     ->preserveFilenames()
-                                    ->disk(app()->isProduction() ? 'spaces' : 'public')
+                                    ->disk(app()->isProduction() ? 's3' : 'public')
                                     ->visibility('public')
                                     ->acceptedFileTypes(['image/png'])
                                     ->imageEditor()

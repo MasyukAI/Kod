@@ -305,7 +305,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             SpatieMediaLibraryFileUpload::make('logo')
                 ->model($this->record)
                 ->collection('hub-logos-'.$mode)
-                ->disk('spaces')
+                ->disk('s3')
                 ->visibility('public')
                 ->customProperties(fn (): array => ['country' => $this->record->country])
                 ->image()
