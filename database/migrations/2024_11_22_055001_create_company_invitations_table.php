@@ -23,12 +23,4 @@ return new class extends Migration
             $table->unique(['company_id', 'email']);
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('company_invitations');
-    }
 };

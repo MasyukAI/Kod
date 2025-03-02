@@ -1,0 +1,5001 @@
+id,country_id,name,country_code
+1,1,Badakhshan,AF
+2,1,Badghis,AF
+3,1,Baghlan,AF
+4,1,Balkh,AF
+5,1,Bamyan,AF
+6,1,Daykundi,AF
+7,1,Farah,AF
+8,1,Faryab,AF
+9,1,Ghazni,AF
+10,1,Ghōr,AF
+11,1,Helmand,AF
+12,1,Herat,AF
+13,1,Jowzjan,AF
+14,1,Kabul,AF
+15,1,Kandahar,AF
+16,1,Kapisa,AF
+17,1,Khost,AF
+18,1,Kunar,AF
+19,1,Kunduz Province,AF
+20,1,Laghman,AF
+21,1,Logar,AF
+22,1,Nangarhar,AF
+23,1,Nimruz,AF
+24,1,Nuristan,AF
+25,1,Paktia,AF
+26,1,Paktika,AF
+27,1,Panjshir,AF
+28,1,Parwan,AF
+29,1,Samangan,AF
+30,1,Sar-e Pol,AF
+31,1,Takhar,AF
+32,1,Urozgan,AF
+33,1,Zabul,AF
+34,3,Berat County,AL
+35,3,Berat District,AL
+36,3,Bulqizë District,AL
+37,3,Delvinë District,AL
+38,3,Devoll District,AL
+39,3,Dibër County,AL
+40,3,Dibër District,AL
+41,3,Durrës County,AL
+42,3,Durrës District,AL
+43,3,Elbasan County,AL
+44,3,Fier County,AL
+45,3,Fier District,AL
+46,3,Gjirokastër County,AL
+47,3,Gjirokastër District,AL
+48,3,Gramsh District,AL
+49,3,Has District,AL
+50,3,Kavajë District,AL
+51,3,Kolonjë District,AL
+52,3,Korçë County,AL
+53,3,Korçë District,AL
+54,3,Krujë District,AL
+55,3,Kuçovë District,AL
+56,3,Kukës County,AL
+57,3,Kukës District,AL
+58,3,Kurbin District,AL
+59,3,Lezhë County,AL
+60,3,Lezhë District,AL
+61,3,Librazhd District,AL
+62,3,Lushnjë District,AL
+63,3,Malësi e Madhe District,AL
+64,3,Mallakastër District,AL
+65,3,Mat District,AL
+66,3,Mirditë District,AL
+67,3,Peqin District,AL
+68,3,Përmet District,AL
+69,3,Pogradec District,AL
+70,3,Pukë District,AL
+71,3,Sarandë District,AL
+72,3,Shkodër County,AL
+73,3,Shkodër District,AL
+74,3,Skrapar District,AL
+75,3,Tepelenë District,AL
+76,3,Tirana County,AL
+77,3,Tirana District,AL
+78,3,Tropojë District,AL
+79,3,Vlorë County,AL
+80,3,Vlorë District,AL
+81,4,Adrar,DZ
+82,4,Aïn Defla,DZ
+83,4,Aïn Témouchent,DZ
+84,4,Algiers,DZ
+85,4,Annaba,DZ
+86,4,Batna,DZ
+87,4,Béchar,DZ
+88,4,Béjaïa,DZ
+89,4,Béni Abbès,DZ
+90,4,Biskra,DZ
+91,4,Blida,DZ
+92,4,Bordj Baji Mokhtar,DZ
+93,4,Bordj Bou Arréridj,DZ
+94,4,Bouïra,DZ
+95,4,Boumerdès,DZ
+96,4,Chlef,DZ
+97,4,Constantine,DZ
+98,4,Djanet,DZ
+99,4,Djelfa,DZ
+100,4,El Bayadh,DZ
+101,4,"El M'ghair",DZ
+102,4,El Menia,DZ
+103,4,El Oued,DZ
+104,4,El Tarf,DZ
+105,4,Ghardaïa,DZ
+106,4,Guelma,DZ
+107,4,Illizi,DZ
+108,4,In Guezzam,DZ
+109,4,In Salah,DZ
+110,4,Jijel,DZ
+111,4,Khenchela,DZ
+112,4,Laghouat,DZ
+113,4,"M'Sila",DZ
+114,4,Mascara,DZ
+115,4,Médéa,DZ
+116,4,Mila,DZ
+117,4,Mostaganem,DZ
+118,4,Naama,DZ
+119,4,Oran,DZ
+120,4,Ouargla,DZ
+121,4,Ouled Djellal,DZ
+122,4,Oum El Bouaghi,DZ
+123,4,Relizane,DZ
+124,4,Saïda,DZ
+125,4,Sétif,DZ
+126,4,Sidi Bel Abbès,DZ
+127,4,Skikda,DZ
+128,4,Souk Ahras,DZ
+129,4,Tamanghasset,DZ
+130,4,Tébessa,DZ
+131,4,Tiaret,DZ
+132,4,Timimoun,DZ
+133,4,Tindouf,DZ
+134,4,Tipasa,DZ
+135,4,Tissemsilt,DZ
+136,4,Tizi Ouzou,DZ
+137,4,Tlemcen,DZ
+138,4,Touggourt,DZ
+139,6,Andorra la Vella,AD
+140,6,Canillo,AD
+141,6,Encamp,AD
+142,6,Escaldes-Engordany,AD
+143,6,La Massana,AD
+144,6,Ordino,AD
+145,6,Sant Julià de Lòria,AD
+146,7,Bengo Province,AO
+147,7,Benguela Province,AO
+148,7,Bié Province,AO
+149,7,Cabinda Province,AO
+150,7,Cuando Cubango Province,AO
+151,7,Cuanza Norte Province,AO
+152,7,Cuanza Sul,AO
+153,7,Cunene Province,AO
+154,7,Huambo Province,AO
+155,7,Huíla Province,AO
+156,7,Luanda Province,AO
+157,7,Lunda Norte Province,AO
+158,7,Lunda Sul Province,AO
+159,7,Malanje Province,AO
+160,7,Moxico Province,AO
+161,7,Uíge Province,AO
+162,7,Zaire Province,AO
+163,10,Barbuda,AG
+164,10,Redonda,AG
+165,10,Saint George Parish,AG
+166,10,Saint John Parish,AG
+167,10,Saint Mary Parish,AG
+168,10,Saint Paul Parish,AG
+169,10,Saint Peter Parish,AG
+170,10,Saint Philip Parish,AG
+171,11,Buenos Aires,AR
+172,11,Catamarca,AR
+173,11,Chaco,AR
+174,11,Chubut,AR
+175,11,Ciudad Autónoma de Buenos Aires,AR
+176,11,Córdoba,AR
+177,11,Corrientes,AR
+178,11,Entre Ríos,AR
+179,11,Formosa,AR
+180,11,Jujuy,AR
+181,11,La Pampa,AR
+182,11,La Rioja,AR
+183,11,Mendoza,AR
+184,11,Misiones,AR
+185,11,Neuquén,AR
+186,11,Río Negro,AR
+187,11,Salta,AR
+188,11,San Juan,AR
+189,11,San Luis,AR
+190,11,Santa Cruz,AR
+191,11,Santa Fe,AR
+192,11,Santiago del Estero,AR
+193,11,Tierra del Fuego,AR
+194,11,Tucumán,AR
+195,12,Aragatsotn Region,AM
+196,12,Ararat Province,AM
+197,12,Armavir Region,AM
+198,12,Gegharkunik Province,AM
+199,12,Kotayk Region,AM
+200,12,Lori Region,AM
+201,12,Shirak Region,AM
+202,12,Syunik Province,AM
+203,12,Tavush Region,AM
+204,12,Vayots Dzor Region,AM
+205,12,Yerevan,AM
+206,14,Australian Capital Territory,AU
+207,14,New South Wales,AU
+208,14,Northern Territory,AU
+209,14,Queensland,AU
+210,14,South Australia,AU
+211,14,Tasmania,AU
+212,14,Victoria,AU
+213,14,Western Australia,AU
+214,15,Burgenland,AT
+215,15,Carinthia,AT
+216,15,Lower Austria,AT
+217,15,Salzburg,AT
+218,15,Styria,AT
+219,15,Tyrol,AT
+220,15,Upper Austria,AT
+221,15,Vienna,AT
+222,15,Vorarlberg,AT
+223,16,Absheron District,AZ
+224,16,Agdam District,AZ
+225,16,Agdash District,AZ
+226,16,Aghjabadi District,AZ
+227,16,Agstafa District,AZ
+228,16,Agsu District,AZ
+229,16,Astara District,AZ
+230,16,Babek District,AZ
+231,16,Baku,AZ
+232,16,Balakan District,AZ
+233,16,Barda District,AZ
+234,16,Beylagan District,AZ
+235,16,Bilasuvar District,AZ
+236,16,Dashkasan District,AZ
+237,16,Fizuli District,AZ
+238,16,Ganja,AZ
+239,16,Gədəbəy,AZ
+240,16,Gobustan District,AZ
+241,16,Goranboy District,AZ
+242,16,Goychay,AZ
+243,16,Goygol District,AZ
+244,16,Hajigabul District,AZ
+245,16,Imishli District,AZ
+246,16,Ismailli District,AZ
+247,16,Jabrayil District,AZ
+248,16,Jalilabad District,AZ
+249,16,Julfa District,AZ
+250,16,Kalbajar District,AZ
+251,16,Kangarli District,AZ
+252,16,Khachmaz District,AZ
+253,16,Khizi District,AZ
+254,16,Khojali District,AZ
+255,16,Kurdamir District,AZ
+256,16,Lachin District,AZ
+257,16,Lankaran,AZ
+258,16,Lankaran District,AZ
+259,16,Lerik District,AZ
+260,16,Martuni,AZ
+261,16,Masally District,AZ
+262,16,Mingachevir,AZ
+263,16,Nakhchivan Autonomous Republic,AZ
+264,16,Neftchala District,AZ
+265,16,Oghuz District,AZ
+266,16,Ordubad District,AZ
+267,16,Qabala District,AZ
+268,16,Qakh District,AZ
+269,16,Qazakh District,AZ
+270,16,Quba District,AZ
+271,16,Qubadli District,AZ
+272,16,Qusar District,AZ
+273,16,Saatly District,AZ
+274,16,Sabirabad District,AZ
+275,16,Sadarak District,AZ
+276,16,Salyan District,AZ
+277,16,Samukh District,AZ
+278,16,Shabran District,AZ
+279,16,Shahbuz District,AZ
+280,16,Shaki,AZ
+281,16,Shaki District,AZ
+282,16,Shamakhi District,AZ
+283,16,Shamkir District,AZ
+284,16,Sharur District,AZ
+285,16,Shirvan,AZ
+286,16,Shusha District,AZ
+287,16,Siazan District,AZ
+288,16,Sumqayit,AZ
+289,16,Tartar District,AZ
+290,16,Tovuz District,AZ
+291,16,Ujar District,AZ
+292,16,Yardymli District,AZ
+293,16,Yevlakh,AZ
+294,16,Yevlakh District,AZ
+295,16,Zangilan District,AZ
+296,16,Zaqatala District,AZ
+297,16,Zardab District,AZ
+298,17,Capital,BH
+299,17,Central,BH
+300,17,Muharraq,BH
+301,17,Northern,BH
+302,17,Southern,BH
+303,18,Bagerhat District,BD
+304,18,Bahadia,BD
+305,18,Bandarban District,BD
+306,18,Barguna District,BD
+307,18,Barisal District,BD
+308,18,Barisal Division,BD
+309,18,Bhola District,BD
+310,18,Bogra District,BD
+311,18,Brahmanbaria District,BD
+312,18,Chandpur District,BD
+313,18,Chapai Nawabganj District,BD
+314,18,Chittagong District,BD
+315,18,Chittagong Division,BD
+316,18,Chuadanga District,BD
+317,18,Comilla District,BD
+318,18,"Cox's Bazar District",BD
+319,18,Dhaka District,BD
+320,18,Dhaka Division,BD
+321,18,Dinajpur District,BD
+322,18,Faridpur District,BD
+323,18,Feni District,BD
+324,18,Gaibandha District,BD
+325,18,Gazipur District,BD
+326,18,Gopalganj District,BD
+327,18,Habiganj District,BD
+328,18,Jamalpur District,BD
+329,18,Jessore District,BD
+330,18,Jhalokati District,BD
+331,18,Jhenaidah District,BD
+332,18,Joypurhat District,BD
+333,18,Khagrachari District,BD
+334,18,Khulna District,BD
+335,18,Khulna Division,BD
+336,18,Kishoreganj District,BD
+337,18,Kurigram District,BD
+338,18,Kushtia District,BD
+339,18,Lakshmipur District,BD
+340,18,Lalmonirhat District,BD
+341,18,Madaripur District,BD
+342,18,Meherpur District,BD
+343,18,Moulvibazar District,BD
+344,18,Munshiganj District,BD
+345,18,Mymensingh District,BD
+346,18,Mymensingh Division,BD
+347,18,Naogaon District,BD
+348,18,Narail District,BD
+349,18,Narayanganj District,BD
+350,18,Natore District,BD
+351,18,Netrokona District,BD
+352,18,Nilphamari District,BD
+353,18,Noakhali District,BD
+354,18,Pabna District,BD
+355,18,Panchagarh District,BD
+356,18,Patuakhali District,BD
+357,18,Pirojpur District,BD
+358,18,Rajbari District,BD
+359,18,Rajshahi District,BD
+360,18,Rajshahi Division,BD
+361,18,Rangamati Hill District,BD
+362,18,Rangpur District,BD
+363,18,Rangpur Division,BD
+364,18,Satkhira District,BD
+365,18,Shariatpur District,BD
+366,18,Sherpur District,BD
+367,18,Sirajganj District,BD
+368,18,Sunamganj District,BD
+369,18,Sylhet District,BD
+370,18,Sylhet Division,BD
+371,18,Tangail District,BD
+372,18,Thakurgaon District,BD
+373,19,Christ Church,BB
+374,19,Saint Andrew,BB
+375,19,Saint George,BB
+376,19,Saint James,BB
+377,19,Saint John,BB
+378,19,Saint Joseph,BB
+379,19,Saint Lucy,BB
+380,19,Saint Michael,BB
+381,19,Saint Peter,BB
+382,19,Saint Philip,BB
+383,19,Saint Thomas,BB
+384,20,Brest Region,BY
+385,20,Gomel Region,BY
+386,20,Grodno Region,BY
+387,20,Minsk,BY
+388,20,Minsk Region,BY
+389,20,Mogilev Region,BY
+390,20,Vitebsk Region,BY
+391,21,Antwerp,BE
+392,21,Brussels-Capital Region,BE
+393,21,East Flanders,BE
+394,21,Flanders,BE
+395,21,Flemish Brabant,BE
+396,21,Hainaut,BE
+397,21,Liège,BE
+398,21,Limburg,BE
+399,21,Luxembourg,BE
+400,21,Namur,BE
+401,21,Wallonia,BE
+402,21,Walloon Brabant,BE
+403,21,West Flanders,BE
+404,22,Belize District,BZ
+405,22,Cayo District,BZ
+406,22,Corozal District,BZ
+407,22,Orange Walk District,BZ
+408,22,Stann Creek District,BZ
+409,22,Toledo District,BZ
+410,23,Alibori Department,BJ
+411,23,Atakora Department,BJ
+412,23,Atlantique Department,BJ
+413,23,Borgou Department,BJ
+414,23,Collines Department,BJ
+415,23,Donga Department,BJ
+416,23,Kouffo Department,BJ
+417,23,Littoral Department,BJ
+418,23,Mono Department,BJ
+419,23,Ouémé Department,BJ
+420,23,Plateau Department,BJ
+421,23,Zou Department,BJ
+422,24,Devonshire Parish,BM
+423,24,Hamilton Parish,BM
+424,24,Paget Parish,BM
+425,24,Pembroke Parish,BM
+426,24,"Saint George's Parish",BM
+427,24,Sandys Parish,BM
+428,24,"Smith's Parish,",BM
+429,24,Southampton Parish,BM
+430,24,Warwick Parish,BM
+431,25,Bumthang District,BT
+432,25,Chukha District,BT
+433,25,Dagana District,BT
+434,25,Gasa District,BT
+435,25,Haa District,BT
+436,25,Lhuntse District,BT
+437,25,Mongar District,BT
+438,25,Paro District,BT
+439,25,Pemagatshel District,BT
+440,25,Punakha District,BT
+441,25,Samdrup Jongkhar District,BT
+442,25,Samtse District,BT
+443,25,Sarpang District,BT
+444,25,Thimphu District,BT
+445,25,Trashigang District,BT
+446,25,Trongsa District,BT
+447,25,Tsirang District,BT
+448,25,Wangdue Phodrang District,BT
+449,25,Zhemgang District,BT
+450,26,Beni Department,BO
+451,26,Chuquisaca Department,BO
+452,26,Cochabamba Department,BO
+453,26,La Paz Department,BO
+454,26,Oruro Department,BO
+455,26,Pando Department,BO
+456,26,Potosí Department,BO
+457,26,Santa Cruz Department,BO
+458,26,Tarija Department,BO
+459,27,Bonaire,BQ
+460,27,Saba,BQ
+461,27,Sint Eustatius,BQ
+462,28,Bosnian Podrinje Canton,BA
+463,28,Brčko District,BA
+464,28,Canton 10,BA
+465,28,Central Bosnia Canton,BA
+466,28,Federation of Bosnia and Herzegovina,BA
+467,28,Herzegovina-Neretva Canton,BA
+468,28,Posavina Canton,BA
+469,28,Republika Srpska,BA
+470,28,Sarajevo Canton,BA
+471,28,Tuzla Canton,BA
+472,28,Una-Sana Canton,BA
+473,28,West Herzegovina Canton,BA
+474,28,Zenica-Doboj Canton,BA
+475,29,Central District,BW
+476,29,Ghanzi District,BW
+477,29,Kgalagadi District,BW
+478,29,Kgatleng District,BW
+479,29,Kweneng District,BW
+480,29,Ngamiland,BW
+481,29,North-East District,BW
+482,29,North-West District,BW
+483,29,South-East District,BW
+484,29,Southern District,BW
+485,31,Acre,BR
+486,31,Alagoas,BR
+487,31,Amapá,BR
+488,31,Amazonas,BR
+489,31,Bahia,BR
+490,31,Ceará,BR
+491,31,Distrito Federal,BR
+492,31,Espírito Santo,BR
+493,31,Goiás,BR
+494,31,Maranhão,BR
+495,31,Mato Grosso,BR
+496,31,Mato Grosso do Sul,BR
+497,31,Minas Gerais,BR
+498,31,Pará,BR
+499,31,Paraíba,BR
+500,31,Paraná,BR
+501,31,Pernambuco,BR
+502,31,Piauí,BR
+503,31,Rio de Janeiro,BR
+504,31,Rio Grande do Norte,BR
+505,31,Rio Grande do Sul,BR
+506,31,Rondônia,BR
+507,31,Roraima,BR
+508,31,Santa Catarina,BR
+509,31,São Paulo,BR
+510,31,Sergipe,BR
+511,31,Tocantins,BR
+512,33,Belait District,BN
+513,33,Brunei-Muara District,BN
+514,33,Temburong District,BN
+515,33,Tutong District,BN
+516,34,Blagoevgrad Province,BG
+517,34,Burgas Province,BG
+518,34,Dobrich Province,BG
+519,34,Gabrovo Province,BG
+520,34,Haskovo Province,BG
+521,34,Kardzhali Province,BG
+522,34,Kyustendil Province,BG
+523,34,Lovech Province,BG
+524,34,Montana Province,BG
+525,34,Pazardzhik Province,BG
+526,34,Pernik Province,BG
+527,34,Pleven Province,BG
+528,34,Plovdiv Province,BG
+529,34,Razgrad Province,BG
+530,34,Ruse Province,BG
+531,34,Shumen,BG
+532,34,Silistra Province,BG
+533,34,Sliven Province,BG
+534,34,Smolyan Province,BG
+535,34,Sofia City Province,BG
+536,34,Sofia Province,BG
+537,34,Stara Zagora Province,BG
+538,34,Targovishte Province,BG
+539,34,Varna Province,BG
+540,34,Veliko Tarnovo Province,BG
+541,34,Vidin Province,BG
+542,34,Vratsa Province,BG
+543,34,Yambol Province,BG
+544,35,Balé Province,BF
+545,35,Bam Province,BF
+546,35,Banwa Province,BF
+547,35,Bazèga Province,BF
+548,35,Boucle du Mouhoun Region,BF
+549,35,Bougouriba Province,BF
+550,35,Boulgou,BF
+551,35,Cascades Region,BF
+552,35,Centre,BF
+553,35,Centre-Est Region,BF
+554,35,Centre-Nord Region,BF
+555,35,Centre-Ouest Region,BF
+556,35,Centre-Sud Region,BF
+557,35,Comoé Province,BF
+558,35,Est Region,BF
+559,35,Ganzourgou Province,BF
+560,35,Gnagna Province,BF
+561,35,Gourma Province,BF
+562,35,Hauts-Bassins Region,BF
+563,35,Houet Province,BF
+564,35,Ioba Province,BF
+565,35,Kadiogo Province,BF
+566,35,Kénédougou Province,BF
+567,35,Komondjari Province,BF
+568,35,Kompienga Province,BF
+569,35,Kossi Province,BF
+570,35,Koulpélogo Province,BF
+571,35,Kouritenga Province,BF
+572,35,Kourwéogo Province,BF
+573,35,Léraba Province,BF
+574,35,Loroum Province,BF
+575,35,Mouhoun,BF
+576,35,Nahouri Province,BF
+577,35,Namentenga Province,BF
+578,35,Nayala Province,BF
+579,35,"Nord Region, Burkina Faso",BF
+580,35,Noumbiel Province,BF
+581,35,Oubritenga Province,BF
+582,35,Oudalan Province,BF
+583,35,Passoré Province,BF
+584,35,Plateau-Central Region,BF
+585,35,Poni Province,BF
+586,35,Sahel Region,BF
+587,35,Sanguié Province,BF
+588,35,Sanmatenga Province,BF
+589,35,Séno Province,BF
+590,35,Sissili Province,BF
+591,35,Soum Province,BF
+592,35,Sourou Province,BF
+593,35,Sud-Ouest Region,BF
+594,35,Tapoa Province,BF
+595,35,Tuy Province,BF
+596,35,Yagha Province,BF
+597,35,Yatenga Province,BF
+598,35,Ziro Province,BF
+599,35,Zondoma Province,BF
+600,35,Zoundwéogo Province,BF
+601,36,Bubanza Province,BI
+602,36,Bujumbura Mairie Province,BI
+603,36,Bujumbura Rural Province,BI
+604,36,Bururi Province,BI
+605,36,Cankuzo Province,BI
+606,36,Cibitoke Province,BI
+607,36,Gitega Province,BI
+608,36,Karuzi Province,BI
+609,36,Kayanza Province,BI
+610,36,Kirundo Province,BI
+611,36,Makamba Province,BI
+612,36,Muramvya Province,BI
+613,36,Muyinga Province,BI
+614,36,Mwaro Province,BI
+615,36,Ngozi Province,BI
+616,36,Rumonge Province,BI
+617,36,Rutana Province,BI
+618,36,Ruyigi Province,BI
+619,37,Banteay Meanchey,KH
+620,37,Battambang,KH
+621,37,Kampong Cham,KH
+622,37,Kampong Chhnang,KH
+623,37,Kampong Speu,KH
+624,37,Kampong Thom,KH
+625,37,Kampot,KH
+626,37,Kandal,KH
+627,37,Kep,KH
+628,37,Koh Kong,KH
+629,37,Kratie,KH
+630,37,Mondulkiri,KH
+631,37,Oddar Meanchey,KH
+632,37,Pailin,KH
+633,37,Phnom Penh,KH
+634,37,Preah Vihear,KH
+635,37,Prey Veng,KH
+636,37,Pursat,KH
+637,37,Ratanakiri,KH
+638,37,Siem Reap,KH
+639,37,Sihanoukville,KH
+640,37,Stung Treng,KH
+641,37,Svay Rieng,KH
+642,37,Takeo,KH
+643,38,Adamawa,CM
+644,38,Centre,CM
+645,38,East,CM
+646,38,Far North,CM
+647,38,Littoral,CM
+648,38,North,CM
+649,38,Northwest,CM
+650,38,South,CM
+651,38,Southwest,CM
+652,38,West,CM
+653,39,Alberta,CA
+654,39,British Columbia,CA
+655,39,Manitoba,CA
+656,39,New Brunswick,CA
+657,39,Newfoundland and Labrador,CA
+658,39,Northwest Territories,CA
+659,39,Nova Scotia,CA
+660,39,Nunavut,CA
+661,39,Ontario,CA
+662,39,Prince Edward Island,CA
+663,39,Quebec,CA
+664,39,Saskatchewan,CA
+665,39,Yukon,CA
+666,40,Barlavento Islands,CV
+667,40,Boa Vista,CV
+668,40,Brava,CV
+669,40,Maio Municipality,CV
+670,40,Mosteiros,CV
+671,40,Paul,CV
+672,40,Porto Novo,CV
+673,40,Praia,CV
+674,40,Ribeira Brava Municipality,CV
+675,40,Ribeira Grande,CV
+676,40,Ribeira Grande de Santiago,CV
+677,40,Sal,CV
+678,40,Santa Catarina,CV
+679,40,Santa Catarina do Fogo,CV
+680,40,Santa Cruz,CV
+681,40,São Domingos,CV
+682,40,São Filipe,CV
+683,40,São Lourenço dos Órgãos,CV
+684,40,São Miguel,CV
+685,40,São Vicente,CV
+686,40,Sotavento Islands,CV
+687,40,Tarrafal,CV
+688,40,Tarrafal de São Nicolau,CV
+689,42,Bamingui-Bangoran Prefecture,CF
+690,42,Bangui,CF
+691,42,Basse-Kotto Prefecture,CF
+692,42,Haut-Mbomou Prefecture,CF
+693,42,Haute-Kotto Prefecture,CF
+694,42,Kémo Prefecture,CF
+695,42,Lobaye Prefecture,CF
+696,42,Mambéré-Kadéï,CF
+697,42,Mbomou Prefecture,CF
+698,42,Nana-Grébizi Economic Prefecture,CF
+699,42,Nana-Mambéré Prefecture,CF
+700,42,"Ombella-M'Poko Prefecture",CF
+701,42,Ouaka Prefecture,CF
+702,42,Ouham Prefecture,CF
+703,42,Ouham-Pendé Prefecture,CF
+704,42,Sangha-Mbaéré,CF
+705,42,Vakaga Prefecture,CF
+706,43,Bahr el Gazel,TD
+707,43,Batha,TD
+708,43,Borkou,TD
+709,43,Chari-Baguirmi,TD
+710,43,Ennedi-Est,TD
+711,43,Ennedi-Ouest,TD
+712,43,Guéra,TD
+713,43,Hadjer-Lamis,TD
+714,43,Kanem,TD
+715,43,Lac,TD
+716,43,Logone Occidental,TD
+717,43,Logone Oriental,TD
+718,43,Mandoul,TD
+719,43,Mayo-Kebbi Est,TD
+720,43,Mayo-Kebbi Ouest,TD
+721,43,Moyen-Chari,TD
+722,43,"N'Djamena",TD
+723,43,Ouaddaï,TD
+724,43,Salamat,TD
+725,43,Sila,TD
+726,43,Tandjilé,TD
+727,43,Tibesti,TD
+728,43,Wadi Fira,TD
+729,44,Aisén del General Carlos Ibañez del Campo,CL
+730,44,Antofagasta,CL
+731,44,Arica y Parinacota,CL
+732,44,Atacama,CL
+733,44,Biobío,CL
+734,44,Coquimbo,CL
+735,44,La Araucanía,CL
+736,44,"Libertador General Bernardo O'Higgins",CL
+737,44,Los Lagos,CL
+738,44,Los Ríos,CL
+739,44,Magallanes y de la Antártica Chilena,CL
+740,44,Maule,CL
+741,44,Ñuble,CL
+742,44,Región Metropolitana de Santiago,CL
+743,44,Tarapacá,CL
+744,44,Valparaíso,CL
+745,45,Anhui,CN
+746,45,Beijing,CN
+747,45,Chongqing,CN
+748,45,Fujian,CN
+749,45,Gansu,CN
+750,45,Guangdong,CN
+751,45,Guangxi Zhuang,CN
+752,45,Guizhou,CN
+753,45,Hainan,CN
+754,45,Hebei,CN
+755,45,Heilongjiang,CN
+756,45,Henan,CN
+757,45,Hong Kong SAR,CN
+758,45,Hubei,CN
+759,45,Hunan,CN
+760,45,Inner Mongolia,CN
+761,45,Jiangsu,CN
+762,45,Jiangxi,CN
+763,45,Jilin,CN
+764,45,Liaoning,CN
+765,45,Macau SAR,CN
+766,45,Ningxia Huizu,CN
+767,45,Qinghai,CN
+768,45,Shaanxi,CN
+769,45,Shandong,CN
+770,45,Shanghai,CN
+771,45,Shanxi,CN
+772,45,Sichuan,CN
+773,45,Taiwan,CN
+774,45,Tianjin,CN
+775,45,Xinjiang,CN
+776,45,Xizang,CN
+777,45,Yunnan,CN
+778,45,Zhejiang,CN
+779,48,Amazonas,CO
+780,48,Antioquia,CO
+781,48,Arauca,CO
+782,48,"Archipiélago de San Andrés, Providencia y Santa Catalina",CO
+783,48,Atlántico,CO
+784,48,Bogotá D.C.,CO
+785,48,Bolívar,CO
+786,48,Boyacá,CO
+787,48,Caldas,CO
+788,48,Caquetá,CO
+789,48,Casanare,CO
+790,48,Cauca,CO
+791,48,Cesar,CO
+792,48,Chocó,CO
+793,48,Córdoba,CO
+794,48,Cundinamarca,CO
+795,48,Guainía,CO
+796,48,Guaviare,CO
+797,48,Huila,CO
+798,48,La Guajira,CO
+799,48,Magdalena,CO
+800,48,Meta,CO
+801,48,Nariño,CO
+802,48,Norte de Santander,CO
+803,48,Putumayo,CO
+804,48,Quindío,CO
+805,48,Risaralda,CO
+806,48,Santander,CO
+807,48,Sucre,CO
+808,48,Tolima,CO
+809,48,Valle del Cauca,CO
+810,48,Vaupés,CO
+811,48,Vichada,CO
+812,49,Anjouan,KM
+813,49,Grande Comore,KM
+814,49,Mohéli,KM
+815,50,Bouenza Department,CG
+816,50,Brazzaville,CG
+817,50,Cuvette Department,CG
+818,50,Cuvette-Ouest Department,CG
+819,50,Kouilou Department,CG
+820,50,Lékoumou Department,CG
+821,50,Likouala Department,CG
+822,50,Niari Department,CG
+823,50,Plateaux Department,CG
+824,50,Pointe-Noire,CG
+825,50,Pool Department,CG
+826,50,Sangha Department,CG
+827,52,Alajuela Province,CR
+828,52,Guanacaste Province,CR
+829,52,Heredia Province,CR
+830,52,Limón Province,CR
+831,52,Provincia de Cartago,CR
+832,52,Puntarenas Province,CR
+833,52,San José Province,CR
+834,53,Abidjan,CI
+835,53,Agnéby,CI
+836,53,Bafing Region,CI
+837,53,Bas-Sassandra District,CI
+838,53,Bas-Sassandra Region,CI
+839,53,Comoé District,CI
+840,53,Denguélé District,CI
+841,53,Denguélé Region,CI
+842,53,Dix-Huit Montagnes,CI
+843,53,Fromager,CI
+844,53,Gôh-Djiboua District,CI
+845,53,Haut-Sassandra,CI
+846,53,Lacs District,CI
+847,53,Lacs Region,CI
+848,53,Lagunes District,CI
+849,53,Lagunes region,CI
+850,53,Marahoué Region,CI
+851,53,Montagnes District,CI
+852,53,Moyen-Cavally,CI
+853,53,Moyen-Comoé,CI
+854,53,"N'zi-Comoé",CI
+855,53,Sassandra-Marahoué District,CI
+856,53,Savanes Region,CI
+857,53,Sud-Bandama,CI
+858,53,Sud-Comoé,CI
+859,53,Vallée du Bandama District,CI
+860,53,Vallée du Bandama Region,CI
+861,53,Woroba District,CI
+862,53,Worodougou,CI
+863,53,Yamoussoukro,CI
+864,53,Zanzan Region,CI
+865,54,Bjelovar-Bilogora,HR
+866,54,Brod-Posavina,HR
+867,54,Dubrovnik-Neretva,HR
+868,54,Istria,HR
+869,54,Karlovac,HR
+870,54,Koprivnica-Križevci,HR
+871,54,Krapina-Zagorje,HR
+872,54,Lika-Senj,HR
+873,54,Međimurje,HR
+874,54,Osijek-Baranja,HR
+875,54,Požega-Slavonia,HR
+876,54,Primorje-Gorski Kotar,HR
+877,54,Šibenik-Knin,HR
+878,54,Sisak-Moslavina,HR
+879,54,Split-Dalmatia,HR
+880,54,Varaždin,HR
+881,54,Virovitica-Podravina,HR
+882,54,Vukovar-Syrmia,HR
+883,54,Zadar,HR
+884,54,Zagreb,HR
+885,54,Zagreb,HR
+886,55,Artemisa Province,CU
+887,55,Camagüey Province,CU
+888,55,Ciego de Ávila Province,CU
+889,55,Cienfuegos Province,CU
+890,55,Granma Province,CU
+891,55,Guantánamo Province,CU
+892,55,Havana Province,CU
+893,55,Holguín Province,CU
+894,55,Isla de la Juventud,CU
+895,55,Las Tunas Province,CU
+896,55,Matanzas Province,CU
+897,55,Mayabeque Province,CU
+898,55,Pinar del Río Province,CU
+899,55,Sancti Spíritus Province,CU
+900,55,Santiago de Cuba Province,CU
+901,55,Villa Clara Province,CU
+902,57,Famagusta District (Mağusa),CY
+903,57,Kyrenia District (Keryneia),CY
+904,57,Larnaca District (Larnaka),CY
+905,57,Limassol District (Leymasun),CY
+906,57,Nicosia District (Lefkoşa),CY
+907,57,Paphos District (Pafos),CY
+908,58,Benešov,CZ
+909,58,Beroun,CZ
+910,58,Blansko,CZ
+911,58,Břeclav,CZ
+912,58,Brno-město,CZ
+913,58,Brno-venkov,CZ
+914,58,Bruntál,CZ
+915,58,Česká Lípa,CZ
+916,58,České Budějovice,CZ
+917,58,Český Krumlov,CZ
+918,58,Cheb,CZ
+919,58,Chomutov,CZ
+920,58,Chrudim,CZ
+921,58,Děčín,CZ
+922,58,Domažlice,CZ
+923,58,Frýdek-Místek,CZ
+924,58,Havlíčkův Brod,CZ
+925,58,Hodonín,CZ
+926,58,Hradec Králové,CZ
+927,58,Jablonec nad Nisou,CZ
+928,58,Jeseník,CZ
+929,58,Jičín,CZ
+930,58,Jihlava,CZ
+931,58,Jihočeský kraj,CZ
+932,58,Jihomoravský kraj,CZ
+933,58,Jindřichův Hradec,CZ
+934,58,Karlovarský kraj,CZ
+935,58,Karlovy Vary,CZ
+936,58,Karviná,CZ
+937,58,Kladno,CZ
+938,58,Klatovy,CZ
+939,58,Kolín,CZ
+940,58,Kraj Vysočina,CZ
+941,58,Královéhradecký kraj,CZ
+942,58,Kroměříž,CZ
+943,58,Kutná Hora,CZ
+944,58,Liberec,CZ
+945,58,Liberecký kraj,CZ
+946,58,Litoměřice,CZ
+947,58,Louny,CZ
+948,58,Mělník,CZ
+949,58,Mladá Boleslav,CZ
+950,58,Moravskoslezský kraj,CZ
+951,58,Most,CZ
+952,58,Náchod,CZ
+953,58,Nový Jičín,CZ
+954,58,Nymburk,CZ
+955,58,Olomouc,CZ
+956,58,Olomoucký kraj,CZ
+957,58,Opava,CZ
+958,58,Ostrava-město,CZ
+959,58,Pardubice,CZ
+960,58,Pardubický kraj,CZ
+961,58,Pelhřimov,CZ
+962,58,Písek,CZ
+963,58,Plzeň-jih,CZ
+964,58,Plzeň-město,CZ
+965,58,Plzeň-sever,CZ
+966,58,Plzeňský kraj,CZ
+967,58,Prachatice,CZ
+968,58,Praha-východ,CZ
+969,58,Praha-západ,CZ
+970,58,"Praha, Hlavní město",CZ
+971,58,Přerov,CZ
+972,58,Příbram,CZ
+973,58,Prostějov,CZ
+974,58,Rakovník,CZ
+975,58,Rokycany,CZ
+976,58,Rychnov nad Kněžnou,CZ
+977,58,Semily,CZ
+978,58,Sokolov,CZ
+979,58,Strakonice,CZ
+980,58,Středočeský kraj,CZ
+981,58,Šumperk,CZ
+982,58,Svitavy,CZ
+983,58,Tábor,CZ
+984,58,Tachov,CZ
+985,58,Teplice,CZ
+986,58,Třebíč,CZ
+987,58,Trutnov,CZ
+988,58,Uherské Hradiště,CZ
+989,58,Ústecký kraj,CZ
+990,58,Ústí nad Labem,CZ
+991,58,Ústí nad Orlicí,CZ
+992,58,Vsetín,CZ
+993,58,Vyškov,CZ
+994,58,Žďár nad Sázavou,CZ
+995,58,Zlín,CZ
+996,58,Zlínský kraj,CZ
+997,58,Znojmo,CZ
+998,59,Bas-Uélé,CD
+999,59,Équateur,CD
+1000,59,Haut-Katanga,CD
+1001,59,Haut-Lomami,CD
+1002,59,Haut-Uélé,CD
+1003,59,Ituri,CD
+1004,59,Kasaï,CD
+1005,59,Kasaï Central,CD
+1006,59,Kasaï Oriental,CD
+1007,59,Kinshasa,CD
+1008,59,Kongo Central,CD
+1009,59,Kwango,CD
+1010,59,Kwilu,CD
+1011,59,Lomami,CD
+1012,59,Lualaba,CD
+1013,59,Mai-Ndombe,CD
+1014,59,Maniema,CD
+1015,59,Mongala,CD
+1016,59,Nord-Kivu,CD
+1017,59,Nord-Ubangi,CD
+1018,59,Sankuru,CD
+1019,59,Sud-Kivu,CD
+1020,59,Sud-Ubangi,CD
+1021,59,Tanganyika,CD
+1022,59,Tshopo,CD
+1023,59,Tshuapa,CD
+1024,60,Capital Region of Denmark,DK
+1025,60,Central Denmark Region,DK
+1026,60,North Denmark Region,DK
+1027,60,Region of Southern Denmark,DK
+1028,60,Region Zealand,DK
+1029,61,Ali Sabieh Region,DJ
+1030,61,Arta Region,DJ
+1031,61,Dikhil Region,DJ
+1032,61,Djibouti,DJ
+1033,61,Obock Region,DJ
+1034,61,Tadjourah Region,DJ
+1035,62,Saint Andrew Parish,DM
+1036,62,Saint David Parish,DM
+1037,62,Saint George Parish,DM
+1038,62,Saint John Parish,DM
+1039,62,Saint Joseph Parish,DM
+1040,62,Saint Luke Parish,DM
+1041,62,Saint Mark Parish,DM
+1042,62,Saint Patrick Parish,DM
+1043,62,Saint Paul Parish,DM
+1044,62,Saint Peter Parish,DM
+1045,63,Azua Province,DO
+1046,63,Baoruco Province,DO
+1047,63,Barahona Province,DO
+1048,63,Dajabón Province,DO
+1049,63,Distrito Nacional,DO
+1050,63,Duarte Province,DO
+1051,63,El Seibo Province,DO
+1052,63,Espaillat Province,DO
+1053,63,Hato Mayor Province,DO
+1054,63,Hermanas Mirabal Province,DO
+1055,63,Independencia,DO
+1056,63,La Altagracia Province,DO
+1057,63,La Romana Province,DO
+1058,63,La Vega Province,DO
+1059,63,María Trinidad Sánchez Province,DO
+1060,63,Monseñor Nouel Province,DO
+1061,63,Monte Cristi Province,DO
+1062,63,Monte Plata Province,DO
+1063,63,Pedernales Province,DO
+1064,63,Peravia Province,DO
+1065,63,Puerto Plata Province,DO
+1066,63,Samaná Province,DO
+1067,63,San Cristóbal Province,DO
+1068,63,San José de Ocoa Province,DO
+1069,63,San Juan Province,DO
+1070,63,San Pedro de Macorís,DO
+1071,63,Sánchez Ramírez Province,DO
+1072,63,Santiago Province,DO
+1073,63,Santiago Rodríguez Province,DO
+1074,63,Santo Domingo Province,DO
+1075,63,Valverde Province,DO
+1076,64,Aileu municipality,TL
+1077,64,Ainaro Municipality,TL
+1078,64,Baucau Municipality,TL
+1079,64,Bobonaro Municipality,TL
+1080,64,Cova Lima Municipality,TL
+1081,64,Dili municipality,TL
+1082,64,Ermera District,TL
+1083,64,Lautém Municipality,TL
+1084,64,Liquiçá Municipality,TL
+1085,64,Manatuto District,TL
+1086,64,Manufahi Municipality,TL
+1087,64,Viqueque Municipality,TL
+1088,65,Azuay,EC
+1089,65,Bolívar,EC
+1090,65,Cañar,EC
+1091,65,Carchi,EC
+1092,65,Chimborazo,EC
+1093,65,Cotopaxi,EC
+1094,65,El Oro,EC
+1095,65,Esmeraldas,EC
+1096,65,Galápagos,EC
+1097,65,Guayas,EC
+1098,65,Imbabura,EC
+1099,65,Loja,EC
+1100,65,Los Ríos,EC
+1101,65,Manabí,EC
+1102,65,Morona-Santiago,EC
+1103,65,Napo,EC
+1104,65,Orellana,EC
+1105,65,Pastaza,EC
+1106,65,Pichincha,EC
+1107,65,Santa Elena,EC
+1108,65,Santo Domingo de los Tsáchilas,EC
+1109,65,Sucumbíos,EC
+1110,65,Tungurahua,EC
+1111,65,Zamora Chinchipe,EC
+1112,66,Alexandria,EG
+1113,66,Aswan,EG
+1114,66,Asyut,EG
+1115,66,Beheira,EG
+1116,66,Beni Suef,EG
+1117,66,Cairo,EG
+1118,66,Dakahlia,EG
+1119,66,Damietta,EG
+1120,66,Faiyum,EG
+1121,66,Gharbia,EG
+1122,66,Giza,EG
+1123,66,Ismailia,EG
+1124,66,Kafr el-Sheikh,EG
+1125,66,Luxor,EG
+1126,66,Matrouh,EG
+1127,66,Minya,EG
+1128,66,Monufia,EG
+1129,66,New Valley,EG
+1130,66,North Sinai,EG
+1131,66,Port Said,EG
+1132,66,Qalyubia,EG
+1133,66,Qena,EG
+1134,66,Red Sea,EG
+1135,66,Sharqia,EG
+1136,66,Sohag,EG
+1137,66,South Sinai,EG
+1138,66,Suez,EG
+1139,67,Ahuachapán Department,SV
+1140,67,Cabañas Department,SV
+1141,67,Chalatenango Department,SV
+1142,67,Cuscatlán Department,SV
+1143,67,La Libertad Department,SV
+1144,67,La Paz Department,SV
+1145,67,La Unión Department,SV
+1146,67,Morazán Department,SV
+1147,67,San Miguel Department,SV
+1148,67,San Salvador Department,SV
+1149,67,San Vicente Department,SV
+1150,67,Santa Ana Department,SV
+1151,67,Sonsonate Department,SV
+1152,67,Usulután Department,SV
+1153,68,Annobón Province,GQ
+1154,68,Bioko Norte Province,GQ
+1155,68,Bioko Sur Province,GQ
+1156,68,Centro Sur Province,GQ
+1157,68,Insular Region,GQ
+1158,68,Kié-Ntem Province,GQ
+1159,68,Litoral Province,GQ
+1160,68,Río Muni,GQ
+1161,68,Wele-Nzas Province,GQ
+1162,69,Anseba Region,ER
+1163,69,Debub Region,ER
+1164,69,Gash-Barka Region,ER
+1165,69,Maekel Region,ER
+1166,69,Northern Red Sea Region,ER
+1167,69,Southern Red Sea Region,ER
+1168,70,Harju County,EE
+1169,70,Hiiu County,EE
+1170,70,Ida-Viru County,EE
+1171,70,Järva County,EE
+1172,70,Jõgeva County,EE
+1173,70,Lääne County,EE
+1174,70,Lääne-Viru County,EE
+1175,70,Pärnu County,EE
+1176,70,Põlva County,EE
+1177,70,Rapla County,EE
+1178,70,Saare County,EE
+1179,70,Tartu County,EE
+1180,70,Valga County,EE
+1181,70,Viljandi County,EE
+1182,70,Võru County,EE
+1183,71,Addis Ababa,ET
+1184,71,Afar Region,ET
+1185,71,Amhara Region,ET
+1186,71,Benishangul-Gumuz Region,ET
+1187,71,Dire Dawa,ET
+1188,71,Gambela Region,ET
+1189,71,Harari Region,ET
+1190,71,Oromia Region,ET
+1191,71,Somali Region,ET
+1192,71,"Southern Nations, Nationalities, and Peoples' Region",ET
+1193,71,Tigray Region,ET
+1194,74,Ba,FJ
+1195,74,Bua,FJ
+1196,74,Cakaudrove,FJ
+1197,74,Central Division,FJ
+1198,74,Eastern Division,FJ
+1199,74,Kadavu,FJ
+1200,74,Lau,FJ
+1201,74,Lomaiviti,FJ
+1202,74,Macuata,FJ
+1203,74,Nadroga-Navosa,FJ
+1204,74,Naitasiri,FJ
+1205,74,Namosi,FJ
+1206,74,Northern Division,FJ
+1207,74,Ra,FJ
+1208,74,Rewa,FJ
+1209,74,Rotuma,FJ
+1210,74,Serua,FJ
+1211,74,Tailevu,FJ
+1212,74,Western Division,FJ
+1213,75,Åland Islands,FI
+1214,75,Central Finland,FI
+1215,75,Central Ostrobothnia,FI
+1216,75,Finland Proper,FI
+1217,75,Kainuu,FI
+1218,75,Kymenlaakso,FI
+1219,75,Lapland,FI
+1220,75,North Karelia,FI
+1221,75,Northern Ostrobothnia,FI
+1222,75,Northern Savonia,FI
+1223,75,Ostrobothnia,FI
+1224,75,Päijänne Tavastia,FI
+1225,75,Pirkanmaa,FI
+1226,75,Satakunta,FI
+1227,75,South Karelia,FI
+1228,75,Southern Ostrobothnia,FI
+1229,75,Southern Savonia,FI
+1230,75,Tavastia Proper,FI
+1231,75,Uusimaa,FI
+1232,76,Ain,FR
+1233,76,Aisne,FR
+1234,76,Allier,FR
+1235,76,Alpes-de-Haute-Provence,FR
+1236,76,Alpes-Maritimes,FR
+1237,76,Alsace,FR
+1238,76,Ardèche,FR
+1239,76,Ardennes,FR
+1240,76,Ariège,FR
+1241,76,Aube,FR
+1242,76,Aude,FR
+1243,76,Auvergne-Rhône-Alpes,FR
+1244,76,Aveyron,FR
+1245,76,Bas-Rhin,FR
+1246,76,Bouches-du-Rhône,FR
+1247,76,Bourgogne-Franche-Comté,FR
+1248,76,Bretagne,FR
+1249,76,Calvados,FR
+1250,76,Cantal,FR
+1251,76,Centre-Val de Loire,FR
+1252,76,Charente,FR
+1253,76,Charente-Maritime,FR
+1254,76,Cher,FR
+1255,76,Clipperton,FR
+1256,76,Corrèze,FR
+1257,76,Corse,FR
+1258,76,Corse-du-Sud,FR
+1259,76,"Côte-d'Or",FR
+1260,76,"Côtes-d'Armor",FR
+1261,76,Creuse,FR
+1262,76,Deux-Sèvres,FR
+1263,76,Dordogne,FR
+1264,76,Doubs,FR
+1265,76,Drôme,FR
+1266,76,Essonne,FR
+1267,76,Eure,FR
+1268,76,Eure-et-Loir,FR
+1269,76,Finistère,FR
+1270,76,French Guiana,FR
+1271,76,French Polynesia,FR
+1272,76,French Southern and Antarctic Lands,FR
+1273,76,Gard,FR
+1274,76,Gers,FR
+1275,76,Gironde,FR
+1276,76,Grand-Est,FR
+1277,76,Guadeloupe,FR
+1278,76,Haut-Rhin,FR
+1279,76,Haute-Corse,FR
+1280,76,Haute-Garonne,FR
+1281,76,Haute-Loire,FR
+1282,76,Haute-Marne,FR
+1283,76,Haute-Saône,FR
+1284,76,Haute-Savoie,FR
+1285,76,Haute-Vienne,FR
+1286,76,Hautes-Alpes,FR
+1287,76,Hautes-Pyrénées,FR
+1288,76,Hauts-de-France,FR
+1289,76,Hauts-de-Seine,FR
+1290,76,Hérault,FR
+1291,76,Île-de-France,FR
+1292,76,Ille-et-Vilaine,FR
+1293,76,Indre,FR
+1294,76,Indre-et-Loire,FR
+1295,76,Isère,FR
+1296,76,Jura,FR
+1297,76,La Réunion,FR
+1298,76,Landes,FR
+1299,76,Loir-et-Cher,FR
+1300,76,Loire,FR
+1301,76,Loire-Atlantique,FR
+1302,76,Loiret,FR
+1303,76,Lot,FR
+1304,76,Lot-et-Garonne,FR
+1305,76,Lozère,FR
+1306,76,Maine-et-Loire,FR
+1307,76,Manche,FR
+1308,76,Marne,FR
+1309,76,Martinique,FR
+1310,76,Mayenne,FR
+1311,76,Mayotte,FR
+1312,76,Métropole de Lyon,FR
+1313,76,Meurthe-et-Moselle,FR
+1314,76,Meuse,FR
+1315,76,Morbihan,FR
+1316,76,Moselle,FR
+1317,76,Nièvre,FR
+1318,76,Nord,FR
+1319,76,Normandie,FR
+1320,76,Nouvelle-Aquitaine,FR
+1321,76,Occitanie,FR
+1322,76,Oise,FR
+1323,76,Orne,FR
+1324,76,Paris,FR
+1325,76,Pas-de-Calais,FR
+1326,76,Pays-de-la-Loire,FR
+1327,76,Provence-Alpes-Côte-d’Azur,FR
+1328,76,Puy-de-Dôme,FR
+1329,76,Pyrénées-Atlantiques,FR
+1330,76,Pyrénées-Orientales,FR
+1331,76,Rhône,FR
+1332,76,Saint Pierre and Miquelon,FR
+1333,76,Saint-Barthélemy,FR
+1334,76,Saint-Martin,FR
+1335,76,Saône-et-Loire,FR
+1336,76,Sarthe,FR
+1337,76,Savoie,FR
+1338,76,Seine-et-Marne,FR
+1339,76,Seine-Maritime,FR
+1340,76,Seine-Saint-Denis,FR
+1341,76,Somme,FR
+1342,76,Tarn,FR
+1343,76,Tarn-et-Garonne,FR
+1344,76,Territoire de Belfort,FR
+1345,76,"Val-d'Oise",FR
+1346,76,Val-de-Marne,FR
+1347,76,Var,FR
+1348,76,Vaucluse,FR
+1349,76,Vendée,FR
+1350,76,Vienne,FR
+1351,76,Vosges,FR
+1352,76,Wallis and Futuna,FR
+1353,76,Yonne,FR
+1354,76,Yvelines,FR
+1355,80,Estuaire Province,GA
+1356,80,Haut-Ogooué Province,GA
+1357,80,Moyen-Ogooué Province,GA
+1358,80,Ngounié Province,GA
+1359,80,Nyanga Province,GA
+1360,80,Ogooué-Ivindo Province,GA
+1361,80,Ogooué-Lolo Province,GA
+1362,80,Ogooué-Maritime Province,GA
+1363,80,Woleu-Ntem Province,GA
+1364,81,Banjul,GM
+1365,81,Central River Division,GM
+1366,81,Lower River Division,GM
+1367,81,North Bank Division,GM
+1368,81,Upper River Division,GM
+1369,81,West Coast Division,GM
+1370,82,Adjara,GE
+1371,82,Autonomous Republic of Abkhazia,GE
+1372,82,Guria,GE
+1373,82,Imereti,GE
+1374,82,Kakheti,GE
+1375,82,Khelvachauri Municipality,GE
+1376,82,Kvemo Kartli,GE
+1377,82,Mtskheta-Mtianeti,GE
+1378,82,Racha-Lechkhumi and Kvemo Svaneti,GE
+1379,82,Samegrelo-Zemo Svaneti,GE
+1380,82,Samtskhe-Javakheti,GE
+1381,82,Senaki Municipality,GE
+1382,82,Shida Kartli,GE
+1383,82,Tbilisi,GE
+1384,83,Baden-Württemberg,DE
+1385,83,Bavaria,DE
+1386,83,Berlin,DE
+1387,83,Brandenburg,DE
+1388,83,Bremen,DE
+1389,83,Hamburg,DE
+1390,83,Hesse,DE
+1391,83,Lower Saxony,DE
+1392,83,Mecklenburg-Vorpommern,DE
+1393,83,North Rhine-Westphalia,DE
+1394,83,Rhineland-Palatinate,DE
+1395,83,Saarland,DE
+1396,83,Saxony,DE
+1397,83,Saxony-Anhalt,DE
+1398,83,Schleswig-Holstein,DE
+1399,83,Thuringia,DE
+1400,84,Ahafo,GH
+1401,84,Ashanti,GH
+1402,84,Bono,GH
+1403,84,Bono East,GH
+1404,84,Central,GH
+1405,84,Eastern,GH
+1406,84,Greater Accra,GH
+1407,84,North East,GH
+1408,84,Northern,GH
+1409,84,Oti,GH
+1410,84,Savannah,GH
+1411,84,Upper East,GH
+1412,84,Upper West,GH
+1413,84,Volta,GH
+1414,84,Western,GH
+1415,84,Western North,GH
+1416,86,Achaea Regional Unit,GR
+1417,86,Aetolia-Acarnania Regional Unit,GR
+1418,86,Arcadia Prefecture,GR
+1419,86,Argolis Regional Unit,GR
+1420,86,Attica Region,GR
+1421,86,Boeotia Regional Unit,GR
+1422,86,Central Greece Region,GR
+1423,86,Central Macedonia,GR
+1424,86,Chania Regional Unit,GR
+1425,86,Corfu Prefecture,GR
+1426,86,Corinthia Regional Unit,GR
+1427,86,Crete Region,GR
+1428,86,Drama Regional Unit,GR
+1429,86,East Attica Regional Unit,GR
+1430,86,East Macedonia and Thrace,GR
+1431,86,Epirus Region,GR
+1432,86,Euboea,GR
+1433,86,Grevena Prefecture,GR
+1434,86,Imathia Regional Unit,GR
+1435,86,Ioannina Regional Unit,GR
+1436,86,Ionian Islands Region,GR
+1437,86,Karditsa Regional Unit,GR
+1438,86,Kastoria Regional Unit,GR
+1439,86,Kefalonia Prefecture,GR
+1440,86,Kilkis Regional Unit,GR
+1441,86,Kozani Prefecture,GR
+1442,86,Laconia,GR
+1443,86,Larissa Prefecture,GR
+1444,86,Lefkada Regional Unit,GR
+1445,86,Pella Regional Unit,GR
+1446,86,Peloponnese Region,GR
+1447,86,Phthiotis Prefecture,GR
+1448,86,Preveza Prefecture,GR
+1449,86,Serres Prefecture,GR
+1450,86,South Aegean,GR
+1451,86,Thessaloniki Regional Unit,GR
+1452,86,West Greece Region,GR
+1453,86,West Macedonia Region,GR
+1454,88,Carriacou and Petite Martinique,GD
+1455,88,Saint Andrew Parish,GD
+1456,88,Saint David Parish,GD
+1457,88,Saint George Parish,GD
+1458,88,Saint John Parish,GD
+1459,88,Saint Mark Parish,GD
+1460,88,Saint Patrick Parish,GD
+1461,91,Alta Verapaz Department,GT
+1462,91,Baja Verapaz Department,GT
+1463,91,Chimaltenango Department,GT
+1464,91,Chiquimula Department,GT
+1465,91,El Progreso Department,GT
+1466,91,Escuintla Department,GT
+1467,91,Guatemala Department,GT
+1468,91,Huehuetenango Department,GT
+1469,91,Izabal Department,GT
+1470,91,Jalapa Department,GT
+1471,91,Jutiapa Department,GT
+1472,91,Petén Department,GT
+1473,91,Quetzaltenango Department,GT
+1474,91,Quiché Department,GT
+1475,91,Retalhuleu Department,GT
+1476,91,Sacatepéquez Department,GT
+1477,91,San Marcos Department,GT
+1478,91,Santa Rosa Department,GT
+1479,91,Sololá Department,GT
+1480,91,Suchitepéquez Department,GT
+1481,91,Totonicapán Department,GT
+1482,93,Beyla Prefecture,GN
+1483,93,Boffa Prefecture,GN
+1484,93,Boké Prefecture,GN
+1485,93,Boké Region,GN
+1486,93,Conakry,GN
+1487,93,Coyah Prefecture,GN
+1488,93,Dabola Prefecture,GN
+1489,93,Dalaba Prefecture,GN
+1490,93,Dinguiraye Prefecture,GN
+1491,93,Dubréka Prefecture,GN
+1492,93,Faranah Prefecture,GN
+1493,93,Forécariah Prefecture,GN
+1494,93,Fria Prefecture,GN
+1495,93,Gaoual Prefecture,GN
+1496,93,Guéckédou Prefecture,GN
+1497,93,Kankan Prefecture,GN
+1498,93,Kankan Region,GN
+1499,93,Kérouané Prefecture,GN
+1500,93,Kindia Prefecture,GN
+1501,93,Kindia Region,GN
+1502,93,Kissidougou Prefecture,GN
+1503,93,Koubia Prefecture,GN
+1504,93,Koundara Prefecture,GN
+1505,93,Kouroussa Prefecture,GN
+1506,93,Labé Prefecture,GN
+1507,93,Labé Region,GN
+1508,93,Lélouma Prefecture,GN
+1509,93,Lola Prefecture,GN
+1510,93,Macenta Prefecture,GN
+1511,93,Mali Prefecture,GN
+1512,93,Mamou Prefecture,GN
+1513,93,Mamou Region,GN
+1514,93,Mandiana Prefecture,GN
+1515,93,Nzérékoré Prefecture,GN
+1516,93,Nzérékoré Region,GN
+1517,93,Pita Prefecture,GN
+1518,93,Siguiri Prefecture,GN
+1519,93,Télimélé Prefecture,GN
+1520,93,Tougué Prefecture,GN
+1521,93,Yomou Prefecture,GN
+1522,94,Bafatá,GW
+1523,94,Biombo Region,GW
+1524,94,Bolama Region,GW
+1525,94,Cacheu Region,GW
+1526,94,Gabú Region,GW
+1527,94,Leste Province,GW
+1528,94,Norte Province,GW
+1529,94,Oio Region,GW
+1530,94,Quinara Region,GW
+1531,94,Sul Province,GW
+1532,94,Tombali Region,GW
+1533,95,Barima-Waini,GY
+1534,95,Cuyuni-Mazaruni,GY
+1535,95,Demerara-Mahaica,GY
+1536,95,East Berbice-Corentyne,GY
+1537,95,Essequibo Islands-West Demerara,GY
+1538,95,Mahaica-Berbice,GY
+1539,95,Pomeroon-Supenaam,GY
+1540,95,Potaro-Siparuni,GY
+1541,95,Upper Demerara-Berbice,GY
+1542,95,Upper Takutu-Upper Essequibo,GY
+1543,96,Artibonite,HT
+1544,96,Centre,HT
+1545,96,"Grand'Anse",HT
+1546,96,Nippes,HT
+1547,96,Nord,HT
+1548,96,Nord-Est,HT
+1549,96,Nord-Ouest,HT
+1550,96,Ouest,HT
+1551,96,Sud,HT
+1552,96,Sud-Est,HT
+1553,98,Atlántida Department,HN
+1554,98,Bay Islands Department,HN
+1555,98,Choluteca Department,HN
+1556,98,Colón Department,HN
+1557,98,Comayagua Department,HN
+1558,98,Copán Department,HN
+1559,98,Cortés Department,HN
+1560,98,El Paraíso Department,HN
+1561,98,Francisco Morazán Department,HN
+1562,98,Gracias a Dios Department,HN
+1563,98,Intibucá Department,HN
+1564,98,La Paz Department,HN
+1565,98,Lempira Department,HN
+1566,98,Ocotepeque Department,HN
+1567,98,Olancho Department,HN
+1568,98,Santa Bárbara Department,HN
+1569,98,Valle Department,HN
+1570,98,Yoro Department,HN
+1571,99,Central and Western District,HK
+1572,99,Eastern,HK
+1573,99,Islands District,HK
+1574,99,Kowloon City,HK
+1575,99,Kwai Tsing,HK
+1576,99,Kwun Tong,HK
+1577,99,North,HK
+1578,99,Sai Kung District,HK
+1579,99,Sha Tin,HK
+1580,99,Sham Shui Po,HK
+1581,99,Southern,HK
+1582,99,Tai Po District,KH
+1583,99,Tsuen Wan District,HK
+1584,99,Tuen Mun,HK
+1585,99,Wan Chai,HK
+1586,99,Wong Tai Sin,HK
+1587,99,Yau Tsim Mong,HK
+1588,99,Yuen Long District,HK
+1589,100,Bács-Kiskun,HU
+1590,100,Baranya,HU
+1591,100,Békés,HU
+1592,100,Békéscsaba,HU
+1593,100,Borsod-Abaúj-Zemplén,HU
+1594,100,Budapest,HU
+1595,100,Csongrád County,HU
+1596,100,Debrecen,HU
+1597,100,Dunaújváros,HU
+1598,100,Eger,HU
+1599,100,Érd,HU
+1600,100,Fejér County,HU
+1601,100,Győr,HU
+1602,100,Győr-Moson-Sopron County,HU
+1603,100,Hajdú-Bihar County,HU
+1604,100,Heves County,HU
+1605,100,Hódmezővásárhely,HU
+1606,100,Jász-Nagykun-Szolnok County,HU
+1607,100,Kaposvár,HU
+1608,100,Kecskemét,HU
+1609,100,Komárom-Esztergom,HU
+1610,100,Miskolc,HU
+1611,100,Nagykanizsa,HU
+1612,100,Nógrád County,HU
+1613,100,Nyíregyháza,HU
+1614,100,Pécs,HU
+1615,100,Pest County,HU
+1616,100,Salgótarján,HU
+1617,100,Somogy County,HU
+1618,100,Sopron,HU
+1619,100,Szabolcs-Szatmár-Bereg County,HU
+1620,100,Szeged,HU
+1621,100,Székesfehérvár,HU
+1622,100,Szekszárd,HU
+1623,100,Szolnok,HU
+1624,100,Szombathely,HU
+1625,100,Tatabánya,HU
+1626,100,Tolna County,HU
+1627,100,Vas County,HU
+1628,100,Veszprém,HU
+1629,100,Veszprém County,HU
+1630,100,Zala County,HU
+1631,100,Zalaegerszeg,HU
+1632,101,Capital Region,IS
+1633,101,Eastern Region,IS
+1634,101,Northeastern Region,IS
+1635,101,Northwestern Region,IS
+1636,101,Southern Peninsula Region,IS
+1637,101,Southern Region,IS
+1638,101,Western Region,IS
+1639,101,Westfjords,IS
+1640,102,Andaman and Nicobar Islands,IN
+1641,102,Andhra Pradesh,IN
+1642,102,Arunachal Pradesh,IN
+1643,102,Assam,IN
+1644,102,Bihar,IN
+1645,102,Chandigarh,IN
+1646,102,Chhattisgarh,IN
+1647,102,Dadra and Nagar Haveli and Daman and Diu,IN
+1648,102,Delhi,IN
+1649,102,Goa,IN
+1650,102,Gujarat,IN
+1651,102,Haryana,IN
+1652,102,Himachal Pradesh,IN
+1653,102,Jammu and Kashmir,IN
+1654,102,Jharkhand,IN
+1655,102,Karnataka,IN
+1656,102,Kerala,IN
+1657,102,Ladakh,IN
+1658,102,Lakshadweep,IN
+1659,102,Madhya Pradesh,IN
+1660,102,Maharashtra,IN
+1661,102,Manipur,IN
+1662,102,Meghalaya,IN
+1663,102,Mizoram,IN
+1664,102,Nagaland,IN
+1665,102,Odisha,IN
+1666,102,Puducherry,IN
+1667,102,Punjab,IN
+1668,102,Rajasthan,IN
+1669,102,Sikkim,IN
+1670,102,Tamil Nadu,IN
+1671,102,Telangana,IN
+1672,102,Tripura,IN
+1673,102,Uttar Pradesh,IN
+1674,102,Uttarakhand,IN
+1675,102,West Bengal,IN
+1676,103,Aceh,ID
+1677,103,Bali,ID
+1678,103,Banten,ID
+1679,103,Bengkulu,ID
+1680,103,DI Yogyakarta,ID
+1681,103,DKI Jakarta,ID
+1682,103,Gorontalo,ID
+1683,103,Jambi,ID
+1684,103,Jawa Barat,ID
+1685,103,Jawa Tengah,ID
+1686,103,Jawa Timur,ID
+1687,103,Kalimantan Barat,ID
+1688,103,Kalimantan Selatan,ID
+1689,103,Kalimantan Tengah,ID
+1690,103,Kalimantan Timur,ID
+1691,103,Kalimantan Utara,ID
+1692,103,Kepulauan Bangka Belitung,ID
+1693,103,Kepulauan Riau,ID
+1694,103,Lampung,ID
+1695,103,Maluku,ID
+1696,103,Maluku Utara,ID
+1697,103,Nusa Tenggara Barat,ID
+1698,103,Nusa Tenggara Timur,ID
+1699,103,Papua,ID
+1700,103,Papua Barat,ID
+1701,103,Riau,ID
+1702,103,Sulawesi Barat,ID
+1703,103,Sulawesi Selatan,ID
+1704,103,Sulawesi Tengah,ID
+1705,103,Sulawesi Tenggara,ID
+1706,103,Sulawesi Utara,ID
+1707,103,Sumatera Barat,ID
+1708,103,Sumatera Selatan,ID
+1709,103,Sumatera Utara,ID
+1710,104,Alborz,IR
+1711,104,Ardabil,IR
+1712,104,Bushehr,IR
+1713,104,Chaharmahal and Bakhtiari,IR
+1714,104,East Azerbaijan,IR
+1715,104,Fars,IR
+1716,104,Gilan,IR
+1717,104,Golestan,IR
+1718,104,Hamadan,IR
+1719,104,Hormozgan,IR
+1720,104,Ilam,IR
+1721,104,Isfahan,IR
+1722,104,Kerman,IR
+1723,104,Kermanshah,IR
+1724,104,Khuzestan,IR
+1725,104,Kohgiluyeh and Boyer-Ahmad,IR
+1726,104,Kurdistan,IR
+1727,104,Lorestan,IR
+1728,104,Markazi,IR
+1729,104,Mazandaran,IR
+1730,104,North Khorasan,IR
+1731,104,Qazvin,IR
+1732,104,Qom,IR
+1733,104,Razavi Khorasan,IR
+1734,104,Semnan,IR
+1735,104,Sistan and Baluchestan,IR
+1736,104,South Khorasan,IR
+1737,104,Tehran,IR
+1738,104,West Azarbaijan,IR
+1739,104,Yazd,IR
+1740,104,Zanjan,IR
+1741,105,Al Anbar,IQ
+1742,105,Al Muthanna,IQ
+1743,105,Al-Qādisiyyah,IQ
+1744,105,Babylon,IQ
+1745,105,Baghdad,IQ
+1746,105,Basra,IQ
+1747,105,Dhi Qar,IQ
+1748,105,Diyala,IQ
+1749,105,Dohuk,IQ
+1750,105,Erbil,IQ
+1751,105,Karbala,IQ
+1752,105,Kirkuk,IQ
+1753,105,Maysan,IQ
+1754,105,Najaf,IQ
+1755,105,Nineveh,IQ
+1756,105,Saladin,IQ
+1757,105,Sulaymaniyah,IQ
+1758,105,Wasit,IQ
+1759,106,Carlow,IE
+1760,106,Cavan,IE
+1761,106,Clare,IE
+1762,106,Connacht,IE
+1763,106,Cork,IE
+1764,106,Donegal,IE
+1765,106,Dublin,IE
+1766,106,Galway,IE
+1767,106,Kerry,IE
+1768,106,Kildare,IE
+1769,106,Kilkenny,IE
+1770,106,Laois,IE
+1771,106,Leinster,IE
+1772,106,Limerick,IE
+1773,106,Longford,IE
+1774,106,Louth,IE
+1775,106,Mayo,IE
+1776,106,Meath,IE
+1777,106,Monaghan,IE
+1778,106,Munster,IE
+1779,106,Offaly,IE
+1780,106,Roscommon,IE
+1781,106,Sligo,IE
+1782,106,Tipperary,IE
+1783,106,Ulster,IE
+1784,106,Waterford,IE
+1785,106,Westmeath,IE
+1786,106,Wexford,IE
+1787,106,Wicklow,IE
+1788,107,Central District,IL
+1789,107,Haifa District,IL
+1790,107,Jerusalem District,IL
+1791,107,Northern District,IL
+1792,107,Southern District,IL
+1793,107,Tel Aviv District,IL
+1794,108,Abruzzo,IT
+1795,108,Agrigento,IT
+1796,108,Alessandria,IT
+1797,108,Ancona,IT
+1798,108,Aosta Valley,IT
+1799,108,Apulia,IT
+1800,108,Ascoli Piceno,IT
+1801,108,Asti,IT
+1802,108,Avellino,IT
+1803,108,Barletta-Andria-Trani,IT
+1804,108,Basilicata,IT
+1805,108,Belluno,IT
+1806,108,Benevento,IT
+1807,108,Bergamo,IT
+1808,108,Biella,IT
+1809,108,Brescia,IT
+1810,108,Brindisi,IT
+1811,108,Calabria,IT
+1812,108,Caltanissetta,IT
+1813,108,Campania,IT
+1814,108,Campobasso,IT
+1815,108,Caserta,IT
+1816,108,Catanzaro,IT
+1817,108,Chieti,IT
+1818,108,Como,IT
+1819,108,Cosenza,IT
+1820,108,Cremona,IT
+1821,108,Crotone,IT
+1822,108,Cuneo,IT
+1823,108,Emilia-Romagna,IT
+1824,108,Enna,IT
+1825,108,Fermo,IT
+1826,108,Ferrara,IT
+1827,108,Foggia,IT
+1828,108,Forlì-Cesena,IT
+1829,108,Friuli–Venezia Giulia,IT
+1830,108,Frosinone,IT
+1831,108,Gorizia,IT
+1832,108,Grosseto,IT
+1833,108,Imperia,IT
+1834,108,Isernia,IT
+1835,108,"L'Aquila",IT
+1836,108,La Spezia,IT
+1837,108,Latina,IT
+1838,108,Lazio,IT
+1839,108,Lecce,IT
+1840,108,Lecco,IT
+1841,108,Liguria,IT
+1842,108,Livorno,IT
+1843,108,Lodi,IT
+1844,108,Lombardy,IT
+1845,108,Lucca,IT
+1846,108,Macerata,IT
+1847,108,Mantua,IT
+1848,108,Marche,IT
+1849,108,Massa and Carrara,IT
+1850,108,Matera,IT
+1851,108,Modena,IT
+1852,108,Molise,IT
+1853,108,Monza and Brianza,IT
+1854,108,Novara,IT
+1855,108,Nuoro,IT
+1856,108,Oristano,IT
+1857,108,Padua,IT
+1858,108,Palermo,IT
+1859,108,Parma,IT
+1860,108,Pavia,IT
+1861,108,Perugia,IT
+1862,108,Pesaro and Urbino,IT
+1863,108,Pescara,IT
+1864,108,Piacenza,IT
+1865,108,Piedmont,IT
+1866,108,Pisa,IT
+1867,108,Pistoia,IT
+1868,108,Pordenone,IT
+1869,108,Potenza,IT
+1870,108,Prato,IT
+1871,108,Ragusa,IT
+1872,108,Ravenna,IT
+1873,108,Reggio Emilia,IT
+1874,108,Rieti,IT
+1875,108,Rimini,IT
+1876,108,Rovigo,IT
+1877,108,Salerno,IT
+1878,108,Sardinia,IT
+1879,108,Sassari,IT
+1880,108,Savona,IT
+1881,108,Sicily,IT
+1882,108,Siena,IT
+1883,108,Siracusa,IT
+1884,108,Sondrio,IT
+1885,108,South Sardinia,IT
+1886,108,Taranto,IT
+1887,108,Teramo,IT
+1888,108,Terni,IT
+1889,108,Trapani,IT
+1890,108,Trentino-South Tyrol,IT
+1891,108,Treviso,IT
+1892,108,Trieste,IT
+1893,108,Tuscany,IT
+1894,108,Udine,IT
+1895,108,Umbria,IT
+1896,108,Varese,IT
+1897,108,Veneto,IT
+1898,108,Verbano-Cusio-Ossola,IT
+1899,108,Vercelli,IT
+1900,108,Verona,IT
+1901,108,Vibo Valentia,IT
+1902,108,Vicenza,IT
+1903,108,Viterbo,IT
+1904,108,Torino,IT
+1905,108,Aosta,IT
+1906,108,Genova,IT
+1907,108,Milano,IT
+1908,108,Bolzano,IT
+1909,108,Trento,IT
+1910,108,Venezia,IT
+1911,108,Bologna,IT
+1912,108,Firenze,IT
+1913,108,Arezzo,IT
+1914,108,Roma,IT
+1915,108,Napoli,IT
+1916,108,Bari,IT
+1917,108,Reggio Calabria,IT
+1918,108,Messina,IT
+1919,108,Catania,IT
+1920,108,Cagliari,IT
+1921,109,Clarendon Parish,JM
+1922,109,Hanover Parish,JM
+1923,109,Kingston Parish,JM
+1924,109,Manchester Parish,JM
+1925,109,Portland Parish,JM
+1926,109,Saint Andrew,JM
+1927,109,Saint Ann Parish,JM
+1928,109,Saint Catherine Parish,JM
+1929,109,Saint Elizabeth Parish,JM
+1930,109,Saint James Parish,JM
+1931,109,Saint Mary Parish,JM
+1932,109,Saint Thomas Parish,JM
+1933,109,Trelawny Parish,JM
+1934,109,Westmoreland Parish,JM
+1935,110,Aichi Prefecture,JP
+1936,110,Akita Prefecture,JP
+1937,110,Aomori Prefecture,JP
+1938,110,Chiba Prefecture,JP
+1939,110,Ehime Prefecture,JP
+1940,110,Fukui Prefecture,JP
+1941,110,Fukuoka Prefecture,JP
+1942,110,Fukushima Prefecture,JP
+1943,110,Gifu Prefecture,JP
+1944,110,Gunma Prefecture,JP
+1945,110,Hiroshima Prefecture,JP
+1946,110,Hokkaidō Prefecture,JP
+1947,110,Hyōgo Prefecture,JP
+1948,110,Ibaraki Prefecture,JP
+1949,110,Ishikawa Prefecture,JP
+1950,110,Iwate Prefecture,JP
+1951,110,Kagawa Prefecture,JP
+1952,110,Kagoshima Prefecture,JP
+1953,110,Kanagawa Prefecture,JP
+1954,110,Kōchi Prefecture,JP
+1955,110,Kumamoto Prefecture,JP
+1956,110,Kyōto Prefecture,JP
+1957,110,Mie Prefecture,JP
+1958,110,Miyagi Prefecture,JP
+1959,110,Miyazaki Prefecture,JP
+1960,110,Nagano Prefecture,JP
+1961,110,Nagasaki Prefecture,JP
+1962,110,Nara Prefecture,JP
+1963,110,Niigata Prefecture,JP
+1964,110,Ōita Prefecture,JP
+1965,110,Okayama Prefecture,JP
+1966,110,Okinawa Prefecture,JP
+1967,110,Ōsaka Prefecture,JP
+1968,110,Saga Prefecture,JP
+1969,110,Saitama Prefecture,JP
+1970,110,Shiga Prefecture,JP
+1971,110,Shimane Prefecture,JP
+1972,110,Shizuoka Prefecture,JP
+1973,110,Tochigi Prefecture,JP
+1974,110,Tokushima Prefecture,JP
+1975,110,Tokyo,JP
+1976,110,Tottori Prefecture,JP
+1977,110,Toyama Prefecture,JP
+1978,110,Wakayama Prefecture,JP
+1979,110,Yamagata Prefecture,JP
+1980,110,Yamaguchi Prefecture,JP
+1981,110,Yamanashi Prefecture,JP
+1982,112,Ajloun,JO
+1983,112,Amman,JO
+1984,112,Aqaba,JO
+1985,112,Balqa,JO
+1986,112,Irbid,JO
+1987,112,Jerash,JO
+1988,112,Karak,JO
+1989,112,"Ma'an",JO
+1990,112,Madaba,JO
+1991,112,Mafraq,JO
+1992,112,Tafilah,JO
+1993,112,Zarqa,JO
+1994,113,Akmola Region,KZ
+1995,113,Aktobe Region,KZ
+1996,113,Almaty,KZ
+1997,113,Almaty Region,KZ
+1998,113,Atyrau Region,KZ
+1999,113,Baikonur,KZ
+2000,113,East Kazakhstan Region,KZ
+2001,113,Jambyl Region,KZ
+2002,113,Karaganda Region,KZ
+2003,113,Kostanay Region,KZ
+2004,113,Kyzylorda Region,KZ
+2005,113,Mangystau Region,KZ
+2006,113,North Kazakhstan Region,KZ
+2007,113,Nur-Sultan,KZ
+2008,113,Pavlodar Region,KZ
+2009,113,Turkestan Region,KZ
+2010,113,West Kazakhstan Province,KZ
+2011,114,Baringo,KE
+2012,114,Bomet,KE
+2013,114,Bungoma,KE
+2014,114,Busia,KE
+2015,114,Elgeyo-Marakwet,KE
+2016,114,Embu,KE
+2017,114,Garissa,KE
+2018,114,Homa Bay,KE
+2019,114,Isiolo,KE
+2020,114,Kajiado,KE
+2021,114,Kakamega,KE
+2022,114,Kericho,KE
+2023,114,Kiambu,KE
+2024,114,Kilifi,KE
+2025,114,Kirinyaga,KE
+2026,114,Kisii,KE
+2027,114,Kisumu,KE
+2028,114,Kitui,KE
+2029,114,Kwale,KE
+2030,114,Laikipia,KE
+2031,114,Lamu,KE
+2032,114,Machakos,KE
+2033,114,Makueni,KE
+2034,114,Mandera,KE
+2035,114,Marsabit,KE
+2036,114,Meru,KE
+2037,114,Migori,KE
+2038,114,Mombasa,KE
+2039,114,"Murang'a",KE
+2040,114,Nairobi City,KE
+2041,114,Nakuru,KE
+2042,114,Nandi,KE
+2043,114,Narok,KE
+2044,114,Nyamira,KE
+2045,114,Nyandarua,KE
+2046,114,Nyeri,KE
+2047,114,Samburu,KE
+2048,114,Siaya,KE
+2049,114,Taita–Taveta,KE
+2050,114,Tana River,KE
+2051,114,Tharaka-Nithi,KE
+2052,114,Trans Nzoia,KE
+2053,114,Turkana,KE
+2054,114,Uasin Gishu,KE
+2055,114,Vihiga,KE
+2056,114,Wajir,KE
+2057,114,West Pokot,KE
+2058,115,Gilbert Islands,KI
+2059,115,Line Islands,KI
+2060,115,Phoenix Islands,KI
+2061,116,Đakovica District (Gjakove),XK
+2062,116,Gjilan District,XK
+2063,116,Kosovska Mitrovica District,XK
+2064,116,Peć District,XK
+2065,116,Pristina (Priştine),XK
+2066,116,Prizren District,XK
+2067,116,Uroševac District (Ferizaj),XK
+2068,117,Al Ahmadi,KW
+2069,117,Al Farwaniyah,KW
+2070,117,Al Jahra,KW
+2071,117,Capital,KW
+2072,117,Hawalli,KW
+2073,117,Mubarak Al-Kabeer,KW
+2074,118,Batken Region,KG
+2075,118,Bishkek,KG
+2076,118,Chuy Region,KG
+2077,118,Issyk-Kul Region,KG
+2078,118,Jalal-Abad Region,KG
+2079,118,Naryn Region,KG
+2080,118,Osh,KG
+2081,118,Osh Region,KG
+2082,118,Talas Region,KG
+2083,119,Attapeu Province,LA
+2084,119,Bokeo Province,LA
+2085,119,Bolikhamsai Province,LA
+2086,119,Champasak Province,LA
+2087,119,Houaphanh Province,LA
+2088,119,Khammouane Province,LA
+2089,119,Luang Namtha Province,LA
+2090,119,Luang Prabang Province,LA
+2091,119,Oudomxay Province,LA
+2092,119,Phongsaly Province,LA
+2093,119,Sainyabuli Province,LA
+2094,119,Salavan Province,LA
+2095,119,Savannakhet Province,LA
+2096,119,Sekong Province,LA
+2097,119,Vientiane Prefecture,LA
+2098,119,Vientiane Province,LA
+2099,119,Xaisomboun,LA
+2100,119,Xaisomboun Province,LA
+2101,119,Xiangkhouang Province,LA
+2102,120,Aglona Municipality,LV
+2103,120,Aizkraukle Municipality,LV
+2104,120,Aizpute Municipality,LV
+2105,120,Aknīste Municipality,LV
+2106,120,Aloja Municipality,LV
+2107,120,Alsunga Municipality,LV
+2108,120,Alūksne Municipality,LV
+2109,120,Amata Municipality,LV
+2110,120,Ape Municipality,LV
+2111,120,Auce Municipality,LV
+2112,120,Babīte Municipality,LV
+2113,120,Baldone Municipality,LV
+2114,120,Baltinava Municipality,LV
+2115,120,Balvi Municipality,LV
+2116,120,Bauska Municipality,LV
+2117,120,Beverīna Municipality,LV
+2118,120,Brocēni Municipality,LV
+2119,120,Burtnieki Municipality,LV
+2120,120,Carnikava Municipality,LV
+2121,120,Cēsis Municipality,LV
+2122,120,Cesvaine Municipality,LV
+2123,120,Cibla Municipality,LV
+2124,120,Dagda Municipality,LV
+2125,120,Daugavpils,LV
+2126,120,Daugavpils Municipality,LV
+2127,120,Dobele Municipality,LV
+2128,120,Dundaga Municipality,LV
+2129,120,Durbe Municipality,LV
+2130,120,Engure Municipality,LV
+2131,120,Ērgļi Municipality,LV
+2132,120,Garkalne Municipality,LV
+2133,120,Grobiņa Municipality,LV
+2134,120,Gulbene Municipality,LV
+2135,120,Iecava Municipality,LV
+2136,120,Ikšķile Municipality,LV
+2137,120,Ilūkste Municipality,LV
+2138,120,Inčukalns Municipality,LV
+2139,120,Jaunjelgava Municipality,LV
+2140,120,Jaunpiebalga Municipality,LV
+2141,120,Jaunpils Municipality,LV
+2142,120,Jēkabpils,LV
+2143,120,Jēkabpils Municipality,LV
+2144,120,Jelgava,LV
+2145,120,Jelgava Municipality,LV
+2146,120,Jūrmala,LV
+2147,120,Kandava Municipality,LV
+2148,120,Kārsava Municipality,LV
+2149,120,Ķegums Municipality,LV
+2150,120,Ķekava Municipality,LV
+2151,120,Kocēni Municipality,LV
+2152,120,Koknese Municipality,LV
+2153,120,Krāslava Municipality,LV
+2154,120,Krimulda Municipality,LV
+2155,120,Krustpils Municipality,LV
+2156,120,Kuldīga Municipality,LV
+2157,120,Lielvārde Municipality,LV
+2158,120,Liepāja,LV
+2159,120,Līgatne Municipality,LV
+2160,120,Limbaži Municipality,LV
+2161,120,Līvāni Municipality,LV
+2162,120,Lubāna Municipality,LV
+2163,120,Ludza Municipality,LV
+2164,120,Madona Municipality,LV
+2165,120,Mālpils Municipality,LV
+2166,120,Mārupe Municipality,LV
+2167,120,Mazsalaca Municipality,LV
+2168,120,Mērsrags Municipality,LV
+2169,120,Naukšēni Municipality,LV
+2170,120,Nereta Municipality,LV
+2171,120,Nīca Municipality,LV
+2172,120,Ogre Municipality,LV
+2173,120,Olaine Municipality,LV
+2174,120,Ozolnieki Municipality,LV
+2175,120,Pārgauja Municipality,LV
+2176,120,Pāvilosta Municipality,LV
+2177,120,Pļaviņas Municipality,LV
+2178,120,Preiļi Municipality,LV
+2179,120,Priekule Municipality,LV
+2180,120,Priekuļi Municipality,LV
+2181,120,Rauna Municipality,LV
+2182,120,Rēzekne,LV
+2183,120,Rēzekne Municipality,LV
+2184,120,Riebiņi Municipality,LV
+2185,120,Riga,LV
+2186,120,Roja Municipality,LV
+2187,120,Ropaži Municipality,LV
+2188,120,Rucava Municipality,LV
+2189,120,Rugāji Municipality,LV
+2190,120,Rūjiena Municipality,LV
+2191,120,Rundāle Municipality,LV
+2192,120,Sala Municipality,LV
+2193,120,Salacgrīva Municipality,LV
+2194,120,Salaspils Municipality,LV
+2195,120,Saldus Municipality,LV
+2196,120,Saulkrasti Municipality,LV
+2197,120,Sēja Municipality,LV
+2198,120,Sigulda Municipality,LV
+2199,120,Skrīveri Municipality,LV
+2200,120,Skrunda Municipality,LV
+2201,120,Smiltene Municipality,LV
+2202,120,Stopiņi Municipality,LV
+2203,120,Strenči Municipality,LV
+2204,120,Talsi Municipality,LV
+2205,120,Tērvete Municipality,LV
+2206,120,Tukums Municipality,LV
+2207,120,Vaiņode Municipality,LV
+2208,120,Valka Municipality,LV
+2209,120,Valmiera,LV
+2210,120,Varakļāni Municipality,LV
+2211,120,Vārkava Municipality,LV
+2212,120,Vecpiebalga Municipality,LV
+2213,120,Vecumnieki Municipality,LV
+2214,120,Ventspils,LV
+2215,120,Ventspils Municipality,LV
+2216,120,Viesīte Municipality,LV
+2217,120,Viļaka Municipality,LV
+2218,120,Viļāni Municipality,LV
+2219,120,Zilupe Municipality,LV
+2220,121,Akkar,LB
+2221,121,Baalbek-Hermel,LB
+2222,121,Beirut,LB
+2223,121,Beqaa,LB
+2224,121,Mount Lebanon,LB
+2225,121,Nabatieh,LB
+2226,121,North,LB
+2227,121,South,LB
+2228,122,Berea District,LS
+2229,122,Butha-Buthe District,LS
+2230,122,Leribe District,LS
+2231,122,Mafeteng District,LS
+2232,122,Maseru District,LS
+2233,122,"Mohale's Hoek District",LS
+2234,122,Mokhotlong District,LS
+2235,122,"Qacha's Nek District",LS
+2236,122,Quthing District,LS
+2237,122,Thaba-Tseka District,LS
+2238,123,Bomi County,LR
+2239,123,Bong County,LR
+2240,123,Gbarpolu County,LR
+2241,123,Grand Bassa County,LR
+2242,123,Grand Cape Mount County,LR
+2243,123,Grand Gedeh County,LR
+2244,123,Grand Kru County,LR
+2245,123,Lofa County,LR
+2246,123,Margibi County,LR
+2247,123,Maryland County,LR
+2248,123,Montserrado County,LR
+2249,123,Nimba,LR
+2250,123,River Cess County,LR
+2251,123,River Gee County,LR
+2252,123,Sinoe County,LR
+2253,124,Al Wahat District,LY
+2254,124,Benghazi,LY
+2255,124,Derna District,LY
+2256,124,Ghat District,LY
+2257,124,Jabal al Akhdar,LY
+2258,124,Jabal al Gharbi District,LY
+2259,124,Jafara,LY
+2260,124,Jufra,LY
+2261,124,Kufra District,LY
+2262,124,Marj District,LY
+2263,124,Misrata District,LY
+2264,124,Murqub,LY
+2265,124,Murzuq District,LY
+2266,124,Nalut District,LY
+2267,124,Nuqat al Khams,LY
+2268,124,Sabha District,LY
+2269,124,Sirte District,LY
+2270,124,Tripoli District,LY
+2271,124,Wadi al Hayaa District,LY
+2272,124,Wadi al Shatii District,LY
+2273,124,Zawiya District,LY
+2274,125,Balzers,LI
+2275,125,Eschen,LI
+2276,125,Gamprin,LI
+2277,125,Mauren,LI
+2278,125,Planken,LI
+2279,125,Ruggell,LI
+2280,125,Schaan,LI
+2281,125,Schellenberg,LI
+2282,125,Triesen,LI
+2283,125,Triesenberg,LI
+2284,125,Vaduz,LI
+2285,126,Akmenė District Municipality,LT
+2286,126,Alytus City Municipality,LT
+2287,126,Alytus County,LT
+2288,126,Alytus District Municipality,LT
+2289,126,Birštonas Municipality,LT
+2290,126,Biržai District Municipality,LT
+2291,126,Druskininkai municipality,LT
+2292,126,Elektrėnai municipality,LT
+2293,126,Ignalina District Municipality,LT
+2294,126,Jonava District Municipality,LT
+2295,126,Joniškis District Municipality,LT
+2296,126,Jurbarkas District Municipality,LT
+2297,126,Kaišiadorys District Municipality,LT
+2298,126,Kalvarija municipality,LT
+2299,126,Kaunas City Municipality,LT
+2300,126,Kaunas County,LT
+2301,126,Kaunas District Municipality,LT
+2302,126,Kazlų Rūda municipality,LT
+2303,126,Kėdainiai District Municipality,LT
+2304,126,Kelmė District Municipality,LT
+2305,126,Klaipeda City Municipality,LT
+2306,126,Klaipėda County,LT
+2307,126,Klaipėda District Municipality,LT
+2308,126,Kretinga District Municipality,LT
+2309,126,Kupiškis District Municipality,LT
+2310,126,Lazdijai District Municipality,LT
+2311,126,Marijampolė County,LT
+2312,126,Marijampolė Municipality,LT
+2313,126,Mažeikiai District Municipality,LT
+2314,126,Molėtai District Municipality,LT
+2315,126,Neringa Municipality,LT
+2316,126,Pagėgiai municipality,LT
+2317,126,Pakruojis District Municipality,LT
+2318,126,Palanga City Municipality,LT
+2319,126,Panevėžys City Municipality,LT
+2320,126,Panevėžys County,LT
+2321,126,Panevėžys District Municipality,LT
+2322,126,Pasvalys District Municipality,LT
+2323,126,Plungė District Municipality,LT
+2324,126,Prienai District Municipality,LT
+2325,126,Radviliškis District Municipality,LT
+2326,126,Raseiniai District Municipality,LT
+2327,126,Rietavas municipality,LT
+2328,126,Rokiškis District Municipality,LT
+2329,126,Šakiai District Municipality,LT
+2330,126,Šalčininkai District Municipality,LT
+2331,126,Šiauliai City Municipality,LT
+2332,126,Šiauliai County,LT
+2333,126,Šiauliai District Municipality,LT
+2334,126,Šilalė District Municipality,LT
+2335,126,Šilutė District Municipality,LT
+2336,126,Širvintos District Municipality,LT
+2337,126,Skuodas District Municipality,LT
+2338,126,Švenčionys District Municipality,LT
+2339,126,Tauragė County,LT
+2340,126,Tauragė District Municipality,LT
+2341,126,Telšiai County,LT
+2342,126,Telšiai District Municipality,LT
+2343,126,Trakai District Municipality,LT
+2344,126,Ukmergė District Municipality,LT
+2345,126,Utena County,LT
+2346,126,Utena District Municipality,LT
+2347,126,Varėna District Municipality,LT
+2348,126,Vilkaviškis District Municipality,LT
+2349,126,Vilnius City Municipality,LT
+2350,126,Vilnius County,LT
+2351,126,Vilnius District Municipality,LT
+2352,126,Visaginas Municipality,LT
+2353,126,Zarasai District Municipality,LT
+2354,127,Canton of Capellen,LU
+2355,127,Canton of Clervaux,LU
+2356,127,Canton of Diekirch,LU
+2357,127,Canton of Echternach,LU
+2358,127,Canton of Esch-sur-Alzette,LU
+2359,127,Canton of Grevenmacher,LU
+2360,127,Canton of Luxembourg,LU
+2361,127,Canton of Mersch,LU
+2362,127,Canton of Redange,LU
+2363,127,Canton of Remich,LU
+2364,127,Canton of Vianden,LU
+2365,127,Canton of Wiltz,LU
+2366,127,Diekirch District,LU
+2367,127,Grevenmacher District,LU
+2368,127,Luxembourg District,LU
+2369,129,Aerodrom Municipality,MK
+2370,129,Aračinovo Municipality,MK
+2371,129,Berovo Municipality,MK
+2372,129,Bitola Municipality,MK
+2373,129,Bogdanci Municipality,MK
+2374,129,Bogovinje Municipality,MK
+2375,129,Bosilovo Municipality,MK
+2376,129,Brvenica Municipality,MK
+2377,129,Butel Municipality,MK
+2378,129,Čair Municipality,MK
+2379,129,Čaška Municipality,MK
+2380,129,Centar Municipality,MK
+2381,129,Centar Župa Municipality,MK
+2382,129,Češinovo-Obleševo Municipality,MK
+2383,129,Čučer-Sandevo Municipality,MK
+2384,129,Debarca Municipality,MK
+2385,129,Delčevo Municipality,MK
+2386,129,Demir Hisar Municipality,MK
+2387,129,Demir Kapija Municipality,MK
+2388,129,Dojran Municipality,MK
+2389,129,Dolneni Municipality,MK
+2390,129,Drugovo Municipality,MK
+2391,129,Gazi Baba Municipality,MK
+2392,129,Gevgelija Municipality,MK
+2393,129,Gjorče Petrov Municipality,MK
+2394,129,Gostivar Municipality,MK
+2395,129,Gradsko Municipality,MK
+2396,129,Greater Skopje,MK
+2397,129,Ilinden Municipality,MK
+2398,129,Jegunovce Municipality,MK
+2399,129,Karbinci,MK
+2400,129,Karpoš Municipality,MK
+2401,129,Kavadarci Municipality,MK
+2402,129,Kičevo Municipality,MK
+2403,129,Kisela Voda Municipality,MK
+2404,129,Kočani Municipality,MK
+2405,129,Konče Municipality,MK
+2406,129,Kratovo Municipality,MK
+2407,129,Kriva Palanka Municipality,MK
+2408,129,Krivogaštani Municipality,MK
+2409,129,Kruševo Municipality,MK
+2410,129,Kumanovo Municipality,MK
+2411,129,Lipkovo Municipality,MK
+2412,129,Lozovo Municipality,MK
+2413,129,Makedonska Kamenica Municipality,MK
+2414,129,Makedonski Brod Municipality,MK
+2415,129,Mavrovo and Rostuša Municipality,MK
+2416,129,Mogila Municipality,MK
+2417,129,Negotino Municipality,MK
+2418,129,Novaci Municipality,MK
+2419,129,Novo Selo Municipality,MK
+2420,129,Ohrid Municipality,MK
+2421,129,Oslomej Municipality,MK
+2422,129,Pehčevo Municipality,MK
+2423,129,Petrovec Municipality,MK
+2424,129,Plasnica Municipality,MK
+2425,129,Prilep Municipality,MK
+2426,129,Probištip Municipality,MK
+2427,129,Radoviš Municipality,MK
+2428,129,Rankovce Municipality,MK
+2429,129,Resen Municipality,MK
+2430,129,Rosoman Municipality,MK
+2431,129,Saraj Municipality,MK
+2432,129,Sopište Municipality,MK
+2433,129,Staro Nagoričane Municipality,MK
+2434,129,Štip Municipality,MK
+2435,129,Struga Municipality,MK
+2436,129,Strumica Municipality,MK
+2437,129,Studeničani Municipality,MK
+2438,129,Šuto Orizari Municipality,MK
+2439,129,Sveti Nikole Municipality,MK
+2440,129,Tearce Municipality,MK
+2441,129,Tetovo Municipality,MK
+2442,129,Valandovo Municipality,MK
+2443,129,Vasilevo Municipality,MK
+2444,129,Veles Municipality,MK
+2445,129,Vevčani Municipality,MK
+2446,129,Vinica Municipality,MK
+2447,129,Vraneštica Municipality,MK
+2448,129,Vrapčište Municipality,MK
+2449,129,Zajas Municipality,MK
+2450,129,Zelenikovo Municipality,MK
+2451,129,Želino Municipality,MK
+2452,129,Zrnovci Municipality,MK
+2453,130,Antananarivo Province,MG
+2454,130,Antsiranana Province,MG
+2455,130,Fianarantsoa Province,MG
+2456,130,Mahajanga Province,MG
+2457,130,Toamasina Province,MG
+2458,130,Toliara Province,MG
+2459,131,Balaka District,MW
+2460,131,Blantyre District,MW
+2461,131,Central Region,MW
+2462,131,Chikwawa District,MW
+2463,131,Chiradzulu District,MW
+2464,131,Chitipa district,MW
+2465,131,Dedza District,MW
+2466,131,Dowa District,MW
+2467,131,Karonga District,MW
+2468,131,Kasungu District,MW
+2469,131,Likoma District,MW
+2470,131,Lilongwe District,MW
+2471,131,Machinga District,MW
+2472,131,Mangochi District,MW
+2473,131,Mchinji District,MW
+2474,131,Mulanje District,MW
+2475,131,Mwanza District,MW
+2476,131,Mzimba District,MW
+2477,131,Nkhata Bay District,MW
+2478,131,Nkhotakota District,MW
+2479,131,Northern Region,MW
+2480,131,Nsanje District,MW
+2481,131,Ntcheu District,MW
+2482,131,Ntchisi District,MW
+2483,131,Phalombe District,MW
+2484,131,Rumphi District,MW
+2485,131,Salima District,MW
+2486,131,Southern Region,MW
+2487,131,Thyolo District,MW
+2488,131,Zomba District,MW
+2489,132,Johor,MY
+2490,132,Kedah,MY
+2491,132,Kelantan,MY
+2492,132,Kuala Lumpur,MY
+2493,132,Labuan,MY
+2494,132,Malacca,MY
+2495,132,Negeri Sembilan,MY
+2496,132,Pahang,MY
+2497,132,Penang,MY
+2498,132,Perak,MY
+2499,132,Perlis,MY
+2500,132,Putrajaya,MY
+2501,132,Sabah,MY
+2502,132,Sarawak,MY
+2503,132,Selangor,MY
+2504,132,Terengganu,MY
+2505,133,Addu Atoll,MV
+2506,133,Alif Alif Atoll,MV
+2507,133,Alif Dhaal Atoll,MV
+2508,133,Central Province,MV
+2509,133,Dhaalu Atoll,MV
+2510,133,Faafu Atoll,MV
+2511,133,Gaafu Alif Atoll,MV
+2512,133,Gaafu Dhaalu Atoll,MV
+2513,133,Gnaviyani Atoll,MV
+2514,133,Haa Alif Atoll,MV
+2515,133,Haa Dhaalu Atoll,MV
+2516,133,Kaafu Atoll,MV
+2517,133,Laamu Atoll,MV
+2518,133,Lhaviyani Atoll,MV
+2519,133,Malé,MV
+2520,133,Meemu Atoll,MV
+2521,133,Noonu Atoll,MV
+2522,133,North Central Province,MV
+2523,133,North Province,MV
+2524,133,Raa Atoll,MV
+2525,133,Shaviyani Atoll,MV
+2526,133,South Central Province,MV
+2527,133,South Province,MV
+2528,133,Thaa Atoll,MV
+2529,133,Upper South Province,MV
+2530,133,Vaavu Atoll,MV
+2531,134,Bamako,ML
+2532,134,Gao Region,ML
+2533,134,Kayes Region,ML
+2534,134,Kidal Region,ML
+2535,134,Koulikoro Region,ML
+2536,134,Ménaka Region,ML
+2537,134,Mopti Region,ML
+2538,134,Ségou Region,ML
+2539,134,Sikasso Region,ML
+2540,134,Taoudénit Region,ML
+2541,134,Tombouctou Region,ML
+2542,135,Attard,MT
+2543,135,Balzan,MT
+2544,135,Birgu,MT
+2545,135,Birkirkara,MT
+2546,135,Birżebbuġa,MT
+2547,135,Cospicua,MT
+2548,135,Dingli,MT
+2549,135,Fgura,MT
+2550,135,Floriana,MT
+2551,135,Fontana,MT
+2552,135,Għajnsielem,MT
+2553,135,Għarb,MT
+2554,135,Għargħur,MT
+2555,135,Għasri,MT
+2556,135,Għaxaq,MT
+2557,135,Gudja,MT
+2558,135,Gżira,MT
+2559,135,Ħamrun,MT
+2560,135,Iklin,MT
+2561,135,Kalkara,MT
+2562,135,Kerċem,MT
+2563,135,Kirkop,MT
+2564,135,Lija,MT
+2565,135,Luqa,MT
+2566,135,Marsa,MT
+2567,135,Marsaskala,MT
+2568,135,Marsaxlokk,MT
+2569,135,Mdina,MT
+2570,135,Mellieħa,MT
+2571,135,Mġarr,MT
+2572,135,Mosta,MT
+2573,135,Mqabba,MT
+2574,135,Msida,MT
+2575,135,Mtarfa,MT
+2576,135,Munxar,MT
+2577,135,Nadur,MT
+2578,135,Naxxar,MT
+2579,135,Paola,MT
+2580,135,Pembroke,MT
+2581,135,Pietà,MT
+2582,135,Qala,MT
+2583,135,Qormi,MT
+2584,135,Qrendi,MT
+2585,135,Rabat,MT
+2586,135,Saint Lawrence,MT
+2587,135,San Ġwann,MT
+2588,135,Sannat,MT
+2589,135,Santa Luċija,MT
+2590,135,Santa Venera,MT
+2591,135,Senglea,MT
+2592,135,Siġġiewi,MT
+2593,135,Sliema,MT
+2594,135,"St. Julian's",MT
+2595,135,"St. Paul's Bay",MT
+2596,135,Swieqi,MT
+2597,135,"Ta' Xbiex",MT
+2598,135,Tarxien,MT
+2599,135,Valletta,MT
+2600,135,Victoria,MT
+2601,135,Xagħra,MT
+2602,135,Xewkija,MT
+2603,135,Xgħajra,MT
+2604,135,Żabbar,MT
+2605,135,Żebbuġ Gozo,MT
+2606,135,Żebbuġ Malta,MT
+2607,135,Żejtun,MT
+2608,135,Żurrieq,MT
+2609,137,Ralik Chain,MH
+2610,137,Ratak Chain,MH
+2611,139,Adrar,MR
+2612,139,Assaba,MR
+2613,139,Brakna,MR
+2614,139,Dakhlet Nouadhibou,MR
+2615,139,Gorgol,MR
+2616,139,Guidimaka,MR
+2617,139,Hodh Ech Chargui,MR
+2618,139,Hodh El Gharbi,MR
+2619,139,Inchiri,MR
+2620,139,Nouakchott-Nord,MR
+2621,139,Nouakchott-Ouest,MR
+2622,139,Nouakchott-Sud,MR
+2623,139,Tagant,MR
+2624,139,Tiris Zemmour,MR
+2625,139,Trarza,MR
+2626,140,Agalega Islands,MU
+2627,140,Black River,MU
+2628,140,Flacq,MU
+2629,140,Grand Port,MU
+2630,140,Moka,MU
+2631,140,Pamplemousses,MU
+2632,140,Plaines Wilhems,MU
+2633,140,Port Louis,MU
+2634,140,Rivière du Rempart,MU
+2635,140,Rodrigues Island,MU
+2636,140,Saint Brandon Islands,MU
+2637,140,Savanne,MU
+2638,142,Aguascalientes,MX
+2639,142,Baja California,MX
+2640,142,Baja California Sur,MX
+2641,142,Campeche,MX
+2642,142,Chiapas,MX
+2643,142,Chihuahua,MX
+2644,142,Ciudad de México,MX
+2645,142,Coahuila de Zaragoza,MX
+2646,142,Colima,MX
+2647,142,Durango,MX
+2648,142,Estado de México,MX
+2649,142,Guanajuato,MX
+2650,142,Guerrero,MX
+2651,142,Hidalgo,MX
+2652,142,Jalisco,MX
+2653,142,Michoacán de Ocampo,MX
+2654,142,Morelos,MX
+2655,142,Nayarit,MX
+2656,142,Nuevo León,MX
+2657,142,Oaxaca,MX
+2658,142,Puebla,MX
+2659,142,Querétaro,MX
+2660,142,Quintana Roo,MX
+2661,142,San Luis Potosí,MX
+2662,142,Sinaloa,MX
+2663,142,Sonora,MX
+2664,142,Tabasco,MX
+2665,142,Tamaulipas,MX
+2666,142,Tlaxcala,MX
+2667,142,Veracruz de Ignacio de la Llave,MX
+2668,142,Yucatán,MX
+2669,142,Zacatecas,MX
+2670,143,Chuuk State,FM
+2671,143,Kosrae State,FM
+2672,143,Pohnpei State,FM
+2673,143,Yap State,FM
+2674,144,Anenii Noi District,MD
+2675,144,Bălți Municipality,MD
+2676,144,Basarabeasca District,MD
+2677,144,Bender Municipality,MD
+2678,144,Briceni District,MD
+2679,144,Cahul District,MD
+2680,144,Călărași District,MD
+2681,144,Cantemir District,MD
+2682,144,Căușeni District,MD
+2683,144,Chișinău Municipality,MD
+2684,144,Cimișlia District,MD
+2685,144,Criuleni District,MD
+2686,144,Dondușeni District,MD
+2687,144,Drochia District,MD
+2688,144,Dubăsari District,MD
+2689,144,Edineț District,MD
+2690,144,Fălești District,MD
+2691,144,Florești District,MD
+2692,144,Gagauzia,MD
+2693,144,Glodeni District,MD
+2694,144,Hîncești District,MD
+2695,144,Ialoveni District,MD
+2696,144,Nisporeni District,MD
+2697,144,Ocnița District,MD
+2698,144,Orhei District,MD
+2699,144,Rezina District,MD
+2700,144,Rîșcani District,MD
+2701,144,Sîngerei District,MD
+2702,144,Șoldănești District,MD
+2703,144,Soroca District,MD
+2704,144,Ștefan Vodă District,MD
+2705,144,Strășeni District,MD
+2706,144,Taraclia District,MD
+2707,144,Telenești District,MD
+2708,144,Transnistria autonomous territorial unit,MD
+2709,144,Ungheni District,MD
+2710,145,La Colle,MC
+2711,145,La Condamine,MC
+2712,145,Moneghetti,MC
+2713,146,Arkhangai Province,MN
+2714,146,Bayan-Ölgii Province,MN
+2715,146,Bayankhongor Province,MN
+2716,146,Bulgan Province,MN
+2717,146,Darkhan-Uul Province,MN
+2718,146,Dornod Province,MN
+2719,146,Dornogovi Province,MN
+2720,146,Dundgovi Province,MN
+2721,146,Govi-Altai Province,MN
+2722,146,Govisümber Province,MN
+2723,146,Khentii Province,MN
+2724,146,Khovd Province,MN
+2725,146,Khövsgöl Province,MN
+2726,146,Ömnögovi Province,MN
+2727,146,Orkhon Province,MN
+2728,146,Övörkhangai Province,MN
+2729,146,Selenge Province,MN
+2730,146,Sükhbaatar Province,MN
+2731,146,Töv Province,MN
+2732,146,Uvs Province,MN
+2733,146,Zavkhan Province,MN
+2734,147,Andrijevica Municipality,ME
+2735,147,Bar Municipality,ME
+2736,147,Berane Municipality,ME
+2737,147,Bijelo Polje Municipality,ME
+2738,147,Budva Municipality,ME
+2739,147,Danilovgrad Municipality,ME
+2740,147,Gusinje Municipality,ME
+2741,147,Kolašin Municipality,ME
+2742,147,Kotor Municipality,ME
+2743,147,Mojkovac Municipality,ME
+2744,147,Nikšić Municipality,ME
+2745,147,Old Royal Capital Cetinje,ME
+2746,147,Petnjica Municipality,ME
+2747,147,Plav Municipality,ME
+2748,147,Pljevlja Municipality,ME
+2749,147,Plužine Municipality,ME
+2750,147,Podgorica Municipality,ME
+2751,147,Rožaje Municipality,ME
+2752,147,Šavnik Municipality,ME
+2753,147,Tivat Municipality,ME
+2754,147,Ulcinj Municipality,ME
+2755,147,Žabljak Municipality,ME
+2756,149,Agadir-Ida-Ou-Tanane,MA
+2757,149,Al Haouz,MA
+2758,149,Al Hoceïma,MA
+2759,149,Aousserd (EH),MA
+2760,149,Assa-Zag (EH-partial),MA
+2761,149,Azilal,MA
+2762,149,Béni Mellal,MA
+2763,149,Béni Mellal-Khénifra,MA
+2764,149,Benslimane,MA
+2765,149,Berkane,MA
+2766,149,Berrechid,MA
+2767,149,Boujdour (EH),MA
+2768,149,Boulemane,MA
+2769,149,Casablanca,MA
+2770,149,Casablanca-Settat,MA
+2771,149,Chefchaouen,MA
+2772,149,Chichaoua,MA
+2773,149,Chtouka-Ait Baha,MA
+2774,149,Dakhla-Oued Ed-Dahab (EH),MA
+2775,149,Drâa-Tafilalet,MA
+2776,149,Driouch,MA
+2777,149,El Hajeb,MA
+2778,149,El Jadida,MA
+2779,149,El Kelâa des Sraghna,MA
+2780,149,Errachidia,MA
+2781,149,Es-Semara (EH-partial),MA
+2782,149,Essaouira,MA
+2783,149,Fahs-Anjra,MA
+2784,149,Fès,MA
+2785,149,Fès-Meknès,MA
+2786,149,Figuig,MA
+2787,149,Fquih Ben Salah,MA
+2788,149,Guelmim,MA
+2789,149,Guelmim-Oued Noun (EH-partial),MA
+2790,149,Guercif,MA
+2791,149,Ifrane,MA
+2792,149,Inezgane-Ait Melloul,MA
+2793,149,Jerada,MA
+2794,149,Kénitra,MA
+2795,149,Khémisset,MA
+2796,149,Khénifra,MA
+2797,149,Khouribga,MA
+2798,149,"L'Oriental",MA
+2799,149,Laâyoune (EH),MA
+2800,149,Laâyoune-Sakia El Hamra (EH-partial),MA
+2801,149,Larache,MA
+2802,149,M’diq-Fnideq,MA
+2803,149,Marrakech,MA
+2804,149,Marrakesh-Safi,MA
+2805,149,Médiouna,MA
+2806,149,Meknès,MA
+2807,149,Midelt,MA
+2808,149,Mohammadia,MA
+2809,149,Moulay Yacoub,MA
+2810,149,Nador,MA
+2811,149,Nouaceur,MA
+2812,149,Ouarzazate,MA
+2813,149,Oued Ed-Dahab (EH),MA
+2814,149,Ouezzane,MA
+2815,149,Oujda-Angad,MA
+2816,149,Rabat,MA
+2817,149,Rabat-Salé-Kénitra,MA
+2818,149,Rehamna,MA
+2819,149,Safi,MA
+2820,149,Salé,MA
+2821,149,Sefrou,MA
+2822,149,Settat,MA
+2823,149,Sidi Bennour,MA
+2824,149,Sidi Ifni,MA
+2825,149,Sidi Kacem,MA
+2826,149,Sidi Slimane,MA
+2827,149,Skhirate-Témara,MA
+2828,149,Souss-Massa,MA
+2829,149,Tan-Tan (EH-partial),MA
+2830,149,Tanger-Assilah,MA
+2831,149,Tanger-Tétouan-Al Hoceïma,MA
+2832,149,Taounate,MA
+2833,149,Taourirt,MA
+2834,149,Tarfaya (EH-partial),MA
+2835,149,Taroudannt,MA
+2836,149,Tata,MA
+2837,149,Taza,MA
+2838,149,Tétouan,MA
+2839,149,Tinghir,MA
+2840,149,Tiznit,MA
+2841,149,Youssoufia,MA
+2842,149,Zagora,MA
+2843,150,Cabo Delgado Province,MZ
+2844,150,Gaza Province,MZ
+2845,150,Inhambane Province,MZ
+2846,150,Manica Province,MZ
+2847,150,Maputo,MZ
+2848,150,Maputo Province,MZ
+2849,150,Nampula Province,MZ
+2850,150,Niassa Province,MZ
+2851,150,Sofala Province,MZ
+2852,150,Tete Province,MZ
+2853,150,Zambezia Province,MZ
+2854,151,Ayeyarwady Region,MM
+2855,151,Bago,MM
+2856,151,Chin State,MM
+2857,151,Kachin State,MM
+2858,151,Kayah State,MM
+2859,151,Kayin State,MM
+2860,151,Magway Region,MM
+2861,151,Mandalay Region,MM
+2862,151,Mon State,MM
+2863,151,Naypyidaw Union Territory,MM
+2864,151,Rakhine State,MM
+2865,151,Sagaing Region,MM
+2866,151,Shan State,MM
+2867,151,Tanintharyi Region,MM
+2868,151,Yangon Region,MM
+2869,152,Erongo Region,NA
+2870,152,Hardap Region,NA
+2871,152,Karas Region,NA
+2872,152,Kavango East Region,NA
+2873,152,Kavango West Region,NA
+2874,152,Khomas Region,NA
+2875,152,Kunene Region,NA
+2876,152,Ohangwena Region,NA
+2877,152,Omaheke Region,NA
+2878,152,Omusati Region,NA
+2879,152,Oshana Region,NA
+2880,152,Oshikoto Region,NA
+2881,152,Otjozondjupa Region,NA
+2882,152,Zambezi Region,NA
+2883,153,Aiwo District,NR
+2884,153,Anabar District,NR
+2885,153,Anetan District,NR
+2886,153,Anibare District,NR
+2887,153,Baiti District,NR
+2888,153,Boe District,NR
+2889,153,Buada District,NR
+2890,153,Denigomodu District,NR
+2891,153,Ewa District,NR
+2892,153,Ijuw District,NR
+2893,153,Meneng District,NR
+2894,153,Nibok District,NR
+2895,153,Uaboe District,NR
+2896,153,Yaren District,NR
+2897,154,Bagmati Zone,NP
+2898,154,Bheri Zone,NP
+2899,154,Central Region,NP
+2900,154,Dhaulagiri Zone,NP
+2901,154,Eastern Development Region,NP
+2902,154,Far-Western Development Region,NP
+2903,154,Gandaki Zone,NP
+2904,154,Janakpur Zone,NP
+2905,154,Karnali Zone,NP
+2906,154,Kosi Zone,NP
+2907,154,Lumbini Zone,NP
+2908,154,Mahakali Zone,NP
+2909,154,Mechi Zone,NP
+2910,154,Mid-Western Region,NP
+2911,154,Narayani Zone,NP
+2912,154,Rapti Zone,NP
+2913,154,Sagarmatha Zone,NP
+2914,154,Seti Zone,NP
+2915,154,Western Region,NP
+2916,155,Bonaire,NL
+2917,155,Drenthe,NL
+2918,155,Flevoland,NL
+2919,155,Friesland,NL
+2920,155,Gelderland,NL
+2921,155,Groningen,NL
+2922,155,Limburg,NL
+2923,155,North Brabant,NL
+2924,155,North Holland,NL
+2925,155,Overijssel,NL
+2926,155,Saba,NL
+2927,155,Sint Eustatius,NL
+2928,155,South Holland,NL
+2929,155,Utrecht,NL
+2930,155,Zeeland,NL
+2931,157,Auckland Region,NZ
+2932,157,Bay of Plenty Region,NZ
+2933,157,Canterbury Region,NZ
+2934,157,Chatham Islands,NZ
+2935,157,Gisborne District,NZ
+2936,157,"Hawke's Bay Region",NZ
+2937,157,Manawatu-Wanganui Region,NZ
+2938,157,Marlborough Region,NZ
+2939,157,Nelson Region,NZ
+2940,157,Northland Region,NZ
+2941,157,Otago Region,NZ
+2942,157,Southland Region,NZ
+2943,157,Taranaki Region,NZ
+2944,157,Tasman District,NZ
+2945,157,Waikato Region,NZ
+2946,157,Wellington Region,NZ
+2947,157,West Coast Region,NZ
+2948,158,Boaco,NI
+2949,158,Carazo,NI
+2950,158,Chinandega,NI
+2951,158,Chontales,NI
+2952,158,Estelí,NI
+2953,158,Granada,NI
+2954,158,Jinotega,NI
+2955,158,León,NI
+2956,158,Madriz,NI
+2957,158,Managua,NI
+2958,158,Masaya,NI
+2959,158,Matagalpa,NI
+2960,158,North Caribbean Coast,NI
+2961,158,Nueva Segovia,NI
+2962,158,Río San Juan,NI
+2963,158,Rivas,NI
+2964,158,South Caribbean Coast,NI
+2965,159,Agadez Region,NE
+2966,159,Diffa Region,NE
+2967,159,Dosso Region,NE
+2968,159,Maradi Region,NE
+2969,159,Tahoua Region,NE
+2970,159,Tillabéri Region,NE
+2971,159,Zinder Region,NE
+2972,160,Abia,NG
+2973,160,Abuja Federal Capital Territory,NG
+2974,160,Adamawa,NG
+2975,160,Akwa Ibom,NG
+2976,160,Anambra,NG
+2977,160,Bauchi,NG
+2978,160,Bayelsa,NG
+2979,160,Benue,NG
+2980,160,Borno,NG
+2981,160,Cross River,NG
+2982,160,Delta,NG
+2983,160,Ebonyi,NG
+2984,160,Edo,NG
+2985,160,Ekiti,NG
+2986,160,Enugu,NG
+2987,160,Gombe,NG
+2988,160,Imo,NG
+2989,160,Jigawa,NG
+2990,160,Kaduna,NG
+2991,160,Kano,NG
+2992,160,Katsina,NG
+2993,160,Kebbi,NG
+2994,160,Kogi,NG
+2995,160,Kwara,NG
+2996,160,Lagos,NG
+2997,160,Nasarawa,NG
+2998,160,Niger,NG
+2999,160,Ogun,NG
+3000,160,Ondo,NG
+3001,160,Osun,NG
+3002,160,Oyo,NG
+3003,160,Plateau,NG
+3004,160,Rivers,NG
+3005,160,Sokoto,NG
+3006,160,Taraba,NG
+3007,160,Yobe,NG
+3008,160,Zamfara,NG
+3009,163,Chagang Province,KP
+3010,163,Kangwon Province,KP
+3011,163,North Hamgyong Province,KP
+3012,163,North Hwanghae Province,KP
+3013,163,North Pyongan Province,KP
+3014,163,Pyongyang,KP
+3015,163,Rason,KP
+3016,163,Ryanggang Province,KP
+3017,163,South Hamgyong Province,KP
+3018,163,South Hwanghae Province,KP
+3019,163,South Pyongan Province,KP
+3020,165,Agder,NO
+3021,165,Innlandet,NO
+3022,165,Jan Mayen,NO
+3023,165,Møre og Romsdal,NO
+3024,165,Nordland,NO
+3025,165,Oslo,NO
+3026,165,Rogaland,NO
+3027,165,Svalbard,NO
+3028,165,Troms og Finnmark,NO
+3029,165,Trøndelag,NO
+3030,165,Vestfold og Telemark,NO
+3031,165,Vestland,NO
+3032,165,Viken,NO
+3033,166,Ad Dakhiliyah,OM
+3034,166,Ad Dhahirah,OM
+3035,166,Al Batinah North,OM
+3036,166,Al Batinah Region,OM
+3037,166,Al Batinah South,OM
+3038,166,Al Buraimi,OM
+3039,166,Al Wusta,OM
+3040,166,Ash Sharqiyah North,OM
+3041,166,Ash Sharqiyah Region,OM
+3042,166,Ash Sharqiyah South,OM
+3043,166,Dhofar,OM
+3044,166,Musandam,OM
+3045,166,Muscat,OM
+3046,167,Azad Kashmir,PK
+3047,167,Balochistan,PK
+3048,167,Federally Administered Tribal Areas,PK
+3049,167,Gilgit-Baltistan,PK
+3050,167,Islamabad Capital Territory,PK
+3051,167,Khyber Pakhtunkhwa,PK
+3052,167,Punjab,PK
+3053,167,Sindh,PK
+3054,168,Aimeliik,PW
+3055,168,Airai,PW
+3056,168,Angaur,PW
+3057,168,Hatohobei,PW
+3058,168,Kayangel,PW
+3059,168,Koror,PW
+3060,168,Melekeok,PW
+3061,168,Ngaraard,PW
+3062,168,Ngarchelong,PW
+3063,168,Ngardmau,PW
+3064,168,Ngatpang,PW
+3065,168,Ngchesar,PW
+3066,168,Ngeremlengui,PW
+3067,168,Ngiwal,PW
+3068,168,Peleliu,PW
+3069,168,Sonsorol,PW
+3070,169,Bethlehem,PS
+3071,169,Deir El Balah,PS
+3072,169,Gaza,PS
+3073,169,Hebron,PS
+3074,169,Jenin,PS
+3075,169,Jericho and Al Aghwar,PS
+3076,169,Jerusalem,PS
+3077,169,Khan Yunis,PS
+3078,169,Nablus,PS
+3079,169,North Gaza,PS
+3080,169,Qalqilya,PS
+3081,169,Rafah,PS
+3082,169,Ramallah,PS
+3083,169,Salfit,PS
+3084,169,Tubas,PS
+3085,169,Tulkarm,PS
+3086,170,Bocas del Toro Province,PA
+3087,170,Chiriquí Province,PA
+3088,170,Coclé Province,PA
+3089,170,Colón Province,PA
+3090,170,Darién Province,PA
+3091,170,Emberá-Wounaan Comarca,PA
+3092,170,Guna Yala,PA
+3093,170,Herrera Province,PA
+3094,170,Los Santos Province,PA
+3095,170,Ngöbe-Buglé Comarca,PA
+3096,170,Panamá Oeste Province,PA
+3097,170,Panamá Province,PA
+3098,170,Veraguas Province,PA
+3099,171,Bougainville,PG
+3100,171,Central Province,PG
+3101,171,Chimbu Province,PG
+3102,171,East New Britain,PG
+3103,171,Eastern Highlands Province,PG
+3104,171,Enga Province,PG
+3105,171,Gulf,PG
+3106,171,Hela,PG
+3107,171,Jiwaka Province,PG
+3108,171,Madang Province,PG
+3109,171,Manus Province,PG
+3110,171,Milne Bay Province,PG
+3111,171,Morobe Province,PG
+3112,171,New Ireland Province,PG
+3113,171,Oro Province,PG
+3114,171,Port Moresby,PG
+3115,171,Sandaun Province,PG
+3116,171,Southern Highlands Province,PG
+3117,171,West New Britain Province,PG
+3118,171,Western Highlands Province,PG
+3119,171,Western Province,PG
+3120,172,Alto Paraguay Department,PY
+3121,172,Alto Paraná Department,PY
+3122,172,Amambay Department,PY
+3123,172,Boquerón Department,PY
+3124,172,Caaguazú,PY
+3125,172,Caazapá,PY
+3126,172,Canindeyú,PY
+3127,172,Central Department,PY
+3128,172,Concepción Department,PY
+3129,172,Cordillera Department,PY
+3130,172,Guairá Department,PY
+3131,172,Itapúa,PY
+3132,172,Misiones Department,PY
+3133,172,Ñeembucú Department,PY
+3134,172,Paraguarí Department,PY
+3135,172,Presidente Hayes Department,PY
+3136,172,San Pedro Department,PY
+3137,173,Amazonas,PE
+3138,173,Áncash,PE
+3139,173,Apurímac,PE
+3140,173,Arequipa,PE
+3141,173,Ayacucho,PE
+3142,173,Cajamarca,PE
+3143,173,Callao,PE
+3144,173,Cusco,PE
+3145,173,Huancavelica,PE
+3146,173,Huanuco,PE
+3147,173,Ica,PE
+3148,173,Junín,PE
+3149,173,La Libertad,PE
+3150,173,Lambayeque,PE
+3151,173,Lima,PE
+3152,173,Loreto,PE
+3153,173,Madre de Dios,PE
+3154,173,Moquegua,PE
+3155,173,Pasco,PE
+3156,173,Piura,PE
+3157,173,Puno,PE
+3158,173,San Martín,PE
+3159,173,Tacna,PE
+3160,173,Tumbes,PE
+3161,173,Ucayali,PE
+3162,174,Abra,PH
+3163,174,Agusan del Norte,PH
+3164,174,Agusan del Sur,PH
+3165,174,Aklan,PH
+3166,174,Albay,PH
+3167,174,Antique,PH
+3168,174,Apayao,PH
+3169,174,Aurora,PH
+3170,174,Autonomous Region in Muslim Mindanao,PH
+3171,174,Basilan,PH
+3172,174,Bataan,PH
+3173,174,Batanes,PH
+3174,174,Batangas,PH
+3175,174,Benguet,PH
+3176,174,Bicol,PH
+3177,174,Biliran,PH
+3178,174,Bohol,PH
+3179,174,Bukidnon,PH
+3180,174,Bulacan,PH
+3181,174,Cagayan,PH
+3182,174,Cagayan Valley,PH
+3183,174,Calabarzon,PH
+3184,174,Camarines Norte,PH
+3185,174,Camarines Sur,PH
+3186,174,Camiguin,PH
+3187,174,Capiz,PH
+3188,174,Caraga,PH
+3189,174,Catanduanes,PH
+3190,174,Cavite,PH
+3191,174,Cebu,PH
+3192,174,Central Luzon,PH
+3193,174,Central Visayas,PH
+3194,174,Compostela Valley,PH
+3195,174,Cordillera Administrative,PH
+3196,174,Cotabato,PH
+3197,174,Davao,PH
+3198,174,Davao del Norte,PH
+3199,174,Davao del Sur,PH
+3200,174,Davao Occidental,PH
+3201,174,Davao Oriental,PH
+3202,174,Dinagat Islands,PH
+3203,174,Eastern Samar,PH
+3204,174,Eastern Visayas,PH
+3205,174,Guimaras,PH
+3206,174,Ifugao,PH
+3207,174,Ilocos,PH
+3208,174,Ilocos Norte,PH
+3209,174,Ilocos Sur,PH
+3210,174,Iloilo,PH
+3211,174,Isabela,PH
+3212,174,Kalinga,PH
+3213,174,La Union,PH
+3214,174,Laguna,PH
+3215,174,Lanao del Norte,PH
+3216,174,Lanao del Sur,PH
+3217,174,Leyte,PH
+3218,174,Maguindanao,PH
+3219,174,Marinduque,PH
+3220,174,Masbate,PH
+3221,174,Metro Manila,PH
+3222,174,Mimaropa,PH
+3223,174,Misamis Occidental,PH
+3224,174,Misamis Oriental,PH
+3225,174,Mountain Province,PH
+3226,174,Negros Occidental,PH
+3227,174,Negros Oriental,PH
+3228,174,Northern Mindanao,PH
+3229,174,Northern Samar,PH
+3230,174,Nueva Ecija,PH
+3231,174,Nueva Vizcaya,PH
+3232,174,Occidental Mindoro,PH
+3233,174,Oriental Mindoro,PH
+3234,174,Palawan,PH
+3235,174,Pampanga,PH
+3236,174,Pangasinan,PH
+3237,174,Quezon,PH
+3238,174,Quirino,PH
+3239,174,Rizal,PH
+3240,174,Romblon,PH
+3241,174,Sarangani,PH
+3242,174,Siquijor,PH
+3243,174,Soccsksargen,PH
+3244,174,Sorsogon,PH
+3245,174,South Cotabato,PH
+3246,174,Southern Leyte,PH
+3247,174,Sultan Kudarat,PH
+3248,174,Sulu,PH
+3249,174,Surigao del Norte,PH
+3250,174,Surigao del Sur,PH
+3251,174,Tarlac,PH
+3252,174,Tawi-Tawi,PH
+3253,174,Western Samar,PH
+3254,174,Western Visayas,PH
+3255,174,Zambales,PH
+3256,174,Zamboanga del Norte,PH
+3257,174,Zamboanga del Sur,PH
+3258,174,Zamboanga Peninsula,PH
+3259,174,Zamboanga Sibugay,PH
+3260,176,Greater Poland Voivodeship,PL
+3261,176,Kuyavian-Pomeranian Voivodeship,PL
+3262,176,Lesser Poland Voivodeship,PL
+3263,176,Lower Silesian Voivodeship,PL
+3264,176,Lublin Voivodeship,PL
+3265,176,Lubusz Voivodeship,PL
+3266,176,Łódź Voivodeship,PL
+3267,176,Masovian Voivodeship,PL
+3268,176,Opole Voivodeship,PL
+3269,176,Podkarpackie Voivodeship,PL
+3270,176,Podlaskie Voivodeship,PL
+3271,176,Pomeranian Voivodeship,PL
+3272,176,Silesian Voivodeship,PL
+3273,176,Świętokrzyskie Voivodeship,PL
+3274,176,Warmian-Masurian Voivodeship,PL
+3275,176,West Pomeranian Voivodeship,PL
+3276,177,Açores,PT
+3277,177,Aveiro,PT
+3278,177,Beja,PT
+3279,177,Braga,PT
+3280,177,Bragança,PT
+3281,177,Castelo Branco,PT
+3282,177,Coimbra,PT
+3283,177,Évora,PT
+3284,177,Faro,PT
+3285,177,Guarda,PT
+3286,177,Leiria,PT
+3287,177,Lisbon,PT
+3288,177,Madeira,PT
+3289,177,Portalegre,PT
+3290,177,Porto,PT
+3291,177,Santarém,PT
+3292,177,Setúbal,PT
+3293,177,Viana do Castelo,PT
+3294,177,Vila Real,PT
+3295,177,Viseu,PT
+3296,178,Arecibo,PR
+3297,178,Bayamon,PR
+3298,178,Caguas,PR
+3299,178,Carolina,PR
+3300,178,Guaynabo,PR
+3301,178,Mayagüez,PR
+3302,178,Ponce,PR
+3303,178,San Juan,PR
+3304,178,Toa Baja,PR
+3305,178,Trujillo Alto,PR
+3306,179,Al Daayen,QA
+3307,179,Al Khor,QA
+3308,179,Al Rayyan Municipality,QA
+3309,179,Al Wakrah,QA
+3310,179,Al-Shahaniya,QA
+3311,179,Doha,QA
+3312,179,Madinat ash Shamal,QA
+3313,179,Umm Salal Municipality,QA
+3314,181,Alba,RO
+3315,181,Arad County,RO
+3316,181,Arges,RO
+3317,181,Bacău County,RO
+3318,181,Bihor County,RO
+3319,181,Bistrița-Năsăud County,RO
+3320,181,Botoșani County,RO
+3321,181,Braila,RO
+3322,181,Brașov County,RO
+3323,181,Bucharest,RO
+3324,181,Buzău County,RO
+3325,181,Călărași County,RO
+3326,181,Caraș-Severin County,RO
+3327,181,Cluj County,RO
+3328,181,Constanța County,RO
+3329,181,Covasna County,RO
+3330,181,Dâmbovița County,RO
+3331,181,Dolj County,RO
+3332,181,Galați County,RO
+3333,181,Giurgiu County,RO
+3334,181,Gorj County,RO
+3335,181,Harghita County,RO
+3336,181,Hunedoara County,RO
+3337,181,Ialomița County,RO
+3338,181,Iași County,RO
+3339,181,Ilfov County,RO
+3340,181,Maramureș County,RO
+3341,181,Mehedinți County,RO
+3342,181,Mureș County,RO
+3343,181,Neamț County,RO
+3344,181,Olt County,RO
+3345,181,Prahova County,RO
+3346,181,Sălaj County,RO
+3347,181,Satu Mare County,RO
+3348,181,Sibiu County,RO
+3349,181,Suceava County,RO
+3350,181,Teleorman County,RO
+3351,181,Timiș County,RO
+3352,181,Tulcea County,RO
+3353,181,Vâlcea County,RO
+3354,181,Vaslui County,RO
+3355,181,Vrancea County,RO
+3356,182,Altai Krai,RU
+3357,182,Altai Republic,RU
+3358,182,Amur Oblast,RU
+3359,182,Arkhangelsk,RU
+3360,182,Astrakhan Oblast,RU
+3361,182,Belgorod Oblast,RU
+3362,182,Bryansk Oblast,RU
+3363,182,Chechen Republic,RU
+3364,182,Chelyabinsk Oblast,RU
+3365,182,Chukotka Autonomous Okrug,RU
+3366,182,Chuvash Republic,RU
+3367,182,Irkutsk,RU
+3368,182,Ivanovo Oblast,RU
+3369,182,Jewish Autonomous Oblast,RU
+3370,182,Kabardino-Balkar Republic,RU
+3371,182,Kaliningrad,RU
+3372,182,Kaluga Oblast,RU
+3373,182,Kamchatka Krai,RU
+3374,182,Karachay-Cherkess Republic,RU
+3375,182,Kemerovo Oblast,RU
+3376,182,Khabarovsk Krai,RU
+3377,182,Khanty-Mansi Autonomous Okrug,RU
+3378,182,Kirov Oblast,RU
+3379,182,Komi Republic,RU
+3380,182,Kostroma Oblast,RU
+3381,182,Krasnodar Krai,RU
+3382,182,Krasnoyarsk Krai,RU
+3383,182,Kurgan Oblast,RU
+3384,182,Kursk Oblast,RU
+3385,182,Leningrad Oblast,RU
+3386,182,Lipetsk Oblast,RU
+3387,182,Magadan Oblast,RU
+3388,182,Mari El Republic,RU
+3389,182,Moscow,RU
+3390,182,Moscow Oblast,RU
+3391,182,Murmansk Oblast,RU
+3392,182,Nenets Autonomous Okrug,RU
+3393,182,Nizhny Novgorod Oblast,RU
+3394,182,Novgorod Oblast,RU
+3395,182,Novosibirsk,RU
+3396,182,Omsk Oblast,RU
+3397,182,Orenburg Oblast,RU
+3398,182,Oryol Oblast,RU
+3399,182,Penza Oblast,RU
+3400,182,Perm Krai,RU
+3401,182,Primorsky Krai,RU
+3402,182,Pskov Oblast,RU
+3403,182,Republic of Adygea,RU
+3404,182,Republic of Bashkortostan,RU
+3405,182,Republic of Buryatia,RU
+3406,182,Republic of Dagestan,RU
+3407,182,Republic of Ingushetia,RU
+3408,182,Republic of Kalmykia,RU
+3409,182,Republic of Karelia,RU
+3410,182,Republic of Khakassia,RU
+3411,182,Republic of Mordovia,RU
+3412,182,Republic of North Ossetia-Alania,RU
+3413,182,Republic of Tatarstan,RU
+3414,182,Rostov Oblast,RU
+3415,182,Ryazan Oblast,RU
+3416,182,Saint Petersburg,RU
+3417,182,Sakha Republic,RU
+3418,182,Sakhalin,RU
+3419,182,Samara Oblast,RU
+3420,182,Saratov Oblast,RU
+3421,182,Sevastopol,RU
+3422,182,Smolensk Oblast,RU
+3423,182,Stavropol Krai,RU
+3424,182,Sverdlovsk,RU
+3425,182,Tambov Oblast,RU
+3426,182,Tomsk Oblast,RU
+3427,182,Tula Oblast,RU
+3428,182,Tuva Republic,RU
+3429,182,Tver Oblast,RU
+3430,182,Tyumen Oblast,RU
+3431,182,Udmurt Republic,RU
+3432,182,Ulyanovsk Oblast,RU
+3433,182,Vladimir Oblast,RU
+3434,182,Volgograd Oblast,RU
+3435,182,Vologda Oblast,RU
+3436,182,Voronezh Oblast,RU
+3437,182,Yamalo-Nenets Autonomous Okrug,RU
+3438,182,Yaroslavl Oblast,RU
+3439,182,Zabaykalsky Krai,RU
+3440,183,Eastern Province,RW
+3441,183,Kigali district,RW
+3442,183,Northern Province,RW
+3443,183,Southern Province,RW
+3444,183,Western Province,RW
+3445,185,Christ Church Nichola Town Parish,KN
+3446,185,Nevis,KN
+3447,185,Saint Anne Sandy Point Parish,KN
+3448,185,Saint George Gingerland Parish,KN
+3449,185,Saint James Windward Parish,KN
+3450,185,Saint John Capisterre Parish,KN
+3451,185,Saint John Figtree Parish,KN
+3452,185,Saint Kitts,KN
+3453,185,Saint Mary Cayon Parish,KN
+3454,185,Saint Paul Capisterre Parish,KN
+3455,185,Saint Paul Charlestown Parish,KN
+3456,185,Saint Peter Basseterre Parish,KN
+3457,185,Saint Thomas Lowland Parish,KN
+3458,185,Saint Thomas Middle Island Parish,KN
+3459,185,Trinity Palmetto Point Parish,KN
+3460,186,Anse la Raye Quarter,LC
+3461,186,Canaries,LC
+3462,186,Castries Quarter,LC
+3463,186,Choiseul Quarter,LC
+3464,186,Dauphin Quarter,LC
+3465,186,Dennery Quarter,LC
+3466,186,Gros Islet Quarter,LC
+3467,186,Laborie Quarter,LC
+3468,186,Micoud Quarter,LC
+3469,186,Praslin Quarter,LC
+3470,186,Soufrière Quarter,LC
+3471,186,Vieux Fort Quarter,LC
+3472,188,Charlotte Parish,VC
+3473,188,Grenadines Parish,VC
+3474,188,Saint Andrew Parish,VC
+3475,188,Saint David Parish,VC
+3476,188,Saint George Parish,VC
+3477,188,Saint Patrick Parish,VC
+3478,191,"A'ana",WS
+3479,191,Aiga-i-le-Tai,WS
+3480,191,Atua,WS
+3481,191,"Fa'asaleleaga",WS
+3482,191,"Gaga'emauga",WS
+3483,191,"Gaga'ifomauga",WS
+3484,191,Palauli,WS
+3485,191,"Satupa'itea",WS
+3486,191,Tuamasaga,WS
+3487,191,"Va'a-o-Fonoti",WS
+3488,191,Vaisigano,WS
+3489,192,Acquaviva,SM
+3490,192,Borgo Maggiore,SM
+3491,192,Chiesanuova,SM
+3492,192,Domagnano,SM
+3493,192,Faetano,SM
+3494,192,Fiorentino,SM
+3495,192,Montegiardino,SM
+3496,192,San Marino,SM
+3497,192,Serravalle,SM
+3498,193,Príncipe Province,ST
+3499,193,São Tomé Province,ST
+3500,194,"'Asir",SA
+3501,194,Al Bahah,SA
+3502,194,Al Jawf,SA
+3503,194,Al Madinah,SA
+3504,194,Al-Qassim,SA
+3505,194,Eastern Province,SA
+3506,194,"Ha'il",SA
+3507,194,Jizan,SA
+3508,194,Makkah,SA
+3509,194,Najran,SA
+3510,194,Northern Borders,SA
+3511,194,Riyadh,SA
+3512,194,Tabuk,SA
+3513,195,Dakar,SN
+3514,195,Diourbel Region,SN
+3515,195,Fatick,SN
+3516,195,Kaffrine,SN
+3517,195,Kaolack,SN
+3518,195,Kédougou,SN
+3519,195,Kolda,SN
+3520,195,Louga,SN
+3521,195,Matam,SN
+3522,195,Saint-Louis,SN
+3523,195,Sédhiou,SN
+3524,195,Tambacounda Region,SN
+3525,195,Thiès Region,SN
+3526,195,Ziguinchor,SN
+3527,196,Belgrade,RS
+3528,196,Bor District,RS
+3529,196,Braničevo District,RS
+3530,196,Central Banat District,RS
+3531,196,Jablanica District,RS
+3532,196,Kolubara District,RS
+3533,196,Mačva District,RS
+3534,196,Moravica District,RS
+3535,196,Nišava District,RS
+3536,196,North Bačka District,RS
+3537,196,North Banat District,RS
+3538,196,Pčinja District,RS
+3539,196,Pirot District,RS
+3540,196,Podunavlje District,RS
+3541,196,Pomoravlje District,RS
+3542,196,Rasina District,RS
+3543,196,Raška District,RS
+3544,196,South Bačka District,RS
+3545,196,South Banat District,RS
+3546,196,Srem District,RS
+3547,196,Šumadija District,RS
+3548,196,Toplica District,RS
+3549,196,Vojvodina,RS
+3550,196,West Bačka District,RS
+3551,196,Zaječar District,RS
+3552,196,Zlatibor District,RS
+3553,197,Anse Boileau,SC
+3554,197,Anse Royale,SC
+3555,197,Anse-aux-Pins,SC
+3556,197,Au Cap,SC
+3557,197,Baie Lazare,SC
+3558,197,Baie Sainte Anne,SC
+3559,197,Beau Vallon,SC
+3560,197,Bel Air,SC
+3561,197,Bel Ombre,SC
+3562,197,Cascade,SC
+3563,197,Glacis,SC
+3564,197,"Grand'Anse Mahé",SC
+3565,197,"Grand'Anse Praslin",SC
+3566,197,La Digue,SC
+3567,197,La Rivière Anglaise,SC
+3568,197,Les Mamelles,SC
+3569,197,Mont Buxton,SC
+3570,197,Mont Fleuri,SC
+3571,197,Plaisance,SC
+3572,197,Pointe La Rue,SC
+3573,197,Port Glaud,SC
+3574,197,Roche Caiman,SC
+3575,197,Saint Louis,SC
+3576,197,Takamaka,SC
+3577,198,Eastern Province,SL
+3578,198,Northern Province,SL
+3579,198,Southern Province,SL
+3580,198,Western Area,SL
+3581,201,Banská Bystrica Region,SK
+3582,201,Bratislava Region,SK
+3583,201,Košice Region,SK
+3584,201,Nitra Region,SK
+3585,201,Prešov Region,SK
+3586,201,Trenčín Region,SK
+3587,201,Trnava Region,SK
+3588,201,Žilina Region,SK
+3589,202,Ajdovščina Municipality,SI
+3590,202,Ankaran Municipality,SI
+3591,202,Beltinci Municipality,SI
+3592,202,Benedikt Municipality,SI
+3593,202,Bistrica ob Sotli Municipality,SI
+3594,202,Bled Municipality,SI
+3595,202,Bloke Municipality,SI
+3596,202,Bohinj Municipality,SI
+3597,202,Borovnica Municipality,SI
+3598,202,Bovec Municipality,SI
+3599,202,Braslovče Municipality,SI
+3600,202,Brda Municipality,SI
+3601,202,Brežice Municipality,SI
+3602,202,Brezovica Municipality,SI
+3603,202,Cankova Municipality,SI
+3604,202,Cerklje na Gorenjskem Municipality,SI
+3605,202,Cerknica Municipality,SI
+3606,202,Cerkno Municipality,SI
+3607,202,Cerkvenjak Municipality,SI
+3608,202,City Municipality of Celje,SI
+3609,202,City Municipality of Novo Mesto,SI
+3610,202,Črenšovci Municipality,SI
+3611,202,Črna na Koroškem Municipality,SI
+3612,202,Črnomelj Municipality,SI
+3613,202,Destrnik Municipality,SI
+3614,202,Divača Municipality,SI
+3615,202,Dobje Municipality,SI
+3616,202,Dobrepolje Municipality,SI
+3617,202,Dobrna Municipality,SI
+3618,202,Dobrova–Polhov Gradec Municipality,SI
+3619,202,Dobrovnik Municipality,SI
+3620,202,Dol pri Ljubljani Municipality,SI
+3621,202,Dolenjske Toplice Municipality,SI
+3622,202,Domžale Municipality,SI
+3623,202,Dornava Municipality,SI
+3624,202,Dravograd Municipality,SI
+3625,202,Duplek Municipality,SI
+3626,202,Gorenja Vas–Poljane Municipality,SI
+3627,202,Gorišnica Municipality,SI
+3628,202,Gorje Municipality,SI
+3629,202,Gornja Radgona Municipality,SI
+3630,202,Gornji Grad Municipality,SI
+3631,202,Gornji Petrovci Municipality,SI
+3632,202,Grad Municipality,SI
+3633,202,Grosuplje Municipality,SI
+3634,202,Hajdina Municipality,SI
+3635,202,Hoče–Slivnica Municipality,SI
+3636,202,Hodoš Municipality,SI
+3637,202,Horjul Municipality,SI
+3638,202,Hrastnik Municipality,SI
+3639,202,Hrpelje–Kozina Municipality,SI
+3640,202,Idrija Municipality,SI
+3641,202,Ig Municipality,SI
+3642,202,Ivančna Gorica Municipality,SI
+3643,202,Izola Municipality,SI
+3644,202,Jesenice Municipality,SI
+3645,202,Jezersko Municipality,SI
+3646,202,Juršinci Municipality,SI
+3647,202,Kamnik Municipality,SI
+3648,202,Kanal ob Soči Municipality,SI
+3649,202,Kidričevo Municipality,SI
+3650,202,Kobarid Municipality,SI
+3651,202,Kobilje Municipality,SI
+3652,202,Kočevje Municipality,SI
+3653,202,Komen Municipality,SI
+3654,202,Komenda Municipality,SI
+3655,202,Koper City Municipality,SI
+3656,202,Kostanjevica na Krki Municipality,SI
+3657,202,Kostel Municipality,SI
+3658,202,Kozje Municipality,SI
+3659,202,Kranj City Municipality,SI
+3660,202,Kranjska Gora Municipality,SI
+3661,202,Križevci Municipality,SI
+3662,202,Kungota,SI
+3663,202,Kuzma Municipality,SI
+3664,202,Laško Municipality,SI
+3665,202,Lenart Municipality,SI
+3666,202,Lendava Municipality,SI
+3667,202,Litija Municipality,SI
+3668,202,Ljubljana City Municipality,SI
+3669,202,Ljubno Municipality,SI
+3670,202,Ljutomer Municipality,SI
+3671,202,Log–Dragomer Municipality,SI
+3672,202,Logatec Municipality,SI
+3673,202,Loška Dolina Municipality,SI
+3674,202,Loški Potok Municipality,SI
+3675,202,Lovrenc na Pohorju Municipality,SI
+3676,202,Luče Municipality,SI
+3677,202,Lukovica Municipality,SI
+3678,202,Majšperk Municipality,SI
+3679,202,Makole Municipality,SI
+3680,202,Maribor City Municipality,SI
+3681,202,Markovci Municipality,SI
+3682,202,Medvode Municipality,SI
+3683,202,Mengeš Municipality,SI
+3684,202,Metlika Municipality,SI
+3685,202,Mežica Municipality,SI
+3686,202,Miklavž na Dravskem Polju Municipality,SI
+3687,202,Miren–Kostanjevica Municipality,SI
+3688,202,Mirna Municipality,SI
+3689,202,Mirna Peč Municipality,SI
+3690,202,Mislinja Municipality,SI
+3691,202,Mokronog–Trebelno Municipality,SI
+3692,202,Moravče Municipality,SI
+3693,202,Moravske Toplice Municipality,SI
+3694,202,Mozirje Municipality,SI
+3695,202,Municipality of Apače,SI
+3696,202,Municipality of Cirkulane,SI
+3697,202,Municipality of Ilirska Bistrica,SI
+3698,202,Municipality of Krško,SI
+3699,202,Municipality of Škofljica,SI
+3700,202,Murska Sobota City Municipality,SI
+3701,202,Muta Municipality,SI
+3702,202,Naklo Municipality,SI
+3703,202,Nazarje Municipality,SI
+3704,202,Nova Gorica City Municipality,SI
+3705,202,Odranci Municipality,SI
+3706,202,Oplotnica,SI
+3707,202,Ormož Municipality,SI
+3708,202,Osilnica Municipality,SI
+3709,202,Pesnica Municipality,SI
+3710,202,Piran Municipality,SI
+3711,202,Pivka Municipality,SI
+3712,202,Podčetrtek Municipality,SI
+3713,202,Podlehnik Municipality,SI
+3714,202,Podvelka Municipality,SI
+3715,202,Poljčane Municipality,SI
+3716,202,Polzela Municipality,SI
+3717,202,Postojna Municipality,SI
+3718,202,Prebold Municipality,SI
+3719,202,Preddvor Municipality,SI
+3720,202,Prevalje Municipality,SI
+3721,202,Ptuj City Municipality,SI
+3722,202,Puconci Municipality,SI
+3723,202,Rače–Fram Municipality,SI
+3724,202,Radeče Municipality,SI
+3725,202,Radenci Municipality,SI
+3726,202,Radlje ob Dravi Municipality,SI
+3727,202,Radovljica Municipality,SI
+3728,202,Ravne na Koroškem Municipality,SI
+3729,202,Razkrižje Municipality,SI
+3730,202,Rečica ob Savinji Municipality,SI
+3731,202,Renče–Vogrsko Municipality,SI
+3732,202,Ribnica Municipality,SI
+3733,202,Ribnica na Pohorju Municipality,SI
+3734,202,Rogaška Slatina Municipality,SI
+3735,202,Rogašovci Municipality,SI
+3736,202,Rogatec Municipality,SI
+3737,202,Ruše Municipality,SI
+3738,202,Šalovci Municipality,SI
+3739,202,Selnica ob Dravi Municipality,SI
+3740,202,Semič Municipality,SI
+3741,202,Šempeter–Vrtojba Municipality,SI
+3742,202,Šenčur Municipality,SI
+3743,202,Šentilj Municipality,SI
+3744,202,Šentjernej Municipality,SI
+3745,202,Šentjur Municipality,SI
+3746,202,Šentrupert Municipality,SI
+3747,202,Sevnica Municipality,SI
+3748,202,Sežana Municipality,SI
+3749,202,Škocjan Municipality,SI
+3750,202,Škofja Loka Municipality,SI
+3751,202,Slovenj Gradec City Municipality,SI
+3752,202,Slovenska Bistrica Municipality,SI
+3753,202,Slovenske Konjice Municipality,SI
+3754,202,Šmarje pri Jelšah Municipality,SI
+3755,202,Šmarješke Toplice Municipality,SI
+3756,202,Šmartno ob Paki Municipality,SI
+3757,202,Šmartno pri Litiji Municipality,SI
+3758,202,Sodražica Municipality,SI
+3759,202,Solčava Municipality,SI
+3760,202,Šoštanj Municipality,SI
+3761,202,Središče ob Dravi,SI
+3762,202,Starše Municipality,SI
+3763,202,Štore Municipality,SI
+3764,202,Straža Municipality,SI
+3765,202,Sveta Ana Municipality,SI
+3766,202,Sveta Trojica v Slovenskih Goricah Municipality,SI
+3767,202,Sveti Andraž v Slovenskih Goricah Municipality,SI
+3768,202,Sveti Jurij ob Ščavnici Municipality,SI
+3769,202,Sveti Jurij v Slovenskih Goricah Municipality,SI
+3770,202,Sveti Tomaž Municipality,SI
+3771,202,Tabor Municipality,SI
+3772,202,Tišina Municipality,SI
+3773,202,Tolmin Municipality,SI
+3774,202,Trbovlje Municipality,SI
+3775,202,Trebnje Municipality,SI
+3776,202,Trnovska Vas Municipality,SI
+3777,202,Tržič Municipality,SI
+3778,202,Trzin Municipality,SI
+3779,202,Turnišče Municipality,SI
+3780,202,Velika Polana Municipality,SI
+3781,202,Velike Lašče Municipality,SI
+3782,202,Veržej Municipality,SI
+3783,202,Videm Municipality,SI
+3784,202,Vipava Municipality,SI
+3785,202,Vitanje Municipality,SI
+3786,202,Vodice Municipality,SI
+3787,202,Vojnik Municipality,SI
+3788,202,Vransko Municipality,SI
+3789,202,Vrhnika Municipality,SI
+3790,202,Vuzenica Municipality,SI
+3791,202,Zagorje ob Savi Municipality,SI
+3792,202,Žalec Municipality,SI
+3793,202,Zavrč Municipality,SI
+3794,202,Železniki Municipality,SI
+3795,202,Žetale Municipality,SI
+3796,202,Žiri Municipality,SI
+3797,202,Žirovnica Municipality,SI
+3798,202,Zreče Municipality,SI
+3799,202,Žužemberk Municipality,SI
+3800,203,Central Province,SB
+3801,203,Choiseul Province,SB
+3802,203,Guadalcanal Province,SB
+3803,203,Honiara,SB
+3804,203,Isabel Province,SB
+3805,203,Makira-Ulawa Province,SB
+3806,203,Malaita Province,SB
+3807,203,Rennell and Bellona Province,SB
+3808,203,Temotu Province,SB
+3809,203,Western Province,SB
+3810,204,Awdal Region,SO
+3811,204,Bakool,SO
+3812,204,Banaadir,SO
+3813,204,Bari,SO
+3814,204,Bay,SO
+3815,204,Galguduud,SO
+3816,204,Gedo,SO
+3817,204,Hiran,SO
+3818,204,Lower Juba,SO
+3819,204,Lower Shebelle,SO
+3820,204,Middle Juba,SO
+3821,204,Middle Shebelle,SO
+3822,204,Mudug,SO
+3823,204,Nugal,SO
+3824,204,Sanaag Region,SO
+3825,204,Togdheer Region,SO
+3826,205,Eastern Cape,ZA
+3827,205,Free State,ZA
+3828,205,Gauteng,ZA
+3829,205,KwaZulu-Natal,ZA
+3830,205,Limpopo,ZA
+3831,205,Mpumalanga,ZA
+3832,205,North West,ZA
+3833,205,Northern Cape,ZA
+3834,205,Western Cape,ZA
+3835,207,Busan,KR
+3836,207,Daegu,KR
+3837,207,Daejeon,KR
+3838,207,Gangwon Province,KR
+3839,207,Gwangju,KR
+3840,207,Gyeonggi Province,KR
+3841,207,Incheon,KR
+3842,207,Jeju,KR
+3843,207,North Chungcheong Province,KR
+3844,207,North Gyeongsang Province,KR
+3845,207,North Jeolla Province,KR
+3846,207,Sejong City,KR
+3847,207,Seoul,KR
+3848,207,South Chungcheong Province,KR
+3849,207,South Gyeongsang Province,KR
+3850,207,South Jeolla Province,KR
+3851,207,Ulsan,KR
+3852,208,Central Equatoria,SS
+3853,208,Eastern Equatoria,SS
+3854,208,Jonglei State,SS
+3855,208,Lakes,SS
+3856,208,Northern Bahr el Ghazal,SS
+3857,208,Unity,SS
+3858,208,Upper Nile,SS
+3859,208,Warrap,SS
+3860,208,Western Bahr el Ghazal,SS
+3861,208,Western Equatoria,SS
+3862,209,A Coruña,ES
+3863,209,Albacete,ES
+3864,209,Alicante,ES
+3865,209,Almeria,ES
+3866,209,Araba,ES
+3867,209,Asturias,ES
+3868,209,Ávila,ES
+3869,209,Badajoz,ES
+3870,209,Barcelona,ES
+3871,209,Bizkaia,ES
+3872,209,Burgos,ES
+3873,209,Caceres,ES
+3874,209,Cádiz,ES
+3875,209,Cantabria,ES
+3876,209,Castellón,ES
+3877,209,Ciudad Real,ES
+3878,209,Córdoba,ES
+3879,209,Cuenca,ES
+3880,209,Gipuzkoa,ES
+3881,209,Girona,ES
+3882,209,Granada,ES
+3883,209,Guadalajara,ES
+3884,209,Huelva,ES
+3885,209,Huesca,ES
+3886,209,Islas Baleares,ES
+3887,209,Jaén,ES
+3888,209,La Rioja,ES
+3889,209,Las Palmas,ES
+3890,209,Léon,ES
+3891,209,Lleida,ES
+3892,209,Lugo,ES
+3893,209,Madrid,ES
+3894,209,Málaga,ES
+3895,209,Murcia,ES
+3896,209,Navarra,ES
+3897,209,Ourense,ES
+3898,209,Palencia,ES
+3899,209,Pontevedra,ES
+3900,209,Salamanca,ES
+3901,209,Santa Cruz de Tenerife,ES
+3902,209,Segovia,ES
+3903,209,Sevilla,ES
+3904,209,Soria,ES
+3905,209,Tarragona,ES
+3906,209,Teruel,ES
+3907,209,Toledo,ES
+3908,209,Valencia,ES
+3909,209,Valladolid,ES
+3910,209,Zamora,ES
+3911,209,Zaragoza,ES
+3912,210,Ampara District,LK
+3913,210,Anuradhapura District,LK
+3914,210,Badulla District,LK
+3915,210,Batticaloa District,LK
+3916,210,Central Province,LK
+3917,210,Colombo District,LK
+3918,210,Eastern Province,LK
+3919,210,Galle District,LK
+3920,210,Gampaha District,LK
+3921,210,Hambantota District,LK
+3922,210,Jaffna District,LK
+3923,210,Kalutara District,LK
+3924,210,Kandy District,LK
+3925,210,Kegalle District,LK
+3926,210,Kilinochchi District,LK
+3927,210,Mannar District,LK
+3928,210,Matale District,LK
+3929,210,Matara District,LK
+3930,210,Monaragala District,LK
+3931,210,Mullaitivu District,LK
+3932,210,North Central Province,LK
+3933,210,North Western Province,LK
+3934,210,Northern Province,LK
+3935,210,Nuwara Eliya District,LK
+3936,210,Polonnaruwa District,LK
+3937,210,Puttalam District,LK
+3938,210,Ratnapura district,LK
+3939,210,Sabaragamuwa Province,LK
+3940,210,Southern Province,LK
+3941,210,Trincomalee District,LK
+3942,210,Uva Province,LK
+3943,210,Vavuniya District,LK
+3944,210,Western Province,LK
+3945,211,Al Jazirah,SD
+3946,211,Al Qadarif,SD
+3947,211,Blue Nile,SD
+3948,211,Central Darfur,SD
+3949,211,East Darfur,SD
+3950,211,Kassala,SD
+3951,211,Khartoum,SD
+3952,211,North Darfur,SD
+3953,211,North Kordofan,SD
+3954,211,Northern,SD
+3955,211,Red Sea,SD
+3956,211,River Nile,SD
+3957,211,Sennar,SD
+3958,211,South Darfur,SD
+3959,211,South Kordofan,SD
+3960,211,West Darfur,SD
+3961,211,West Kordofan,SD
+3962,211,White Nile,SD
+3963,212,Brokopondo District,SR
+3964,212,Commewijne District,SR
+3965,212,Coronie District,SR
+3966,212,Marowijne District,SR
+3967,212,Nickerie District,SR
+3968,212,Para District,SR
+3969,212,Paramaribo District,SR
+3970,212,Saramacca District,SR
+3971,212,Sipaliwini District,SR
+3972,212,Wanica District,SR
+3973,214,Hhohho District,SZ
+3974,214,Lubombo District,SZ
+3975,214,Manzini District,SZ
+3976,214,Shiselweni District,SZ
+3977,215,Blekinge,SE
+3978,215,Dalarna County,SE
+3979,215,Gävleborg County,SE
+3980,215,Gotland County,SE
+3981,215,Halland County,SE
+3982,215,Jönköping County,SE
+3983,215,Kalmar County,SE
+3984,215,Kronoberg County,SE
+3985,215,Norrbotten County,SE
+3986,215,Örebro County,SE
+3987,215,Östergötland County,SE
+3988,215,Skåne County,SE
+3989,215,Södermanland County,SE
+3990,215,Stockholm County,SE
+3991,215,Uppsala County,SE
+3992,215,Värmland County,SE
+3993,215,Västerbotten County,SE
+3994,215,Västernorrland County,SE
+3995,215,Västmanland County,SE
+3996,215,Västra Götaland County,SE
+3997,216,Aargau,CH
+3998,216,Appenzell Ausserrhoden,CH
+3999,216,Appenzell Innerrhoden,CH
+4000,216,Basel-Land,CH
+4001,216,Basel-Stadt,CH
+4002,216,Bern,CH
+4003,216,Fribourg,CH
+4004,216,Geneva,CH
+4005,216,Glarus,CH
+4006,216,Graubünden,CH
+4007,216,Jura,CH
+4008,216,Lucerne,CH
+4009,216,Neuchâtel,CH
+4010,216,Nidwalden,CH
+4011,216,Obwalden,CH
+4012,216,Schaffhausen,CH
+4013,216,Schwyz,CH
+4014,216,Solothurn,CH
+4015,216,St. Gallen,CH
+4016,216,Thurgau,CH
+4017,216,Ticino,CH
+4018,216,Uri,CH
+4019,216,Valais,CH
+4020,216,Vaud,CH
+4021,216,Zug,CH
+4022,216,Zürich,CH
+4023,217,Al-Hasakah,SY
+4024,217,Al-Raqqah,SY
+4025,217,Aleppo,SY
+4026,217,As-Suwayda,SY
+4027,217,Damascus,SY
+4028,217,Daraa,SY
+4029,217,Deir ez-Zor,SY
+4030,217,Hama,SY
+4031,217,Homs,SY
+4032,217,Idlib,SY
+4033,217,Latakia,SY
+4034,217,Quneitra,SY
+4035,217,Rif Dimashq,SY
+4036,217,Tartus,SY
+4037,218,Changhua,TW
+4038,218,Chiayi,TW
+4039,218,Chiayi,TW
+4040,218,Hsinchu,TW
+4041,218,Hsinchu,TW
+4042,218,Hualien,TW
+4043,218,Kaohsiung,TW
+4044,218,Keelung,TW
+4045,218,Kinmen,TW
+4046,218,Lienchiang,TW
+4047,218,Miaoli,TW
+4048,218,Nantou,TW
+4049,218,New Taipei,TW
+4050,218,Penghu,TW
+4051,218,Pingtung,TW
+4052,218,Taichung,TW
+4053,218,Tainan,TW
+4054,218,Taipei,TW
+4055,218,Taitung,TW
+4056,218,Taoyuan,TW
+4057,218,Yilan,TW
+4058,218,Yunlin,TW
+4059,219,districts of Republican Subordination,TJ
+4060,219,Gorno-Badakhshan Autonomous Province,TJ
+4061,219,Khatlon Province,TJ
+4062,219,Sughd Province,TJ
+4063,220,Arusha,TZ
+4064,220,Dar es Salaam,TZ
+4065,220,Dodoma,TZ
+4066,220,Geita,TZ
+4067,220,Iringa,TZ
+4068,220,Kagera,TZ
+4069,220,Katavi,TZ
+4070,220,Kigoma,TZ
+4071,220,Kilimanjaro,TZ
+4072,220,Lindi,TZ
+4073,220,Manyara,TZ
+4074,220,Mara,TZ
+4075,220,Mbeya,TZ
+4076,220,Morogoro,TZ
+4077,220,Mtwara,TZ
+4078,220,Mwanza,TZ
+4079,220,Njombe,TZ
+4080,220,Pemba North,TZ
+4081,220,Pemba South,TZ
+4082,220,Pwani,TZ
+4083,220,Rukwa,TZ
+4084,220,Ruvuma,TZ
+4085,220,Shinyanga,TZ
+4086,220,Simiyu,TZ
+4087,220,Singida,TZ
+4088,220,Songwe,TZ
+4089,220,Tabora,TZ
+4090,220,Tanga,TZ
+4091,220,Zanzibar North,TZ
+4092,220,Zanzibar South,TZ
+4093,220,Zanzibar West,TZ
+4094,221,Amnat Charoen,TH
+4095,221,Ang Thong,TH
+4096,221,Bangkok,TH
+4097,221,Bueng Kan,TH
+4098,221,Buri Ram,TH
+4099,221,Chachoengsao,TH
+4100,221,Chai Nat,TH
+4101,221,Chaiyaphum,TH
+4102,221,Chanthaburi,TH
+4103,221,Chiang Mai,TH
+4104,221,Chiang Rai,TH
+4105,221,Chon Buri,TH
+4106,221,Chumphon,TH
+4107,221,Kalasin,TH
+4108,221,Kamphaeng Phet,TH
+4109,221,Kanchanaburi,TH
+4110,221,Khon Kaen,TH
+4111,221,Krabi,TH
+4112,221,Lampang,TH
+4113,221,Lamphun,TH
+4114,221,Loei,TH
+4115,221,Lop Buri,TH
+4116,221,Mae Hong Son,TH
+4117,221,Maha Sarakham,TH
+4118,221,Mukdahan,TH
+4119,221,Nakhon Nayok,TH
+4120,221,Nakhon Pathom,TH
+4121,221,Nakhon Phanom,TH
+4122,221,Nakhon Ratchasima,TH
+4123,221,Nakhon Sawan,TH
+4124,221,Nakhon Si Thammarat,TH
+4125,221,Nan,TH
+4126,221,Narathiwat,TH
+4127,221,Nong Bua Lam Phu,TH
+4128,221,Nong Khai,TH
+4129,221,Nonthaburi,TH
+4130,221,Pathum Thani,TH
+4131,221,Pattani,TH
+4132,221,Pattaya,TH
+4133,221,Phangnga,TH
+4134,221,Phatthalung,TH
+4135,221,Phayao,TH
+4136,221,Phetchabun,TH
+4137,221,Phetchaburi,TH
+4138,221,Phichit,TH
+4139,221,Phitsanulok,TH
+4140,221,Phra Nakhon Si Ayutthaya,TH
+4141,221,Phrae,TH
+4142,221,Phuket,TH
+4143,221,Prachin Buri,TH
+4144,221,Prachuap Khiri Khan,TH
+4145,221,Ranong,TH
+4146,221,Ratchaburi,TH
+4147,221,Rayong,TH
+4148,221,Roi Et,TH
+4149,221,Sa Kaeo,TH
+4150,221,Sakon Nakhon,TH
+4151,221,Samut Prakan,TH
+4152,221,Samut Sakhon,TH
+4153,221,Samut Songkhram,TH
+4154,221,Saraburi,TH
+4155,221,Satun,TH
+4156,221,Si Sa Ket,TH
+4157,221,Sing Buri,TH
+4158,221,Songkhla,TH
+4159,221,Sukhothai,TH
+4160,221,Suphan Buri,TH
+4161,221,Surat Thani,TH
+4162,221,Surin,TH
+4163,221,Tak,TH
+4164,221,Trang,TH
+4165,221,Trat,TH
+4166,221,Ubon Ratchathani,TH
+4167,221,Udon Thani,TH
+4168,221,Uthai Thani,TH
+4169,221,Uttaradit,TH
+4170,221,Yala,TH
+4171,221,Yasothon,TH
+4172,222,Acklins,BS
+4173,222,Acklins and Crooked Islands,BS
+4174,222,Berry Islands,BS
+4175,222,Bimini,BS
+4176,222,Black Point,BS
+4177,222,Cat Island,BS
+4178,222,Central Abaco,BS
+4179,222,Central Andros,BS
+4180,222,Central Eleuthera,BS
+4181,222,Crooked Island,BS
+4182,222,East Grand Bahama,BS
+4183,222,Exuma,BS
+4184,222,Freeport,BS
+4185,222,Fresh Creek,BS
+4186,222,"Governor's Harbour",BS
+4187,222,Grand Cay,BS
+4188,222,Green Turtle Cay,BS
+4189,222,Harbour Island,BS
+4190,222,High Rock,BS
+4191,222,Hope Town,BS
+4192,222,Inagua,BS
+4193,222,Kemps Bay,BS
+4194,222,Long Island,BS
+4195,222,Mangrove Cay,BS
+4196,222,Marsh Harbour,BS
+4197,222,Mayaguana District,BS
+4198,222,New Providence,BS
+4199,222,Nichollstown and Berry Islands,BS
+4200,222,North Abaco,BS
+4201,222,North Andros,BS
+4202,222,North Eleuthera,BS
+4203,222,Ragged Island,BS
+4204,222,Rock Sound,BS
+4205,222,Rum Cay District,BS
+4206,222,San Salvador and Rum Cay,BS
+4207,222,San Salvador Island,BS
+4208,222,Sandy Point,BS
+4209,222,South Abaco,BS
+4210,222,South Andros,BS
+4211,222,South Eleuthera,BS
+4212,222,Spanish Wells,BS
+4213,222,West Grand Bahama,BS
+4214,223,Centrale Region,TG
+4215,223,Kara Region,TG
+4216,223,Maritime,TG
+4217,223,Plateaux Region,TG
+4218,223,Savanes Region,TG
+4219,225,Haʻapai,TO
+4220,225,ʻEua,TO
+4221,225,Niuas,TO
+4222,225,Tongatapu,TO
+4223,225,Vavaʻu,TO
+4224,226,Arima,TT
+4225,226,Chaguanas,TT
+4226,226,Couva-Tabaquite-Talparo Regional Corporation,TT
+4227,226,Diego Martin Regional Corporation,TT
+4228,226,Eastern Tobago,TT
+4229,226,Penal-Debe Regional Corporation,TT
+4230,226,Point Fortin,TT
+4231,226,Port of Spain,TT
+4232,226,Princes Town Regional Corporation,TT
+4233,226,Rio Claro-Mayaro Regional Corporation,TT
+4234,226,San Fernando,TT
+4235,226,San Juan-Laventille Regional Corporation,TT
+4236,226,Sangre Grande Regional Corporation,TT
+4237,226,Siparia Regional Corporation,TT
+4238,226,Tunapuna-Piarco Regional Corporation,TT
+4239,226,Western Tobago,TT
+4240,227,Ariana,TN
+4241,227,Ben Arous,TN
+4242,227,Bizerte,TN
+4243,227,Gabès,TN
+4244,227,Gafsa,TN
+4245,227,Jendouba,TN
+4246,227,Kairouan,TN
+4247,227,Kasserine,TN
+4248,227,Kassrine,TN
+4249,227,Kebili,TN
+4250,227,Kef,TN
+4251,227,Mahdia,TN
+4252,227,Manouba,TN
+4253,227,Medenine,TN
+4254,227,Monastir,TN
+4255,227,Nabeul,TN
+4256,227,Sfax,TN
+4257,227,Sidi Bouzid,TN
+4258,227,Siliana,TN
+4259,227,Sousse,TN
+4260,227,Tataouine,TN
+4261,227,Tozeur,TN
+4262,227,Tunis,TN
+4263,227,Zaghouan,TN
+4264,228,Adana,TR
+4265,228,Adıyaman,TR
+4266,228,Afyonkarahisar,TR
+4267,228,Ağrı,TR
+4268,228,Aksaray,TR
+4269,228,Amasya,TR
+4270,228,Ankara,TR
+4271,228,Antalya,TR
+4272,228,Ardahan,TR
+4273,228,Artvin,TR
+4274,228,Aydın,TR
+4275,228,Balıkesir,TR
+4276,228,Bartın,TR
+4277,228,Batman,TR
+4278,228,Bayburt,TR
+4279,228,Bilecik,TR
+4280,228,Bingöl,TR
+4281,228,Bitlis,TR
+4282,228,Bolu,TR
+4283,228,Burdur,TR
+4284,228,Bursa,TR
+4285,228,Çanakkale,TR
+4286,228,Çankırı,TR
+4287,228,Çorum,TR
+4288,228,Denizli,TR
+4289,228,Diyarbakır,TR
+4290,228,Düzce,TR
+4291,228,Edirne,TR
+4292,228,Elazığ,TR
+4293,228,Erzincan,TR
+4294,228,Erzurum,TR
+4295,228,Eskişehir,TR
+4296,228,Gaziantep,TR
+4297,228,Giresun,TR
+4298,228,Gümüşhane,TR
+4299,228,Hakkâri,TR
+4300,228,Hatay,TR
+4301,228,Iğdır,TR
+4302,228,Isparta,TR
+4303,228,İstanbul,TR
+4304,228,İzmir,TR
+4305,228,Kahramanmaraş,TR
+4306,228,Karabük,TR
+4307,228,Karaman,TR
+4308,228,Kars,TR
+4309,228,Kastamonu,TR
+4310,228,Kayseri,TR
+4311,228,Kilis,TR
+4312,228,Kırıkkale,TR
+4313,228,Kırklareli,TR
+4314,228,Kırşehir,TR
+4315,228,Kocaeli,TR
+4316,228,Konya,TR
+4317,228,Kütahya,TR
+4318,228,Malatya,TR
+4319,228,Manisa,TR
+4320,228,Mardin,TR
+4321,228,Mersin,TR
+4322,228,Muğla,TR
+4323,228,Muş,TR
+4324,228,Nevşehir,TR
+4325,228,Niğde,TR
+4326,228,Ordu,TR
+4327,228,Osmaniye,TR
+4328,228,Rize,TR
+4329,228,Sakarya,TR
+4330,228,Samsun,TR
+4331,228,Şanlıurfa,TR
+4332,228,Siirt,TR
+4333,228,Sinop,TR
+4334,228,Sivas,TR
+4335,228,Şırnak,TR
+4336,228,Tekirdağ,TR
+4337,228,Tokat,TR
+4338,228,Trabzon,TR
+4339,228,Tunceli,TR
+4340,228,Uşak,TR
+4341,228,Van,TR
+4342,228,Yalova,TR
+4343,228,Yozgat,TR
+4344,228,Zonguldak,TR
+4345,229,Ahal Region,TM
+4346,229,Ashgabat,TM
+4347,229,Balkan Region,TM
+4348,229,Daşoguz Region,TM
+4349,229,Lebap Region,TM
+4350,229,Mary Region,TM
+4351,231,Funafuti,TV
+4352,231,Nanumanga,TV
+4353,231,Nanumea,TV
+4354,231,Niutao Island Council,TV
+4355,231,Nui,TV
+4356,231,Nukufetau,TV
+4357,231,Nukulaelae,TV
+4358,231,Vaitupu,TV
+4359,232,Abim District,UG
+4360,232,Adjumani District,UG
+4361,232,Agago District,UG
+4362,232,Alebtong District,UG
+4363,232,Amolatar District,UG
+4364,232,Amudat District,UG
+4365,232,Amuria District,UG
+4366,232,Amuru District,UG
+4367,232,Apac District,UG
+4368,232,Arua District,UG
+4369,232,Budaka District,UG
+4370,232,Bududa District,UG
+4371,232,Bugiri District,UG
+4372,232,Buhweju District,UG
+4373,232,Buikwe District,UG
+4374,232,Bukedea District,UG
+4375,232,Bukomansimbi District,UG
+4376,232,Bukwo District,UG
+4377,232,Bulambuli District,UG
+4378,232,Buliisa District,UG
+4379,232,Bundibugyo District,UG
+4380,232,Bunyangabu District,UG
+4381,232,Bushenyi District,UG
+4382,232,Busia District,UG
+4383,232,Butaleja District,UG
+4384,232,Butambala District,UG
+4385,232,Butebo District,UG
+4386,232,Buvuma District,UG
+4387,232,Buyende District,UG
+4388,232,Central Region,UG
+4389,232,Dokolo District,UG
+4390,232,Eastern Region,UG
+4391,232,Gomba District,UG
+4392,232,Gulu District,UG
+4393,232,Ibanda District,UG
+4394,232,Iganga District,UG
+4395,232,Isingiro District,UG
+4396,232,Jinja District,UG
+4397,232,Kaabong District,UG
+4398,232,Kabale District,UG
+4399,232,Kabarole District,UG
+4400,232,Kaberamaido District,UG
+4401,232,Kagadi District,UG
+4402,232,Kakumiro District,UG
+4403,232,Kalangala District,UG
+4404,232,Kaliro District,UG
+4405,232,Kalungu District,UG
+4406,232,Kampala District,UG
+4407,232,Kamuli District,UG
+4408,232,Kamwenge District,UG
+4409,232,Kanungu District,UG
+4410,232,Kapchorwa District,UG
+4411,232,Kasese District,UG
+4412,232,Katakwi District,UG
+4413,232,Kayunga District,UG
+4414,232,Kibaale District,UG
+4415,232,Kiboga District,UG
+4416,232,Kibuku District,UG
+4417,232,Kiruhura District,UG
+4418,232,Kiryandongo District,UG
+4419,232,Kisoro District,UG
+4420,232,Kitgum District,UG
+4421,232,Koboko District,UG
+4422,232,Kole District,UG
+4423,232,Kotido District,UG
+4424,232,Kumi District,UG
+4425,232,Kween District,UG
+4426,232,Kyankwanzi District,UG
+4427,232,Kyegegwa District,UG
+4428,232,Kyenjojo District,UG
+4429,232,Kyotera District,UG
+4430,232,Lamwo District,UG
+4431,232,Lira District,UG
+4432,232,Luuka District,UG
+4433,232,Luwero District,UG
+4434,232,Lwengo District,UG
+4435,232,Lyantonde District,UG
+4436,232,Manafwa District,UG
+4437,232,Maracha District,UG
+4438,232,Masaka District,UG
+4439,232,Masindi District,UG
+4440,232,Mayuge District,UG
+4441,232,Mbale District,UG
+4442,232,Mbarara District,UG
+4443,232,Mitooma District,UG
+4444,232,Mityana District,UG
+4445,232,Moroto District,UG
+4446,232,Moyo District,UG
+4447,232,Mpigi District,UG
+4448,232,Mubende District,UG
+4449,232,Mukono District,UG
+4450,232,Nakapiripirit District,UG
+4451,232,Nakaseke District,UG
+4452,232,Nakasongola District,UG
+4453,232,Namayingo District,UG
+4454,232,Namisindwa District,UG
+4455,232,Namutumba District,UG
+4456,232,Napak District,UG
+4457,232,Nebbi District,UG
+4458,232,Ngora District,UG
+4459,232,Northern Region,UG
+4460,232,Ntoroko District,UG
+4461,232,Ntungamo District,UG
+4462,232,Nwoya District,UG
+4463,232,Omoro District,UG
+4464,232,Otuke District,UG
+4465,232,Oyam District,UG
+4466,232,Pader District,UG
+4467,232,Pakwach District,UG
+4468,232,Pallisa District,UG
+4469,232,Rakai District,UG
+4470,232,Rubanda District,UG
+4471,232,Rubirizi District,UG
+4472,232,Rukiga District,UG
+4473,232,Rukungiri District,UG
+4474,232,Sembabule District,UG
+4475,232,Serere District,UG
+4476,232,Sheema District,UG
+4477,232,Sironko District,UG
+4478,232,Soroti District,UG
+4479,232,Tororo District,UG
+4480,232,Wakiso District,UG
+4481,232,Western Region,UG
+4482,232,Yumbe District,UG
+4483,232,Zombo District,UG
+4484,233,Autonomous Republic of Crimea,UA
+4485,233,Cherkaska oblast,UA
+4486,233,Chernihivska oblast,UA
+4487,233,Chernivetska oblast,UA
+4488,233,Dnipropetrovska oblast,UA
+4489,233,Donetska oblast,UA
+4490,233,Ivano-Frankivska oblast,UA
+4491,233,Kharkivska oblast,UA
+4492,233,Khersonska oblast,UA
+4493,233,Khmelnytska oblast,UA
+4494,233,Kirovohradska oblast,UA
+4495,233,Kyiv,UA
+4496,233,Kyivska oblast,UA
+4497,233,Luhanska oblast,UA
+4498,233,Lvivska oblast,UA
+4499,233,Mykolaivska oblast,UA
+4500,233,Odeska oblast,UA
+4501,233,Poltavska oblast,UA
+4502,233,Rivnenska oblast,UA
+4503,233,Sumska oblast,UA
+4504,233,Ternopilska oblast,UA
+4505,233,Vinnytska oblast,UA
+4506,233,Volynska oblast,UA
+4507,233,Zakarpatska Oblast,UA
+4508,233,Zaporizka oblast,UA
+4509,233,Zhytomyrska oblast,UA
+4510,234,Abu Dhabi Emirate,AE
+4511,234,Ajman Emirate,AE
+4512,234,Dubai,AE
+4513,234,Fujairah,AE
+4514,234,Ras al-Khaimah,AE
+4515,234,Sharjah Emirate,AE
+4516,234,Umm al-Quwain,AE
+4517,235,Aberdeen,GB
+4518,235,Aberdeenshire,GB
+4519,235,Angus,GB
+4520,235,Antrim,GB
+4521,235,Antrim and Newtownabbey,GB
+4522,235,Ards,GB
+4523,235,Ards and North Down,GB
+4524,235,Argyll and Bute,GB
+4525,235,Armagh City and District Council,GB
+4526,235,"Armagh, Banbridge and Craigavon",GB
+4527,235,Ascension Island,GB
+4528,235,Ballymena Borough,GB
+4529,235,Ballymoney,GB
+4530,235,Banbridge,GB
+4531,235,Barnsley,GB
+4532,235,Bath and North East Somerset,GB
+4533,235,Bedford,GB
+4534,235,Belfast district,GB
+4535,235,Birmingham,GB
+4536,235,Blackburn with Darwen,GB
+4537,235,Blackpool,GB
+4538,235,Blaenau Gwent County Borough,GB
+4539,235,Bolton,GB
+4540,235,Bournemouth,GB
+4541,235,Bracknell Forest,GB
+4542,235,Bradford,GB
+4543,235,Bridgend County Borough,GB
+4544,235,Brighton and Hove,GB
+4545,235,Buckinghamshire,GB
+4546,235,Bury,GB
+4547,235,Caerphilly County Borough,GB
+4548,235,Calderdale,GB
+4549,235,Cambridgeshire,GB
+4550,235,Carmarthenshire,GB
+4551,235,Carrickfergus Borough Council,GB
+4552,235,Castlereagh,GB
+4553,235,Causeway Coast and Glens,GB
+4554,235,Central Bedfordshire,GB
+4555,235,Ceredigion,GB
+4556,235,Cheshire East,GB
+4557,235,Cheshire West and Chester,GB
+4558,235,City and County of Cardiff,GB
+4559,235,City and County of Swansea,GB
+4560,235,City of Bristol,GB
+4561,235,City of Derby,GB
+4562,235,City of Kingston upon Hull,GB
+4563,235,City of Leicester,GB
+4564,235,City of London,GB
+4565,235,City of Nottingham,GB
+4566,235,City of Peterborough,GB
+4567,235,City of Plymouth,GB
+4568,235,City of Portsmouth,GB
+4569,235,City of Southampton,GB
+4570,235,City of Stoke-on-Trent,GB
+4571,235,City of Sunderland,GB
+4572,235,City of Westminster,GB
+4573,235,City of Wolverhampton,GB
+4574,235,City of York,GB
+4575,235,Clackmannanshire,GB
+4576,235,Coleraine Borough Council,GB
+4577,235,Conwy County Borough,GB
+4578,235,Cookstown District Council,GB
+4579,235,Cornwall,GB
+4580,235,County Durham,GB
+4581,235,Coventry,GB
+4582,235,Craigavon Borough Council,GB
+4583,235,Cumbria,GB
+4584,235,Darlington,GB
+4585,235,Denbighshire,GB
+4586,235,Derbyshire,GB
+4587,235,Derry City and Strabane,GB
+4588,235,Derry City Council,GB
+4589,235,Devon,GB
+4590,235,Doncaster,GB
+4591,235,Dorset,GB
+4592,235,Down District Council,GB
+4593,235,Dudley,GB
+4594,235,Dumfries and Galloway,GB
+4595,235,Dundee,GB
+4596,235,Dungannon and South Tyrone Borough Council,GB
+4597,235,East Ayrshire,GB
+4598,235,East Dunbartonshire,GB
+4599,235,East Lothian,GB
+4600,235,East Renfrewshire,GB
+4601,235,East Riding of Yorkshire,GB
+4602,235,East Sussex,GB
+4603,235,Edinburgh,GB
+4604,235,England,GB
+4605,235,Essex,GB
+4606,235,Falkirk,GB
+4607,235,Fermanagh and Omagh,GB
+4608,235,Fermanagh District Council,GB
+4609,235,Fife,GB
+4610,235,Flintshire,GB
+4611,235,Gateshead,GB
+4612,235,Glasgow,GB
+4613,235,Gloucestershire,GB
+4614,235,Gwynedd,GB
+4615,235,Halton,GB
+4616,235,Hampshire,GB
+4617,235,Hartlepool,GB
+4618,235,Herefordshire,GB
+4619,235,Hertfordshire,GB
+4620,235,Highland,GB
+4621,235,Inverclyde,GB
+4622,235,Isle of Wight,GB
+4623,235,Isles of Scilly,GB
+4624,235,Kent,GB
+4625,235,Kirklees,GB
+4626,235,Knowsley,GB
+4627,235,Lancashire,GB
+4628,235,Larne Borough Council,GB
+4629,235,Leeds,GB
+4630,235,Leicestershire,GB
+4631,235,Limavady Borough Council,GB
+4632,235,Lincolnshire,GB
+4633,235,Lisburn and Castlereagh,GB
+4634,235,Lisburn City Council,GB
+4635,235,Liverpool,GB
+4636,235,London Borough of Barking and Dagenham,GB
+4637,235,London Borough of Barnet,GB
+4638,235,London Borough of Bexley,GB
+4639,235,London Borough of Brent,GB
+4640,235,London Borough of Bromley,GB
+4641,235,London Borough of Camden,GB
+4642,235,London Borough of Croydon,GB
+4643,235,London Borough of Ealing,GB
+4644,235,London Borough of Enfield,GB
+4645,235,London Borough of Hackney,GB
+4646,235,London Borough of Hammersmith and Fulham,GB
+4647,235,London Borough of Haringey,GB
+4648,235,London Borough of Harrow,GB
+4649,235,London Borough of Havering,GB
+4650,235,London Borough of Hillingdon,GB
+4651,235,London Borough of Hounslow,GB
+4652,235,London Borough of Islington,GB
+4653,235,London Borough of Lambeth,GB
+4654,235,London Borough of Lewisham,GB
+4655,235,London Borough of Merton,GB
+4656,235,London Borough of Newham,GB
+4657,235,London Borough of Redbridge,GB
+4658,235,London Borough of Richmond upon Thames,GB
+4659,235,London Borough of Southwark,GB
+4660,235,London Borough of Sutton,GB
+4661,235,London Borough of Tower Hamlets,GB
+4662,235,London Borough of Waltham Forest,GB
+4663,235,London Borough of Wandsworth,GB
+4664,235,Magherafelt District Council,GB
+4665,235,Manchester,GB
+4666,235,Medway,GB
+4667,235,Merthyr Tydfil County Borough,GB
+4668,235,Metropolitan Borough of Wigan,GB
+4669,235,Mid and East Antrim,GB
+4670,235,Mid Ulster,GB
+4671,235,Middlesbrough,GB
+4672,235,Midlothian,GB
+4673,235,Milton Keynes,GB
+4674,235,Monmouthshire,GB
+4675,235,Moray,GB
+4676,235,Moyle District Council,GB
+4677,235,Neath Port Talbot County Borough,GB
+4678,235,Newcastle upon Tyne,GB
+4679,235,Newport,GB
+4680,235,Newry and Mourne District Council,GB
+4681,235,"Newry, Mourne and Down",GB
+4682,235,Newtownabbey Borough Council,GB
+4683,235,Norfolk,GB
+4684,235,North Ayrshire,GB
+4685,235,North Down Borough Council,GB
+4686,235,North East Lincolnshire,GB
+4687,235,North Lanarkshire,GB
+4688,235,North Lincolnshire,GB
+4689,235,North Somerset,GB
+4690,235,North Tyneside,GB
+4691,235,North Yorkshire,GB
+4692,235,Northamptonshire,GB
+4693,235,Northern Ireland,GB
+4694,235,Northumberland,GB
+4695,235,Nottinghamshire,GB
+4696,235,Oldham,GB
+4697,235,Omagh District Council,GB
+4698,235,Orkney Islands,GB
+4699,235,Outer Hebrides,GB
+4700,235,Oxfordshire,GB
+4701,235,Pembrokeshire,GB
+4702,235,Perth and Kinross,GB
+4703,235,Poole,GB
+4704,235,Powys,GB
+4705,235,Reading,GB
+4706,235,Redcar and Cleveland,GB
+4707,235,Renfrewshire,GB
+4708,235,Rhondda Cynon Taf,GB
+4709,235,Rochdale,GB
+4710,235,Rotherham,GB
+4711,235,Royal Borough of Greenwich,GB
+4712,235,Royal Borough of Kensington and Chelsea,GB
+4713,235,Royal Borough of Kingston upon Thames,GB
+4714,235,Rutland,GB
+4715,235,Saint Helena,GB
+4716,235,Salford,GB
+4717,235,Sandwell,GB
+4718,235,Scotland,GB
+4719,235,Scottish Borders,GB
+4720,235,Sefton,GB
+4721,235,Sheffield,GB
+4722,235,Shetland Islands,GB
+4723,235,Shropshire,GB
+4724,235,Slough,GB
+4725,235,Solihull,GB
+4726,235,Somerset,GB
+4727,235,South Ayrshire,GB
+4728,235,South Gloucestershire,GB
+4729,235,South Lanarkshire,GB
+4730,235,South Tyneside,GB
+4731,235,Southend-on-Sea,GB
+4732,235,St Helens,GB
+4733,235,Staffordshire,GB
+4734,235,Stirling,GB
+4735,235,Stockport,GB
+4736,235,Stockton-on-Tees,GB
+4737,235,Strabane District Council,GB
+4738,235,Suffolk,GB
+4739,235,Surrey,GB
+4740,235,Swindon,GB
+4741,235,Tameside,GB
+4742,235,Telford and Wrekin,GB
+4743,235,Thurrock,GB
+4744,235,Torbay,GB
+4745,235,Torfaen,GB
+4746,235,Trafford,GB
+4747,235,United Kingdom,GB
+4748,235,Vale of Glamorgan,GB
+4749,235,Wakefield,GB
+4750,235,Wales,GB
+4751,235,Walsall,GB
+4752,235,Warrington,GB
+4753,235,Warwickshire,GB
+4754,235,West Berkshire,GB
+4755,235,West Dunbartonshire,GB
+4756,235,West Lothian,GB
+4757,235,West Sussex,GB
+4758,235,Wiltshire,GB
+4759,235,Windsor and Maidenhead,GB
+4760,235,Wirral,GB
+4761,235,Wokingham,GB
+4762,235,Worcestershire,GB
+4763,235,Wrexham County Borough,GB
+4764,236,Alabama,US
+4765,236,Alaska,US
+4766,236,American Samoa,US
+4767,236,Arizona,US
+4768,236,Arkansas,US
+4769,236,Baker Island,US
+4770,236,California,US
+4771,236,Colorado,US
+4772,236,Connecticut,US
+4773,236,Delaware,US
+4774,236,District of Columbia,US
+4775,236,Florida,US
+4776,236,Georgia,US
+4777,236,Guam,US
+4778,236,Hawaii,US
+4779,236,Howland Island,US
+4780,236,Idaho,US
+4781,236,Illinois,US
+4782,236,Indiana,US
+4783,236,Iowa,US
+4784,236,Jarvis Island,US
+4785,236,Johnston Atoll,US
+4786,236,Kansas,US
+4787,236,Kentucky,US
+4788,236,Kingman Reef,US
+4789,236,Louisiana,US
+4790,236,Maine,US
+4791,236,Maryland,US
+4792,236,Massachusetts,US
+4793,236,Michigan,US
+4794,236,Midway Atoll,US
+4795,236,Minnesota,US
+4796,236,Mississippi,US
+4797,236,Missouri,US
+4798,236,Montana,US
+4799,236,Navassa Island,US
+4800,236,Nebraska,US
+4801,236,Nevada,US
+4802,236,New Hampshire,US
+4803,236,New Jersey,US
+4804,236,New Mexico,US
+4805,236,New York,US
+4806,236,North Carolina,US
+4807,236,North Dakota,US
+4808,236,Northern Mariana Islands,US
+4809,236,Ohio,US
+4810,236,Oklahoma,US
+4811,236,Oregon,US
+4812,236,Palmyra Atoll,US
+4813,236,Pennsylvania,US
+4814,236,Puerto Rico,US
+4815,236,Rhode Island,US
+4816,236,South Carolina,US
+4817,236,South Dakota,US
+4818,236,Tennessee,US
+4819,236,Texas,US
+4820,236,United States Minor Outlying Islands,US
+4821,236,United States Virgin Islands,US
+4822,236,Utah,US
+4823,236,Vermont,US
+4824,236,Virginia,US
+4825,236,Wake Island,US
+4826,236,Washington,US
+4827,236,West Virginia,US
+4828,236,Wisconsin,US
+4829,236,Wyoming,US
+4830,238,Artigas Department,UY
+4831,238,Canelones Department,UY
+4832,238,Cerro Largo Department,UY
+4833,238,Colonia Department,UY
+4834,238,Durazno Department,UY
+4835,238,Flores Department,UY
+4836,238,Florida Department,UY
+4837,238,Lavalleja Department,UY
+4838,238,Maldonado Department,UY
+4839,238,Montevideo Department,UY
+4840,238,Paysandú Department,UY
+4841,238,Río Negro Department,UY
+4842,238,Rivera Department,UY
+4843,238,Rocha Department,UY
+4844,238,Salto Department,UY
+4845,238,San José Department,UY
+4846,238,Soriano Department,UY
+4847,238,Tacuarembó Department,UY
+4848,238,Treinta y Tres Department,UY
+4849,239,Andijan Region,UZ
+4850,239,Bukhara Region,UZ
+4851,239,Fergana Region,UZ
+4852,239,Jizzakh Region,UZ
+4853,239,Karakalpakstan,UZ
+4854,239,Namangan Region,UZ
+4855,239,Navoiy Region,UZ
+4856,239,Qashqadaryo Region,UZ
+4857,239,Samarqand Region,UZ
+4858,239,Sirdaryo Region,UZ
+4859,239,Surxondaryo Region,UZ
+4860,239,Tashkent,UZ
+4861,239,Tashkent Region,UZ
+4862,239,Xorazm Region,UZ
+4863,240,Malampa,VU
+4864,240,Penama,VU
+4865,240,Sanma,VU
+4866,240,Shefa,VU
+4867,240,Tafea,VU
+4868,240,Torba,VU
+4869,242,Amazonas,VE
+4870,242,Anzoátegui,VE
+4871,242,Apure,VE
+4872,242,Aragua,VE
+4873,242,Barinas,VE
+4874,242,Bolívar,VE
+4875,242,Carabobo,VE
+4876,242,Cojedes,VE
+4877,242,Delta Amacuro,VE
+4878,242,Distrito Capital,VE
+4879,242,Falcón,VE
+4880,242,Federal Dependencies of Venezuela,VE
+4881,242,Guárico,VE
+4882,242,La Guaira,VE
+4883,242,Lara,VE
+4884,242,Mérida,VE
+4885,242,Miranda,VE
+4886,242,Monagas,VE
+4887,242,Nueva Esparta,VE
+4888,242,Portuguesa,VE
+4889,242,Sucre,VE
+4890,242,Táchira,VE
+4891,242,Trujillo,VE
+4892,242,Yaracuy,VE
+4893,242,Zulia,VE
+4894,243,An Giang,VN
+4895,243,Bà Rịa-Vũng Tàu,VN
+4896,243,Bắc Giang,VN
+4897,243,Bắc Kạn,VN
+4898,243,Bạc Liêu,VN
+4899,243,Bắc Ninh,VN
+4900,243,Bến Tre,VN
+4901,243,Bình Dương,VN
+4902,243,Bình Định,VN
+4903,243,Bình Phước,VN
+4904,243,Bình Thuận,VN
+4905,243,Cà Mau,VN
+4906,243,Cần Thơ,VN
+4907,243,Cao Bằng,VN
+4908,243,Đà Nẵng,VN
+4909,243,Đắk Lắk,VN
+4910,243,Đắk Nông,VN
+4911,243,Điện Biên,VN
+4912,243,Đồng Nai,VN
+4913,243,Đồng Tháp,VN
+4914,243,Gia Lai,VN
+4915,243,Hà Giang,VN
+4916,243,Hà Nam,VN
+4917,243,Hà Nội,VN
+4918,243,Hà Tĩnh,VN
+4919,243,Hải Dương,VN
+4920,243,Hải Phòng,VN
+4921,243,Hậu Giang,VN
+4922,243,Hồ Chí Minh,VN
+4923,243,Hòa Bình,VN
+4924,243,Hưng Yên,VN
+4925,243,Khánh Hòa,VN
+4926,243,Kiên Giang,VN
+4927,243,Kon Tum,VN
+4928,243,Lai Châu,VN
+4929,243,Lâm Đồng,VN
+4930,243,Lạng Sơn,VN
+4931,243,Lào Cai,VN
+4932,243,Long An,VN
+4933,243,Nam Định,VN
+4934,243,Nghệ An,VN
+4935,243,Ninh Bình,VN
+4936,243,Ninh Thuận,VN
+4937,243,Phú Thọ,VN
+4938,243,Phú Yên,VN
+4939,243,Quảng Bình,VN
+4940,243,Quảng Nam,VN
+4941,243,Quảng Ngãi,VN
+4942,243,Quảng Ninh,VN
+4943,243,Quảng Trị,VN
+4944,243,Sóc Trăng,VN
+4945,243,Sơn La,VN
+4946,243,Tây Ninh,VN
+4947,243,Thái Bình,VN
+4948,243,Thái Nguyên,VN
+4949,243,Thanh Hóa,VN
+4950,243,Thừa Thiên-Huế,VN
+4951,243,Tiền Giang,VN
+4952,243,Trà Vinh,VN
+4953,243,Tuyên Quang,VN
+4954,243,Vĩnh Long,VN
+4955,243,Vĩnh Phúc,VN
+4956,243,Yên Bái,VN
+4957,245,Saint Croix,VI
+4958,245,Saint John,VI
+4959,245,Saint Thomas,VI
+4960,248,"'Adan",YE
+4961,248,"'Amran",YE
+4962,248,Abyan,YE
+4963,248,"Al Bayda'",YE
+4964,248,Al Hudaydah,YE
+4965,248,Al Jawf,YE
+4966,248,Al Mahrah,YE
+4967,248,Al Mahwit,YE
+4968,248,Dhamar,YE
+4969,248,Hadhramaut,YE
+4970,248,Hajjah,YE
+4971,248,Ibb,YE
+4972,248,Lahij,YE
+4973,248,"Ma'rib",YE
+4974,248,Raymah,YE
+4975,248,Saada,YE
+4976,248,"Sana'a",YE
+4977,248,"Sana'a",YE
+4978,248,Shabwah,YE
+4979,248,Socotra,YE
+4980,248,"Ta'izz",YE
+4981,249,Central Province,ZM
+4982,249,Copperbelt Province,ZM
+4983,249,Eastern Province,ZM
+4984,249,Luapula Province,ZM
+4985,249,Lusaka Province,ZM
+4986,249,Muchinga Province,ZM
+4987,249,Northern Province,ZM
+4988,249,Northwestern Province,ZM
+4989,249,Southern Province,ZM
+4990,249,Western Province,ZM
+4991,250,Bulawayo Province,ZW
+4992,250,Harare Province,ZW
+4993,250,Manicaland,ZW
+4994,250,Mashonaland Central Province,ZW
+4995,250,Mashonaland East Province,ZW
+4996,250,Mashonaland West Province,ZW
+4997,250,Masvingo Province,ZW
+4998,250,Matabeleland North Province,ZW
+4999,250,Matabeleland South Province,ZW
+5000,250,Midlands Province,ZW

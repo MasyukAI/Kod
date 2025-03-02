@@ -42,15 +42,13 @@ return new class extends Migration
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
-    }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('sessions');
+        DB::table('users')->insert([
+            'id' => (string) Str::ulid(),
+            'name' => 'System',
+            'email' => 'system@kod.to',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 };

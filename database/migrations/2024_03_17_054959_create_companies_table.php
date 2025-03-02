@@ -24,13 +24,17 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table): void {
             $table->foreignUlid('current_company_id')->nullable()->change()->constrained('companies');
         });
-    }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('companies');
+        $user = DB::table('users')->first();
+
+        DB::table('companies')->insert([
+            'id' => (string) Str::ulid(),
+            'user_id' => $user->id,
+            'name' => 'Kod',
+            'personal_company' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
     }
 };

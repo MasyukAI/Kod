@@ -39,12 +39,4 @@ return new class extends Migration
             $table->index('ref_id');
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('kod_log_sessions');
-    }
 };

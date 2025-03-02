@@ -22,9 +22,5 @@ return new class extends Migration
             $table->string('mime_type'); // MIME type of processed image
             $table->timestamps();
         });
-
-        // Seed the table
-        $seeder = new Database\Seeders\DatabaseSeeder();
-        $seeder->run();
     }
 };

@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Models\Kod;
 use App\Models\Preset;
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -43,13 +45,71 @@ return new class extends Migration
 
             $table->unique(['kod', 'country', 'parent_id']);
         });
-    }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('kods');
+        $user = User::first();
+
+        $kod = Kod::create([
+            'user_id' => $user->id,
+            'kod' => 'qr_codes',
+            'name' => 'qr',
+        ]);
+
+        $kods = [
+            [
+                'sub' => 'qr_codes/matrix',
+                'kod' => 'matrix',
+                'name' => 'The Matrix',
+            ],
+            [
+                'sub' => 'qr_codes/blackngold',
+                'kod' => 'blackngold',
+                'name' => 'Black & Gold',
+            ],
+            [
+                'sub' => 'qr_codes/limepurple',
+                'kod' => 'limepurple',
+                'name' => 'Lime Purple',
+            ],
+            [
+                'sub' => 'qr_codes/casio',
+                'kod' => 'casio',
+                'name' => 'Casio',
+            ],
+            [
+                'sub' => 'qr_codes/radgrad',
+                'kod' => 'radgrad',
+                'name' => 'Rad Grad',
+            ],
+            [
+                'sub' => 'qr_codes/foodie',
+                'kod' => 'foodie',
+                'name' => 'Foodie',
+            ],
+            [
+                'sub' => 'qr_codes/magrove',
+                'kod' => 'Magrove',
+                'name' => 'Magrove',
+            ],
+            [
+                'sub' => 'qr_codes/bluew',
+                'kod' => 'bluew',
+                'name' => 'Bluew',
+            ],
+            [
+                'sub' => 'qr_codes/janco',
+                'kod' => 'JaNCo',
+                'name' => 'JaNCo',
+            ],
+        ];
+
+        foreach ($kods as $k) {
+            Kod::create([
+                'user_id' => $user->id,
+                'parent_id' => $kod->id,
+                'sub' => $k['sub'],
+                'kod' => $k['kod'],
+                'name' => $k['name'],
+            ]);
+        }
     }
 };

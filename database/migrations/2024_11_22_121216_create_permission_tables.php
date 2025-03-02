@@ -116,21 +116,41 @@ return new class extends Migration
         app('cache')
             ->store(config('permission.cache.store') !== 'default' ? config('permission.cache.store') : null)
             ->forget(config('permission.cache.key'));
-    }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        $tableNames = config('permission.table_names');
+        $user = DB::table('users')->first();
 
-        throw_if(empty($tableNames), new Exception('Error: config/permission.php not found and defaults could not be merged. Please publish the package configuration before proceeding, or drop the tables manually.'));
+        $company = DB::table('companies')->first();
 
-        Schema::drop($tableNames['role_has_permissions']);
-        Schema::drop($tableNames['model_has_roles']);
-        Schema::drop($tableNames['model_has_permissions']);
-        Schema::drop($tableNames['roles']);
-        Schema::drop($tableNames['permissions']);
+        DB::table('roles')->insert([
+            ['id' => (string) Str::ulid(), 'name' => 'system', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::ulid(), 'name' => 'super', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::ulid(), 'name' => 'hq', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::ulid(), 'name' => 'admin', 'guard_name' => 'web', 'team_id' => $company->id],
+        ]);
+
+        setPermissionsTeamId($company->id);
+
+        DB::table('model_has_roles')->insert([
+            'role_id' => DB::table('roles')->where('name', 'system')->first()->id,
+            'model_type' => 'user',
+            'model_id' => $user->id,
+            'team_id' => $company->id,
+        ]);
+
+        DB::table('users')->insert([
+            'id' => (string) Str::ulid(),
+            'name' => 'Super',
+            'email' => 'super@kod.to',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $newUser = DB::table('users')->where('email', 'super@kod.to')->first();
+        DB::table('model_has_roles')->insert([
+            'role_id' => DB::table('roles')->where('name', 'super')->first()->id,
+            'model_type' => 'user',
+            'model_id' => $newUser->id,
+            'team_id' => $company->id,
+        ]);
     }
 };

@@ -1,0 +1,184 @@
+id,code,name,name_native,dir
+1,ab,Abkhazian,аҧсуа,ltr
+2,aa,Afar,Afaraf,ltr
+3,af,Afrikaans,Afrikaans,ltr
+4,ak,Akan,Akan,ltr
+5,sq,Albanian,Shqip,ltr
+6,am,Amharic,አማርኛ,ltr
+7,ar,Arabic,العربية,rtl
+8,an,Aragonese,Aragonés,ltr
+9,hy,Armenian,Հայերեն,ltr
+10,as,Assamese,অসমীয়া,ltr
+11,av,Avaric,"авар мацӀ, магӀарул мацӀ",ltr
+12,ae,Avestan,avesta,ltr
+13,ay,Aymara,aymar aru,ltr
+14,az,Azerbaijani,azərbaycan dili,ltr
+15,bm,Bambara,bamanankan,ltr
+16,ba,Bashkir,башҡорт теле,ltr
+17,eu,Basque,"euskara, euskera",ltr
+18,be,Belarusian,Беларуская,ltr
+19,bn,Bengali,বাংলা,ltr
+20,bh,Bihari,भोजपुरी,ltr
+21,bi,Bislama,Bislama,ltr
+22,bs,Bosnian,bosanski jezik,ltr
+23,br,Breton,brezhoneg,ltr
+24,bg,Bulgarian,български език,ltr
+25,my,Burmese,ဗမာစာ,ltr
+26,ca,Catalan; Valencian,Català,ltr
+27,ch,Chamorro,Chamoru,ltr
+28,ce,Chechen,нохчийн мотт,ltr
+29,ny,Chichewa; Chewa; Nyanja,"chiCheŵa, chinyanja",ltr
+30,zh,Chinese,"中文 (Zhōngwén), 汉语, 漢語",ltr
+31,cv,Chuvash,чӑваш чӗлхи,ltr
+32,kw,Cornish,Kernewek,ltr
+33,co,Corsican,"corsu, lingua corsa",ltr
+34,cr,Cree,ᓀᐦᐃᔭᐍᐏᐣ,ltr
+35,hr,Croatian,hrvatski,ltr
+36,cs,Czech,"česky, čeština",ltr
+37,da,Danish,dansk,ltr
+38,dv,Divehi; Dhivehi; Maldivian;,ދިވެހި,rtl
+39,nl,Dutch,"Nederlands, Vlaams",ltr
+40,en,English,English,ltr
+41,eo,Esperanto,Esperanto,ltr
+42,et,Estonian,"eesti, eesti keel",ltr
+43,ee,Ewe,Eʋegbe,ltr
+44,fo,Faroese,føroyskt,ltr
+45,fj,Fijian,vosa Vakaviti,ltr
+46,fi,Finnish,"suomi, suomen kieli",ltr
+47,fr,French,français,ltr
+48,ff,Fula; Fulah; Pulaar; Pular,"Fulfulde, Pulaar, Pular",ltr
+49,gl,Galician,Galego,ltr
+50,ka,Georgian,ქართული,ltr
+51,de,German,Deutsch,ltr
+52,el,"Greek, Modern",Ελληνικά,ltr
+53,gn,Guaraní,Avañeẽ,ltr
+54,gu,Gujarati,ગુજરાતી,ltr
+55,ht,Haitian; Haitian Creole,Kreyòl ayisyen,ltr
+56,ha,Hausa,"Hausa, هَوُسَ",ltr
+57,he,Hebrew,עברית,rtl
+58,iw,Hebrew,עברית,rtl
+59,hz,Herero,Otjiherero,ltr
+60,hi,Hindi,"हिन्दी, हिंदी",ltr
+61,ho,Hiri Motu,Hiri Motu,ltr
+62,hu,Hungarian,Magyar,ltr
+63,ia,Interlingua,Interlingua,ltr
+64,id,Indonesian,Bahasa Indonesia,ltr
+65,ie,Interlingue,Originally called Occidental; then Interlingue after WWII,ltr
+66,ga,Irish,Gaeilge,ltr
+67,ig,Igbo,Asụsụ Igbo,ltr
+68,ik,Inupiaq,"Iñupiaq, Iñupiatun",ltr
+69,io,Ido,Ido,ltr
+70,is,Icelandic,Íslenska,ltr
+71,it,Italian,Italiano,ltr
+72,iu,Inuktitut,ᐃᓄᒃᑎᑐᑦ,ltr
+73,ja,Japanese,日本語 (にほんご／にっぽんご),ltr
+74,jv,Javanese,basa Jawa,ltr
+75,kl,"Kalaallisut, Greenlandic","kalaallisut, kalaallit oqaasii",ltr
+76,kn,Kannada,ಕನ್ನಡ,ltr
+77,kr,Kanuri,Kanuri,ltr
+78,ks,Kashmiri,"कश्मीरी, كشميري‎",ltr
+79,kk,Kazakh,Қазақ тілі,ltr
+80,km,Khmer,ភាសាខ្មែរ,ltr
+81,ki,"Kikuyu, Gikuyu",Gĩkũyũ,ltr
+82,rw,Kinyarwanda,Ikinyarwanda,ltr
+83,ky,"Kirghiz, Kyrgyz",кыргыз тили,ltr
+84,kv,Komi,коми кыв,ltr
+85,kg,Kongo,KiKongo,ltr
+86,ko,Korean,"한국어 (韓國語), 조선말 (朝鮮語)",ltr
+87,ku,Kurdish,"Kurdî, كوردی‎",rtl
+88,kj,"Kwanyama, Kuanyama",Kuanyama,ltr
+89,la,Latin,"latine, lingua latina",ltr
+90,lb,"Luxembourgish, Letzeburgesch",Lëtzebuergesch,ltr
+91,lg,Luganda,Luganda,ltr
+92,li,"Limburgish, Limburgan, Limburger",Limburgs,ltr
+93,ln,Lingala,Lingála,ltr
+94,lo,Lao,ພາສາລາວ,ltr
+95,lt,Lithuanian,lietuvių kalba,ltr
+96,lu,Luba-Katanga,Kiluba,ltr
+97,lv,Latvian,latviešu valoda,ltr
+98,gv,Manx,"Gaelg, Gailck",ltr
+99,mk,Macedonian,македонски јазик,ltr
+100,mg,Malagasy,Malagasy fiteny,ltr
+101,ms,Malay,"bahasa Melayu, بهاس ملايو‎",ltr
+102,ml,Malayalam,മലയാളം,ltr
+103,mt,Maltese,Malti,ltr
+104,mi,Māori,te reo Māori,ltr
+105,mr,Marathi (Marāṭhī),मराठी,ltr
+106,mh,Marshallese,Kajin M̧ajeļ,ltr
+107,mn,Mongolian,монгол,ltr
+108,na,Nauru,Ekakairũ Naoero,ltr
+109,nv,"Navajo, Navaho","Diné bizaad, Dinékʼehǰí",ltr
+110,nb,Norwegian Bokmål,Norsk bokmål,ltr
+111,nd,North Ndebele,isiNdebele,ltr
+112,ne,Nepali,नेपाली,ltr
+113,ng,Ndonga,Owambo,ltr
+114,nn,Norwegian Nynorsk,Norsk nynorsk,ltr
+115,no,Norwegian,Norsk,ltr
+116,ii,Nuosu,ꆈꌠ꒿ Nuosuhxop,ltr
+117,nr,South Ndebele,isiNdebele,ltr
+118,oc,Occitan,Occitan,ltr
+119,oj,"Ojibwe, Ojibwa",ᐊᓂᔑᓈᐯᒧᐎᓐ,ltr
+120,cu,"Old Church Slavonic, Church Slavic, Church Slavonic, Old Bulgarian, Old Slavonic",ѩзыкъ словѣньскъ,ltr
+121,om,Oromo,Afaan Oromoo,ltr
+122,or,Oriya,ଓଡ଼ିଆ,ltr
+123,os,"Ossetian, Ossetic",ирон æвзаг,ltr
+124,pa,"Panjabi, Punjabi","ਪੰਜਾਬੀ, پنجابی‎",ltr
+125,pi,Pāli,पाऴि,ltr
+126,fa,Persian,فارسی,rtl
+127,pl,Polish,polski,ltr
+128,ps,"Pashto, Pushto",پښتو,ltr
+129,pt,Portuguese,Português,ltr
+130,qu,Quechua,"Runa Simi, Kichwa",ltr
+131,rm,Romansh,rumantsch grischun,ltr
+132,rn,Kirundi,kiRundi,ltr
+133,ro,Romanian,română,ltr
+134,ru,Russian,русский язык,ltr
+135,sa,Sanskrit (Saṁskṛta),संस्कृतम्,ltr
+136,sc,Sardinian,sardu,ltr
+137,sd,Sindhi,"सिन्धी, سنڌي، سندھی‎",ltr
+138,se,Northern Sami,Davvisámegiella,ltr
+139,sm,Samoan,gagana faa Samoa,ltr
+140,sg,Sango,yângâ tî sängö,ltr
+141,sr,Serbian,српски језик,ltr
+142,gd,Scottish Gaelic; Gaelic,Gàidhlig,ltr
+143,sn,Shona,chiShona,ltr
+144,si,"Sinhala, Sinhalese",සිංහල,ltr
+145,sk,Slovak,slovenčina,ltr
+146,sl,Slovene,slovenščina,ltr
+147,so,Somali,"Soomaaliga, af Soomaali",ltr
+148,st,Southern Sotho,Sesotho,ltr
+149,es,Spanish; Castilian,"español, castellano",ltr
+150,su,Sundanese,Basa Sunda,ltr
+151,sw,Swahili,Kiswahili,ltr
+152,ss,Swati,SiSwati,ltr
+153,sv,Swedish,svenska,ltr
+154,ta,Tamil,தமிழ்,ltr
+155,te,Telugu,తెలుగు,ltr
+156,tg,Tajik,"тоҷикӣ, toğikī, تاجیکی‎",ltr
+157,th,Thai,ไทย,ltr
+158,ti,Tigrinya,ትግርኛ,ltr
+159,bo,"Tibetan Standard, Tibetan, Central",བོད་ཡིག,ltr
+160,tk,Turkmen,"Türkmen, Түркмен",ltr
+161,tl,Tagalog,"Wikang Tagalog, ᜏᜒᜃᜅ᜔ ᜆᜄᜎᜓᜄ᜔",ltr
+162,tn,Tswana,Setswana,ltr
+163,to,Tonga (Tonga Islands),faka Tonga,ltr
+164,tr,Turkish,Türkçe,ltr
+165,ts,Tsonga,Xitsonga,ltr
+166,tt,Tatar,"татарча, tatarça, تاتارچا‎",ltr
+167,tw,Twi,Twi,ltr
+168,ty,Tahitian,Reo Tahiti,ltr
+169,ug,"Uighur, Uyghur","Uyƣurqə, ئۇيغۇرچە‎",ltr
+170,uk,Ukrainian,українська,ltr
+171,ur,Urdu,اردو,rtl
+172,uz,Uzbek,"zbek, Ўзбек, أۇزبېك‎",ltr
+173,ve,Venda,Tshivenḓa,ltr
+174,vi,Vietnamese,Tiếng Việt,ltr
+175,vo,Volapük,Volapük,ltr
+176,wa,Walloon,Walon,ltr
+177,cy,Welsh,Cymraeg,ltr
+178,wo,Wolof,Wollof,ltr
+179,fy,Western Frisian,Frysk,ltr
+180,xh,Xhosa,isiXhosa,ltr
+181,yi,Yiddish,ייִדיש,ltr
+182,yo,Yoruba,Yorùbá,ltr
+183,za,"Zhuang, Chuang","Saɯ cueŋƅ, Saw cuengh",ltr

@@ -33,12 +33,4 @@ return new class extends Migration
             $table->index(['provider', 'provider_id']);
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('connected_accounts');
-    }
 };
