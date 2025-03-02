@@ -131,7 +131,6 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan config:cache",
             "@php artisan package:discover --ansi",
             "@php artisan filament:upgrade"
         ],
