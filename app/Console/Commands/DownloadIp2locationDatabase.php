@@ -5,20 +5,21 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Config;
 use RuntimeException;
 use ZipArchive;
 
-class DownloadIp2locationDatabase extends Command
+final class DownloadIp2locationDatabase extends Command
 {
     protected $signature = 'ip2location:download';
 
     protected $description = 'Download and update IP2Location database';
 
     private string $tempPath;
+
     private string $dbPath;
 
     public function __construct()
@@ -47,11 +48,13 @@ class DownloadIp2locationDatabase extends Command
             $this->cleanup();
 
             $this->info('DONE: IP2Location database has been updated.');
+
             return self::SUCCESS;
 
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
             Log::error('IP2Location download failed', ['error' => $e->getMessage()]);
+
             return self::FAILURE;
         }
     }
@@ -59,12 +62,12 @@ class DownloadIp2locationDatabase extends Command
     private function setupPaths(): void
     {
         // Create temporary directory if it doesn't exist
-        if (!File::exists($this->tempPath)) {
+        if (! File::exists($this->tempPath)) {
             File::makeDirectory($this->tempPath, 0755, true);
         }
 
         // Create database directory if it doesn't exist
-        if (!File::exists($this->dbPath)) {
+        if (! File::exists($this->dbPath)) {
             File::makeDirectory($this->dbPath, 0755, true);
         }
     }
@@ -72,7 +75,7 @@ class DownloadIp2locationDatabase extends Command
     private function checkRequirements(): void
     {
         $this->components->task('Checking requirements', function () {
-            if (!extension_loaded('zip')) {
+            if (! extension_loaded('zip')) {
                 throw new RuntimeException('PHP ZIP extension is not installed');
             }
 
@@ -107,11 +110,12 @@ class DownloadIp2locationDatabase extends Command
                 throw new RuntimeException('Download quota exceeded');
             }
 
-            if (strlen($content) < 102400) {
+            if (mb_strlen($content) < 102400) {
                 throw new RuntimeException('Invalid database file size');
             }
 
-            File::put($this->tempPath . '/database.zip', $content);
+            File::put($this->tempPath.'/database.zip', $content);
+
             return true;
         });
     }
@@ -121,14 +125,14 @@ class DownloadIp2locationDatabase extends Command
         $this->components->task('Extracting database', function () {
             $zip = new ZipArchive;
 
-            if ($zip->open($this->tempPath . '/database.zip') !== true) {
+            if ($zip->open($this->tempPath.'/database.zip') !== true) {
                 throw new RuntimeException('Failed to open downloaded file');
             }
 
             $zip->extractTo($this->tempPath);
             $zip->close();
 
-            $binFiles = glob($this->tempPath . '/*.BIN');
+            $binFiles = glob($this->tempPath.'/*.BIN');
 
             if (empty($binFiles)) {
                 throw new RuntimeException('No BIN file found in archive');
@@ -141,10 +145,11 @@ class DownloadIp2locationDatabase extends Command
     private function moveDatabase(): void
     {
         $this->components->task('Moving database file', function () {
-            $binFiles = glob($this->tempPath . '/*.BIN');
+            $binFiles = glob($this->tempPath.'/*.BIN');
             $binFile = reset($binFiles);
 
-            File::move($binFile, $this->dbPath . '/IP2LOCATION.BIN');
+            File::move($binFile, $this->dbPath.'/IP2LOCATION.BIN');
+
             return true;
         });
     }
@@ -153,6 +158,7 @@ class DownloadIp2locationDatabase extends Command
     {
         $this->components->task('Cleaning up', function () {
             File::deleteDirectory($this->tempPath);
+
             return true;
         });
     }
