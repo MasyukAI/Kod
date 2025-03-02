@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -20,13 +22,9 @@ return new class extends Migration
             $table->string('mime_type'); // MIME type of processed image
             $table->timestamps();
         });
-    }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('ocr_logs');
+        // Seed the table
+        $seeder = new Database\Seeders\DatabaseSeeder();
+        $seeder->run();
     }
 };
