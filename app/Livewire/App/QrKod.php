@@ -373,7 +373,7 @@ class QrKod extends Component implements HasForms
                                             ->collection(fn (): string => $this->is_hub ? 'hub-qr-logos' : 'qr-logos')
                                             ->columnSpanFull()
                                             ->preserveFilenames()
-                                            ->disk('s3')
+                                            ->disk(app()->isProduction() ? 's3' : 'public')
                                             ->visibility('public')
                                             ->customProperties(fn(): array => ['country' => $this->record->country])
                                             ->acceptedFileTypes(['image/png'])

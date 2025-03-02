@@ -4,4 +4,4 @@
     :src="$store.theme.dark ? '{{ Storage::url('images/ui/logo-dark.png') }}' : '{{ Storage::url('images/ui/logo.png') }}'"
     alt="Kod"
     aria-label="Kod"
-/> 
+/>

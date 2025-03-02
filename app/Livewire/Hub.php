@@ -343,7 +343,8 @@ final class Hub extends Component
      */
     protected function buildImageUrl(string $kodId, string $mode): ?string
     {
-        $endpoint = config('filesystems.disks.s3.url').'/';
+        $disk = app()->isProduction() ? 's3' : 'public';
+        $endpoint = config('filesystems.disks.'.$disk.'.url').'/';
         $logoPath = 'hub-logos-'.$mode;
 
         // If we have a country code, nest that
@@ -366,7 +367,8 @@ final class Hub extends Component
         }
 
         try {
-            $fileExists = Storage::disk('s3')->exists($logoPath);
+            $disk = app()->isProduction() ? 's3' : 'public';
+            $fileExists = Storage::disk($disk)->exists($logoPath);
         } catch (Exception) {
             $fileExists = false;
         }
