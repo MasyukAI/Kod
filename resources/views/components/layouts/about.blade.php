@@ -2,6 +2,9 @@
 <html lang="en" x-data>
     <head>
         <meta charset="UTF-8" />
+        <meta name="application-name" content="< Kod >" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <link rel="icon" href="{{ Storage::url('images/ui/favicon.ico') }}" type="image/x-icon" />
         <title>< Kod ></title>
         <style>
             /* Matrix-inspired green accents */
@@ -57,6 +60,7 @@
                 background: #000;
             }
         </style>
+        @livewireStyles
         @vite('resources/js/kod.js')
     </head>
     <body class="flex min-h-screen flex-col bg-gray-100 text-gray-800 dark:bg-black dark:text-gray-200">
@@ -122,5 +126,6 @@
                 | All rights reserved.
             </div>
         </footer>
+        @livewireScriptConfig
     </body>
 </html>
