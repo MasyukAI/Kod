@@ -20,7 +20,7 @@ return [
 
     'paths' => [
         'temp' => storage_path('app/temp/ip2location'),
-        'database' => database_path('ip2location'),
+        'database' => storage_path('ip2location'),
     ],
 
     'download_url' => env('IP2LOCATION_DOWNLOAD_URL'),
