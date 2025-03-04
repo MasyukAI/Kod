@@ -40,6 +40,7 @@
         "filament/filament": "^3.2.130",
         "filament/spatie-laravel-google-fonts-plugin": "^3.2",
         "filament/spatie-laravel-media-library-plugin": "^3.2",
+        "filament/spatie-laravel-settings-plugin": "^3.2",
         "flowframe/laravel-trend": "^0.4.0",
         "google/cloud-vision": "^1.10.3",
         "hisorange/browser-detect": "^5.0",
@@ -48,6 +49,7 @@
         "ip2location/ip2location-laravel": "^1.3",
         "itsgoingd/clockwork": "^5.2",
         "jaocero/radio-deck": "^1.2",
+        "joelwmale/laravel-cart": "^1.2.0",
         "lab404/laravel-impersonate": "^1.7.6",
         "laravel/framework": "^11.44.0",
         "laravel/octane": "^2.3",
@@ -85,7 +87,6 @@
         "stechstudio/filament-impersonate": "^3.14",
         "stevebauman/location": "^7.3",
         "stevebauman/purify": "^6.2",
-        "joelwmale/laravel-cart": "^1.2.0",
         "ysfkaya/filament-phone-input": "^3.1.4"
     },
     "require-dev": {

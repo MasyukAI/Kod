@@ -28,5 +28,5 @@ yarn-error.log
 /caddy
 frankenphp
 frankenphp-worker.php
-storage/ip2location/*.BIN
+database/ip2location/*.BIN
 /packages/
