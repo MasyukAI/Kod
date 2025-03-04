@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
-    $this->user = User::factory()->create(['country_code' => 'MY']);
+    $this->user = User::factory()->create(['country_code' => 'my']);
     auth()->login($this->user);
 });
 
@@ -96,7 +96,7 @@ describe('Reserved Kod Tests', function () {
             expect($message)->toBe('This Kod is reserved.');
             $failCalled = true;
         };
-        
+
         $rule->validate('kod', 'globalreserved', $fail);
         expect($failCalled)->toBeTrue();
 
@@ -112,7 +112,7 @@ describe('Country Specific Tests', function () {
     it('fails for existing kod in country', function () {
         $baseKod = 'testkod123';
         $fullKod = $baseKod.'kod'; // With suffix
-        
+
         // Create active kod with suffix
         Kod::factory()->create([
             'kod' => $fullKod,
@@ -135,7 +135,7 @@ describe('Country Specific Tests', function () {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
-        
+
         $rule->validate('kod', $baseKod, $fail);
         expect($failCalled)->toBeTrue('Validation did not fail for existing kod');
     });
@@ -152,7 +152,7 @@ describe('Country Specific Tests', function () {
             expect($message)->toBe('This Kod is reserved.');
             $failCalled = true;
         };
-        
+
         $rule->validate('kod', 'reservedkod123', $fail);
         expect($failCalled)->toBeTrue();
     });
@@ -185,7 +185,7 @@ describe('Affix Handling Tests', function () {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
-        
+
         $rule->validate('kod', 'testkod', $fail);
         expect($failCalled)->toBeTrue();
     });
@@ -205,7 +205,7 @@ describe('Affix Handling Tests', function () {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
-        
+
         $rule->validate('kod', 'testprefix', $fail);
         expect($failCalled)->toBeTrue();
     });
@@ -220,7 +220,7 @@ describe('Affix Handling Tests', function () {
 
         $suffixRule->validate('kod', 'newvalidkod', $fail);
         $prefixRule->validate('kod', 'newvalidkod', $fail);
-        
+
         expect($failCalled)->toBeFalse();
     });
 });
