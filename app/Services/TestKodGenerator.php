@@ -5,53 +5,19 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\Kod;
-use Illuminate\Database\QueryException;
-use Illuminate\Support\Facades\DB;
 
 final class TestKodGenerator
 {
-    private const MAX_ATTEMPTS = 10;
-    // PostgreSQL error code for unique violation
-    private const POSTGRES_UNIQUE_VIOLATION = '23505';
-
     public function __construct(protected int $length) {}
 
     public function __invoke(): string
     {
-        $attempts = 0;
+        do {
+            $kod = $this->kodGenerator();
+            // Check if the code exists in the database
+        } while (Kod::where('kod', $kod)->whereNull('parent_id')->exists());
 
-        while ($attempts < self::MAX_ATTEMPTS) {
-            try {
-                $kod = $this->kodGenerator();
-
-                // Use transaction to prevent race conditions
-                DB::beginTransaction();
-
-                // Use FOR UPDATE SKIP LOCKED for PostgreSQL
-                $exists = Kod::where('kod', $kod)
-                    ->whereNull('parent_id')
-                    ->lockForUpdate()
-                    ->exists();
-
-                if (!$exists) {
-                    DB::commit();
-                    return $kod;
-                }
-
-                DB::rollBack();
-            } catch (QueryException $e) {
-                DB::rollBack();
-                // Check for PostgreSQL unique violation
-                if ($e->getCode() === self::POSTGRES_UNIQUE_VIOLATION) {
-                    continue;
-                }
-                throw $e;
-            }
-
-            $attempts++;
-        }
-
-        throw new \RuntimeException('Failed to generate unique kod after ' . self::MAX_ATTEMPTS . ' attempts');
+        return $kod;
     }
 
     private function kodGenerator(): string

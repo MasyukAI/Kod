@@ -20,7 +20,6 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -69,11 +68,6 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     public function kods(): HasMany
     {
         return $this->hasMany(Kod::class)->whereNull('parent_id');
-    }
-
-    public function country(): BelongsTo
-    {
-        return $this->belongsTo(Country::class);
     }
 
     public function canAccessPanel(Panel $panel): bool
@@ -181,20 +175,11 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         parent::booted();
 
         self::created(function ($user): void {
-            try {
-                $user->kods()->create([
-                    'kod' => (new TestKodGenerator(5))(),
-                    'name' => 'Test Kod',
-                    'is_test' => true,
-                ]);
-            } catch (\RuntimeException $e) {
-                // Log the error but don't stop the user creation
-                \Log::error('Failed to create test kod for user: ' . $user->id, [
-                    'error' => $e->getMessage()
-                ]);
-
-                // You might want to retry with a different length or notify admin
-            }
+            $user->kods()->create([
+                'kod' => (new TestKodGenerator(5))(),
+                'name' => 'Test Kod',
+                'is_test' => true,
+            ]);
         });
     }
 
