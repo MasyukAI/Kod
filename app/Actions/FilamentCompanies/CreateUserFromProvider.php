@@ -30,22 +30,38 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
      */
     public function create(string $provider, ProviderUserContract $providerUser): User
     {
-        return DB::transaction(fn () => tap(User::create([
-            'name' => $providerUser->getName() ?? $providerUser->nickname ?? explode('@', $providerUser->email)[0],
-            'email' => $providerUser->getEmail(),
-        ]), function (User $user) use ($providerUser, $provider): void {
-            $user->markEmailAsVerified();
+        try {
+            return DB::transaction(function () use ($provider, $providerUser) {
+                // First create the user without verification
+                $user = User::create([
+                    'name' => $providerUser->getName() ?? $providerUser->nickname ?? explode('@', $providerUser->getEmail())[0],
+                    'email' => $providerUser->getEmail(),
+                    'email_verified_at' => now(), // Set verification directly instead of using markEmailAsVerified
+                ]);
 
-            if ($this->shouldSetProfilePhoto($providerUser)) {
-                $user->setProfilePhotoFromUrl($providerUser->getAvatar());
-            }
+                // Handle profile photo if needed
+                if ($this->shouldSetProfilePhoto($providerUser)) {
+                    $user->setProfilePhotoFromUrl($providerUser->getAvatar());
+                }
 
-            $user->switchConnectedAccount(
-                $this->createsConnectedAccounts->create($user, $provider, $providerUser)
-            );
+                // Create and switch the connected account
+                $connectedAccount = $this->createsConnectedAccounts->create($user, $provider, $providerUser);
+                $user->switchConnectedAccount($connectedAccount);
 
-//            $this->createCompany($user);
-        }));
+                // Return the fully configured user
+                return $user;
+            });
+        } catch (\Exception $e) {
+            // Log the exception for debugging
+            \Illuminate\Support\Facades\Log::error('Error creating user from provider: ' . $e->getMessage(), [
+                'provider' => $provider,
+                'email' => $providerUser->getEmail(),
+                'exception' => $e,
+            ]);
+            
+            // Re-throw the exception for the caller to handle
+            throw $e;
+        }
     }
 
     private function shouldSetProfilePhoto(ProviderUserContract $providerUser): bool
