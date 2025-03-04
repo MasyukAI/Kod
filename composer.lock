@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e7b64955f5fa5d300e11763e4db7dce2",
+    "content-hash": "28694cd2bedce2875645980fd4110157",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -9162,16 +9162,16 @@
         },
         {
             "name": "nnjeim/world",
-            "version": "1.1.34",
+            "version": "1.1.33",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nnjeim/world.git",
-                "reference": "0769db33d47c02e65e4bfc5e410fe363d53eccc3"
+                "reference": "4fb2bf0689103b743dc345fc85671cc4d8d76913"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nnjeim/world/zipball/0769db33d47c02e65e4bfc5e410fe363d53eccc3",
-                "reference": "0769db33d47c02e65e4bfc5e410fe363d53eccc3",
+                "url": "https://api.github.com/repos/nnjeim/world/zipball/4fb2bf0689103b743dc345fc85671cc4d8d76913",
+                "reference": "4fb2bf0689103b743dc345fc85671cc4d8d76913",
                 "shasum": ""
             },
             "require": {
@@ -9222,9 +9222,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nnjeim/world/issues",
-                "source": "https://github.com/nnjeim/world/tree/1.1.34"
+                "source": "https://github.com/nnjeim/world/tree/1.1.33"
             },
-            "time": "2025-03-03T07:24:39+00:00"
+            "time": "2025-02-07T06:09:43+00:00"
         },
         {
             "name": "nunomaduro/termwind",

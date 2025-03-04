@@ -120,7 +120,7 @@
         <footer class="border-green w-full border-t bg-white p-4 shadow-inner dark:bg-black">
             <div class="container mx-auto text-center text-gray-500 dark:text-gray-400">
                 &copy; {{ date('Y') }}
-                <a href="/" class="link-green hover:text-green-600 dark:hover:text-green-400">
+                <a href="{{ config('app.url') }}" class="link-green hover:text-green-600 dark:hover:text-green-400">
                     {{ ucfirst(config('filament.domain')) }}
                 </a>
                 | All rights reserved.
