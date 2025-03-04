@@ -7,6 +7,7 @@ namespace App\Actions\FilamentCompanies;
 use App\Models\Company;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Contracts\User as ProviderUserContract;
 use Wallo\FilamentCompanies\Contracts\CreatesConnectedAccounts;
 use Wallo\FilamentCompanies\Contracts\CreatesUserFromProvider;
@@ -30,51 +31,73 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
      */
     public function create(string $provider, ProviderUserContract $providerUser): User
     {
+        Log::info('Starting user creation from provider', [
+            'provider' => $provider,
+            'email' => $providerUser->getEmail()
+        ]);
+        
+        // Create the user first - no transaction
         try {
-            return DB::transaction(function () use ($provider, $providerUser) {
-                // First create the user without verification
-                $user = User::create([
-                    'name' => $providerUser->getName() ?? $providerUser->nickname ?? explode('@', $providerUser->getEmail())[0],
-                    'email' => $providerUser->getEmail(),
-                    'email_verified_at' => now(), // Set verification directly instead of using markEmailAsVerified
-                ]);
-
-                // Create and switch the connected account - do this first before the profile photo
-                $connectedAccount = $this->createsConnectedAccounts->create($user, $provider, $providerUser);
-                $user->switchConnectedAccount($connectedAccount);
-
-                // Handle profile photo separately outside of the main flow to avoid transaction issues
-                if ($this->shouldSetProfilePhoto($providerUser)) {
-                    try {
-                        // Use a separate transaction for the profile photo
-                        DB::beginTransaction();
-                        $user->setProfilePhotoFromUrl($providerUser->getAvatar());
-                        DB::commit();
-                    } catch (\Exception $photoException) {
-                        // If the photo upload fails, log it but continue with user creation
-                        DB::rollBack();
-                        \Illuminate\Support\Facades\Log::warning('Failed to set profile photo from provider: ' . $photoException->getMessage(), [
-                            'provider' => $provider,
-                            'user_id' => $user->id,
-                            'avatar_url' => $providerUser->getAvatar(),
-                        ]);
-                    }
-                }
-
-                // Return the fully configured user
-                return $user;
-            });
+            $user = $this->createUserRecord($providerUser);
         } catch (\Exception $e) {
-            // Log the exception for debugging with trace information
-            \Illuminate\Support\Facades\Log::error('Error creating user from provider: ' . $e->getMessage(), [
+            Log::error('Failed to create user record: ' . $e->getMessage(), [
                 'provider' => $provider,
                 'email' => $providerUser->getEmail(),
-                'trace' => $e->getTraceAsString(),
+                'trace' => $e->getTraceAsString()
             ]);
-            
-            // Re-throw the exception for the caller to handle
             throw $e;
         }
+
+        // Then create connected account - separate operation
+        try {
+            $connectedAccount = $this->createsConnectedAccounts->create($user, $provider, $providerUser);
+            $user->switchConnectedAccount($connectedAccount);
+        } catch (\Exception $e) {
+            Log::error('Failed to create connected account: ' . $e->getMessage(), [
+                'provider' => $provider,
+                'email' => $providerUser->getEmail(),
+                'user_id' => $user->id,
+                'trace' => $e->getTraceAsString()
+            ]);
+            // Continue anyway, we at least have the user
+        }
+
+        // Finally try to set profile photo - least important
+        if ($this->shouldSetProfilePhoto($providerUser)) {
+            try {
+                $user->setProfilePhotoFromUrl($providerUser->getAvatar());
+            } catch (\Exception $e) {
+                Log::warning('Failed to set profile photo: ' . $e->getMessage(), [
+                    'user_id' => $user->id,
+                    'avatar_url' => $providerUser->getAvatar()
+                ]);
+                // Continue anyway, profile photo is non-essential
+            }
+        }
+
+        Log::info('User created successfully from provider', [
+            'provider' => $provider,
+            'user_id' => $user->id
+        ]);
+        
+        return $user;
+    }
+    
+    /**
+     * Create just the user record.
+     */
+    private function createUserRecord(ProviderUserContract $providerUser): User
+    {
+        // Use a transaction only for this specific operation
+        return DB::transaction(function () use ($providerUser) {
+            $userData = [
+                'name' => $providerUser->getName() ?? $providerUser->getNickname() ?? explode('@', $providerUser->getEmail())[0],
+                'email' => $providerUser->getEmail(),
+                'email_verified_at' => now(),
+            ];
+            
+            return User::create($userData);
+        });
     }
 
     private function shouldSetProfilePhoto(ProviderUserContract $providerUser): bool
