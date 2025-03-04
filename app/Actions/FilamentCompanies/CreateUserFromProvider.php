@@ -39,37 +39,24 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
                     'email_verified_at' => now(), // Set verification directly instead of using markEmailAsVerified
                 ]);
 
-                // Create and switch the connected account - do this first before the profile photo
+                // Handle profile photo if needed
+                if ($this->shouldSetProfilePhoto($providerUser)) {
+                    $user->setProfilePhotoFromUrl($providerUser->getAvatar());
+                }
+
+                // Create and switch the connected account
                 $connectedAccount = $this->createsConnectedAccounts->create($user, $provider, $providerUser);
                 $user->switchConnectedAccount($connectedAccount);
-
-                // Handle profile photo separately outside of the main flow to avoid transaction issues
-                if ($this->shouldSetProfilePhoto($providerUser)) {
-                    try {
-                        // Use a separate transaction for the profile photo
-                        DB::beginTransaction();
-                        $user->setProfilePhotoFromUrl($providerUser->getAvatar());
-                        DB::commit();
-                    } catch (\Exception $photoException) {
-                        // If the photo upload fails, log it but continue with user creation
-                        DB::rollBack();
-                        \Illuminate\Support\Facades\Log::warning('Failed to set profile photo from provider: ' . $photoException->getMessage(), [
-                            'provider' => $provider,
-                            'user_id' => $user->id,
-                            'avatar_url' => $providerUser->getAvatar(),
-                        ]);
-                    }
-                }
 
                 // Return the fully configured user
                 return $user;
             });
         } catch (\Exception $e) {
-            // Log the exception for debugging with trace information
+            // Log the exception for debugging
             \Illuminate\Support\Facades\Log::error('Error creating user from provider: ' . $e->getMessage(), [
                 'provider' => $provider,
                 'email' => $providerUser->getEmail(),
-                'trace' => $e->getTraceAsString(),
+                'exception' => $e,
             ]);
             
             // Re-throw the exception for the caller to handle
