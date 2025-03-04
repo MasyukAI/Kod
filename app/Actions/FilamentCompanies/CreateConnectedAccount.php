@@ -19,66 +19,44 @@ final class CreateConnectedAccount implements CreatesConnectedAccounts
      */
     public function create(Authenticatable $user, string $provider, ProviderUser $providerUser): ConnectedAccount
     {
-        // Clean and sanitize all input data first
-        $cleanToken = $providerUser->token ?? null;
-        $cleanProvider = mb_strtolower($provider);
-        $cleanProviderId = $providerUser->getId();
-        $cleanName = $providerUser->getName() ?? null;
-        $cleanNickname = $providerUser->getNickname() ?? null;
-        $cleanEmail = $providerUser->getEmail() ?? null;
-        $cleanAvatar = $providerUser->getAvatar() ?? null;
-        $cleanSecret = $providerUser->tokenSecret ?? null;
-        $cleanRefreshToken = $providerUser->refreshToken ?? null;
-        $expiresAt = property_exists($providerUser, 'expiresIn') ? 
-            now()->addSeconds($providerUser->expiresIn) : null;
-            
-        // First check outside of any transaction for existing account
         try {
+            // Clean and sanitize all input data
+            $cleanToken = $providerUser->token ?? null;
+            $cleanProvider = mb_strtolower($provider);
+            $cleanProviderId = $providerUser->getId();
+            $cleanName = $providerUser->getName() ?? null;
+            $cleanNickname = $providerUser->getNickname() ?? null;
+            $cleanEmail = $providerUser->getEmail() ?? null;
+            $cleanAvatar = $providerUser->getAvatar() ?? null;
+            $cleanSecret = $providerUser->tokenSecret ?? null;
+            $cleanRefreshToken = $providerUser->refreshToken ?? null;
+            $expiresAt = property_exists($providerUser, 'expiresIn') ? 
+                now()->addSeconds($providerUser->expiresIn) : null;
+                
+            // Check if record already exists to avoid unique constraint errors
             $existingAccount = FilamentCompanies::connectedAccountModel()::where('user_id', $user->getAuthIdentifier())
                 ->where('provider', $cleanProvider)
                 ->where('provider_id', $cleanProviderId)
                 ->first();
                 
             if ($existingAccount) {
-                // Update in its own transaction
-                DB::beginTransaction();
+                // Update the existing record
+                $existingAccount->update([
+                    'name' => $cleanName,
+                    'nickname' => $cleanNickname,
+                    'email' => $cleanEmail,
+                    'avatar_path' => $cleanAvatar,
+                    'token' => $cleanToken,
+                    'secret' => $cleanSecret,
+                    'refresh_token' => $cleanRefreshToken,
+                    'expires_at' => $expiresAt,
+                ]);
                 
-                try {
-                    $existingAccount->update([
-                        'name' => $cleanName,
-                        'nickname' => $cleanNickname,
-                        'email' => $cleanEmail,
-                        'avatar_path' => $cleanAvatar,
-                        'token' => $cleanToken,
-                        'secret' => $cleanSecret,
-                        'refresh_token' => $cleanRefreshToken,
-                        'expires_at' => $expiresAt,
-                    ]);
-                    
-                    DB::commit();
-                    return $existingAccount;
-                } catch (\Exception $e) {
-                    DB::rollBack();
-                    Log::error('Failed to update existing connected account: ' . $e->getMessage(), [
-                        'account_id' => $existingAccount->id,
-                        'user_id' => $user->getAuthIdentifier(),
-                    ]);
-                    throw $e;
-                }
+                return $existingAccount;
             }
-        } catch (\Exception $e) {
-            Log::error('Error checking for existing connected account: ' . $e->getMessage(), [
-                'user_id' => $user->getAuthIdentifier(),
-                'provider' => $cleanProvider,
-            ]);
-            throw $e;
-        }
-        
-        // Create new account in its own transaction
-        DB::beginTransaction();
-        
-        try {
-            $account = FilamentCompanies::connectedAccountModel()::create([
+            
+            // Create a new record
+            return FilamentCompanies::connectedAccountModel()::create([
                 'user_id' => $user->getAuthIdentifier(),
                 'provider' => $cleanProvider,
                 'provider_id' => $cleanProviderId,
@@ -91,16 +69,15 @@ final class CreateConnectedAccount implements CreatesConnectedAccounts
                 'refresh_token' => $cleanRefreshToken,
                 'expires_at' => $expiresAt,
             ]);
-            
-            DB::commit();
-            return $account;
         } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('Failed to create new connected account: ' . $e->getMessage(), [
+            // Log the error
+            Log::error('Failed to create connected account: ' . $e->getMessage(), [
+                'provider' => $provider,
                 'user_id' => $user->getAuthIdentifier(),
-                'provider' => $cleanProvider,
                 'trace' => $e->getTraceAsString(),
             ]);
+            
+            // Re-throw to be handled by the caller
             throw $e;
         }
     }
