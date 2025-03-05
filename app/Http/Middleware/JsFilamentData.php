@@ -20,8 +20,8 @@ final class JsFilamentData
     {
         FilamentAsset::registerScriptData([
             'user' => [
-                'country' => auth()->user()?->country,
-                'country_code' => auth()->user()?->country_code,
+                'country' => auth()->user()?->country?->name,
+                'country_code' => auth()->user()?->country?->iso2 ? mb_strtolower(auth()->user()?->country?->iso2) : null,
             ],
         ]);
 

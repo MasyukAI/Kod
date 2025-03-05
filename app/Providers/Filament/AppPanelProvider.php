@@ -6,12 +6,11 @@ namespace App\Providers\Filament;
 
 use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\Login;
+use App\Filament\App\Pages\Auth\RequestPasswordReset;
+use App\Filament\App\Pages\ManageTimezone;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
-use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
-use DutchCodingCompany\FilamentSocialite\Provider;
-use Filafly\PhosphorIconReplacement;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -45,7 +44,7 @@ final class AppPanelProvider extends PanelProvider
             ->domain(config('filament.app_domain'))
             ->path('')
             ->registration(Register::class)
-            ->passwordReset()
+            ->passwordReset(RequestPasswordReset::class)
             ->profile(EditProfile::class)
             ->brandLogoHeight('2.5rem')
             ->darkMode()
@@ -59,16 +58,22 @@ final class AppPanelProvider extends PanelProvider
                 'primary' => '#33cc33',
             ])
             ->userMenuItems([
+                'profile' => MenuItem::make()
+                    ->sort(1)
+                    ->label('Profile')
+                    ->icon('heroicon-o-user-circle')
+                    ->url(static fn () => url(Profile::getUrl())),
+                'settings' => MenuItem::make()
+                    ->label('Settings')
+                    ->icon('heroicon-o-user-circle')
+                    ->url(static fn () => url(ManageTimezone::getUrl())),
                 MenuItem::make()
                     ->label(config('filament.domain'))
                     ->url(fn (): string => config('app.url'))
                     ->icon('heroicon-o-cog-6-tooth'),
                 //                'profile' => MenuItem::make()->label('Profile'),
                 'logout' => MenuItem::make()->label('Log out'),
-                'profile' => MenuItem::make()
-                    ->label('Profile')
-                    ->icon('heroicon-o-user-circle')
-                    ->url(static fn () => url(Profile::getUrl())),
+
             ])
 //            ->navigationItems([
 //                NavigationItem::make('Personal Access Tokens')
@@ -82,6 +87,7 @@ final class AppPanelProvider extends PanelProvider
 
             ])
             ->pages([
+                ManageTimezone::class,
                 Profile::class,
                 PersonalAccessTokens::class,
             ])
@@ -131,10 +137,10 @@ final class AppPanelProvider extends PanelProvider
 
     public function boot(): void
     {
-//        Filament::registerRenderHook(
-//            PanelsRenderHook::USER_MENU_BEFORE,
-//            fn () => Livewire::mount('cart.cart-button')
-//        );
+        //        Filament::registerRenderHook(
+        //            PanelsRenderHook::USER_MENU_BEFORE,
+        //            fn () => Livewire::mount('cart.cart-button')
+        //        );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,

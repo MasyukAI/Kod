@@ -44,7 +44,7 @@ final readonly class CreateKod implements ValidationRule
 
         $kod = ($this->affix === 'suffix') ? $value.'kod' : 'kod'.$value;
 
-        $country = $this->country ? auth()->user()->country_code : null;
+        $country = $this->country ? auth()->user()?->country?->iso2 : null;
 
         $exists = Kod::withoutGlobalScopes(['owner'])
             ->where('kod', $kod)

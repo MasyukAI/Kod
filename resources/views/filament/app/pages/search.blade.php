@@ -108,21 +108,21 @@
                                         <span class="inline-flex items-center text-2xl font-bold text-black">
                                             <x-gmdi-chevron-left-r class="h-8 w-8" />
                                             <span class="align-middle">
-                                                {{ auth()->user()->country_code . '/' . $searchKod }}
+                                                {{ auth()->user()?->country?->iso2 . '/' . $searchKod }}
                                             </span>
                                             <x-gmdi-chevron-right-r class="h-8 w-8" />
                                         </span>
                                     </div>
                                     <p class="mb-4 text-sm text-green-600">
                                         Link :
-                                        {{ config('app.url') . '/' . auth()->user()->country_code . '/' . $searchKod }}
+                                        {{ config('app.url') . '/' . auth()->user()?->country?->iso2 . '/' . $searchKod }}
                                     </p>
                                     <p class="mb-4 text-sm text-green-600">
                                         Hub :
-                                        {{ config('app.url') . '/@' . auth()->user()->country_code . '/' . $searchKod }}
+                                        {{ config('app.url') . '/@' . auth()->user()?->country?->iso2 . '/' . $searchKod }}
                                     </p>
                                     <p class="text-md mb-4 font-bold text-green-700">
-                                        Establish your presence in {{ auth()->user()->country }} for just $97
+                                        Establish your presence in {{ auth()->user()?->country?->name }} for just $97
                                     </p>
                                     <p class="text-md mb-4 font-bold text-green-700">Renews at $97 / year</p>
                                     <p class="text-green-700">
@@ -131,7 +131,7 @@
                                     </p>
                                 </div>
                                 <x-filament::button
-                                    wire:click="addToCart(2, '{{ auth()->user()->country_code . '/' . $searchKod }}', 97)"
+                                    wire:click="addToCart(2, '{{ auth()->user()?->country?->iso2 . '/' . $searchKod }}', 97)"
                                     :disabled="$isKodCountryInCart"
                                     icon="heroicon-o-shopping-cart"
                                     class="mt-5 rounded-lg px-4 py-2 font-bold text-white transition duration-300"

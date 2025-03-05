@@ -18,7 +18,7 @@ use App\Actions\FilamentCompanies\SetUserPassword;
 use App\Actions\FilamentCompanies\UpdateCompanyName;
 use App\Actions\FilamentCompanies\UpdateConnectedAccount;
 use App\Actions\FilamentCompanies\UpdateUserPassword;
-use App\Filament\App\Pages\Auth\EditProfile;
+use App\Actions\FilamentCompanies\UpdateUserProfileInformation;
 use App\Filament\App\Resources\KodResource;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
@@ -89,10 +89,10 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->modals()
                     ->socialite(
                         providers: [
-//                            Provider::Github,
+                            //                            Provider::Github,
                             Provider::Google,
-//                            Provider::Facebook,
-//                            Provider::TwitterOAuth2,
+                            //                            Provider::Facebook,
+                            //                            Provider::TwitterOAuth2,
                         ],
                         features: [
                             Feature::RememberSession,
@@ -169,8 +169,8 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
         $this->configurePermissions();
 
         FilamentCompanies::createUsersUsing(CreateNewUser::class);
-        //        FilamentCompanies::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
-        FilamentCompanies::updateUserProfileInformationUsing(EditProfile::class);
+        FilamentCompanies::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
+        //        FilamentCompanies::updateUserProfileInformationUsing(EditProfile::class);
         FilamentCompanies::updateUserPasswordsUsing(UpdateUserPassword::class);
 
         FilamentCompanies::createCompaniesUsing(CreateCompany::class);

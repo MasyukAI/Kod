@@ -23,6 +23,7 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
+            'country_id' => ['nullable', 'exists:countries,id'],
         ])->validateWithBag('updateProfileInformation');
 
         if (isset($input['photo'])) {
@@ -33,10 +34,17 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
             $this->userMustVerifyEmail()) {
             $this->updateVerifiedUser($user, $input);
         } else {
-            $user->forceFill([
+            $userData = [
                 'name' => $input['name'],
                 'email' => $input['email'],
-            ])->save();
+            ];
+            
+            // Only update country_id if it exists in the input
+            if (isset($input['country_id'])) {
+                $userData['country_id'] = $input['country_id'];
+            }
+            
+            $user->forceFill($userData)->save();
         }
     }
 
@@ -55,11 +63,18 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
      */
     private function updateVerifiedUser(User $user, array $input): void
     {
-        $user->forceFill([
+        $userData = [
             'name' => $input['name'],
             'email' => $input['email'],
             'email_verified_at' => null,
-        ])->save();
+        ];
+        
+        // Only update country_id if it exists in the input
+        if (isset($input['country_id'])) {
+            $userData['country_id'] = $input['country_id'];
+        }
+        
+        $user->forceFill($userData)->save();
 
         $user->sendEmailVerificationNotification();
     }

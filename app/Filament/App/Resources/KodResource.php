@@ -236,7 +236,7 @@ final class KodResource extends Resource
                         $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         if (array_key_exists('country', $data)) {
-                            $data['country'] = $data['country'] ? auth()->user()->country_code : null;
+                            $data['country'] = $data['country'] ? mb_strtolower(auth()->user()?->country?->iso2) : null;
                         }
 
                         unset($data['affix']);
@@ -480,7 +480,7 @@ final class KodResource extends Resource
                             }
 
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
-                            $country = $get('country') ? auth()->user()->country_code : null;
+                            $country = $get('country') ? mb_strtolower(auth()->user()?->country?->iso2) : null;
 
                             $exists = Kod::withoutGlobalScopes(['owner'])
                                 ->where('kod', $kod)
@@ -517,7 +517,7 @@ final class KodResource extends Resource
                     ->maxLength(30)
                     ->minLength(5)
                     ->prefix(function (Get $get): string {
-                        $country = $get('country') ? auth()->user()?->country_code : null;
+                        $country = $get('country') ? mb_strtolower(auth()->user()?->country?->iso2) : null;
                         $affix = $get('affix');
 
                         if ($affix === 'prefix') {
@@ -537,13 +537,13 @@ final class KodResource extends Resource
                     ->hiddenOn('view')
                     ->visibleOn('create'),
                 Checkbox::make('country')
-                    ->disabled(fn (): bool => ! auth()->user()?->country_code)
+                    ->disabled(fn (): bool => ! auth()->user()?->country?->iso2)
                     ->live()
                     ->label(function (Get $get): string|HtmlString {
-                        $country = auth()->user()?->country_code;
+                        $country = auth()->user()?->country?->iso2;
 
                         if ($country) {
-                            return 'Country Prefix ('.$country.')';
+                            return 'Country Prefix ( '.mb_strtolower($country).' )';
                         }
 
                         return new HtmlString('<span>Country Prefix</span> <a href="/profile">(Update your profile to enable)</a>');

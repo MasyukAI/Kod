@@ -2,8 +2,6 @@
 
 namespace App\Observers;
 
-use App\Models\User;
-
 class UserObserver
 {
 //    protected function clearCache(User $user): void
@@ -31,17 +29,4 @@ class UserObserver
 //    {
 //        $this->clearCache($user);
 //    }
-
-    /**
-     * Handle the User "creating" event.
-     *
-     * @param  \App\Models\User  $user
-     * @return void
-     */
-    public function creating(User $user)
-    {
-        // Set default country and country code before the user is created
-        $user->country = 'Malaysia';
-        $user->country_code = 'my';
-    }
 }

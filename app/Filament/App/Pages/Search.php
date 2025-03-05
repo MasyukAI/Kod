@@ -50,14 +50,14 @@ final class Search extends Page implements HasForms
                 ->whereNull('country')
                 ->exists() || ReservedKod::where('kod', $this->searchKod)->whereNull('country')->exists();
 
-            if (auth()->user()->country_code) {
+            if (auth()->user()?->country?->iso2) {
                 $this->country = Kod::withoutGlobalScopes(['owner'])
                     ->where('kod', $this->searchKod)
                     ->whereNull('parent_id')
-                    ->where('country', auth()->user()->country_code)
+                    ->where('country', auth()->user()?->country?->iso2)
                     ->exists()
                     || ReservedKod::where('kod', $this->searchKod)->whereNull('country')->exists()
-                    || ReservedKod::where('kod', $this->searchKod)->where('country', auth()->user()->country_code)->exists();
+                    || ReservedKod::where('kod', $this->searchKod)->where('country', auth()->user()?->country?->iso2)->exists();
             }
 
             $this->available = ! ($this->global && $this->country);
