@@ -9,6 +9,11 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
+Route::get('/test-tesseract', function () {
+    $output = shell_exec('tesseract --version');
+    return $output; // Should return something like "tesseract 5.x.x"
+});
+
 Route::domain('app.'.config('filament.domain'))->group(function (): void {
     Route::get('/oauth/{provider}', [OAuthController::class, 'redirectToProvider'])->name('oauth.redirect');
     Route::get('/oauth/{provider}/callback', [OAuthController::class, 'handleProviderCallback'])->name('oauth.callback');
