@@ -16,12 +16,16 @@
     <div class="filament-companies-socialite-button-container mt-6 flex flex-wrap items-center justify-center gap-6">
         @foreach (\Wallo\FilamentCompanies\Enums\Provider::cases() as $provider)
             @if ($provider->isEnabled())
-                <a href="https://{{ config('filament.app_domain').'/oauth/'.$provider->value }}"
-                    class="filament-companies-socialite-buttons inline-flex rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:focus:border-primary-500 py-2 px-4 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-600">
-                    <span class="sr-only">{{ $provider->getLabel() }}</span>
-                    <div class="h-6 w-6">
-                        {{ $provider->getIconView() }}
-                    </div>
+                <a href="https://{{ config('filament.app_domain').'/oauth/'.$provider->value }}">
+{{--                    class="filament-companies-socialite-buttons inline-flex rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:focus:border-primary-500 py-2 px-4 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-600">--}}
+{{--                    <span class="sr-only">{{ $provider->getLabel() }}</span>--}}
+{{--                    <div class="h-6 w-6">--}}
+                        @if($provider->value === 'google')
+                            {{ view('filament-companies::components.socialite-icons.google-large') }}
+                        @else
+                            {{ $provider->getIconView() }}
+                        @endif
+{{--                    </div>--}}
                 </a>
             @endif
         @endforeach
