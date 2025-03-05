@@ -15,10 +15,12 @@ return new class extends Migration
     {
         Schema::create('hubs', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('kod_id')->constrained('kods');
-            $table->foreignUlid('sub_id')->constrained('kods');
+            $table->foreignUlid('kod_id');
+            $table->foreignUlid('sub_id');
             $table->unsignedSmallInteger('sort')->nullable();
             $table->timestamps();
+
+            $table->unique(['kod_id', 'sub_id']);
         });
     }
 };

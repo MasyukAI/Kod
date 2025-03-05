@@ -18,12 +18,11 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('country', 63)->nullable();
-            $table->string('country_code', 2)->nullable();
-            $table->string('password')->nullable();
+            $table->foreignId('country_id')->nullable()->index();
             $table->foreignUlid('current_company_id')->nullable();
-            $table->foreignId('current_connected_account_id')->nullable();
+            $table->foreignUlid('current_connected_account_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
+            $table->string('password')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
@@ -34,17 +33,8 @@ return new class extends Migration
             $table->timestamp('created_at')->nullable();
         });
 
-        Schema::create('sessions', function (Blueprint $table): void {
-            $table->string('id')->primary();
-            $table->foreignUlid('user_id')->nullable()->constrained('users')->index();
-            $table->string('ip_address', 45)->nullable();
-            $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
-        });
-
         DB::table('users')->insert([
-            'id' => (string) Str::ulid(),
+            'id' => Str::ulid(),
             'name' => 'System',
             'email' => 'system@kod.to',
             'created_at' => now(),

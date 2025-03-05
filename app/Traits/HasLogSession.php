@@ -84,6 +84,6 @@ trait HasLogSession
 
     protected function getRefId(): ?string
     {
-        return Auth::id();
+        return null;
     }
 }

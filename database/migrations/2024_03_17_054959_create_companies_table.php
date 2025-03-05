@@ -15,20 +15,16 @@ return new class extends Migration
     {
         Schema::create('companies', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('user_id')->index()->constrained('users');
+            $table->foreignUlid('user_id')->index();
             $table->string('name');
             $table->boolean('personal_company');
             $table->timestamps();
         });
 
-        Schema::table('users', function (Blueprint $table): void {
-            $table->foreignUlid('current_company_id')->nullable()->change()->constrained('companies');
-        });
-
         $user = DB::table('users')->first();
 
         DB::table('companies')->insert([
-            'id' => (string) Str::ulid(),
+            'id' => Str::ulid(),
             'user_id' => $user->id,
             'name' => 'Kod',
             'personal_company' => true,

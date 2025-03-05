@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('qrs', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('qr_id')->nullable();
-            $table->foreignUlid('kod_id')->nullable()->constrained('kods');
+            $table->foreignUlid('qr_id')->nullable()->index();
+            $table->foreignUlid('kod_id')->nullable()->index();
             $table->boolean('is_hub')->default(false);
             $table->boolean('is_theme')->default(false);
             $table->unsignedSmallInteger('size')->nullable();
@@ -45,9 +45,9 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::table('qrs', function (Blueprint $table): void {
-            $table->foreignUlid('qr_id')->nullable()->change()->constrained('qrs');
-        });
+//        Schema::table('qrs', function (Blueprint $table): void {
+//            $table->foreignUlid('qr_id')->nullable()->change()->index()->constrained('qrs');
+//        });
 
         // Fetch all Kod IDs and skip the first one
         $kodIds = DB::table('kods')

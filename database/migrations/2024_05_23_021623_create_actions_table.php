@@ -15,14 +15,12 @@ return new class extends Migration
     {
         Schema::create('actions', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignId('action_type_id')->nullable()->constrained('action_types');
-            $table->foreignUlid('kod_id')->constrained('kods');
+            $table->foreignId('action_type_id')->nullable()->index();
+            $table->foreignUlid('kod_id')->index();
             $table->string('name');
             $table->text('value')->nullable();
-            $table->boolean('is_active')->default(false);
+            $table->boolean('is_active')->default(false)->index();
             $table->timestamps();
-
-            $table->index('is_active');
         });
     }
 };

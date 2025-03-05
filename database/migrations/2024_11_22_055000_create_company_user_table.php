@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('company_user', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('company_id')->constrained('companies');
-            $table->foreignUlid('user_id')->constrained('users');
+            $table->foreignUlid('company_id');
+            $table->foreignUlid('user_id');
             $table->string('role')->nullable();
             $table->timestamps();
 

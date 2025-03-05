@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('company_invitations', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('company_id')->constrained()->cascadeOnDelete();
+            $table->foreignUlid('company_id');
             $table->string('email');
             $table->string('role')->nullable();
             $table->timestamps();

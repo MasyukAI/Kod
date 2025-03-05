@@ -14,7 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('hub_zones', function (Blueprint $table): void {
-            $table->foreignUlid('kod_id')->primary()->constrained('kods');
+            $table->foreignUlid('kod_id')->primary();
             $table->text('header')->nullable();
             $table->text('footer')->nullable();
             $table->boolean('show_header')->default(true);

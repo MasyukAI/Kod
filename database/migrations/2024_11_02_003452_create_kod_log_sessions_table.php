@@ -15,9 +15,9 @@ return new class extends Migration
     {
         Schema::create('kod_log_sessions', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->string('session_id');
-            $table->foreignUlid('user_id')->nullable()->constrained();
-            $table->foreignUlid('ref_id')->nullable()->constrained('users');
+            $table->string('session_id')->index();
+            $table->foreignUlid('user_id')->nullable()->index();
+            $table->foreignUlid('kod_id')->nullable()->index();
             $table->string('ip', 45);
             $table->string('ref_url', 2048)->nullable();
             $table->text('location'); // Store city, country, etc.
@@ -34,9 +34,6 @@ return new class extends Migration
             $table->string('browser_engine')->nullable();    // e.g., '91.0.4472.77'
             $table->boolean('is_bot')->default(false);
             $table->timestamps();
-
-            $table->index('user_id');
-            $table->index('ref_id');
         });
     }
 };

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Wallo\FilamentCompanies\ConnectedAccount as SocialiteConnectedAccount;
 use Wallo\FilamentCompanies\Events\ConnectedAccountCreated;
 use Wallo\FilamentCompanies\Events\ConnectedAccountDeleted;
@@ -13,23 +14,7 @@ use Wallo\FilamentCompanies\Events\ConnectedAccountUpdated;
 final class ConnectedAccount extends SocialiteConnectedAccount
 {
     use HasTimestamps;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'provider',
-        'provider_id',
-        'name',
-        'nickname',
-        'email',
-        'avatar_path',
-        'token',
-        'refresh_token',
-        'expires_at',
-    ];
+    use HasUlids;
 
     /**
      * The event map for the model.
