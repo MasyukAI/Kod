@@ -40,7 +40,7 @@ trait HasLogSession
         return [
             'session_id' => Session::getId(),
             'user_id' => Auth::id(),
-            'ref_id' => $this->getRefId(),
+            'kod_id' => $this->getRefId(),
             'ip' => request()->ip(),
             'ref_url' => request()->headers->get('referer'),
             'location' => json_encode($locationData),
