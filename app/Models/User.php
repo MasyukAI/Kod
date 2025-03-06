@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Filament\App\Pages\Auth\EmailVerification;
+use App\Notifications\VerifyEmailNotification;
 use App\Observers\UserObserver;
 use App\Services\TestKodGenerator;
 use App\Traits\CachedHasRoles;
@@ -16,6 +18,8 @@ use Filament\Models\Contracts\HasDefaultTenant;
 use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentColor;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -40,7 +44,7 @@ use Wallo\FilamentCompanies\Pages\User\Profile;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
 #[ObservedBy(UserObserver::class)]
-final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants
+final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants, MustVerifyEmail
 {
     use CachedHasRoles;
     use HasApiTokens;
@@ -90,6 +94,11 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         }
 
         return true;
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailNotification());
     }
 
     /**

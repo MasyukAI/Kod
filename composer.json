@@ -52,6 +52,7 @@
         "joelwmale/laravel-cart": "^1.2.0",
         "lab404/laravel-impersonate": "^1.7.6",
         "laravel/framework": "^11.44.0",
+        "laravel/horizon": "^5.31",
         "laravel/octane": "^2.3",
         "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.16",

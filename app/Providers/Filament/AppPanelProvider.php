@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Providers\Filament;
 
 use App\Filament\App\Pages\Auth\EditProfile;
+use App\Filament\App\Pages\Auth\EmailVerification;
 use App\Filament\App\Pages\Auth\Login;
+use App\Filament\App\Pages\Auth\Register;
 use App\Filament\App\Pages\Auth\RequestPasswordReset;
 use App\Filament\App\Pages\ManageTimezone;
 use App\Http\Middleware\JsFilamentData;
@@ -16,6 +18,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
+use Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Facades\FilamentView;
@@ -30,7 +33,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
-use Wallo\FilamentCompanies\Pages\Auth\Register;
 use Wallo\FilamentCompanies\Pages\User\PersonalAccessTokens;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 
@@ -45,6 +47,7 @@ final class AppPanelProvider extends PanelProvider
             ->path('')
             ->registration(Register::class)
             ->passwordReset(RequestPasswordReset::class)
+            ->emailVerification(EmailVerification::class, false)
             ->profile(EditProfile::class)
             ->brandLogoHeight('2.5rem')
             ->darkMode()
