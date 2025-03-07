@@ -2,7 +2,7 @@
     x-data="kod"
     x-bind:dark="dark"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden'; $nextTick(() => closeModal());"
+    @close-modal="displayClasses = 'hidden'; $nextTick(() => closeModal())"
 >
     {{-- Image Upload Button Component --}}
     <div class="fixed left-0 top-0 m-4 md:ml-6 lg:ml-8">

@@ -20,6 +20,7 @@ use App\Actions\FilamentCompanies\UpdateConnectedAccount;
 use App\Actions\FilamentCompanies\UpdateUserPassword;
 use App\Actions\FilamentCompanies\UpdateUserProfileInformation;
 use App\Filament\App\Resources\KodResource;
+use App\Livewire\Account\UpdateProfileInformation;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
@@ -75,11 +76,11 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                 FilamentCompanies::make()
                     ->userPanel('app')
                     ->switchCurrentCompany()
-                    ->updateProfileInformation()
+                    ->updateProfileInformation(component: UpdateProfileInformation::class)
                     ->updatePasswords()
                     ->setPasswords()
                     ->connectedAccounts()
-//                    ->manageBrowserSessions()
+                    ->manageBrowserSessions()
                     ->accountDeletion()
                     ->profilePhotos()
                     ->api()

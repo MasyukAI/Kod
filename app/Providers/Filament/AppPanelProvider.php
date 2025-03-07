@@ -47,7 +47,7 @@ final class AppPanelProvider extends PanelProvider
             ->path('')
             ->registration(Register::class)
             ->passwordReset(RequestPasswordReset::class)
-            ->emailVerification(EmailVerification::class, false)
+            ->emailVerification(EmailVerification::class)
             ->profile(EditProfile::class)
             ->brandLogoHeight('2.5rem')
             ->darkMode()
@@ -68,12 +68,12 @@ final class AppPanelProvider extends PanelProvider
                     ->url(static fn () => url(Profile::getUrl())),
                 'settings' => MenuItem::make()
                     ->label('Settings')
-                    ->icon('heroicon-o-user-circle')
+                    ->icon('gmdi-settings')
                     ->url(static fn () => url(ManageTimezone::getUrl())),
                 MenuItem::make()
-                    ->label(config('filament.domain'))
+                    ->label('< kod >')
                     ->url(fn (): string => config('app.url'))
-                    ->icon('heroicon-o-cog-6-tooth'),
+                    ->icon('zondicon-code'),
                 //                'profile' => MenuItem::make()->label('Profile'),
                 'logout' => MenuItem::make()->label('Log out'),
 
