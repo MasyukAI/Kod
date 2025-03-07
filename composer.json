@@ -71,7 +71,7 @@
         "owenvoke/blade-fontawesome": "^2.8",
         "postare/blade-mdi": "dev-master",
         "posthog/posthog-php": "^3.3",
-        "protonemedia/laravel-verify-new-email": "^1.12",
+        "protonemedia/laravel-verify-new-email": "dev-master",
         "saade/blade-iconsax": "^1.2",
         "secondnetwork/blade-tabler-icons": "^3.28",
         "simplesoftwareio/simple-qrcode": "dev-develop",
@@ -125,6 +125,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/laravel-shift/blade-bootstrap-icons.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/laravel-verify-new-email.git"
         }
     ],
     "autoload": {
