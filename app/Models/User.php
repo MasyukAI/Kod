@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Filament\App\Pages\Auth\EmailVerification;
 use App\Notifications\VerifyEmailNotification;
 use App\Observers\UserObserver;
 use App\Services\TestKodGenerator;
@@ -18,7 +17,6 @@ use Filament\Models\Contracts\HasDefaultTenant;
 use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentColor;
-use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -33,6 +31,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Override;
+use ProtoneMedia\LaravelVerifyNewEmail\MustVerifyNewEmail;
 use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -43,20 +42,20 @@ use Wallo\FilamentCompanies\HasProfilePhoto;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
-#[ObservedBy(UserObserver::class)]
 final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants, MustVerifyEmail
 {
     use CachedHasRoles;
     use HasApiTokens;
     use HasCompanies;
-
     use HasConnectedAccounts;
+
     //    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
     use HasPanelShield;
     use HasProfilePhoto;
     use HasUlids;
     use InteractsWithMedia;
+    use MustVerifyNewEmail;
     use Notifiable;
     use SetsProfilePhotoFromUrl;
 
@@ -184,6 +183,14 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         return $this->profile_photo_url;
     }
 
+    /**
+     * Get the notification class to use when verifying a new email address.
+     */
+    public function getVerifyNewEmailClass(): string
+    {
+        return \App\Notifications\VerifyNewEmailNotification::class;
+    }
+
     #[Override]
     protected static function booted(): void
     {
@@ -210,5 +217,15 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
                 'email_verified_at' => 'datetime',
                 'password' => 'hashed',
             ];
+    }
+
+    public function markEmailAsVerified()
+    {
+        // Send welcoming email
+        $this->notify(new \App\Notifications\WelcomeNotification());
+
+        return $this->forceFill([
+            'email_verified_at' => $this->freshTimestamp(),
+        ])->save();
     }
 }

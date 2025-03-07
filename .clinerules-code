@@ -1,0 +1,98 @@
+Use these official documentation links to learn more about the technologies used in this project : 
+Laravel Official Documentation : https://laravel.com/docs/12.x
+Livewire Official Documentation : https://livewire.laravel.com/docs/quickstart
+Alpine.js Official Documentation : https://alpinejs.dev/start-here
+FilamentPHP Official Documentation : https://filamentphp.com/docs/3.x/panels/installation
+TailwindCSS Official Documentation : https://tailwindcss.com/docs/installation/using-vite
+
+Technology stack of the application :
+
+Backend :
+PHP 8.4+ (from composer.json)
+Laravel 12.x (Framework)
+PostgreSQL (indicated by 'pgsql' connection in the data)
+Redis (implied by Laravel Horizon usage)
+Laravel Octane (for enhanced performance)
+
+Frontend :
+Livewire 3.x (Full-stack framework)
+Alpine.js (JavaScript framework)
+TailwindCSS 3.4 (CSS framework)
+Vite 6.x (Build tool)
+
+Admin/Dashboard :
+FilamentPHP 3.x (Admin panel builder)
+Multiple Filament Plugins:
+Light Switch
+Apex Charts
+TipTap Editor
+Shield (for permissions)
+Panel Switch
+Media Action
+DateRangePicker Filter
+
+Authentication & Authorization :
+Filament Companies (Multi-tenant auth system)
+Laravel Sanctum (API authentication)
+Laravel Socialite (Social authentication)
+Providers: Apple, GitHub, Google, Microsoft, Twitter
+
+Image Processing & Media :
+Intervention Image (Image manipulation)
+Imagick PHP extension
+Spatie Image (Image handling)
+Browsershot (Screenshot generation)
+HEIC to JPG converter
+
+Development Tools :
+Laravel Pint (Code style fixer)
+Laravel Debugbar (Debugging)
+Clockwork (Debugging)
+Rector (Code refactoring)
+PHPStan/Larastan (Static analysis)
+Pest (Testing framework)
+Laravel Dusk (Browser testing)
+Laravel Sail (Docker development environment)
+
+Queue & Background Jobs :
+Laravel Horizon (Queue monitoring)
+Laravel Octane (Server performance)
+
+Frontend Dependencies :
+Puppeteer (Headless browser automation)
+Tesseract.js (OCR capabilities)
+Tippy.js (Tooltips)
+Flowbite (UI components)
+PostCSS (CSS processing)
+Prettier (Code formatting)
+
+Icons & UI :
+Multiple icon sets:
+Blade Iconoir
+Carbon Icons
+Clarity Icons
+Element Plus Icons
+EOS Icons
+FluentUI System Icons
+FontAwesome
+Lucide Icons
+BoxIcons
+Tabler Icons
+MDI Icons
+Iconsax
+
+Additional Services & Features :
+AWS SDK (Amazon Web Services integration)
+IP2Location (Geolocation)
+PostHog (Product analytics)
+Simple QRCode (QR code generation)
+Laravel Auditing (Model auditing)
+Laravel Impersonation (User impersonation)
+World (Countries/States data)
+
+Development Environment :
+NPM/Node.js (Package management)
+Composer (PHP package management)
+Git (Version control)
+Laravel Pail (Log viewer)
+Concurrently (Running multiple commands)

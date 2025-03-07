@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
+use App\Mail\EmailChangeRequest;
 use App\Models\User;
+use Filament\Notifications\Notification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Wallo\FilamentCompanies\Contracts\UpdatesUserProfileInformation;
@@ -38,12 +41,12 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
                 'name' => $input['name'],
                 'email' => $input['email'],
             ];
-            
+
             // Only update country_id if it exists in the input
             if (isset($input['country_id'])) {
                 $userData['country_id'] = $input['country_id'];
             }
-            
+
             $user->forceFill($userData)->save();
         }
     }
@@ -63,19 +66,22 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
      */
     private function updateVerifiedUser(User $user, array $input): void
     {
-        $userData = [
+        // Update the user's name
+        $user->forceFill([
             'name' => $input['name'],
-            'email' => $input['email'],
-            'email_verified_at' => null,
-        ];
-        
+        ])->save();
+
         // Only update country_id if it exists in the input
         if (isset($input['country_id'])) {
-            $userData['country_id'] = $input['country_id'];
+            $user->forceFill([
+                'country_id' => $input['country_id'],
+            ])->save();
         }
-        
-        $user->forceFill($userData)->save();
 
-        $user->sendEmailVerificationNotification();
+        // Send notification to current email
+        Mail::to($user->email)->send(new EmailChangeRequest($user->name, $input['email']));
+
+        // Use the MustVerifyNewEmail trait to handle email verification
+        $user->newEmail($input['email']);
     }
 }

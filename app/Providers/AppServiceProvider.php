@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Http\Responses\LogoutResponse;
+use App\Listeners\SendEmailAddressUpdatedNotification;
 use App\Models\Company;
 use App\Models\Permission;
 use App\Models\Role;
 use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
+use Exception;
 use Filament\Forms\Components\TextInput;
 use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
@@ -33,12 +37,12 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Register the cached auth provider
-//        Auth::provider('cachedEloquent', function (Application $app, array $config) {
-//            return new CachedEloquentUserProvider(
-//                $app['hash'],
-//                $config['model']
-//            );
-//        });
+        //        Auth::provider('cachedEloquent', function (Application $app, array $config) {
+        //            return new CachedEloquentUserProvider(
+        //                $app['hash'],
+        //                $config['model']
+        //            );
+        //        });
 
         $this->configureCommands();
         $this->configureModels();
@@ -54,7 +58,7 @@ final class AppServiceProvider extends ServiceProvider
             if (Schema::hasTable('companies')) {
                 setPermissionsTeamId(Company::first()?->id);
             }
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             // Handle or log the error if needed
             // For now, we'll silently continue
         }

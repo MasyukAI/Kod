@@ -38,10 +38,10 @@
 {{-- Salutation --}}
 @if (! empty($salutation))
 <br>
-@lang('Regards,')<br>
+@lang('Warm regards,')<br>
 {{ $salutation }}
 @else
-@lang('Regards,')<br>
+@lang('Warm regards,')<br>
 {{ config('app.name') }}
 @endif
 

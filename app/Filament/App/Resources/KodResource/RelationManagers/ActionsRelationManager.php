@@ -289,7 +289,7 @@ final class ActionsRelationManager extends RelationManager
                     2 => 'fluentui-globe-shield-24-o',
                     3 => 'eos-message',
                     4 => 'iconoir-facetime-solid',
-                    5 => 'mdi-whatsapp',
+                    5 => 'bi-whatsapp',
                     6 => 'eos-call',
                     7 => 'mdi-email-edit',
                     8 => 'si-imessage',
