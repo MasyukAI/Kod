@@ -9,7 +9,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.4",
+        "php": "^8.3",
         "aaronfrancis/fast-paginate": "^2.0",
         "andreiio/blade-iconoir": "^4.6",
         "andrewdwallo/filament-companies": "^4.1.0",
