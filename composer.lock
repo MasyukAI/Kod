@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e014ca12f16e8a42c43c844a8904d34b",
+    "content-hash": "6acc1218f7a0cd5b0bf80b056cd66d6d",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -20330,8 +20330,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4",
-        "ext-imagick": "*"
+        "php": "^8.4"
     },
     "platform-dev": {},
     "plugin-api-version": "2.6.0"
