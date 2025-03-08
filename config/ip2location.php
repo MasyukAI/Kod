@@ -24,4 +24,6 @@ return [
     ],
 
     'download_url' => env('IP2LOCATION_DOWNLOAD_URL'),
+
+    'download_url_direct' => env('IP2LOCATION_DOWNLOAD_URL_DIRECT'),
 ];

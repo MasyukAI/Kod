@@ -90,7 +90,7 @@ final class DownloadIp2locationDatabaseDirect extends Command
     private function downloadDatabase(): void
     {
         $this->components->task('Downloading database', function () {
-            $response = Http::get(Config::get('ip2location.download_url'));
+            $response = Http::get(Config::get('ip2location.download_url_direct'));
 
             if ($response->failed()) {
                 throw new RuntimeException('Failed to download database');
