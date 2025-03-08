@@ -11554,12 +11554,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/sairiz/simple-qrcode.git",
-                "reference": "4bdb42d8df13b0dafbfcbcc89bef2d6fe41efc47"
+                "reference": "3f8772824d770cf14a367a745a61815da400d705"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/4bdb42d8df13b0dafbfcbcc89bef2d6fe41efc47",
-                "reference": "4bdb42d8df13b0dafbfcbcc89bef2d6fe41efc47",
+                "url": "https://api.github.com/repos/sairiz/simple-qrcode/zipball/3f8772824d770cf14a367a745a61815da400d705",
+                "reference": "3f8772824d770cf14a367a745a61815da400d705",
                 "shasum": ""
             },
             "require": {
@@ -11618,7 +11618,7 @@
             "support": {
                 "source": "https://github.com/sairiz/simple-qrcode/tree/develop"
             },
-            "time": "2024-12-24T18:32:23+00:00"
+            "time": "2025-03-08T10:53:05+00:00"
         },
         {
             "name": "socialiteproviders/apple",
