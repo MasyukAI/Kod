@@ -12,8 +12,8 @@ use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 Route::domain(config('filament.app_domain'))->group(function (): void {
     // Move the Livewire update route inside the subdomain group
     Livewire::setUpdateRoute(function ($handle) {
-        return Route::post('/custom/livewire/update', $handle)
-            ->name('custom.livewire.update');
+        return Route::post('/livewire/update', $handle)
+            ->name('app.livewire.update');
     });
 });
 
