@@ -11,7 +11,7 @@ use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
 Livewire::setUpdateRoute(function ($handle) {
     return Route::post('/custom/livewire/update', $handle);
-});
+})->name('custom.livewire.update');
 
 Route::get('/test-tesseract', function () {
     $output = shell_exec('tesseract --version');
