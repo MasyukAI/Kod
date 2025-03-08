@@ -9,6 +9,10 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
+Livewire::setUpdateRoute(function ($handle) {
+    return Route::post('/custom/livewire/update', $handle);
+});
+
 Route::get('/test-tesseract', function () {
     $output = shell_exec('tesseract --version');
     return $output; // Should return something like "tesseract 5.x.x"
