@@ -134,12 +134,12 @@ final class AppPanelProvider extends PanelProvider
             ->topNavigation()
             ->breadcrumbs(false)
             ->databaseTransactions()
-            ->viteTheme('resources/css/filament/app/theme.css')
-            ->spa()
-            ->spaUrlExceptions([
-                url('/kods/*/qr'),
-                url('/kods/*/share'),
-            ]);
+            ->viteTheme('resources/css/filament/app/theme.css');
+            // ->spa()
+            // ->spaUrlExceptions([
+            //     url('/kods/*/qr'),
+            //     url('/kods/*/share'),
+            // ]);
     }
 
     public function boot(): void
