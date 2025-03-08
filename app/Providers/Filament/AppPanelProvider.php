@@ -146,15 +146,6 @@ final class AppPanelProvider extends PanelProvider
 
     public function boot(): void
     {
-        Route::domain(config('filament.app_domain'))->group(function (): void {
-            // Move the Livewire update route inside the subdomain group
-            Livewire::setUpdateRoute(function ($handle) {
-                return Route::post('/livewire/update', $handle)
-                    ->middleware('web')
-                    ->name('app.livewire.update');
-            });
-        });
-
         //        Filament::registerRenderHook(
         //            PanelsRenderHook::USER_MENU_BEFORE,
         //            fn () => Livewire::mount('cart.cart-button')
