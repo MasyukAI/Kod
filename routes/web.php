@@ -9,14 +9,6 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
-Route::domain(config('filament.app_domain'))->group(function (): void {
-    // Move the Livewire update route inside the subdomain group
-    Livewire::setUpdateRoute(function ($handle) {
-        return Route::post('/livewire/update', $handle)
-            ->name('app.livewire.update');
-    });
-});
-
 Route::get('/test-tesseract', function () {
     $output = shell_exec('tesseract --version');
     return $output; // Should return something like "tesseract 5.x.x"
