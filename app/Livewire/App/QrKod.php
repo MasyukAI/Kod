@@ -144,12 +144,32 @@ class QrKod extends Component implements HasForms
                             }))
                             ->afterStateUpdated(function ($state): void {
                                 if ($state) {
-                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn() => Qr::find($state));
+                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn() => Qr::find($state)->only([
+                                        "qr_id",
+                                        "eye",
+                                        "style",
+                                        "style_size",
+                                        "color",
+                                        "background_color",
+                                        "is_gradient",
+                                        "gradient_from",
+                                        "gradient_to",
+                                        "gradient_type",
+                                        "is_eye_color",
+                                        "eye_color_inner_0",
+                                        "eye_color_outer_0",
+                                        "eye_color_inner_1",
+                                        "eye_color_outer_1",
+                                        "eye_color_inner_2",
+                                        "eye_color_outer_2",
+                                        "merge",
+                                        "merge_percentage"
+                                    ]));
 
                                     if ($data) {
                                         $data['qr_id'] = $state;
 
-                                        $this->form->fill($data->toArray());
+                                        $this->form->fill($data);
                                     }
                                 }
                             })
