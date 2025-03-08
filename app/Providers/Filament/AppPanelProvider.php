@@ -150,6 +150,7 @@ final class AppPanelProvider extends PanelProvider
             // Move the Livewire update route inside the subdomain group
             Livewire::setUpdateRoute(function ($handle) {
                 return Route::post('/livewire/update', $handle)
+                    ->middleware('web')
                     ->name('app.livewire.update');
             });
         });
