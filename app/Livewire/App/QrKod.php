@@ -631,6 +631,14 @@ class QrKod extends Component implements HasForms
 
     protected function hexToRgb($hex): array
     {
+        if ($hex === null) {
+            return [
+                'r' => 0,
+                'g' => 0,
+                'b' => 0,
+            ];
+        }
+        
         $hex = mb_ltrim($hex, '#');
 
         $r = hexdec(mb_substr($hex, 0, 2));
