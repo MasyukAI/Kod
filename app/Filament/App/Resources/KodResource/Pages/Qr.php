@@ -56,7 +56,7 @@ final class Qr extends ViewRecord
                                 Livewire::make(HubQrKod::class)->key('hub'),
                             ]),
                     ])
-                    ->persistTab()
+//                    ->persistTab()
                     ->id('qr-tabs')
                     ->visible(fn (): bool => $this->record->parent_id === null)
                     ->contained(false),
