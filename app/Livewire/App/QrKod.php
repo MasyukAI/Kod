@@ -68,7 +68,47 @@ class QrKod extends Component implements HasForms
             ->where('is_hub', $this->is_hub)
             ->first();
 
-        $this->form->fill($data ? $data->toArray() : []);
+        $this->form->fill($data ? $data->only([
+            "qr_id",
+            "eye",
+            "style",
+            "style_size",
+            "color",
+            "background_color",
+            "is_gradient",
+            "gradient_from",
+            "gradient_to",
+            "gradient_type",
+            "is_eye_color",
+            "eye_color_inner_0",
+            "eye_color_outer_0",
+            "eye_color_inner_1",
+            "eye_color_outer_1",
+            "eye_color_inner_2",
+            "eye_color_outer_2",
+            "merge",
+            "merge_percentage"
+        ]) : [
+            "qr_id" => null,
+            "eye" => null,
+            "style" => null,
+            "style_size" => null,
+            "color" => null,
+            "background_color" => null,
+            "is_gradient" => false,
+            "gradient_from" => null,
+            "gradient_to" => null,
+            "gradient_type" => null,
+            "is_eye_color" => true,
+            "eye_color_inner_0" => null,
+            "eye_color_outer_0" => null,
+            "eye_color_inner_1" => null,
+            "eye_color_outer_1" => null,
+            "eye_color_inner_2" => null,
+            "eye_color_outer_2" => null,
+            "merge" => null,
+            "merge_percentage" => null
+        ]);
 
         $this->link = $this->is_hub ? $this->record->hubUrl : $this->record->url;
     }
@@ -516,7 +556,7 @@ class QrKod extends Component implements HasForms
             } else {
                 $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
             }
-            $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
+            $gen->merge($merge, (float)$this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
         } elseif (! $this->is_hub && $this->record->qr?->hasMedia('qr-logos')) {
             $merge = $this->record->qr->getFirstMediaUrl('qr-logos');
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, true);
@@ -638,7 +678,7 @@ class QrKod extends Component implements HasForms
                 'b' => 0,
             ];
         }
-        
+
         $hex = mb_ltrim($hex, '#');
 
         $r = hexdec(mb_substr($hex, 0, 2));
