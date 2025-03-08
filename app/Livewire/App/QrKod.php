@@ -69,45 +69,45 @@ class QrKod extends Component implements HasForms
             ->first();
 
         $this->form->fill($data ? $data->only([
-            "qr_id",
-            "eye",
-            "style",
-            "style_size",
-            "color",
-            "background_color",
-            "is_gradient",
-            "gradient_from",
-            "gradient_to",
-            "gradient_type",
-            "is_eye_color",
-            "eye_color_inner_0",
-            "eye_color_outer_0",
-            "eye_color_inner_1",
-            "eye_color_outer_1",
-            "eye_color_inner_2",
-            "eye_color_outer_2",
-            "merge",
-            "merge_percentage"
+            'qr_id',
+            'eye',
+            'style',
+            'style_size',
+            'color',
+            'background_color',
+            'is_gradient',
+            'gradient_from',
+            'gradient_to',
+            'gradient_type',
+            'is_eye_color',
+            'eye_color_inner_0',
+            'eye_color_outer_0',
+            'eye_color_inner_1',
+            'eye_color_outer_1',
+            'eye_color_inner_2',
+            'eye_color_outer_2',
+            'merge',
+            'merge_percentage',
         ]) : [
-            "qr_id" => null,
-            "eye" => null,
-            "style" => null,
-            "style_size" => null,
-            "color" => null,
-            "background_color" => null,
-            "is_gradient" => false,
-            "gradient_from" => null,
-            "gradient_to" => null,
-            "gradient_type" => null,
-            "is_eye_color" => true,
-            "eye_color_inner_0" => null,
-            "eye_color_outer_0" => null,
-            "eye_color_inner_1" => null,
-            "eye_color_outer_1" => null,
-            "eye_color_inner_2" => null,
-            "eye_color_outer_2" => null,
-            "merge" => null,
-            "merge_percentage" => null
+            'qr_id' => null,
+            'eye' => null,
+            'style' => null,
+            'style_size' => null,
+            'color' => null,
+            'background_color' => null,
+            'is_gradient' => false,
+            'gradient_from' => null,
+            'gradient_to' => null,
+            'gradient_type' => null,
+            'is_eye_color' => true,
+            'eye_color_inner_0' => null,
+            'eye_color_outer_0' => null,
+            'eye_color_inner_1' => null,
+            'eye_color_outer_1' => null,
+            'eye_color_inner_2' => null,
+            'eye_color_outer_2' => null,
+            'merge' => null,
+            'merge_percentage' => null,
         ]);
 
         $this->link = $this->is_hub ? $this->record->hubUrl : $this->record->url;
@@ -121,16 +121,16 @@ class QrKod extends Component implements HasForms
                 Placeholder::make('link')
                     ->hiddenLabel()
                     ->extraAttributes(['class' => 'text-center font-bold'])
-                    ->content(fn (): \Illuminate\Support\HtmlString => new HtmlString('<a target="_blank" href="'.$this->link.'">'.$this->link.'</a>'))
+                    ->content(fn (): HtmlString => new HtmlString('<a target="_blank" href="'.$this->link.'">'.$this->link.'</a>'))
                     ->columnSpanFull(),
                 Split::make([
                     Section::make([
                         Placeholder::make('qr')
                             ->hiddenLabel()
-                            ->content(fn(): \Illuminate\Support\HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
+                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
                         Select::make('qr_id')
                             ->label('Theme')
-                            ->options(fn() => Cache::remember('qr_theme', now()->addDays(7), function () {
+                            ->options(fn () => Cache::remember('qr_theme', now()->addDays(7), function () {
                                 $qr = Qr::with(['kod' => function ($query): void {
                                     $query->withoutGlobalScope('owner');
                                 }])
@@ -138,32 +138,32 @@ class QrKod extends Component implements HasForms
                                     ->whereNotNull('published_at')
                                     ->get();
 
-                                return $qr->mapWithKeys(fn($item) =>
+                                return $qr->mapWithKeys(fn ($item) =>
                                     /** @var Qr $item */
                                     [$item->id => $item->kod->name]);
                             }))
                             ->afterStateUpdated(function ($state): void {
                                 if ($state) {
-                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn() => Qr::find($state)->only([
-                                        "qr_id",
-                                        "eye",
-                                        "style",
-                                        "style_size",
-                                        "color",
-                                        "background_color",
-                                        "is_gradient",
-                                        "gradient_from",
-                                        "gradient_to",
-                                        "gradient_type",
-                                        "is_eye_color",
-                                        "eye_color_inner_0",
-                                        "eye_color_outer_0",
-                                        "eye_color_inner_1",
-                                        "eye_color_outer_1",
-                                        "eye_color_inner_2",
-                                        "eye_color_outer_2",
-                                        "merge",
-                                        "merge_percentage"
+                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn () => Qr::find($state)->only([
+                                        'qr_id',
+                                        'eye',
+                                        'style',
+                                        'style_size',
+                                        'color',
+                                        'background_color',
+                                        'is_gradient',
+                                        'gradient_from',
+                                        'gradient_to',
+                                        'gradient_type',
+                                        'is_eye_color',
+                                        'eye_color_inner_0',
+                                        'eye_color_outer_0',
+                                        'eye_color_inner_1',
+                                        'eye_color_outer_1',
+                                        'eye_color_inner_2',
+                                        'eye_color_outer_2',
+                                        'merge',
+                                        'merge_percentage',
                                     ]));
 
                                     if ($data) {
@@ -414,11 +414,11 @@ class QrKod extends Component implements HasForms
                                                 $this->tempLogo = null;
                                                 $set('logo', null);
                                             })
-                                            ->options(fn() => $this->kod->getMedia('system-qr-logos')
-                                                ->mapWithKeys(fn($item) => [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()])->toArray())
-                                            ->getSearchResultsUsing(fn(string $search) => $this->kod->getMedia('system-qr-logos')
-                                                ->filter(fn($item): bool => str_contains($item->name, $search))
-                                                ->mapWithKeys(fn($item) => [
+                                            ->options(fn () => $this->kod->getMedia('system-qr-logos')
+                                                ->mapWithKeys(fn ($item) => [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()])->toArray())
+                                            ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('system-qr-logos')
+                                                ->filter(fn ($item): bool => str_contains($item->name, $search))
+                                                ->mapWithKeys(fn ($item) => [
                                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                                         'filename' => $item->file_name,
                                                         'name' => $item->name,
@@ -435,7 +435,7 @@ class QrKod extends Component implements HasForms
                                             ->preserveFilenames()
                                             ->disk(app()->isProduction() ? 's3' : 'public')
                                             ->visibility('public')
-                                            ->customProperties(fn(): array => ['country' => $this->record->country])
+                                            ->customProperties(fn (): array => ['country' => $this->record->country])
                                             ->acceptedFileTypes(['image/png'])
                                             ->imageEditor()
                                             ->maxSize(50)
@@ -465,7 +465,7 @@ class QrKod extends Component implements HasForms
                                             ))
                                             ->label('Upload Logo')
                                             ->getUploadedFileNameForStorageUsing(
-                                                fn (TemporaryUploadedFile $file): string => $this->record->kod .'.png'
+                                                fn (TemporaryUploadedFile $file): string => $this->record->kod.'.png'
                                             ),
                                     ]),
                             ]),
@@ -576,7 +576,7 @@ class QrKod extends Component implements HasForms
             } else {
                 $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
             }
-            $gen->merge($merge, (float)$this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
+            $gen->merge($merge, (float) $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
         } elseif (! $this->is_hub && $this->record->qr?->hasMedia('qr-logos')) {
             $merge = $this->record->qr->getFirstMediaUrl('qr-logos');
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, true);
@@ -599,7 +599,7 @@ class QrKod extends Component implements HasForms
             'merge' => $merge,
         ]));
 
-        return Cache::remember($cacheKey, now()->addMinutes(30), fn() => $gen->generate($this->link.'?qr'));
+        return Cache::remember($cacheKey, now()->addMinutes(30), fn () => $gen->generate($this->link.'?qr'));
     }
 
     public function save(): void
