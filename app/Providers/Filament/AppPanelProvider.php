@@ -30,9 +30,11 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
+use Livewire\Livewire;
 use Wallo\FilamentCompanies\Pages\User\PersonalAccessTokens;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 
@@ -144,6 +146,14 @@ final class AppPanelProvider extends PanelProvider
 
     public function boot(): void
     {
+        Route::domain(config('filament.app_domain'))->group(function (): void {
+            // Move the Livewire update route inside the subdomain group
+            Livewire::setUpdateRoute(function ($handle) {
+                return Route::post('/livewire/update', $handle)
+                    ->name('app.livewire.update');
+            });
+        });
+
         //        Filament::registerRenderHook(
         //            PanelsRenderHook::USER_MENU_BEFORE,
         //            fn () => Livewire::mount('cart.cart-button')
