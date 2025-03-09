@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\Lazy;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
@@ -58,6 +59,12 @@ class QrKod extends Component implements HasForms
     public Kod $kod;
 
     public ?string $tempLogo = null;
+
+    #[Computed]
+    public function qrCode()
+    {
+        return base64_encode((string) $this->qr()->__toString());
+    }
 
     public function mount(): void
     {
@@ -127,7 +134,7 @@ class QrKod extends Component implements HasForms
                     Section::make([
                         Placeholder::make('qr')
                             ->hiddenLabel()
-                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
+                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.$this->qrCode.'" alt="qr" />')),
                         Select::make('qr_id')
                             ->label('Theme')
                             ->options(fn () => Cache::remember('qr_theme', now()->addDays(7), function () {
@@ -144,7 +151,7 @@ class QrKod extends Component implements HasForms
                             }))
                             ->afterStateUpdated(function ($state): void {
                                 if ($state) {
-                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn () => Qr::find($state)->only([
+                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn () => Qr::find($state)?->only([
                                         'qr_id',
                                         'eye',
                                         'style',
