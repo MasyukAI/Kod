@@ -1,0 +1,1265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg
+    class="h-full"
+    id="more-than"
+    data-name="more-than"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 66.99 82.3"
+>
+    <defs>
+        <style>
+            @keyframes pulse2 {
+            from {
+            opacity: 0.5;
+            }
+            to {
+            opacity: 1;
+            }
+            }
+
+            .cls-1 {
+            animation: pulse2 1.5s infinite alternate;
+            fill: #008000;
+            }
+        </style>
+    </defs>
+    <polygon class="cls-1" points="8.93 3.59 9.73 2.79 7.34 1.52 7.1 1.76 8.93 3.59"/>
+    <path class="cls-1" d="m4.35,3.68l1.92-1.92L4.6.09c-.14-.05-.29-.07-.43-.07l-1.73,1.73,1.92,1.92Z"/>
+    <path class="cls-1" d="m.41.4C.17.64.01.97.01,1.32v2.2l1.76-1.76L.41.4Z"/>
+    <polygon class="cls-1" points="18.6 7.51 16.49 6.38 18.1 8 18.6 7.51"/>
+    <polygon class="cls-1" points="13.52 8.09 15.26 6.35 13.95 5.04 13.38 4.74 11.78 6.35 13.52 8.09"/>
+    <rect
+        class="cls-1"
+        x="7.64"
+        y="5.05"
+        width="2.59"
+        height="2.59"
+        transform="translate(-1.87 8.17) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="2.99"
+        y="4.99"
+        width="2.71"
+        height="2.71"
+        transform="translate(-3.21 4.93) rotate(-45)"
+    />
+    <polygon class="cls-1" points=".01 4.59 .01 8.1 1.77 6.35 .01 4.59"/>
+    <polygon class="cls-1" points="27.47 12.22 26.64 11.78 27.27 12.41 27.47 12.22"/>
+    <polygon class="cls-1" points="22.69 12.5 24.26 10.93 23.36 10.04 22.48 9.57 21.12 10.93 22.69 12.5"/>
+    <rect class="cls-1" x="16.93" y="9.76" width="2.34" height="2.34" transform="translate(-2.43 16) rotate(-45)"/>
+    <rect
+        class="cls-1"
+        x="12.29"
+        y="9.7"
+        width="2.46"
+        height="2.46"
+        transform="translate(-3.77 12.76) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="7.64"
+        y="9.64"
+        width="2.59"
+        height="2.59"
+        transform="translate(-5.11 9.52) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="2.99"
+        y="9.58"
+        width="2.71"
+        height="2.71"
+        transform="translate(-6.46 6.28) rotate(-45)"
+    />
+    <polygon class="cls-1" points=".01 9.17 .01 12.69 1.77 10.93 .01 9.17"/>
+    <polygon class="cls-1" points="31.86 16.91 33.25 15.52 32.77 15.03 31.58 14.4 30.46 15.52 31.86 16.91"/>
+    <rect
+        class="cls-1"
+        x="26.23"
+        y="14.47"
+        width="2.09"
+        height="2.09"
+        transform="translate(-2.98 23.83) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="21.58"
+        y="14.41"
+        width="2.22"
+        height="2.22"
+        transform="translate(-4.33 20.59) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="16.93"
+        y="14.34"
+        width="2.34"
+        height="2.34"
+        transform="translate(-5.67 17.34) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="12.29"
+        y="14.28"
+        width="2.46"
+        height="2.46"
+        transform="translate(-7.01 14.1) rotate(-45)"
+    />
+    <polygon class="cls-1" points="8.93 13.69 7.1 15.52 7.86 16.27 9.23 17.05 10.76 15.52 8.93 13.69"/>
+    <path class="cls-1" d="m3.66,14.29h.45c.2,0,.4.1.6.2l1.24.7-1.59-1.59-.69.69Z"/>
+    <polygon class="cls-1" points="41.03 21.32 42.25 20.1 42.18 20.03 40.68 19.23 39.81 20.1 41.03 21.32"/>
+    <rect
+        class="cls-1"
+        x="35.52"
+        y="19.18"
+        width="1.85"
+        height="1.85"
+        transform="translate(-3.54 31.66) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="30.87"
+        y="19.11"
+        width="1.97"
+        height="1.97"
+        transform="translate(-4.88 28.41) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="26.23"
+        y="19.05"
+        width="2.09"
+        height="2.09"
+        transform="translate(-6.23 25.17) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="21.58"
+        y="18.99"
+        width="2.22"
+        height="2.22"
+        transform="translate(-7.57 21.93) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="16.93"
+        y="18.93"
+        width="2.34"
+        height="2.34"
+        transform="translate(-8.91 18.69) rotate(-45)"
+    />
+    <polygon class="cls-1" points="13.52 18.36 12.81 19.07 15.04 20.32 15.26 20.1 13.52 18.36"/>
+    <polygon class="cls-1" points="50.2 25.73 51.14 24.79 49.77 24.07 49.15 24.69 50.2 25.73"/>
+    <rect
+        class="cls-1"
+        x="44.81"
+        y="23.88"
+        width="1.6"
+        height="1.6"
+        transform="translate(-4.1 39.48) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="40.17"
+        y="23.82"
+        width="1.72"
+        height="1.72"
+        transform="translate(-5.44 36.24) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="35.52"
+        y="23.76"
+        width="1.85"
+        height="1.85"
+        transform="translate(-6.78 33) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="30.87"
+        y="23.7"
+        width="1.97"
+        height="1.97"
+        transform="translate(-8.12 29.76) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="26.23"
+        y="23.64"
+        width="2.09"
+        height="2.09"
+        transform="translate(-9.47 26.51) rotate(-45)"
+    />
+    <polygon class="cls-1" points="22.69 23.12 21.72 24.09 23.72 25.22 24.26 24.69 22.69 23.12"/>
+    <polygon class="cls-1" points="59.37 30.14 60.01 29.5 58.87 28.9 58.5 29.27 59.37 30.14"/>
+    <rect
+        class="cls-1"
+        x="54.11"
+        y="28.59"
+        width="1.36"
+        height="1.36"
+        transform="translate(-4.65 47.31) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="49.46"
+        y="28.53"
+        width="1.48"
+        height="1.48"
+        transform="translate(-6 44.07) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="44.81"
+        y="28.47"
+        width="1.6"
+        height="1.6"
+        transform="translate(-7.34 40.83) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="40.17"
+        y="28.41"
+        width="1.72"
+        height="1.72"
+        transform="translate(-8.68 37.58) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="35.52"
+        y="28.35"
+        width="1.85"
+        height="1.85"
+        transform="translate(-10.02 34.34) rotate(-45)"
+    />
+    <polygon class="cls-1" points="31.86 27.88 30.62 29.11 32.4 30.12 33.25 29.27 31.86 27.88"/>
+    <rect
+        class="cls-1"
+        x="63.4"
+        y="33.3"
+        width="1.11"
+        height="1.11"
+        transform="translate(-5.21 55.14) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="58.75"
+        y="33.24"
+        width="1.23"
+        height="1.23"
+        transform="translate(-6.55 51.9) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="54.11"
+        y="33.18"
+        width="1.36"
+        height="1.36"
+        transform="translate(-7.89 48.65) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="49.46"
+        y="33.12"
+        width="1.48"
+        height="1.48"
+        transform="translate(-9.24 45.41) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="44.81"
+        y="33.05"
+        width="1.6"
+        height="1.6"
+        transform="translate(-10.58 42.17) rotate(-45)"
+    />
+    <polygon class="cls-1" points="41.03 32.64 39.81 33.86 40.82 34.87 41.09 35.02 42.25 33.86 41.03 32.64"/>
+    <rect
+        class="cls-1"
+        x="63.4"
+        y="37.89"
+        width="1.11"
+        height="1.11"
+        transform="translate(-8.45 56.48) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="58.75"
+        y="37.82"
+        width="1.23"
+        height="1.23"
+        transform="translate(-9.79 53.24) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="54.11"
+        y="37.76"
+        width="1.36"
+        height="1.36"
+        transform="translate(-11.14 49.99) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="49.46"
+        y="37.7"
+        width="1.48"
+        height="1.48"
+        transform="translate(-12.48 46.75) rotate(-45)"
+    />
+    <polygon class="cls-1" points="45.44 37.48 46.22 37.91 45.61 37.31 45.44 37.48"/>
+    <rect
+        class="cls-1"
+        x="63.4"
+        y="42.47"
+        width="1.11"
+        height="1.11"
+        transform="translate(-11.69 57.82) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="58.75"
+        y="42.41"
+        width="1.23"
+        height="1.23"
+        transform="translate(-13.04 54.58) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="54.11"
+        y="42.35"
+        width="1.36"
+        height="1.36"
+        transform="translate(-14.38 51.34) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="49.46"
+        y="42.29"
+        width="1.48"
+        height="1.48"
+        transform="translate(-15.72 48.1) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="63.4"
+        y="47.06"
+        width="1.11"
+        height="1.11"
+        transform="translate(-14.93 59.17) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="58.75"
+        y="46.99"
+        width="1.23"
+        height="1.23"
+        transform="translate(-16.28 55.92) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="54.11"
+        y="46.93"
+        width="1.36"
+        height="1.36"
+        transform="translate(-17.62 52.68) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="49.46"
+        y="46.87"
+        width="1.48"
+        height="1.48"
+        transform="translate(-18.96 49.44) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="44.81"
+        y="46.81"
+        width="1.6"
+        height="1.6"
+        transform="translate(-20.31 46.2) rotate(-45)"
+    />
+    <polygon class="cls-1" points="42.25 47.61 41.53 46.89 39.97 47.77 41.03 48.83 42.25 47.61"/>
+    <polygon class="cls-1" points="59.37 51.32 58.5 52.2 59.26 52.96 59.73 52.7 60.24 52.2 59.37 51.32"/>
+    <rect
+        class="cls-1"
+        x="54.11"
+        y="51.52"
+        width="1.36"
+        height="1.36"
+        transform="translate(-20.86 54.02) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="49.46"
+        y="51.46"
+        width="1.48"
+        height="1.48"
+        transform="translate(-22.21 50.78) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="44.81"
+        y="51.4"
+        width="1.6"
+        height="1.6"
+        transform="translate(-23.55 47.54) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="40.17"
+        y="51.33"
+        width="1.72"
+        height="1.72"
+        transform="translate(-24.89 44.3) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="35.52"
+        y="51.27"
+        width="1.85"
+        height="1.85"
+        transform="translate(-26.23 41.06) rotate(-45)"
+    />
+    <polygon class="cls-1" points="33.25 52.2 32.85 51.79 31.06 52.79 31.86 53.59 33.25 52.2"/>
+    <polygon class="cls-1" points="50.2 55.74 49.15 56.78 50.16 57.79 50.33 57.7 51.24 56.78 50.2 55.74"/>
+    <rect
+        class="cls-1"
+        x="44.81"
+        y="55.98"
+        width="1.6"
+        height="1.6"
+        transform="translate(-26.79 48.89) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="40.17"
+        y="55.92"
+        width="1.72"
+        height="1.72"
+        transform="translate(-28.13 45.64) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="35.52"
+        y="55.86"
+        width="1.85"
+        height="1.85"
+        transform="translate(-29.48 42.4) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="30.87"
+        y="55.8"
+        width="1.97"
+        height="1.97"
+        transform="translate(-30.82 39.16) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="26.23"
+        y="55.73"
+        width="2.09"
+        height="2.09"
+        transform="translate(-32.16 35.91) rotate(-45)"
+    />
+    <polygon class="cls-1" points="24.26 56.78 24.16 56.69 22.16 57.82 22.69 58.35 24.26 56.78"/>
+    <rect
+        class="cls-1"
+        x="40.17"
+        y="60.5"
+        width="1.72"
+        height="1.72"
+        transform="translate(-31.38 46.98) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="35.52"
+        y="60.44"
+        width="1.85"
+        height="1.85"
+        transform="translate(-32.72 43.74) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="30.87"
+        y="60.38"
+        width="1.97"
+        height="1.97"
+        transform="translate(-34.06 40.5) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="26.23"
+        y="60.32"
+        width="2.09"
+        height="2.09"
+        transform="translate(-35.4 37.26) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="21.58"
+        y="60.26"
+        width="2.22"
+        height="2.22"
+        transform="translate(-36.75 34.02) rotate(-45)"
+    />
+    <polygon class="cls-1" points="18.1 63.02 19.76 61.37 18.36 59.96 17.19 60.62 16.45 61.37 18.1 63.02"/>
+    <polygon class="cls-1" points="14.47 62.16 13.25 62.84 13.52 63.11 14.47 62.16"/>
+    <polygon class="cls-1" points="35.53 65.56 36.72 64.92 36.44 64.64 35.53 65.56"/>
+    <rect
+        class="cls-1"
+        x="30.87"
+        y="64.97"
+        width="1.97"
+        height="1.97"
+        transform="translate(-37.3 41.84) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="26.23"
+        y="64.9"
+        width="2.09"
+        height="2.09"
+        transform="translate(-38.65 38.6) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="21.58"
+        y="64.84"
+        width="2.22"
+        height="2.22"
+        transform="translate(-39.99 35.36) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="16.93"
+        y="64.78"
+        width="2.34"
+        height="2.34"
+        transform="translate(-41.33 32.12) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="12.29"
+        y="64.72"
+        width="2.46"
+        height="2.46"
+        transform="translate(-42.68 28.87) rotate(-45)"
+    />
+    <polygon class="cls-1" points="10.76 65.95 9.67 64.86 7.33 66.18 8.93 67.78 10.76 65.95"/>
+    <path class="cls-1" d="m4.42,67.8s-.08.02-.11.03l.04.04.07-.07Z"/>
+    <polygon class="cls-1" points="25.79 70.54 25.92 70.66 27.85 69.64 27.27 69.06 25.79 70.54"/>
+    <rect
+        class="cls-1"
+        x="21.58"
+        y="69.43"
+        width="2.22"
+        height="2.22"
+        transform="translate(-43.23 36.7) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="16.93"
+        y="69.37"
+        width="2.34"
+        height="2.34"
+        transform="translate(-44.57 33.46) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="12.29"
+        y="69.3"
+        width="2.46"
+        height="2.46"
+        transform="translate(-45.92 30.22) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="7.64"
+        y="69.24"
+        width="2.59"
+        height="2.59"
+        transform="translate(-47.26 26.98) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="2.99"
+        y="69.18"
+        width="2.71"
+        height="2.71"
+        transform="translate(-48.6 23.73) rotate(-45)"
+    />
+    <path class="cls-1" d="m.08,68.85c-.03.1-.07.21-.07.32v3.13l1.76-1.76-1.69-1.69Z"/>
+    <polygon class="cls-1" points="16.45 75.12 16.82 75.5 18.98 74.35 18.1 73.47 16.45 75.12"/>
+    <rect
+        class="cls-1"
+        x="12.29"
+        y="73.89"
+        width="2.46"
+        height="2.46"
+        transform="translate(-49.16 31.56) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="7.64"
+        y="73.83"
+        width="2.59"
+        height="2.59"
+        transform="translate(-50.5 28.32) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="2.99"
+        y="73.77"
+        width="2.71"
+        height="2.71"
+        transform="translate(-51.85 25.08) rotate(-45)"
+    />
+    <polygon class="cls-1" points=".01 73.37 .01 76.88 1.77 75.12 .01 73.37"/>
+    <polygon class="cls-1" points="7.1 79.71 7.72 80.33 10.11 79.06 8.93 77.88 7.1 79.71"/>
+    <rect
+        class="cls-1"
+        x="2.99"
+        y="78.35"
+        width="2.71"
+        height="2.71"
+        transform="translate(-55.09 26.42) rotate(-45)"
+    />
+    <path class="cls-1" d="m.01,77.95v2.89c0,.18.04.35.11.51l1.64-1.64L.01,77.95Z"/>
+    <polygon class="cls-1" points="6.76 1.22 6.24 .94 6.64 1.34 6.76 1.22"/>
+    <path class="cls-1" d="m3.46.02H1.31c-.19,0-.37.05-.53.13l1.28,1.28L3.46.02Z"/>
+    <polygon class="cls-1" points="11.22 5.84 12.69 4.37 10.36 3.13 9.44 4.05 11.22 5.84"/>
+    <rect class="cls-1" x="5.32" y="2.73" width="2.65" height="2.65" transform="translate(-.92 5.88) rotate(-45)"/>
+    <rect class="cls-1" x=".67" y="2.67" width="2.77" height="2.77" transform="translate(-2.26 2.64) rotate(-45)"/>
+    <polygon class="cls-1" points="20.39 10.25 21.56 9.08 19.46 7.96 18.78 8.64 20.39 10.25"/>
+    <rect
+        class="cls-1"
+        x="14.61"
+        y="7.44"
+        width="2.4"
+        height="2.4"
+        transform="translate(-1.48 13.71) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="9.96"
+        y="7.37"
+        width="2.53"
+        height="2.53"
+        transform="translate(-2.82 10.47) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="5.32"
+        y="7.31"
+        width="2.65"
+        height="2.65"
+        transform="translate(-4.16 7.23) rotate(-45)"
+    />
+    <rect class="cls-1" x=".67" y="7.25" width="2.77" height="2.77" transform="translate(-5.51 3.98) rotate(-45)"/>
+    <polygon class="cls-1" points="29.57 14.66 30.43 13.79 28.56 12.8 28.13 13.22 29.57 14.66"/>
+    <rect
+        class="cls-1"
+        x="23.9"
+        y="12.14"
+        width="2.16"
+        height="2.16"
+        transform="translate(-2.03 21.54) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="19.26"
+        y="12.08"
+        width="2.28"
+        height="2.28"
+        transform="translate(-3.38 18.29) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="14.61"
+        y="12.02"
+        width="2.4"
+        height="2.4"
+        transform="translate(-4.72 15.05) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="9.96"
+        y="11.96"
+        width="2.53"
+        height="2.53"
+        transform="translate(-6.06 11.81) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="5.32"
+        y="11.9"
+        width="2.65"
+        height="2.65"
+        transform="translate(-7.41 8.57) rotate(-45)"
+    />
+    <path class="cls-1" d="m2.05,11.26L.09,13.22l1.03,1.03c.06,0,.12.04.18.04h1.64l1.07-1.07-1.96-1.96Z"/>
+    <polygon class="cls-1" points="38.74 19.07 39.3 18.5 37.65 17.63 37.47 17.81 38.74 19.07"/>
+    <rect
+        class="cls-1"
+        x="33.2"
+        y="16.85"
+        width="1.91"
+        height="1.91"
+        transform="translate(-2.59 29.36) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="28.55"
+        y="16.79"
+        width="2.03"
+        height="2.03"
+        transform="translate(-3.93 26.12) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="23.9"
+        y="16.73"
+        width="2.16"
+        height="2.16"
+        transform="translate(-5.28 22.88) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="19.26"
+        y="16.67"
+        width="2.28"
+        height="2.28"
+        transform="translate(-6.62 19.64) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="14.61"
+        y="16.61"
+        width="2.4"
+        height="2.4"
+        transform="translate(-7.96 16.39) rotate(-45)"
+    />
+    <polygon class="cls-1" points="11.22 16.02 9.85 17.4 12.13 18.68 13.01 17.81 11.22 16.02"/>
+    <polygon class="cls-1" points="48.17 23.22 47.03 22.61 47.91 23.48 48.17 23.22"/>
+    <rect
+        class="cls-1"
+        x="42.49"
+        y="21.56"
+        width="1.66"
+        height="1.66"
+        transform="translate(-3.15 37.19) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="37.84"
+        y="21.5"
+        width="1.79"
+        height="1.79"
+        transform="translate(-4.49 33.95) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="33.2"
+        y="21.44"
+        width="1.91"
+        height="1.91"
+        transform="translate(-5.83 30.71) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="28.55"
+        y="21.38"
+        width="2.03"
+        height="2.03"
+        transform="translate(-7.17 27.46) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="23.9"
+        y="21.31"
+        width="2.16"
+        height="2.16"
+        transform="translate(-8.52 24.22) rotate(-45)"
+    />
+    <polygon class="cls-1" points="20.39 20.78 18.78 22.39 18.88 22.49 20.82 23.58 22.01 22.39 20.39 20.78"/>
+    <polygon class="cls-1" points="15.77 20.74 15.96 20.84 15.81 20.69 15.77 20.74"/>
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="26.27"
+        width="1.42"
+        height="1.42"
+        transform="translate(-3.7 45.02) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="47.14"
+        y="26.21"
+        width="1.54"
+        height="1.54"
+        transform="translate(-5.05 41.77) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="42.49"
+        y="26.15"
+        width="1.66"
+        height="1.66"
+        transform="translate(-6.39 38.53) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="37.84"
+        y="26.08"
+        width="1.79"
+        height="1.79"
+        transform="translate(-7.73 35.29) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="33.2"
+        y="26.02"
+        width="1.91"
+        height="1.91"
+        transform="translate(-9.07 32.05) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="28.55"
+        y="25.96"
+        width="2.03"
+        height="2.03"
+        transform="translate(-10.42 28.81) rotate(-45)"
+    />
+    <polygon class="cls-1" points="24.67 25.76 26.08 26.55 24.98 25.45 24.67 25.76"/>
+    <rect
+        class="cls-1"
+        x="61.08"
+        y="30.98"
+        width="1.17"
+        height="1.17"
+        transform="translate(-4.26 52.85) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="56.43"
+        y="30.92"
+        width="1.29"
+        height="1.29"
+        transform="translate(-5.6 49.61) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="30.85"
+        width="1.42"
+        height="1.42"
+        transform="translate(-6.94 46.36) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="47.14"
+        y="30.79"
+        width="1.54"
+        height="1.54"
+        transform="translate(-8.29 43.12) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="42.49"
+        y="30.73"
+        width="1.66"
+        height="1.66"
+        transform="translate(-9.63 39.88) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="37.84"
+        y="30.67"
+        width="1.79"
+        height="1.79"
+        transform="translate(-10.97 36.63) rotate(-45)"
+    />
+    <polygon class="cls-1" points="34.15 30.21 33.58 30.78 35.31 31.76 35.5 31.56 34.15 30.21"/>
+    <rect
+        class="cls-1"
+        x="65.72"
+        y="35.62"
+        width="1.05"
+        height="1.05"
+        transform="translate(-6.16 57.43) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="61.08"
+        y="35.56"
+        width="1.17"
+        height="1.17"
+        transform="translate(-7.5 54.19) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="56.43"
+        y="35.5"
+        width="1.29"
+        height="1.29"
+        transform="translate(-8.84 50.95) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="35.44"
+        width="1.42"
+        height="1.42"
+        transform="translate(-10.19 47.7) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="47.14"
+        y="35.38"
+        width="1.54"
+        height="1.54"
+        transform="translate(-11.53 44.46) rotate(-45)"
+    />
+    <polygon class="cls-1" points="43.32 34.97 42.49 35.81 43.99 36.66 44.5 36.15 43.32 34.97"/>
+    <rect
+        class="cls-1"
+        x="65.72"
+        y="40.21"
+        width="1.05"
+        height="1.05"
+        transform="translate(-9.4 58.77) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="61.08"
+        y="40.15"
+        width="1.17"
+        height="1.17"
+        transform="translate(-10.74 55.53) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="56.43"
+        y="40.09"
+        width="1.29"
+        height="1.29"
+        transform="translate(-12.09 52.29) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="40.02"
+        width="1.42"
+        height="1.42"
+        transform="translate(-13.43 49.05) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="65.72"
+        y="44.79"
+        width="1.05"
+        height="1.05"
+        transform="translate(-12.64 60.11) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="61.08"
+        y="44.73"
+        width="1.17"
+        height="1.17"
+        transform="translate(-13.98 56.87) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="56.43"
+        y="44.67"
+        width="1.29"
+        height="1.29"
+        transform="translate(-15.33 53.63) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="44.61"
+        width="1.42"
+        height="1.42"
+        transform="translate(-16.67 50.39) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="47.14"
+        y="44.55"
+        width="1.54"
+        height="1.54"
+        transform="translate(-18.01 47.15) rotate(-45)"
+    />
+    <polygon class="cls-1" points="44.5 45.32 44.43 45.25 42.93 46.1 43.32 46.49 44.5 45.32"/>
+    <polygon class="cls-1" points="66.08 49.33 66.3 49.21 66.25 49.16 66.08 49.33"/>
+    <rect
+        class="cls-1"
+        x="61.08"
+        y="49.32"
+        width="1.17"
+        height="1.17"
+        transform="translate(-17.23 58.22) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="56.43"
+        y="49.26"
+        width="1.29"
+        height="1.29"
+        transform="translate(-18.57 54.97) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="49.19"
+        width="1.42"
+        height="1.42"
+        transform="translate(-19.91 51.73) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="47.14"
+        y="49.13"
+        width="1.54"
+        height="1.54"
+        transform="translate(-21.26 48.49) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="42.49"
+        y="49.07"
+        width="1.66"
+        height="1.66"
+        transform="translate(-22.6 45.25) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="37.84"
+        y="49.01"
+        width="1.79"
+        height="1.79"
+        transform="translate(-23.94 42.01) rotate(-45)"
+    />
+    <polygon class="cls-1" points="34.61 50.79 34.02 51.13 34.15 51.25 34.61 50.79"/>
+    <polygon class="cls-1" points="56.16 54.49 56.23 54.56 57.43 53.93 57.08 53.57 56.16 54.49"/>
+    <rect
+        class="cls-1"
+        x="51.78"
+        y="53.78"
+        width="1.42"
+        height="1.42"
+        transform="translate(-23.16 53.08) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="47.14"
+        y="53.72"
+        width="1.54"
+        height="1.54"
+        transform="translate(-24.5 49.83) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="42.49"
+        y="53.66"
+        width="1.66"
+        height="1.66"
+        transform="translate(-25.84 46.59) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="37.84"
+        y="53.6"
+        width="1.79"
+        height="1.79"
+        transform="translate(-27.18 43.35) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="33.2"
+        y="53.53"
+        width="1.91"
+        height="1.91"
+        transform="translate(-28.53 40.11) rotate(-45)"
+    />
+    <polygon class="cls-1" points="29.57 55.93 31 54.49 29.94 53.43 28.21 54.4 28.13 54.49 29.57 55.93"/>
+    <polygon class="cls-1" points="46.82 59.07 47.14 59.39 48.56 58.64 47.91 57.98 46.82 59.07"/>
+    <rect
+        class="cls-1"
+        x="42.49"
+        y="58.24"
+        width="1.66"
+        height="1.66"
+        transform="translate(-29.08 47.93) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="37.84"
+        y="58.18"
+        width="1.79"
+        height="1.79"
+        transform="translate(-30.43 44.69) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="33.2"
+        y="58.12"
+        width="1.91"
+        height="1.91"
+        transform="translate(-31.77 41.45) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="28.55"
+        y="58.06"
+        width="2.03"
+        height="2.03"
+        transform="translate(-33.11 38.21) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="23.9"
+        y="58"
+        width="2.16"
+        height="2.16"
+        transform="translate(-34.45 34.97) rotate(-45)"
+    />
+    <polygon class="cls-1" points="22.01 59.07 21.26 58.33 19.2 59.49 20.39 60.69 22.01 59.07"/>
+    <polygon class="cls-1" points="37.47 63.66 38.04 64.23 39.69 63.35 38.74 62.4 37.47 63.66"/>
+    <rect
+        class="cls-1"
+        x="33.2"
+        y="62.7"
+        width="1.91"
+        height="1.91"
+        transform="translate(-35.01 42.79) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="28.55"
+        y="62.64"
+        width="2.03"
+        height="2.03"
+        transform="translate(-36.35 39.55) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="23.9"
+        y="62.58"
+        width="2.16"
+        height="2.16"
+        transform="translate(-37.7 36.31) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="19.26"
+        y="62.52"
+        width="2.28"
+        height="2.28"
+        transform="translate(-39.04 33.07) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="14.61"
+        y="62.46"
+        width="2.4"
+        height="2.4"
+        transform="translate(-40.38 29.82) rotate(-45)"
+    />
+    <polygon class="cls-1" points="13.01 63.66 12.58 63.22 10.29 64.51 11.22 65.44 13.01 63.66"/>
+    <polygon class="cls-1" points="28.13 68.24 28.94 69.06 30.82 68.06 29.57 66.81 28.13 68.24"/>
+    <rect
+        class="cls-1"
+        x="23.9"
+        y="67.17"
+        width="2.16"
+        height="2.16"
+        transform="translate(-40.94 37.65) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="19.26"
+        y="67.1"
+        width="2.28"
+        height="2.28"
+        transform="translate(-42.28 34.41) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="14.61"
+        y="67.04"
+        width="2.4"
+        height="2.4"
+        transform="translate(-43.63 31.17) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="9.96"
+        y="66.98"
+        width="2.53"
+        height="2.53"
+        transform="translate(-44.97 27.93) rotate(-45)"
+    />
+    <polygon class="cls-1" points="6.64 70.12 8.51 68.24 6.77 66.5 6.17 66.84 4.77 68.24 6.64 70.12"/>
+    <path class="cls-1" d="m4.01,68.24l-.38-.38H1.31c-.42,0-.79.23-1.03.56l1.78,1.78,1.96-1.96Z"/>
+    <polygon class="cls-1" points="18.78 72.83 19.84 73.89 21.95 72.77 20.39 71.22 18.78 72.83"/>
+    <rect
+        class="cls-1"
+        x="14.61"
+        y="71.63"
+        width="2.4"
+        height="2.4"
+        transform="translate(-46.87 32.51) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="9.96"
+        y="71.57"
+        width="2.53"
+        height="2.53"
+        transform="translate(-48.21 29.27) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x="5.32"
+        y="71.5"
+        width="2.65"
+        height="2.65"
+        transform="translate(-49.55 26.03) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x=".67"
+        y="71.44"
+        width="2.77"
+        height="2.77"
+        transform="translate(-50.9 22.78) rotate(-45)"
+    />
+    <polygon class="cls-1" points="15.13 76.39 16.02 75.92 15.81 75.71 15.13 76.39"/>
+    <polygon class="cls-1" points="11.22 75.63 9.44 77.41 10.75 78.72 12.78 77.64 13.01 77.41 11.22 75.63"/>
+    <rect
+        class="cls-1"
+        x="5.32"
+        y="76.09"
+        width="2.65"
+        height="2.65"
+        transform="translate(-52.79 27.37) rotate(-45)"
+    />
+    <rect
+        class="cls-1"
+        x=".67"
+        y="76.03"
+        width="2.77"
+        height="2.77"
+        transform="translate(-54.14 24.13) rotate(-45)"
+    />
+    <polygon class="cls-1" points="4.98 81.79 7.15 80.63 6.64 80.13 4.98 81.79"/>
+    <path class="cls-1" d="m2.05,80.04l-1.68,1.68c.24.25.57.42.93.42h2.57l.14-.14-1.96-1.96Z"/>
+</svg>
