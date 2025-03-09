@@ -13,7 +13,6 @@ use App\Notifications\Hub\LogoUploadedNotification;
 use App\Notifications\Hub\SubAttachedNotification;
 use App\Notifications\Hub\SubDetachedNotification;
 use App\Services\ActionTypeParser;
-use App\Services\DirectoryBuilder;
 use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Select;
@@ -34,7 +33,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
@@ -238,7 +236,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->label('Save');
                     })
-                    ->after(fn () => Cache::put('hl-'.$this->record->id, now()->timestamp, now()->addDays(7)))
+                    ->after(fn () => Cache::put('hl-light-'.$this->record->id, now()->timestamp, now()->addDays(7)))
                     ->label('Upload Logo Light'),
                 Action::make('upload-logo-dark')
                     ->extraAttributes([
@@ -248,7 +246,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
                         $action->label('Save');
                     })
-                    ->after(fn () => Cache::put('hl-'.$this->record->id, now()->timestamp, now()->addDays(7)))
+                    ->after(fn () => Cache::put('hl-dark-'.$this->record->id, now()->timestamp, now()->addDays(7)))
                     ->label('Upload Logo Dark'),
                 AttachAction::make()
                     ->color('primary')
@@ -310,7 +308,6 @@ final class Hub extends ManageRelatedRecords implements HasForms
                 ->collection('hub-logos-'.$mode)
                 ->disk(app()->isProduction() ? 'cloud' : 'public')
                 ->visibility('public')
-                ->customProperties(fn (): array => ['country' => $this->record->country])
                 ->image()
                 ->imageEditor()
                 ->required()
@@ -329,7 +326,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                 ))
                 ->after(fn () => (new LogoUploadedNotification($this->record))())
                 ->getUploadedFileNameForStorageUsing(
-                    fn (TemporaryUploadedFile $file): string => (string) $this->record->kod
+                    fn (TemporaryUploadedFile $file): string => $mode
                 ),
         ];
     }
