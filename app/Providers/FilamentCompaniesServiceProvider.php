@@ -82,7 +82,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->connectedAccounts()
                     ->manageBrowserSessions()
                     ->accountDeletion()
-                    ->profilePhotos()
+                    ->profilePhotos(disk: config('filament-tiptap-editor.disk'), storagePath: 'users/photos')
                     ->api()
                     ->companies(invitations: true)
                     ->autoAcceptInvitations()
