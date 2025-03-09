@@ -45,10 +45,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-//        Schema::table('qrs', function (Blueprint $table): void {
-//            $table->foreignUlid('qr_id')->nullable()->change()->index()->constrained('qrs');
-//        });
-
         // Fetch all Kod IDs and skip the first one
         $kodIds = DB::table('kods')
             ->orderBy('id') // Ensure IDs are in order

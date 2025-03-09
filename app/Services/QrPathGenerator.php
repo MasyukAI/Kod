@@ -42,7 +42,7 @@ final class QrPathGenerator implements PathGenerator
 
     private function getBasePath(Media $media): string
     {
-        if ($media->collection_name === 'qr-logos' || $media->collection_name === 'hub-qr-logos') {
+        if ($media->collection_name === 'kod-qr-logos' || $media->collection_name === 'hub-qr-logos') {
             $country = $media->custom_properties['country'] ?? null;
 
             $basePath = $media->collection_name;

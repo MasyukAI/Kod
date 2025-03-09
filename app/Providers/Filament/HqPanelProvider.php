@@ -38,9 +38,9 @@ final class HqPanelProvider extends PanelProvider
             ->brandLogoHeight('2.5rem')
             ->darkMode(true)
             ->defaultThemeMode(ThemeMode::Light)
-            ->brandLogo(Storage::url('images/ui/logo.png'))
-            ->darkModeBrandLogo(Storage::url('images/ui/logo-dark.png'))
-            ->favicon(Storage::url('images/ui/favicon.ico'))
+            ->brandLogo(Storage::url('ui/logo.png'))
+            ->darkModeBrandLogo(Storage::url('ui/logo-dark.png'))
+            ->favicon(Storage::url('ui/favicon.ico'))
             ->login(Login::class)
             ->breadcrumbs(false)
             ->colors([

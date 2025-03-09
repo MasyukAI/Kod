@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="application-name" content="< Kod >" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <link rel="icon" href="{{ Storage::url('images/ui/favicon.ico') }}" type="image/x-icon" />
+        <link rel="icon" href="{{ Storage::url('ui/favicon.ico') }}" type="image/x-icon" />
         <title>< Kod ></title>
         <style>
             /* Matrix-inspired green accents */
@@ -70,7 +70,7 @@
                 <a href="{{ config('app.url') }}" class="accent-green text-xl font-bold">
                     <img
                         alt="logo"
-                        :src="$store.theme.dark ? '{{ Storage::url('images/ui/logo-dark.png') }}' : '{{ Storage::url('images/ui/logo.png') }}'"
+                        :src="$store.theme.dark ? '{{ Storage::url('ui/logo-dark.png') }}' : '{{ Storage::url('ui/logo.png') }}'"
                         style="height: 2.5rem"
                     />
                 </a>

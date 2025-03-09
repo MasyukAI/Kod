@@ -1,5 +1,6 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
 @import '../panel.css';
+@import '../../utilities.css';
 @import '../app/app.css';
 
 @config 'tailwind.config.js';

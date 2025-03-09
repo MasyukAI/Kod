@@ -3,7 +3,7 @@
         <div class="px-2 py-3">
             <div class="h-12 w-12">
                 @php
-                    $imagePath = 'images/presets/' . strtolower($image) . '.svg';
+                    $imagePath = 'ui/presets/' . strtolower($image) . '.svg';
                 @endphp
 
                 <img

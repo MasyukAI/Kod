@@ -11,7 +11,7 @@
         data-type="page_item"
     >
         @php
-            $imagePath = 'images/presets/' . strtolower($sub->logo) . '.svg';
+            $imagePath = 'ui/presets/' . strtolower($sub->logo) . '.svg';
         @endphp
 
         <img

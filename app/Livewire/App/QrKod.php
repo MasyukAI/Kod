@@ -414,9 +414,9 @@ class QrKod extends Component implements HasForms
                                                 $this->tempLogo = null;
                                                 $set('logo', null);
                                             })
-                                            ->options(fn () => $this->kod->getMedia('system-qr-logos')
+                                            ->options(fn () => $this->kod->getMedia('qr-logos')
                                                 ->mapWithKeys(fn ($item) => [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()])->toArray())
-                                            ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('system-qr-logos')
+                                            ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('qr-logos')
                                                 ->filter(fn ($item): bool => str_contains($item->name, $search))
                                                 ->mapWithKeys(fn ($item) => [
                                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
@@ -430,10 +430,10 @@ class QrKod extends Component implements HasForms
                                         SpatieMediaLibraryFileUpload::make('logo')
                                             ->hiddenLabel()
                                             ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
-                                            ->collection(fn (): string => $this->is_hub ? 'hub-qr-logos' : 'qr-logos')
+                                            ->collection(fn (): string => $this->is_hub ? 'hub-qr-logos' : 'kod-qr-logos')
                                             ->columnSpanFull()
                                             ->preserveFilenames()
-                                            ->disk(app()->isProduction() ? 's3' : 'public')
+                                            ->disk(app()->isProduction() ? 'cloud' : 'public')
                                             ->visibility('public')
                                             ->customProperties(fn (): array => ['country' => $this->record->country])
                                             ->acceptedFileTypes(['image/png'])
@@ -572,9 +572,9 @@ class QrKod extends Component implements HasForms
             $gen->merge($this->tempLogo, $this->data['merge_percentage'] ?: 0.2, true);
         } elseif ($this->data['merge']) {
             if (app()->environment('production')) {
-                $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
+                $merge = Storage::url('ui/qr-logos/'.$this->data['merge']);
             } else {
-                $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
+                $merge = Storage::url('app/public/ui/qr-logos/'.$this->data['merge']);
             }
             $gen->merge($merge, (float) $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
         } elseif (! $this->is_hub && $this->record->qr?->hasMedia('qr-logos')) {
@@ -585,9 +585,9 @@ class QrKod extends Component implements HasForms
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, true);
         } else {
             if (app()->environment('production')) {
-                $merge = Storage::url('images/system-qr-logos/qr-logo.png');
+                $merge = Storage::url('ui/qr-logos/matrix.png');
             } else {
-                $merge = Storage::url('app/public/images/system-qr-logos/qr-logo.png');
+                $merge = Storage::url('app/public/ui/qr-logos/matrix.png');
             }
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
         }

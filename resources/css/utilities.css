@@ -21,4 +21,5 @@ input[type='number'] {
     -ms-user-select: none !important;
     -webkit-user-select: none !important;
     user-select: none !important;
+    -webkit-user-drag: none !important;
 }

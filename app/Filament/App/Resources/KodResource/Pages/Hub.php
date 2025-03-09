@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
@@ -115,21 +116,13 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('header')
-                    ->directory((new DirectoryBuilder($this->record, 'header'))())
-                    ->saveUploadedFileUsing(function ($file) {
-                        $extension = $file->getClientOriginalExtension();
-                        $filename = str($this->record->fullKod)
-                            ->replace('/', '-')
-                            ->append('-', now()->format('Ymd-His'))
-                            ->append('.', $extension)
-                            ->toString();
-
-                        return $file->storeAs(
-                            (new DirectoryBuilder($this->record, 'header'))(),
-                            $filename,
-                            config('filament-tiptap-editor.disk', 'public')
-                        );
-                    }),
+                    ->directory("kods/{$this->record->id}/hub-header")
+                    ->placeholder('Write something...')
+                    ->nodePlaceholders([
+                        'paragraph' => 'Start writing hub header...',
+                        'heading' => 'Insert a heading...',
+                    ])
+                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('headerData')
             ->model(HubZone::class);
@@ -140,21 +133,13 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('footer')
-                    ->directory((new DirectoryBuilder($this->record, 'footer'))())
-                    ->saveUploadedFileUsing(function ($file) {
-                        $extension = $file->getClientOriginalExtension();
-                        $filename = str($this->record->fullKod)
-                            ->replace('/', '-')
-                            ->append('-', now()->format('Ymd-His'))
-                            ->append('.', $extension)
-                            ->toString();
-
-                        return $file->storeAs(
-                            (new DirectoryBuilder($this->record, 'footer'))(),
-                            $filename,
-                            config('filament-tiptap-editor.disk', 'public')
-                        );
-                    }),
+                    ->directory("kods/{$this->record->id}/hub-footer")
+                    ->placeholder('Write something...')
+                    ->nodePlaceholders([
+                        'paragraph' => 'Start writing hub footer...',
+                        'heading' => 'Insert a heading...',
+                    ])
+                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('footerData')
             ->model(HubZone::class);
@@ -162,9 +147,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     public function saveHeader(): void
     {
+        $state = $this->headerForm->getState();
+
         HubZone::updateOrCreate(
             ['kod_id' => $this->record->id],
-            $this->headerForm->getState()
+            $state
         );
 
         Notification::make()
@@ -175,9 +162,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     public function saveFooter(): void
     {
+        $state = $this->footerForm->getState();
+
         HubZone::updateOrCreate(
             ['kod_id' => $this->record->id],
-            $this->footerForm->getState()
+            $state
         );
 
         Notification::make()
@@ -319,7 +308,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             SpatieMediaLibraryFileUpload::make('logo')
                 ->model($this->record)
                 ->collection('hub-logos-'.$mode)
-                ->disk(app()->isProduction() ? 's3' : 'public')
+                ->disk(app()->isProduction() ? 'cloud' : 'public')
                 ->visibility('public')
                 ->customProperties(fn (): array => ['country' => $this->record->country])
                 ->image()

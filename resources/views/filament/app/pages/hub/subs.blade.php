@@ -8,7 +8,7 @@
         $image = $classWithNamespace::logo($getRecord());
     }
 
-    $imagePath = 'images/presets/' . strtolower($image) . '.svg';
+    $imagePath = 'ui/presets/' . strtolower($image) . '.svg';
 @endphp
 
 <div class="mx-auto my-3 w-full max-w-3xl">

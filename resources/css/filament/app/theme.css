@@ -1,5 +1,6 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
 @import '../panel.css';
+@import '../../utilities.css';
 @import url('https://rsms.me/inter/inter.css');
 @import '/vendor/awcodes/filament-tiptap-editor/resources/css/plugin.css';
 @import 'app.css';

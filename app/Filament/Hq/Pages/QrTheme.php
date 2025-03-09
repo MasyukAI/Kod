@@ -360,7 +360,7 @@ final class QrTheme extends Page implements HasForms
                             ->live()
                             ->preload()
                             ->searchable()
-                            ->options(fn () => Cache::remember('system_qr_logos', now()->addWeek(), fn () => $this->kod->getMedia('system-qr-logos')
+                            ->options(fn () => Cache::remember('system_qr_logos', now()->addWeek(), fn () => $this->kod->getMedia('qr-logos')
                                 ->mapWithKeys(fn ($item) => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
@@ -368,7 +368,7 @@ final class QrTheme extends Page implements HasForms
                                     ])->render(),
                                 ])->toArray()))
                             ->afterStateUpdated(fn (): null => $this->tempLogo = null)
-                            ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('system-qr-logos')
+                            ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('qr-logos')
                                 ->filter(fn ($item): bool => str_contains($item->name, $search))
                                 ->mapWithKeys(fn ($item) => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
@@ -381,10 +381,10 @@ final class QrTheme extends Page implements HasForms
                                     ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
                                     ->required()
                                     ->model($this->kod)
-                                    ->collection('system-qr-logos')
+                                    ->collection('qr-logos')
                                     ->columnStart(1)
                                     ->preserveFilenames()
-                                    ->disk(app()->isProduction() ? 's3' : 'public')
+                                    ->disk(app()->isProduction() ? 'cloud' : 'public')
                                     ->visibility('public')
                                     ->acceptedFileTypes(['image/png'])
                                     ->imageEditor()
@@ -420,7 +420,7 @@ final class QrTheme extends Page implements HasForms
                             ->createOptionUsing(function (array $data) {
                                 $this->tempLogo = null;
 
-                                return $this->kod->getLastMedia('system-qr-logos')->file_name;
+                                return $this->kod->getLastMedia('qr-logos')->file_name;
                             }),
                         Select::make('merge_percentage')
                             ->placeholder(null)
@@ -528,16 +528,16 @@ final class QrTheme extends Page implements HasForms
             $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
         } elseif ($this->data['merge']) {
             if (app()->environment('production')) {
-                $merge = Storage::url('images/system-qr-logos/'.$this->data['merge']);
+                $merge = Storage::url('ui/qr-logos/'.$this->data['merge']);
             } else {
-                $merge = Storage::url('app/public/images/system-qr-logos/'.$this->data['merge']);
+                $merge = Storage::url('app/public/ui/qr-logos/'.$this->data['merge']);
             }
             $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         } else {
             if (app()->environment('production')) {
-                $merge = Storage::url('images/system-qr-logos/qr-logo.png');
+                $merge = Storage::url('ui/qr-logos/matrix.png');
             } else {
-                $merge = Storage::url('app/public/images/system-qr-logos/qr-logo.png');
+                $merge = Storage::url('app/public/ui/qr-logos/matrix.png');
             }
             $gen->merge($merge, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.2, app()->environment('production'));
         }

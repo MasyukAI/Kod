@@ -84,7 +84,7 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'Xiaohongshu', 'sub' => 'xiaohongshu', 'prefix' => 'www.xiaohongshu.com/user/profile/'],
             ['action_type_id' => 2, 'name' => 'Bigo Live', 'sub' => 'bigolive', 'prefix' => 'www.bigo.tv/user/'], // allnumber
             ['action_type_id' => 2, 'name' => 'Picsart', 'sub' => 'picsart', 'prefix' => 'picsart.com/u/'],
-            ['action_type_id' => 2, 'name' => 'Pinkery', 'sub' => 'pinkery', 'prefix' => 'pinkary.com/@'],
+            ['action_type_id' => 2, 'name' => 'Pinkary', 'sub' => 'pinkary', 'prefix' => 'pinkary.com/@'],
             ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/'], // allnumber
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@'],
             ['action_type_id' => 2, 'name' => 'Mix', 'sub' => 'mix', 'prefix' => 'mix.com/'],

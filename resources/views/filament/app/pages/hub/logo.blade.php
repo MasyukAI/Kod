@@ -3,11 +3,11 @@
 
     $lightImageUrl = $record->hasMedia('hub-logos-light')
         ? $record->getFirstMediaUrl('hub-logos-light') . '?v=' . now()->timestamp
-        : Storage::url('images/ui/logo.png');
+        : Storage::url('ui/logo.png');
 
     $darkImageUrl = $record->hasMedia('hub-logos-dark')
         ? $record->getFirstMediaUrl('hub-logos-dark') . '?v=' . now()->timestamp
-        : Storage::url('images/ui/logo-dark.png');
+        : Storage::url('ui/logo-dark.png');
 @endphp
 
 <div>
