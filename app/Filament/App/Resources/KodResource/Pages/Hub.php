@@ -13,6 +13,7 @@ use App\Notifications\Hub\LogoUploadedNotification;
 use App\Notifications\Hub\SubAttachedNotification;
 use App\Notifications\Hub\SubDetachedNotification;
 use App\Services\ActionTypeParser;
+use App\Services\DirectoryBuilder;
 use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Forms\Components\Select;
@@ -114,14 +115,21 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('header')
-                    ->maxContentWidth('3xl'),
-//                    ->tools([]) // individual tools to use in the editor, overwrites profile
-//                    ->disk('string') // optional, defaults to config setting
-//                    ->directory('string or Closure returning a string') // optional, defaults to config setting
-//                    ->acceptedFileTypes(['array of file types']) // optional, defaults to config setting
-//                    ->maxSize(2048) // optional, defaults to config setting
-//                    ->output(TiptapOutput::Html) // optional, change the format for saved data, default is html
-//                    ->maxContentWidth('5xl')
+                    ->directory((new DirectoryBuilder($this->record, 'header'))())
+                    ->saveUploadedFileUsing(function ($file) {
+                        $extension = $file->getClientOriginalExtension();
+                        $filename = str($this->record->fullKod)
+                            ->replace('/', '-')
+                            ->append('-', now()->format('Ymd-His'))
+                            ->append('.', $extension)
+                            ->toString();
+
+                        return $file->storeAs(
+                            (new DirectoryBuilder($this->record, 'header'))(),
+                            $filename,
+                            config('filament-tiptap-editor.disk', 'public')
+                        );
+                    }),
             ])
             ->statePath('headerData')
             ->model(HubZone::class);
@@ -132,15 +140,21 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('footer')
-                    ->profile('default')
-                    ->maxContentWidth('3xl'),
-//                    ->tools([]) // individual tools to use in the editor, overwrites profile
-//                    ->disk('string') // optional, defaults to config setting
-//                    ->directory('string or Closure returning a string') // optional, defaults to config setting
-//                    ->acceptedFileTypes(['array of file types']) // optional, defaults to config setting
-//                    ->maxSize(2048) // optional, defaults to config setting
-//                    ->output(TiptapOutput::Html) // optional, change the format for saved data, default is html
-//                    ->maxContentWidth('5xl')
+                    ->directory((new DirectoryBuilder($this->record, 'footer'))())
+                    ->saveUploadedFileUsing(function ($file) {
+                        $extension = $file->getClientOriginalExtension();
+                        $filename = str($this->record->fullKod)
+                            ->replace('/', '-')
+                            ->append('-', now()->format('Ymd-His'))
+                            ->append('.', $extension)
+                            ->toString();
+
+                        return $file->storeAs(
+                            (new DirectoryBuilder($this->record, 'footer'))(),
+                            $filename,
+                            config('filament-tiptap-editor.disk', 'public')
+                        );
+                    }),
             ])
             ->statePath('footerData')
             ->model(HubZone::class);

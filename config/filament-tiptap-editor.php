@@ -64,17 +64,17 @@ return [
     |
     */
     'accepted_file_types' => ['image/jpeg', 'image/jpg', 'image/gif', 'image/png', 'image/webp', 'image/svg+xml', 'application/pdf'],
-    'disk' => 'cloud',
-    'directory' => 'images/hubs',
+    'disk' => env('TIPTAP_DISK', 'public'),
+    'directory' => 'tiptap',
     'visibility' => 'public',
     'preserve_file_names' => false,
-    'max_file_size' => 2042,
+    'max_file_size' => 300,
     'min_file_size' => 0,
     'image_resize_mode' => null,
     'image_crop_aspect_ratio' => null,
     'image_resize_target_width' => null,
     'image_resize_target_height' => null,
-    'use_relative_paths' => false,
+    'use_relative_paths' => env('TIPTAP_USE_RELATIVE_PATHS', true),
 
     /*
     |--------------------------------------------------------------------------
