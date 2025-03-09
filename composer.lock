@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2a422484c68c2ec50014f7099ae54d48",
+    "content-hash": "fee511ffb228dc806571f29df46f8460",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -7807,13 +7807,13 @@
             "version": "dev-master",
             "source": {
                 "type": "git",
-                "url": "https://github.com/leandrocfe/filament-apex-charts.git",
-                "reference": "3827a37423e4a2c36b920ae219284c2af6bd7078"
+                "url": "https://github.com/sairiz/filament-apex-charts.git",
+                "reference": "b1cba95bc7bbf747bb7adb4839c8bb26e07983d7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/leandrocfe/filament-apex-charts/zipball/3827a37423e4a2c36b920ae219284c2af6bd7078",
-                "reference": "3827a37423e4a2c36b920ae219284c2af6bd7078",
+                "url": "https://api.github.com/repos/sairiz/filament-apex-charts/zipball/b1cba95bc7bbf747bb7adb4839c8bb26e07983d7",
+                "reference": "b1cba95bc7bbf747bb7adb4839c8bb26e07983d7",
                 "shasum": ""
             },
             "require": {
@@ -7839,12 +7839,12 @@
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "FilamentApexCharts": "Leandrocfe\\FilamentApexCharts\\Facades\\FilamentApexCharts"
-                    },
                     "providers": [
                         "Leandrocfe\\FilamentApexCharts\\FilamentApexChartsServiceProvider"
-                    ]
+                    ],
+                    "aliases": {
+                        "FilamentApexCharts": "Leandrocfe\\FilamentApexCharts\\Facades\\FilamentApexCharts"
+                    }
                 }
             },
             "autoload": {
@@ -7852,7 +7852,28 @@
                     "Leandrocfe\\FilamentApexCharts\\": "src"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Leandrocfe\\FilamentApexCharts\\Tests\\": "tests"
+                }
+            },
+            "scripts": {
+                "post-autoload-dump": [
+                    "@php ./vendor/bin/testbench package:discover --ansi"
+                ],
+                "analyse": [
+                    "vendor/bin/phpstan analyse"
+                ],
+                "test": [
+                    "vendor/bin/pest"
+                ],
+                "test-coverage": [
+                    "vendor/bin/pest --coverage"
+                ],
+                "format": [
+                    "vendor/bin/pint"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -7872,10 +7893,9 @@
                 "leandrocfe"
             ],
             "support": {
-                "issues": "https://github.com/leandrocfe/filament-apex-charts/issues",
-                "source": "https://github.com/leandrocfe/filament-apex-charts/tree/master"
+                "source": "https://github.com/sairiz/filament-apex-charts/tree/master"
             },
-            "time": "2025-03-01T13:34:10+00:00"
+            "time": "2025-03-09T20:26:06+00:00"
         },
         {
             "name": "livewire/livewire",
@@ -18465,16 +18485,16 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.1.7",
+            "version": "2.1.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan.git",
-                "reference": "12567f91a74036d56ba0af6d56c8e73ac0e8d850"
+                "reference": "f9adff3b87c03b12cc7e46a30a524648e497758f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/12567f91a74036d56ba0af6d56c8e73ac0e8d850",
-                "reference": "12567f91a74036d56ba0af6d56c8e73ac0e8d850",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/f9adff3b87c03b12cc7e46a30a524648e497758f",
+                "reference": "f9adff3b87c03b12cc7e46a30a524648e497758f",
                 "shasum": ""
             },
             "require": {
@@ -18519,7 +18539,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-03-05T13:43:55+00:00"
+            "time": "2025-03-09T09:30:48+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
