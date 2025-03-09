@@ -99,7 +99,7 @@ class QrKod extends Component implements HasForms
             'gradient_from' => null,
             'gradient_to' => null,
             'gradient_type' => null,
-            'is_eye_color' => true,
+            'is_eye_color' => false,
             'eye_color_inner_0' => null,
             'eye_color_outer_0' => null,
             'eye_color_inner_1' => null,
@@ -184,7 +184,7 @@ class QrKod extends Component implements HasForms
                                 ->label('Delete Logo')
                                 ->visible(fn (): bool => $this->is_hub
                                     ? ($this->record->qrHub?->hasMedia('hub-qr-logos') ?? false)
-                                    : ($this->record->qr?->hasMedia('qr-logos') ?? false)
+                                    : ($this->record->qr?->hasMedia('kod-qr-logos') ?? false)
                                 )->requiresConfirmation()
                                 ->modalDescription('Are you sure you want to delete the logo?')
                                 ->color('primary')
@@ -435,7 +435,6 @@ class QrKod extends Component implements HasForms
                                             ->preserveFilenames()
                                             ->disk(app()->isProduction() ? 'cloud' : 'public')
                                             ->visibility('public')
-                                            ->customProperties(fn (): array => ['country' => $this->record->country])
                                             ->acceptedFileTypes(['image/png'])
                                             ->imageEditor()
                                             ->maxSize(50)
@@ -465,7 +464,7 @@ class QrKod extends Component implements HasForms
                                             ))
                                             ->label('Upload Logo')
                                             ->getUploadedFileNameForStorageUsing(
-                                                fn (TemporaryUploadedFile $file): string => $this->record->kod.'.png'
+                                                fn (TemporaryUploadedFile $file): string => 'logo.png'
                                             ),
                                     ]),
                             ]),
@@ -567,27 +566,31 @@ class QrKod extends Component implements HasForms
 
         $gen->errorCorrection('H');
 
+        $mediaId = 0;
+
         if ($this->tempLogo && file_exists($this->tempLogo)) {
             $merge = $this->tempLogo;
-            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ?: 0.2, true);
+            $gen->merge($this->tempLogo, (float)$this->data['merge_percentage'] ?: 0.2, true);
         } elseif ($this->data['merge']) {
             if (app()->environment('production')) {
                 $merge = Storage::url('ui/qr-logos/'.$this->data['merge']);
             } else {
-                $merge = Storage::url('app/public/ui/qr-logos/'.$this->data['merge']);
+                $merge = Storage::disk('local')->url('app/public/ui/qr-logos/'.$this->data['merge']);
             }
             $gen->merge($merge, (float) $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
-        } elseif (! $this->is_hub && $this->record->qr?->hasMedia('qr-logos')) {
-            $merge = $this->record->qr->getFirstMediaUrl('qr-logos');
+        } elseif (! $this->is_hub && $this->record->qr?->hasMedia('kod-qr-logos')) {
+            $mediaId = $this->record->qr->getFirstMedia('kod-qr-logos')->id;
+            $merge = $this->record->qr->getFirstMediaUrl('kod-qr-logos');
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, true);
         } elseif ($this->is_hub && $this->record->qrHub?->hasMedia('hub-qr-logos')) {
+            $mediaId = $this->record->qr->getFirstMedia('hub-qr-logos')->id;
             $merge = $this->record->qrHub->getFirstMediaUrl('hub-qr-logos');
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, true);
         } else {
             if (app()->environment('production')) {
                 $merge = Storage::url('ui/qr-logos/matrix.png');
             } else {
-                $merge = Storage::url('app/public/ui/qr-logos/matrix.png');
+                $merge = Storage::disk('local')->url('app/public/ui/qr-logos/matrix.png');
             }
             $gen->merge($merge, $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
         }
@@ -597,6 +600,7 @@ class QrKod extends Component implements HasForms
             'is_hub' => $this->is_hub,
             'data' => $this->data,
             'merge' => $merge,
+            'media' => $mediaId,
         ]));
 
         return Cache::remember($cacheKey, now()->addMinutes(30), fn () => $gen->generate($this->link.'?qr'));
@@ -630,7 +634,7 @@ class QrKod extends Component implements HasForms
             if ($this->is_hub) {
                 $media = $this->record->qrHub?->getFirstMedia('hub-qr-logos');
             } else {
-                $media = $this->record->qr?->getFirstMedia('qr-logos');
+                $media = $this->record->qr?->getFirstMedia('kod-qr-logos');
             }
 
             if ($media) {
@@ -648,6 +652,8 @@ class QrKod extends Component implements HasForms
 
     public function clear(): void
     {
+        $this->tempLogo = null;
+
         $data = Qr::where('kod_id', $this->record->id)
             ->where('is_hub', $this->is_hub)
             ->where('is_theme', false)
@@ -664,6 +670,8 @@ class QrKod extends Component implements HasForms
 
     public function resetQr(): void
     {
+        $this->tempLogo = null;
+
         $data = $this->form->getState();
 
         // Define the attributes for the `updateOrCreate` lookup

@@ -4,69 +4,43 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
 final class QrPathGenerator implements PathGenerator
 {
-    /*
-     * Get the path for the given media, relative to the root storage path.
-     */
+    private const string SYSTEM_QR_LOGOS = 'qr-logos';
+    private const string KOD_QR_LOGOS = 'kod-qr-logos';
+    private const string HUB_QR_LOGOS = 'hub-qr-logos';
+
     public function getPath(Media $media): string
     {
         return $this->getBasePath($media).'/';
     }
-
-    /*
-     * Get a unique base path for the given media.
-     */
 
     public function getPathForConversions(Media $media): string
     {
         return $this->getBasePath($media).'/conversions/';
     }
 
-    /*
-     * Get the path for conversions of the given media, relative to the root storage path.
-     */
-
     public function getPathForResponsiveImages(Media $media): string
     {
         return $this->getBasePath($media).'/responsive-images/';
     }
 
-    /*
-     * Get the path for responsive images of the given media, relative to the root storage path.
-     */
-
     private function getBasePath(Media $media): string
     {
-        if ($media->collection_name === 'kod-qr-logos' || $media->collection_name === 'hub-qr-logos') {
-            $country = $media->custom_properties['country'] ?? null;
+        return match ($media->collection_name) {
+            self::SYSTEM_QR_LOGOS => 'ui/qr-logos',
+            self::KOD_QR_LOGOS => "kods/{$media->model_id}/kod-qr-logos",
+            self::HUB_QR_LOGOS => "kods/{$media->model_id}/hub-qr-logos",
+            default => $this->getDefaultPath($media),
+        };
+    }
 
-            $basePath = $media->collection_name;
-
-            if ($media->custom_properties['country']) {
-                $basePath .= '/'.$country;
-            }
-
-            if (Str::startsWith($media->file_name, 'kod') || Str::endsWith($media->file_name, 'kod.png')) {
-                $position = Str::startsWith($media->file_name, 'kod') ? 3 : 0;
-                $basePath .= '/kod/'.Str::lower(Str::substr($media->file_name, $position, 1));
-            } else {
-                $basePath .= '/'.Str::lower(Str::substr($media->file_name, 0, 1));
-            }
-
-            return $basePath;
-        }
-
+    private function getDefaultPath(Media $media): string
+    {
         $prefix = config('media-library.prefix', '');
-
-        if ($prefix !== '') {
-            return $prefix.'/'.$media->getKey();
-        }
-
-        return $media->getKey();
+        return $prefix !== '' ? $prefix.'/'.$media->getKey() : $media->getKey();
     }
 }

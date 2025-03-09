@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
 final class KodPathGenerator implements PathGenerator
 {
     private const string SYSTEM_QR_LOGOS = 'qr-logos';
+
     private const string HUB_LOGOS_LIGHT = 'hub-logos-light';
+
     private const string HUB_LOGOS_DARK = 'hub-logos-dark';
 
     /*
@@ -55,34 +56,15 @@ final class KodPathGenerator implements PathGenerator
 
     private function getHubLogoPath(Media $media): string
     {
-        $basePath = $media->collection_name;
-        $country = $media->custom_properties['country'] ?? null;
+        $kodId = $media->model_id;
 
-        if ($country) {
-            $basePath .= "/{$country}";
-        }
-
-        return $basePath . $this->getFileNameSubPath($media->file_name);
-    }
-
-    private function getFileNameSubPath(string $fileName): string
-    {
-        $isKodFile = Str::startsWith($fileName, 'kod') || Str::endsWith($fileName, 'kod');
-
-        if ($isKodFile) {
-            $position = Str::startsWith($fileName, 'kod') ? 3 : 0;
-            return '/kod/' . Str::lower(Str::substr($fileName, $position, 1));
-        }
-
-        return '/' . Str::lower(Str::substr($fileName, 0, 1));
+        return "kods/{$kodId}/hub-logos";
     }
 
     private function getDefaultPath(Media $media): string
     {
         $prefix = config('media-library.prefix', '');
 
-        return $prefix !== ''
-            ? $prefix . '/' . $media->getKey()
-            : $media->getKey();
+        return $prefix !== '' ? $prefix.'/'.$media->getKey() : $media->getKey();
     }
 }

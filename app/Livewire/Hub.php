@@ -10,7 +10,6 @@ use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Services\ActionTypeParser;
 use App\Traits\HasLogSession;
-use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
@@ -338,48 +337,19 @@ final class Hub extends Component
 
     /**
      * Build or retrieve the logo/image URL for the current kod.
-     *
-     * @param  string  $kodId  The internal Kod ID.
      */
-    protected function buildImageUrl(string $kodId, string $mode): ?string
+    protected function buildImageUrl(string $kodId, string $mode): string
     {
-        $disk = app()->isProduction() ? 'cloud' : 'public';
-        $endpoint = config('filesystems.disks.'.$disk.'.url').'/';
-        $logoPath = 'hub-logos-'.$mode;
+        $kod = KodModel::with(['media' => function ($query) use ($mode) {
+            $query->where('collection_name', 'hub-logos-'.$mode);
+        }])->find($kodId);
 
-        // If we have a country code, nest that
-        if ($this->country) {
-            $logoPath .= '/'.$this->country;
+        if ($kod && $kod->hasMedia('hub-logos-'.$mode)) {
+            return $kod->getFirstMediaUrl('hub-logos-'.$mode)
+                .'?v='.Cache::get('hl-'.$mode.'-'.$kodId, now()->timestamp);
         }
 
-        // Determine the subfolder path (kod-specific)
-        if (Str::startsWith($this->parsedKod, 'kod')) {
-            // e.g. "kod123" => start at index 3 => '1'
-            $character = Str::substr($this->parsedKod, 3, 1);
-            $logoPath .= '/kod/'.Str::lower($character).'/'.$this->parsedKod;
-        } elseif (Str::endsWith($this->parsedKod, 'kod')) {
-            // e.g. "abcKod" => index is length - 3 => 'abc'
-            $character = Str::substr($this->parsedKod, 0, 1);
-            $logoPath .= '/kod/'.Str::lower($character).'/'.$this->parsedKod;
-        } else {
-            // e.g. "abc123" => use first character as directory
-            $logoPath .= '/'.Str::lower(Str::substr($this->parsedKod, 0, 1)).'/'.$this->parsedKod;
-        }
-
-        try {
-            $disk = app()->isProduction() ? 'cloud' : 'public';
-            $fileExists = Storage::disk($disk)->exists($logoPath);
-        } catch (Exception) {
-            $fileExists = false;
-        }
-
-        // Attempt to fetch version from cache
-        $version = Cache::get('hl-'.$kodId, '1');
-
-        // If file exists on Spaces, append ?v=xxx to use correct cached version
-        return $fileExists
-            ? $endpoint.$logoPath.'?v='.$version
-            : null;
+        return Storage::url($mode === 'dark' ? 'ui/logo-dark.png' : 'ui/logo.png');
     }
 
     /**
