@@ -129,6 +129,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/laravel-verify-new-email.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/filament-apex-charts.git"
         }
     ],
     "autoload": {
