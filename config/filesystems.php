@@ -47,20 +47,7 @@ return [
             'throw' => false,
         ],
 
-        // 's3' => [
-        //     'driver' => 's3',
-        //     'key' => env('AWS_ACCESS_KEY_ID'),
-        //     'secret' => env('AWS_SECRET_ACCESS_KEY'),
-        //     'region' => env('AWS_DEFAULT_REGION'),
-        //     'bucket' => env('AWS_BUCKET'),
-        //     'url' => env('AWS_URL'),
-        //     'endpoint' => env('AWS_ENDPOINT'),
-        //     'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-        //     'throw' => false,
-        //     'report' => false,
-        // ],
-
-        'r2' => [
+        's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
@@ -73,16 +60,29 @@ return [
             'report' => false,
         ],
 
-        // 'spaces' => [
+        // 'r2' => [
         //     'driver' => 's3',
-        //     'key' => env('DIGITALOCEAN_SPACES_KEY'),
-        //     'secret' => env('DIGITALOCEAN_SPACES_SECRET'),
-        //     'endpoint' => env('DIGITALOCEAN_SPACES_ENDPOINT'),
-        //     'region' => env('DIGITALOCEAN_SPACES_REGION'),
-        //     'bucket' => env('DIGITALOCEAN_SPACES_BUCKET'),
-        //     'url' => env('DIGITALOCEAN_SPACES_URL'),
-        //     'visibility' => 'public',
+        //     'key' => env('AWS_ACCESS_KEY_ID'),
+        //     'secret' => env('AWS_SECRET_ACCESS_KEY'),
+        //     'region' => env('AWS_DEFAULT_REGION'),
+        //     'bucket' => env('AWS_BUCKET'),
+        //     'url' => env('AWS_URL'),
+        //     'endpoint' => env('AWS_ENDPOINT'),
+        //     'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+        //     'throw' => false,
+        //     'report' => false,
         // ],
+
+        'spaces' => [
+            'driver' => 's3',
+            'key' => env('DIGITALOCEAN_SPACES_KEY'),
+            'secret' => env('DIGITALOCEAN_SPACES_SECRET'),
+            'endpoint' => env('DIGITALOCEAN_SPACES_ENDPOINT'),
+            'region' => env('DIGITALOCEAN_SPACES_REGION'),
+            'bucket' => env('DIGITALOCEAN_SPACES_BUCKET'),
+            'url' => env('DIGITALOCEAN_SPACES_URL'),
+            'visibility' => 'public',
+        ],
     ],
 
     /*
