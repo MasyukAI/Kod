@@ -64,7 +64,7 @@ return [
     |
     */
     'accepted_file_types' => ['image/jpeg', 'image/jpg', 'image/gif', 'image/png', 'image/webp', 'image/svg+xml', 'application/pdf'],
-    'disk' => 'spaces',
+    'disk' => 'public',
     'directory' => 'images/hubs',
     'visibility' => 'public',
     'preserve_file_names' => false,
