@@ -28,11 +28,16 @@ final class DisplayMessage implements ActionTypeInterface
     {
         return [
             TiptapEditor::make('message')
-//                ->tooltip('Characters includes underlying HTML tags')
-//                ->hint(fn ($state, $component): string => ($state !== null ? $component->getMaxLength() - mb_strlen((string) $state) : $component->getMaxLength()).' characters remaining')
-//                ->maxLength(3000)
+               ->directory("kods/{$ownerRecord->id}/actions")
+                    ->placeholder('Write something...')
+                    ->nodePlaceholders([
+                        'paragraph' => 'Start writing your message...',
+                        'heading' => 'Insert a heading...',
+                    ])
+                    ->extraInputAttributes(['style' => 'min-height: 12rem;'])
                 ->label('Message')
                 ->columnSpanFull()
+
 //                ->live(debounce: 250)
 //                ->afterStateUpdated(function ($state): void {
 //                    // Ensure $state is always a string
