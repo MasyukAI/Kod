@@ -60,7 +60,6 @@ class QrKod extends Component implements HasForms
 
     public ?string $tempLogo = null;
 
-    #[Computed]
     public function qrCode()
     {
         return base64_encode((string) $this->qr()->__toString());
@@ -134,7 +133,7 @@ class QrKod extends Component implements HasForms
                     Section::make([
                         Placeholder::make('qr')
                             ->hiddenLabel()
-                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.$this->qrCode.'" alt="qr" />')),
+                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.$this->qrCode().'" alt="qr" />')),
                         Select::make('qr_id')
                             ->label('Theme')
                             ->options(fn () => Cache::remember('qr_theme', now()->addDays(7), function () {
