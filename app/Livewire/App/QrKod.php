@@ -175,9 +175,7 @@ class QrKod extends Component implements HasForms
                                     if ($data) {
                                         $data['qr_id'] = $state;
 
-                                        $this->data = $data;
-
-//                                        $this->form->fill($data);
+                                        $this->form->fill($data);
                                     }
                                 }
                             })
