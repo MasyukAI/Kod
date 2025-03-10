@@ -69,52 +69,25 @@ class QrKod extends Component implements HasForms
     {
         $this->kod = Kod::withoutGlobalScope('owner')->first();
 
+        $defaults = $this->defineTheDefaultValuesForAllFields();
+
+        // Fetch the data from the database
         $data = Qr::where('kod_id', $this->record->id)
             ->where('is_theme', false)
             ->where('is_hub', $this->is_hub)
             ->first();
 
-        $this->form->fill($data ? $data->only([
-            'qr_id',
-            'eye',
-            'style',
-            'style_size',
-            'color',
-            'background_color',
-            'is_gradient',
-            'gradient_from',
-            'gradient_to',
-            'gradient_type',
-            'is_eye_color',
-            'eye_color_inner_0',
-            'eye_color_outer_0',
-            'eye_color_inner_1',
-            'eye_color_outer_1',
-            'eye_color_inner_2',
-            'eye_color_outer_2',
-            'merge',
-            'merge_percentage',
-        ]) : [
-            'qr_id' => null,
-            'eye' => null,
-            'style' => null,
-            'style_size' => null,
-            'color' => null,
-            'background_color' => null,
-            'is_gradient' => false,
-            'gradient_from' => null,
-            'gradient_to' => null,
-            'gradient_type' => null,
-            'is_eye_color' => false,
-            'eye_color_inner_0' => null,
-            'eye_color_outer_0' => null,
-            'eye_color_inner_1' => null,
-            'eye_color_outer_1' => null,
-            'eye_color_inner_2' => null,
-            'eye_color_outer_2' => null,
-            'merge' => null,
-            'merge_percentage' => null,
-        ]);
+        // Prepare the attributes to fill the form
+        if ($data) {
+            // If $data exists, fill it with defaults and extract only the desired keys
+            $attributes = $data->fill($defaults)->only(array_keys($defaults));
+        } else {
+            // If $data is null, use the defaults directly
+            $attributes = $defaults;
+        }
+
+        // Fill the form with the prepared attributes
+        $this->form->fill($attributes);
 
         $this->link = $this->is_hub ? $this->record->hubUrl : $this->record->url;
     }
@@ -150,33 +123,21 @@ class QrKod extends Component implements HasForms
                             }))
                             ->afterStateUpdated(function ($state): void {
                                 if ($state) {
-                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), fn () => Qr::find($state)?->only([
-                                        'qr_id',
-                                        'eye',
-                                        'style',
-                                        'style_size',
-                                        'color',
-                                        'background_color',
-                                        'is_gradient',
-                                        'gradient_from',
-                                        'gradient_to',
-                                        'gradient_type',
-                                        'is_eye_color',
-                                        'eye_color_inner_0',
-                                        'eye_color_outer_0',
-                                        'eye_color_inner_1',
-                                        'eye_color_outer_1',
-                                        'eye_color_inner_2',
-                                        'eye_color_outer_2',
-                                        'merge',
-                                        'merge_percentage',
-                                    ]));
+                                    $defaults = $this->defineTheDefaultValuesForAllFields();
 
-                                    if ($data) {
-                                        $data['qr_id'] = $state;
+                                    // Fetch or cache the data
+                                    $data = Cache::remember("qr_data_$state", now()->addDays(7), function () use ($state, $defaults) {
+                                        $qr = Qr::find($state);
+                                        if ($qr) {
+                                            // Fill the model with defaults, then extract only the desired keys
+                                            return $qr->fill($defaults)->only(array_keys($defaults));
+                                        }
+                                        // If no record is found, return defaults with qr_id set to $state
+                                        return array_merge($defaults, ['qr_id' => $state]);
+                                    });
 
-                                        $this->form->fill($data);
-                                    }
+                                    // $data is guaranteed to have all keys at this point
+                                    $this->form->fill($data);
                                 }
                             })
                             ->live(),
@@ -732,5 +693,35 @@ class QrKod extends Component implements HasForms
         $hexColorRegex = '/^#(?:[0-9a-fA-F]{3}){1,2}$/';
 
         return $hex && preg_match($hexColorRegex, (string) $hex) === 1;
+    }
+
+    /**
+     * @return array
+     */
+    public function defineTheDefaultValuesForAllFields(): array
+    {
+// Define the default values for all fields
+        $defaults = [
+            'qr_id' => null,
+            'eye' => null,
+            'style' => null,
+            'style_size' => null,
+            'color' => null,
+            'background_color' => null,
+            'is_gradient' => false,
+            'gradient_from' => null,
+            'gradient_to' => null,
+            'gradient_type' => null,
+            'is_eye_color' => false,
+            'eye_color_inner_0' => null,
+            'eye_color_outer_0' => null,
+            'eye_color_inner_1' => null,
+            'eye_color_outer_1' => null,
+            'eye_color_inner_2' => null,
+            'eye_color_outer_2' => null,
+            'merge' => null,
+            'merge_percentage' => null,
+        ];
+        return $defaults;
     }
 }
