@@ -275,16 +275,16 @@
         },
         {
             "name": "awcodes/filament-tiptap-editor",
-            "version": "v3.5.9",
+            "version": "v3.5.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/awcodes/filament-tiptap-editor.git",
-                "reference": "7c401aa7ffe7672fe23c5a30fb65deae3e9201fb"
+                "reference": "95b99dd30fe1b6672957b5a9e83e598a08c0423b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/awcodes/filament-tiptap-editor/zipball/7c401aa7ffe7672fe23c5a30fb65deae3e9201fb",
-                "reference": "7c401aa7ffe7672fe23c5a30fb65deae3e9201fb",
+                "url": "https://api.github.com/repos/awcodes/filament-tiptap-editor/zipball/95b99dd30fe1b6672957b5a9e83e598a08c0423b",
+                "reference": "95b99dd30fe1b6672957b5a9e83e598a08c0423b",
                 "shasum": ""
             },
             "require": {
@@ -345,7 +345,7 @@
             ],
             "support": {
                 "issues": "https://github.com/awcodes/filament-tiptap-editor/issues",
-                "source": "https://github.com/awcodes/filament-tiptap-editor/tree/v3.5.9"
+                "source": "https://github.com/awcodes/filament-tiptap-editor/tree/v3.5.10"
             },
             "funding": [
                 {
@@ -353,7 +353,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-02-25T14:52:20+00:00"
+            "time": "2025-03-10T13:21:57+00:00"
         },
         {
             "name": "awcodes/light-switch",
@@ -484,16 +484,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.342.2",
+            "version": "3.342.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "ef66e0fdba9e7f786a7b1e522f847d76d0320e89"
+                "reference": "c4dcf34bedbd9727bdd99a38d6c4f386a3ca2bbc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/ef66e0fdba9e7f786a7b1e522f847d76d0320e89",
-                "reference": "ef66e0fdba9e7f786a7b1e522f847d76d0320e89",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/c4dcf34bedbd9727bdd99a38d6c4f386a3ca2bbc",
+                "reference": "c4dcf34bedbd9727bdd99a38d6c4f386a3ca2bbc",
                 "shasum": ""
             },
             "require": {
@@ -575,9 +575,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.342.2"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.342.3"
             },
-            "time": "2025-03-07T19:12:43+00:00"
+            "time": "2025-03-10T18:12:55+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -8274,16 +8274,16 @@
         },
         {
             "name": "malzariey/filament-daterangepicker-filter",
-            "version": "3.2.1",
+            "version": "3.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/malzariey/filament-daterangepicker-filter.git",
-                "reference": "990c9b2a756d1adb0c851b5fc10e0dda6b5c7f2c"
+                "reference": "4108b1f465d77d2a88ea637ded37d7e99523a3bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/malzariey/filament-daterangepicker-filter/zipball/990c9b2a756d1adb0c851b5fc10e0dda6b5c7f2c",
-                "reference": "990c9b2a756d1adb0c851b5fc10e0dda6b5c7f2c",
+                "url": "https://api.github.com/repos/malzariey/filament-daterangepicker-filter/zipball/4108b1f465d77d2a88ea637ded37d7e99523a3bc",
+                "reference": "4108b1f465d77d2a88ea637ded37d7e99523a3bc",
                 "shasum": ""
             },
             "require": {
@@ -8328,7 +8328,7 @@
             ],
             "support": {
                 "issues": "https://github.com/malzariey/filament-daterangepicker-filter/issues",
-                "source": "https://github.com/malzariey/filament-daterangepicker-filter/tree/3.2.1"
+                "source": "https://github.com/malzariey/filament-daterangepicker-filter/tree/3.2.3"
             },
             "funding": [
                 {
@@ -8336,7 +8336,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-02-25T12:48:10+00:00"
+            "time": "2025-03-10T12:23:59+00:00"
         },
         {
             "name": "masterminds/html5",
@@ -16128,16 +16128,16 @@
         },
         {
             "name": "ysfkaya/filament-phone-input",
-            "version": "v3.1.6",
+            "version": "v3.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ysfkaya/filament-phone-input.git",
-                "reference": "ef62396a0f75ffa36ff1b3abe2cb35bbee3c84de"
+                "reference": "2ebfe07c7a0e033fc0932a46841dc8ad3f80ee08"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ysfkaya/filament-phone-input/zipball/ef62396a0f75ffa36ff1b3abe2cb35bbee3c84de",
-                "reference": "ef62396a0f75ffa36ff1b3abe2cb35bbee3c84de",
+                "url": "https://api.github.com/repos/ysfkaya/filament-phone-input/zipball/2ebfe07c7a0e033fc0932a46841dc8ad3f80ee08",
+                "reference": "2ebfe07c7a0e033fc0932a46841dc8ad3f80ee08",
                 "shasum": ""
             },
             "require": {
@@ -16186,9 +16186,9 @@
             ],
             "support": {
                 "issues": "https://github.com/ysfkaya/filament-phone-input/issues",
-                "source": "https://github.com/ysfkaya/filament-phone-input/tree/v3.1.6"
+                "source": "https://github.com/ysfkaya/filament-phone-input/tree/v3.1.7"
             },
-            "time": "2025-02-22T11:18:50+00:00"
+            "time": "2025-03-10T17:10:49+00:00"
         }
     ],
     "packages-dev": [
