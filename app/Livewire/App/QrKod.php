@@ -62,7 +62,7 @@ class QrKod extends Component implements HasForms
 
     public function qrCode()
     {
-        return base64_encode((string) $this->qr()->__toString());
+        return base64_encode($this->qr()->__toString());
     }
 
     public function mount(): void
@@ -175,7 +175,9 @@ class QrKod extends Component implements HasForms
                                     if ($data) {
                                         $data['qr_id'] = $state;
 
-                                        $this->form->fill($data);
+                                        $this->data = $data;
+
+//                                        $this->form->fill($data);
                                     }
                                 }
                             })
