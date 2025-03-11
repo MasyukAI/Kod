@@ -37,16 +37,29 @@ final class GeminiVisionService
         try {
             Log::debug('GeminiVisionService.php: Initializing Gemini Vision model');
 
+            // Convert string MIME type to MimeType enum
+            $mimeTypeMap = [
+                'image/jpeg' => MimeType::IMAGE_JPEG,
+                'image/jpg' => MimeType::IMAGE_JPEG,
+                'image/png' => MimeType::IMAGE_PNG,
+                'image/webp' => MimeType::IMAGE_WEBP,
+                'image/heic' => MimeType::IMAGE_HEIC,
+                'image/heif' => MimeType::IMAGE_HEIF,
+            ];
+
+            $mimeType = $mimeTypeMap[$mime] ?? MimeType::IMAGE_PNG;
+
             $response = Gemini::generativeModel('models/gemini-2.0-flash-lite')
                 ->generateContent([
-                    'Extract and identify words enclosed within angle brackets (<>), but the brackets may be misaligned, or not perfectly formed. Ignore the brackets and focus on the words themselves. Return each of the word in angle brackets.',
+//                    'Please identify and extract all text enclosed within any shape that resembles angle brackets (< >), even if the brackets are incomplete, misaligned, a bit far from the text or of a different size from the enclosed text. Once you identity an opening bracket, try hard to identify its closing bracket.',
+                    'OCR the image correctly by first identifying the type whether its printed or handwritten. If its handwritten, carefully identify if there are enclosing angle brackets. The angle brackets can be incomplete, misaligned, a bit far from the text or of a different size from the enclosed text. Once you identity an opening bracket, try hard to identify its closing bracket.',
                     new Blob(
-                        mimeType: MimeType::IMAGE_PNG,
+                        mimeType: $mimeType,
                         data: base64_encode($imageResource)
                     ),
                 ]);
 
-            $response->text();
+            dd($response->text());
 
 //            if (! $response->promp()) {
 //                $error = $response->error() ?? 'Unknown error';

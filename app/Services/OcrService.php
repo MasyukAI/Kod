@@ -48,7 +48,7 @@ final class OcrService
             } else {
                 // Convert image if needed
                 Log::debug('OcrService.php: Converting image if needed', ['mime' => $mime, 'imagePath' => $imagePath]);
-                $this->convert($imagePath, $mime);
+//                $this->convert($imagePath, $mime);
 
                 $imageResource = Storage::disk('local')->get($relativePath);
 
