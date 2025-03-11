@@ -42,6 +42,7 @@
         "filament/spatie-laravel-media-library-plugin": "^3.3",
         "filament/spatie-laravel-settings-plugin": "^3.3",
         "flowframe/laravel-trend": "^0.4.0",
+        "google-gemini-php/laravel": "dev-main",
         "google/cloud-vision": "^1.10.3",
         "hisorange/browser-detect": "^5.0",
         "hugomyb/filament-media-action": "^3.1",
@@ -133,6 +134,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/filament-apex-charts.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/laravel.git"
         }
     ],
     "autoload": {

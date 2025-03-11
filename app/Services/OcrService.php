@@ -11,24 +11,21 @@ use Imagick;
 use ImagickPixel;
 use Maestroerror\HeicToJpg;
 use RuntimeException;
+use App\Services\GeminiVisionService;
 use Spatie\PdfToText\Pdf;
 
 final class OcrService
 {
     private OcrLoggerService $logger;
 
-    private GoogleVisionService $googleVisionService;
-
-    private TesseractService $tesseractService;
+    private GeminiVisionService $geminiService;
 
     public function __construct(
         OcrLoggerService $logger,
-        GoogleVisionService $googleVisionService,
-        TesseractService $tesseractService
+        GeminiVisionService $geminiService
     ) {
         $this->logger = $logger;
-        $this->googleVisionService = $googleVisionService;
-        $this->tesseractService = $tesseractService;
+        $this->geminiService = $geminiService;
     }
 
     public function processImage($relativePath): array
@@ -59,29 +56,19 @@ final class OcrService
                     throw new RuntimeException('Image file not found');
                 }
 
-                // Try Tesseract first for non-PDF files
-                Log::debug('OcrService.php: Trying Tesseract OCR', ['mime' => $mime, 'imagePath' => $imagePath]);
-                $text = $this->tesseractService->detectText($imagePath, $mime);
-                $kods = $this->extractKodsFromText($text);
-                $this->logger->logOcrProcess($mime, $text, $kods, 'tesseract');
-                Log::debug('OcrService.php: Tesseract OCR result', ['text' => $text, 'kods' => $kods]);
+                // Log::debug('OcrService.php: Trying Tesseract OCR', ['mime' => $mime, 'imagePath' => $imagePath]);
+                // $text = $this->tesseractService->detectText($imagePath, $mime);
+                // $kods = $this->extractKodsFromText($text);
+                // $this->logger->logOcrProcess($mime, $text, $kods, 'tesseract');
+                // Log::debug('OcrService.php: Tesseract OCR result', ['text' => $text, 'kods' => $kods]);
 
-                // Fallback to Google Vision Document Detection if no KODs are detected
-                if (empty($kods) && ($mime !== 'image/tiff' && $mime !== 'image/x-tiff')) {
-                    Log::debug('OcrService.php: Falling back to Google Vision Document Detection', ['mime' => $mime]);
-                    $text = $this->googleVisionService->detectText($imageResource, $mime, 'document');
+                // Use Gemini Vision for text detection
+                if ($mime !== 'image/tiff' && $mime !== 'image/x-tiff') {
+                    Log::debug('OcrService.php: Using Gemini Vision for text detection', ['mime' => $mime]);
+                    $text = $this->geminiService->detectText($imageResource, $mime);
                     $kods = $this->extractKodsFromText($text);
-                    $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision-document');
-                    Log::debug('OcrService.php: Google Vision Document Detection result', ['text' => $text, 'kods' => $kods]);
-                }
-
-                // Fallback to Google Vision Text Detection if no KODs are detected
-                if (empty($kods) && ($mime !== 'image/tiff' && $mime !== 'image/x-tiff')) {
-                    Log::debug('OcrService.php: Falling back to Google Vision Text Detection', ['mime' => $mime]);
-                    $text = $this->googleVisionService->detectText($imageResource, $mime, 'text');
-                    $kods = $this->extractKodsFromText($text);
-                    $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision-text');
-                    Log::debug('OcrService.php: Google Vision Text Detection result', ['text' => $text, 'kods' => $kods]);
+                    $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-vision');
+                    Log::debug('OcrService.php: Gemini Vision result', ['text' => $text, 'kods' => $kods]);
                 }
             }
 
