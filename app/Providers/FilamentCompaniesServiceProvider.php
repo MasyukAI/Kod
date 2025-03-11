@@ -20,6 +20,7 @@ use App\Actions\FilamentCompanies\UpdateConnectedAccount;
 use App\Actions\FilamentCompanies\UpdateUserPassword;
 use App\Actions\FilamentCompanies\UpdateUserProfileInformation;
 use App\Filament\App\Resources\KodResource;
+use App\Livewire\Account\SetPassword;
 use App\Livewire\Account\UpdateProfileInformation;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
@@ -78,10 +79,10 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->switchCurrentCompany()
                     ->updateProfileInformation(component: UpdateProfileInformation::class)
                     ->updatePasswords()
-                    ->setPasswords()
+                    ->setPasswords(component: SetPassword::class)
                     ->connectedAccounts()
                     ->manageBrowserSessions()
-                    ->accountDeletion()
+//                    ->accountDeletion()
                     ->profilePhotos(disk: config('filament-tiptap-editor.disk'), storagePath: 'users/photos')
                     ->api()
                     ->companies(invitations: true)
