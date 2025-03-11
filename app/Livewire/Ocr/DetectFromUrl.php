@@ -69,7 +69,7 @@ final class DetectFromUrl extends Component
             }
 
             $contentType = $response->header('Content-Type');
-            $mime = mb_strtolower(trim(explode(';', $contentType)[0]));
+            $mime = mb_strtolower(mb_trim(explode(';', $contentType)[0]));
 
             Log::debug('DetectFromUrl: Image downloaded', [
                 'contentType' => $contentType,
@@ -148,6 +148,7 @@ final class DetectFromUrl extends Component
             'image/ico',
             'image/heic',
             'image/heif',
+            'image/tiff',
             'image/svg+xml',      // SVG format
             'image/x-canon-cr2',  // Canon RAW
             'image/x-nikon-nef',   // Nikon RAW

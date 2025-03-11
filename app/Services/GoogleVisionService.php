@@ -90,8 +90,8 @@ final class GoogleVisionService
             'image/heif',
             'image/bmp',
             'image/x-ms-bmp',
-            'image/x-icon',
             'image/ico',
+            'image/tiff',
             'image/svg+xml',      // SVG format
             'image/x-canon-cr2',  // Canon RAW
             'image/x-nikon-nef',   // Nikon RAW

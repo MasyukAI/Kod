@@ -52,20 +52,13 @@ final class GeminiVisionService
             $response = Gemini::generativeModel('models/gemini-2.0-flash-lite')
                 ->generateContent([
 //                    'Please identify and extract all text enclosed within any shape that resembles angle brackets (< >), even if the brackets are incomplete, misaligned, a bit far from the text or of a different size from the enclosed text. Once you identity an opening bracket, try hard to identify its closing bracket.',
-                    'OCR the image correctly by first identifying the type whether its printed or handwritten. If its handwritten, carefully identify if there are enclosing angle brackets. The angle brackets can be incomplete, misaligned, a bit far from the text or of a different size from the enclosed text. Once you identity an opening bracket, try hard to identify its closing bracket.',
+//                    'OCR the image correctly by first identifying the type whether its printed or handwritten. Than, look from an eagle view from angle brackets. Make sure you detect all angle brackets in the return text.',
+                    'Return all text enclosed within angle brackets (< >) in the image.',
                     new Blob(
                         mimeType: $mimeType,
                         data: base64_encode($imageResource)
                     ),
                 ]);
-
-            dd($response->text());
-
-//            if (! $response->promp()) {
-//                $error = $response->error() ?? 'Unknown error';
-//                Log::error('GeminiVisionService.php: Generation failed', ['error' => $error]);
-//                throw new RuntimeException('Text Detection Failed: '.$error);
-//            }
 
             $text = mb_trim($response->text());
 
@@ -97,10 +90,6 @@ final class GeminiVisionService
             'image/jpeg',
             'image/png',
             'image/webp',
-            'image/gif',
-            'image/bmp',
-            'image/x-ms-bmp',
-            'image/svg+xml',
             'image/heic',
             'image/heif',
         ];

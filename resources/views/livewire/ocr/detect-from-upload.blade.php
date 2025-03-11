@@ -22,7 +22,7 @@
             if (file) {
                 const allowedMimes = [
                     'image/jpg', 'image/jpeg', 'image/png', 'image/webp',
-                    'image/gif', 'image/bmp', 'image/x-ms-bmp', 'image/x-icon',
+                    'image/gif', 'image/bmp', 'image/x-ms-bmp', 'image/tiff',
                     'image/ico', 'image/heic', 'image/heif', 'image/svg+xml',
                     'image/x-canon-cr2', 'image/x-nikon-nef', 'image/x-sony-arw',
                     'image/x-fuji-raf', 'image/x-panasonic-rw2', 'image/x-adobe-dng',
@@ -99,7 +99,7 @@
             <input
                 type="file"
                 class="hidden"
-                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf,.svg"
+                accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.ico,.heic,.heif,.cr2,.cr3,.nef,.arw,.raf,.rw2,.dng,.pdf,.svg,.tiff"
                 x-ref="fileInput"
                 wire:model.defer="image"
                 @change="checkFileType"
@@ -131,6 +131,7 @@
                         'image/ico',
                         'image/heic',
                         'image/heif',
+                        'image/tiff',
                         'image/svg+xml',      // SVG format
                         'image/x-canon-cr2',  // Canon RAW
                         'image/x-nikon-nef',   // Nikon RAW

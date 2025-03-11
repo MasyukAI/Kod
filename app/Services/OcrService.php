@@ -7,11 +7,10 @@ namespace App\Services;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Imagick;
 use ImagickPixel;
-use Maestroerror\HeicToJpg;
 use RuntimeException;
-use App\Services\GeminiVisionService;
 use Spatie\PdfToText\Pdf;
 
 final class OcrService
@@ -38,29 +37,19 @@ final class OcrService
         Log::debug('OcrService.php: processImage method called', ['relativePath' => $relativePath, 'mime' => $mime]);
 
         try {
-            // If it's PDF, use spatie/pdf-to-text, no fallback to tesseract
+            // If it's PDF, use spatie/pdf-to-text
             if ($mime === 'application/pdf') {
                 Log::debug('OcrService.php: Processing as PDF using pdf-to-text', ['mime' => $mime]);
                 $text = Pdf::getText($imagePath);
                 $kods = $this->extractKodsFromText($text);
                 $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text');
                 Log::debug('OcrService.php: pdf-to-text result', ['text' => $text, 'kods' => $kods]);
-            } else {
-                // Convert image if needed
-                Log::debug('OcrService.php: Converting image if needed', ['mime' => $mime, 'imagePath' => $imagePath]);
-//                $this->convert($imagePath, $mime);
-
+            } elseif (in_array($mime, $this->getAcceptableMimesForGemini())) {
                 $imageResource = Storage::disk('local')->get($relativePath);
 
                 if ($imageResource === null) {
                     throw new RuntimeException('Image file not found');
                 }
-
-                // Log::debug('OcrService.php: Trying Tesseract OCR', ['mime' => $mime, 'imagePath' => $imagePath]);
-                // $text = $this->tesseractService->detectText($imagePath, $mime);
-                // $kods = $this->extractKodsFromText($text);
-                // $this->logger->logOcrProcess($mime, $text, $kods, 'tesseract');
-                // Log::debug('OcrService.php: Tesseract OCR result', ['text' => $text, 'kods' => $kods]);
 
                 // Use Gemini Vision for text detection
                 if ($mime !== 'image/tiff' && $mime !== 'image/x-tiff') {
@@ -70,6 +59,22 @@ final class OcrService
                     $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-vision');
                     Log::debug('OcrService.php: Gemini Vision result', ['text' => $text, 'kods' => $kods]);
                 }
+            } else {
+                // Convert image if needed
+                Log::debug('OcrService.php: Converting image if needed', ['mime' => $mime, 'imagePath' => $imagePath]);
+                $this->convert($imagePath, $mime);
+
+                $imageResource = Storage::disk('local')->get($relativePath);
+
+                if ($imageResource === null) {
+                    throw new RuntimeException('Image file not found');
+                }
+
+                Log::debug('OcrService.php: Using Gemini Vision for text detection', ['mime' => $mime]);
+                $text = $this->geminiService->detectText($imageResource, $mime);
+                $kods = $this->extractKodsFromText($text);
+                $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-vision');
+                Log::debug('OcrService.php: Gemini Vision result', ['text' => $text, 'kods' => $kods]);
             }
 
             if (empty($kods)) {
@@ -115,6 +120,18 @@ final class OcrService
         ];
     }
 
+    public function getAcceptableMimesForGemini(): array
+    {
+        return [
+            'image/jpg',
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+            'image/heic',
+            'image/heif',
+        ];
+    }
+
     public function getMimeType($relativePath): string
     {
         return Storage::disk('local')->mimeType($relativePath);
@@ -136,7 +153,7 @@ final class OcrService
                 // Remove all whitespace from the captured text
                 $innerNoSpace = preg_replace('/\s+/', '', $innerText);
 
-                $results[] = $innerNoSpace;
+                $results[] = Str::lower($innerNoSpace);
             }
         }
 
@@ -147,20 +164,7 @@ final class OcrService
     {
         Log::debug('OcrService.php: convert method called', ['imagePath' => $imagePath, 'mime' => $mime]);
         try {
-            // If the image is HEIC or SVG, convert it to JPEG
-            if ($mime === 'image/heic' || $mime === 'image/heif') {
-                Log::debug('OcrService.php: Converting HEIC/HEIF to JPEG', ['imagePath' => $imagePath]);
-                try {
-                    if (PHP_OS_FAMILY === 'Darwin') {
-                        HeicToJpg::convertOnMac($imagePath)->saveAs($imagePath);
-                    } else {
-                        HeicToJpg::convert($imagePath)->saveAs($imagePath);
-                    }
-                } catch (Exception $e) {
-                    Log::error('OcrService.php: Exception converting HEIC/HEIF to JPEG', ['exception' => $e->getMessage(), 'imagePath' => $imagePath]);
-                    throw new RuntimeException('Failed to convert HEIC/HEIF to JPEG : '.$e->getMessage());
-                }
-            } elseif ($mime === 'image/svg+xml') {
+            if ($mime === 'image/svg+xml') {
                 Log::debug('OcrService.php: Converting SVG to JPEG', ['imagePath' => $imagePath]);
                 try {
                     $image = new Imagick();
