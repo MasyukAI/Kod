@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Imagick;
@@ -19,9 +18,12 @@ final class OcrService
 
     private GeminiVisionService $geminiService;
 
+    private GoogleVisionService $googleVisionService;
+
     public function __construct(
         OcrLoggerService $logger,
-        GeminiVisionService $geminiService
+        GeminiVisionService $geminiService,
+        GoogleVisionService $googleVisionService
     ) {
         $this->logger = $logger;
         $this->geminiService = $geminiService;
@@ -31,19 +33,14 @@ final class OcrService
     {
         $imagePath = Storage::disk('local')->path($relativePath);
 
-        // Get MIME type
         $mime = $this->getMimeType($relativePath);
-
-        Log::debug('OcrService.php: processImage method called', ['relativePath' => $relativePath, 'mime' => $mime]);
 
         try {
             // If it's PDF, use spatie/pdf-to-text
             if ($mime === 'application/pdf') {
-                Log::debug('OcrService.php: Processing as PDF using pdf-to-text', ['mime' => $mime]);
                 $text = Pdf::getText($imagePath);
                 $kods = $this->extractKodsFromText($text);
-                $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text');
-                Log::debug('OcrService.php: pdf-to-text result', ['text' => $text, 'kods' => $kods]);
+                defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text'));
             } elseif (in_array($mime, $this->getAcceptableMimesForGemini())) {
                 $imageResource = Storage::disk('local')->get($relativePath);
 
@@ -51,17 +48,10 @@ final class OcrService
                     throw new RuntimeException('Image file not found');
                 }
 
-                // Use Gemini Vision for text detection
-                if ($mime !== 'image/tiff' && $mime !== 'image/x-tiff') {
-                    Log::debug('OcrService.php: Using Gemini Vision for text detection', ['mime' => $mime]);
-                    $text = $this->geminiService->detectText($imageResource, $mime);
-                    $kods = $this->extractKodsFromText($text);
-                    $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-vision');
-                    Log::debug('OcrService.php: Gemini Vision result', ['text' => $text, 'kods' => $kods]);
-                }
+                $text = $this->geminiService->detectText($imageResource, $mime);
+                $kods = $this->extractKodsFromText($text);
+                defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-flash-lite'));
             } else {
-                // Convert image if needed
-                Log::debug('OcrService.php: Converting image if needed', ['mime' => $mime, 'imagePath' => $imagePath]);
                 $this->convert($imagePath, $mime);
 
                 $imageResource = Storage::disk('local')->get($relativePath);
@@ -70,11 +60,9 @@ final class OcrService
                     throw new RuntimeException('Image file not found');
                 }
 
-                Log::debug('OcrService.php: Using Gemini Vision for text detection', ['mime' => $mime]);
-                $text = $this->geminiService->detectText($imageResource, $mime);
+                $text = $this->googleVisionService->detectText($imageResource, $mime, 'document');
                 $kods = $this->extractKodsFromText($text);
-                $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-vision');
-                Log::debug('OcrService.php: Gemini Vision result', ['text' => $text, 'kods' => $kods]);
+                defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));
             }
 
             if (empty($kods)) {
@@ -89,7 +77,6 @@ final class OcrService
                 'detectedKods' => $kods,
             ];
         } catch (Exception $e) {
-            Log::error('OcrService.php: Exception in processImage', ['exception' => $e->getMessage(), 'mime' => $mime]);
             $this->logger->logOcrProcess($mime); // Log only mime type on error
             throw new RuntimeException($e->getMessage());
         }
@@ -162,10 +149,8 @@ final class OcrService
 
     private function convert($imagePath, $mime)
     {
-        Log::debug('OcrService.php: convert method called', ['imagePath' => $imagePath, 'mime' => $mime]);
         try {
             if ($mime === 'image/svg+xml') {
-                Log::debug('OcrService.php: Converting SVG to JPEG', ['imagePath' => $imagePath]);
                 try {
                     $image = new Imagick();
                     $image->readImage($imagePath);
@@ -178,14 +163,12 @@ final class OcrService
                     $image->writeImage('jpg:'.$imagePath);
                     $image->clear();
                 } catch (Exception $e) {
-                    Log::error('OcrService.php: Exception converting SVG to JPEG', ['exception' => $e->getMessage(), 'imagePath' => $imagePath]);
                     throw new RuntimeException('Failed to convert SVG to JPEG : '.$e->getMessage());
                 }
             } elseif (! in_array($mime, $this->getAcceptableMimes())) {
                 throw new RuntimeException("Unsupported image format : {$mime}");
             }
         } catch (Exception $e) {
-            Log::error('OcrService.php: Exception in convert', ['exception' => $e->getMessage(), 'imagePath' => $imagePath, 'mime' => $mime]);
             throw new RuntimeException($e->getMessage());
         }
     }
