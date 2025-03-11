@@ -39,7 +39,7 @@ final class GeminiVisionService
 
             $response = Gemini::generativeModel('models/gemini-2.0-flash-lite')
                 ->generateContent([
-                    'Return only words enclosed in angle brackets',
+                    'Return only words enclosed in angle bracket. The angle brackets could be smaller or bigger than the text being enclosed.',
                     new Blob(
                         mimeType: MimeType::IMAGE_PNG,
                         data: base64_encode($imageResource)
