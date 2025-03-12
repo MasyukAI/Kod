@@ -19,11 +19,11 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
-use Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel;
 use Guava\FilamentKnowledgeBase\KnowledgeBasePlugin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -31,7 +31,6 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
@@ -114,7 +113,10 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
-                KnowledgeBasePlugin::make(),
+                KnowledgeBasePlugin::make()
+                    ->helpMenuRenderHook(PanelsRenderHook::USER_MENU_BEFORE)
+                    ->modalPreviews(true)
+                    ->slideOverPreviews(true),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),

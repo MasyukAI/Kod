@@ -15,6 +15,7 @@ use Carbon\CarbonImmutable;
 use Exception;
 use Filament\Forms\Components\TextInput;
 use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
+use Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -104,6 +105,11 @@ final class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         parent::register();
+
+        KnowledgeBasePanel::configureUsing(
+            fn (KnowledgeBasePanel $panel) => $panel
+                ->viteTheme('resources/css/filament/app/theme.css')
+        );
 
         $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
     }
