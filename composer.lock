@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5739e9c0b842c13e848d47dfd461509f",
+    "content-hash": "3200b9ed36404e206167b6b9e0dbf236",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -7285,16 +7285,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v12.1.1",
+            "version": "v12.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "9be5738f1ca1530055bb9d6db81f909a7ed34842"
+                "reference": "2fb06941bc69ea92f28b2888535ab144ee006889"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/9be5738f1ca1530055bb9d6db81f909a7ed34842",
-                "reference": "9be5738f1ca1530055bb9d6db81f909a7ed34842",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/2fb06941bc69ea92f28b2888535ab144ee006889",
+                "reference": "2fb06941bc69ea92f28b2888535ab144ee006889",
                 "shasum": ""
             },
             "require": {
@@ -7496,7 +7496,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2025-03-05T15:31:19+00:00"
+            "time": "2025-03-12T14:38:20+00:00"
         },
         {
             "name": "laravel/horizon",
@@ -7580,16 +7580,16 @@
         },
         {
             "name": "laravel/octane",
-            "version": "v2.8.1",
+            "version": "v2.8.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/octane.git",
-                "reference": "951023e3c0ee8934d9f8338fd6495a0a969eefc4"
+                "reference": "74fef270e9f7d2dfbfd8f272de81aac839942c29"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/octane/zipball/951023e3c0ee8934d9f8338fd6495a0a969eefc4",
-                "reference": "951023e3c0ee8934d9f8338fd6495a0a969eefc4",
+                "url": "https://api.github.com/repos/laravel/octane/zipball/74fef270e9f7d2dfbfd8f272de81aac839942c29",
+                "reference": "74fef270e9f7d2dfbfd8f272de81aac839942c29",
                 "shasum": ""
             },
             "require": {
@@ -7616,7 +7616,7 @@
                 "mockery/mockery": "^1.5.1",
                 "nunomaduro/collision": "^6.4.0|^7.5.2|^8.0",
                 "orchestra/testbench": "^8.21|^9.0|^10.0",
-                "phpstan/phpstan": "^1.10.15",
+                "phpstan/phpstan": "^2.1.7",
                 "phpunit/phpunit": "^10.4|^11.5",
                 "spiral/roadrunner-cli": "^2.6.0",
                 "spiral/roadrunner-http": "^3.3.0"
@@ -7666,7 +7666,7 @@
                 "issues": "https://github.com/laravel/octane/issues",
                 "source": "https://github.com/laravel/octane"
             },
-            "time": "2025-02-19T20:28:29+00:00"
+            "time": "2025-03-12T14:26:35+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -8958,20 +8958,21 @@
         },
         {
             "name": "leandrocfe/filament-apex-charts",
-            "version": "dev-master",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sairiz/filament-apex-charts.git",
-                "reference": "b1cba95bc7bbf747bb7adb4839c8bb26e07983d7"
+                "url": "https://github.com/leandrocfe/filament-apex-charts.git",
+                "reference": "c4298f0565d9d148ddf3fadfe9860ebf0e7faa24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/filament-apex-charts/zipball/b1cba95bc7bbf747bb7adb4839c8bb26e07983d7",
-                "reference": "b1cba95bc7bbf747bb7adb4839c8bb26e07983d7",
+                "url": "https://api.github.com/repos/leandrocfe/filament-apex-charts/zipball/c4298f0565d9d148ddf3fadfe9860ebf0e7faa24",
+                "reference": "c4298f0565d9d148ddf3fadfe9860ebf0e7faa24",
                 "shasum": ""
             },
             "require": {
-                "filament/filament": "^3.0",
+                "filament/forms": "^3.0",
+                "filament/widgets": "^3.0",
                 "illuminate/contracts": "^9.0|^10.0|^11.0|^12.0",
                 "livewire/livewire": "^3.0",
                 "php": "^8.1|^8.2",
@@ -8989,16 +8990,15 @@
                 "phpstan/phpstan-phpunit": "^1.0",
                 "phpunit/phpunit": "^9.5|^10.0"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
-                    "providers": [
-                        "Leandrocfe\\FilamentApexCharts\\FilamentApexChartsServiceProvider"
-                    ],
                     "aliases": {
                         "FilamentApexCharts": "Leandrocfe\\FilamentApexCharts\\Facades\\FilamentApexCharts"
-                    }
+                    },
+                    "providers": [
+                        "Leandrocfe\\FilamentApexCharts\\FilamentApexChartsServiceProvider"
+                    ]
                 }
             },
             "autoload": {
@@ -9006,28 +9006,7 @@
                     "Leandrocfe\\FilamentApexCharts\\": "src"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Leandrocfe\\FilamentApexCharts\\Tests\\": "tests"
-                }
-            },
-            "scripts": {
-                "post-autoload-dump": [
-                    "@php ./vendor/bin/testbench package:discover --ansi"
-                ],
-                "analyse": [
-                    "vendor/bin/phpstan analyse"
-                ],
-                "test": [
-                    "vendor/bin/pest"
-                ],
-                "test-coverage": [
-                    "vendor/bin/pest --coverage"
-                ],
-                "format": [
-                    "vendor/bin/pint"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -9047,9 +9026,10 @@
                 "leandrocfe"
             ],
             "support": {
-                "source": "https://github.com/sairiz/filament-apex-charts/tree/master"
+                "issues": "https://github.com/leandrocfe/filament-apex-charts/issues",
+                "source": "https://github.com/leandrocfe/filament-apex-charts/tree/3.2.0"
             },
-            "time": "2025-03-09T20:26:06+00:00"
+            "time": "2025-03-11T05:10:25+00:00"
         },
         {
             "name": "livewire/livewire",
@@ -21503,22 +21483,22 @@
         },
         {
             "name": "symplify/phpstan-rules",
-            "version": "14.3.5",
+            "version": "14.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symplify/phpstan-rules.git",
-                "reference": "b7568de69b4376264e6a02e657f0a235999f154c"
+                "reference": "ed73a1f3057e618e44bd95aa8b4137dacc03f184"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symplify/phpstan-rules/zipball/b7568de69b4376264e6a02e657f0a235999f154c",
-                "reference": "b7568de69b4376264e6a02e657f0a235999f154c",
+                "url": "https://api.github.com/repos/symplify/phpstan-rules/zipball/ed73a1f3057e618e44bd95aa8b4137dacc03f184",
+                "reference": "ed73a1f3057e618e44bd95aa8b4137dacc03f184",
                 "shasum": ""
             },
             "require": {
                 "nette/utils": "^3.2|^4.0",
                 "php": "^7.4|^8.0",
-                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan": "^2.1.8",
                 "webmozart/assert": "^1.11"
             },
             "type": "phpstan-extension",
@@ -21544,7 +21524,7 @@
             "description": "Set of Symplify rules for PHPStan",
             "support": {
                 "issues": "https://github.com/symplify/phpstan-rules/issues",
-                "source": "https://github.com/symplify/phpstan-rules/tree/14.3.5"
+                "source": "https://github.com/symplify/phpstan-rules/tree/14.4.1"
             },
             "funding": [
                 {
@@ -21556,7 +21536,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-03-03T08:32:42+00:00"
+            "time": "2025-03-12T12:44:06+00:00"
         },
         {
             "name": "ta-tikoma/phpunit-architecture-test",
@@ -21783,7 +21763,6 @@
     "stability-flags": {
         "davidhsianturi/blade-bootstrap-icons": 20,
         "google-gemini-php/laravel": 20,
-        "leandrocfe/filament-apex-charts": 20,
         "postare/blade-mdi": 20,
         "protonemedia/laravel-verify-new-email": 20,
         "simplesoftwareio/simple-qrcode": 20

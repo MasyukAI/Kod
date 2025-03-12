@@ -60,7 +60,7 @@
         "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.10.1",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "leandrocfe/filament-apex-charts": "dev-master",
+        "leandrocfe/filament-apex-charts": "^3.2.0",
         "maestroerror/php-heic-to-jpg": "^1.0",
         "mallardduck/blade-boxicons": "^2.4",
         "mallardduck/blade-lucide-icons": "^1.23",
@@ -132,10 +132,6 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/laravel-verify-new-email.git"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/filament-apex-charts.git"
         },
         {
             "type": "vcs",
