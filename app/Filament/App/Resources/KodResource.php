@@ -36,6 +36,7 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
+use Filament\Support\Colors\Color;
 use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconSize;
@@ -50,6 +51,8 @@ use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Table;
+use Guava\FilamentKnowledgeBase\Contracts\HasKnowledgeBase;
+use Guava\FilamentKnowledgeBase\Facades\KnowledgeBase;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
@@ -59,13 +62,23 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Override;
 
-final class KodResource extends Resource
+final class KodResource extends Resource implements HasKnowledgeBase
 {
     protected static ?string $model = Kod::class;
 
     protected static ?string $navigationLabel = 'Kods';
 
     protected static ?int $navigationSort = 0;
+
+    public static function getDocumentation(): array
+    {
+        return [];
+        return [
+            'prologue.getting-started',
+            //            'users.authentication',
+            //            KnowledgeBase::model()::find('users.permissions'),
+        ];
+    }
 
     #[Override]
     public static function getNavigationIcon(): string
@@ -460,6 +473,12 @@ final class KodResource extends Resource
                         ':class' => '$wire.data[\'affix\'] == "suffix" && "text-right"',
                     ], true)
                     ->inputMode('text')
+//                    ->hint(Action::make('Creating Kods')
+//                        ->hiddenLabel()
+//                        ->color(Color::Lime)
+//                        ->link()
+//                        ->icon('gmdi-help')
+//                        ->url(fn () => '#modal-kods.creating-free-kods'))
                     ->autocapitalize(false)
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->hidden(fn ($livewire): bool => ! $livewire->checkAvailability)
@@ -692,8 +711,8 @@ final class KodResource extends Resource
             Share::class,
             Insights::class,
             Analytics::class,
-//            Overview::class,
-//            HubZoneSettings::class,
+            //            Overview::class,
+            //            HubZoneSettings::class,
         ]);
     }
 
@@ -704,7 +723,7 @@ final class KodResource extends Resource
             'index' => ListKods::route('/'),
             'edit' => Edit::route('/{record}/edit'),
             'hub' => Hub::route('/{record}/hub'),
-//            'hub-zones' => HubZoneSettings::route('/{record}/hub-zones'),
+            //            'hub-zones' => HubZoneSettings::route('/{record}/hub-zones'),
             'overview' => Overview::route('/{record}/overview'),
             'actions' => Actions::route('/{record}/actions'),
             'analytics' => Analytics::route('/{record}/analytics'),
