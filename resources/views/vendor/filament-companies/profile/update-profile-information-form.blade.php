@@ -130,8 +130,8 @@
                 <div class="col-span-2">
                     <x-filament-forms::field-wrapper id="country_id" statePath="country_id" label="{{ __('Country') }}">
                         <x-filament::input.wrapper class="overflow-hidden">
-                            <select id="country_id" wire:model.live="state.country_id" 
-                                class="w-full border rounded-lg"
+                            <select id="country_id" wire:model.live="state.country_id"
+                                class="w-full border rounded-lg dark:bg-black dark:text-white"
                                 {{ isset($this->user->country_id) && !empty($this->user->country_id) ? 'disabled' : '' }}>
                                 <option value="">Select a country</option>
                                 @foreach(\App\Models\Country::orderBy('name')->get() as $country)
@@ -160,10 +160,10 @@
                                     }
                                 }
                             @endphp
-                            <x-filament::input 
-                                id="country_code" 
-                                type="text" 
-                                value="{{ $countryIso2 }}" 
+                            <x-filament::input
+                                id="country_code"
+                                type="text"
+                                value="{{ $countryIso2 }}"
                                 disabled
                             />
                         </x-filament::input.wrapper>

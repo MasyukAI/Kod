@@ -81,7 +81,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->updatePasswords()
                     ->setPasswords(component: SetPassword::class)
                     ->connectedAccounts()
-                    ->manageBrowserSessions()
+//                    ->manageBrowserSessions()
 //                    ->accountDeletion()
                     ->profilePhotos(disk: config('filament-tiptap-editor.disk'), storagePath: 'users/photos')
                     ->api()

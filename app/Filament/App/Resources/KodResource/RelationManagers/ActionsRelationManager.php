@@ -364,11 +364,6 @@ final class ActionsRelationManager extends RelationManager
                 ->columnStart(1)
                 ->label('Active')
                 ->default(true),
-//                ->before(function ($state, $component): void {
-//                    if ($state && $this->ownerRecord->action()->exists()) {
-//                        $this->ownerRecord->action->update(['is_active' => false]);
-//                    }
-//                }),
         ];
     }
 }

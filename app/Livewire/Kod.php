@@ -53,6 +53,7 @@ final class Kod extends Component
      *     prefix: string|null,
      *     suffix: string|null,
      *     value: string|null,
+     *     message: array|null,
      *     action_type_id: int|null,
      *     action: string|null,
      *     action_name: string|null,
@@ -227,7 +228,7 @@ final class Kod extends Component
             return $this->auth ? $this->kod->value : '';
         }
 
-        return $this->kod->value;
+        return $this->kod->action_type_id !== 3 ? $this->kod->value : tiptap_converter()->asHTML($this->kod->message);
     }
 
     /**
@@ -501,6 +502,7 @@ final class Kod extends Component
                 'presets.suffix',
                 'actions.action_type_id',
                 'actions.value',
+                'actions.message',
                 'actions.name as action_name',
                 'action_types.key',
                 'action_types.protocol',
