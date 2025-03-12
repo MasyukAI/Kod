@@ -10,5 +10,7 @@ export default {
         './vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php',
         './node_modules/flowbite/**/*.js',
         '/vendor/awcodes/filament-tiptap-editor/resources/**/*.blade.php',
+        './vendor/guava/filament-knowledge-base/src/**/*.php',
+        './vendor/guava/filament-knowledge-base/resources/**/*.blade.php',
     ],
 };

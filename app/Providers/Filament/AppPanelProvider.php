@@ -24,6 +24,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Guava\FilamentKnowledgeBase\KnowledgeBasePlugin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -113,6 +114,7 @@ final class AppPanelProvider extends PanelProvider
                 JsFilamentData::class,
             ])
             ->plugins([
+                KnowledgeBasePlugin::make(),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
