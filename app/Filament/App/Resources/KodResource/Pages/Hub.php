@@ -27,6 +27,7 @@ use Filament\Tables\Actions\AttachAction;
 use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
+use FilamentTiptapEditor\Enums\TiptapOutput;
 use FilamentTiptapEditor\TiptapEditor;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
@@ -115,11 +116,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->schema([
                 TiptapEditor::make('header')
                     ->directory("kods/{$this->record->id}/hub-header")
-                    ->placeholder('Write something...')
-                    ->nodePlaceholders([
-                        'paragraph' => 'Start writing hub header...',
-                        'heading' => 'Insert a heading...',
-                    ])
+                    ->output(TiptapOutput::Json)
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('headerData')
@@ -132,11 +129,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->schema([
                 TiptapEditor::make('footer')
                     ->directory("kods/{$this->record->id}/hub-footer")
-                    ->placeholder('Write something...')
-                    ->nodePlaceholders([
-                        'paragraph' => 'Start writing hub footer...',
-                        'heading' => 'Insert a heading...',
-                    ])
+                    ->output(TiptapOutput::Json)
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('footerData')

@@ -33,7 +33,7 @@
                 <!-- Header -->
                 @if($hubZone && $hubZone->show_header && $hubZone->header)
                     <div class="hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
-                        {!! $hubZone->header !!}
+                        {!! tiptap_converter()->asHTML($hubZone->header) !!}
                     </div>
                 @endif
 
@@ -48,7 +48,7 @@
                 <!-- Footer -->
                 @if($hubZone && $hubZone->show_footer && $hubZone->footer)
                     <div class="hub-footer p-1.5 prose dark:prose-invert dark:text-white text-black">
-                        {!! $hubZone->footer !!}
+                        {!! tiptap_converter()->asHTML($hubZone->footer) !!}
                     </div>
                 @endif
             </div>

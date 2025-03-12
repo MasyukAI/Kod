@@ -18,6 +18,8 @@ final class HubZone extends Model
     protected $keyType = 'string';
 
     protected $casts = [
+        'header' => 'array',
+        'footer' => 'array',
         'show_header' => 'boolean',
         'show_footer' => 'boolean',
         'styles' => 'array',

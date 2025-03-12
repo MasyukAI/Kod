@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('hub_zones', function (Blueprint $table): void {
             $table->foreignUlid('kod_id')->primary();
-            $table->text('header')->nullable();
-            $table->text('footer')->nullable();
+            $table->json('header')->nullable();
+            $table->json('footer')->nullable();
             $table->boolean('show_header')->default(true);
             $table->boolean('show_footer')->default(true);
             $table->json('styles')->nullable();

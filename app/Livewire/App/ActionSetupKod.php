@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Livewire\App;
 
+use App\Filament\App\ActionType\DisplayMessage;
+use App\Models\Action;
 use App\Models\Kod;
 use App\Services\ActionTypeParser;
 use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
@@ -45,6 +47,8 @@ final class ActionSetupKod extends Component implements HasForms
 
     public function form(Form $form): Form
     {
+        $exists = $this->record->action()->exists();
+
         return $form
             ->schema([
                 Fieldset::make('Setup')
@@ -54,16 +58,23 @@ final class ActionSetupKod extends Component implements HasForms
                         Placeholder::make('placeholder')
                             ->columnSpanFull()
                             ->hiddenLabel()
-                            ->content(function (): HtmlString {
-                                if ($this->record->action()->exists()) {
+                            ->content(function () use ($exists): HtmlString {
+                                if ($exists) {
                                     $classWithNamespace = (new ActionTypeParser($this->record->action->type->action))();
-                                    $data = $classWithNamespace::displaySetup($this->record->action->value, $this->record);
-                                    $action = new HtmlString('<span class="italic prose dark:prose-invert">'.$this->record->action->type->action.'</span><br><div class="break-words prose dark:prose-invert">'.$data.'</div>');
+
+                                    if ($classWithNamespace instanceof DisplayMessage) {
+                                        $data = $classWithNamespace::displaySetup($this->record->action->message, $this->record);
+                                        $html = '<span class="italic prose dark:prose-invert">'.$this->record->action->type->action.'</span><br>';
+                                        $html .= '<div class="break-words prose dark:prose-invert">'.tiptap_converter()->asHTML($data).'</div>';
+                                        $action = new HtmlString($html);
+                                    } else {
+                                        $data = $classWithNamespace::displaySetup($this->record->action->value, $this->record);
+                                        $action = new HtmlString('<span class="italic prose dark:prose-invert">'.$this->record->action->type->action.'</span><br><div class="break-words prose dark:prose-invert">'.$data.'</div>');
+                                    }
 
                                     $name = $this->record->action->name;
 
                                     return new HtmlString($name ? '<span class="font-bold prose dark:prose-invert">'.$name.'</span><br>'.$action : $action);
-
                                 }
 
                                 return new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">No action</span><x-eos-keyboard-return class="w-4 h-4" />
@@ -83,19 +94,19 @@ final class ActionSetupKod extends Component implements HasForms
                                 $this->forgetCache();
                                 $this->dispatch('badgeUpdated');
                             })
-                            ->disabled(fn (): bool => ! (bool) $this->record->action()->exists()),
+                            ->disabled(fn (): bool => ! (bool) $exists),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
                             ->warning()
                             ->columnSpanFull()
-                            ->visible(fn (): bool => ! (bool) $this->record->action()->exists())
+                            ->visible(fn (): bool => ! (bool) $exists)
                             ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()
                             ->columnSpanFull()
-                            ->visible(function (): bool {
-                                if (! $this->record->action()->exists()) {
+                            ->visible(function () use ($exists): bool {
+                                if (! $exists) {
                                     return false;
                                 }
 

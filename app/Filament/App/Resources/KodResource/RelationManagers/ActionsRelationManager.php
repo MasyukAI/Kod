@@ -41,6 +41,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
 use JaOcero\RadioDeck\Forms\Components\RadioDeck;
 use Livewire\Component as Livewire;
@@ -138,6 +139,12 @@ final class ActionsRelationManager extends RelationManager
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
                                 }),
+                            Tables\Columns\TextColumn::make('message')
+                                ->searchable(! $this->ownerRecord->preset_id)
+                                ->wrap()
+                                ->formatStateUsing(function ($state, $record): HtmlString {
+                                    return new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>');
+                                }),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
@@ -219,6 +226,23 @@ final class ActionsRelationManager extends RelationManager
                             return $classWithNamespace::setMutateDataForm($data);
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
+                        ->using(function (Model $record, array $data): Model {
+                            if ($data['is_active'] && $this->ownerRecord->action()->exists()) {
+                                $this->ownerRecord->action->update(['is_active' => false]);
+                            }
+
+                            unset($data['action_type']);
+
+                            // We have to force update,
+                            // otherwise is_active column wouldnt be updated
+                            DB::table($record->getTable())
+                                ->where('id', $record->id)
+                                ->update($data);
+
+                            $record->refresh();
+
+                            return $record;
+                        })
                         ->after(function ($record, Livewire $livewire): void {
                             if (! $record->is_active && empty($this->ownerRecord->action)) {
                                 $this->ownerRecord->update(['is_active' => false]);
@@ -339,12 +363,12 @@ final class ActionsRelationManager extends RelationManager
             Forms\Components\Toggle::make('is_active')
                 ->columnStart(1)
                 ->label('Active')
-                ->default(true)
-                ->before(function ($state): void {
-                    if ($state && $this->ownerRecord->action()->exists()) {
-                        $this->ownerRecord->action->update(['is_active' => false]);
-                    }
-                }),
+                ->default(true),
+//                ->before(function ($state, $component): void {
+//                    if ($state && $this->ownerRecord->action()->exists()) {
+//                        $this->ownerRecord->action->update(['is_active' => false]);
+//                    }
+//                }),
         ];
     }
 }

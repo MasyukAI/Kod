@@ -14,7 +14,7 @@ trait ActionTypeTrait
         return $value;
     }
 
-    public static function displaySetup($value, $ownerRecord): string
+    public static function displaySetup($value, $ownerRecord): string|array
     {
         return $value;
     }

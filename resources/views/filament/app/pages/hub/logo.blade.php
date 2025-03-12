@@ -79,7 +79,7 @@
         <form wire:submit="saveHeader">
             {{ $this->headerForm }}
 
-            <div class="flex justify-end">
+            <div class="flex justify-start">
                 <x-filament::button type="submit" wire:loading.attr="disabled" class="mt-4">Save</x-filament::button>
             </div>
         </form>
