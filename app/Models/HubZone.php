@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-final class HubZone extends Model
+final class HubZone extends BaseModel
 {
-    protected $primaryKey = 'kod_id';
-
     public $incrementing = false;
+
+    protected $primaryKey = 'kod_id';
 
     protected $keyType = 'string';
 

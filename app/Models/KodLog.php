@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $date
  * @property string $id
  */
-final class KodLog extends Model
+final class KodLog extends BaseModel
 {
     use HasFactory;
     use HasUlids;

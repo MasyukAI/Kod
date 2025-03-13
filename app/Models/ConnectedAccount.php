@@ -6,15 +6,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use OwenIt\Auditing\Auditable;
 use Wallo\FilamentCompanies\ConnectedAccount as SocialiteConnectedAccount;
 use Wallo\FilamentCompanies\Events\ConnectedAccountCreated;
 use Wallo\FilamentCompanies\Events\ConnectedAccountDeleted;
 use Wallo\FilamentCompanies\Events\ConnectedAccountUpdated;
+use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
-final class ConnectedAccount extends SocialiteConnectedAccount
+final class ConnectedAccount extends SocialiteConnectedAccount implements AuditableContract
 {
     use HasTimestamps;
     use HasUlids;
+    use Auditable;
 
     /**
      * The event map for the model.

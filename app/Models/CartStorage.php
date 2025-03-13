@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-final class CartStorage extends Model
+final class CartStorage extends BaseModel
 {
     protected $table = 'cart_storage';
 

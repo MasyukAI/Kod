@@ -13,7 +13,7 @@ use Spatie\EloquentSortable\SortableTrait;
 /**
  * @property ActionType $type
  */
-final class Preset extends Model implements Sortable
+final class Preset extends BaseModel implements Sortable
 {
     use HasFactory;
     use SortableTrait;

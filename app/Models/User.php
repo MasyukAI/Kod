@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\VerifyEmailNotification;
 use App\Services\TestKodGenerator;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
@@ -29,6 +28,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Override;
+use OwenIt\Auditing\Auditable;
+use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 use ProtoneMedia\LaravelVerifyNewEmail\MustVerifyNewEmail;
 use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
@@ -41,14 +42,15 @@ use Wallo\FilamentCompanies\HasProfilePhoto;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
-final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants, MustVerifyEmail
+final class User extends Authenticatable implements AuditableContract, FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants, MustVerifyEmail
 {
+    use Auditable;
     use HasApiTokens;
     use HasCompanies;
     use HasConnectedAccounts;
+
     //    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
-
     use HasPanelShield;
     use HasProfilePhoto;
     use HasRoles;

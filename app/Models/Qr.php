@@ -18,7 +18,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @method \Spatie\MediaLibrary\MediaCollections\Models\Media getFirstMedia(string $collectionName)
  * @method string getFirstMediaUrl(string $collectionName)
  */
-final class Qr extends Model implements HasMedia
+final class Qr extends BaseModel implements HasMedia
 {
     use HasFactory;
     use HasUlids;

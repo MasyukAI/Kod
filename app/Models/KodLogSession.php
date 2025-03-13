@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * @property string $id
  */
-final class KodLogSession extends Model
+final class KodLogSession extends BaseModel
 {
     use HasFactory;
     use HasUlids;

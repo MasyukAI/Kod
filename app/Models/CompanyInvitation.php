@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Wallo\FilamentCompanies\FilamentCompanies;
 
-final class CompanyInvitation extends Model
+final class CompanyInvitation extends BaseModel
 {
     use HasUlids;
     /**

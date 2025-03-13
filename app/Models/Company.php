@@ -7,10 +7,12 @@ namespace App\Models;
 use Filament\Models\Contracts\HasAvatar;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
+use OwenIt\Auditing\Auditable;
+use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
+use Spatie\DeletedModels\Models\Concerns\KeepsDeletedModels;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Wallo\FilamentCompanies\Company as FilamentCompaniesCompany;
@@ -18,11 +20,13 @@ use Wallo\FilamentCompanies\Events\CompanyCreated;
 use Wallo\FilamentCompanies\Events\CompanyDeleted;
 use Wallo\FilamentCompanies\Events\CompanyUpdated;
 
-final class Company extends FilamentCompaniesCompany implements HasAvatar, HasMedia
+final class Company extends FilamentCompaniesCompany implements AuditableContract, HasAvatar, HasMedia
 {
+    use Auditable;
     use HasFactory;
     use HasUlids;
     use InteractsWithMedia;
+    use KeepsDeletedModels;
 
     /**
      * The attributes that are mass assignable.

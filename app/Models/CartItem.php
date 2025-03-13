@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-final class CartItem extends Model
+final class CartItem extends BaseModel
 {
     use \Sushi\Sushi;
 
