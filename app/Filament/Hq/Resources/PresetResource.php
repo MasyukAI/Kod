@@ -40,8 +40,8 @@ final class PresetResource extends Resource
                     ->required(),
                 FileUpload::make('logo')
                     ->dehydrated(false)
-                    ->disk('public')
-                    ->directory('images/presets')
+                    ->disk('cloud')
+                    ->directory('ui/presets')
                     ->visibility('public')
                     ->acceptedFileTypes(['image/svg+xml'])
                     ->getUploadedFileNameForStorageUsing(fn ($record): string => mb_strtolower(str_replace(' ', '', $record->name)).'.svg'),
@@ -67,12 +67,12 @@ final class PresetResource extends Resource
                         $name = mb_strtolower(str_replace(' ', '', $record->name));
                         $timestamp = \Carbon\Carbon::now()->timestamp; // Get the current timestamp
 
-                        return Storage::url('images/presets/'.$name.'.svg');
+                        return Storage::url('ui/presets/'.$name.'.svg');
                     }),
-                Tables\Columns\TextColumn::make('sub')
+                Tables\Columns\TextColumn::make('name')
                     ->sortable()
                     ->searchable(),
-                Tables\Columns\TextColumn::make('name')
+                Tables\Columns\TextColumn::make('sub')
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('prefix')
@@ -81,17 +81,23 @@ final class PresetResource extends Resource
                 Tables\Columns\TextColumn::make('suffix')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
+                Tables\Columns\IconColumn::make('is_hidden')
+                    ->boolean()
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('actionType.action')
                     ->sortable(),
             ])
             ->reorderRecordsTriggerAction(
-                fn (Action $action, bool $isReordering): \Filament\Tables\Actions\Action => $action
+                fn (Action $action, bool $isReordering): Action => $action
                     ->button()
                     ->label($isReordering ? 'Disable reordering' : 'Enable reordering'),
             )
             ->reorderable('sort')
             ->striped()
             ->filters([
+                Tables\Filters\TernaryFilter::make('is_hidden')
+                    ->label('Hidden'),
                 Tables\Filters\SelectFilter::make('action_type_id')
                     ->label('Action Type')
                     ->relationship('actionType', 'action')
