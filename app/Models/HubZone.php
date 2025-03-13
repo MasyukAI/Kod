@@ -11,10 +11,8 @@ final class HubZone extends Model
 {
     protected $primaryKey = 'kod_id';
 
-    // If your primary key is not auto-incrementing
     public $incrementing = false;
 
-    // If your primary key is not an integer
     protected $keyType = 'string';
 
     protected $casts = [

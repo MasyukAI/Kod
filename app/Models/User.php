@@ -6,7 +6,6 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\VerifyEmailNotification;
-use App\Observers\UserObserver;
 use App\Services\TestKodGenerator;
 use App\Traits\CachedHasRoles;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
@@ -18,13 +17,13 @@ use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentColor;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
@@ -77,6 +76,11 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_id');
+    }
+
+    public function settings(): HasOne
+    {
+        return $this->hasOne(UserSetting::class);
     }
 
     public function canAccessPanel(Panel $panel): bool
@@ -191,6 +195,16 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         return \App\Notifications\VerifyNewEmailNotification::class;
     }
 
+    public function markEmailAsVerified()
+    {
+        // Send welcoming email
+        $this->notify(new \App\Notifications\WelcomeNotification());
+
+        return $this->forceFill([
+            'email_verified_at' => $this->freshTimestamp(),
+        ])->save();
+    }
+
     #[Override]
     protected static function booted(): void
     {
@@ -217,15 +231,5 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
                 'email_verified_at' => 'datetime',
                 'password' => 'hashed',
             ];
-    }
-
-    public function markEmailAsVerified()
-    {
-        // Send welcoming email
-        $this->notify(new \App\Notifications\WelcomeNotification());
-
-        return $this->forceFill([
-            'email_verified_at' => $this->freshTimestamp(),
-        ])->save();
     }
 }

@@ -22,6 +22,7 @@ use App\Actions\FilamentCompanies\UpdateUserProfileInformation;
 use App\Filament\App\Resources\KodResource;
 use App\Livewire\Account\SetPassword;
 use App\Livewire\Account\UpdateProfileInformation;
+use App\Livewire\Account\UpdateUserSettings;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
@@ -78,6 +79,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->userPanel('app')
                     ->switchCurrentCompany()
                     ->updateProfileInformation(component: UpdateProfileInformation::class)
+                    ->addProfileComponents([7 => UpdateUserSettings::class])
                     ->updatePasswords()
                     ->setPasswords(component: SetPassword::class)
                     ->connectedAccounts()

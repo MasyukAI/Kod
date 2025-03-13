@@ -9,7 +9,6 @@ use App\Filament\App\Pages\Auth\EmailVerification;
 use App\Filament\App\Pages\Auth\Login;
 use App\Filament\App\Pages\Auth\Register;
 use App\Filament\App\Pages\Auth\RequestPasswordReset;
-use App\Filament\App\Pages\ManageTimezone;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
@@ -68,10 +67,6 @@ final class AppPanelProvider extends PanelProvider
                     ->label('Profile')
                     ->icon('heroicon-o-user-circle')
                     ->url(static fn () => url(Profile::getUrl())),
-                'settings' => MenuItem::make()
-                    ->label('Settings')
-                    ->icon('gmdi-settings')
-                    ->url(static fn () => url(ManageTimezone::getUrl())),
                 MenuItem::make()
                     ->label('< kod >')
                     ->url(fn (): string => config('app.url'))
@@ -92,7 +87,6 @@ final class AppPanelProvider extends PanelProvider
 
             ])
             ->pages([
-                ManageTimezone::class,
                 Profile::class,
                 PersonalAccessTokens::class,
             ])

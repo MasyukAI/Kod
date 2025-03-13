@@ -5,5 +5,12 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-final class Country extends Model {}
+final class Country extends Model
+{
+    public function timezones(): HasMany
+    {
+        return $this->hasMany(Timezone::class);
+    }
+}

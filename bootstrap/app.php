@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(App\Http\Middleware\ApplyUserSettings::class);
         $middleware->replace(
             Illuminate\Http\Middleware\TrustProxies::class,
             Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
@@ -25,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //            //                    \Fahlisaputra\Minify\Middleware\MinifyJavascript::class,
         //        ]);
         $middleware->alias([
+            'apply.settings' => App\Http\Middleware\ApplyUserSettings::class,
             'Cart' => CartFacade::class,
             'auth' => Filament\Http\Middleware\Authenticate::class,
         ]);
