@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('is_secure')->default(0);
             $table->boolean('is_premium')->default(false);
             $table->boolean('is_test')->default(false)->index();
-            $table->boolean('is_private')->default(false)->index();
+            $table->boolean('is_private')->default(true)->index();
             $table->string('passcode')->nullable();
             $table->string('password')->nullable();
             $table->string('country', 2)->nullable();
@@ -44,53 +44,53 @@ return new class extends Migration
 
         $kod = Kod::create([
             'user_id' => $user->id,
-            'kod' => 'qr_codes',
+            'kod' => 'qr_theme',
             'name' => 'qr',
         ]);
 
         $kods = [
             [
-                'sub' => 'qr_codes/matrix',
+                'sub' => 'qr_theme/matrix',
                 'kod' => 'matrix',
                 'name' => 'The Matrix',
             ],
             [
-                'sub' => 'qr_codes/blackngold',
+                'sub' => 'qr_theme/blackngold',
                 'kod' => 'blackngold',
                 'name' => 'Black & Gold',
             ],
             [
-                'sub' => 'qr_codes/limepurple',
+                'sub' => 'qr_theme/limepurple',
                 'kod' => 'limepurple',
                 'name' => 'Lime Purple',
             ],
             [
-                'sub' => 'qr_codes/casio',
+                'sub' => 'qr_theme/casio',
                 'kod' => 'casio',
                 'name' => 'Casio',
             ],
             [
-                'sub' => 'qr_codes/radgrad',
+                'sub' => 'qr_theme/radgrad',
                 'kod' => 'radgrad',
                 'name' => 'Rad Grad',
             ],
             [
-                'sub' => 'qr_codes/foodie',
+                'sub' => 'qr_theme/foodie',
                 'kod' => 'foodie',
                 'name' => 'Foodie',
             ],
             [
-                'sub' => 'qr_codes/magrove',
+                'sub' => 'qr_theme/magrove',
                 'kod' => 'Magrove',
                 'name' => 'Magrove',
             ],
             [
-                'sub' => 'qr_codes/bluew',
+                'sub' => 'qr_theme/bluew',
                 'kod' => 'bluew',
                 'name' => 'Bluew',
             ],
             [
-                'sub' => 'qr_codes/janco',
+                'sub' => 'qr_theme/janco',
                 'kod' => 'JaNCo',
                 'name' => 'JaNCo',
             ],

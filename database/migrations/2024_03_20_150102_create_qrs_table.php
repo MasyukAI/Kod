@@ -229,7 +229,7 @@ return new class extends Migration
         // Assign real Kod IDs to the `kod_id` field in $qrs
         foreach ($qrs as $index => $qr) {
             // Assign the next available Kod ID from the collection
-            $qrs[$index]['id'] = (string) Str::ulid();
+            $qrs[$index]['id'] = (string) Str::lower(Str::ulid());
             $qrs[$index]['kod_id'] = $kodIds[$index] ?? null; // Ensure no out-of-bounds error
             $qrs[$index]['is_theme'] = 1;
             $qrs[$index]['published_at'] = now();

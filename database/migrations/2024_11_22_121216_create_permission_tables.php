@@ -122,10 +122,10 @@ return new class extends Migration
         $company = DB::table('companies')->first();
 
         DB::table('roles')->insert([
-            ['id' => (string) Str::ulid(), 'name' => 'system', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => (string) Str::ulid(), 'name' => 'super', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => (string) Str::ulid(), 'name' => 'hq', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => (string) Str::ulid(), 'name' => 'admin', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::lower(Str::ulid()), 'name' => 'system', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::lower(Str::ulid()), 'name' => 'super', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::lower(Str::ulid()), 'name' => 'hq', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::lower(Str::ulid()), 'name' => 'admin', 'guard_name' => 'web', 'team_id' => $company->id],
         ]);
 
         setPermissionsTeamId($company->id);
@@ -138,7 +138,7 @@ return new class extends Migration
         ]);
 
         DB::table('users')->insert([
-            'id' => (string) Str::ulid(),
+            'id' => (string) Str::lower(Str::ulid()),
             'name' => 'Super',
             'email' => 'super@kod.to',
             'created_at' => now(),

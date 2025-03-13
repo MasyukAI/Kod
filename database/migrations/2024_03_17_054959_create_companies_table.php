@@ -24,7 +24,7 @@ return new class extends Migration
         $user = DB::table('users')->first();
 
         DB::table('companies')->insert([
-            'id' => Str::ulid(),
+            'id' => Str::lower(Str::lower(Str::ulid())),
             'user_id' => $user->id,
             'name' => 'Kod',
             'personal_company' => true,

@@ -34,7 +34,7 @@ return new class extends Migration
         });
 
         DB::table('users')->insert([
-            'id' => Str::ulid(),
+            'id' => Str::lower(Str::ulid()),
             'name' => 'System',
             'email' => 'system@kod.to',
             'created_at' => now(),
