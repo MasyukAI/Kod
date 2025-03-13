@@ -12,7 +12,7 @@ class PermissionPolicy
 
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->can('view_any_permission');
     }
 
     /**

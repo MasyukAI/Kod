@@ -7,7 +7,6 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\VerifyEmailNotification;
 use App\Services\TestKodGenerator;
-use App\Traits\CachedHasRoles;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
 use Filament\Facades\Filament;
 use Filament\Models\Contracts\FilamentUser;
@@ -34,6 +33,7 @@ use ProtoneMedia\LaravelVerifyNewEmail\MustVerifyNewEmail;
 use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Permission\Traits\HasRoles;
 use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\HasCompanies;
 use Wallo\FilamentCompanies\HasConnectedAccounts;
@@ -43,15 +43,15 @@ use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
 final class User extends Authenticatable implements FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants, MustVerifyEmail
 {
-    use CachedHasRoles;
     use HasApiTokens;
     use HasCompanies;
     use HasConnectedAccounts;
-
     //    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
+
     use HasPanelShield;
     use HasProfilePhoto;
+    use HasRoles;
     use HasUlids;
     use InteractsWithMedia;
     use MustVerifyNewEmail;
@@ -85,14 +85,17 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
 
     public function canAccessPanel(Panel $panel): bool
     {
-        if ($panel->getId() === 'app') {
-            return true;
-        }
-
         if ($panel->getId() === 'hq') {
             return $this->hasAnyRole([
                 'super',
                 'hq',
+            ]);
+        }
+
+        if ($panel->getId() === 'admin') {
+            return $this->hasAnyRole([
+                'super',
+                'admin',
             ]);
         }
 

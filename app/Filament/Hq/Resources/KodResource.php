@@ -10,6 +10,7 @@ use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Override;
 
@@ -87,18 +88,24 @@ final class KodResource extends Resource
                 Tables\Columns\TextColumn::make('preset.name')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('kod')
+                    ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('sub')
+                    ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('is_secure')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\IconColumn::make('is_premium')
                     ->boolean(),
-                Tables\Columns\IconColumn::make('is_social')
+                Tables\Columns\IconColumn::make('is_test')
+                    ->boolean(),
+                Tables\Columns\IconColumn::make('is_private')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('passcode')
                     ->searchable(),
@@ -115,8 +122,11 @@ final class KodResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
-                //
+                TernaryFilter::make('is_test')
+                    ->label('Test Kod')
+                    ->default(false),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

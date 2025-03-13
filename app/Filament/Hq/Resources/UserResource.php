@@ -7,10 +7,14 @@ namespace App\Filament\Hq\Resources;
 use App\Filament\Hq\Resources\UserResource\Pages;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Override;
 
 final class UserResource extends Resource
@@ -32,25 +36,23 @@ final class UserResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\DateTimePicker::make('email_verified_at'),
-                Forms\Components\TextInput::make('country')
-                    ->maxLength(63)
-                    ->default(null),
-                Forms\Components\TextInput::make('country_code')
-                    ->maxLength(2)
-                    ->default(null),
+                Select::make('country_id')
+                    ->relationship('country', 'name'),
                 Forms\Components\TextInput::make('password')
                     ->password()
                     ->maxLength(255)
                     ->default(null),
-                //                Forms\Components\Select::make('current_company_id')
-                //                    ->relationship('currentCompany', 'name')
-                //                    ->default(null),
-                //                Forms\Components\Select::make('current_connected_account_id')
-                //                    ->relationship('currentConnectedAccount', 'name')
-                //                    ->default(null),
                 Forms\Components\TextInput::make('profile_photo_path')
                     ->maxLength(2048)
                     ->default(null),
+                Forms\Components\Select::make('roles')
+                    ->relationship('roles', 'name')
+                    ->saveRelationshipsUsing(function (Model $record, $state) {
+                        $record->roles()->syncWithPivotValues($state, [config('permission.column_names.team_foreign_key') => getPermissionsTeamId()]);
+                    })
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
             ]);
     }
 
@@ -66,18 +68,17 @@ final class UserResource extends Resource
                 Tables\Columns\TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('country')
+                Tables\Columns\TextColumn::make('country.name')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('country_code')
-                    ->searchable(),
-                //                Tables\Columns\TextColumn::make('currentCompany.name')
-                //                    ->numeric()
-                //                    ->sortable(),
-                //                Tables\Columns\TextColumn::make('currentConnectedAccount.name')
-                //                    ->numeric()
-                //                    ->sortable(),
-                Tables\Columns\TextColumn::make('profile_photo_path')
-                    ->searchable(),
+                ImageColumn::make('profile_photo_path')
+                    ->label('Profile Photo')
+                    ->defaultImageUrl(function ($record) {
+                        if (! $record->profile_photo_path) {
+                            return null;
+                        }
+
+                        return Storage::url($record->profile_photo_path);
+                    }),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

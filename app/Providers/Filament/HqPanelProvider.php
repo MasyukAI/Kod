@@ -7,6 +7,7 @@ namespace App\Providers\Filament;
 use App\Filament\App\Pages\Auth\Login;
 use App\Models\SocialiteUser;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use BezhanSalleh\PanelSwitch\PanelSwitch;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\Provider;
 use Filament\Enums\ThemeMode;
