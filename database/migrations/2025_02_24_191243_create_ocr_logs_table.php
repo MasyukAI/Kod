@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('ocr_logs', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('user_id')->nullable()->index(); // User ID
-            $table->text('text')->nullable(); // Detected text content
+            $table->longText('text')->nullable(); // Detected text content
             $table->text('kods')->nullable()->index(); // Detected KODs (array or JSON)
             $table->string('service')->nullable(); // Service used for detection (e.g., tesseract, google-vision)
             $table->string('mime_type'); // MIME type of processed image

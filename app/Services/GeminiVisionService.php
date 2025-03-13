@@ -41,7 +41,7 @@ final class GeminiVisionService
 
             $response = Gemini::generativeModel('models/gemini-2.0-flash-lite')
                 ->generateContent([
-                    'Return all text enclosed within angle brackets (< >) in the image as json only',
+                    'Return all text enclosed within angle brackets (< >) in the image',
                     new Blob(
                         mimeType: $mimeType,
                         data: base64_encode($imageResource)
