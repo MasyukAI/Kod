@@ -22,8 +22,10 @@ use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
+use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -56,9 +58,9 @@ final class ActionsRelationManager extends RelationManager
 
     public static string $actionType = '';
 
-    public bool $kod_is_active = false;
+    public bool $kodIsActive = false;
 
-    public ?Action $current_active_action = null;
+    public ?Action $currentActiveAction = null;
 
     protected static ?bool $urlFormat = null;
 
@@ -80,8 +82,8 @@ final class ActionsRelationManager extends RelationManager
 
     public function boot(): void
     {
-        $this->kod_is_active = false;
-        $this->current_active_action = null;
+        $this->kodIsActive = false;
+        $this->currentActiveAction = null;
     }
 
     #[Override]
@@ -166,13 +168,13 @@ final class ActionsRelationManager extends RelationManager
                                             // If action activated, deactivate currently action action if there is
                                             $this->ownerRecord->action?->update(['is_active' => false]);
 
-                                            $this->kod_is_active = $this->ownerRecord->is_active;
+                                            $this->kodIsActive = $this->ownerRecord->is_active;
                                         } else {
                                             if ($this->ownerRecord->is_active) {
                                                 // If action deactivated, deactivate kod
                                                 $this->ownerRecord->update(['is_active' => false]);
                                                 // Bring the state to afterStateUpdated
-                                                $this->kod_is_active = true;
+                                                $this->kodIsActive = true;
                                             }
                                         }
                                     })
@@ -181,13 +183,13 @@ final class ActionsRelationManager extends RelationManager
                                             Notification::make()
                                                 ->success()
                                                 ->title('Action Activated')
-                                                ->body($record->name.' action has been activated successfully. '.(! $this->kod_is_active ? 'Remember to activate '.$this->ownerRecord->fullKodWithBracket.' as well.' : ''))
+                                                ->body($record->name.' action has been activated successfully. '.(! $this->kodIsActive ? 'Remember to activate '.$this->ownerRecord->fullKodWithBracket.' as well.' : ''))
                                                 ->send();
                                         } else {
                                             Notification::make()
                                                 ->success()
                                                 ->title('Action Deactivated')
-                                                ->body($record->name.' action has been deactivated successfully. '.($this->kod_is_active ? $this->ownerRecord->fullKodWithBracket.' has been deactivated as well.' : ''))
+                                                ->body($record->name.' action has been deactivated successfully. '.($this->kodIsActive ? $this->ownerRecord->fullKodWithBracket.' has been deactivated as well.' : ''))
                                                 ->send();
                                             if ($this->ownerRecord->sub) {
                                                 $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
@@ -208,9 +210,12 @@ final class ActionsRelationManager extends RelationManager
                     ->hidden(fn () => $this->ownerRecord->preset_id)
                     ->icon('heroicon-m-plus')
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
-                        $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-                        //                        $action->disabled(fn (): bool => ! self::$valid !== false);
+                        //                        $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
+                        $action->visible(fn (): bool => $livewire->mountedTableActionsData[0]['action_type'] !== null);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
+                    })
+                    ->modalCancelAction(function (StaticAction $action, $livewire): void {
+                        $action->visible(fn (): bool => $livewire->mountedTableActionsData[0]['action_type'] !== null);
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
@@ -260,18 +265,18 @@ final class ActionsRelationManager extends RelationManager
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
                         ->before(function ($record): void {
-                            $this->kod_is_active = $this->ownerRecord->is_active;
-                            $this->current_active_action = $this->ownerRecord->action;
-                            if ($this->current_active_action && ! $record->is_active) {
-                                $this->current_active_action->update(['is_active' => false]);
+                            $this->kodIsActive = $this->ownerRecord->is_active;
+                            $this->currentActiveAction = $this->ownerRecord->action;
+                            if ($this->currentActiveAction && ! $record->is_active) {
+                                $this->currentActiveAction->update(['is_active' => false]);
                             }
                         })
                         ->after(function (Model $record, Livewire $livewire): void {
-                            if ($this->current_active_action && ! $record->is_active) {
-                                $this->current_active_action->update(['is_active' => true]);
+                            if ($this->currentActiveAction && ! $record->is_active) {
+                                $this->currentActiveAction->update(['is_active' => true]);
                             }
 
-                            if ($this->kod_is_active && ! $this->ownerRecord->action()->exists()) {
+                            if ($this->kodIsActive && ! $this->ownerRecord->action()->exists()) {
                                 $this->ownerRecord->update(['is_active' => false]);
                             }
 
@@ -378,6 +383,7 @@ final class ActionsRelationManager extends RelationManager
     {
         return [
             Forms\Components\TextInput::make('name')
+                ->visible(fn (Get $get): bool => $get('action_type') !== null)
                 ->required()
                 ->label('Action Name')
                 ->maxLength(255)
@@ -386,6 +392,7 @@ final class ActionsRelationManager extends RelationManager
                 ->columnSpan(1)
                 ->columnStart(1),
             Forms\Components\Toggle::make('is_active')
+                ->visible(fn (Get $get): bool => $get('action_type') !== null)
                 ->columnStart(1)
                 ->label('Active')
                 ->default(true),
