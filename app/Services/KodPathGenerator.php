@@ -9,7 +9,7 @@ use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
 final class KodPathGenerator implements PathGenerator
 {
-    private const string SYSTEM_QR_LOGOS = 'qr-logos';
+    private const string QR_LOGOS = 'qr-logos';
 
     private const string HUB_LOGOS_LIGHT = 'hub-logos-light';
 
@@ -48,7 +48,7 @@ final class KodPathGenerator implements PathGenerator
     private function getBasePath(Media $media): string
     {
         return match ($media->collection_name) {
-            self::SYSTEM_QR_LOGOS => 'ui/qr-logos',
+            self::QR_LOGOS => 'ui/qr-logos',
             self::HUB_LOGOS_LIGHT, self::HUB_LOGOS_DARK => $this->getHubLogoPath($media),
             default => $this->getDefaultPath($media),
         };

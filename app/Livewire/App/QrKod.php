@@ -365,7 +365,7 @@ class QrKod extends Component implements HasForms
                                             ->visibility('public')
                                             ->acceptedFileTypes(['image/png'])
                                             ->imageEditor()
-                                            ->maxSize(50)
+                                            ->maxSize(500)
                                             ->imageEditorAspectRatios([
                                                 null,
                                                 '1:1',
@@ -385,7 +385,7 @@ class QrKod extends Component implements HasForms
                                             })
                                             ->helperText(new HtmlString(
                                                 'Upload a logo image with these specifications:<br>
-                                                    - <strong>Maximum Size:</strong> 50KB<br>
+                                                    - <strong>Maximum Size:</strong> 500KB<br>
                                                     - <strong>Image Type:</strong> PNG<br>
                                                     - <strong>Dimensions:</strong> Maximum height 200px, maximum width 200px<br>
                                                     - Use the editor to <strong>edit/crop</strong> before submitting.'

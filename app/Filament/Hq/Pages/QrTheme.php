@@ -345,7 +345,7 @@ final class QrTheme extends Page implements HasForms
                             ->live()
                             ->preload()
                             ->searchable()
-                            ->options(fn () => Cache::remember('system_qr_logos', now()->addWeek(), fn () => $this->kod->getMedia('qr-logos')
+                            ->options(fn () => Cache::remember('qr_logos', now()->addWeek(), fn () => $this->kod->getMedia('qr-logos')
                                 ->mapWithKeys(fn ($item) => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
@@ -373,7 +373,7 @@ final class QrTheme extends Page implements HasForms
                                     ->visibility('public')
                                     ->acceptedFileTypes(['image/png'])
                                     ->imageEditor()
-                                    ->maxSize(50)
+                                    ->maxSize(500)
                                     ->imageEditorAspectRatios([
                                         null,
                                         '3:1',
@@ -385,11 +385,11 @@ final class QrTheme extends Page implements HasForms
                                     })
                                     ->saveRelationshipsUsing(static function (SpatieMediaLibraryFileUpload $component): void {
                                         $component->saveUploadedFiles();
-                                        Cache::forget('system_qr_logos');
+                                        Cache::forget('qr_logos');
                                     })
                                     ->helperText(new HtmlString(
                                         'Upload a logo image with these specifications:<br>
-                                                    - <strong>Maximum Size:</strong> 50KB<br>
+                                                    - <strong>Maximum Size:</strong> 500KB<br>
                                                     - <strong>Image Type:</strong> PNG<br>
                                                     - <strong>Dimensions:</strong> Maximum height 200px, maximum width 200px<br>
                                                     - Use the editor to <strong>edit/crop</strong> before submitting.'

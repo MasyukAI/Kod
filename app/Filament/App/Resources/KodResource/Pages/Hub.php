@@ -304,7 +304,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                 ->image()
                 ->imageEditor()
                 ->required()
-                ->maxSize(200)
+                ->maxSize(1024)
                 ->imageEditorAspectRatios([
                     null,
                     '1:1',
@@ -313,7 +313,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                 ])
                 ->helperText(new HtmlString(
                     'Upload a logo image with these specifications:<br>
-                - <strong>Maximum Size:</strong> 200KB<br>
+                - <strong>Maximum Size:</strong> 1MB<br>
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))

@@ -68,7 +68,7 @@ return [
     'directory' => 'tiptap',
     'visibility' => 'public',
     'preserve_file_names' => false,
-    'max_file_size' => 300,
+    'max_file_size' => 10240,
     'min_file_size' => 0,
     'image_resize_mode' => null,
     'image_crop_aspect_ratio' => null,
