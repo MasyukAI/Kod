@@ -84,9 +84,20 @@ final class AppServiceProvider extends ServiceProvider
         Pivot::unguard();
 
         Relation::morphMap([
+            'action' => \App\Models\Action::class,
+            'company' => \App\Models\Company::class,
+            'connected_account' => \App\Models\ConnectedAccount::class,
+            'country' => \App\Models\Country::class,
+            'hub' => \App\Models\Hub::class,
+            'hub_zone' => \App\Models\HubZone::class,
             'kod' => \App\Models\Kod::class,
-            'user' => \App\Models\User::class,
+            'kod_log' => \App\Models\KodLog::class,
+            'kod_log_session' => \App\Models\KodLogSession::class,
+            'permission' => \App\Models\Permission::class,
             'qr' => \App\Models\Qr::class,
+            'role' => \App\Models\Role::class,
+            'timezone' => \App\Models\Timezone::class,
+            'user' => \App\Models\User::class,
         ]);
 
         TextInput::configureUsing(function (TextInput $input): void {

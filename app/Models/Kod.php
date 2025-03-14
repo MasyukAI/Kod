@@ -254,6 +254,18 @@ final class Kod extends BaseModel implements HasMedia
         );
     }
 
+    protected function fullKodWithBracket(): Attribute
+    {
+        return Attribute::make(
+            get: function (mixed $value, array $attributes): string {
+                $country = isset($attributes['country']) ? $attributes['country'].'/' : '';
+                $kod = $attributes['sub'] ?? $attributes['kod'];
+
+                return '&lt;'.$country.$kod.'&gt;';
+            }
+        );
+    }
+
     protected function fullKodWithSpaces(): Attribute
     {
         return Attribute::make(

@@ -25,6 +25,7 @@ use Filament\Forms;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
+use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\IconPosition;
@@ -41,7 +42,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
 use JaOcero\RadioDeck\Forms\Components\RadioDeck;
 use Livewire\Component as Livewire;
@@ -55,6 +55,10 @@ final class ActionsRelationManager extends RelationManager
     public static bool $valid = false;
 
     public static string $actionType = '';
+
+    public bool $kod_is_active = false;
+
+    public ?Action $current_active_action = null;
 
     protected static ?bool $urlFormat = null;
 
@@ -72,6 +76,12 @@ final class ActionsRelationManager extends RelationManager
     public function isReadOnly(): bool
     {
         return false;
+    }
+
+    public function boot(): void
+    {
+        $this->kod_is_active = false;
+        $this->current_active_action = null;
     }
 
     #[Override]
@@ -151,19 +161,39 @@ final class ActionsRelationManager extends RelationManager
                                 Tables\Columns\ToggleColumn::make('is_active')
                                     ->alignEnd()
                                     ->label('Active')
-                                    ->beforeStateUpdated(function ($record): void {
-                                        if (! $record->is_active && $this->ownerRecord->action()->exists()) {
-                                            $this->ownerRecord->action->update(['is_active' => false]);
+                                    ->beforeStateUpdated(function ($state): void {
+                                        if ($state) {
+                                            // If action activated, deactivate currently action action if there is
+                                            $this->ownerRecord->action?->update(['is_active' => false]);
+
+                                            $this->kod_is_active = $this->ownerRecord->is_active;
+                                        } else {
+                                            if ($this->ownerRecord->is_active) {
+                                                // If action deactivated, deactivate kod
+                                                $this->ownerRecord->update(['is_active' => false]);
+                                                // Bring the state to afterStateUpdated
+                                                $this->kod_is_active = true;
+                                            }
                                         }
-                                        $this->forgetCache();
                                     })
-                                    ->afterStateUpdated(function (Model $record, Livewire $livewire): void {
-                                        if (empty($this->ownerRecord->action)) {
-                                            $this->ownerRecord->update(['is_active' => false]);
+                                    ->afterStateUpdated(function (Model $record, $state, Livewire $livewire): void {
+                                        if ($state) {
+                                            Notification::make()
+                                                ->success()
+                                                ->title('Action Activated')
+                                                ->body($record->name.' action has been activated successfully. '.(! $this->kod_is_active ? 'Remember to activate '.$this->ownerRecord->fullKodWithBracket.' as well.' : ''))
+                                                ->send();
+                                        } else {
+                                            Notification::make()
+                                                ->success()
+                                                ->title('Action Deactivated')
+                                                ->body($record->name.' action has been deactivated successfully. '.($this->kod_is_active ? $this->ownerRecord->fullKodWithBracket.' has been deactivated as well.' : ''))
+                                                ->send();
                                             if ($this->ownerRecord->sub) {
                                                 $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
                                             }
                                         }
+                                        $this->forgetCache();
                                         $livewire->dispatch('refreshKod');
                                     }),
                             ]),
@@ -193,11 +223,14 @@ final class ActionsRelationManager extends RelationManager
                         return $data;
                     })
                     ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
-                    ->after(function (Action $record, Livewire $livewire): void {
-                        if ($record->is_active) {
-                            $livewire->dispatch('refreshKod');
-                            $this->forgetCache();
+                    ->before(function ($data): void {
+                        if ($data['is_active'] && $this->ownerRecord->action()->exists()) {
+                            $this->ownerRecord->action->update(['is_active' => false]);
                         }
+                    })
+                    ->after(function (Action $record, $livewire): void {
+                        $this->forgetCache();
+                        $livewire->dispatch('refreshKod');
                     }),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
@@ -226,32 +259,24 @@ final class ActionsRelationManager extends RelationManager
                             return $classWithNamespace::setMutateDataForm($data);
                         })
                         ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
-                        ->using(function (Model $record, array $data): Model {
-                            if ($data['is_active'] && $this->ownerRecord->action()->exists()) {
-                                $this->ownerRecord->action->update(['is_active' => false]);
+                        ->before(function ($record): void {
+                            $this->kod_is_active = $this->ownerRecord->is_active;
+                            $this->current_active_action = $this->ownerRecord->action;
+                            if ($this->current_active_action && ! $record->is_active) {
+                                $this->current_active_action->update(['is_active' => false]);
                             }
-
-                            unset($data['action_type']);
-
-                            // We have to force update,
-                            // otherwise is_active column wouldnt be updated
-                            DB::table($record->getTable())
-                                ->where('id', $record->id)
-                                ->update($data);
-
-                            $record->refresh();
-
-                            return $record;
                         })
-                        ->after(function ($record, Livewire $livewire): void {
-                            if (! $record->is_active && empty($this->ownerRecord->action)) {
-                                $this->ownerRecord->update(['is_active' => false]);
-                                if ($this->ownerRecord->sub) {
-                                    $this->ownerRecord->primary->hub()->detach($this->ownerRecord->id);
-                                }
+                        ->after(function (Model $record, Livewire $livewire): void {
+                            if ($this->current_active_action && ! $record->is_active) {
+                                $this->current_active_action->update(['is_active' => true]);
                             }
-                            $livewire->dispatch('refreshKod');
+
+                            if ($this->kod_is_active && ! $this->ownerRecord->action()->exists()) {
+                                $this->ownerRecord->update(['is_active' => false]);
+                            }
+
                             $this->forgetCache();
+                            $livewire->dispatch('refreshKod');
                         }),
                     Tables\Actions\DeleteAction::make()
                         ->successNotification(fn ($record) => (new ActionDeletedNotification($record))())
