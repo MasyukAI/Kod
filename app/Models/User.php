@@ -200,7 +200,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return \App\Notifications\VerifyNewEmailNotification::class;
     }
 
-    public function markEmailAsVerified()
+    public function markEmailAsVerified(): bool
     {
         // Send welcoming email
         $this->notify(new \App\Notifications\WelcomeNotification());

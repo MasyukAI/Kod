@@ -21,6 +21,6 @@ final class EditPreset extends EditRecord
 
     protected function afterSave(): void
     {
-        // Runs after the form fields are saved to the database.
+        $this->data['preset-logo'] = null;
     }
 }

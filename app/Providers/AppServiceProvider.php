@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Override;
 use Spatie\Permission\PermissionRegistrar;
+use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -33,6 +34,9 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Temporary solution, revisit github issue
+        class_alias(AuditsRelationManager::class, 'tapp.filament-auditing.relation-managers.audits-relation-manager');
+
         // Register the cached auth provider
         //        Auth::provider('cachedEloquent', function (Application $app, array $config) {
         //            return new CachedEloquentUserProvider(

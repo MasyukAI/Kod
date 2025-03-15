@@ -16,6 +16,7 @@ use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Override;
 
 final class PresetResource extends Resource
@@ -35,16 +36,12 @@ final class PresetResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\Placeholder::make('logo')
+                    ->label('Logo')
+                    ->content(fn ($record) => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url('ui/presets/'.mb_strtolower(str_replace(' ', '', $record->name)).'.svg?v='.now()->timestamp).'" alt="logo" />')),
                 Forms\Components\Select::make('action_type_id')
                     ->relationship('actionType', 'action')
                     ->required(),
-                FileUpload::make('logo')
-                    ->dehydrated(false)
-                    ->disk('cloud')
-                    ->directory('ui/presets')
-                    ->visibility('public')
-                    ->acceptedFileTypes(['image/svg+xml'])
-                    ->getUploadedFileNameForStorageUsing(fn ($record): string => mb_strtolower(str_replace(' ', '', $record->name)).'.svg'),
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -52,8 +49,16 @@ final class PresetResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('prefix')
-                    ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('suffix')
+                    ->maxLength(255),
+                FileUpload::make('preset-logo')
+                    ->dehydrated(false)
+                    ->disk('cloud')
+                    ->directory('ui/presets')
+                    ->visibility('public')
+                    ->acceptedFileTypes(['image/svg+xml'])
+                    ->getUploadedFileNameForStorageUsing(fn ($record): string => mb_strtolower(str_replace(' ', '', $record->name)).'.svg'),
             ]);
     }
 
@@ -65,9 +70,8 @@ final class PresetResource extends Resource
                 ImageColumn::make('logo')
                     ->defaultImageUrl(function ($record) {
                         $name = mb_strtolower(str_replace(' ', '', $record->name));
-                        $timestamp = \Carbon\Carbon::now()->timestamp; // Get the current timestamp
 
-                        return Storage::url('ui/presets/'.$name.'.svg');
+                        return Storage::url('ui/presets/'.$name.'.svg?v='.now()->timestamp);
                     }),
                 Tables\Columns\TextColumn::make('name')
                     ->sortable()
@@ -83,13 +87,10 @@ final class PresetResource extends Resource
                 Tables\Columns\TextColumn::make('suffix')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\ToggleColumn::make('is_active')
+                Tables\Columns\IconColumn::make('is_active')
                     ->label('Is Active')
+                    ->boolean()
                     ->toggleable(isToggledHiddenByDefault: true),
-//                Tables\Columns\IconColumn::make('is_active')
-//                    ->label('Is Active')
-//                    ->boolean()
-//                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->reorderRecordsTriggerAction(
                 fn (Action $action, bool $isReordering): Action => $action

@@ -8,16 +8,18 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\DeletedModels\Models\Concerns\KeepsDeletedModels;
 
 /**
  * @property int $aggregate
  * @property string $date
  * @property string $id
  */
-final class KodLog extends BaseModel
+final class KodLog extends Model
 {
     use HasFactory;
     use HasUlids;
+    use KeepsDeletedModels;
 
     protected $casts = [
         'location_data' => 'array',

@@ -12,6 +12,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Override;
 
 final class KodResource extends Resource
@@ -80,6 +81,13 @@ final class KodResource extends Resource
             })
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')
+                    ->numeric()
+                    ->sortable()
+                    ->url(function ($record): string {
+                        return route('filament.hq.resources.users.view', $record->user);
+                    }),
+                Tables\Columns\TextColumn::make('fullKod')
+                    ->label('Kod')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('primary.kod')
@@ -154,5 +162,20 @@ final class KodResource extends Resource
             'create' => Pages\CreateKod::route('/create'),
             'edit' => Pages\EditKod::route('/{record}/edit'),
         ];
+    }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()->can('view_kod');
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return auth()->user()->can('update_kod');
+    }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->can('view_any_kod');
     }
 }

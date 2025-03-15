@@ -25,8 +25,7 @@ final class PresetPolicy
      */
     public function view(User $user, Preset $preset): bool
     {
-        return true;
-        //        return $user->can('view_preset');
+        return $user->can('view_preset');
     }
 
     /**
@@ -42,8 +41,7 @@ final class PresetPolicy
      */
     public function update(User $user, Preset $preset): bool
     {
-        return true;
-        //        return $user->can('update_preset');
+        return $user->can('update_preset');
     }
 
     /**
@@ -107,7 +105,6 @@ final class PresetPolicy
      */
     public function reorder(User $user): bool
     {
-        return true;
-        //        return $user->can('reorder_preset');
+        return $user->can('reorder_preset');
     }
 }
