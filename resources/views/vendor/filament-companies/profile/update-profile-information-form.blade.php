@@ -16,6 +16,7 @@
                     <input type="file" class="hidden"
                         wire:model.live="photo"
                         x-ref="photo"
+                        accept="image/jpeg,image/png"
                         x-on:change="
                                 photoName = $refs.photo.files[0].name;
                                 const reader = new FileReader();
