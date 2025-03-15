@@ -36,7 +36,12 @@
 
                     <!-- New Profile Photo Preview -->
                     <template x-if="photoPreview">
-                        <img :src="photoPreview" style="height: 5rem; width: 5rem; border-radius: 9999px; object-fit: cover;">
+                        <div class="space-y-2">
+                            <img :src="photoPreview" style="height: 5rem; width: 5rem; border-radius: 9999px; object-fit: cover;">
+                            <p class="text-sm text-warning-600 dark:text-warning-400 font-medium">
+                                ⚠️ Don't forget to click the Save button to apply your new photo
+                            </p>
+                        </div>
                     </template>
 
                     <x-filament::button size="sm" x-on:click.prevent="$refs.photo.click()">
