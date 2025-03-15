@@ -39,7 +39,7 @@
                         <div class="space-y-2">
                             <img :src="photoPreview" style="height: 5rem; width: 5rem; border-radius: 9999px; object-fit: cover;">
                             <p class="text-sm text-warning-600 dark:text-warning-400 font-medium">
-                                ⚠️ Don't forget to save to apply your new photo
+                                ⚠️ Don't forget to save your new photo
                             </p>
                         </div>
                     </template>
