@@ -48,7 +48,7 @@ final class GeminiVisionService
                     ),
                 ]);
 
-            $text = mb_trim($response->text());
+            $text = $response->text();
 
             if (empty($text)) {
                 return null;

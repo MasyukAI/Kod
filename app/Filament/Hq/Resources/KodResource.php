@@ -83,22 +83,27 @@ final class KodResource extends Resource
                 Tables\Columns\TextColumn::make('user.name')
                     ->numeric()
                     ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->url(function ($record): string {
                         return route('filament.hq.resources.users.view', $record->user);
                     }),
                 Tables\Columns\TextColumn::make('fullKod')
-                    ->label('Kod')
+                    ->label('Kods')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('primary.kod')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('preset.name')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->sortable(),
                 Tables\Columns\TextColumn::make('kod')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('sub')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
@@ -112,14 +117,16 @@ final class KodResource extends Resource
                 Tables\Columns\IconColumn::make('is_premium')
                     ->boolean(),
                 Tables\Columns\IconColumn::make('is_test')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
                 Tables\Columns\IconColumn::make('is_private')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
-                Tables\Columns\TextColumn::make('passcode')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('countries')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('status')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
