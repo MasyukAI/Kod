@@ -75,18 +75,21 @@ final class PresetResource extends Resource
                 Tables\Columns\TextColumn::make('sub')
                     ->sortable()
                     ->searchable(),
+                Tables\Columns\TextColumn::make('actionType.action')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('prefix')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('suffix')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\IconColumn::make('is_hidden')
-                    ->boolean()
-                    ->toggleable(isToggledHiddenByDefault: true)
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('actionType.action')
-                    ->sortable(),
+                Tables\Columns\ToggleColumn::make('is_active')
+                    ->label('Is Active')
+                    ->toggleable(isToggledHiddenByDefault: true),
+//                Tables\Columns\IconColumn::make('is_active')
+//                    ->label('Is Active')
+//                    ->boolean()
+//                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->reorderRecordsTriggerAction(
                 fn (Action $action, bool $isReordering): Action => $action
@@ -96,8 +99,8 @@ final class PresetResource extends Resource
             ->reorderable('sort')
             ->striped()
             ->filters([
-                Tables\Filters\TernaryFilter::make('is_hidden')
-                    ->label('Hidden'),
+                Tables\Filters\TernaryFilter::make('is_active')
+                    ->label('Is Active'),
                 Tables\Filters\SelectFilter::make('action_type_id')
                     ->label('Action Type')
                     ->relationship('actionType', 'action')

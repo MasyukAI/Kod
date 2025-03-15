@@ -45,7 +45,7 @@ final class UserResource extends Resource
                 Forms\Components\TextInput::make('profile_photo_path')
                     ->maxLength(2048)
                     ->default(null),
-                Forms\Components\Select::make('roles')
+                Select::make('roles')
                     ->relationship('roles', 'name')
                     ->saveRelationshipsUsing(function (Model $record, $state) {
                         $record->roles()->syncWithPivotValues($state, [config('permission.column_names.team_foreign_key') => getPermissionsTeamId()]);

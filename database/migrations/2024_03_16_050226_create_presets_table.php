@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('prefix')->nullable();
             $table->string('suffix')->nullable();
             $table->string('domain')->nullable();
-            $table->boolean('is_hidden')->default(false);
+            $table->boolean('is_active')->default(false);
             $table->unsignedSmallInteger('sort')->nullable();
             $table->timestamps();
         });
@@ -91,25 +91,25 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'Bluesky', 'sub' => 'bsky', 'prefix' => 'bsky.app/profile/'],
             ['action_type_id' => 2, 'name' => 'Odnoklassniki', 'sub' => 'ok.ru', 'prefix' => 'ok.ru/profile/'],
             ['action_type_id' => 2, 'name' => 'Codeforces', 'sub' => 'codeforces', 'prefix' => 'codeforces.com/profile/'],
-            ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'WeChat', 'sub' => 'wechat', 'prefix' => 'www.wechat.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'WeChat Work', 'sub' => 'wechatwork', 'prefix' => 'work.weixin.qq.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Renren', 'sub' => 'renren', 'prefix' => 'www.renren.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Zalo', 'sub' => 'zalo', 'prefix' => 'zalo.me/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Likee', 'sub' => 'likee', 'prefix' => 'likee.video/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Vevo', 'sub' => 'vevo', 'prefix' => 'www.vevo.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Uplive', 'sub' => 'uplive', 'prefix' => 'up.live/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Qzone', 'sub' => 'qzone', 'prefix' => 'qzone.qq.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Onlyfans', 'sub' => 'onlyfans', 'prefix' => 'onlyfans.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'GoFundMe', 'sub' => 'gofundme', 'prefix' => 'www.gofundme.com/', 'is_hidden' => 1],  // Got 2 f/ charity/
-            ['action_type_id' => 2, 'name' => 'Kickstarter', 'sub' => 'kickstarter', 'prefix' => 'www.kickstarter.com/profile/', 'is_hidden' => 1],  // Got /projects
-            ['action_type_id' => 2, 'name' => 'Indiegogo', 'sub' => 'indiegogo', 'prefix' => 'www.indiegogo.com/projects/', 'is_hidden' => 1], // got individuals
-            ['action_type_id' => 2, 'name' => 'Skype', 'sub' => 'skype', 'prefix' => 'www.skype.com/', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Address', 'sub' => 'address', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'is_hidden' => 1],
-            ['action_type_id' => 2, 'name' => 'Goo', 'sub' => 'goo', 'is_hidden' => 1],
+            ['action_type_id' => 2, 'name' => 'Pandora', 'sub' => 'pandora', 'prefix' => 'www.pandora.com/profile/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Viber', 'sub' => 'viber', 'prefix' => 'www.viber.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'KakaoTalk', 'sub' => 'kakaotalk', 'prefix' => 'www.kakao.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'WeChat', 'sub' => 'wechat', 'prefix' => 'www.wechat.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'WeChat Work', 'sub' => 'wechatwork', 'prefix' => 'work.weixin.qq.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Renren', 'sub' => 'renren', 'prefix' => 'www.renren.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Zalo', 'sub' => 'zalo', 'prefix' => 'zalo.me/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Likee', 'sub' => 'likee', 'prefix' => 'likee.video/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Vevo', 'sub' => 'vevo', 'prefix' => 'www.vevo.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Uplive', 'sub' => 'uplive', 'prefix' => 'up.live/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Qzone', 'sub' => 'qzone', 'prefix' => 'qzone.qq.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Onlyfans', 'sub' => 'onlyfans', 'prefix' => 'onlyfans.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'GoFundMe', 'sub' => 'gofundme', 'prefix' => 'www.gofundme.com/', 'is_active' => 0],  // Got 2 f/ charity/
+            ['action_type_id' => 2, 'name' => 'Kickstarter', 'sub' => 'kickstarter', 'prefix' => 'www.kickstarter.com/profile/', 'is_active' => 0],  // Got /projects
+            ['action_type_id' => 2, 'name' => 'Indiegogo', 'sub' => 'indiegogo', 'prefix' => 'www.indiegogo.com/projects/', 'is_active' => 0], // got individuals
+            ['action_type_id' => 2, 'name' => 'Skype', 'sub' => 'skype', 'prefix' => 'www.skype.com/', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Address', 'sub' => 'address', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Goo', 'sub' => 'goo', 'is_active' => 0],
         ];
 
         $counter = 1;
@@ -123,7 +123,7 @@ return new class extends Migration
                 'prefix' => $platform['prefix'] ?? null,
                 'suffix' => $platform['suffix'] ?? null,
                 'domain' => $platform['domain'] ?? null,
-                'is_hidden' => $platform['is_hidden'] ?? 0,
+                'is_active' => $platform['is_active'] ?? 1,
                 'sort' => $platform['sort'],
             ]);
         }

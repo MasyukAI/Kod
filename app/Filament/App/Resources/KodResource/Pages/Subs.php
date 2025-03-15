@@ -672,7 +672,7 @@ final class Subs extends ManageRelatedRecords
 
                     return Cache::remember($searchKey, now()->addMinutes(10), fn () => Preset::whereNotIn('id', $selectedPresetIds)
                         ->where('name', 'like', '%'.$search.'%')
-                        ->where('is_hidden', 0)
+                        ->where('is_active', true)
                         ->get()
                         ->mapWithKeys(fn ($preset) => [
                             $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
@@ -686,7 +686,7 @@ final class Subs extends ManageRelatedRecords
                     $optionsKey = 'presets_options_'.md5(serialize($selectedPresetIds).$this->record->id);
 
                     return Cache::remember($optionsKey, now()->addMinutes(10), fn () => Preset::whereNotIn('id', $selectedPresetIds)
-                        ->where('is_hidden', 0)
+                        ->where('is_active', true)
                         ->get()
                         ->mapWithKeys(fn ($preset) => [
                             $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
