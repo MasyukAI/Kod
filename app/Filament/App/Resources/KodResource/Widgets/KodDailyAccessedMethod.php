@@ -38,11 +38,12 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
         $searchData = array_fill_keys(array_keys($dateRange), 0);
         $linkData = array_fill_keys(array_keys($dateRange), 0);
         $qrData = array_fill_keys(array_keys($dateRange), 0);
+        $imageData = array_fill_keys(array_keys($dateRange), 0);
 
         // Perform a single query that groups by date and method
         $logs = KodLog::where('kod_id', $this->record->id)
             ->whereNotNull('accessed_at')
-            ->whereIn('method', ['search', 'link', 'image','qr'])
+            ->whereIn('method', ['search', 'link', 'image', 'qr'])
             ->where('is_hub', false)
             ->whereBetween('accessed_at', [$startDate, $endDate])
             ->select(
@@ -67,6 +68,9 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
                 case 'qr':
                     $qrData[$date] = $log->aggregate;
                     break;
+                case 'image':
+                    $imageData[$date] = $log->aggregate;
+                    break;
             }
         }
 
@@ -87,7 +91,7 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
                 ],
                 [
                     'name' => 'Image',
-                    'data' => array_values($linkData),
+                    'data' => array_values($imageData),
                     'type' => 'column',
                 ],
                 [
