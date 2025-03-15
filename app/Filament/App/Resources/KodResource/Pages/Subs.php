@@ -444,7 +444,7 @@ final class Subs extends ManageRelatedRecords
                         $form->fill();
                     })
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
-                        $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
+                        //                        $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -631,6 +631,11 @@ final class Subs extends ManageRelatedRecords
             ]);
     }
 
+    public function viewAction($record): void
+    {
+        redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
+    }
+
     protected function presetFields(): array
     {
         $fields = $this->selectPresetsField();
@@ -743,10 +748,5 @@ final class Subs extends ManageRelatedRecords
         self::$selectedPresetIdsCache = $selectedPresetIds;
 
         return $selectedPresetIds;
-    }
-
-    public function viewAction($record): void
-    {
-        redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
     }
 }
