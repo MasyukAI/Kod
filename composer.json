@@ -93,7 +93,7 @@
         "stechstudio/filament-impersonate": "^3.14",
         "stevebauman/location": "^7.5",
         "stevebauman/purify": "^6.2",
-        "tapp/filament-auditing": "dev-main",
+        "tapp/filament-auditing": "^3.0",
         "ysfkaya/filament-phone-input": "^3.1.4"
     },
     "require-dev": {
@@ -138,10 +138,6 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/laravel.git"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/filament-auditing.git"
         }
     ],
     "autoload": {

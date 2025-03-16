@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "35fcce7d90fab1db018129ff22b42572",
+    "content-hash": "108802471a9956c190ebee7f9c7ea62d",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -12324,16 +12324,16 @@
         },
         {
             "name": "psy/psysh",
-            "version": "v0.12.7",
+            "version": "v0.12.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bobthecow/psysh.git",
-                "reference": "d73fa3c74918ef4522bb8a3bf9cab39161c4b57c"
+                "reference": "85057ceedee50c49d4f6ecaff73ee96adb3b3625"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/d73fa3c74918ef4522bb8a3bf9cab39161c4b57c",
-                "reference": "d73fa3c74918ef4522bb8a3bf9cab39161c4b57c",
+                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/85057ceedee50c49d4f6ecaff73ee96adb3b3625",
+                "reference": "85057ceedee50c49d4f6ecaff73ee96adb3b3625",
                 "shasum": ""
             },
             "require": {
@@ -12397,9 +12397,9 @@
             ],
             "support": {
                 "issues": "https://github.com/bobthecow/psysh/issues",
-                "source": "https://github.com/bobthecow/psysh/tree/v0.12.7"
+                "source": "https://github.com/bobthecow/psysh/tree/v0.12.8"
             },
-            "time": "2024-12-10T01:58:33+00:00"
+            "time": "2025-03-16T03:05:19+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
@@ -17417,28 +17417,37 @@
         },
         {
             "name": "tapp/filament-auditing",
-            "version": "dev-main",
+            "version": "v3.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sairiz/filament-auditing.git",
-                "reference": "7e0466b1ff72f8bf82d57282d2b96227c818c8f6"
+                "url": "https://github.com/TappNetwork/filament-auditing.git",
+                "reference": "bbfb18beb06df453e55e053482bf3eb36d0007a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/filament-auditing/zipball/7e0466b1ff72f8bf82d57282d2b96227c818c8f6",
-                "reference": "7e0466b1ff72f8bf82d57282d2b96227c818c8f6",
+                "url": "https://api.github.com/repos/TappNetwork/filament-auditing/zipball/bbfb18beb06df453e55e053482bf3eb36d0007a4",
+                "reference": "bbfb18beb06df453e55e053482bf3eb36d0007a4",
                 "shasum": ""
             },
             "require": {
                 "filament/filament": "^3.0-stable",
-                "owen-it/laravel-auditing": "^14.0",
-                "php": "^8.1",
-                "spatie/laravel-package-tools": "^1.9"
+                "owen-it/laravel-auditing": "^14.0||^13.0",
+                "php": "^8.2",
+                "spatie/laravel-package-tools": "^1.16"
             },
             "require-dev": {
-                "filament/upgrade": "^3.0-stable"
+                "larastan/larastan": "^2.9||^3.0",
+                "laravel/pint": "^1.14",
+                "nunomaduro/collision": "^8.1.1||^7.10.0",
+                "orchestra/testbench": "^10.0.0||^9.0.0||^8.22.0",
+                "pestphp/pest": "^3.0||^2.34",
+                "pestphp/pest-plugin-arch": "^3.0||^2.7",
+                "pestphp/pest-plugin-laravel": "^3.0||^2.3",
+                "phpstan/extension-installer": "^1.3||^2.0",
+                "phpstan/phpstan-deprecation-rules": "^1.1||^2.0",
+                "phpstan/phpstan-phpunit": "^1.3||^2.0",
+                "spatie/laravel-ray": "^1.35"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -17452,6 +17461,7 @@
                     "Tapp\\FilamentAuditing\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -17470,7 +17480,7 @@
             "description": "Filament Laravel Auditing plugin.",
             "homepage": "https://github.com/TappNetwork/filament-auditing",
             "keywords": [
-                "audit",
+                "Audit",
                 "auditing",
                 "filament",
                 "laravel",
@@ -17480,7 +17490,7 @@
                 "issues": "https://github.com/TappNetwork/filament-auditing/issues",
                 "source": "https://github.com/TappNetwork/filament-auditing"
             },
-            "time": "2025-03-15T10:30:17+00:00"
+            "time": "2025-03-15T17:53:09+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -21933,8 +21943,7 @@
         "google-gemini-php/laravel": 20,
         "postare/blade-mdi": 20,
         "protonemedia/laravel-verify-new-email": 20,
-        "simplesoftwareio/simple-qrcode": 20,
-        "tapp/filament-auditing": 20
+        "simplesoftwareio/simple-qrcode": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
