@@ -25,7 +25,6 @@ use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Override;
 use Spatie\Permission\PermissionRegistrar;
-use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -68,10 +67,10 @@ final class AppServiceProvider extends ServiceProvider
                 ->simple()
                 ->excludes(function (): array {
                     if (auth()->user()->hasAnyRole(['super', 'hq'])) {
-                        return ['directory','knowledge-base','company'];
+                        return ['directory', 'knowledge-base', 'company'];
                     }
 
-                    return ['hq', 'directory','knowledge-base'];
+                    return ['hq', 'directory', 'knowledge-base'];
                 })
                 ->labels([
                     'app' => 'Personal',
@@ -86,7 +85,7 @@ final class AppServiceProvider extends ServiceProvider
 
         Relation::morphMap([
             'action' => \App\Models\Action::class,
-            'company' => \App\Models\Company::class,
+            'company' => Company::class,
             'connected_account' => \App\Models\ConnectedAccount::class,
             'country' => \App\Models\Country::class,
             'hub' => \App\Models\Hub::class,
@@ -94,9 +93,9 @@ final class AppServiceProvider extends ServiceProvider
             'kod' => \App\Models\Kod::class,
             'kod_log' => \App\Models\KodLog::class,
             'kod_log_session' => \App\Models\KodLogSession::class,
-            'permission' => \App\Models\Permission::class,
+            'permission' => Permission::class,
             'qr' => \App\Models\Qr::class,
-            'role' => \App\Models\Role::class,
+            'role' => Role::class,
             'timezone' => \App\Models\Timezone::class,
             'user' => \App\Models\User::class,
         ]);

@@ -7,12 +7,14 @@ namespace App\Filament\Hq\Resources;
 use App\Filament\Hq\Resources\MediaResource\Pages;
 use App\Models\Media;
 use Filament\Forms;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 
 final class MediaResource extends Resource
 {
@@ -24,43 +26,20 @@ final class MediaResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('model_type')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('model_id')
-                    ->required()
-                    ->maxLength(26),
-                Forms\Components\TextInput::make('uuid')
-                    ->label('UUID'),
-                Forms\Components\TextInput::make('collection_name')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Placeholder::make('image')
+                    ->content(fn ($record) => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url($record->getPathRelativeToRoot().'?v='.now()->timestamp).'" alt="logo" />')),
                 Forms\Components\TextInput::make('name')
+                    ->columnStart(1)
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('file_name')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('mime_type')
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('disk')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('conversions_disk')
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('size')
-                    ->required()
-                    ->numeric(),
-                Forms\Components\TextInput::make('manipulations')
-                    ->required(),
-                Forms\Components\TextInput::make('custom_properties')
-                    ->required(),
-                Forms\Components\TextInput::make('generated_conversions')
-                    ->required(),
-                Forms\Components\TextInput::make('responsive_images')
-                    ->required(),
-                Forms\Components\TextInput::make('order_column')
-                    ->numeric(),
+                FileUpload::make('media')
+                    ->columnStart(1)
+                    ->dehydrated(false)
+                    ->disk(app()->environment('production') ? 'cloud' : 'public')
+                    ->directory(fn ($record) => dirname($record->getPathRelativeToRoot()))
+                    ->visibility('public')
+                    ->acceptedFileTypes(fn ($record) => [$record->mime_type])
+                    ->getUploadedFileNameForStorageUsing(fn ($record): string => $record->file_name),
             ]);
     }
 
@@ -75,29 +54,32 @@ final class MediaResource extends Resource
                         return Storage::url('ui/qr-logos/'.$name.'?v='.now()->timestamp);
                     }),
                 Tables\Columns\TextColumn::make('id')
-                    ->label('ID')
-                    ->searchable(),
+                    ->sortable()
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('model_type')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('model_id')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('uuid')
-                    ->label('UUID'),
+                    ->label('Model Type')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('collection_name')
-                    ->searchable(),
+                    ->label('Collection Name')
+                    ->sortable()
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('name')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('file_name')
+                    ->label('Filename')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('mime_type')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('disk')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('conversions_disk')
+                    ->label('Mime Type')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('size')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('order_column')
                     ->numeric()
                     ->sortable(),

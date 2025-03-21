@@ -100,26 +100,29 @@ final class KodResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('kod')
                     ->toggleable(isToggledHiddenByDefault: true)
-                    ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('sub')
                     ->toggleable(isToggledHiddenByDefault: true)
-                    ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('name')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\IconColumn::make('is_active')
+                    ->label('Is Active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('is_secure')
+                    ->label(('Is Secure'))
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\IconColumn::make('is_premium')
+                    ->label('Is Premium')
                     ->boolean(),
                 Tables\Columns\IconColumn::make('is_test')
+                    ->label('Is Test')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
                 Tables\Columns\IconColumn::make('is_private')
+                    ->label('Is Private')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
                 Tables\Columns\TextColumn::make('countries')
