@@ -75,7 +75,7 @@
         </div>
     </div>
 
-    <div>
+    <div class="my-10">
         <form wire:submit="saveHeader">
             {{ $this->headerForm }}
 

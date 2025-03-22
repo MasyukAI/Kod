@@ -121,6 +121,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('header')
+                    ->label('')
                     ->directory("kods/{$this->record->id}/hub-header")
                     ->output(TiptapOutput::Json)
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
@@ -134,6 +135,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('footer')
+                    ->label('')
                     ->directory("kods/{$this->record->id}/hub-footer")
                     ->output(TiptapOutput::Json)
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),

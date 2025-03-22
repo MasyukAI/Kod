@@ -1,4 +1,4 @@
-<div>
+<div class="mt-10">
     <form wire:submit="saveFooter">
         {{ $this->footerForm }}
 
