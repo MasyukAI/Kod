@@ -8,7 +8,7 @@ parameters:
     paths:
         - app/
 
-    # Level 10 is the highest level
+
     level: 5
 
 
@@ -17,9 +17,4 @@ parameters:
 
 
 
-#    ignoreErrors:
-#        - '#PHPDoc tag @var#'
-#    - '#Call to an undefined method Illuminate\\Support\\HigherOrder#'
-#    treatPhpDocTypesAsCertain: false
-#    excludePaths:
-#        - ./*/*/FileToBeExcluded.php
+
