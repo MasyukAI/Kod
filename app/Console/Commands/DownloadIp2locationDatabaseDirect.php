@@ -18,9 +18,9 @@ final class DownloadIp2locationDatabaseDirect extends Command
 
     protected $description = 'Download and update IP2Location database from direct URL';
 
-    private string $tempPath;
+    private readonly string $tempPath;
 
-    private string $dbPath;
+    private readonly string $dbPath;
 
     public function __construct()
     {
@@ -73,15 +73,11 @@ final class DownloadIp2locationDatabaseDirect extends Command
 
     private function checkRequirements(): void
     {
-        $this->components->task('Checking requirements', function () {
-            if (! extension_loaded('zip')) {
-                throw new RuntimeException('PHP ZIP extension is not installed');
-            }
+        $this->components->task('Checking requirements', function (): true {
+            throw_unless(extension_loaded('zip'), new RuntimeException('PHP ZIP extension is not installed'));
 
             $downloadUrl = Config::get('ip2location.download_url');
-            if (empty($downloadUrl)) {
-                throw new RuntimeException('IP2Location download URL is not configured');
-            }
+            throw_if(empty($downloadUrl), new RuntimeException('IP2Location download URL is not configured'));
 
             return true;
         });
@@ -89,18 +85,14 @@ final class DownloadIp2locationDatabaseDirect extends Command
 
     private function downloadDatabase(): void
     {
-        $this->components->task('Downloading database', function () {
+        $this->components->task('Downloading database', function (): true {
             $response = Http::get(Config::get('ip2location.download_url_direct'));
 
-            if ($response->failed()) {
-                throw new RuntimeException('Failed to download database');
-            }
+            throw_if($response->failed(), new RuntimeException('Failed to download database'));
 
             $content = $response->body();
 
-            if (mb_strlen($content) < 102400) { // Basic size check (100KB)
-                throw new RuntimeException('Invalid database file size');
-            }
+            throw_if(mb_strlen($content) < 102400, new RuntimeException('Invalid database file size'));
 
             File::put($this->tempPath.'/database.zip', $content);
 
@@ -110,21 +102,17 @@ final class DownloadIp2locationDatabaseDirect extends Command
 
     private function extractDatabase(): void
     {
-        $this->components->task('Extracting database', function () {
+        $this->components->task('Extracting database', function (): true {
             $zip = new ZipArchive;
 
-            if ($zip->open($this->tempPath.'/database.zip') !== true) {
-                throw new RuntimeException('Failed to open downloaded file');
-            }
+            throw_if($zip->open($this->tempPath.'/database.zip') !== true, new RuntimeException('Failed to open downloaded file'));
 
             $zip->extractTo($this->tempPath);
             $zip->close();
 
             $binFiles = glob($this->tempPath.'/*.BIN');
 
-            if (empty($binFiles)) {
-                throw new RuntimeException('No BIN file found in archive');
-            }
+            throw_if($binFiles === [] || $binFiles === false, new RuntimeException('No BIN file found in archive'));
 
             return true;
         });
@@ -132,7 +120,7 @@ final class DownloadIp2locationDatabaseDirect extends Command
 
     private function moveDatabase(): void
     {
-        $this->components->task('Moving database file', function () {
+        $this->components->task('Moving database file', function (): true {
             $binFiles = glob($this->tempPath.'/*.BIN');
             $binFile = reset($binFiles);
 
@@ -144,7 +132,7 @@ final class DownloadIp2locationDatabaseDirect extends Command
 
     private function cleanup(): void
     {
-        $this->components->task('Cleaning up', function () {
+        $this->components->task('Cleaning up', function (): true {
             File::deleteDirectory($this->tempPath);
 
             return true;

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 uses(DatabaseTransactions::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $country = Country::where('iso2', 'MY')->first();
     $this->user = User::factory()->create([
         'country_id' => $country->id,
@@ -20,25 +20,25 @@ beforeEach(function () {
     Auth::login($this->user);
 });
 
-describe('Length Validation Tests', function () {
-    it('fails for too short kod', function () {
+describe('Length Validation Tests', function (): void {
+    it('fails for too short kod', function (): void {
         $rule = new CreateKod(false, 'suffix');
         $fail = fn ($message) => expect($message)->toBe('The Kod must be between 5 and 30 characters.');
 
         $rule->validate('kod', 'test', $fail);
     });
 
-    it('fails for too long kod', function () {
+    it('fails for too long kod', function (): void {
         $rule = new CreateKod(false, 'suffix');
         $fail = fn ($message) => expect($message)->toBe('The Kod must be between 5 and 30 characters.');
 
         $rule->validate('kod', str_repeat('a', 31), $fail);
     });
 
-    it('passes for valid length kod', function () {
+    it('passes for valid length kod', function (): void {
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function () use (&$failCalled) {
+        $fail = function () use (&$failCalled): void {
             $failCalled = true;
         };
 
@@ -47,8 +47,8 @@ describe('Length Validation Tests', function () {
     });
 });
 
-describe('Character Validation Tests', function () {
-    it('fails for invalid characters', function () {
+describe('Character Validation Tests', function (): void {
+    it('fails for invalid characters', function (): void {
         $rule = new CreateKod(false, 'suffix');
         $expectedMessage = 'The Kod may only contain letters, numbers, and the symbols ~, -, _, and .';
         $fail = fn ($message) => expect($message)->toBe($expectedMessage);
@@ -58,10 +58,10 @@ describe('Character Validation Tests', function () {
         $rule->validate('kod', 'invalid/kod', $fail);
     });
 
-    it('passes for valid characters', function () {
+    it('passes for valid characters', function (): void {
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function () use (&$failCalled) {
+        $fail = function () use (&$failCalled): void {
             $failCalled = true;
         };
 
@@ -74,8 +74,8 @@ describe('Character Validation Tests', function () {
     });
 });
 
-describe('Existing Kod Tests', function () {
-    it('fails for existing kod', function () {
+describe('Existing Kod Tests', function (): void {
+    it('fails for existing kod', function (): void {
         $rule = new CreateKod(false, 'suffix', true);
         $fail = fn ($message) => expect($message)->toBe('This Kod has already been taken.');
 
@@ -83,15 +83,15 @@ describe('Existing Kod Tests', function () {
     });
 });
 
-describe('Reserved Kod Tests', function () {
-    it('fails for reserved kod', function () {
+describe('Reserved Kod Tests', function (): void {
+    it('fails for reserved kod', function (): void {
         $rule = new CreateKod(false, 'suffix', false, true);
         $fail = fn ($message) => expect($message)->toBe('This Kod is reserved.');
 
         $rule->validate('kod', 'reserved-kod', $fail);
     });
 
-    it('fails for globally reserved kod', function () {
+    it('fails for globally reserved kod', function (): void {
         ReservedKod::create([
             'kod' => 'globalreserved',
             'country' => null,
@@ -99,7 +99,7 @@ describe('Reserved Kod Tests', function () {
 
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function ($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled): void {
             expect($message)->toBe('This Kod is reserved.');
             $failCalled = true;
         };
@@ -115,8 +115,8 @@ describe('Reserved Kod Tests', function () {
     });
 });
 
-describe('Country Specific Tests', function () {
-    it('fails for existing kod in country', function () {
+describe('Country Specific Tests', function (): void {
+    it('fails for existing kod in country', function (): void {
         $baseKod = 'testkod123';
         $fullKod = $baseKod.'kod'; // With suffix
 
@@ -138,7 +138,7 @@ describe('Country Specific Tests', function () {
 
         $rule = new CreateKod(true, 'suffix');
         $failCalled = false;
-        $fail = function ($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled): void {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
@@ -147,7 +147,7 @@ describe('Country Specific Tests', function () {
         expect($failCalled)->toBeTrue('Validation did not fail for existing kod');
     });
 
-    it('fails for reserved kod in country', function () {
+    it('fails for reserved kod in country', function (): void {
         ReservedKod::create([
             'kod' => 'reservedkod123',
             'country' => 'MY',
@@ -155,7 +155,7 @@ describe('Country Specific Tests', function () {
 
         $rule = new CreateKod(true, 'suffix');
         $failCalled = false;
-        $fail = function ($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled): void {
             expect($message)->toBe('This Kod is reserved.');
             $failCalled = true;
         };
@@ -164,10 +164,10 @@ describe('Country Specific Tests', function () {
         expect($failCalled)->toBeTrue();
     });
 
-    it('passes for valid new kod in country', function () {
+    it('passes for valid new kod in country', function (): void {
         $rule = new CreateKod(true, 'suffix');
         $failCalled = false;
-        $fail = function () use (&$failCalled) {
+        $fail = function () use (&$failCalled): void {
             $failCalled = true;
         };
 
@@ -176,8 +176,8 @@ describe('Country Specific Tests', function () {
     });
 });
 
-describe('Affix Handling Tests', function () {
-    it('validates suffix correctly', function () {
+describe('Affix Handling Tests', function (): void {
+    it('validates suffix correctly', function (): void {
         Kod::factory()->create([
             'kod' => 'testkodkod', // With suffix
             'country' => null,
@@ -188,7 +188,7 @@ describe('Affix Handling Tests', function () {
 
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function ($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled): void {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
@@ -197,7 +197,7 @@ describe('Affix Handling Tests', function () {
         expect($failCalled)->toBeTrue();
     });
 
-    it('validates prefix correctly', function () {
+    it('validates prefix correctly', function (): void {
         Kod::factory()->create([
             'kod' => 'kodtestprefix', // With prefix
             'country' => null,
@@ -208,7 +208,7 @@ describe('Affix Handling Tests', function () {
 
         $rule = new CreateKod(false, 'prefix');
         $failCalled = false;
-        $fail = function ($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled): void {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
@@ -217,11 +217,11 @@ describe('Affix Handling Tests', function () {
         expect($failCalled)->toBeTrue();
     });
 
-    it('passes for new kod with affix', function () {
+    it('passes for new kod with affix', function (): void {
         $suffixRule = new CreateKod(false, 'suffix');
         $prefixRule = new CreateKod(false, 'prefix');
         $failCalled = false;
-        $fail = function () use (&$failCalled) {
+        $fail = function () use (&$failCalled): void {
             $failCalled = true;
         };
 

@@ -59,9 +59,9 @@ class QrKod extends Component implements HasForms
 
     public ?string $tempLogo = null;
 
-    public function qrCode()
+    public function qrCode(): string
     {
-        return base64_encode($this->qr()->__toString());
+        return base64_encode((string) $this->qr()->__toString());
     }
 
     public function mount(): void
@@ -592,7 +592,7 @@ class QrKod extends Component implements HasForms
 
         $data = array_merge($this->defaultValues(), $attributes);
 
-        $qr = Qr::updateOrCreate(
+        Qr::updateOrCreate(
             $attributes,
             $data
         );

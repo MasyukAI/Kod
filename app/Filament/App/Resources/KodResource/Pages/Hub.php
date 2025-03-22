@@ -91,6 +91,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     }
 
+    #[\Override]
     public function mount(int|string $record): void
     {
         parent::mount($record);
@@ -344,6 +345,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         }
     }
 
+    #[\Override]
     protected function getForms(): array
     {
         return [

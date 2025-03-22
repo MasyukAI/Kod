@@ -32,7 +32,7 @@ final class PresetFactory extends Factory
      */
     public function forActionType(ActionType $actionType): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'action_type_id' => $actionType->id,
         ]);
     }

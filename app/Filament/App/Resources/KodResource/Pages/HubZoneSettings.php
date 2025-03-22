@@ -45,6 +45,7 @@ final class HubZoneSettings extends ManageRelatedRecords
         return $parameters['record']->parent_id === null;
     }
 
+    #[\Override]
     public function form(Form $form): Form
     {
         return $form
@@ -157,7 +158,7 @@ final class HubZoneSettings extends ManageRelatedRecords
             unset($data['styles']['customCss']);
 
             // Parse the custom CSS and add it to the styles array
-            preg_match_all('/([^:]+):([^;]+);/', $customCss, $matches, PREG_SET_ORDER);
+            preg_match_all('/([^:]+):([^;]+);/', (string) $customCss, $matches, PREG_SET_ORDER);
 
             foreach ($matches as $match) {
                 $property = mb_trim($match[1]);
@@ -171,7 +172,7 @@ final class HubZoneSettings extends ManageRelatedRecords
         }
 
         // Save or update the HubZone record
-        $hubZone = HubZone::updateOrCreate(
+        HubZone::updateOrCreate(
             ['kod_id' => $this->record->id],
             $data
         );

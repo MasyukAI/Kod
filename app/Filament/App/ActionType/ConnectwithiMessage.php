@@ -143,7 +143,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
     public static function goToUrl($kod): string
     {
         // Decode the JSON value
-        $wa = json_decode($kod->value, true);
+        $wa = json_decode((string) $kod->value, true);
 
         // Ensure $wa is an array and contains the required keys
         if (is_array($wa) && isset($wa['imessage_address'])) {

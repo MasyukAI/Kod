@@ -73,7 +73,7 @@ final class Share extends Component
         ],
     ];
 
-    public function mount()
+    public function mount(): void
     {
         // Initialize the custom share text.
         $this->customShareText = "Check out my Kod: {$this->record->name}";
@@ -158,7 +158,7 @@ final class Share extends Component
     }
 
     // Track share clicks and log the event
-    public function trackShareClick($platform)
+    public function trackShareClick($platform): void
     {
         $this->shareClicks[$platform] = ($this->shareClicks[$platform] ?? 0) + 1;
 
@@ -168,7 +168,7 @@ final class Share extends Component
     }
 
     // Build sharing URLs dynamically using the custom share text.
-    public function getSharingUrl($platform)
+    public function getSharingUrl($platform): string
     {
         $url = "https://kod.to/{$this->record->kod}";
         // Combine your custom share text and the URL, separated by a newline or space as you prefer.
@@ -178,14 +178,14 @@ final class Share extends Component
 
         return match ($platform) {
             'facebook' => 'https://www.facebook.com/sharer/sharer.php?u='.urlencode($url),
-            'twitter' => 'https://twitter.com/intent/tweet?text='.urlencode($this->customShareText).'&url='.urlencode($url),
+            'twitter' => 'https://twitter.com/intent/tweet?text='.urlencode((string) $this->customShareText).'&url='.urlencode($url),
             'linkedin' => 'https://www.linkedin.com/sharing/share-offsite/?url='.urlencode($url),
             'whatsapp' => 'https://api.whatsapp.com/send?text='.urlencode($shareMessage),
-            'telegram' => 'https://t.me/share/url?url='.urlencode($url).'&text='.urlencode($this->customShareText),
-            'reddit' => 'https://reddit.com/submit?url='.urlencode($url).'&title='.urlencode($this->customShareText),
-            'email' => 'mailto:?subject='.urlencode($this->customShareText).'&body='.urlencode($url),
-            'pinterest' => 'https://www.pinterest.com/pin/create/button/?url='.urlencode($url).'&description='.urlencode($this->customShareText),
-            'tumblr' => 'https://www.tumblr.com/widgets/share/tool?canonicalUrl='.urlencode($url).'&caption='.urlencode($this->customShareText),
+            'telegram' => 'https://t.me/share/url?url='.urlencode($url).'&text='.urlencode((string) $this->customShareText),
+            'reddit' => 'https://reddit.com/submit?url='.urlencode($url).'&title='.urlencode((string) $this->customShareText),
+            'email' => 'mailto:?subject='.urlencode((string) $this->customShareText).'&body='.urlencode($url),
+            'pinterest' => 'https://www.pinterest.com/pin/create/button/?url='.urlencode($url).'&description='.urlencode((string) $this->customShareText),
+            'tumblr' => 'https://www.tumblr.com/widgets/share/tool?canonicalUrl='.urlencode($url).'&caption='.urlencode((string) $this->customShareText),
             'threads' => 'https://www.threads.net/intent/post?text='.$encodedText,
             default => '',
         };
@@ -197,7 +197,7 @@ final class Share extends Component
     }
 
     // Generate preview text in various formats.
-    public function getPreviewText($format)
+    public function getPreviewText($format): string
     {
         $url = "https://kod.to/{$this->record->kod}";
         $name = $this->record->name;

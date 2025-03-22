@@ -22,12 +22,13 @@ final class MediaResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Placeholder::make('image')
-                    ->content(fn ($record) => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url($record->getPathRelativeToRoot().'?v='.now()->timestamp).'" alt="logo" />')),
+                    ->content(fn ($record): \Illuminate\Support\HtmlString => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url($record->getPathRelativeToRoot().'?v='.now()->timestamp).'" alt="logo" />')),
                 Forms\Components\TextInput::make('name')
                     ->columnStart(1)
                     ->required()
@@ -36,13 +37,14 @@ final class MediaResource extends Resource
                     ->columnStart(1)
                     ->dehydrated(false)
                     ->disk(app()->environment('production') ? 'cloud' : 'public')
-                    ->directory(fn ($record) => dirname($record->getPathRelativeToRoot()))
+                    ->directory(fn ($record): string => dirname((string) $record->getPathRelativeToRoot()))
                     ->visibility('public')
-                    ->acceptedFileTypes(fn ($record) => [$record->mime_type])
+                    ->acceptedFileTypes(fn ($record): array => [$record->mime_type])
                     ->getUploadedFileNameForStorageUsing(fn ($record): string => $record->file_name),
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -105,6 +107,7 @@ final class MediaResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -112,6 +115,7 @@ final class MediaResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

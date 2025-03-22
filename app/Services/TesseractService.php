@@ -60,19 +60,19 @@ final class TesseractService
             $fullText = mb_trim($process->getOutput());
 
             Log::debug('TesseractService.php: Tesseract process completed', [
-                'text_found' => ! empty($fullText),
+                'text_found' => $fullText !== '' && $fullText !== '0',
                 'text_length' => mb_strlen($fullText),
                 'exit_code' => $process->getExitCode(),
             ]);
 
-            return empty($fullText) ? null : $fullText;
+            return $fullText === '' || $fullText === '0' ? null : $fullText;
         } catch (Exception $e) {
             Log::error('TesseractService.php: Exception in detectText', [
                 'exception' => $e->getMessage(),
                 'imagePath' => $imagePath,
                 'mime' => $mime,
             ]);
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         }
     }
 

@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_settings', function (Blueprint $table) {
+        Schema::create('user_settings', function (Blueprint $table): void {
             $table->foreignUlid('user_id')->primary();
             $table->string('timezone')->nullable();
             $table->string('locale', 2)->nullable();

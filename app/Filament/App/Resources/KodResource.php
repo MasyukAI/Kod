@@ -73,12 +73,6 @@ final class KodResource extends Resource implements HasKnowledgeBase
     public static function getDocumentation(): array
     {
         return [];
-
-        return [
-            'prologue.getting-started',
-            //            'users.authentication',
-            //            KnowledgeBase::model()::find('users.permissions'),
-        ];
     }
 
     #[Override]
@@ -250,7 +244,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         $data['kod'] = $data['affix'] === 'suffix' ? $data['kod'].'kod' : 'kod'.$data['kod'];
 
                         if (array_key_exists('country', $data)) {
-                            $data['country'] = $data['country'] ? mb_strtolower(auth()->user()?->country?->iso2) : null;
+                            $data['country'] = $data['country'] ? mb_strtolower((string) auth()->user()?->country?->iso2) : null;
                         }
 
                         unset($data['affix']);
@@ -500,7 +494,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                             }
 
                             $kod = ($get('affix') === 'suffix') ? $state.'kod' : 'kod'.$state;
-                            $country = $get('country') ? mb_strtolower(auth()->user()?->country?->iso2) : null;
+                            $country = $get('country') ? mb_strtolower((string) auth()->user()?->country?->iso2) : null;
 
                             $exists = Kod::withoutGlobalScopes(['owner'])
                                 ->where('kod', $kod)
@@ -537,7 +531,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->maxLength(30)
                     ->minLength(5)
                     ->prefix(function (Get $get): string {
-                        $country = $get('country') ? mb_strtolower(auth()->user()?->country?->iso2) : null;
+                        $country = $get('country') ? mb_strtolower((string) auth()->user()?->country?->iso2) : null;
                         $affix = $get('affix');
 
                         if ($affix === 'prefix') {

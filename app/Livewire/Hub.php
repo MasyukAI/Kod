@@ -340,7 +340,7 @@ final class Hub extends Component
      */
     protected function buildImageUrl(string $kodId, string $mode): string
     {
-        $kod = KodModel::with(['media' => function ($query) use ($mode) {
+        $kod = KodModel::with(['media' => function ($query) use ($mode): void {
             $query->where('collection_name', 'hub-logos-'.$mode);
         }])->find($kodId);
 
@@ -404,7 +404,7 @@ final class Hub extends Component
         foreach ($styles as $property => $value) {
             // Convert camelCase to kebab-case for CSS properties
             $property = preg_replace('/([a-z])([A-Z])/', '$1-$2', $property);
-            $property = mb_strtolower($property);
+            $property = mb_strtolower((string) $property);
 
             $css .= "{$property}: {$value}; ";
         }

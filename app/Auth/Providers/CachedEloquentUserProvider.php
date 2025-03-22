@@ -8,6 +8,7 @@ use Illuminate\Auth\EloquentUserProvider;
 
 final class CachedEloquentUserProvider extends EloquentUserProvider
 {
+    #[\Override]
     public function retrieveById($identifier)
     {
         return cache()->remember(

@@ -6,7 +6,7 @@ use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = User::factory()->create(['email_verified_at' => now()]);
 });
 

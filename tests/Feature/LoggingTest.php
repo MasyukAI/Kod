@@ -12,7 +12,7 @@ use Symfony\Component\Uid\Ulid;
 
 uses(DatabaseTransactions::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = User::factory()->create();
 
     mockGoogleVisionService();

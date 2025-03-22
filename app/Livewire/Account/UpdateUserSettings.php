@@ -42,27 +42,25 @@ final class UpdateUserSettings extends Component implements HasForms
                 Select::make('timezone')
                     ->label('Timezone')
                     ->searchable()
-                    ->options(function () {
-                        return cache()->remember('timezone_options', now()->addDay(), function () {
-                            $timezones = timezone_identifiers_list();
-                            $options = [];
+                    ->options(fn() => cache()->remember('timezone_options', now()->addDay(), function (): array {
+                        $timezones = timezone_identifiers_list();
+                        $options = [];
 
-                            foreach ($timezones as $timezone) {
-                                $tz = new DateTimeZone($timezone);
-                                $offsetSeconds = $tz->getOffset(new DateTimeImmutable('now'));
-                                $hours = floor($offsetSeconds / 3600);
-                                $minutes = abs($offsetSeconds % 3600) / 60;
-                                $offsetString = sprintf('%+03d:%02d', $hours, $minutes);
+                        foreach ($timezones as $timezone) {
+                            $tz = new DateTimeZone($timezone);
+                            $offsetSeconds = $tz->getOffset(\Carbon\CarbonImmutable::now());
+                            $hours = floor($offsetSeconds / 3600);
+                            $minutes = abs($offsetSeconds % 3600) / 60;
+                            $offsetString = sprintf('%+03d:%02d', $hours, $minutes);
 
-                                // Ensure value is the timezone and label includes offset
-                                $options[$timezone] = "$timezone ($offsetString)";
-                            }
+                            // Ensure value is the timezone and label includes offset
+                            $options[$timezone] = "$timezone ($offsetString)";
+                        }
 
-                            ksort($options);
+                        ksort($options);
 
-                            return $options;
-                        });
-                    }),
+                        return $options;
+                    })),
                 Select::make('locale')
                     ->label('Language (Coming Soon)')
                     ->placeholder('English')

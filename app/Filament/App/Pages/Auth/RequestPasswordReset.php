@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Password;
 
 final class RequestPasswordReset extends BaseRequestPasswordReset
 {
+    #[\Override]
     public function request(): void
     {
         try {

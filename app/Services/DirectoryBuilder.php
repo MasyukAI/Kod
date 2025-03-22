@@ -50,8 +50,10 @@ final class DirectoryBuilder
 
     private function hasKodAffix(): bool
     {
-        return Str::startsWith($this->kod->kod, 'kod') ||
-               Str::endsWith($this->kod->kod, 'kod');
+        if (Str::startsWith($this->kod->kod, 'kod')) {
+            return true;
+        }
+        return Str::endsWith($this->kod->kod, 'kod');
     }
 
     private function getFirstLetterShard(): string

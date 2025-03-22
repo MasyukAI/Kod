@@ -37,6 +37,7 @@ final class Search extends Page implements HasForms
 
     protected ?string $heading = '';
 
+    #[\Override]
     public static function shouldRegisterNavigation(): bool
     {
         return false;

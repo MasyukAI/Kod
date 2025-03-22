@@ -41,7 +41,7 @@ final class KodFactory extends Factory
      */
     public function company(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'user_id' => null,
             'company_id' => Company::factory(),
         ]);
@@ -52,7 +52,7 @@ final class KodFactory extends Factory
      */
     public function preset(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'preset_id' => Preset::factory(),
         ]);
     }
@@ -62,7 +62,7 @@ final class KodFactory extends Factory
      */
     public function inactive(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_active' => false,
         ]);
     }
@@ -72,7 +72,7 @@ final class KodFactory extends Factory
      */
     public function sub(string $subPath): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'sub' => $subPath,
         ]);
     }

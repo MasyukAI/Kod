@@ -153,9 +153,7 @@ final class ActionsRelationManager extends RelationManager
                             Tables\Columns\TextColumn::make('message')
                                 ->searchable(! $this->ownerRecord->preset_id)
                                 ->wrap()
-                                ->formatStateUsing(function ($state, $record): HtmlString {
-                                    return new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>');
-                                }),
+                                ->formatStateUsing(fn($state, $record): HtmlString => new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>')),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
@@ -166,15 +164,12 @@ final class ActionsRelationManager extends RelationManager
                                         if ($state) {
                                             // If action activated, deactivate currently action action if there is
                                             $this->ownerRecord->action?->update(['is_active' => false]);
-
                                             $this->kodIsActive = $this->ownerRecord->is_active;
-                                        } else {
-                                            if ($this->ownerRecord->is_active) {
-                                                // If action deactivated, deactivate kod
-                                                $this->ownerRecord->update(['is_active' => false]);
-                                                // Bring the state to afterStateUpdated
-                                                $this->kodIsActive = true;
-                                            }
+                                        } elseif ($this->ownerRecord->is_active) {
+                                            // If action deactivated, deactivate kod
+                                            $this->ownerRecord->update(['is_active' => false]);
+                                            // Bring the state to afterStateUpdated
+                                            $this->kodIsActive = true;
                                         }
                                     })
                                     ->afterStateUpdated(function (Model $record, $state, Livewire $livewire): void {
@@ -182,7 +177,7 @@ final class ActionsRelationManager extends RelationManager
                                             Notification::make()
                                                 ->success()
                                                 ->title('Action Activated')
-                                                ->body($record->name.' action has been activated successfully. '.(! $this->kodIsActive ? 'Remember to activate '.$this->ownerRecord->fullKodWithBracket.' as well.' : ''))
+                                                ->body($record->name.' action has been activated successfully. '.($this->kodIsActive ? '' : 'Remember to activate '.$this->ownerRecord->fullKodWithBracket.' as well.'))
                                                 ->send();
                                         } else {
                                             Notification::make()
@@ -227,7 +222,7 @@ final class ActionsRelationManager extends RelationManager
                         return $data;
                     })
                     ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
-                    ->before(function ($data): void {
+                    ->before(function (array $data): void {
                         if ($data['is_active'] && $this->ownerRecord->action()->exists()) {
                             $this->ownerRecord->action->update(['is_active' => false]);
                         }
@@ -266,12 +261,12 @@ final class ActionsRelationManager extends RelationManager
                         ->before(function ($record): void {
                             $this->kodIsActive = $this->ownerRecord->is_active;
                             $this->currentActiveAction = $this->ownerRecord->action;
-                            if ($this->currentActiveAction && ! $record->is_active) {
+                            if ($this->currentActiveAction instanceof \App\Models\Action && ! $record->is_active) {
                                 $this->currentActiveAction->update(['is_active' => false]);
                             }
                         })
                         ->after(function (Model $record, Livewire $livewire): void {
-                            if ($this->currentActiveAction && ! $record->is_active) {
+                            if ($this->currentActiveAction instanceof \App\Models\Action && ! $record->is_active) {
                                 $this->currentActiveAction->update(['is_active' => true]);
                             }
 

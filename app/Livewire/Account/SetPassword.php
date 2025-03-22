@@ -9,6 +9,7 @@ use Wallo\FilamentCompanies\Http\Livewire\SetPasswordForm;
 
 final class SetPassword extends SetPasswordForm
 {
+    #[\Override]
     public function passwordSet(): void
     {
         Notification::make()

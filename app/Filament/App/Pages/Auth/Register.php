@@ -12,6 +12,7 @@ use Wallo\FilamentCompanies\Pages\Auth\Register as BaseRegister;
 
 final class Register extends BaseRegister
 {
+    #[\Override]
     protected function sendEmailVerificationNotification(Model $user): void
     {
         if (! $user instanceof MustVerifyEmail) {

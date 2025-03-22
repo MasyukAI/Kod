@@ -20,6 +20,7 @@ final class Cart extends Page
 
     protected ?string $heading = '';
 
+    #[\Override]
     public static function shouldRegisterNavigation(): bool
     {
         return false;

@@ -9,8 +9,8 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(DatabaseTransactions::class);
 
-describe('Seeded Data Tests', function () {
-    it('has correct seeded HTTPS action type', function () {
+describe('Seeded Data Tests', function (): void {
+    it('has correct seeded HTTPS action type', function (): void {
         $httpsType = ActionType::find(2); // Using seeded HTTPS action type ID
 
         expect($httpsType)->not->toBeNull()
@@ -19,7 +19,7 @@ describe('Seeded Data Tests', function () {
             ->and($httpsType->action)->toBe('Open Secure URL');
     });
 
-    it('has correct seeded action types', function () {
+    it('has correct seeded action types', function (): void {
         $actionTypes = ActionType::all();
 
         // Test URL action types
@@ -37,8 +37,8 @@ describe('Seeded Data Tests', function () {
     });
 });
 
-describe('Sortable Functionality Tests', function () {
-    it('maintains sort order for action types', function () {
+describe('Sortable Functionality Tests', function (): void {
+    it('maintains sort order for action types', function (): void {
         $types = ActionType::orderBy('sort')->get();
         $sortedTypes = $types->sortBy('sort');
 
@@ -46,7 +46,7 @@ describe('Sortable Functionality Tests', function () {
             ->toBe($sortedTypes->pluck('id')->toArray());
     });
 
-    it('can reorder action types', function () {
+    it('can reorder action types', function (): void {
         $firstType = ActionType::orderBy('sort')->first();
         $lastType = ActionType::orderBy('sort', 'desc')->first();
 
@@ -66,7 +66,7 @@ describe('Sortable Functionality Tests', function () {
         expect($lastType->fresh()->sort)->toBeLessThan($originalFirstSort);
     });
 
-    it('maintains sort order when creating new action type', function () {
+    it('maintains sort order when creating new action type', function (): void {
         $lastSort = ActionType::max('sort');
 
         $newType = ActionType::create([
@@ -79,8 +79,8 @@ describe('Sortable Functionality Tests', function () {
     });
 });
 
-describe('Relationship Tests', function () {
-    it('has many actions', function () {
+describe('Relationship Tests', function (): void {
+    it('has many actions', function (): void {
         $actionType = ActionType::find(2); // Using seeded HTTPS action type
         $kod = Kod::factory()->create();
 
@@ -95,7 +95,7 @@ describe('Relationship Tests', function () {
             ->each->toBeInstanceOf(Action::class);
     });
 
-    it('handles deletion with related actions', function () {
+    it('handles deletion with related actions', function (): void {
         // Create a new action type for testing deletion
         $actionType = ActionType::create([
             'key' => 'test_delete',
@@ -122,8 +122,8 @@ describe('Relationship Tests', function () {
     });
 });
 
-describe('Attribute Tests', function () {
-    it('has correct protocol for url types', function () {
+describe('Attribute Tests', function (): void {
+    it('has correct protocol for url types', function (): void {
         $httpType = ActionType::where('action', 'Open URL')->first();
         $httpsType = ActionType::where('action', 'Open Secure URL')->first();
 
@@ -131,7 +131,7 @@ describe('Attribute Tests', function () {
             ->and($httpsType->protocol)->toBe('https://');
     });
 
-    it('has correct protocols for special types', function () {
+    it('has correct protocols for special types', function (): void {
         $mapping = [
             'Make Call' => 'tel:',
             'Send SMS' => 'sms:',
@@ -147,8 +147,8 @@ describe('Attribute Tests', function () {
     });
 });
 
-describe('Integration Tests', function () {
-    it('creates action with correct type', function () {
+describe('Integration Tests', function (): void {
+    it('creates action with correct type', function (): void {
         $actionType = ActionType::find(2); // Using seeded HTTPS action type
         $kod = Kod::factory()->create();
 

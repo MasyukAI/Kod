@@ -123,7 +123,7 @@ final class DetectFromUrl extends Component
         }
     }
 
-    private function cleanup($relativePath): void
+    private function cleanup(string $relativePath): void
     {
         Log::debug('DetectFromUrl: Cleaning up temporary file', [
             'path' => $relativePath,

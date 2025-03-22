@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\DB;
 
 uses(DatabaseTransactions::class);
 
-describe('Relationship Tests', function () {
-    it('belongs to an action type', function () {
+describe('Relationship Tests', function (): void {
+    it('belongs to an action type', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::factory()->create([
@@ -27,7 +27,7 @@ describe('Relationship Tests', function () {
             ->and($action->type->action)->toBe('Open Secure URL');
     });
 
-    it('belongs to a kod', function () {
+    it('belongs to a kod', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::factory()->create([
@@ -39,13 +39,13 @@ describe('Relationship Tests', function () {
     });
 });
 
-describe('Scope Tests', function () {
-    beforeEach(function () {
+describe('Scope Tests', function (): void {
+    beforeEach(function (): void {
         // Clean up existing records
         Action::query()->forceDelete();
     });
 
-    it('filters active actions', function () {
+    it('filters active actions', function (): void {
         $kod = Kod::factory()->create();
 
         // Create test actions
@@ -80,8 +80,8 @@ describe('Scope Tests', function () {
     });
 });
 
-describe('Attribute Tests', function () {
-    it('generates url combining protocol and value', function () {
+describe('Attribute Tests', function (): void {
+    it('generates url combining protocol and value', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::factory()->create([
@@ -96,8 +96,8 @@ describe('Attribute Tests', function () {
     });
 });
 
-describe('Trait Tests', function () {
-    it('uses ulids for ids', function () {
+describe('Trait Tests', function (): void {
+    it('uses ulids for ids', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::factory()->create([
@@ -108,7 +108,7 @@ describe('Trait Tests', function () {
         expect($action->id)->toMatch('/^[0-9A-Za-z]{26}$/');
     });
 
-    it('handles model deletion', function () {
+    it('handles model deletion', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::create([
@@ -139,8 +139,8 @@ describe('Trait Tests', function () {
     });
 });
 
-describe('Integration Tests', function () {
-    it('creates action with url type and value', function () {
+describe('Integration Tests', function (): void {
+    it('creates action with url type and value', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::factory()->create([
@@ -160,7 +160,7 @@ describe('Integration Tests', function () {
             ->and($action->url)->toBe('https://example.com');
     });
 
-    it('handles multiple actions for same kod', function () {
+    it('handles multiple actions for same kod', function (): void {
         $kod = Kod::factory()->create();
 
         $activeAction = Action::factory()->create([

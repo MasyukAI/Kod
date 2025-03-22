@@ -10,12 +10,10 @@ final class CreatePendingUserEmailsTable extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('pending_user_emails', function (Blueprint $table) {
+        Schema::create('pending_user_emails', function (Blueprint $table): void {
             $table->bigIncrements('id');
             $table->foreignUlid('user_id');
             $table->string('user_type');
@@ -27,10 +25,8 @@ final class CreatePendingUserEmailsTable extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('pending_user_emails');
     }

@@ -84,9 +84,7 @@ final class KodResource extends Resource
                     ->numeric()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true)
-                    ->url(function ($record): string {
-                        return route('filament.hq.resources.users.view', $record->user);
-                    }),
+                    ->url(fn($record): string => route('filament.hq.resources.users.view', $record->user)),
                 Tables\Columns\TextColumn::make('fullKod')
                     ->label('Kods')
                     ->numeric()
@@ -174,16 +172,19 @@ final class KodResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function canView(Model $record): bool
     {
         return auth()->user()->can('view_kod');
     }
 
+    #[\Override]
     public static function canEdit(Model $record): bool
     {
         return auth()->user()->can('update_kod');
     }
 
+    #[\Override]
     public static function canViewAny(): bool
     {
         return auth()->user()->can('view_any_kod');

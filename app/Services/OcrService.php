@@ -12,21 +12,12 @@ use ImagickPixel;
 use RuntimeException;
 use Spatie\PdfToText\Pdf;
 
-final class OcrService
+final readonly class OcrService
 {
-    private OcrLoggerService $logger;
-
-    private GeminiVisionService $geminiService;
-
     private GoogleVisionService $googleVisionService;
 
-    public function __construct(
-        OcrLoggerService $logger,
-        GeminiVisionService $geminiService,
-        GoogleVisionService $googleVisionService
-    ) {
-        $this->logger = $logger;
-        $this->geminiService = $geminiService;
+    public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, GoogleVisionService $googleVisionService)
+    {
     }
 
     public function processImage($relativePath): array
@@ -44,9 +35,7 @@ final class OcrService
             } elseif (in_array($mime, $this->getAcceptableMimesForGemini())) {
                 $imageResource = Storage::disk('local')->get($relativePath);
 
-                if ($imageResource === null) {
-                    throw new RuntimeException('Image file not found');
-                }
+                throw_if($imageResource === null, new RuntimeException('Image file not found'));
 
                 $text = $this->geminiService->detectText($imageResource, $mime);
                 $kods = $this->extractKodsFromText($text);
@@ -56,16 +45,14 @@ final class OcrService
 
                 $imageResource = Storage::disk('local')->get($relativePath);
 
-                if ($imageResource === null) {
-                    throw new RuntimeException('Image file not found');
-                }
+                throw_if($imageResource === null, new RuntimeException('Image file not found'));
 
                 $text = $this->googleVisionService->detectText($imageResource, $mime, 'document');
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));
             }
 
-            if (empty($kods)) {
+            if ($kods === []) {
                 return [
                     'detectedText' => '',
                     'detectedKods' => [],
@@ -78,7 +65,7 @@ final class OcrService
             ];
         } catch (Exception $e) {
             $this->logger->logOcrProcess($mime); // Log only mime type on error
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         }
     }
 
@@ -126,7 +113,7 @@ final class OcrService
 
     private function extractKodsFromText(?string $texts): array
     {
-        if (empty($texts)) {
+        if ($texts === null || $texts === '' || $texts === '0') {
             return [];
         }
 
@@ -147,7 +134,7 @@ final class OcrService
         return $results;
     }
 
-    private function convert($imagePath, $mime)
+    private function convert(string $imagePath, string $mime): void
     {
         try {
             if ($mime === 'image/svg+xml') {
@@ -163,13 +150,13 @@ final class OcrService
                     $image->writeImage('jpg:'.$imagePath);
                     $image->clear();
                 } catch (Exception $e) {
-                    throw new RuntimeException('Failed to convert SVG to JPEG : '.$e->getMessage());
+                    throw new RuntimeException('Failed to convert SVG to JPEG : '.$e->getMessage(), $e->getCode(), $e);
                 }
             } elseif (! in_array($mime, $this->getAcceptableMimes())) {
                 throw new RuntimeException("Unsupported image format : {$mime}");
             }
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         }
     }
 }

@@ -31,7 +31,7 @@ final class ActionFactory extends Factory
      */
     public function inactive(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_active' => false,
         ]);
     }

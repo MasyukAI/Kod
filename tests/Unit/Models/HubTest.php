@@ -9,8 +9,8 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(DatabaseTransactions::class);
 
-describe('Pivot Functionality Tests', function () {
-    it('creates hub relationship between kods', function () {
+describe('Pivot Functionality Tests', function (): void {
+    it('creates hub relationship between kods', function (): void {
         $parentKod = Kod::factory()->create(['is_active' => true]);
         $subKod = Kod::factory()->create(['is_active' => true]);
 
@@ -26,7 +26,7 @@ describe('Pivot Functionality Tests', function () {
             ->and($hub->sort)->toBe(1);
     });
 
-    it('manages timestamps', function () {
+    it('manages timestamps', function (): void {
         $parentKod = Kod::factory()->create();
         $subKod = Kod::factory()->create();
 
@@ -45,15 +45,15 @@ describe('Pivot Functionality Tests', function () {
             ->and($hub->created_at)->toBeGreaterThan($beforeCreate);
     });
 
-    it('uses correct table name', function () {
+    it('uses correct table name', function (): void {
         $hub = new Hub();
 
         expect($hub->getTable())->toBe('hubs');
     });
 });
 
-describe('Sortable Functionality Tests', function () {
-    it('orders items within kod group', function () {
+describe('Sortable Functionality Tests', function (): void {
+    it('orders items within kod group', function (): void {
         $parentKod = Kod::factory()->create();
         $subKods = Kod::factory()->count(3)->create();
 
@@ -76,7 +76,7 @@ describe('Sortable Functionality Tests', function () {
             ->and($sortedHubs->pluck('sort')->toArray())->toBe([1, 2, 3]);
     });
 
-    it('builds sort query for specific kod', function () {
+    it('builds sort query for specific kod', function (): void {
         $parentKod = Kod::factory()->create();
         $anotherParentKod = Kod::factory()->create();
 
@@ -109,7 +109,7 @@ describe('Sortable Functionality Tests', function () {
             ->and($sortQuery->get()->pluck('kod_id'))->not->toContain($anotherParentKod->id);
     });
 
-    it('maintains sort order when reordering', function () {
+    it('maintains sort order when reordering', function (): void {
         $parentKod = Kod::factory()->create();
         $subKods = Kod::factory()->count(3)->create();
 
@@ -142,8 +142,8 @@ describe('Sortable Functionality Tests', function () {
     });
 });
 
-describe('ULID Generation Tests', function () {
-    it('uses ulids for ids', function () {
+describe('ULID Generation Tests', function (): void {
+    it('uses ulids for ids', function (): void {
         $parentKod = Kod::factory()->create();
         $subKod = Kod::factory()->create();
 
@@ -158,8 +158,8 @@ describe('ULID Generation Tests', function () {
     });
 });
 
-describe('Integration Tests', function () {
-    it('creates complete hub structure', function () {
+describe('Integration Tests', function (): void {
+    it('creates complete hub structure', function (): void {
         $parentKod = Kod::factory()->create(['is_active' => true]);
         $subKods = Kod::factory()->count(3)->create(['is_active' => true]);
 
@@ -174,7 +174,7 @@ describe('Integration Tests', function () {
             ->and($parentKod->hub->pluck('pivot.sort')->toArray())->toBe([1, 2, 3]);
     });
 
-    it('maintains sort order within multiple kod groups', function () {
+    it('maintains sort order within multiple kod groups', function (): void {
         $parentKods = Kod::factory()->count(2)->create(['is_active' => true]);
         $subKods = Kod::factory()->count(4)->create(['is_active' => true]);
 

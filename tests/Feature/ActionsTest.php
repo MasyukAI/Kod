@@ -9,11 +9,11 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Livewire\Livewire;
 
-require_once 'TestHelpers.php';
+require_once __DIR__ . '/TestHelpers.php';
 
 uses(DatabaseTransactions::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = User::factory()->create();
 
     // Mock the Google Vision Service

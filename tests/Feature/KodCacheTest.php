@@ -11,7 +11,7 @@ use Livewire\Livewire;
 
 uses(DatabaseTransactions::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = User::factory()->create();
 
     mockGoogleVisionService();

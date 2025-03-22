@@ -9,10 +9,8 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
-Route::get('/test-tesseract', function () {
-    $output = shell_exec('tesseract --version');
-
-    return $output; // Should return something like "tesseract 5.x.x"
+Route::get('/test-tesseract', function (): string|false|null {
+    return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
 });
 
 Route::domain('app.'.config('filament.domain'))->group(function (): void {
@@ -20,7 +18,7 @@ Route::domain('app.'.config('filament.domain'))->group(function (): void {
     Route::get('/oauth/{provider}/callback', [OAuthController::class, 'handleProviderCallback'])->name('oauth.callback');
 });
 
-Route::get('cf', function () {
+Route::get('cf', function (): array {
     $clientIp = request()->header('CF-Connecting-IP');
     $ip = $clientIp ?: request()->ip();
 
@@ -70,14 +68,10 @@ Route::domain('about.'.config('filament.domain'))->group(function (): void {
 });
 
 // QR Code Download Routes
-Route::get('/qr/download/{type}/{slug}', function ($type, $slug) {
-    return response()->json(['message' => "QR Code download for {$type} - {$slug}"]);
-})->name('qr.download');
+Route::get('/qr/download/{type}/{slug}', fn($type, $slug) => response()->json(['message' => "QR Code download for {$type} - {$slug}"]))->name('qr.download');
 
 // Analytics Routes
-Route::get('/filament/resources/kods/{record}/analytics', function ($record) {
-    return response()->json(['message' => "Analytics for record {$record}"]);
-})->name('filament.resources.kods.analytics');
+Route::get('/filament/resources/kods/{record}/analytics', fn($record) => response()->json(['message' => "Analytics for record {$record}"]))->name('filament.resources.kods.analytics');
 
 Route::get('cart', function (): void {
     //    return view('policies/privacy');

@@ -57,13 +57,7 @@ final class AppServiceProvider extends ServiceProvider
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch
-                ->visible(function (): bool {
-                    if (auth()->user()->hasAnyRole(['super', 'hq'])) {
-                        return true;
-                    }
-
-                    return false;
-                })
+                ->visible(fn(): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
                 ->simple()
                 ->excludes(function (): array {
                     if (auth()->user()->hasAnyRole(['super', 'hq'])) {
@@ -115,7 +109,7 @@ final class AppServiceProvider extends ServiceProvider
         parent::register();
 
         KnowledgeBasePanel::configureUsing(
-            fn (KnowledgeBasePanel $panel) => $panel
+            fn (KnowledgeBasePanel $panel): \Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel => $panel
                 ->viteTheme('resources/css/filament/app/theme.css')
         );
 

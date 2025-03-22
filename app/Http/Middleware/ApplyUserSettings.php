@@ -12,11 +12,9 @@ final class ApplyUserSettings
 {
     public function handle(Request $request, Closure $next)
     {
-        if ($user = Auth::user()) {
-            if ($settings = $user->settings) {
-                if ($settings->locale) {
-                    app()->setLocale($settings->locale);
-                }
+        if (($user = Auth::user()) && $settings = $user->settings) {
+            if ($settings->locale) {
+                app()->setLocale($settings->locale);
             }
         }
 

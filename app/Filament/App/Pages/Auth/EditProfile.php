@@ -47,7 +47,7 @@ final class EditProfile extends BaseEditProfile
     {
         if (empty($data['country_code'])) {
             $data['country'] = Location::get()->countryName;
-            $data['country_code'] = mb_strtolower(Location::get()->countryCode);
+            $data['country_code'] = mb_strtolower((string) Location::get()->countryCode);
         }
 
         return $data;

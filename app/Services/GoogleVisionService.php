@@ -17,7 +17,7 @@ final class GoogleVisionService
     /**
      * Detect text in an image by resource.
      */
-    public function detectText(string $imageResource, string $mime, string $type): ?string
+    public function detectText(string $imageResource, string $mime): ?string
     {
         if (! in_array($mime, $this->getAcceptableMimes(), true)) {
             return null;
@@ -45,9 +45,9 @@ final class GoogleVisionService
             return null; // No text found after trying both detection types
 
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         } finally {
-            if (isset($this->client)) {
+            if ($this->client instanceof \Google\Cloud\Vision\V1\ImageAnnotatorClient) {
                 Log::debug('GoogleVisionService.php: Closing Vision API client');
                 $this->client->close();
                 $this->client = null;
@@ -84,7 +84,7 @@ final class GoogleVisionService
      */
     public function reset(): void
     {
-        if (isset($this->client)) {
+        if ($this->client instanceof \Google\Cloud\Vision\V1\ImageAnnotatorClient) {
             $this->client->close();
             $this->client = null;
         }
@@ -92,7 +92,7 @@ final class GoogleVisionService
 
     private function getClient(): ImageAnnotatorClient
     {
-        if ($this->client === null) {
+        if (!$this->client instanceof \Google\Cloud\Vision\V1\ImageAnnotatorClient) {
             $this->client = new ImageAnnotatorClient([
                 'credentials' => config('services.google.cloud.credentials_path'),
             ]);

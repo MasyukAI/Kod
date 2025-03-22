@@ -57,7 +57,7 @@ final class UpdateProfileInformation extends Component
                 : $this->state
         );
 
-        if (isset($this->photo)) {
+        if ($this->photo !== null) {
             redirect(Profile::getUrl());
         }
 

@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ocr_logs', function (Blueprint $table) {
+        Schema::create('ocr_logs', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->foreignUlid('user_id')->nullable()->index(); // User ID
             $table->longText('text')->nullable(); // Detected text content

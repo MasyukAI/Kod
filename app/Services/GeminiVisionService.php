@@ -13,8 +13,6 @@ use RuntimeException;
 
 final class GeminiVisionService
 {
-    private ?Client $client = null;
-
     /**
      * Detect text in an image using Gemini 2.0 Flash Lite
      *
@@ -57,7 +55,7 @@ final class GeminiVisionService
             return $text;
 
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         }
     }
 

@@ -56,7 +56,7 @@ final class DetectFromCamera extends Component
             $this->processingStep = 'Processing captured image...';
 
             // Strip out data URL header and decode base64 image
-            $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $base64Image));
+            $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', (string) $base64Image));
 
             // Generate unique filename
             $filename = 'capture_'.Str::uuid().'.jpg';
@@ -67,11 +67,9 @@ final class DetectFromCamera extends Component
             Storage::disk('local')->put($relativePath, $imageData);
 
             // Process the image
-            $result = $this->ocrService->processImage($this->imagePath, $this->mime);
+            $result = $this->ocrService->processImage($this->imagePath);
 
-            if (! $result['success']) {
-                throw new RuntimeException($result['error']);
-            }
+            throw_unless($result['success'], new RuntimeException($result['error']));
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
