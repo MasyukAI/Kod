@@ -76,6 +76,9 @@ final class TesseractService
         }
     }
 
+    /**
+     * @return string[]
+     */
     public function getAcceptableMimes(): array
     {
         return [

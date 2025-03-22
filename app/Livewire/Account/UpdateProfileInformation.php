@@ -168,7 +168,7 @@ final class UpdateProfileInformation extends Component
         $this->user = Auth::user()->fresh();
 
         return method_exists($this->user, 'getPendingEmail') &&
-               !in_array($this->user->getPendingEmail(), [null, '', '0'], true);
+               ! in_array($this->user->getPendingEmail(), [null, '', '0'], true);
     }
 
     /**

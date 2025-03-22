@@ -32,6 +32,9 @@ trait HasLogSession
         return $this->createNewSession($snapshot, $cacheKey);
     }
 
+    /**
+     * @return array<string, string|int|bool|null>
+     */
     protected function createSessionSnapshot(): array
     {
         $locationData = Location::get()->toArray();
@@ -59,6 +62,11 @@ trait HasLogSession
         ];
     }
 
+    /**
+     * @param array<string, string|int|bool|null> $snapshot
+     * @param string $cacheKey
+     * @return string
+     */
     protected function createNewSession(array $snapshot, string $cacheKey): string
     {
         $newSession = KodLogSession::create($snapshot);
@@ -71,6 +79,11 @@ trait HasLogSession
         return $newSession->id;
     }
 
+    /**
+     * @param array<string, string|int|bool|null> $oldData
+     * @param array<string, string|int|bool|null> $newData
+     * @return bool
+     */
     protected function hasChanges(array $oldData, array $newData): bool
     {
         foreach ($newData as $key => $value) {
