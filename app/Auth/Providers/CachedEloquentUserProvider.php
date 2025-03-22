@@ -1,15 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Auth\Providers;
 
 use Illuminate\Auth\EloquentUserProvider;
 
-class CachedEloquentUserProvider extends EloquentUserProvider
+final class CachedEloquentUserProvider extends EloquentUserProvider
 {
     public function retrieveById($identifier)
     {
         return cache()->remember(
-            'user_' . $identifier,
+            'user_'.$identifier,
             now()->addHours(2),
             fn () => parent::retrieveById($identifier)
         );

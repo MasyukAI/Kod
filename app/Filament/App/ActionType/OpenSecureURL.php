@@ -72,7 +72,7 @@ final class OpenSecureURL implements ActionTypeInterface
 
     public static function extractUsername($value, $prefix, $suffix): string
     {
-        $value = rtrim((string) $value, '/');
+        $value = mb_rtrim((string) $value, '/');
 
         if ($prefix) {
             $value = preg_replace('/^(?:https?:\/\/)?[^\/]+\/@?\/?/', '', $value);

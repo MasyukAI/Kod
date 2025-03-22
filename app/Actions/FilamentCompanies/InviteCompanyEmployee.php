@@ -14,11 +14,12 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Wallo\FilamentCompanies\Contracts\InvitesCompanyEmployees;
-use function Illuminate\Support\defer;
 use Wallo\FilamentCompanies\Events\InvitingCompanyEmployee;
 use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\Mail\CompanyInvitation;
 use Wallo\FilamentCompanies\Rules\Role;
+
+use function Illuminate\Support\defer;
 
 final class InviteCompanyEmployee implements InvitesCompanyEmployees
 {

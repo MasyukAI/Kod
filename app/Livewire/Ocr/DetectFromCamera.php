@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Ocr;
 
 use App\Services\OcrService;
@@ -12,15 +14,21 @@ use RuntimeException;
 
 final class DetectFromCamera extends Component
 {
-    private OcrService $ocrService;
-
     public bool $processing = false;
+
     public string $processingStep = '';
+
     public $detectedText;
+
     public array $detectedKods = [];
+
     public array $multipleDetectedKods = [];
+
     public string $imagePath = '';
+
     public string $mime = 'image/jpeg'; // Camera captures are always JPEG
+
+    private OcrService $ocrService;
 
     public function boot(OcrService $ocrService): void
     {
@@ -36,7 +44,7 @@ final class DetectFromCamera extends Component
     public function mount(): void
     {
         // Ensure temp directory exists
-        if (!Storage::disk('local')->exists('temp/captures')) {
+        if (! Storage::disk('local')->exists('temp/captures')) {
             Storage::disk('local')->makeDirectory('temp/captures');
         }
     }
@@ -51,8 +59,8 @@ final class DetectFromCamera extends Component
             $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $base64Image));
 
             // Generate unique filename
-            $filename = 'capture_' . Str::uuid() . '.jpg';
-            $relativePath = 'temp/captures/' . $filename;
+            $filename = 'capture_'.Str::uuid().'.jpg';
+            $relativePath = 'temp/captures/'.$filename;
             $this->imagePath = Storage::disk('local')->path($relativePath);
 
             // Save image to temporary file
@@ -61,7 +69,7 @@ final class DetectFromCamera extends Component
             // Process the image
             $result = $this->ocrService->processImage($this->imagePath, $this->mime);
 
-            if (!$result['success']) {
+            if (! $result['success']) {
                 throw new RuntimeException($result['error']);
             }
 
@@ -82,10 +90,10 @@ final class DetectFromCamera extends Component
             }
 
         } catch (Exception $e) {
-            $this->addError('capture', 'Failed to process captured image: ' . $e->getMessage());
+            $this->addError('capture', 'Failed to process captured image: '.$e->getMessage());
             logger()->error('Camera Capture Error', [
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
+                'trace' => $e->getTraceAsString(),
             ]);
         } finally {
             // Cleanup temporary files

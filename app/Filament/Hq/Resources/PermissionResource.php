@@ -1,19 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\PermissionResource\Pages;
-use App\Filament\Hq\Resources\PermissionResource\RelationManagers;
 use App\Models\Permission;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class PermissionResource extends Resource
+final class PermissionResource extends Resource
 {
     protected static ?string $model = Permission::class;
 

@@ -44,7 +44,7 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
                 $this->createsConnectedAccounts->create($user, $provider, $providerUser)
             );
 
-//            $this->createCompany($user);
+            //            $this->createCompany($user);
         }));
     }
 

@@ -6,7 +6,6 @@ namespace App\Notifications;
 
 use Filament\Facades\Filament;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Lang;
@@ -15,8 +14,7 @@ final class ResetPasswordNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(private readonly string $token)
-    {}
+    public function __construct(private readonly string $token) {}
 
     /**
      * Get the notification's delivery channels.

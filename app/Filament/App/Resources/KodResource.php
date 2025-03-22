@@ -73,6 +73,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
     public static function getDocumentation(): array
     {
         return [];
+
         return [
             'prologue.getting-started',
             //            'users.authentication',
@@ -223,7 +224,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         'affix' => 'suffix',
                     ])
                     ->modalSubmitAction(function (StaticAction $action, $livewire): void {
-//                        $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
+                        //                        $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->icon('heroicon-m-plus')

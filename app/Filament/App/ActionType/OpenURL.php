@@ -41,7 +41,7 @@ final class OpenURL implements ActionTypeInterface
                         $set('non_secure_url', preg_replace('(^https?://)', '', $state));
                     }
                 })
-                ->rules(fn (): \App\Rules\ValidateUrl => new ValidateUrl('http://', record: $ownerRecord))
+                ->rules(fn (): ValidateUrl => new ValidateUrl('http://', record: $ownerRecord))
                 ->columnSpanFull()
                 ->live(debounce: 250)
                 ->required()

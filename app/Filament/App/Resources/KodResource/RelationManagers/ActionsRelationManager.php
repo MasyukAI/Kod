@@ -22,7 +22,6 @@ use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
-use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Get;

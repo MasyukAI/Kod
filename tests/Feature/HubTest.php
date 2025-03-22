@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
-use App\Models\User;
 use App\Models\Hub as HubPivot;
 use App\Models\Kod as KodModel;
+use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(DatabaseTransactions::class);
 

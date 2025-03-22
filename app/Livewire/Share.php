@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire;
 
 use App\Models\Kod;
 use App\Models\Qr;
 use Livewire\Component;
 
-class Share extends Component
+final class Share extends Component
 {
     public Kod $record;
 
@@ -19,55 +21,55 @@ class Share extends Component
     // Social platforms configuration with additional platforms
     protected $socialPlatforms = [
         'facebook' => [
-            'name'  => 'Facebook',
+            'name' => 'Facebook',
             'color' => 'info',
-            'icon'  => 'facebook',
+            'icon' => 'facebook',
         ],
         'twitter' => [
-            'name'  => 'X',
+            'name' => 'X',
             'color' => 'secondary',
-            'icon'  => 'twitter',
+            'icon' => 'twitter',
         ],
         'linkedin' => [
-            'name'  => 'LinkedIn',
+            'name' => 'LinkedIn',
             'color' => 'primary',
-            'icon'  => 'linkedin',
+            'icon' => 'linkedin',
         ],
         'whatsapp' => [
-            'name'  => 'WhatsApp',
+            'name' => 'WhatsApp',
             'color' => 'success',
-            'icon'  => 'whatsapp',
+            'icon' => 'whatsapp',
         ],
         'telegram' => [
-            'name'  => 'Telegram',
+            'name' => 'Telegram',
             'color' => 'primary',
-            'icon'  => 'telegram',
+            'icon' => 'telegram',
         ],
         'reddit' => [
-            'name'  => 'Reddit',
+            'name' => 'Reddit',
             'color' => 'danger',
-            'icon'  => 'reddit',
+            'icon' => 'reddit',
         ],
         'email' => [
-            'name'  => 'Email',
+            'name' => 'Email',
             'color' => 'secondary',
-            'icon'  => 'email',
+            'icon' => 'email',
         ],
         // Additional platforms:
         'pinterest' => [
-            'name'  => 'Pinterest',
+            'name' => 'Pinterest',
             'color' => 'red',
-            'icon'  => 'pinterest',
+            'icon' => 'pinterest',
         ],
         'tumblr' => [
-            'name'  => 'Tumblr',
+            'name' => 'Tumblr',
             'color' => 'navy',
-            'icon'  => 'tumblr',
+            'icon' => 'tumblr',
         ],
         'threads' => [
-            'name'  => 'Threads',
+            'name' => 'Threads',
             'color' => 'dark', // Adjust to your preferred Threads color
-            'icon'  => 'threads',
+            'icon' => 'threads',
         ],
     ];
 
@@ -80,7 +82,7 @@ class Share extends Component
     // Generate QR code for the Kod URL using QrKod component
     public function getKodQrCode()
     {
-        $qrComponent = new \App\Livewire\App\QrKod();
+        $qrComponent = new App\QrKod();
         $qrComponent->record = $this->record;
         $qrComponent->is_hub = false;
         $qrComponent->link = "https://kod.to/{$this->record->kod}";
@@ -110,7 +112,7 @@ class Share extends Component
             'eye_color_inner_2' => null,
             'eye_color_outer_2' => null,
             'merge' => null,
-            'merge_percentage' => null
+            'merge_percentage' => null,
         ];
 
         return $qrComponent->qr();
@@ -119,7 +121,7 @@ class Share extends Component
     // Generate QR code for the Hub URL using QrKod component
     public function getHubQrCode()
     {
-        $qrComponent = new \App\Livewire\App\QrKod();
+        $qrComponent = new App\QrKod();
         $qrComponent->record = $this->record;
         $qrComponent->is_hub = true;
         $qrComponent->link = "https://kod.to/@{$this->record->kod}";
@@ -149,7 +151,7 @@ class Share extends Component
             'eye_color_inner_2' => null,
             'eye_color_outer_2' => null,
             'merge' => null,
-            'merge_percentage' => null
+            'merge_percentage' => null,
         ];
 
         return $qrComponent->qr();
@@ -168,24 +170,24 @@ class Share extends Component
     // Build sharing URLs dynamically using the custom share text.
     public function getSharingUrl($platform)
     {
-        $url  = "https://kod.to/{$this->record->kod}";
+        $url = "https://kod.to/{$this->record->kod}";
         // Combine your custom share text and the URL, separated by a newline or space as you prefer.
         $shareMessage = "{$this->customShareText}\n{$url}";
         // URL-encode the share message.
         $encodedText = urlencode($shareMessage);
 
-        return match($platform) {
-            'facebook'  => "https://www.facebook.com/sharer/sharer.php?u=" . urlencode($url),
-            'twitter'   => "https://twitter.com/intent/tweet?text=" . urlencode($this->customShareText) . "&url=" . urlencode($url),
-            'linkedin'  => "https://www.linkedin.com/sharing/share-offsite/?url=" . urlencode($url),
-            'whatsapp'  => "https://api.whatsapp.com/send?text=" . urlencode($shareMessage),
-            'telegram'  => "https://t.me/share/url?url=" . urlencode($url) . "&text=" . urlencode($this->customShareText),
-            'reddit'    => "https://reddit.com/submit?url=" . urlencode($url) . "&title=" . urlencode($this->customShareText),
-            'email'     => "mailto:?subject=" . urlencode($this->customShareText) . "&body=" . urlencode($url),
-            'pinterest' => "https://www.pinterest.com/pin/create/button/?url=" . urlencode($url) . "&description=" . urlencode($this->customShareText),
-            'tumblr'    => "https://www.tumblr.com/widgets/share/tool?canonicalUrl=" . urlencode($url) . "&caption=" . urlencode($this->customShareText),
-            'threads'   => "https://www.threads.net/intent/post?text=" . $encodedText,
-            default     => '',
+        return match ($platform) {
+            'facebook' => 'https://www.facebook.com/sharer/sharer.php?u='.urlencode($url),
+            'twitter' => 'https://twitter.com/intent/tweet?text='.urlencode($this->customShareText).'&url='.urlencode($url),
+            'linkedin' => 'https://www.linkedin.com/sharing/share-offsite/?url='.urlencode($url),
+            'whatsapp' => 'https://api.whatsapp.com/send?text='.urlencode($shareMessage),
+            'telegram' => 'https://t.me/share/url?url='.urlencode($url).'&text='.urlencode($this->customShareText),
+            'reddit' => 'https://reddit.com/submit?url='.urlencode($url).'&title='.urlencode($this->customShareText),
+            'email' => 'mailto:?subject='.urlencode($this->customShareText).'&body='.urlencode($url),
+            'pinterest' => 'https://www.pinterest.com/pin/create/button/?url='.urlencode($url).'&description='.urlencode($this->customShareText),
+            'tumblr' => 'https://www.tumblr.com/widgets/share/tool?canonicalUrl='.urlencode($url).'&caption='.urlencode($this->customShareText),
+            'threads' => 'https://www.threads.net/intent/post?text='.$encodedText,
+            default => '',
         };
     }
 
@@ -197,15 +199,15 @@ class Share extends Component
     // Generate preview text in various formats.
     public function getPreviewText($format)
     {
-        $url  = "https://kod.to/{$this->record->kod}";
+        $url = "https://kod.to/{$this->record->kod}";
         $name = $this->record->name;
 
-        return match($format) {
-            'html'     => "<a href=\"{$url}\" target=\"_blank\">Visit {$name}</a>",
+        return match ($format) {
+            'html' => "<a href=\"{$url}\" target=\"_blank\">Visit {$name}</a>",
             'markdown' => "[Visit {$name}]({$url})",
-            'bbcode'   => "[url={$url}]Visit {$name}[/url]",
-            'plain'    => "Visit {$name}: {$url}",
-            default    => '',
+            'bbcode' => "[url={$url}]Visit {$name}[/url]",
+            'plain' => "Visit {$name}: {$url}",
+            default => '',
         };
     }
 
@@ -213,8 +215,8 @@ class Share extends Component
     {
         return view('livewire.share', [
             'socialPlatforms' => $this->getSocialPlatforms(),
-            'kodQr'           => $this->getKodQrCode(),
-            'hubQr'           => $this->getHubQrCode(),
+            'kodQr' => $this->getKodQrCode(),
+            'hubQr' => $this->getHubQrCode(),
         ]);
     }
 }

@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources\PermissionResource\Pages;
 
 use App\Filament\Hq\Resources\PermissionResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
-class EditPermission extends EditRecord
+final class EditPermission extends EditRecord
 {
     protected static string $resource = PermissionResource::class;
 

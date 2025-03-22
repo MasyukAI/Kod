@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Livewire\Livewire;
 
 uses(DatabaseTransactions::class);

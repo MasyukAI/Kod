@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Models\Hub;
-use Carbon\CarbonImmutable;
 use App\Models\Kod;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(DatabaseTransactions::class);
 
@@ -33,7 +33,7 @@ describe('Pivot Functionality Tests', function () {
         // Create a new hub relationship
         $beforeCreate = now();
         sleep(1); // Ensure timestamps will be different
-        
+
         $hub = Hub::query()->create([
             'kod_id' => $parentKod->id,
             'sub_id' => $subKod->id,
@@ -47,7 +47,7 @@ describe('Pivot Functionality Tests', function () {
 
     it('uses correct table name', function () {
         $hub = new Hub();
-        
+
         expect($hub->getTable())->toBe('hubs');
     });
 });
@@ -79,7 +79,7 @@ describe('Sortable Functionality Tests', function () {
     it('builds sort query for specific kod', function () {
         $parentKod = Kod::factory()->create();
         $anotherParentKod = Kod::factory()->create();
-        
+
         // Create hubs for first parent
         $subKods1 = Kod::factory()->count(2)->create();
         foreach ($subKods1 as $index => $subKod) {
@@ -103,7 +103,7 @@ describe('Sortable Functionality Tests', function () {
         // Test sort query for first parent
         $firstHub = Hub::where('kod_id', $parentKod->id)->first();
         $sortQuery = $firstHub->buildSortQuery();
-        
+
         expect($sortQuery->get())->toHaveCount(2)
             ->and($sortQuery->get()->pluck('kod_id'))->toContain($parentKod->id)
             ->and($sortQuery->get()->pluck('kod_id'))->not->toContain($anotherParentKod->id);

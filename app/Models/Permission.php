@@ -7,13 +7,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use OwenIt\Auditing\Auditable;
-use Spatie\Permission\Models\Permission as SpatiePermission;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
+use Spatie\Permission\Models\Permission as SpatiePermission;
 
 final class Permission extends SpatiePermission implements AuditableContract
 {
-    use HasUlids;
     use Auditable;
+    use HasUlids;
 
     public function team(): BelongsTo
     {

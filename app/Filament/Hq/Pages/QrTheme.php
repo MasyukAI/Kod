@@ -40,8 +40,8 @@ use SimpleSoftwareIO\QrCode\Generator;
 /** @property Form $form */
 final class QrTheme extends Page implements HasForms
 {
-    use InteractsWithForms;
     use HasPageShield;
+    use InteractsWithForms;
 
     public ?array $data = [];
 

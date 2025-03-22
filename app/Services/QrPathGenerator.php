@@ -10,7 +10,9 @@ use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 final class QrPathGenerator implements PathGenerator
 {
     private const string QR_LOGOS = 'qr-logos';
+
     private const string KOD_QR_LOGOS = 'kod-qr-logos';
+
     private const string HUB_QR_LOGOS = 'hub-qr-logos';
 
     public function getPath(Media $media): string
@@ -41,6 +43,7 @@ final class QrPathGenerator implements PathGenerator
     private function getDefaultPath(Media $media): string
     {
         $prefix = config('media-library.prefix', '');
+
         return $prefix !== '' ? $prefix.'/'.$media->getKey() : $media->getKey();
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // config for Guava/KnowledgeBasePanel
 return [
     'panel' => [
@@ -9,7 +11,7 @@ return [
 
     'docs-path' => env('FILAMENT_KB_DOCS_PATH', 'docs'),
 
-    'model' => \Guava\FilamentKnowledgeBase\Models\FlatfileDocumentation::class,
+    'model' => Guava\FilamentKnowledgeBase\Models\FlatfileDocumentation::class,
 
     'cache' => [
         'prefix' => env('FILAMENT_KB_CACHE_PREFIX', 'filament_kb_'),

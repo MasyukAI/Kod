@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Policies;
 
 use App\Models\Action;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class ActionPolicy
+final class ActionPolicy
 {
     use HandlesAuthorization;
 

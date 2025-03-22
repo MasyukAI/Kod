@@ -20,6 +20,11 @@ final class Cart extends Page
 
     protected ?string $heading = '';
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     public function mount(): void
     {
         $this->content = \Cart::session(auth()->id())->getContent();
@@ -45,10 +50,5 @@ final class Cart extends Page
     public function total()
     {
         return \Cart::getTotal();
-    }
-
-    public static function shouldRegisterNavigation(): bool
-    {
-        return false;
     }
 }

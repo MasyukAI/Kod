@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Models\Country;
 use App\Models\Kod;
 use App\Models\ReservedKod;
-use App\Models\Country;
 use App\Models\User;
 use App\Rules\CreateKod;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -21,14 +23,14 @@ beforeEach(function () {
 describe('Length Validation Tests', function () {
     it('fails for too short kod', function () {
         $rule = new CreateKod(false, 'suffix');
-        $fail = fn($message) => expect($message)->toBe('The Kod must be between 5 and 30 characters.');
+        $fail = fn ($message) => expect($message)->toBe('The Kod must be between 5 and 30 characters.');
 
         $rule->validate('kod', 'test', $fail);
     });
 
     it('fails for too long kod', function () {
         $rule = new CreateKod(false, 'suffix');
-        $fail = fn($message) => expect($message)->toBe('The Kod must be between 5 and 30 characters.');
+        $fail = fn ($message) => expect($message)->toBe('The Kod must be between 5 and 30 characters.');
 
         $rule->validate('kod', str_repeat('a', 31), $fail);
     });
@@ -36,7 +38,7 @@ describe('Length Validation Tests', function () {
     it('passes for valid length kod', function () {
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 
@@ -49,7 +51,7 @@ describe('Character Validation Tests', function () {
     it('fails for invalid characters', function () {
         $rule = new CreateKod(false, 'suffix');
         $expectedMessage = 'The Kod may only contain letters, numbers, and the symbols ~, -, _, and .';
-        $fail = fn($message) => expect($message)->toBe($expectedMessage);
+        $fail = fn ($message) => expect($message)->toBe($expectedMessage);
 
         $rule->validate('kod', 'invalid@kod', $fail);
         $rule->validate('kod', 'invalid#kod', $fail);
@@ -59,7 +61,7 @@ describe('Character Validation Tests', function () {
     it('passes for valid characters', function () {
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 
@@ -75,7 +77,7 @@ describe('Character Validation Tests', function () {
 describe('Existing Kod Tests', function () {
     it('fails for existing kod', function () {
         $rule = new CreateKod(false, 'suffix', true);
-        $fail = fn($message) => expect($message)->toBe('This Kod has already been taken.');
+        $fail = fn ($message) => expect($message)->toBe('This Kod has already been taken.');
 
         $rule->validate('kod', 'existing-kod', $fail);
     });
@@ -84,7 +86,7 @@ describe('Existing Kod Tests', function () {
 describe('Reserved Kod Tests', function () {
     it('fails for reserved kod', function () {
         $rule = new CreateKod(false, 'suffix', false, true);
-        $fail = fn($message) => expect($message)->toBe('This Kod is reserved.');
+        $fail = fn ($message) => expect($message)->toBe('This Kod is reserved.');
 
         $rule->validate('kod', 'reserved-kod', $fail);
     });
@@ -97,7 +99,7 @@ describe('Reserved Kod Tests', function () {
 
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Kod is reserved.');
             $failCalled = true;
         };
@@ -136,7 +138,7 @@ describe('Country Specific Tests', function () {
 
         $rule = new CreateKod(true, 'suffix');
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
@@ -153,7 +155,7 @@ describe('Country Specific Tests', function () {
 
         $rule = new CreateKod(true, 'suffix');
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Kod is reserved.');
             $failCalled = true;
         };
@@ -165,7 +167,7 @@ describe('Country Specific Tests', function () {
     it('passes for valid new kod in country', function () {
         $rule = new CreateKod(true, 'suffix');
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 
@@ -186,7 +188,7 @@ describe('Affix Handling Tests', function () {
 
         $rule = new CreateKod(false, 'suffix');
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
@@ -206,7 +208,7 @@ describe('Affix Handling Tests', function () {
 
         $rule = new CreateKod(false, 'prefix');
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Kod has already been taken.');
             $failCalled = true;
         };
@@ -219,7 +221,7 @@ describe('Affix Handling Tests', function () {
         $suffixRule = new CreateKod(false, 'suffix');
         $prefixRule = new CreateKod(false, 'prefix');
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 

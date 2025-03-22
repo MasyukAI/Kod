@@ -1,10 +1,12 @@
 <?php
+
+declare(strict_types=1);
 //
-//use App\Models\User;
-//use App\Models\Kod;
-//use Laravel\Dusk\Browser;
+// use App\Models\User;
+// use App\Models\Kod;
+// use Laravel\Dusk\Browser;
 //
-//test('it can generate qr codes', function () {
+// test('it can generate qr codes', function () {
 //    $kod = Kod::factory()->create([
 //        'user_id' => $this->user->id,
 //        'kod' => 'qrtest',
@@ -26,9 +28,9 @@
 //               ->assertPresent('[data-qr-type="regular"]')
 //               ->assertPresent('[data-qr-type="hub"]');
 //    });
-//});
+// });
 //
-//test('it can customize qr settings', function () {
+// test('it can customize qr settings', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -55,9 +57,9 @@
 //               // Verify preview updates
 //               ->waitFor('.fi-qr-preview-updated');
 //    });
-//});
+// });
 //
-//test('it can manage hub', function () {
+// test('it can manage hub', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -83,9 +85,9 @@
 //               ->assertSee('Hub Management')
 //               ->assertPresent('[data-button-action="add-to-hub"]');
 //    });
-//});
+// });
 //
-//test('it can add kods to hub', function () {
+// test('it can add kods to hub', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -117,9 +119,9 @@
 //               // Verify kod appears in hub
 //               ->assertSee('subkod');
 //    });
-//});
+// });
 //
-//test('it can reorder hub items', function () {
+// test('it can reorder hub items', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -152,9 +154,9 @@
 //               ->dragUp('.fi-ta-reorder:first-child', 100)
 //               ->waitForText('Order updated');
 //    });
-//});
+// });
 //
-//test('it can remove from hub', function () {
+// test('it can remove from hub', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -191,4 +193,4 @@
 //               // Verify kod is removed
 //               ->assertDontSee('removesub');
 //    });
-//});
+// });

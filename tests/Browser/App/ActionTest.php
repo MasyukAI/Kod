@@ -6,7 +6,6 @@ use App\Enums\ActionType;
 use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
-use Illuminate\Support\Carbon;
 
 it('truncate preset suffix', function (): void {
     $this->user = User::factory()->create(['email_verified_at' => now()]);

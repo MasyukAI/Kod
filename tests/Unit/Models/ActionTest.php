@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
 use App\Models\Action;
 use App\Models\ActionType;
 use App\Models\Kod;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 
 uses(DatabaseTransactions::class);
 
 describe('Relationship Tests', function () {
     it('belongs to an action type', function () {
         $kod = Kod::factory()->create();
-        
+
         $action = Action::factory()->create([
             'action_type_id' => 2, // Using seeded HTTPS action type
             'kod_id' => $kod->id,
@@ -29,7 +29,7 @@ describe('Relationship Tests', function () {
 
     it('belongs to a kod', function () {
         $kod = Kod::factory()->create();
-        
+
         $action = Action::factory()->create([
             'kod_id' => $kod->id,
         ]);
@@ -44,7 +44,7 @@ describe('Scope Tests', function () {
         // Clean up existing records
         Action::query()->forceDelete();
     });
-    
+
     it('filters active actions', function () {
         $kod = Kod::factory()->create();
 
@@ -52,7 +52,7 @@ describe('Scope Tests', function () {
         Action::query()->delete();
 
         DB::beginTransaction();
-        
+
         $activeAction = Action::create([
             'name' => 'Active Action',
             'action_type_id' => 2,
@@ -83,7 +83,7 @@ describe('Scope Tests', function () {
 describe('Attribute Tests', function () {
     it('generates url combining protocol and value', function () {
         $kod = Kod::factory()->create();
-        
+
         $action = Action::factory()->create([
             'action_type_id' => 2, // Using seeded HTTPS action type
             'kod_id' => $kod->id,
@@ -99,7 +99,7 @@ describe('Attribute Tests', function () {
 describe('Trait Tests', function () {
     it('uses ulids for ids', function () {
         $kod = Kod::factory()->create();
-        
+
         $action = Action::factory()->create([
             'kod_id' => $kod->id,
         ]);
@@ -110,7 +110,7 @@ describe('Trait Tests', function () {
 
     it('handles model deletion', function () {
         $kod = Kod::factory()->create();
-        
+
         $action = Action::create([
             'name' => 'Test Action',
             'action_type_id' => 2,
@@ -118,7 +118,7 @@ describe('Trait Tests', function () {
             'value' => 'delete-test.com',
             'is_active' => true,
         ]);
-        
+
         $id = $action->id;
         $preDeleteCount = Action::count();
 
@@ -142,7 +142,7 @@ describe('Trait Tests', function () {
 describe('Integration Tests', function () {
     it('creates action with url type and value', function () {
         $kod = Kod::factory()->create();
-        
+
         $action = Action::factory()->create([
             'action_type_id' => 2, // Using seeded HTTPS action type
             'kod_id' => $kod->id,

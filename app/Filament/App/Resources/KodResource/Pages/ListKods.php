@@ -27,13 +27,13 @@ final class ListKods extends ListRecords
         return new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet class="w-10 h-10" /><span class="ml-2 align-middle">Kods</span></span>'));
     }
 
-    protected function getHeaderActions(): array
-    {
-        return [];
-    }
-
     public function viewAction($record): void
     {
         redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [];
     }
 }

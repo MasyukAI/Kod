@@ -6,7 +6,6 @@ namespace App\Filament\App\Resources\KodResource\Pages;
 
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use App\Livewire\ComingSoon;
 use App\Models\Kod;
 use Filament\Infolists\Components\Livewire;
 use Filament\Infolists\Infolist;

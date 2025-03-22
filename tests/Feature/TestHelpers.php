@@ -24,7 +24,7 @@ function mockLocationService(): void
         'zipCode' => '94105',
         'latitude' => '37.7749',
         'longitude' => '-122.4194',
-        'timeZone' => 'America/Los_Angeles'
+        'timeZone' => 'America/Los_Angeles',
     ]);
     Location::partialMock()->shouldReceive('get')->andReturn($mockLocation);
 }

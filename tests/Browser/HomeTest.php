@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
-use Illuminate\Support\Carbon;
 
 beforeEach(function () {
     $this->user = User::factory()->create(['email_verified_at' => now()]);
@@ -29,7 +28,7 @@ it('renders the homepage successfully', function (): void {
         $browser->assertSee('About');
         $browser->assertSee('Privacy');
         $browser->assertSee('Terms');
-        $browser->assertPresent('img[alt="' . $user->name . '"]');
+        $browser->assertPresent('img[alt="'.$user->name.'"]');
     });
 });
 

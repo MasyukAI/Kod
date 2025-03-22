@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -16,7 +18,7 @@ return [
     // Cache tags
     'tags' => [
         'user_roles',
-        'permissions'
+        'permissions',
     ],
 
     // Whether to enable role caching

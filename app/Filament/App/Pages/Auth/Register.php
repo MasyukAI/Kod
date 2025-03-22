@@ -6,9 +6,9 @@ namespace App\Filament\App\Pages\Auth;
 
 use App\Notifications\VerifyEmailNotification;
 use Exception;
-use Wallo\FilamentCompanies\Pages\Auth\Register as BaseRegister;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Model;
+use Wallo\FilamentCompanies\Pages\Auth\Register as BaseRegister;
 
 final class Register extends BaseRegister
 {

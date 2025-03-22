@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'direction' => 'ltr',
     'max_content_width' => '3xl',

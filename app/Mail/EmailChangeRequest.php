@@ -1,18 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Mail;
 
-use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use ProtoneMedia\LaravelVerifyNewEmail\PendingUserEmail;
 
-class EmailChangeRequest extends Mailable
+final class EmailChangeRequest extends Mailable
 {
     use Queueable, SerializesModels;
 

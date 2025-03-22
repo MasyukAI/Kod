@@ -1,12 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Hq\Resources\PermissionResource\Pages;
 
 use App\Filament\Hq\Resources\PermissionResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreatePermission extends CreateRecord
+final class CreatePermission extends CreateRecord
 {
     protected static string $resource = PermissionResource::class;
 }

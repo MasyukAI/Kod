@@ -1,10 +1,12 @@
 <?php
+
+declare(strict_types=1);
 //
-//use App\Models\User;
-//use App\Models\Kod;
-//use Laravel\Dusk\Browser;
+// use App\Models\User;
+// use App\Models\Kod;
+// use Laravel\Dusk\Browser;
 //
-//test('it can set passcode protection', function () {
+// test('it can set passcode protection', function () {
 //    $kod = Kod::factory()->create([
 //        'user_id' => $user->id,
 //        'kod' => 'securitytest',
@@ -28,9 +30,9 @@
 //               // Verify security icon changed
 //               ->assertPresent("[data-id='{$kod->id}'] .heroicon-c-lock-closed");
 //    });
-//});
+// });
 //
-//test('it validates passcode format', function () {
+// test('it validates passcode format', function () {
 //    $kod = Kod::factory()->create([
 //        'user_id' => $user->id,
 //        'kod' => 'validatetest',
@@ -56,9 +58,9 @@
 //               ->click('[type="submit"]')
 //               ->assertSee('must be numeric');
 //    });
-//});
+// });
 //
-//test('it can set password protection', function () {
+// test('it can set password protection', function () {
 //    $kod = Kod::factory()->create([
 //        'user_id' => $user->id,
 //        'kod' => 'passwordtest',
@@ -82,9 +84,9 @@
 //               // Verify security icon changed
 //               ->assertPresent("[data-id='{$kod->id}'] .heroicon-c-lock-closed");
 //    });
-//});
+// });
 //
-//test('it can disable security', function () {
+// test('it can disable security', function () {
 //    $kod = Kod::factory()->create([
 //        'user_id' => $user->id,
 //        'kod' => 'disabletest',
@@ -107,9 +109,9 @@
 //               // Verify security icon changed
 //               ->assertPresent("[data-id='{$kod->id}'] .heroicon-c-lock-open");
 //    });
-//});
+// });
 //
-//test('it preserves existing security when empty', function () {
+// test('it preserves existing security when empty', function () {
 //    $kod = Kod::factory()->create([
 //        'user_id' => $this->user->id,
 //        'kod' => 'preservetest',
@@ -132,4 +134,4 @@
 //               // Verify security is still enabled
 //               ->assertPresent("[data-id='{$kod->id}'] .heroicon-c-lock-closed");
 //    });
-//});
+// });

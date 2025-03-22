@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Symfony\Component\Process\Process;
-use Illuminate\Support\Facades\Log;
 
 final class TesseractService
 {
@@ -15,11 +15,12 @@ final class TesseractService
     {
         Log::debug('TesseractService.php: detectText method called', [
             'imagePath' => $imagePath,
-            'mime' => $mime
+            'mime' => $mime,
         ]);
 
         if (! in_array($mime, $this->getAcceptableMimes(), true)) {
             Log::debug('TesseractService.php: Unsupported MIME type', ['mime' => $mime]);
+
             return null;
         }
 
@@ -42,7 +43,7 @@ final class TesseractService
                     'oem' => '1 (LSTM only)',
                     'language' => 'eng+msa',
                     'psm' => '3 (Fully automatic page segmentation)',
-                ]
+                ],
             ]);
 
             $process->run();
@@ -51,17 +52,17 @@ final class TesseractService
                 $errorOutput = $process->getErrorOutput();
                 Log::error('TesseractService.php: Tesseract process failed', [
                     'error' => $errorOutput,
-                    'exit_code' => $process->getExitCode()
+                    'exit_code' => $process->getExitCode(),
                 ]);
                 throw new RuntimeException($errorOutput);
             }
 
-            $fullText = trim($process->getOutput());
-            
+            $fullText = mb_trim($process->getOutput());
+
             Log::debug('TesseractService.php: Tesseract process completed', [
-                'text_found' => !empty($fullText),
-                'text_length' => strlen($fullText),
-                'exit_code' => $process->getExitCode()
+                'text_found' => ! empty($fullText),
+                'text_length' => mb_strlen($fullText),
+                'exit_code' => $process->getExitCode(),
             ]);
 
             return empty($fullText) ? null : $fullText;
@@ -69,7 +70,7 @@ final class TesseractService
             Log::error('TesseractService.php: Exception in detectText', [
                 'exception' => $e->getMessage(),
                 'imagePath' => $imagePath,
-                'mime' => $mime
+                'mime' => $mime,
             ]);
             throw new RuntimeException($e->getMessage());
         }

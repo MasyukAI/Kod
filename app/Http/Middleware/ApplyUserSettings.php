@@ -1,14 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Closure;
-use Carbon\Carbon;
-use Stevebauman\Location\Facades\Location;
 
-class ApplyUserSettings
+final class ApplyUserSettings
 {
     public function handle(Request $request, Closure $next)
     {
@@ -19,6 +19,7 @@ class ApplyUserSettings
                 }
             }
         }
+
         return $next($request);
     }
 }

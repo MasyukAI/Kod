@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
-use App\Models\User;
 use Laravel\Dusk\Browser;
 
 it('log update hub accessed_at/authenticated_at - link', function (): void {

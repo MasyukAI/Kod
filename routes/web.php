@@ -11,6 +11,7 @@ use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
 Route::get('/test-tesseract', function () {
     $output = shell_exec('tesseract --version');
+
     return $output; // Should return something like "tesseract 5.x.x"
 });
 

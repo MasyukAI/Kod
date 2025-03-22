@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use App\Models\ActionType;
 use App\Models\User;
 use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
@@ -21,8 +20,9 @@ use PHPUnit\Framework\Attributes\BeforeClass;
 
 abstract class DuskTestCase extends BaseTestCase
 {
-    protected static int $userCount = 0;
     public $user;
+
+    protected static int $userCount = 0;
 
     #[Override]
     protected function setUp(): void
@@ -39,8 +39,19 @@ abstract class DuskTestCase extends BaseTestCase
             'kod_log_sessions',
             'actions',
             'hubs',
-            'kods'
+            'kods',
         ]);
+    }
+
+    /**
+     * Prepare for Dusk test execution.
+     */
+    #[BeforeClass]
+    final public static function prepare(): void
+    {
+        if (! static::runningInSail()) {
+            static::startChromeDriver(['--port=9515']);
+        }
     }
 
     /**
@@ -49,6 +60,7 @@ abstract class DuskTestCase extends BaseTestCase
     protected function getUniqueEmail(): string
     {
         static::$userCount++;
+
         return 'test'.static::$userCount.'@example.com';
     }
 
@@ -66,8 +78,8 @@ abstract class DuskTestCase extends BaseTestCase
     protected function waitForLoadingToFinish(Browser $browser): void
     {
         $browser->waitUntilMissingText('Loading...')
-                ->waitUntilMissing('.fi-loading-indicator')
-                ->pause(500); // Small pause to ensure animations complete
+            ->waitUntilMissing('.fi-loading-indicator')
+            ->pause(500); // Small pause to ensure animations complete
     }
 
     /**
@@ -76,8 +88,8 @@ abstract class DuskTestCase extends BaseTestCase
     protected function waitForTableToLoad(Browser $browser): void
     {
         $browser->waitFor('.fi-ta-table')
-                ->waitUntilMissing('.fi-ta-loading-indicator')
-                ->pause(500);
+            ->waitUntilMissing('.fi-ta-loading-indicator')
+            ->pause(500);
     }
 
     /**
@@ -86,19 +98,8 @@ abstract class DuskTestCase extends BaseTestCase
     protected function waitForModalToOpen(Browser $browser): void
     {
         $browser->waitFor('.fi-modal')
-                ->waitUntilMissing('.fi-modal-loading-indicator')
-                ->pause(500);
-    }
-
-    /**
-     * Prepare for Dusk test execution.
-     */
-    #[BeforeClass]
-    final public static function prepare(): void
-    {
-        if (! static::runningInSail()) {
-            static::startChromeDriver(['--port=9515']);
-        }
+            ->waitUntilMissing('.fi-modal-loading-indicator')
+            ->pause(500);
     }
 
     /**
@@ -108,11 +109,11 @@ abstract class DuskTestCase extends BaseTestCase
     {
         foreach ($tables as $table) {
             // Disable triggers (including foreign key constraints) for this table
-            DB::statement('ALTER TABLE ' . $table . ' DISABLE TRIGGER ALL');
+            DB::statement('ALTER TABLE '.$table.' DISABLE TRIGGER ALL');
             DB::table($table)->truncate();
 
             // Re-enable triggers
-            DB::statement('ALTER TABLE ' . $table . ' ENABLE TRIGGER ALL');
+            DB::statement('ALTER TABLE '.$table.' ENABLE TRIGGER ALL');
         }
     }
 
@@ -123,7 +124,7 @@ abstract class DuskTestCase extends BaseTestCase
     protected function driver(): RemoteWebDriver
     {
         $options = (new ChromeOptions)->addArguments(collect([
-            $this->shouldStartMaximized() ? '--start-maximized' : '--window-size=1920,1080',            
+            $this->shouldStartMaximized() ? '--start-maximized' : '--window-size=1920,1080',
             '--disable-search-engine-choice-screen',
         ])->unless($this->hasHeadlessDisabled(), fn (Collection $items) => $items->merge([
             '--binary=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',

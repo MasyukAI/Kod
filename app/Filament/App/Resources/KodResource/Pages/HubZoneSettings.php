@@ -142,10 +142,10 @@ final class HubZoneSettings extends ManageRelatedRecords
             ]);
     }
 
-//    public function getRecord(): HubZone
-//    {
-//        return $this->record->hubZone ?? new HubZone(['kod_id' => $this->record->id]);
-//    }
+    //    public function getRecord(): HubZone
+    //    {
+    //        return $this->record->hubZone ?? new HubZone(['kod_id' => $this->record->id]);
+    //    }
 
     public function save(): void
     {
@@ -160,8 +160,8 @@ final class HubZoneSettings extends ManageRelatedRecords
             preg_match_all('/([^:]+):([^;]+);/', $customCss, $matches, PREG_SET_ORDER);
 
             foreach ($matches as $match) {
-                $property = trim($match[1]);
-                $value = trim($match[2]);
+                $property = mb_trim($match[1]);
+                $value = mb_trim($match[2]);
 
                 // Convert kebab-case to camelCase for JSON storage
                 $property = lcfirst(str_replace(' ', '', ucwords(str_replace('-', ' ', $property))));

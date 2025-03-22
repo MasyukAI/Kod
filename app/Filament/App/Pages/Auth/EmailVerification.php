@@ -1,16 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Pages\Auth;
 
 use App\Notifications\VerifyEmailNotification;
 use Exception;
-use Filament\Facades\Filament;
-use Filament\Notifications\Auth\VerifyEmail;
 use Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
-use Filament\Pages\Page;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 
-class EmailVerification extends EmailVerificationPrompt
+final class EmailVerification extends EmailVerificationPrompt
 {
     protected function sendEmailVerificationNotification(MustVerifyEmail $user): void
     {

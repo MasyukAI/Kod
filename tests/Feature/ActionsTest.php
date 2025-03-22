@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Enums\ActionType;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Livewire\Livewire;
 
 require_once 'TestHelpers.php';
@@ -78,15 +78,15 @@ it('can display message', function (): void {
         'message' => json_encode([
             'type' => 'doc',
             'content' => [
-                ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Active Is The Best']]]
-            ]
+                ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Active Is The Best']]],
+            ],
         ]),
     ]);
 
     // Test message display through modal
     $component = Livewire::test(Kod::class, ['inputKod' => 'active']);
     $component->call('getDisplayMessage');
-    
+
     // Message should be in the modal content
     $component->assertSeeHtml('Active Is The Best');
 

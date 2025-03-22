@@ -37,6 +37,11 @@ final class Search extends Page implements HasForms
 
     protected ?string $heading = '';
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     public function search(): void
     {
         $this->searchKod = $this->sanitize($this->searchKod);
@@ -102,10 +107,5 @@ final class Search extends Page implements HasForms
     protected function sanitize(string $searchKod): string
     {
         return preg_replace('/[^a-zA-Z0-9~._-]/', '', $searchKod);
-    }
-
-    public static function shouldRegisterNavigation(): bool
-    {
-        return false;
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\Kod;
 use App\Models\Preset;
 use App\Models\User;
@@ -22,7 +24,7 @@ describe('Character Validation Tests', function () {
         // Empty string fails the regex pattern requiring at least one valid character
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('The Sub may only contain letters, numbers, and the symbols ~, -, _, and .');
             $failCalled = true;
         };
@@ -35,18 +37,18 @@ describe('Character Validation Tests', function () {
         $rule = new CreateSub($this->parentKod->id);
         $expectedMessage = 'The Sub may only contain letters, numbers, and the symbols ~, -, _, and .';
         $failCalled = false;
-        $fail = function($message) use ($expectedMessage, &$failCalled) {
+        $fail = function ($message) use ($expectedMessage, &$failCalled) {
             expect($message)->toBe($expectedMessage);
             $failCalled = true;
         };
 
         $rule->validate('sub', 'invalid@sub', $fail);
         expect($failCalled)->toBeTrue('Should fail for @ symbol');
-        
+
         $failCalled = false;
         $rule->validate('sub', 'invalid#sub', $fail);
         expect($failCalled)->toBeTrue('Should fail for # symbol');
-        
+
         $failCalled = false;
         $rule->validate('sub', 'invalid/sub', $fail);
         expect($failCalled)->toBeTrue('Should fail for / symbol');
@@ -55,7 +57,7 @@ describe('Character Validation Tests', function () {
     it('passes for valid characters', function () {
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 
@@ -72,7 +74,7 @@ describe('Length Validation Tests', function () {
     it('fails for too long sub (length > 33)', function () {
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('The Sub must not exceed 33 characters.');
             $failCalled = true;
         };
@@ -84,7 +86,7 @@ describe('Length Validation Tests', function () {
     it('passes for valid length sub (1-33 characters)', function () {
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 
@@ -97,7 +99,7 @@ describe('Existence Tests', function () {
     it('fails for existing sub parameter', function () {
         $rule = new CreateSub($this->parentKod->id, true);
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Sub has already been created.');
             $failCalled = true;
         };
@@ -117,7 +119,7 @@ describe('Existence Tests', function () {
 
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Sub has already been created.');
             $failCalled = true;
         };
@@ -131,7 +133,7 @@ describe('Preset Tests', function () {
     it('fails for preset parameter', function () {
         $rule = new CreateSub($this->parentKod->id, null, true);
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Sub is reserved for preset. Try add preset instead.');
             $failCalled = true;
         };
@@ -150,7 +152,7 @@ describe('Preset Tests', function () {
 
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function($message) use (&$failCalled) {
+        $fail = function ($message) use (&$failCalled) {
             expect($message)->toBe('This Sub is reserved for preset. Try add preset instead.');
             $failCalled = true;
         };
@@ -164,7 +166,7 @@ describe('Valid Sub Tests', function () {
     it('passes for new valid sub', function () {
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 
@@ -176,7 +178,7 @@ describe('Valid Sub Tests', function () {
             ->where('parent_id', $this->parentKod->id)
             ->exists()
         )->toBeFalse('Sub should not exist in database');
-        
+
         expect(Preset::where('sub', 'newsub')->exists())
             ->toBeFalse('Sub should not exist as preset');
     });
@@ -184,7 +186,7 @@ describe('Valid Sub Tests', function () {
     it('passes with numbers and valid symbols', function () {
         $rule = new CreateSub($this->parentKod->id);
         $failCalled = false;
-        $fail = function() use (&$failCalled) {
+        $fail = function () use (&$failCalled) {
             $failCalled = true;
         };
 

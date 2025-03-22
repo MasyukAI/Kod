@@ -1,22 +1,22 @@
 <?php
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+declare(strict_types=1);
+
 use App\Models\Action;
-use App\Models\ActionType;
 use App\Models\Company;
 use App\Models\Kod;
 use App\Models\KodLog;
 use App\Models\Preset;
 use App\Models\Qr;
 use App\Models\User;
-use Filament\Facades\Filament;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(DatabaseTransactions::class);
 
 describe('Relationship Tests', function () {
     it('belongs to a user', function () {
         $user = User::factory()->create();
-        
+
         $kod = Kod::factory()->create([
             'user_id' => $user->id,
         ]);
@@ -89,7 +89,7 @@ describe('Relationship Tests', function () {
         ]);
 
         $kod->load('preset');
-        
+
         expect($kod->preset)->toBeInstanceOf(Preset::class)
             ->and($kod->preset->id)->toBe(13)
             ->and($kod->preset->name)->toBe('Facebook')
@@ -194,7 +194,7 @@ describe('URL Generation Tests', function () {
             'sub' => null,
         ]);
 
-        expect($kod->url)->toBe(config('app.url') . '/us/testkod');
+        expect($kod->url)->toBe(config('app.url').'/us/testkod');
     });
 
     it('generates url without country', function () {
@@ -204,7 +204,7 @@ describe('URL Generation Tests', function () {
             'sub' => null,
         ]);
 
-        expect($kod->url)->toBe(config('app.url') . '/testkod');
+        expect($kod->url)->toBe(config('app.url').'/testkod');
     });
 
     it('generates hub url with @ symbol', function () {
@@ -214,7 +214,7 @@ describe('URL Generation Tests', function () {
             'sub' => null,
         ]);
 
-        expect($kod->hubUrl)->toBe(config('app.url') . '/@us/testkod');
+        expect($kod->hubUrl)->toBe(config('app.url').'/@us/testkod');
     });
 
     it('generates link with domain', function () {
@@ -223,7 +223,7 @@ describe('URL Generation Tests', function () {
             'kod' => 'subsection',
         ]);
 
-        expect($kod->link)->toBe(config('filament.domain') . '/us/testkod/subsection');
+        expect($kod->link)->toBe(config('filament.domain').'/us/testkod/subsection');
     });
 });
 

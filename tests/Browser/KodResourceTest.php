@@ -1,10 +1,12 @@
 <?php
+
+declare(strict_types=1);
 //
-//use App\Models\User;
-//use App\Models\Kod;
-//use Laravel\Dusk\Browser;
+// use App\Models\User;
+// use App\Models\Kod;
+// use Laravel\Dusk\Browser;
 //
-//test('it can view list of kods', function () {
+// test('it can view list of kods', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -28,9 +30,9 @@
 //               // Check for create button
 //               ->assertPresent('.fi-btn');
 //    });
-//});
+// });
 //
-//test('it can create new kod', function () {
+// test('it can create new kod', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -55,9 +57,9 @@
 //               ->waitForTableToLoad()
 //               ->assertSee('testkod');
 //    });
-//});
+// });
 //
-//test('it validates kod format', function () {
+// test('it validates kod format', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -81,9 +83,9 @@
 //               ->waitFor('.mdi-code-tags-check')
 //               ->assertDontSee('The kod format is invalid');
 //    });
-//});
+// });
 //
-//test('it can toggle kod status', function () {
+// test('it can toggle kod status', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -109,9 +111,9 @@
 //               ->waitForTableToLoad()
 //               ->assertPresent('.fi-ta-toggle[aria-checked="false"]');
 //    });
-//});
+// });
 //
-//test('it can navigate to actions page', function () {
+// test('it can navigate to actions page', function () {
 //    $user = User::factory()->create([
 //        'email' => $this->getUniqueEmail(),
 //        'password' => bcrypt('password'),
@@ -138,4 +140,4 @@
 //               ->assertPathIs("/app/kods/{$kod->id}/actions")
 //               ->assertSee('Actions');
 //    });
-//});
+// });

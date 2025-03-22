@@ -34,7 +34,7 @@ final class ValidateUrlWithDomain implements ValidationRule
         }
 
         // Check if the URL has a meaningful trailing path or resource
-        if (empty($parsedPath) || rtrim($parsedPath, '/') === '' || mb_strlen($parsedPath) <= 1) {
+        if (empty($parsedPath) || mb_rtrim($parsedPath, '/') === '' || mb_strlen($parsedPath) <= 1) {
             $fail('The URL must must include a meaningful trailing path or resource.');
         }
     }

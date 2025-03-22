@@ -94,7 +94,7 @@ it('handles computed properties correctly', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'Test Action',
-        'action_type_id' => \App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'example.com',
     ]);

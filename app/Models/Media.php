@@ -11,7 +11,7 @@ use Spatie\DeletedModels\Models\Concerns\KeepsDeletedModels;
 
 final class Media extends \Spatie\MediaLibrary\MediaCollections\Models\Media implements AuditableContract
 {
+    use Auditable;
     use HasUlids;
     use KeepsDeletedModels;
-    use Auditable;
 }

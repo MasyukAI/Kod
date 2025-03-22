@@ -49,7 +49,7 @@ final class CompanyPolicy
     public function update(User $user, Company $company): bool
     {
         return true;
-//        return $user->can('update_team');
+        //        return $user->can('update_team');
     }
 
     /**
