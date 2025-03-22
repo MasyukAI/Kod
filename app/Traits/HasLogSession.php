@@ -63,9 +63,7 @@ trait HasLogSession
     }
 
     /**
-     * @param array<string, string|int|bool|null> $snapshot
-     * @param string $cacheKey
-     * @return string
+     * @param  array<string, string|int|bool|null>  $snapshot
      */
     protected function createNewSession(array $snapshot, string $cacheKey): string
     {
@@ -80,9 +78,8 @@ trait HasLogSession
     }
 
     /**
-     * @param array<string, string|int|bool|null> $oldData
-     * @param array<string, string|int|bool|null> $newData
-     * @return bool
+     * @param  array<string, string|int|bool|null>  $oldData
+     * @param  array<string, string|int|bool|null>  $newData
      */
     protected function hasChanges(array $oldData, array $newData): bool
     {

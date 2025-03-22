@@ -15,7 +15,8 @@ use ProtoneMedia\LaravelVerifyNewEmail\PendingUserEmail;
 
 final class VerifyNewEmail extends Mailable implements ShouldQueue
 {
-    use Queueable, SerializesModels;
+    use Queueable;
+    use SerializesModels;
 
     /**
      * Create a new message instance.
