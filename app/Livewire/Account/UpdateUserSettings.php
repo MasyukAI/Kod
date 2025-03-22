@@ -14,6 +14,9 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
+/**
+ * @property Form $form
+ */
 final class UpdateUserSettings extends Component implements HasForms
 {
     use InteractsWithForms;

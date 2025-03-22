@@ -172,7 +172,7 @@ final class ActionsRelationManager extends RelationManager
                                             $this->kodIsActive = true;
                                         }
                                     })
-                                    ->afterStateUpdated(function (Model $record, $state, Livewire $livewire): void {
+                                    ->afterStateUpdated(function ($record, $state, Livewire $livewire): void {
                                         if ($state) {
                                             Notification::make()
                                                 ->success()
@@ -265,7 +265,7 @@ final class ActionsRelationManager extends RelationManager
                                 $this->currentActiveAction->update(['is_active' => false]);
                             }
                         })
-                        ->after(function (Model $record, Livewire $livewire): void {
+                        ->after(function ($record, Livewire $livewire): void {
                             if ($this->currentActiveAction instanceof Action && ! $record->is_active) {
                                 $this->currentActiveAction->update(['is_active' => true]);
                             }

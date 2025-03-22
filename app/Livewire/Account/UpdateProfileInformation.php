@@ -65,11 +65,7 @@ final class UpdateProfileInformation extends Component
         }
 
         if (FilamentCompanies::hasNotificationsFeature()) {
-            if (method_exists($updater, 'profileInformationUpdated')) {
-                $updater->profileInformationUpdated($this->user, $this->state);
-            } else {
-                $this->profileInformationUpdated();
-            }
+            $updater->profileInformationUpdated($this->user, $this->state);
         }
     }
 
@@ -172,7 +168,7 @@ final class UpdateProfileInformation extends Component
         $this->user = Auth::user()->fresh();
 
         return method_exists($this->user, 'getPendingEmail') &&
-               ! empty($this->user->getPendingEmail());
+               !in_array($this->user->getPendingEmail(), [null, '', '0'], true);
     }
 
     /**

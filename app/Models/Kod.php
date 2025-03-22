@@ -22,13 +22,14 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 /**
  * @property-read string $fullKod
  * @property-read string $fullKodWithSpaces
+ * @property-read string $fullKodWithBracket
  * @property-read string $hubUrl
  * @property-read string $url
  * @property Qr|null $qr
  * @property Qr|null $qrHub
  * @property Kod $primary
  * @property Kod|null $subs
- * @property Action $action
+ * @property Action|null $action
  */
 final class Kod extends BaseModel implements HasMedia
 {

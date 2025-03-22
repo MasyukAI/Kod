@@ -86,6 +86,9 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->belongsTo(Country::class, 'country_id');
     }
 
+        /**
+     * @return HasOne<UserSetting, $this>
+     */
     public function settings(): HasOne
     {
         return $this->hasOne(UserSetting::class);

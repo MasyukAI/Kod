@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages\Auth;
 
+use App\Models\User; // Adjust this namespace to match your User model
 use App\Notifications\ResetPasswordNotification;
 use DanHarrin\LivewireRateLimiting\Exceptions\TooManyRequestsException;
-use Exception;
 use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Filament\Pages\Auth\PasswordReset\RequestPasswordReset as BaseRequestPasswordReset;
-use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Support\Facades\Password;
 use Override;
 
@@ -31,15 +30,8 @@ final class RequestPasswordReset extends BaseRequestPasswordReset
 
         $status = Password::broker(Filament::getAuthPasswordBroker())->sendResetLink(
             $data,
-            function (CanResetPassword $user, string $token): void {
-                if (! method_exists($user, 'notify')) {
-                    $userClass = $user::class;
-
-                    throw new Exception("Model [{$userClass}] does not have a [notify()] method.");
-                }
-
+            function (User $user, string $token): void {
                 $notification = new ResetPasswordNotification($token);
-
                 $user->notify($notification);
             },
         );

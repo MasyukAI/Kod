@@ -21,14 +21,13 @@ final class AddToCart extends Component
 
     public function addToCart(): void
     {
-        Cart::session(auth()->id())
-            ->add([
-                'id' => $this->name,
-                'name' => $this->name,
-                'price' => $this->price,
-                'quantity' => $this->quantity,
-                'attributes' => ['year' => $this->year],
-            ]);
+        Cart::add([
+            'id' => $this->name,
+            'name' => $this->name,
+            'price' => $this->price,
+            'quantity' => $this->quantity,
+            'attributes' => ['year' => $this->year],
+        ]);
 
         $this->dispatch('cartUpdated');
         $this->isItemInCart();
@@ -36,8 +35,7 @@ final class AddToCart extends Component
 
     public function isItemInCart()
     {
-        return Cart::session(auth()->id())
-            ->get($this->name);
+        return Cart::get($this->name);
     }
 
     //    private function findItem($itemId, $itemType)

@@ -30,7 +30,7 @@ final class KodFactory extends Factory
             'is_secure' => '0',
             'is_premium' => false,
             'is_test' => false,
-            'is_private' => false,
+            'is_private' => true,
             'passcode' => null,
             'password' => null,
         ];

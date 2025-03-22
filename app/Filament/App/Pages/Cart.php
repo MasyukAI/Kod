@@ -27,14 +27,14 @@ final class Cart extends Page
         return false;
     }
 
-    public function mount(): void
-    {
-        $this->content = \Cart::session(auth()->id())->getContent();
-    }
+    // public function mount(): void
+    // {
+    //     $this->content = \Cart::session(auth()->id())->getContent();
+    // }
 
     public function removeItem($id): void
     {
-        \Cart::session(auth()->id())->remove($id);
+        // \Cart::session(auth()->id())->remove($id);
         $this->updateCart();
         $this->dispatch('cartUpdated');
     }

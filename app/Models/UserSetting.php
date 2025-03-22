@@ -6,6 +6,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string $locale
+ */
 final class UserSetting extends BaseModel
 {
     public $incrementing = false;

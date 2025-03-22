@@ -15,7 +15,7 @@ final class CartService extends Component
 {
     public static function removeItem($id): void
     {
-        Cart::session(auth()->id())->remove($id);
+        \Cart::remove($id);
         (new self())->dispatch('cartUpdated');
     }
 
@@ -24,12 +24,12 @@ final class CartService extends Component
     public function addItem(CartItemInterface $item): void
     {
         $cartData = $item->getCartData();
-        Cart::add($cartData);
+        \Cart::add($cartData);
     }
 
     public function getItemsTotal()
     {
-        \Cart::session(auth()->id());
+        // \Cart::session(auth()->id());
 
         return $this->getContent()->count();
     }

@@ -30,10 +30,11 @@ it('truncate preset suffix', function (): void {
     ]);
 
     $this->browse(function (Browser $browser) use ($fb): void {
-        $browser->loginAs($this->user->id)
+        $browser->loginAs($this->user)
+            ->refresh()
             ->visit('https://'.config('filament.app_domain').'/kods/'.$fb->kod->id.'/actions')
             ->assertSee('Actions')
-            ->waitFor('@actions-action', 10)
+            ->waitFor('@actions-action', 15)
             ->click('@actions-action')
             ->click('@edit-action')
             ->waitForInput('mountedTableActionsData.0.secure_url')

@@ -76,14 +76,13 @@ final class Search extends Page implements HasForms
 
     public function addToCart($product_id, $name, $price): void
     {
-        Cart::session(auth()->id())
-            ->add([
-                'id' => $name,
-                'name' => $name,
-                'price' => $price,
-                'quantity' => 1,
-                'attributes' => ['year' => 1],
-            ]);
+        Cart::add([
+            'id' => $name,
+            'name' => $name,
+            'price' => $price,
+            'quantity' => 1,
+            'attributes' => ['year' => 1],
+        ]);
         $this->dispatch('cartUpdated');
         if ($product_id === '1') {
             $this->isKodInCart = $this->isItemInCart($name);
@@ -94,8 +93,7 @@ final class Search extends Page implements HasForms
 
     public function isItemInCart($id): bool
     {
-        $item = Cart::session(auth()->id())
-            ->get($id);
+        $item = Cart::get($id);
 
         return (bool) $item;
     }

@@ -41,6 +41,8 @@ use Override;
 
 /**
  * @property Kod $record
+ * @property Form $headerForm
+ * @property Form $footerForm
  */
 final class Hub extends ManageRelatedRecords implements HasForms
 {
