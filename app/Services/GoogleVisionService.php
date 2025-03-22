@@ -30,7 +30,7 @@ final class GoogleVisionService
             );
 
             if ($response->hasError()) {
-                $message = $response->getError()->getMessage() ?? 'Unknown error';
+                $message = $response->getError()->getMessage();
                 Log::error('GoogleVisionService.php: API returned error', ['error' => $message]);
                 throw new RuntimeException('Text Detection Failed : '.$message);
             }

@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
-use Illuminate\Support\Stringable;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -210,7 +209,7 @@ final class Kod extends Component
     /**
      * Returns the Kod's stored message if not secure, or if the user is authenticated.
      */
-    public function getMessage($name = false): Stringable|string|null
+    public function getMessage($name = false): ?string
     {
         if (! $this->kod) {
             return null;

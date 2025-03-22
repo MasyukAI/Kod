@@ -157,16 +157,6 @@ final class Share extends Component
         return $qrComponent->qr();
     }
 
-    // Track share clicks and log the event
-    public function trackShareClick($platform): void
-    {
-        $this->shareClicks[$platform] = ($this->shareClicks[$platform] ?? 0) + 1;
-
-        activity()
-            ->performedOn($this->record)
-            ->log("Shared on {$platform}");
-    }
-
     // Build sharing URLs dynamically using the custom share text.
     public function getSharingUrl($platform): string
     {

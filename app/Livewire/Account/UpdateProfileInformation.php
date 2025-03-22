@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Account;
 
+use App\Models\User;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\View\View;
@@ -28,6 +29,8 @@ final class UpdateProfileInformation extends Component
      */
     public $photo;
 
+    public ?User $user = null;
+
     /**
      * Determine if the verification email was sent.
      */
@@ -38,9 +41,9 @@ final class UpdateProfileInformation extends Component
      */
     public function mount(): void
     {
-        $user = $this->user;
+        $this->user = auth()->user();
 
-        $this->state = ['email' => $user?->email, ...$user?->withoutRelations()->toArray()];
+        $this->state = ['email' => $this->user?->email, ...$this->user?->withoutRelations()->toArray()];
     }
 
     /**

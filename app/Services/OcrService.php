@@ -14,9 +14,7 @@ use Spatie\PdfToText\Pdf;
 
 final readonly class OcrService
 {
-    private GoogleVisionService $googleVisionService;
-
-    public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, GoogleVisionService $googleVisionService) {}
+    public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
 
     public function processImage($relativePath): array
     {

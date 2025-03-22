@@ -42,6 +42,9 @@ use Wallo\FilamentCompanies\HasProfilePhoto;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 use Wallo\FilamentCompanies\SetsProfilePhotoFromUrl;
 
+/**
+ * @property string $profile_photo_url
+ */
 final class User extends Authenticatable implements AuditableContract, FilamentUser, HasAvatar, HasDefaultTenant, HasMedia, HasTenants, MustVerifyEmail
 {
     use Auditable;
@@ -75,6 +78,9 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->hasMany(Kod::class)->whereNull('parent_id');
     }
 
+    /**
+     * @return BelongsTo<Country, $this>
+     */
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_id');
@@ -154,7 +160,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
     /**
      * Get the avatar of the user from the current provider's SocialiteUser.
      */
-    public function getAvatar(): ?string
+    public function getAvatar(): string
     {
         return $this->profile_photo_url;
     }
@@ -177,7 +183,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->belongsToCompany($tenant);
     }
 
-    public function getTenants(Panel $panel): array|Collection
+    public function getTenants(Panel $panel): Collection
     {
         return $this->allCompanies();
     }
@@ -190,14 +196,6 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
     public function getFilamentAvatarUrl(): string
     {
         return $this->profile_photo_url;
-    }
-
-    /**
-     * Get the notification class to use when verifying a new email address.
-     */
-    public function getVerifyNewEmailClass(): string
-    {
-        return \App\Notifications\VerifyNewEmailNotification::class;
     }
 
     public function markEmailAsVerified(): bool

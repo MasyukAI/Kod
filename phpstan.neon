@@ -14,7 +14,6 @@ parameters:
 
 
     ignoreErrors:
-        - '#Method App\\Models\\User::socialiteUsers\(\) should return.*#'
 
 
 

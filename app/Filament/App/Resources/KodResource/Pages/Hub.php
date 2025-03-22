@@ -31,6 +31,7 @@ use FilamentTiptapEditor\Enums\TiptapOutput;
 use FilamentTiptapEditor\TiptapEditor;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -45,15 +46,15 @@ final class Hub extends ManageRelatedRecords implements HasForms
 {
     use InteractsWithForms;
 
-    public array $headerData = [];
+    public ?array $headerData = [];
 
-    public array $footerData = [];
+    public ?array $footerData = [];
 
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
 
-    protected $hubIds;
+    protected ?Collection $hubIds = null;
 
     #[Override]
     public static function getNavigationIcon(): string
@@ -98,9 +99,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
         $hubZone = HubZone::where('kod_id', $this->record->id)->first();
 
-        $this->headerForm->fill($hubZone?->toArray());
-
-        $this->footerForm->fill($hubZone?->toArray());
+        if ($hubZone) {
+            $data = $hubZone->toArray();
+            $this->headerData = ['header' => $data['header'] ?? null];
+            $this->footerData = ['footer' => $data['footer'] ?? null];
+        }
     }
 
     #[Override]

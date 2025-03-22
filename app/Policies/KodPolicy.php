@@ -33,9 +33,7 @@ final class KodPolicy
      */
     public function create(User $user): bool
     {
-        return true;
-
-        if ($user->hasRole('super') || $user->hasRole('admin')) {
+        if ($user->hasAnyRole(['super', 'hq'])) {
             return true;
         }
 

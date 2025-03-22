@@ -15,19 +15,6 @@ final class OcrLog extends Model
     use KeepsDeletedModels;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<string>
-     */
-    protected $fillable = [
-        'user_id',
-        'detected_text',
-        'detected_kods',
-        'service_name',
-        'mime_type',
-    ];
-
-    /**
      * The attributes that should be cast.
      *
      * @var array<string, string>

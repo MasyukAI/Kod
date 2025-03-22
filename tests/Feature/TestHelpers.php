@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Fluent;
-use Mockery;
 use Stevebauman\Location\Facades\Location;
 
 function mockGoogleVisionService(): void

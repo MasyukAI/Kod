@@ -13,7 +13,6 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Override;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
@@ -48,7 +47,7 @@ final class UserResource extends Resource
                     ->default(null),
                 Select::make('roles')
                     ->relationship('roles', 'name')
-                    ->saveRelationshipsUsing(function (Model $record, $state): void {
+                    ->saveRelationshipsUsing(function (User $record, $state): void {
                         $record->roles()->syncWithPivotValues($state, [config('permission.column_names.team_foreign_key') => getPermissionsTeamId()]);
                     })
                     ->multiple()

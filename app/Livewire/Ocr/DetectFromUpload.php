@@ -26,8 +26,6 @@ final class DetectFromUpload extends Component
 
     public array $detectedKods = [];
 
-    private string $imagePath = '';
-
     private OcrService $ocrService;
 
     #[On('resetOcr')]
