@@ -74,7 +74,7 @@ describe('Scope Tests', function () {
         $result = Action::active()->first();
 
         expect($result)->not->toBeNull()
-            ->and($result->is_active)->toBe(1)
+            ->and($result->is_active)->toBeTrue()
             ->and($result->id)->toBe($activeAction->id)
             ->and($result->value)->toBe('test.com');
     });

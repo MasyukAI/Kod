@@ -22,7 +22,7 @@ final class KodFactory extends Factory
             'user_id' => User::factory(),
             'company_id' => null,
             'preset_id' => null,
-            'kod' => fake()->slug,
+            'kod' => fake()->userName(),
             'sub' => null,
             'name' => fake()->name(),
             'desc' => fake()->sentence(),
