@@ -12,10 +12,11 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Auth\PasswordReset\RequestPasswordReset as BaseRequestPasswordReset;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Support\Facades\Password;
+use Override;
 
 final class RequestPasswordReset extends BaseRequestPasswordReset
 {
-    #[\Override]
+    #[Override]
     public function request(): void
     {
         try {

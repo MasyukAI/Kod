@@ -15,6 +15,7 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
+use Override;
 
 final class MediaResource extends Resource
 {
@@ -22,13 +23,13 @@ final class MediaResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[\Override]
+    #[Override]
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Placeholder::make('image')
-                    ->content(fn ($record): \Illuminate\Support\HtmlString => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url($record->getPathRelativeToRoot().'?v='.now()->timestamp).'" alt="logo" />')),
+                    ->content(fn ($record): HtmlString => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url($record->getPathRelativeToRoot().'?v='.now()->timestamp).'" alt="logo" />')),
                 Forms\Components\TextInput::make('name')
                     ->columnStart(1)
                     ->required()
@@ -44,7 +45,7 @@ final class MediaResource extends Resource
             ]);
     }
 
-    #[\Override]
+    #[Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -107,7 +108,7 @@ final class MediaResource extends Resource
             ]);
     }
 
-    #[\Override]
+    #[Override]
     public static function getRelations(): array
     {
         return [
@@ -115,7 +116,7 @@ final class MediaResource extends Resource
         ];
     }
 
-    #[\Override]
+    #[Override]
     public static function getPages(): array
     {
         return [

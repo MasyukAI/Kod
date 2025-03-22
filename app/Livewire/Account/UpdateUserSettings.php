@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire\Account;
 
-use DateTimeImmutable;
 use DateTimeZone;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -42,7 +41,7 @@ final class UpdateUserSettings extends Component implements HasForms
                 Select::make('timezone')
                     ->label('Timezone')
                     ->searchable()
-                    ->options(fn() => cache()->remember('timezone_options', now()->addDay(), function (): array {
+                    ->options(fn () => cache()->remember('timezone_options', now()->addDay(), function (): array {
                         $timezones = timezone_identifiers_list();
                         $options = [];
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\App\Pages;
 
 use Filament\Pages\Page;
+use Override;
 
 final class Checkout extends Page
 {
@@ -16,7 +17,7 @@ final class Checkout extends Page
 
     protected ?string $heading = '';
 
-    #[\Override]
+    #[Override]
     public static function shouldRegisterNavigation(): bool
     {
         return false;

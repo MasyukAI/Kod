@@ -47,7 +47,7 @@ final class GoogleVisionService
         } catch (Exception $e) {
             throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         } finally {
-            if ($this->client instanceof \Google\Cloud\Vision\V1\ImageAnnotatorClient) {
+            if ($this->client instanceof ImageAnnotatorClient) {
                 Log::debug('GoogleVisionService.php: Closing Vision API client');
                 $this->client->close();
                 $this->client = null;
@@ -84,7 +84,7 @@ final class GoogleVisionService
      */
     public function reset(): void
     {
-        if ($this->client instanceof \Google\Cloud\Vision\V1\ImageAnnotatorClient) {
+        if ($this->client instanceof ImageAnnotatorClient) {
             $this->client->close();
             $this->client = null;
         }
@@ -92,7 +92,7 @@ final class GoogleVisionService
 
     private function getClient(): ImageAnnotatorClient
     {
-        if (!$this->client instanceof \Google\Cloud\Vision\V1\ImageAnnotatorClient) {
+        if (! $this->client instanceof ImageAnnotatorClient) {
             $this->client = new ImageAnnotatorClient([
                 'credentials' => config('services.google.cloud.credentials_path'),
             ]);

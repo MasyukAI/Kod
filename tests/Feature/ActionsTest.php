@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Livewire\Livewire;
 
-require_once __DIR__ . '/TestHelpers.php';
+require_once __DIR__.'/TestHelpers.php';
 
 uses(DatabaseTransactions::class);
 

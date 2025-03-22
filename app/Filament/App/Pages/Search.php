@@ -11,6 +11,7 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
 use Livewire\Attributes\Validate;
+use Override;
 
 final class Search extends Page implements HasForms
 {
@@ -37,7 +38,7 @@ final class Search extends Page implements HasForms
 
     protected ?string $heading = '';
 
-    #[\Override]
+    #[Override]
     public static function shouldRegisterNavigation(): bool
     {
         return false;

@@ -45,7 +45,7 @@ final class HubZoneSettings extends ManageRelatedRecords
         return $parameters['record']->parent_id === null;
     }
 
-    #[\Override]
+    #[Override]
     public function form(Form $form): Form
     {
         return $form

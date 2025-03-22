@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Livewire\Account;
 
 use Filament\Notifications\Notification;
+use Override;
 use Wallo\FilamentCompanies\Http\Livewire\SetPasswordForm;
 
 final class SetPassword extends SetPasswordForm
 {
-    #[\Override]
+    #[Override]
     public function passwordSet(): void
     {
         Notification::make()

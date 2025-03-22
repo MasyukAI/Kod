@@ -153,7 +153,7 @@ final class ActionsRelationManager extends RelationManager
                             Tables\Columns\TextColumn::make('message')
                                 ->searchable(! $this->ownerRecord->preset_id)
                                 ->wrap()
-                                ->formatStateUsing(fn($state, $record): HtmlString => new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>')),
+                                ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>')),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
@@ -261,12 +261,12 @@ final class ActionsRelationManager extends RelationManager
                         ->before(function ($record): void {
                             $this->kodIsActive = $this->ownerRecord->is_active;
                             $this->currentActiveAction = $this->ownerRecord->action;
-                            if ($this->currentActiveAction instanceof \App\Models\Action && ! $record->is_active) {
+                            if ($this->currentActiveAction instanceof Action && ! $record->is_active) {
                                 $this->currentActiveAction->update(['is_active' => false]);
                             }
                         })
                         ->after(function (Model $record, Livewire $livewire): void {
-                            if ($this->currentActiveAction instanceof \App\Models\Action && ! $record->is_active) {
+                            if ($this->currentActiveAction instanceof Action && ! $record->is_active) {
                                 $this->currentActiveAction->update(['is_active' => true]);
                             }
 

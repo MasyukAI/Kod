@@ -8,11 +8,12 @@ use App\Notifications\VerifyEmailNotification;
 use Exception;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 use Wallo\FilamentCompanies\Pages\Auth\Register as BaseRegister;
 
 final class Register extends BaseRegister
 {
-    #[\Override]
+    #[Override]
     protected function sendEmailVerificationNotification(Model $user): void
     {
         if (! $user instanceof MustVerifyEmail) {

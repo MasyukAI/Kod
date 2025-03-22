@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Auth\Providers;
 
 use Illuminate\Auth\EloquentUserProvider;
+use Override;
 
 final class CachedEloquentUserProvider extends EloquentUserProvider
 {
-    #[\Override]
+    #[Override]
     public function retrieveById($identifier)
     {
         return cache()->remember(

@@ -8,10 +8,11 @@ use App\Notifications\VerifyEmailNotification;
 use Exception;
 use Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Override;
 
 final class EmailVerification extends EmailVerificationPrompt
 {
-    #[\Override]
+    #[Override]
     protected function sendEmailVerificationNotification(MustVerifyEmail $user): void
     {
         if ($user->hasVerifiedEmail()) {

@@ -68,10 +68,10 @@ Route::domain('about.'.config('filament.domain'))->group(function (): void {
 });
 
 // QR Code Download Routes
-Route::get('/qr/download/{type}/{slug}', fn($type, $slug) => response()->json(['message' => "QR Code download for {$type} - {$slug}"]))->name('qr.download');
+Route::get('/qr/download/{type}/{slug}', fn ($type, $slug) => response()->json(['message' => "QR Code download for {$type} - {$slug}"]))->name('qr.download');
 
 // Analytics Routes
-Route::get('/filament/resources/kods/{record}/analytics', fn($record) => response()->json(['message' => "Analytics for record {$record}"]))->name('filament.resources.kods.analytics');
+Route::get('/filament/resources/kods/{record}/analytics', fn ($record) => response()->json(['message' => "Analytics for record {$record}"]))->name('filament.resources.kods.analytics');
 
 Route::get('cart', function (): void {
     //    return view('policies/privacy');

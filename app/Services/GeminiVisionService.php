@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
-use Gemini\Client;
 use Gemini\Data\Blob;
 use Gemini\Enums\MimeType;
 use Gemini\Laravel\Facades\Gemini;

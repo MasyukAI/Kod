@@ -53,6 +53,7 @@ final class DirectoryBuilder
         if (Str::startsWith($this->kod->kod, 'kod')) {
             return true;
         }
+
         return Str::endsWith($this->kod->kod, 'kod');
     }
 

@@ -38,7 +38,7 @@ final class PresetResource extends Resource
             ->schema([
                 Forms\Components\Placeholder::make('logo')
                     ->label('Logo')
-                    ->content(fn ($record): \Illuminate\Support\HtmlString => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url('ui/presets/'.mb_strtolower(str_replace(' ', '', $record->name)).'.svg?v='.now()->timestamp).'" alt="logo" />')),
+                    ->content(fn ($record): HtmlString => new HtmlString('<img style="height: 2.5rem;" class="max-w-none object-cover object-center ring-white dark:ring-gray-900" src="'.Storage::url('ui/presets/'.mb_strtolower(str_replace(' ', '', $record->name)).'.svg?v='.now()->timestamp).'" alt="logo" />')),
                 Forms\Components\Select::make('action_type_id')
                     ->relationship('actionType', 'action')
                     ->required(),
