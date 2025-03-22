@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
-use App\Models\Company;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Laravel\Socialite\Contracts\User as ProviderUserContract;
@@ -43,8 +42,6 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
             $user->switchConnectedAccount(
                 $this->createsConnectedAccounts->create($user, $provider, $providerUser)
             );
-
-            //            $this->createCompany($user);
         }));
     }
 
@@ -53,17 +50,5 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
         return Feature::ProviderAvatars->isEnabled() &&
             FilamentCompanies::managesProfilePhotos() &&
             $providerUser->getAvatar();
-    }
-
-    /**
-     * Create a personal company for the user.
-     */
-    private function createCompany(User $user): void
-    {
-        $user->ownedCompanies()->save(Company::forceCreate([
-            'user_id' => $user->id,
-            'name' => explode(' ', $user->name, 2)[0]."'s Company",
-            'personal_company' => true,
-        ]));
     }
 }

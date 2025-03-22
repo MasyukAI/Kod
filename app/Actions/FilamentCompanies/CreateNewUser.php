@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
-use App\Models\Company;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -28,24 +27,10 @@ final class CreateNewUser implements CreatesNewUsers
             'terms' => FilamentCompanies::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        return DB::transaction(fn () => tap(User::create([
+        return DB::transaction(fn () => User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-        ]), function (User $user): void {
-            //            $this->createCompany($user);
-        }));
-    }
-
-    /**
-     * Create a personal company for the user.
-     */
-    private function createCompany(User $user): void
-    {
-        $user->ownedCompanies()->save(Company::forceCreate([
-            'user_id' => $user->id,
-            'name' => explode(' ', $user->name, 2)[0]."'s Company",
-            'personal_company' => true,
         ]));
     }
 }
