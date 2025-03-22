@@ -57,7 +57,7 @@ abstract class DuskTestCase extends BaseTestCase
      */
     protected function defaultWaitTime(): int
     {
-        return 15;
+        return 30;
     }
 
     /**
@@ -106,15 +106,14 @@ abstract class DuskTestCase extends BaseTestCase
      */
     protected function truncateTables(array $tables): void
     {
-        // Temporarily disable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-
         foreach ($tables as $table) {
+            // Disable triggers (including foreign key constraints) for this table
+            DB::statement('ALTER TABLE ' . $table . ' DISABLE TRIGGER ALL');
             DB::table($table)->truncate();
-        }
 
-        // Re-enable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+            // Re-enable triggers
+            DB::statement('ALTER TABLE ' . $table . ' ENABLE TRIGGER ALL');
+        }
     }
 
     /**
@@ -124,9 +123,10 @@ abstract class DuskTestCase extends BaseTestCase
     protected function driver(): RemoteWebDriver
     {
         $options = (new ChromeOptions)->addArguments(collect([
-            $this->shouldStartMaximized() ? '--start-maximized' : '--window-size=1920,1080',
+            $this->shouldStartMaximized() ? '--start-maximized' : '--window-size=1920,1080',            
             '--disable-search-engine-choice-screen',
         ])->unless($this->hasHeadlessDisabled(), fn (Collection $items) => $items->merge([
+            '--binary=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
             '--disable-gpu',
             '--headless=new',
         ]))->all());

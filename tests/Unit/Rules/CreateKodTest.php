@@ -2,15 +2,20 @@
 
 use App\Models\Kod;
 use App\Models\ReservedKod;
+use App\Models\Country;
 use App\Models\User;
 use App\Rules\CreateKod;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Auth;
 
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
-    $this->user = User::factory()->create(['country_code' => 'my']);
-    auth()->login($this->user);
+    $country = Country::where('iso2', 'MY')->first();
+    $this->user = User::factory()->create([
+        'country_id' => $country->id,
+    ]);
+    Auth::login($this->user);
 });
 
 describe('Length Validation Tests', function () {

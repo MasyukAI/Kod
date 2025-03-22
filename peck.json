@@ -21,7 +21,8 @@
             "connectwithi",
             "deleter",
             "ds",
-            "revalidates"
+            "revalidates",
+            "tesseract"
         ],
         "paths": []
     }

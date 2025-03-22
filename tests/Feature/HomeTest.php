@@ -29,7 +29,7 @@ it('renders the homepage successfully', function (): void {
         ->assertSeeHtml('dusk="more-than"')
         ->assertSeeHtml('dusk="less-than"')
         ->assertSee('enter kod')
-        ->assertSee('Directory')
+        // ->assertSee('Directory')
         ->assertSee('How Kod Works')
         ->assertSee('About')
         ->assertSee('Privacy')

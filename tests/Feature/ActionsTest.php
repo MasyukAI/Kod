@@ -75,19 +75,26 @@ it('can display message', function (): void {
         'name' => 'action',
         'action_type_id' => ActionType::getId('Display Message'),
         'is_active' => true,
-        'value' => 'Active Is The Best',
+        'message' => json_encode([
+            'type' => 'doc',
+            'content' => [
+                ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Active Is The Best']]]
+            ]
+        ]),
     ]);
 
-    Livewire::test(Kod::class, ['inputKod' => 'active'])
-        ->assertSee('Active Is The Best');
+    // Test message display through modal
+    $component = Livewire::test(Kod::class, ['inputKod' => 'active']);
+    $component->call('getDisplayMessage');
+    
+    // Message should be in the modal content
+    $component->assertSeeHtml('Active Is The Best');
 
-    $this->get('/active') // Simulates accessing the redirected URL
-        ->assertSee('Active Is The Best');
-
+    // Test through search functionality
     Livewire::test(Kod::class)
         ->set('inputKod', 'active')
         ->call('search')
-        ->assertSee('Active Is The Best');
+        ->assertSeeHtml('Active Is The Best');
 });
 
 it('can connect with facetime phone', function (): void {

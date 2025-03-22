@@ -18,7 +18,8 @@
                 <img
                     class="h-full w-full rounded-full transition-all duration-200 ease-in-out transform hover:scale-105"
                     src="{{ $avatar }}"
-                    alt="User Avatar"
+
+                    alt="{{ $user->name }}"
                 />
             </span>
         @endif

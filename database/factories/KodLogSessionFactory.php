@@ -13,7 +13,7 @@ final class KodLogSessionFactory extends Factory
         return [
             'session_id' => fake()->uuid,
             'user_id' => null,
-            'ref_id' => null,
+            'ref_url' => fake()->url,
             'ip' => fake()->ipv4,
             'location' => json_encode([
                 'city' => fake()->city,

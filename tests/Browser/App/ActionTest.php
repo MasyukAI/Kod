@@ -6,8 +6,10 @@ use App\Enums\ActionType;
 use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
+use Illuminate\Support\Carbon;
 
 it('truncate preset suffix', function (): void {
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
     $kod = KodModel::factory()->create([
         'user_id' => $this->user->id,
         'kod' => 'testkod',
@@ -31,7 +33,8 @@ it('truncate preset suffix', function (): void {
     $this->browse(function (Browser $browser) use ($fb): void {
         $browser->loginAs($this->user->id)
             ->visit('https://'.config('filament.app_domain').'/kods/'.$fb->kod->id.'/actions')
-            ->waitFor('@actions-action')
+            ->assertSee('Actions')
+            ->waitFor('@actions-action', 10)
             ->click('@actions-action')
             ->click('@edit-action')
             ->waitForInput('mountedTableActionsData.0.secure_url')

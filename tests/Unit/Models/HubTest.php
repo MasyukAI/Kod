@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Models\Hub;
+use Carbon\CarbonImmutable;
 use App\Models\Kod;
 
 uses(DatabaseTransactions::class);
@@ -25,19 +26,23 @@ describe('Pivot Functionality Tests', function () {
             ->and($hub->sort)->toBe(1);
     });
 
-    it('has no timestamps', function () {
+    it('manages timestamps', function () {
         $parentKod = Kod::factory()->create();
         $subKod = Kod::factory()->create();
 
-        $hub = Hub::create([
+        // Create a new hub relationship
+        $beforeCreate = now();
+        sleep(1); // Ensure timestamps will be different
+        
+        $hub = Hub::query()->create([
             'kod_id' => $parentKod->id,
             'sub_id' => $subKod->id,
             'sort' => 1,
         ]);
 
-        expect($hub->timestamps)->toBeFalse()
-            ->and($hub)->not->toHaveProperty('created_at')
-            ->and($hub)->not->toHaveProperty('updated_at');
+        expect($hub->timestamps)->toBeTrue()
+            ->and($hub->created_at)->toBeInstanceOf(CarbonImmutable::class)
+            ->and($hub->created_at)->toBeGreaterThan($beforeCreate);
     });
 
     it('uses correct table name', function () {
