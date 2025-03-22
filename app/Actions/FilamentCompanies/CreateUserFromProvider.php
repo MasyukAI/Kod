@@ -29,8 +29,9 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
      */
     public function create(string $provider, ProviderUserContract $providerUser): User
     {
+        //\Illuminate\Support\Facades\Log::debug('Email from provider: ' . $providerUser->getEmail());
         return DB::transaction(fn () => tap(User::create([
-            'name' => $providerUser->getName() ?? $providerUser->nickname ?? explode('@', $providerUser->email)[0],
+            'name' => $providerUser->getName() ?? $providerUser->getNickname() ?? explode('@', $providerUser->getEmail())[0],
             'email' => $providerUser->getEmail(),
         ]), function (User $user) use ($providerUser, $provider): void {
             $user->markEmailAsVerified();
