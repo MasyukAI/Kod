@@ -45,7 +45,7 @@ final readonly class OcrService
 
                 throw_if($imageResource === null, new RuntimeException('Image file not found'));
 
-                $text = $this->googleVisionService->detectText($imageResource, $mime, 'document');
+                $text = $this->googleVisionService->detectText($imageResource, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));
             }

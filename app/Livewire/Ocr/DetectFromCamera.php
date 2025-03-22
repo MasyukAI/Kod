@@ -56,7 +56,7 @@ final class DetectFromCamera extends Component
             $this->processingStep = 'Processing captured image...';
 
             // Strip out data URL header and decode base64 image
-            $imageData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', (string) $base64Image));
+            $imageData = base64_decode((string) preg_replace('#^data:image/\w+;base64,#i', '', (string) $base64Image));
 
             // Generate unique filename
             $filename = 'capture_'.Str::uuid().'.jpg';
