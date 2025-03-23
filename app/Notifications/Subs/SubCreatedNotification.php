@@ -17,7 +17,7 @@ final class SubCreatedNotification
             ->success()
             ->icon(Icon::SUB->value)
             ->title('Sub Created')
-            ->body('&lt; '.$this->record->fullKod.'/'.$this->data['kod'].' &gt; has been created sucessfully.')
+            ->body('&lt; '.$this->record->fullKod.'/'.$this->data['kod'].' &gt; has been created successfully.')
             ->send();
     }
 }

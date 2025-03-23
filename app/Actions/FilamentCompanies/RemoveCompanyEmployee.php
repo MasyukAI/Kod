@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 use Wallo\FilamentCompanies\Contracts\RemovesCompanyEmployees;
 use Wallo\FilamentCompanies\Events\CompanyEmployeeRemoved;
 
@@ -17,7 +18,7 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
     /**
      * Remove the company employee from the given company.
      *
-     * @throws AuthorizationException
+     * @throws Throwable
      */
     public function remove(User $user, Company $company, User $companyEmployee): void
     {
@@ -33,7 +34,7 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
     /**
      * Authorize that the user can remove the company employee.
      *
-     * @throws AuthorizationException
+     * @throws Throwable
      */
     private function authorize(User $user, Company $company, User $companyEmployee): void
     {
@@ -43,6 +44,8 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
 
     /**
      * Ensure that the currently authenticated user does not own the company.
+     *
+     * @throws Throwable
      */
     private function ensureUserDoesNotOwnCompany(User $companyEmployee, Company $company): void
     {

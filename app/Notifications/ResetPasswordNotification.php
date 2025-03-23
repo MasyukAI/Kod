@@ -21,7 +21,7 @@ final class ResetPasswordNotification extends Notification
      *
      * @return array<int, string>
      */
-    public function via(object $notifiable): array
+    public function via(): array
     {
         return ['mail'];
     }
@@ -34,7 +34,7 @@ final class ResetPasswordNotification extends Notification
         return (new MailMessage)
             ->from(config('email.security.from'), config('email.security.name'))
             ->subject(Lang::get('Reset Password Notification'))
-            ->greeting(Lang::get('Hello')." {$notifiable->name},")
+            ->greeting(Lang::get('Hello')." $notifiable->name,")
             ->line(Lang::get('You are receiving this email because we received a password reset request for your account.'))
             ->salutation(config('email.security.name'))
             ->action(Lang::get('Reset Password'), $this->resetUrl($notifiable))

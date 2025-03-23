@@ -83,13 +83,8 @@ trait HasLogSession
      */
     protected function hasChanges(array $oldData, array $newData): bool
     {
-        foreach ($newData as $key => $value) {
-            if (! array_key_exists($key, $oldData) || (string) $oldData[$key] !== (string) $value) {
-                return true;
-            }
-        }
+        return array_any($newData, fn ($value, $key): bool => ! array_key_exists($key, $oldData) || (string) $oldData[$key] !== (string) $value);
 
-        return false;
     }
 
     protected function getRefId(): ?string

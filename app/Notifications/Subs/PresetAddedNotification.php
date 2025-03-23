@@ -17,7 +17,7 @@ final class PresetAddedNotification
             ->success()
             ->icon(Icon::SUB->value)
             ->title('Preset Added')
-            ->body($this->preset->name.' preset has been added sucessfully.')
+            ->body($this->preset->name.' preset has been added successfully.')
             ->send();
     }
 }

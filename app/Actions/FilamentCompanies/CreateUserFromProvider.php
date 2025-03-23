@@ -7,6 +7,7 @@ namespace App\Actions\FilamentCompanies;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Laravel\Socialite\Contracts\User as ProviderUserContract;
+use Throwable;
 use Wallo\FilamentCompanies\Contracts\CreatesConnectedAccounts;
 use Wallo\FilamentCompanies\Contracts\CreatesUserFromProvider;
 use Wallo\FilamentCompanies\Enums\Feature;
@@ -26,10 +27,11 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
 
     /**
      * Create a new user from a social provider user.
+     *
+     * @throws Throwable
      */
     public function create(string $provider, ProviderUserContract $providerUser): User
     {
-        // \Illuminate\Support\Facades\Log::debug('Email from provider: ' . $providerUser->getEmail());
         return DB::transaction(fn () => tap(User::create([
             'name' => $providerUser->getName() ?? $providerUser->getNickname() ?? explode('@', (string) $providerUser->getEmail())[0],
             'email' => $providerUser->getEmail(),

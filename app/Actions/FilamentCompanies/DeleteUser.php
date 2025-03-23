@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
-use App\Models\Company;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 use Wallo\FilamentCompanies\Contracts\DeletesCompanies;
 use Wallo\FilamentCompanies\Contracts\DeletesUsers;
 
@@ -24,6 +24,8 @@ final readonly class DeleteUser implements DeletesUsers
 
     /**
      * Delete the given user.
+     *
+     * @throws Throwable
      */
     public function delete(User $user): void
     {
