@@ -83,7 +83,7 @@ final class UpdateProfileInformation extends Component
                 Notification::make()
                     ->title('Verification Email Sent')
                     ->success()
-                    ->body("A new verification link has been sent to {$pendingEmail}.")
+                    ->body("A new verification link has been sent to $pendingEmail.")
                     ->send();
             }
         } else {

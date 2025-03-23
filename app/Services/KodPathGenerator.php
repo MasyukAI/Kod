@@ -58,7 +58,7 @@ final class KodPathGenerator implements PathGenerator
     {
         $kodId = $media->model_id;
 
-        return "kods/{$kodId}/hub-logos";
+        return "kods/$kodId/hub-logos";
     }
 
     private function getDefaultPath(Media $media): string

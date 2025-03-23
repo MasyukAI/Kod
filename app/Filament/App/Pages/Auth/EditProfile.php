@@ -26,12 +26,12 @@ final class EditProfile extends BaseEditProfile
                 $this->getPasswordConfirmationFormComponent(),
                 Select::make('country')
                     ->disabled(fn ($record): bool => $record->country !== null)
-                    ->helperText(function ($record) {
+                    ->helperText(function ($record): ?string {
                         if ($record->country === null) {
                             return 'Please ensure your country selection is correct, as it can only be updated once.';
                         }
 
-                        return '';
+                        return null;
                     })
                     ->options(Country::all()->pluck('name', 'name'))
                     ->live()

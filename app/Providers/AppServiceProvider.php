@@ -5,9 +5,20 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Http\Responses\LogoutResponse;
+use App\Models\Action;
 use App\Models\Company;
+use App\Models\ConnectedAccount;
+use App\Models\Country;
+use App\Models\Hub;
+use App\Models\HubZone;
+use App\Models\Kod;
+use App\Models\KodLog;
+use App\Models\KodLogSession;
 use App\Models\Permission;
+use App\Models\Qr;
 use App\Models\Role;
+use App\Models\Timezone;
+use App\Models\User;
 use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
@@ -78,20 +89,20 @@ final class AppServiceProvider extends ServiceProvider
         Pivot::unguard();
 
         Relation::morphMap([
-            'action' => \App\Models\Action::class,
+            'action' => Action::class,
             'company' => Company::class,
-            'connected_account' => \App\Models\ConnectedAccount::class,
-            'country' => \App\Models\Country::class,
-            'hub' => \App\Models\Hub::class,
-            'hub_zone' => \App\Models\HubZone::class,
-            'kod' => \App\Models\Kod::class,
-            'kod_log' => \App\Models\KodLog::class,
-            'kod_log_session' => \App\Models\KodLogSession::class,
+            'connected_account' => ConnectedAccount::class,
+            'country' => Country::class,
+            'hub' => Hub::class,
+            'hub_zone' => HubZone::class,
+            'kod' => Kod::class,
+            'kod_log' => KodLog::class,
+            'kod_log_session' => KodLogSession::class,
             'permission' => Permission::class,
-            'qr' => \App\Models\Qr::class,
+            'qr' => Qr::class,
             'role' => Role::class,
-            'timezone' => \App\Models\Timezone::class,
-            'user' => \App\Models\User::class,
+            'timezone' => Timezone::class,
+            'user' => User::class,
         ]);
 
         TextInput::configureUsing(function (TextInput $input): void {
@@ -148,7 +159,7 @@ final class AppServiceProvider extends ServiceProvider
         Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation): void {
             $class = $model::class;
 
-            info("Attempted to lazy load [{$relation}] on model [{$class}]");
+            info("Attempted to lazy load [$relation] on model [$class]");
 
             if (! $this->app->isProduction()) {
                 dd($model, $relation);

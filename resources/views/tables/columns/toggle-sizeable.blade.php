@@ -10,7 +10,7 @@
         x-data="{
             error: undefined,
             state: @js((bool) $state),
-            isLoading: false,
+            isLoading: false
         }"
         wire:ignore
         {{

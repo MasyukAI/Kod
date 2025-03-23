@@ -9,15 +9,13 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property mixed $action_type
+ */
 final class Action extends BaseModel
 {
     use HasFactory;
     use HasUlids;
-
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
-    }
 
     /**
      * @return BelongsTo<ActionType, $this>

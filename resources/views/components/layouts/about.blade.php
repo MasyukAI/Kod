@@ -41,24 +41,6 @@
             ::-webkit-scrollbar-track {
                 background: #000;
             }
-
-            /* Light mode custom scrollbar */
-            .light-scrollbar::-webkit-scrollbar-thumb {
-                background: #00ff00;
-            }
-
-            .light-scrollbar::-webkit-scrollbar-track {
-                background: #f1f1f1;
-            }
-
-            /* Dark mode custom scrollbar */
-            .dark-scrollbar::-webkit-scrollbar-thumb {
-                background: #00ff00;
-            }
-
-            .dark-scrollbar::-webkit-scrollbar-track {
-                background: #000;
-            }
         </style>
         @livewireStyles
         @vite('resources/js/kod.js')

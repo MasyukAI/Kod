@@ -39,7 +39,7 @@ final class KodFactory extends Factory
     /**
      * Indicate that the kod belongs to a company.
      */
-    public function company(): static
+    public function company(): self
     {
         return $this->state(fn (array $attributes): array => [
             'user_id' => null,
@@ -50,7 +50,7 @@ final class KodFactory extends Factory
     /**
      * Indicate that the kod uses a preset.
      */
-    public function preset(): static
+    public function preset(): self
     {
         return $this->state(fn (array $attributes): array => [
             'preset_id' => Preset::factory(),
@@ -60,7 +60,7 @@ final class KodFactory extends Factory
     /**
      * Indicate that the kod is inactive.
      */
-    public function inactive(): static
+    public function inactive(): self
     {
         return $this->state(fn (array $attributes): array => [
             'is_active' => false,
@@ -70,7 +70,7 @@ final class KodFactory extends Factory
     /**
      * Set the kod as a sub kod.
      */
-    public function sub(string $subPath): static
+    public function sub(string $subPath): self
     {
         return $this->state(fn (array $attributes): array => [
             'sub' => $subPath,

@@ -33,7 +33,7 @@ final class CreateAuditsTable extends Migration
             $table->json('old_values')->nullable();
             $table->json('new_values')->nullable();
             $table->text('url')->nullable();
-            $table->ipAddress('ip_address')->nullable();
+            $table->ipAddress()->nullable();
             $table->text('user_agent')->nullable();
             $table->text('tags')->nullable();
             $table->timestamps();

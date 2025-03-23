@@ -6,6 +6,7 @@ namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\KodResource\Pages;
 use App\Models\Kod;
+use Exception;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -72,6 +73,9 @@ final class KodResource extends Resource
             ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Override]
     public static function table(Table $table): Table
     {

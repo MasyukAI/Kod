@@ -10,7 +10,7 @@
         <div class="space-y-6">
             @foreach(['html', 'markdown', 'bbcode', 'plain'] as $format)
                 @php
-                    $snippetId = "snippet_{$format}";
+                    $snippetId = "snippet_$format";
                 @endphp
                 <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border-2 border-gray-100 dark:border-gray-700 shadow-lg">
                     <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">
@@ -26,8 +26,8 @@
                             readonly
                         >{{ $this->getPreviewText($format) }}</textarea>
                         <div class="absolute top-2 right-2 flex items-center space-x-2">
-                            <span 
-                                class="text-sm text-orange-500 dark:text-orange-400 font-medium mr-2" 
+                            <span
+                                class="text-sm text-orange-500 dark:text-orange-400 font-medium mr-2"
                                 x-show="isCopied('{{ $snippetId }}')"
                             >
                                 Copied!

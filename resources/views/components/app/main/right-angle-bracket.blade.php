@@ -1,3 +1,4 @@
+<!--suppress ALL -->
 <div
         {{ $attributes->class(['ml-2 mr-1 justify-self-start']) }}
         x-cloak

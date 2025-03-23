@@ -8,6 +8,7 @@ use App\Contracts\CartItemInterface;
 use App\Models\CartItems\KodItem;
 use App\Models\CartItems\SubscriptionItem;
 use Exception;
+use Joelwmale\Cart\Exceptions\InvalidItemException;
 use Joelwmale\Cart\Facades\CartFacade as Cart;
 use Livewire\Component;
 
@@ -16,11 +17,14 @@ final class CartService extends Component
     public static function removeItem($id): void
     {
         \Cart::remove($id);
-        (new self())->dispatch('cartUpdated');
+        new self()->dispatch('cartUpdated');
     }
 
     public function mount(): void {}
 
+    /**
+     * @throws InvalidItemException
+     */
     public function addItem(CartItemInterface $item): void
     {
         $cartData = $item->getCartData();
@@ -39,6 +43,9 @@ final class CartService extends Component
         return Cart::getContent();
     }
 
+    /**
+     * @throws Exception
+     */
     public function processCheckout(): void
     {
         $cartItems = $this->getCartItems();
@@ -62,6 +69,9 @@ final class CartService extends Component
         return Cart::getContent();
     }
 
+    /**
+     * @throws Exception
+     */
     private function createCartItemInstance(string $type, $item): KodItem|SubscriptionItem
     {
         // Example: Create an instance based on the item type.

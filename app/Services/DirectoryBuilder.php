@@ -37,10 +37,8 @@ final class DirectoryBuilder
         // Handle kod affixes
         if ($this->hasKodAffix()) {
             $segments[] = 'kod';
-            $segments[] = $this->getFirstLetterShard();
-        } else {
-            $segments[] = $this->getFirstLetterShard();
         }
+        $segments[] = $this->getFirstLetterShard();
 
         // Add date segments
         $segments[] = $date;

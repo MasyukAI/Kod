@@ -19,7 +19,6 @@
                 <x-filament::button
                     color="secondary"
                     class="w-full justify-center shadow-lg hover:shadow-xl transition-shadow duration-200"
-                    x-data
                     x-on:click="window.open('{{ route('qr.download', ['type' => 'kod', 'slug' => $record->kod]) }}', '_blank')"
                 >
                     <span class="mr-2">
@@ -40,7 +39,6 @@
                 <x-filament::button
                     color="secondary"
                     class="w-full justify-center shadow-lg hover:shadow-xl transition-shadow duration-200"
-                    x-data
                     x-on:click="window.open('{{ route('qr.download', ['type' => 'hub', 'slug' => $record->kod]) }}', '_blank')"
                 >
                     <span class="mr-2">

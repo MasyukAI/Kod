@@ -20,6 +20,7 @@ use App\Notifications\Actions\ActionCreatedNotification;
 use App\Notifications\Actions\ActionDeletedNotification;
 use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
+use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
 use Filament\Forms\Components\Hidden;
@@ -109,6 +110,9 @@ final class ActionsRelationManager extends RelationManager
             )->model(Action::class);
     }
 
+    /**
+     * @throws Exception
+     */
     public function table(Table $table): Table
     {
         return $table
@@ -140,12 +144,12 @@ final class ActionsRelationManager extends RelationManager
                                 ->lineClamp(1)
                                 ->wrap()
                                 ->url(function ($state, $record): string {
-                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $classWithNamespace = new ActionTypeParser($record->action_type)();
 
                                     return $classWithNamespace::url($state, $this->ownerRecord->preset);
                                 }, true)
                                 ->formatStateUsing(function ($state, $record): HtmlString {
-                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $classWithNamespace = new ActionTypeParser($record->action_type)();
                                     $data = $classWithNamespace::display($state, $this->ownerRecord);
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
@@ -162,7 +166,7 @@ final class ActionsRelationManager extends RelationManager
                                     ->label('Active')
                                     ->beforeStateUpdated(function ($state): void {
                                         if ($state) {
-                                            // If action activated, deactivate currently action action if there is
+                                            // If action activated, deactivate current action if there is
                                             $this->ownerRecord->action?->update(['is_active' => false]);
                                             $this->kodIsActive = $this->ownerRecord->is_active;
                                         } elseif ($this->ownerRecord->is_active) {
@@ -215,13 +219,13 @@ final class ActionsRelationManager extends RelationManager
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
                     ->mutateFormDataUsing(function ($data): array {
-                        $classWithNamespace = (new ActionTypeParser($data['action_type']))();
+                        $classWithNamespace = new ActionTypeParser($data['action_type'])();
                         $data = $classWithNamespace::setMutateDataForm($data);
                         unset($data['action_type']);
 
                         return $data;
                     })
-                    ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
+                    ->successNotification(fn ($data) => new ActionCreatedNotification($data)())
                     ->before(function (array $data): void {
                         if ($data['is_active'] && $this->ownerRecord->action()->exists()) {
                             $this->ownerRecord->action->update(['is_active' => false]);
@@ -241,23 +245,23 @@ final class ActionsRelationManager extends RelationManager
                         ->icon('far-edit')
                         ->color('primary')
                         ->mountUsing(function (Form $form, $record): void {
-                            $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                            $classWithNamespace = new ActionTypeParser($record->action_type)();
                             $data = $classWithNamespace::getDataFillForm($record);
                             self::$valid = true;
                             $form->fill($data);
                         })
-                        ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                        ->modalSubmitAction(function (StaticAction $action): void {
                             $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
                             //                            $action->disabled(fn (): bool => ! self::$valid !== false);
                             $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                         })
                         ->modalHeading(fn ($record): string => 'Edit '.$record->action_type)
                         ->mutateFormDataUsing(function ($data, $record): array {
-                            $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                            $classWithNamespace = new ActionTypeParser($record->action_type)();
 
                             return $classWithNamespace::setMutateDataForm($data);
                         })
-                        ->successNotification(fn ($record) => (new ActionUpdatedNotification($record))())
+                        ->successNotification(fn ($record) => new ActionUpdatedNotification($record)())
                         ->before(function ($record): void {
                             $this->kodIsActive = $this->ownerRecord->is_active;
                             $this->currentActiveAction = $this->ownerRecord->action;
@@ -278,7 +282,7 @@ final class ActionsRelationManager extends RelationManager
                             $livewire->dispatch('refreshKod');
                         }),
                     Tables\Actions\DeleteAction::make()
-                        ->successNotification(fn ($record) => (new ActionDeletedNotification($record))())
+                        ->successNotification(fn ($record) => new ActionDeletedNotification($record)())
                         ->hidden(fn ($record): bool => (bool) $record->is_active),
                 ])->extraAttributes(['dusk' => 'actions-action']),
             ])
@@ -367,7 +371,7 @@ final class ActionsRelationManager extends RelationManager
                     $set('action_type', ActionType::find($state)?->action);
                 })
                 ->hiddenOn('edit')
-                ->color('primary') // supports all color custom or not// Select multiple card (it will also returns an array of selected card values)
+                ->color('primary') // supports all color custom or not// Select multiple card (it also returns an array of selected card values)
                 ->columnSpanFull(),
             Hidden::make('action_type'),
         ];

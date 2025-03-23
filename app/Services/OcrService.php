@@ -11,11 +11,15 @@ use Imagick;
 use ImagickPixel;
 use RuntimeException;
 use Spatie\PdfToText\Pdf;
+use Throwable;
 
 final readonly class OcrService
 {
     public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
 
+    /**
+     * @throws Throwable
+     */
     public function processImage($relativePath): array
     {
         $imagePath = Storage::disk('local')->path($relativePath);
@@ -149,7 +153,7 @@ final readonly class OcrService
                     throw new RuntimeException('Failed to convert SVG to JPEG : '.$e->getMessage(), $e->getCode(), $e);
                 }
             } elseif (! in_array($mime, $this->getAcceptableMimes())) {
-                throw new RuntimeException("Unsupported image format : {$mime}");
+                throw new RuntimeException("Unsupported image format : $mime");
             }
         } catch (Exception $e) {
             throw new RuntimeException($e->getMessage(), $e->getCode(), $e);

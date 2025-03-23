@@ -6,6 +6,7 @@ namespace App\Livewire;
 
 use App\Models\Kod;
 use App\Models\Qr;
+use Illuminate\View\View;
 use Livewire\Component;
 
 final class Share extends Component
@@ -71,7 +72,11 @@ final class Share extends Component
             'color' => 'dark', // Adjust to your preferred Threads color
             'icon' => 'threads',
         ],
-    ];
+    ] {
+        get {
+            return $this->socialPlatforms;
+        }
+    }
 
     public function mount(): void
     {
@@ -162,7 +167,7 @@ final class Share extends Component
     {
         $url = "https://kod.to/{$this->record->kod}";
         // Combine your custom share text and the URL, separated by a newline or space as you prefer.
-        $shareMessage = "{$this->customShareText}\n{$url}";
+        $shareMessage = "$this->customShareText\n$url";
         // URL-encode the share message.
         $encodedText = urlencode($shareMessage);
 
@@ -181,11 +186,6 @@ final class Share extends Component
         };
     }
 
-    public function getSocialPlatforms()
-    {
-        return $this->socialPlatforms;
-    }
-
     // Generate preview text in various formats.
     public function getPreviewText($format): string
     {
@@ -193,18 +193,18 @@ final class Share extends Component
         $name = $this->record->name;
 
         return match ($format) {
-            'html' => "<a href=\"{$url}\" target=\"_blank\">Visit {$name}</a>",
-            'markdown' => "[Visit {$name}]({$url})",
-            'bbcode' => "[url={$url}]Visit {$name}[/url]",
-            'plain' => "Visit {$name}: {$url}",
+            'html' => "<a href=\"$url\" target=\"_blank\">Visit $name</a>",
+            'markdown' => "[Visit $name]($url)",
+            'bbcode' => "[url=$url]Visit {$name}[/url]",
+            'plain' => "Visit $name: $url",
             default => '',
         };
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.share', [
-            'socialPlatforms' => $this->getSocialPlatforms(),
+            'socialPlatforms' => $this->socialPlatforms,
             'kodQr' => $this->getKodQrCode(),
             'hubQr' => $this->getHubQrCode(),
         ]);

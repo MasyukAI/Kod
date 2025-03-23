@@ -95,7 +95,9 @@
         "stevebauman/purify": "^6.2",
         "tapp/filament-auditing": "^3.0",
         "ysfkaya/filament-phone-input": "dev-main",
-        "ext-zip": "*"
+        "ext-zip": "*",
+        "ext-imagick": "*",
+        "ext-pdo": "*"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",

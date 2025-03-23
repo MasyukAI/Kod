@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Account;
 
+use Carbon\CarbonImmutable;
 use DateTimeZone;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -50,7 +51,7 @@ final class UpdateUserSettings extends Component implements HasForms
 
                         foreach ($timezones as $timezone) {
                             $tz = new DateTimeZone($timezone);
-                            $offsetSeconds = $tz->getOffset(\Carbon\CarbonImmutable::now());
+                            $offsetSeconds = $tz->getOffset(CarbonImmutable::now());
                             $hours = floor($offsetSeconds / 3600);
                             $minutes = abs($offsetSeconds % 3600) / 60;
                             $offsetString = sprintf('%+03d:%02d', $hours, $minutes);

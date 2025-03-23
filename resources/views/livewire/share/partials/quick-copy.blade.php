@@ -35,7 +35,7 @@
 
             {{-- KOD LINK --}}
             @php
-                $recordUrl = "https://kod.to/{$record->kod}";
+                $recordUrl = "https://kod.to/$record->kod";
             @endphp
             <div>
                 <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Kod Link</label>
@@ -129,8 +129,8 @@
                     <div class="space-y-3">
                         @foreach($record->subs as $sub)
                             @php
-                                $subUrl = "https://kod.to/{$record->kod}/{$sub->kod}";
-                                $subId = "subLink{$loop->index}";
+                                $subUrl = "https://kod.to/$record->kod/$sub->kod";
+                                $subId = "subLink$loop->index";
                             @endphp
                             <div class="flex items-center space-x-3">
                                 <div class="relative flex-grow">

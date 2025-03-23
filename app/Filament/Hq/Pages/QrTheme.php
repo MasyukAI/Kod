@@ -45,7 +45,7 @@ final class QrTheme extends Page implements HasForms
 
     public ?array $data = [];
 
-    public $tempLogo;
+    public ?string $tempLogo = null;
 
     public Kod $kod;
 
@@ -397,12 +397,12 @@ final class QrTheme extends Page implements HasForms
                                     ->label('Upload Logo'),
                             ])
                             ->createOptionAction(function (Action $action): void {
-                                $action->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                                $action->modalSubmitAction(function (StaticAction $action): void {
                                     $action->label('Save');
                                 });
                             })
                             ->createOptionModalHeading('')
-                            ->createOptionUsing(function (array $data) {
+                            ->createOptionUsing(function () {
                                 $this->tempLogo = null;
 
                                 return $this->kod->getLastMedia('qr-logos')->file_name;

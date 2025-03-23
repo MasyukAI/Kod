@@ -553,7 +553,7 @@ class QrKod extends Component implements HasForms
 
         $this->record->refresh();
 
-        (new QrSavedNotification($this->record, $this->is_hub))();
+        new QrSavedNotification($this->record, $this->is_hub)();
     }
 
     public function delete(): void
@@ -562,7 +562,7 @@ class QrKod extends Component implements HasForms
 
         $this->removeLogo();
 
-        (new QrLogoDeletedNotification($this->record, $this->is_hub))();
+        new QrLogoDeletedNotification($this->record, $this->is_hub)();
     }
 
     public function clear(): void
@@ -576,7 +576,7 @@ class QrKod extends Component implements HasForms
 
         $this->form->fill($data ? $data->toArray() : null);
 
-        (new QrClearedNotification($this->record, $this->is_hub))();
+        new QrClearedNotification($this->record, $this->is_hub)();
     }
 
     public function resetQr(): void
@@ -601,7 +601,7 @@ class QrKod extends Component implements HasForms
 
         $this->form->fill();
 
-        (new QrResetNotification($this->record, $this->is_hub))();
+        new QrResetNotification($this->record, $this->is_hub)();
     }
 
     public function defaultValues(): array

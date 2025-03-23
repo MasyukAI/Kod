@@ -53,8 +53,6 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
     use HasApiTokens;
     use HasCompanies;
     use HasConnectedAccounts;
-
-    //    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
     use HasPanelShield;
     use HasProfilePhoto;

@@ -238,7 +238,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                         'class' => 'upload-logo',
                     ])
                     ->form($this->uploadLogo('light'))
-                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                    ->modalSubmitAction(function (StaticAction $action): void {
                         $action->label('Save');
                     })
                     ->after(fn () => Cache::put('hl-light-'.$this->record->id, now()->timestamp, now()->addDays(7)))
@@ -248,7 +248,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                         'class' => 'upload-logo',
                     ])
                     ->form($this->uploadLogo('dark'))
-                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                    ->modalSubmitAction(function (StaticAction $action): void {
                         $action->label('Save');
                     })
                     ->after(fn () => Cache::put('hl-dark-'.$this->record->id, now()->timestamp, now()->addDays(7)))
@@ -263,7 +263,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['kod', 'name'])
-                    ->successNotification(fn ($record) => (new SubAttachedNotification($record, $this->record))())
+                    ->successNotification(fn ($record) => new SubAttachedNotification($record, $this->record)())
                     ->recordSelect(function (Select $select): Select {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
@@ -290,7 +290,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                             )->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray());
                     }),
             ])
-            ->defaultSort('sort', 'asc')
+            ->defaultSort('sort')
             ->paginated(false);
     }
 
@@ -329,7 +329,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                 - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                 - Use the editor to <strong>edit/crop</strong> before submitting.'
                 ))
-                ->after(fn () => (new LogoUploadedNotification($this->record))())
+                ->after(fn () => new LogoUploadedNotification($this->record)())
                 ->getUploadedFileNameForStorageUsing(
                     fn (TemporaryUploadedFile $file): string => $mode
                 ),
@@ -348,7 +348,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
             $this->record->refresh();
 
-            (new LogoDeletedNotification($this->record))();
+            new LogoDeletedNotification($this->record)();
 
         } catch (Exception $e) {
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");

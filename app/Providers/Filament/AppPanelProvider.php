@@ -9,9 +9,11 @@ use App\Filament\App\Pages\Auth\EmailVerification;
 use App\Filament\App\Pages\Auth\Login;
 use App\Filament\App\Pages\Auth\Register;
 use App\Filament\App\Pages\Auth\RequestPasswordReset;
+use App\Filament\App\Resources\KodResource\Pages\Hub;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
+use Exception;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -37,6 +39,9 @@ use Wallo\FilamentCompanies\Pages\User\Profile;
 
 final class AppPanelProvider extends PanelProvider
 {
+    /**
+     * @throws Exception
+     */
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -108,8 +113,8 @@ final class AppPanelProvider extends PanelProvider
             ->plugins([
                 KnowledgeBasePlugin::make()
                     ->helpMenuRenderHook(PanelsRenderHook::USER_MENU_BEFORE)
-                    ->modalPreviews(true)
-                    ->slideOverPreviews(true),
+                    ->modalPreviews()
+                    ->slideOverPreviews(),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
@@ -147,13 +152,13 @@ final class AppPanelProvider extends PanelProvider
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,
             fn () => view('filament.app.pages.hub.logo'),
-            scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
+            scopes: Hub::class,
         );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_AFTER,
             fn () => view('filament.app.pages.hub.footer'),
-            scopes: \App\Filament\App\Resources\KodResource\Pages\Hub::class,
+            scopes: Hub::class,
         );
     }
 }

@@ -27,9 +27,4 @@ final class CartButton extends Component
         $this->itemCount = $cart->getItemsTotal();
         $this->totalPrice = Cart::getTotal();
     }
-
-    public function render()
-    {
-        return view('livewire.cart.cart-button');
-    }
 }

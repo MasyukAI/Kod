@@ -23,6 +23,7 @@ use App\Notifications\Kods\KodCreatedNotification;
 use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
+use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
@@ -36,7 +37,6 @@ use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
-use Filament\Support\Colors\Color;
 use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconSize;
@@ -84,6 +84,9 @@ final class KodResource extends Resource implements HasKnowledgeBase
 
     // protected static SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Start;
 
+    /**
+     * @throws Exception
+     */
     #[Override]
     public static function table(Table $table): Table
     {
@@ -173,15 +176,17 @@ final class KodResource extends Resource implements HasKnowledgeBase
 //                                ->sortable()
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-type-style">'.$state.'</span>')),
                             TextColumn::make('value')
-                                ->url(function ($record, $state) {
+                                ->url(function ($record, $state): ?string {
                                     if ($record?->action_type) {
-                                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                        $classWithNamespace = new ActionTypeParser($record->action_type)();
 
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
+
+                                    return null;
                                 })
                                 ->formatStateUsing(function ($state, $record): HtmlString {
-                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $classWithNamespace = new ActionTypeParser($record->action_type)();
                                     $data = $classWithNamespace::display($state, $record);
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
@@ -216,8 +221,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->fillForm(fn (): array => [
                         'affix' => 'suffix',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
-                        //                        $action->color(fn (): string => $livewire->kodAvailability ? 'primary' : 'gray');
+                    ->modalSubmitAction(function (StaticAction $action): void {
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->icon('heroicon-m-plus')
@@ -232,7 +236,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => $tenant->id]),
                         default => route('filament.dashboard'), // Optional fallback route
                     })
-                    ->successNotification(fn ($record) => (new KodCreatedNotification($record))())
+                    ->successNotification(fn ($record) => new KodCreatedNotification($record)())
                     ->mutateFormDataUsing(function (array $data) use ($tenant): array {
                         if (Filament::getCurrentPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
@@ -256,6 +260,9 @@ final class KodResource extends Resource implements HasKnowledgeBase
             ->paginated(fn (): array|false => auth()->id() === 1 ? [6, 14, 30] : false);
     }
 
+    /**
+     * @throws Exception
+     */
     public static function actions(): array
     {
         /** @var Company|null $tenant */
@@ -511,7 +518,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                     ->exists();
                             }
 
-                            $livewire->kodAvailability = $exists || $reserved ? false : true;
+                            $livewire->kodAvailability = !$exists && !$reserved;
 
                             $livewire->checkAvailability = false;
 
@@ -552,7 +559,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 Checkbox::make('country')
                     ->disabled(fn (): bool => ! auth()->user()?->country?->iso2)
                     ->live()
-                    ->label(function (Get $get): string|HtmlString {
+                    ->label(function (): string|HtmlString {
                         $country = auth()->user()?->country?->iso2;
 
                         if ($country) {

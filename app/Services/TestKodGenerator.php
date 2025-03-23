@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\Kod;
+use Random\RandomException;
 
 final class TestKodGenerator
 {
     public function __construct(protected int $length) {}
 
+    /**
+     * @throws RandomException
+     */
     public function __invoke(): string
     {
         do {
@@ -20,6 +24,9 @@ final class TestKodGenerator
         return $kod;
     }
 
+    /**
+     * @throws RandomException
+     */
     private function kodGenerator(): string
     {
         $letters = 'abcdefghijklmnopqrstuvwxyz';

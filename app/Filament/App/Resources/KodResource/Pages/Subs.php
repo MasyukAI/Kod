@@ -21,6 +21,7 @@ use App\Notifications\Subs\SubCreatedNotification;
 use App\Rules\CreateSub;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
+use Exception;
 use Filament\Actions\StaticAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Fieldset;
@@ -58,6 +59,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Override;
+use Throwable;
 
 /**
  * @property Kod $record
@@ -76,8 +78,7 @@ final class Subs extends ManageRelatedRecords
 
     public string $suffix = '';
 
-    /* @property Company $tenant */
-    protected $tenant;
+    protected ?Company $tenant = null;
 
     protected static ?array $selectedPresetIdsCache = null;
 
@@ -101,6 +102,9 @@ final class Subs extends ManageRelatedRecords
         return 'Subs';
     }
 
+    /**
+     * @throws Throwable
+     */
     public static function getCleanOptionString($preset, string $primary): string
     {
         $image = Str::of($preset->name)->replace(' ', '')->lower();
@@ -131,6 +135,9 @@ final class Subs extends ManageRelatedRecords
             <span class="mr-2 hidden sm:block align-middle">Subs</span></span>'));
     }
 
+    /**
+     * @throws Exception
+     */
     public function table(Table $table): Table
     {
         return $table
@@ -202,7 +209,7 @@ final class Subs extends ManageRelatedRecords
                             ]),
                             TextColumn::make('name')
                                 ->searchable(query: function (Builder $query, string $search): void {
-                                    $query->where('kods.name', 'LIKE', "%{$search}%");
+                                    $query->where('kods.name', 'LIKE', "%$search%");
                                 })
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
@@ -219,15 +226,17 @@ final class Subs extends ManageRelatedRecords
                                 ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center kod-type-style">'.$state.'</span>'))),
                             TextColumn::make('value')
                                 ->searchable()
-                                ->url(function ($record, $state) {
+                                ->url(function ($record, $state): ?string {
                                     if ($record?->action_type) {
-                                        $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                        $classWithNamespace = new ActionTypeParser($record->action_type)();
 
                                         return $classWithNamespace::url($state, $record->preset);
                                     }
+
+                                    return null;
                                 })
                                 ->formatStateUsing(function ($state, $record): HtmlString {
-                                    $classWithNamespace = (new ActionTypeParser($record->action_type))();
+                                    $classWithNamespace = new ActionTypeParser($record->action_type)();
                                     $data = $classWithNamespace::display($state, $record);
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
@@ -403,7 +412,7 @@ final class Subs extends ManageRelatedRecords
                             'kod' => $preset->sub,
                             'name' => $preset->name,
                             'parent_id' => $this->record->id,
-                            'sub' => "{$this->record->kod}/{$preset->sub}",
+                            'sub' => "{$this->record->kod}/$preset->sub",
                             'is_active' => true,
                             'is_test' => $this->record->is_test,
                             'country' => $this->record->country,
@@ -426,10 +435,10 @@ final class Subs extends ManageRelatedRecords
                             'is_active' => true,
                         ]);
 
-                        (new PresetAddedNotification($preset))();
+                        new PresetAddedNotification($preset)();
                     })
                     ->mutateFormDataUsing(function (array $data): array {
-                        $classWithNamespace = (new ActionTypeParser($data['action_type']))();
+                        $classWithNamespace = new ActionTypeParser($data['action_type'])();
                         $data = $classWithNamespace::setMutateDataForm($data);
                         unset($data['action_type']);
 
@@ -443,8 +452,7 @@ final class Subs extends ManageRelatedRecords
                         $this->primary = $this->record->fullKod;
                         $form->fill();
                     })
-                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
-                        //                        $action->color(fn (): string => $this->kodAvailability ? 'primary' : 'gray');
+                    ->modalSubmitAction(function (StaticAction $action): void {
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -457,7 +465,7 @@ final class Subs extends ManageRelatedRecords
                         'company' => route('filament.company.resources.kods.actions', ['record' => $record->id, 'tenant' => $this->tenant->id]),
                         default => route('filament.dashboard'), // Optional fallback route
                     })
-                    ->successNotification(fn ($data) => (new SubCreatedNotification($data, $this->record))())
+                    ->successNotification(fn ($data) => new SubCreatedNotification($data, $this->record)())
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->record->id;
                         if (Filament::getCurrentPanel()->getId() === 'app') {
@@ -528,7 +536,7 @@ final class Subs extends ManageRelatedRecords
                         ->label('Check Availability')
                         ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')
                         ->icon('tabler-checkup-list')
-                        ->action(function ($state, $livewire, Get $get): void {
+                        ->action(function ($state, $livewire): void {
                             if (mb_strlen($state) < 1 || mb_strlen($state) > 33) {
                                 $this->kodAvailability = false;
 
@@ -541,7 +549,7 @@ final class Subs extends ManageRelatedRecords
 
                             $preset = Preset::where('sub', $state)->exists();
 
-                            $this->kodAvailability = $exists || $preset ? false : true;
+                            $this->kodAvailability = !$exists && !$preset;
 
                             $this->checkAvailability = false;
 
@@ -694,11 +702,7 @@ final class Subs extends ManageRelatedRecords
                         ->toArray());
                 })
                 ->optionsLimit(100)
-                ->after(function ($state): void {
-                    // After successful saving or updating (assuming this changes selectedPresetIds),
-                    // we need to bust the relevant caches.
-
-                    // Bust the main selectedPresetIds cache
+                ->after(function (): void {
                     Cache::forget('selected_preset_ids_'.$this->record->id);
                     self::$selectedPresetIdsCache = null;
                 })

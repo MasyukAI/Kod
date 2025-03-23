@@ -11,14 +11,14 @@ final class DBStorage
 {
     public function get($key): CartCollection|array
     {
-        if ($this->has($key)) {
+        if ($this->has($key) instanceof \App\Models\CartStorage) {
             return new CartCollection(CartStorage::find($key)->cart_data);
         }
 
         return [];
     }
 
-    public function has($key)
+    public function has($key): ?CartStorage
     {
         return CartStorage::find($key);
     }

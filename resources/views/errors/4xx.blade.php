@@ -20,7 +20,7 @@
                 text-align: center;
                 max-width: 500px;
                 padding: 20px;
-                box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
                 border-radius: 8px;
                 background-color: #ffffff;
             }

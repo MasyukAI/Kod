@@ -30,6 +30,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property Kod $primary
  * @property Kod|null $subs
  * @property Action|null $action
+ * @property mixed|null $action_active
  */
 final class Kod extends BaseModel implements HasMedia
 {
@@ -80,14 +81,9 @@ final class Kod extends BaseModel implements HasMedia
         return $media->last();
     }
 
-    public function referral()
+    public function referral(): BelongsTo
     {
         return $this->belongsTo(User::class, 'ref_id');
-    }
-
-    public function activeSubs()
-    {
-        return $this->subs()->where('is_active', true);
     }
 
     public function subs(): HasMany

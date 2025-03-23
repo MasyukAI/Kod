@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\ActionType;
+use App\Models\Preset;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Preset>
+ * @extends Factory<Preset>
  */
 final class PresetFactory extends Factory
 {
@@ -30,7 +31,7 @@ final class PresetFactory extends Factory
     /**
      * Set a specific action type.
      */
-    public function forActionType(ActionType $actionType): static
+    public function forActionType(ActionType $actionType): self
     {
         return $this->state(fn (array $attributes): array => [
             'action_type_id' => $actionType->id,

@@ -6,10 +6,4 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-final class ComingSoon extends Component
-{
-    public function render()
-    {
-        return view('livewire.coming-soon');
-    }
-}
+final class ComingSoon extends Component {}

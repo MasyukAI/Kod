@@ -7,11 +7,15 @@ namespace App\Services;
 use App\Filament\App\Contracts\ActionTypeInterface;
 use InvalidArgumentException;
 use LogicException;
+use Throwable;
 
 final class ActionTypeParser
 {
     public function __construct(protected string $actionType) {}
 
+    /**
+     * @throws Throwable
+     */
     public function __invoke(): ActionTypeInterface
     {
         $className = 'App\\Filament\\App\\ActionType\\'.str_replace(' ', '', $this->actionType);

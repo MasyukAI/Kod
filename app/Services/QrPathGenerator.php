@@ -34,8 +34,8 @@ final class QrPathGenerator implements PathGenerator
     {
         return match ($media->collection_name) {
             self::QR_LOGOS => 'ui/qr-logos',
-            self::KOD_QR_LOGOS => "kods/{$media->model_id}/kod-qr-logos",
-            self::HUB_QR_LOGOS => "kods/{$media->model_id}/hub-qr-logos",
+            self::KOD_QR_LOGOS => "kods/$media->model_id/kod-qr-logos",
+            self::HUB_QR_LOGOS => "kods/$media->model_id/hub-qr-logos",
             default => $this->getDefaultPath($media),
         };
     }

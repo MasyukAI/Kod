@@ -38,7 +38,7 @@ input.valid-kod {
 
 @keyframes shake {
     0% {
-        margin-left: 0rem;
+        margin-left: 0;
     }
     25% {
         margin-left: 0.5rem;
@@ -47,7 +47,7 @@ input.valid-kod {
         margin-left: -0.5rem;
     }
     100% {
-        margin-left: 0rem;
+        margin-left: 0;
     }
 }
 

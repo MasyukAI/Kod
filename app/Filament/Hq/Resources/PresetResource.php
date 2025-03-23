@@ -7,6 +7,7 @@ namespace App\Filament\Hq\Resources;
 use App\Filament\Hq\Resources\PresetResource\Pages;
 use App\Models\ActionType;
 use App\Models\Preset;
+use Exception;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Form;
@@ -62,6 +63,9 @@ final class PresetResource extends Resource
             ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Override]
     public static function table(Table $table): Table
     {

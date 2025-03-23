@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use RuntimeException;
+use Throwable;
 
 final class DetectFromCamera extends Component
 {
@@ -49,6 +50,9 @@ final class DetectFromCamera extends Component
         }
     }
 
+    /**
+     * @throws Throwable
+     */
     public function handleCapturedImage($base64Image): void
     {
         try {
@@ -101,10 +105,5 @@ final class DetectFromCamera extends Component
             $this->processing = false;
             $this->processingStep = '';
         }
-    }
-
-    public function render()
-    {
-        return view('livewire.ocr.detect-from-camera');
     }
 }

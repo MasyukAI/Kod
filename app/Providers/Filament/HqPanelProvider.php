@@ -6,6 +6,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\App\Pages\Auth\Login;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Exception;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -25,6 +26,9 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 final class HqPanelProvider extends PanelProvider
 {
+    /**
+     * @throws Exception
+     */
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -32,7 +36,7 @@ final class HqPanelProvider extends PanelProvider
             ->domain(config('filament.hq_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
-            ->darkMode(true)
+            ->darkMode()
             ->defaultThemeMode(ThemeMode::Light)
             ->brandLogo(Storage::url('ui/logo.png'))
             ->darkModeBrandLogo(Storage::url('ui/logo-dark.png'))

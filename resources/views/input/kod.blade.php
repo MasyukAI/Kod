@@ -16,7 +16,7 @@
             "
             :style="{
                 'width': width + 'px',
-                'font-size': fontSize + 'px',
+                'font-size': fontSize + 'px'
             }"
             class="empty whitespace-pre-wrap leading-6"
             x-ref="inputKod"

@@ -25,7 +25,7 @@
 //         this.prevText = event.target.value;
 //         this.deleteKey = false;
 
-//         // Doesnt work on android hence a workaround inside handleInputKod
+//         // Doesn't work on android hence a workaround inside handleInputKod
 //         if (this.isNotAllowedCharacter(event.key)) {
 //             event.preventDefault();
 //             return;
@@ -51,7 +51,7 @@
 //         // Get the pasted text from clipboard
 //         let pastedText = (event.clipboardData || window.clipboardData).getData('text');
 
-//         // Remove all unallowed characters
+//         // Remove all un allowed characters
 //         pastedText = this.removeDisallowedCharacters(pastedText);
 //     },
 

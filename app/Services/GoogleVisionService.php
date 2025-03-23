@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
+use Google\ApiCore\ValidationException;
 use Google\Cloud\Vision\V1\Feature\Type;
 use Google\Cloud\Vision\V1\ImageAnnotatorClient;
 use Illuminate\Support\Facades\Log;
@@ -90,6 +91,9 @@ final class GoogleVisionService
         }
     }
 
+    /**
+     * @throws ValidationException
+     */
     private function getClient(): ImageAnnotatorClient
     {
         if (! $this->client instanceof ImageAnnotatorClient) {

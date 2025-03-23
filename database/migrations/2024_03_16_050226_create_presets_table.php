@@ -78,14 +78,14 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'Buy Me a Coffee', 'sub' => 'buymeacoffee', 'prefix' => 'buymeacoffee.com/'],
             ['action_type_id' => 2, 'name' => 'Ko-fi', 'sub' => 'ko-fi', 'prefix' => 'ko-fi.com/'],
             ['action_type_id' => 2, 'name' => 'Boosty', 'sub' => 'boosty', 'prefix' => 'www.boosty.to/'],
-            ['action_type_id' => 2, 'name' => 'Weibo', 'sub' => 'weibo', 'prefix' => 'weibo.com/u/'], // allnumber
+            ['action_type_id' => 2, 'name' => 'Weibo', 'sub' => 'weibo', 'prefix' => 'weibo.com/u/'], // all number
             ['action_type_id' => 2, 'name' => 'Kuaishou', 'sub' => 'kuaishou', 'prefix' => 'www.kuaishou.com/profile/'],
             ['action_type_id' => 2, 'name' => 'Douyin', 'sub' => 'douyin', 'prefix' => 'www.douyin.com/user/'],
             ['action_type_id' => 2, 'name' => 'Xiaohongshu', 'sub' => 'xiaohongshu', 'prefix' => 'www.xiaohongshu.com/user/profile/'],
-            ['action_type_id' => 2, 'name' => 'Bigo Live', 'sub' => 'bigolive', 'prefix' => 'www.bigo.tv/user/'], // allnumber
+            ['action_type_id' => 2, 'name' => 'Bigo Live', 'sub' => 'bigolive', 'prefix' => 'www.bigo.tv/user/'], // all number
             ['action_type_id' => 2, 'name' => 'Picsart', 'sub' => 'picsart', 'prefix' => 'picsart.com/u/'],
             ['action_type_id' => 2, 'name' => 'Pinkary', 'sub' => 'pinkary', 'prefix' => 'pinkary.com/@'],
-            ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/'], // allnumber
+            ['action_type_id' => 2, 'name' => 'VK', 'sub' => 'vk', 'prefix' => 'vk.com/'], // all number
             ['action_type_id' => 2, 'name' => 'Mastodon', 'sub' => 'mastodon', 'prefix' => 'mastodon.social/@'],
             ['action_type_id' => 2, 'name' => 'Mix', 'sub' => 'mix', 'prefix' => 'mix.com/'],
             ['action_type_id' => 2, 'name' => 'Bluesky', 'sub' => 'bsky', 'prefix' => 'bsky.app/profile/'],

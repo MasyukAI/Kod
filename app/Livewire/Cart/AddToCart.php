@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Cart;
 
 use Cart;
+use Joelwmale\Cart\Exceptions\InvalidItemException;
 use Livewire\Component;
 
 final class AddToCart extends Component
@@ -19,6 +20,9 @@ final class AddToCart extends Component
 
     public $year = 1;
 
+    /**
+     * @throws InvalidItemException
+     */
     public function addToCart(): void
     {
         Cart::add([

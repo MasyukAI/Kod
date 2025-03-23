@@ -25,7 +25,9 @@ use App\Livewire\Account\UpdateProfileInformation;
 use App\Livewire\Account\UpdateUserSettings;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use BezhanSalleh\FilamentShield\Middleware\SyncShieldTenant;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
+use Exception;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -55,6 +57,9 @@ use Wallo\FilamentCompanies\Pages\User\Profile;
 
 final class FilamentCompaniesServiceProvider extends PanelProvider
 {
+    /**
+     * @throws Exception
+     */
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -62,7 +67,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->domain(config('filament.team_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
-            ->darkMode(true)
+            ->darkMode()
             ->defaultThemeMode(ThemeMode::Light)
             ->brandLogo(Storage::url('ui/logo.png'))
             ->darkModeBrandLogo(Storage::url('ui/logo-dark.png'))
@@ -119,7 +124,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->tenantProfile(CompanySettings::class)
             ->tenantRegistration(CreateCompany::class)
             ->tenantMiddleware([
-                \BezhanSalleh\FilamentShield\Middleware\SyncShieldTenant::class,
+                SyncShieldTenant::class,
             ], isPersistent: true)
             ->discoverResources(in: app_path('Filament/Company/Resources'), for: 'App\\Filament\\Company\\Resources')
             ->discoverPages(in: app_path('Filament/Company/Pages'), for: 'App\\Filament\\Company\\Pages')

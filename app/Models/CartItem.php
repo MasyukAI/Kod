@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Sushi\Sushi;
+
 final class CartItem extends BaseModel
 {
-    use \Sushi\Sushi;
+    use Sushi;
 
-    protected $rows = [
+    protected array $rows = [
         [
             'type' => 'kod',
         ],

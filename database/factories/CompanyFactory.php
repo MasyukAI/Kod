@@ -34,7 +34,7 @@ final class CompanyFactory extends Factory
     /**
      * Indicate that the company belongs to a specific user.
      */
-    public function forUser(User $user): static
+    public function forUser(User $user): self
     {
         return $this->state(fn (array $attributes): array => [
             'user_id' => $user->id,
