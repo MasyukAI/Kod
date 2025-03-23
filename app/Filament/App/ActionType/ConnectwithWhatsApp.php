@@ -44,8 +44,8 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
                 ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->live(debounce: 500)
                 ->validationAttribute('phone')
-                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE])
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number

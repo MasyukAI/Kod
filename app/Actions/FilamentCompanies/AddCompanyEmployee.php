@@ -8,7 +8,6 @@ use App\Models\Company;
 use App\Models\User;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -61,7 +60,7 @@ final class AddCompanyEmployee implements AddsCompanyEmployees
     /**
      * Get the validation rules for adding a company employee.
      *
-     * @return array<string, Rule|array|string>
+     * @return array<string, Role|array|string>
      */
     private function rules(): array
     {

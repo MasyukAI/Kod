@@ -34,7 +34,7 @@ final class DownloadIp2locationDatabase extends Command
         $this->info('+--------------------------------------------------+');
         $this->info('|   IP2LOCATION AUTOMATED DATABASE UPDATE SCRIPT    |');
         $this->info('|   ============================================    |');
-        $this->info('|        Website: http://www.ip2location.com        |');
+        $this->info('|        Website: https://www.ip2location.com        |');
         $this->info('|        Contact: support@ip2location.com           |');
         $this->info('+--------------------------------------------------+');
         $this->newLine();

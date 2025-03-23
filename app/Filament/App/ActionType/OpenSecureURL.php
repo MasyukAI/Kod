@@ -211,7 +211,7 @@ final class OpenSecureURL implements ActionTypeInterface
             return $host;
         }
 
-        return mb_strtolower((new ReflectionClass(self::class))->getShortName());
+        return mb_strtolower(new ReflectionClass(self::class)->getShortName());
     }
 
     public static function url($value, $preset): string

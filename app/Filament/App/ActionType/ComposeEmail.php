@@ -31,7 +31,7 @@ final class ComposeEmail implements ActionTypeInterface
                 ->live(debounce: 250)
                 ->email()
                 ->rules(['email:rfc,dns'])
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['email' => $state],
                         ['email' => 'email:rfc,dns']

@@ -41,14 +41,14 @@ final class MakeCall implements ActionTypeInterface
                 ->placeholderNumberType('TOLL_FREE')
                 ->columnStart(1)
                 ->live(debounce: 500)
-                ->showFlags(true)
+                ->showFlags()
                 ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->focusNumberFormat(PhoneInputNumberType::E164)
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->validationAttribute('toll free')
-                ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE], false)
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE])
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,toll_free'] // AUTO detects country from the phone number
@@ -97,8 +97,8 @@ final class MakeCall implements ActionTypeInterface
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->validationAttribute('phone')
                 ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
-                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE])
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,!toll_free'] // AUTO detects country from the phone number
@@ -123,14 +123,14 @@ final class MakeCall implements ActionTypeInterface
                 ->placeholderNumberType('TOLL_FREE')
                 ->columnStart(1)
                 ->live(debounce: 500)
-                ->showFlags(true)
+                ->showFlags()
                 ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->focusNumberFormat(PhoneInputNumberType::E164)
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->validationAttribute('toll free')
-                ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE], false)
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE])
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:toll_free'] // AUTO detects country from the phone number

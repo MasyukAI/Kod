@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
+use Throwable;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
@@ -63,8 +64,8 @@ final class ConnectwithiMessage implements ActionTypeInterface
                 ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
                 ->live(debounce: 500)
                 ->validationAttribute('phone')
-                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE], false)
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE])
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
                         ['phone' => 'phone:AUTO,mobile' | 'phone:AUTO,fixed_line'] // AUTO detects country from the phone number
@@ -84,7 +85,7 @@ final class ConnectwithiMessage implements ActionTypeInterface
                 ->columnStart(1)
                 ->required()
                 ->rules(['email:rfc,dns'])
-                ->afterStateUpdated(function ($state, callable $set): void {
+                ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['email' => $state],
                         ['email' => 'email:rfc,dns']
@@ -111,6 +112,9 @@ final class ConnectwithiMessage implements ActionTypeInterface
         return $actionType === 'Connect with iMessage';
     }
 
+    /**
+     * @throws Throwable
+     */
     public static function setMutateDataForm($data): array
     {
         $address = null; // Initialize the variable explicitly

@@ -9,6 +9,8 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
+Route::get('flush6195', fn () => Cache::flush() ? redirect('/') : redirect('/error'))->name('clear-cache');
+
 Route::get('/test-tesseract', function (): string|false|null {
     return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
 });

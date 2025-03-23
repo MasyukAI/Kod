@@ -94,7 +94,8 @@
         "stevebauman/location": "^7.5",
         "stevebauman/purify": "^6.2",
         "tapp/filament-auditing": "^3.0",
-        "ysfkaya/filament-phone-input": "^3.1.4"
+        "ysfkaya/filament-phone-input": "^3.1.4",
+        "ext-zip": "*"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",

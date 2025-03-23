@@ -188,12 +188,6 @@ final class Hub extends Component
      */
     protected function query(): void
     {
-        // If user typed "flush", flush entire cache (DEV usage)
-        if ($this->inputKod === 'flush') {
-            Cache::flush();
-        }
-
-        //        $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
         if (auth()->check()) {
@@ -327,7 +321,7 @@ final class Hub extends Component
                 throw_if(empty($item['action']), new InvalidArgumentException('Action is missing or null for item: '.json_encode($item)));
 
                 // Dynamically fetch an action type parser to compute the logo
-                $classWithNamespace = (new ActionTypeParser($item['action']))();
+                $classWithNamespace = new ActionTypeParser($item['action'])();
                 $item['logo'] = $classWithNamespace::logo($item);
             }
 
@@ -406,7 +400,7 @@ final class Hub extends Component
             $property = preg_replace('/([a-z])([A-Z])/', '$1-$2', $property);
             $property = mb_strtolower((string) $property);
 
-            $css .= "{$property}: {$value}; ";
+            $css .= "$property: $value; ";
         }
 
         return $css;

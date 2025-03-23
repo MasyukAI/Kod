@@ -309,7 +309,7 @@ final class Kod extends Component
         }
 
         if (Str::startsWith($this->kod->protocol, 'http')) {
-            $actionParserClass = (new ActionTypeParser($this->kod->action))();
+            $actionParserClass = new ActionTypeParser($this->kod->action)();
             $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 
             // If external domain, dispatch preconnect event
@@ -467,11 +467,6 @@ final class Kod extends Component
      */
     protected function queryKod(): void
     {
-        // Hidden dev convenience for flushing the entire cache if user types 'flush'.
-        if ($this->inputKod === 'flush') {
-            Cache::flush();
-        }
-
         $subPart = $this->theSub ?? 'null';
         $cacheKey = sprintf('q_%s$%s$%s', $this->country, $this->theKod, $subPart);
 
@@ -479,7 +474,20 @@ final class Kod extends Component
             $cacheKey .= '$'.auth()->id();
         }
 
-        $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn () => KodModel::withoutGlobalScope('owner')
+        $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn () => $this->executeKodQuery());
+
+        // Reset cached_null to null
+        if ($this->kod === 'cached_null') {
+            $this->kod = null;
+        }
+    }
+
+    /**
+     * Execute the main Kod query without caching
+     */
+    protected function executeKodQuery()
+    {
+        return KodModel::withoutGlobalScope('owner')
             ->leftJoin('actions', function ($join): void {
                 $join->on('kods.id', '=', 'actions.kod_id')
                     ->where('actions.is_active', true);
@@ -526,12 +534,7 @@ final class Kod extends Component
                         ->orWhere('kods.is_test', false);
                 });
             })
-            ->first() ?? 'cached_null');
-
-        // If we got 'cached_null', set it back to null so the app logic doesn't break.
-        if ($this->kod === 'cached_null') {
-            $this->kod = null;
-        }
+            ->first() ?? 'cached_null';
     }
 
     /**
@@ -618,7 +621,7 @@ final class Kod extends Component
      */
     protected function doRedirectToUrl(): void
     {
-        $actionParserClass = (new ActionTypeParser($this->kod->action))();
+        $actionParserClass = new ActionTypeParser($this->kod->action)();
         $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 
         // If direct link and an HTTP URL, do a server-side redirect immediately.
