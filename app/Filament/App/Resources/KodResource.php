@@ -518,7 +518,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                     ->exists();
                             }
 
-                            $livewire->kodAvailability = !$exists && !$reserved;
+                            $livewire->kodAvailability = ! $exists && ! $reserved;
 
                             $livewire->checkAvailability = false;
 
