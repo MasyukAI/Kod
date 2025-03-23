@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Drivers;
 
+use Exception;
 use Illuminate\Support\Fluent;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Drivers\Driver;
@@ -12,9 +13,12 @@ use Stevebauman\Location\Request;
 
 final class Ip2Location extends Driver
 {
+    /**
+     * @throws Exception
+     */
     protected function process(Request $request): Fluent
     {
-        $response = IP2LocationLaravel::get($request->getIp(), 'bin');
+        $response = IP2LocationLaravel::get($request->getIp());
 
         return new Fluent($response);
     }

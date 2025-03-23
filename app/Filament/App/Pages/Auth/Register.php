@@ -13,6 +13,9 @@ use Wallo\FilamentCompanies\Pages\Auth\Register as BaseRegister;
 
 final class Register extends BaseRegister
 {
+    /**
+     * @throws Exception
+     */
     #[Override]
     protected function sendEmailVerificationNotification(Model $user): void
     {
@@ -27,7 +30,7 @@ final class Register extends BaseRegister
         if (! method_exists($user, 'notify')) {
             $userClass = $user::class;
 
-            throw new Exception("Model [{$userClass}] does not have a [notify()] method.");
+            throw new Exception("Model [$userClass] does not have a [notify()] method.");
         }
 
         $notification = new VerifyEmailNotification();

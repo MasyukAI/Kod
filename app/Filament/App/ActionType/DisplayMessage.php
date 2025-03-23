@@ -23,23 +23,11 @@ final class DisplayMessage implements ActionTypeInterface
     {
         return [
             TiptapEditor::make('message')
-                ->directory("kods/{$ownerRecord->id}/actions")
+                ->directory("kods/$ownerRecord->id/actions")
                 ->output(TiptapOutput::Json)
                 ->extraInputAttributes(['style' => 'min-height: 12rem;'])
                 ->label('Message')
                 ->columnSpanFull()
-//                ->live(debounce: 250)
-//                ->afterStateUpdated(function ($state): void {
-//                    // Ensure $state is always a string
-//                    dd($state);
-//                    $state = (string) $state;
-//
-//                    if (mb_strlen($state) > 0 && mb_strlen($state) <= 3000) {
-//                        self::setValidAction();
-//                    } else {
-//                        self::setValidAction(false);
-//                    }
-//                })
                 ->required()
                 ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];

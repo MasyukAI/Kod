@@ -30,6 +30,8 @@ final class EditProfile extends BaseEditProfile
                         if ($record->country === null) {
                             return 'Please ensure your country selection is correct, as it can only be updated once.';
                         }
+
+                        return '';
                     })
                     ->options(Country::all()->pluck('name', 'name'))
                     ->live()

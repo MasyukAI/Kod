@@ -32,39 +32,6 @@ final class MakeCall implements ActionTypeInterface
         return $record->toArray();
     }
 
-    public static function getPresetFields(): array
-    {
-        return [
-            PhoneInput::make('call_custom')
-                ->label('Toll-Free')
-                ->required()
-                ->placeholderNumberType('TOLL_FREE')
-                ->columnStart(1)
-                ->live(debounce: 500)
-                ->showFlags()
-                ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
-                ->focusNumberFormat(PhoneInputNumberType::E164)
-                ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
-                ->inputNumberFormat(PhoneInputNumberType::E164)
-                ->validationAttribute('toll free')
-                ->validateFor('AUTO', [libPhoneNumberType::TOLL_FREE])
-                ->afterStateUpdated(function ($state): void {
-                    $validator = Validator::make(
-                        ['phone' => $state],
-                        ['phone' => 'phone:AUTO,toll_free'] // AUTO detects country from the phone number
-                    );
-
-                    if ($validator->fails()) {
-                        self::setValidAction(false);
-                    } else {
-                        self::setValidAction();
-                    }
-                })
-                ->countryStatePath('call_phone_country')
-                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
-        ];
-    }
-
     public static function visibleTo($actionType): bool
     {
         return $actionType === 'Make Call';

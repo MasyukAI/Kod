@@ -93,7 +93,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
         return 'Connect with WhatsApp';
     }
 
-    public static function url($value, $ownerRecord): string
+    public static function url($value, $preset): string
     {
         $wa = json_decode((string) $value, true);
 

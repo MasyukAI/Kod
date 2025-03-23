@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d920f1192934b76fb63a0086c9cda6b6",
+    "content-hash": "e96d73b06ba079c1cd65a5677fc85d26",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -17892,16 +17892,16 @@
         },
         {
             "name": "ysfkaya/filament-phone-input",
-            "version": "v3.1.7",
+            "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "https://github.com/ysfkaya/filament-phone-input.git",
-                "reference": "2ebfe07c7a0e033fc0932a46841dc8ad3f80ee08"
+                "url": "https://github.com/sairiz/filament-phone-input.git",
+                "reference": "38ba063334be90057017065099359f4ec3ce7fd7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ysfkaya/filament-phone-input/zipball/2ebfe07c7a0e033fc0932a46841dc8ad3f80ee08",
-                "reference": "2ebfe07c7a0e033fc0932a46841dc8ad3f80ee08",
+                "url": "https://api.github.com/repos/sairiz/filament-phone-input/zipball/38ba063334be90057017065099359f4ec3ce7fd7",
+                "reference": "38ba063334be90057017065099359f4ec3ce7fd7",
                 "shasum": ""
             },
             "require": {
@@ -17923,6 +17923,7 @@
                 "phpstan/phpstan-deprecation-rules": "^1.0",
                 "phpstan/phpstan-phpunit": "^1.0"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -17936,7 +17937,35 @@
                     "Ysfkaya\\FilamentPhoneInput\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Ysfkaya\\FilamentPhoneInput\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "analyse": [
+                    "vendor/bin/phpstan analyse"
+                ],
+                "test": [
+                    "vendor/bin/pest --testsuite=Unit"
+                ],
+                "test-browser": [
+                    "vendor/bin/phpunit --testsuite=Browser --bootstrap=tests/Browser/bootstrap.php"
+                ],
+                "format": [
+                    "vendor/bin/pint"
+                ],
+                "checks": [
+                    "@analyse",
+                    "@test",
+                    "@test-browser",
+                    "@format"
+                ],
+                "prepare-test": [
+                    "vendor/bin/dusk-updater detect",
+                    "php vendor/orchestra/testbench-dusk/create-sqlite-db"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -17949,10 +17978,9 @@
                 "phone-input"
             ],
             "support": {
-                "issues": "https://github.com/ysfkaya/filament-phone-input/issues",
-                "source": "https://github.com/ysfkaya/filament-phone-input/tree/v3.1.7"
+                "source": "https://github.com/sairiz/filament-phone-input/tree/main"
             },
-            "time": "2025-03-10T17:10:49+00:00"
+            "time": "2025-03-23T08:53:29+00:00"
         }
     ],
     "packages-dev": [
@@ -23053,12 +23081,14 @@
         "google-gemini-php/laravel": 20,
         "postare/blade-mdi": 20,
         "protonemedia/laravel-verify-new-email": 20,
-        "simplesoftwareio/simple-qrcode": 20
+        "simplesoftwareio/simple-qrcode": 20,
+        "ysfkaya/filament-phone-input": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": "^8.4",
+        "ext-zip": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.6.0"

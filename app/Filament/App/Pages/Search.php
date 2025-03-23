@@ -10,6 +10,7 @@ use Cart;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Validate;
 use Override;
 
@@ -69,7 +70,7 @@ final class Search extends Page implements HasForms
 
             $this->available = ! ($this->global && $this->country);
 
-        } catch (\Illuminate\Validation\ValidationException) {
+        } catch (ValidationException) {
             $this->available = false;
         }
     }
@@ -101,7 +102,7 @@ final class Search extends Page implements HasForms
     public function purchase($kod): void
     {
         // Logic to handle the Kod purchase
-        session()->flash('message', "You've successfully purchased {$kod}");
+        session()->flash('message', "You've successfully purchased $kod");
     }
 
     protected function sanitize(string $searchKod): string

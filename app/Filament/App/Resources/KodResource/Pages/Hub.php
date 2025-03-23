@@ -38,6 +38,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
+use Throwable;
 
 /**
  * @property Kod $record
@@ -76,12 +77,15 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return 'Hub';
     }
 
+    /**
+     * @throws Throwable
+     */
     public static function getCleanOptionString($sub): string
     {
         if ($sub->preset_id) {
             $image = $sub->preset->sub;
         } else {
-            $classWithNamespace = (new ActionTypeParser($sub->action->type->action))();
+            $classWithNamespace = new ActionTypeParser($sub->action->type->action)();
             $image = $classWithNamespace::logo($sub);
         }
 
@@ -225,7 +229,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraAttributes(['id' => 'detach-action'])
                     ->modalHeading(fn ($record): string => 'Detach '.$record->name)
                     ->after(fn () => $this->forgetCache())
-                    ->successNotification(fn ($record) => (new SubDetachedNotification($record, $this->record))())
+                    ->successNotification(fn ($record) => new SubDetachedNotification($record, $this->record)())
                     ->modalDescription('Are you sure you want to detach this Sub?'),
             ])
             ->headerActions([

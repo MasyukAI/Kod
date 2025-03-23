@@ -12,6 +12,9 @@ use Override;
 
 final class EmailVerification extends EmailVerificationPrompt
 {
+    /**
+     * @throws Exception
+     */
     #[Override]
     protected function sendEmailVerificationNotification(MustVerifyEmail $user): void
     {
@@ -22,7 +25,7 @@ final class EmailVerification extends EmailVerificationPrompt
         if (! method_exists($user, 'notify')) {
             $userClass = $user::class;
 
-            throw new Exception("Model [{$userClass}] does not have a [notify()] method.");
+            throw new Exception("Model [$userClass] does not have a [notify()] method.");
         }
 
         $notification = new VerifyEmailNotification();
