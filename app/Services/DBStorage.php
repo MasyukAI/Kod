@@ -11,7 +11,7 @@ final class DBStorage
 {
     public function get($key): CartCollection|array
     {
-        if ($this->has($key) instanceof \App\Models\CartStorage) {
+        if ($this->has($key) instanceof CartStorage) {
             return new CartCollection(CartStorage::find($key)->cart_data);
         }
 
