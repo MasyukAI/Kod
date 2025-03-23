@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Notifications\VerifyEmailNotification;
+use App\Notifications\WelcomeNotification;
 use App\Services\TestKodGenerator;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
+use Exception;
 use Filament\Facades\Filament;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
@@ -86,7 +88,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->belongsTo(Country::class, 'country_id');
     }
 
-        /**
+    /**
      * @return HasOne<UserSetting, $this>
      */
     public function settings(): HasOne
@@ -94,6 +96,9 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->hasOne(UserSetting::class);
     }
 
+    /**
+     * @throws Exception
+     */
     public function canAccessPanel(Panel $panel): bool
     {
         if ($panel->getId() === 'hq') {
@@ -204,7 +209,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
     public function markEmailAsVerified(): bool
     {
         // Send welcoming email
-        $this->notify(new \App\Notifications\WelcomeNotification());
+        $this->notify(new WelcomeNotification());
 
         return $this->forceFill([
             'email_verified_at' => $this->freshTimestamp(),
@@ -218,7 +223,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
 
         self::created(function ($user): void {
             $user->kods()->create([
-                'kod' => (new TestKodGenerator(5))(),
+                'kod' => new TestKodGenerator(5)(),
                 'name' => 'Test Kod',
                 'is_test' => true,
             ]);
