@@ -8,6 +8,7 @@ use App\Models\KodLogSession;
 use Browser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
 use Stevebauman\Location\Facades\Location;
 
@@ -40,10 +41,27 @@ trait HasLogSession
         $locationData = Location::get()->toArray();
         unset($locationData['driver']);
 
+        $cookieData = Cookie::has('earn_referral') ? json_decode(Cookie::get('earn_referral'), true) : null;
+
+        if ($cookieData === null) {
+            $firstKodId = $this->kod?->id;
+            $firstKodAt = $this->kod ? now()->toIso8601String() : null;
+            $lastKodId = $this->kod?->id;
+            $lastKodAt = $this->kod ? now()->toIso8601String() : null;
+        } else {
+            $firstKodId = $cookieData['first_kod_id'] ?? null;
+            $firstKodAt = $cookieData['first_kod_at'] ?? null;
+            $lastKodId = $cookieData['last_kod_id'] ?? null;
+            $lastKodAt = $cookieData['last_kod_at'] ?? null;
+        }
+
         return [
             'session_id' => Session::getId(),
             'user_id' => Auth::id(),
-            'kod_id' => $this->getRefId(),
+            'first_kod_id' => $firstKodId,
+            'first_kod_at' => $firstKodAt,
+            'last_kod_id' => $lastKodId,
+            'last_kod_at' => $lastKodAt,
             'ip' => request()->ip(),
             'ref_url' => request()->headers->get('referer'),
             'location' => json_encode($locationData),
@@ -85,10 +103,5 @@ trait HasLogSession
     {
         return array_any($newData, fn ($value, $key): bool => ! array_key_exists($key, $oldData) || (string) $oldData[$key] !== (string) $value);
 
-    }
-
-    protected function getRefId(): ?string
-    {
-        return null;
     }
 }

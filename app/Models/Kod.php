@@ -91,6 +91,11 @@ final class Kod extends BaseModel implements HasMedia
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    public function activeSubs()
+    {
+        return $this->subs()->where('is_active', true);
+    }
+
     public function preset(): BelongsTo
     {
         return $this->belongsTo(Preset::class);

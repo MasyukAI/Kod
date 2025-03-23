@@ -78,7 +78,7 @@ final class Subs extends ManageRelatedRecords
 
     public string $suffix = '';
 
-    protected ?Company $tenant = null;
+    public ?Company $tenant = null;
 
     protected static ?array $selectedPresetIdsCache = null;
 
@@ -124,7 +124,9 @@ final class Subs extends ManageRelatedRecords
     {
         parent::mount($record);
 
-        $this->tenant = Filament::getTenant();
+        $this->tenant = Filament::getTenant() instanceof Company
+            ? Filament::getTenant()
+            : null;
     }
 
     #[Override]

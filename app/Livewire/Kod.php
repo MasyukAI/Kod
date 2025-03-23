@@ -10,6 +10,7 @@ use App\Services\ActionTypeParser;
 use App\Traits\HasLogSession;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
@@ -47,6 +48,7 @@ final class Kod extends Component
      *     id: string,
      *     user_id: string|null,
      *     is_active: bool,
+     *     is_test: bool,
      *     company_id: string|null,
      *     preset_id: int|null,
      *     prefix: string|null,
@@ -176,14 +178,19 @@ final class Kod extends Component
             return;
         }
 
-        // 3. If Kod is secure, switch input type and await authentication steps.
+        // 3. Set cookie for valid Kod (active Kod found)
+        if (! $this->kod->is_test) {
+            $this->setReferralCookie();
+        }
+
+        // 4. If Kod is secure, switch input type and await authentication steps.
         if ($this->kod->is_secure) {
             $this->inputType = $this->kod->is_secure;
 
             return;
         }
 
-        // 4. Non-secure Kod => free to execute. Forget log from cache and proceed.
+        // 5. Non-secure Kod => free to execute. Forget log from cache and proceed.
         if ($logId) {
             Cache::forget($sessionCacheKey);
         }
@@ -410,6 +417,25 @@ final class Kod extends Component
         $this->dispatch('open-modal', id: 'action-unsupported');
     }
 
+    public function setReferralCookie(): void
+    {
+        // Get or initialize cookie data
+        $cookieData = Cookie::has('earn_referral') ? json_decode(Cookie::get('earn_referral'), true) : [];
+
+        // Set first_touch if not set
+        if (empty($cookieData['first_kod_id'])) {
+            $cookieData['first_kod_id'] = $this->kod->id;
+            $cookieData['first_kod_at'] = now()->toIso8601String();
+        }
+
+        $cookieData['last_kod_id'] = $this->kod->id;
+        $cookieData['last_kod_at'] = now()->toIso8601String();
+
+        // Queue cookie with 5-year expiry (365 days * 24 hours * 60 minutes)
+        $expiryMinutes = 365 * 24 * 60 * 5;
+        Cookie::queue('earn_referral', json_encode($cookieData), $expiryMinutes);
+    }
+
     /**
      * Cleans up the user input to only allowed characters, preventing injection or unexpected symbols.
      */
@@ -502,6 +528,7 @@ final class Kod extends Component
                 'kods.is_active',
                 'kods.company_id',
                 'kods.is_secure',
+                'kods.is_test',
                 'kods.passcode',
                 'kods.password',
                 'kods.preset_id',
@@ -557,6 +584,7 @@ final class Kod extends Component
         if (! Str::startsWith($this->inputKod, '@')) {
             $baseData['action_type_id'] = $this->kod?->action_type_id;
             $baseData['value'] = $this->kod?->value;
+            $baseData['message'] = $this->kod?->message;
         }
 
         // Merge base log data with the provided $data

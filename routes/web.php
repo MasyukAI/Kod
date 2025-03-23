@@ -11,6 +11,27 @@ use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
 Route::get('flush6195', fn () => Cache::flush() ? redirect('/') : redirect('/error'))->name('clear-cache');
 
+if (app()->environment('local')) {
+    Route::get('/debug/cookie', function (Request $request) {
+        $cookieData = Cookie::has('earn_referral')
+            ? json_decode(Cookie::get('earn_referral'), true)
+            : null;
+
+        if ($cookieData) {
+            return response()->json([
+                'status' => 'success',
+                'cookie' => $cookieData,
+                'raw' => Cookie::get('earn_referral'),
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'empty',
+            'message' => 'No earn_referral cookie found.',
+        ]);
+    })->name('debug.cookie');
+}
+
 Route::get('/test-tesseract', function (): string|false|null {
     return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
 });

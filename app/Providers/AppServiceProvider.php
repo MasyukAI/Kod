@@ -72,7 +72,7 @@ final class AppServiceProvider extends ServiceProvider
                 ->simple()
                 ->excludes(function (): array {
                     if (auth()->user()->hasAnyRole(['super', 'hq'])) {
-                        return ['directory', 'knowledge-base', 'company'];
+                        return ['directory', 'knowledge-base'];
                     }
 
                     return ['hq', 'directory', 'knowledge-base'];

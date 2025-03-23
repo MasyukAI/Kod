@@ -17,6 +17,11 @@ final class Action extends BaseModel
     use HasFactory;
     use HasUlids;
 
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
     /**
      * @return BelongsTo<ActionType, $this>
      */
