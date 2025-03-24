@@ -25,11 +25,16 @@ final class ActionPolicy
         return false;
     }
 
+    public function create(User $user): bool
+    {
+        return true;
+    }
+
     /**
      * Determine whether the user can delete the model.
      */
     public function delete(User $user, Action $action): bool
     {
-        return false;
+        return true;
     }
 }
