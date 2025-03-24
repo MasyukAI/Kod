@@ -65,7 +65,11 @@ final class UpdateProfileInformation extends Component
         }
 
         if (FilamentCompanies::hasNotificationsFeature()) {
-            $updater->profileInformationUpdated($this->user, $this->state);
+            if (method_exists($updater, 'profileInformationUpdated')) {
+                $updater->profileInformationUpdated($this->user, $this->state);
+            } else {
+                $this->profileInformationUpdated();
+            }
         }
     }
 

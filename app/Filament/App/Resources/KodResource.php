@@ -250,6 +250,8 @@ final class KodResource extends Resource implements HasKnowledgeBase
                             $data['country'] = $data['country'] ? mb_strtolower((string) auth()->user()?->country?->iso2) : null;
                         }
 
+                        $data['expires_at'] = now()->addMonths(3);
+
                         unset($data['affix']);
 
                         return $data;

@@ -301,6 +301,11 @@ final class Hub extends Component
                 ]),
             ]);
             Cache::put($cacheKey, $this->hubs, now()->addDays(7));
+            // Load the hub zone data for the primary kod
+            if ($this->hubs->isNotEmpty()) {
+                $primaryKodId = $this->hubs[0]['kodId'];
+                $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
+            }
         } else {
             // No result => store 'cached_null'
             $this->hubs = null;
