@@ -274,7 +274,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                                 $subs = Kod::where('parent_id', $this->record->id)
                                     ->where('is_active', true)
                                     ->when($search !== '' && $search !== '0', function ($query) use ($search): void {
-                                        $query->whereAny(['kod', 'name'], 'like', '%'.$search.'%');
+                                        $query->whereAny(['kod', 'name'], 'ILIKE', '%'.$search.'%');
                                     })
                                     ->whereNotIn('id', $this->hubIds)
                                     ->get();

@@ -211,7 +211,7 @@ final class Subs extends ManageRelatedRecords
                             ]),
                             TextColumn::make('name')
                                 ->searchable(query: function (Builder $query, string $search): void {
-                                    $query->where('kods.name', 'LIKE', "%$search%");
+                                    $query->where('kods.name', 'ILIKE', "%$search%");
                                 })
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-value-style">'.$state.'</span>')),
                             TextColumn::make('link')
@@ -681,7 +681,7 @@ final class Subs extends ManageRelatedRecords
                     $searchKey = 'presets_search_'.md5(serialize($selectedPresetIds).$this->record->id.$search);
 
                     return Cache::remember($searchKey, now()->addMinutes(10), fn () => Preset::whereNotIn('id', $selectedPresetIds)
-                        ->where('name', 'like', '%'.$search.'%')
+                        ->where('name', 'ILIKE', '%'.$search.'%')
                         ->where('is_active', true)
                         ->get()
                         ->mapWithKeys(fn ($preset) => [
