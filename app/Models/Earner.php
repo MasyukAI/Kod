@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
-class Earner extends BaseModel
+final class Earner extends BaseModel
 {
     public function plan()
     {

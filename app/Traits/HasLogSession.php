@@ -102,11 +102,11 @@ trait HasLogSession
 
         $changes = array_filter(
             $newData,
-            fn ($value, $key) => in_array($key, $sessionFields) &&
+            fn ($value, $key): bool => in_array($key, $sessionFields) &&
                 (! array_key_exists($key, $oldData) || (string) $oldData[$key] !== (string) $value),
             ARRAY_FILTER_USE_BOTH
         );
 
-        return ! empty($changes);
+        return $changes !== [];
     }
 }

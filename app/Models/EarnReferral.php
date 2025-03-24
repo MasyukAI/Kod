@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
-class EarnReferral extends BaseModel
+final class EarnReferral extends BaseModel
 {
     //
 }
