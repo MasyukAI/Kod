@@ -33,14 +33,20 @@ final class KodPolicy
      */
     public function create(User $user): bool
     {
-        if ($user->hasAnyRole(['super', 'hq'])) {
+        if ($user->hasAnyRole(['system', 'super'])) {
             return true;
         }
 
-        // While in development, allow users to create up to 10 kods
-        return $user->kods()->count() < 3;
+        $regularKodsCount = $user->kods()
+            ->where('is_test', false)
+            ->where('is_premium', false)
+            ->count();
 
-        //        return $user->kods()->count() < 2;
+        if ($regularKodsCount >= 2) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -48,10 +54,6 @@ final class KodPolicy
      */
     public function update(User $user, Kod $kod): bool
     {
-        if ($user->hasRole('super') || $user->hasRole('admin')) {
-            return true;
-        }
-
         return $kod->owned();
     }
 
@@ -60,7 +62,7 @@ final class KodPolicy
      */
     public function delete(User $user, Kod $kod): bool
     {
-        return $user->can('delete_kod');
+        return false;
     }
 
     public function deleteHubLogo(User $user, Kod $kod): bool
@@ -78,7 +80,7 @@ final class KodPolicy
      */
     public function deleteAny(User $user): bool
     {
-        return $user->can('delete_any_kod');
+        return false;
     }
 
     /**
@@ -86,7 +88,7 @@ final class KodPolicy
      */
     public function forceDelete(User $user, Kod $kod): bool
     {
-        return $user->can('force_delete_kod');
+        return false;
     }
 
     /**
@@ -94,7 +96,7 @@ final class KodPolicy
      */
     public function forceDeleteAny(User $user): bool
     {
-        return $user->can('force_delete_any_kod');
+        return false;
     }
 
     /**
@@ -102,7 +104,7 @@ final class KodPolicy
      */
     public function restore(User $user, Kod $kod): bool
     {
-        return $user->can('restore_kod');
+        return false;
     }
 
     /**
@@ -110,7 +112,7 @@ final class KodPolicy
      */
     public function restoreAny(User $user): bool
     {
-        return $user->can('restore_any_kod');
+        return false;
     }
 
     /**
@@ -118,7 +120,7 @@ final class KodPolicy
      */
     public function replicate(User $user, Kod $kod): bool
     {
-        return $user->can('replicate_kod');
+        return false;
     }
 
     /**
