@@ -10,6 +10,9 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "ext-imagick": "*",
+        "ext-pdo": "*",
+        "ext-zip": "*",
         "aaronfrancis/fast-paginate": "^2.0",
         "andreiio/blade-iconoir": "^4.6",
         "andrewdwallo/filament-companies": "^4.1.0",
@@ -94,10 +97,7 @@
         "stevebauman/location": "^7.5",
         "stevebauman/purify": "^6.2",
         "tapp/filament-auditing": "^3.0",
-        "ysfkaya/filament-phone-input": "dev-main",
-        "ext-zip": "*",
-        "ext-imagick": "*",
-        "ext-pdo": "*"
+        "ysfkaya/filament-phone-input": "^3.1"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.13",
@@ -124,10 +124,6 @@
         "wire-elements/wire-spy": "^0.0.12"
     },
     "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/filament-phone-input"
-        },
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"

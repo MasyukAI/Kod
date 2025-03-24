@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\EarnController;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use Illuminate\Support\Facades\Route;
@@ -9,19 +10,29 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
-Route::get('flush6195', fn () => Cache::flush() ? redirect('/') : redirect('/error'))->name('clear-cache');
+Route::get('flush6195', function () {
+    Cache::flush();
+
+    Session::flush();
+
+    $response = new Illuminate\Http\Response('Cache, Session and Cookie cleared');
+    $response->withCookie(Cookie::forget('kde'));
+
+    return $response;
+
+})->name('clear');
 
 if (app()->environment('local')) {
     Route::get('/debug/cookie', function (Request $request) {
-        $cookieData = Cookie::has('earn_referral')
-            ? json_decode(Cookie::get('earn_referral'), true)
+        $cookieData = Cookie::has('kde')
+            ? json_decode(Cookie::get('kde'), true)
             : null;
 
         if ($cookieData) {
             return response()->json([
                 'status' => 'success',
                 'cookie' => $cookieData,
-                'raw' => Cookie::get('earn_referral'),
+                'raw' => Cookie::get('kde'),
             ]);
         }
 
@@ -35,6 +46,8 @@ if (app()->environment('local')) {
 Route::get('/test-tesseract', function (): string|false|null {
     return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
 });
+
+Route::get('/{kodName}', [EarnController::class, 'show']);
 
 Route::domain('app.'.config('filament.domain'))->group(function (): void {
     Route::get('/oauth/{provider}', [OAuthController::class, 'redirectToProvider'])->name('oauth.redirect');

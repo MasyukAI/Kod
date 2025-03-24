@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('user_payment_methods', function (Blueprint $table) {
+            $table->ulid('id')->primary();
+            $table->foreignUlid('user_id');
+            $table->string('method_type');
+            $table->json('details');
+            $table->boolean('is_preferred')->default(false);
+            $table->string('status')->default('pending');
+            $table->timestamp('verified_at')->nullable();
+            $table->timestamps();
+        });
+    }
+};
