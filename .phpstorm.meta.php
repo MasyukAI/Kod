@@ -4696,10 +4696,10 @@ namespace PHPSTORM_META {
 'livewire.update','livewire.upload-file','livewire.preview-file',
 'countries.index','states.index','cities.index','timezones.index','currencies.index',
 'languages.index','pendingEmail.verify','filament-impersonate.leave',
-'clear-cache','debug.cookie','oauth.redirect',
-'oauth.callback','cf','about','howkodworks','terms',
-'privacy','qr.download','filament.resources.kods.analytics','cart','home',
-'hub','kod','storage.local',);
+'clear','debug.cookie','oauth.redirect','oauth.callback',
+'cf','about','howkodworks','terms','privacy',
+'qr.download','filament.resources.kods.analytics','cart','home','hub',
+'kod','storage.local',);
         registerArgumentsSet('views', 
 'about.about','about.howkodworks','about.policies.privacy','about.policies.terms','components.app.dark-mode-toggle',
 'components.app.footer','components.app.logo','components.app.main.left-angle-bracket','components.app.main.modal','components.app.main.right-angle-bracket',

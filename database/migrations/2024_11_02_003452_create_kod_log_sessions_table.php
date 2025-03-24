@@ -17,10 +17,6 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->string('session_id')->index();
             $table->foreignUlid('user_id')->nullable()->index();
-            $table->foreignUlid('first_kod_id')->nullable()->index();
-            $table->timestamp('first_kod_at')->nullable();
-            $table->foreignUlid('last_kod_id')->nullable()->index();
-            $table->timestamp('last_kod_at')->nullable();
             $table->string('ip', 45);
             $table->string('ref_url', 2048)->nullable();
             $table->text('location'); // Store city, country, etc.

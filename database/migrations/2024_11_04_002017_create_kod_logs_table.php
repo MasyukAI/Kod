@@ -20,12 +20,16 @@ return new class extends Migration
             $table->foreignUlid('kod_id')->nullable()->index();
             $table->boolean('is_active')->nullable();
             $table->string('is_secure')->nullable();
-            $table->string('method'); // e.g., 'direct_input', 'url', 'qr_code', 'app', 'widget', 'api'
-            $table->string('referer')->nullable(); // e.g., 'url', 'text', 'file', 'image', 'video', 'audio', 'document', 'code', 'app', 'widget', 'api'
+            $table->string('method');
+            $table->string('referer')->nullable();
             $table->boolean('is_hub')->default(false);
             $table->foreignId('action_type_id')->nullable()->index();
             $table->text('value')->nullable();
             $table->json('message')->nullable();
+            $table->foreignUlid('first_kod_id')->nullable()->index();
+            $table->timestamp('first_kod_at')->nullable();
+            $table->foreignUlid('last_kod_id')->nullable()->index();
+            $table->timestamp('last_kod_at')->nullable();
             $table->timestamp('searched_at')->nullable();
             $table->timestamp('accessed_at')->nullable();
             $table->timestamp('authenticated_at')->nullable();

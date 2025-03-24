@@ -420,7 +420,7 @@ final class Kod extends Component
     public function setReferralCookie(): void
     {
         // Get or initialize cookie data
-        $cookieData = Cookie::has('earn_referral') ? json_decode(Cookie::get('earn_referral'), true) : [];
+        $cookieData = Cookie::has('kde') ? json_decode(Cookie::get('kde'), true) : [];
 
         // Set first_touch if not set
         if (empty($cookieData['first_kod_id'])) {
@@ -428,12 +428,14 @@ final class Kod extends Component
             $cookieData['first_kod_at'] = now()->toIso8601String();
         }
 
-        $cookieData['last_kod_id'] = $this->kod->id;
-        $cookieData['last_kod_at'] = now()->toIso8601String();
+        if ($this->kod->id !== ($cookieData['first_kod_id'] ?? null)) {
+            $cookieData['last_kod_id'] = $this->kod->id;
+            $cookieData['last_kod_at'] = now()->toIso8601String();
+        }
 
-        // Queue cookie with 5-year expiry (365 days * 24 hours * 60 minutes)
+        // Queue cookie with 5-year expiry (365 days * 24 hours * 60 minutes * 5 years)
         $expiryMinutes = 365 * 24 * 60 * 5;
-        Cookie::queue('earn_referral', json_encode($cookieData), $expiryMinutes);
+        Cookie::queue('kde', json_encode($cookieData), $expiryMinutes);
     }
 
     /**
@@ -569,6 +571,13 @@ final class Kod extends Component
      */
     protected function createOrUpdateLog(array $data, ?string $logId = null): string
     {
+        $cookieData = Cookie::has('kde') ? json_decode(Cookie::get('kde'), true) : [];
+
+        $firstKodId = $cookieData['first_kod_id'] ?? null;
+        $firstKodAt = $cookieData['first_kod_at'] ?? null;
+        $lastKodId = $cookieData['last_kod_id'] ?? null;
+        $lastKodAt = $cookieData['last_kod_at'] ?? null;
+
         // Base info for the log
         $baseData = [
             'kod_id' => $this->kod?->id,
@@ -578,6 +587,10 @@ final class Kod extends Component
             'is_secure' => $this->kod?->is_secure,
             'referer' => request()->headers->get('referer'),
             'is_hub' => Str::startsWith($this->inputKod, '@'),
+            'first_kod_id' => $firstKodId,
+            'first_kod_at' => $firstKodAt,
+            'last_kod_id' => $lastKodId,
+            'last_kod_at' => $lastKodAt,
         ];
 
         // If this Kod isn't a hub code, record the action type and value.

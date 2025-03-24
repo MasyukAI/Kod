@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace App\Traits;
 
 use App\Models\KodLogSession;
-use Browser;
+use hisorange\BrowserDetect\Facade as Browser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
 use Stevebauman\Location\Facades\Location;
 
@@ -41,29 +40,19 @@ trait HasLogSession
         $locationData = Location::get()->toArray();
         unset($locationData['driver']);
 
-        $cookieData = Cookie::has('earn_referral') ? json_decode(Cookie::get('earn_referral'), true) : null;
+        // Get the initial ref_url from session, or set it if this is a new session
+        $refUrl = Session::get('initial_ref_url', function () {
+            $initialReferer = request()->headers->get('referer');
+            Session::put('initial_ref_url', $initialReferer);
 
-        if ($cookieData === null) {
-            $firstKodId = $this->kod?->id;
-            $firstKodAt = $this->kod ? now()->toIso8601String() : null;
-            $lastKodId = $this->kod?->id;
-            $lastKodAt = $this->kod ? now()->toIso8601String() : null;
-        } else {
-            $firstKodId = $cookieData['first_kod_id'] ?? null;
-            $firstKodAt = $cookieData['first_kod_at'] ?? null;
-            $lastKodId = $cookieData['last_kod_id'] ?? null;
-            $lastKodAt = $cookieData['last_kod_at'] ?? null;
-        }
+            return $initialReferer;
+        });
 
         return [
             'session_id' => Session::getId(),
             'user_id' => Auth::id(),
-            'first_kod_id' => $firstKodId,
-            'first_kod_at' => $firstKodAt,
-            'last_kod_id' => $lastKodId,
-            'last_kod_at' => $lastKodAt,
             'ip' => request()->ip(),
-            'ref_url' => request()->headers->get('referer'),
+            'ref_url' => $refUrl, // Always the initial referer
             'location' => json_encode($locationData),
             'user_agent' => Browser::userAgent(),
             'device_type' => Browser::deviceType(),
@@ -101,7 +90,23 @@ trait HasLogSession
      */
     protected function hasChanges(array $oldData, array $newData): bool
     {
-        return array_any($newData, fn ($value, $key): bool => ! array_key_exists($key, $oldData) || (string) $oldData[$key] !== (string) $value);
+        // Fields that should trigger a new session
+        $sessionFields = [
+            'session_id', 'user_id', 'first_kod_id', 'first_kod_at',
+            'ip', 'ref_url', 'location', 'user_agent',
+            'device_type', 'device_family', 'device_model',
+            'os_name', 'os_family', 'os_version',
+            'browser_name', 'browser_family', 'browser_version',
+            'browser_engine', 'is_bot',
+        ];
 
+        $changes = array_filter(
+            $newData,
+            fn ($value, $key) => in_array($key, $sessionFields) &&
+                (! array_key_exists($key, $oldData) || (string) $oldData[$key] !== (string) $value),
+            ARRAY_FILTER_USE_BOTH
+        );
+
+        return ! empty($changes);
     }
 }

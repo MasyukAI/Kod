@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\EarnController;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
@@ -46,8 +48,6 @@ if (app()->environment('local')) {
 Route::get('/test-tesseract', function (): string|false|null {
     return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
 });
-
-Route::get('/{kodName}', [EarnController::class, 'show']);
 
 Route::domain('app.'.config('filament.domain'))->group(function (): void {
     Route::get('/oauth/{provider}', [OAuthController::class, 'redirectToProvider'])->name('oauth.redirect');
