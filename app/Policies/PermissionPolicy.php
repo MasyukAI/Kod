@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Models\Kod;
+use App\Models\Permission;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -20,8 +21,8 @@ final class PermissionPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Kod $kod): bool
+    public function view(User $user, Permission $permission): bool
     {
-        return $kod->owned();
+        return $user->can('view_any_permission');
     }
 }
