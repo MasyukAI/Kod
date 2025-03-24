@@ -755,4 +755,9 @@ final class Subs extends ManageRelatedRecords
 
         return $selectedPresetIds;
     }
+
+    protected function canCreate(): bool
+    {
+        return $this->record->subs()->count() < 30;
+    }
 }
