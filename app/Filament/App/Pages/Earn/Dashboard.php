@@ -6,12 +6,11 @@ namespace App\Filament\App\Pages\Earn;
 
 use App\Filament\App\Widgets\EarnOverview;
 use Filament\Pages\Dashboard as BaseDashboard;
+use Override;
 
 final class Dashboard extends BaseDashboard
 {
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-
-    protected static string $view = 'filament.app.pages.earn.dashboard';
 
     protected static ?string $title = 'Dashboard';
 
@@ -19,15 +18,16 @@ final class Dashboard extends BaseDashboard
 
     protected static string $routePath = 'earn';
 
+    public static function canAccess(): bool
+    {
+        return false;
+    }
+
+    #[Override]
     protected function getHeaderWidgets(): array
     {
         return [
             EarnOverview::class,
         ];
-    }
-
-    public static function canAccess(): bool
-    {
-        return false;
     }
 }

@@ -352,37 +352,29 @@ final class Subs extends ManageRelatedRecords
                     ->icon(fn ($record): string => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
                 Action::make('hub')
                     ->icon('heroicon-c-at-symbol')
-                    ->color(function ($record) {
-                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
-                            ? 'primary'
-                            : 'gray';
-                    })
+                    ->color(fn ($record): string => $this->record->hub()->where('sub_id', $record->id)->exists()
+                        ? 'primary'
+                        : 'gray')
                     ->label('')
                     ->requiresConfirmation()
                     ->modalIcon('heroicon-c-at-symbol')
-                    ->modalIconColor(function ($record) {
-                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
-                            ? 'gray'
-                            : 'primary';
-                    })
-                    ->modalHeading(function ($record) {
-                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
-                            ? 'Detach Sub from Hub'
-                            : 'Attach Sub to Hub';
-                    })
-                    ->modalDescription(function ($record) {
-                        $isAttached = $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists();
+                    ->modalIconColor(fn ($record): string => $this->record->hub()->where('sub_id', $record->id)->exists()
+                        ? 'gray'
+                        : 'primary')
+                    ->modalHeading(fn ($record): string => $this->record->hub()->where('sub_id', $record->id)->exists()
+                        ? 'Detach Sub from Hub'
+                        : 'Attach Sub to Hub')
+                    ->modalDescription(function ($record): string {
+                        $isAttached = $this->record->hub()->where('sub_id', $record->id)->exists();
                         $action = $isAttached ? 'detach' : 'attach';
 
                         return "Are you sure you want to {$action} this Sub?";
                     })
-                    ->modalSubmitActionLabel(function ($record) {
-                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
-                            ? 'Detach'
-                            : 'Attach';
-                    })
+                    ->modalSubmitActionLabel(fn ($record): string => $this->record->hub()->where('sub_id', $record->id)->exists()
+                        ? 'Detach'
+                        : 'Attach')
                     ->action(function (array $data, $record): void {
-                        $hub = $this->getOwnerRecord()->hub();
+                        $hub = $this->record->hub();
                         $isAttached = $hub->where('sub_id', $record->id)->exists();
 
                         if ($isAttached) {
@@ -808,6 +800,7 @@ final class Subs extends ManageRelatedRecords
         return $selectedPresetIds;
     }
 
+    #[Override]
     protected function canCreate(): bool
     {
         return $this->record->subs()->count() < 30;

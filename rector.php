@@ -16,7 +16,8 @@ return RectorConfig::configure()
         // __DIR__.'/tests',
     ])
     ->withSkip([
-        __DIR__.'/app/Policies/*',
+        __DIR__.'/app/Policies',
+        __DIR__.'/vendor',
     ])
     ->withRootFiles()
     ->withPhpSets(php84: true)

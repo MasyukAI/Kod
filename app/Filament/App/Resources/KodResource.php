@@ -234,7 +234,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                             ->whereNull('country')
                             ->exists();
 
-                        $disabled = $regularKod && !$livewire->countryChecked;
+                        $disabled = $regularKod && ! $livewire->countryChecked;
 
                         $action->disabled(fn (): bool => $disabled);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
@@ -587,13 +587,11 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         $livewire->countryChecked = (bool) $get('country');
                     })
                     ->columnSpan(2)
-                    ->hidden(function () {
-                        return auth()->user()->kods()
-                            ->where('is_test', false)
-                            ->where('is_premium', false)
-                            ->whereNotNull('country')
-                            ->exists();
-                    })
+                    ->hidden(fn () => auth()->user()->kods()
+                        ->where('is_test', false)
+                        ->where('is_premium', false)
+                        ->whereNotNull('country')
+                        ->exists())
                     ->visibleOn('create'),
                 Radio::make('affix')
                     ->label('Affix (kod)')

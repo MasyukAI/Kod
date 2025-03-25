@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Models\EarnReferral;
-use App\Models\Media;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 

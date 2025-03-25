@@ -96,7 +96,7 @@ final class AppPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/App/Widgets'), for: 'App\\Filament\\App\\Widgets')
             ->widgets([
-//                EarnOverview::class
+                //                EarnOverview::class
             ])
             ->middleware([
                 EncryptCookies::class,

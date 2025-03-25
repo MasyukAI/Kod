@@ -19,16 +19,12 @@ Route::get('refer', function (): mixed {
 
     $kod = KodModel::withoutGlobalScope('owner')->find('01jq4h7rscbg210e4we530nfbw');
 
-    $referrals = $user->kods()->with(['firstReferrals', 'lastReferrals'])->get()
-        ->flatMap(function ($kod) {
-            return $kod->firstReferrals->merge($kod->lastReferrals);
-        });
+    //    $referrals = EarnReferral::whereIn('first_kod_id',
+    //        $user->kods()->pluck('id')
+    //    )->get();
 
-//    $referrals = EarnReferral::whereIn('first_kod_id',
-//        $user->kods()->pluck('id')
-//    )->get();
-
-    return $referrals;
+    return $user->kods()->with(['firstReferrals', 'lastReferrals'])->get()
+        ->flatMap(fn ($kod) => $kod->firstReferrals->merge($kod->lastReferrals));
 })->name('refer');
 
 Route::get('flush6195', function (): Illuminate\Http\Response {

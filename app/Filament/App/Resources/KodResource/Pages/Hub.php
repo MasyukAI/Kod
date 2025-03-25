@@ -94,6 +94,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->render();
     }
 
+    #[Override]
     public function mount(int|string $record): void
     {
         parent::mount($record);
@@ -354,7 +355,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
     // Initialize forms with existing HubZone data
     protected function initializeForms(): void
     {
-        if ($this->hubZone) {
+        if ($this->hubZone instanceof HubZone) {
             $data = $this->hubZone->toArray();
             $this->headerData = ['header' => $data['header'] ?? ''];
             $this->footerData = ['footer' => $data['footer'] ?? ''];

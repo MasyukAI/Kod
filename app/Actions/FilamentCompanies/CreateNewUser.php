@@ -35,7 +35,7 @@ final class CreateNewUser implements CreatesNewUsers
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-        ]), function ($user) {
+        ]), function ($user): void {
             new CreateReferral()->handle($user);
         }));
     }
