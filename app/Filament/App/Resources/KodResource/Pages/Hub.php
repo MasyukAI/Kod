@@ -38,7 +38,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
-use Throwable;
 
 /**
  * @property Kod $record
@@ -79,9 +78,6 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return 'Hub';
     }
 
-    /**
-     * @throws Throwable
-     */
     public static function getCleanOptionString($sub): string
     {
         if ($sub->preset_id) {
@@ -91,26 +87,20 @@ final class Hub extends ManageRelatedRecords implements HasForms
             $image = $classWithNamespace::logo($sub);
         }
 
-        return
-            view('filament.components.select-hub-result')
-                ->with('name', $sub->name)
-                ->with('sub', $sub->fullKod)
-                ->with('image', $image)
-                ->render();
-
+        return view('filament.components.select-hub-result')
+            ->with('name', $sub->name)
+            ->with('sub', $sub->fullKod)
+            ->with('image', $image)
+            ->render();
     }
 
     public function mount(int|string $record): void
     {
         parent::mount($record);
 
-        $this->hubZone = HubZone::where('kod_id', $this->record->id)->first();
-
-        if ($this->hubZone) {
-            $data = $this->hubZone->toArray();
-            $this->headerData = ['header' => $data['header'] ?? null];
-            $this->footerData = ['footer' => $data['footer'] ?? null];
-        }
+        // Load the HubZone and initialize form data
+        $this->hubZone = HubZone::where('kod_id', $record)->first();
+        $this->initializeForms();
     }
 
     #[Override]
@@ -132,7 +122,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('headerData')
-            ->model($this->hubZone);
+            ->model($this->hubZone ?? HubZone::class);
     }
 
     public function footerForm(Form $form): Form
@@ -146,17 +136,19 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('footerData')
-            ->model($this->hubZone);
+            ->model($this->hubZone ?? HubZone::class);
     }
 
     public function saveHeader(): void
     {
         $state = $this->headerForm->getState();
 
-        HubZone::updateOrCreate(
+        $this->hubZone = HubZone::updateOrCreate(
             ['kod_id' => $this->record->id],
             $state
         );
+
+        $this->initializeForms(); // Re-sync form data after save
 
         Notification::make()
             ->title('Hub Header Saved successfully')
@@ -168,10 +160,12 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         $state = $this->footerForm->getState();
 
-        HubZone::updateOrCreate(
+        $this->hubZone = HubZone::updateOrCreate(
             ['kod_id' => $this->record->id],
             $state
         );
+
+        $this->initializeForms(); // Re-sync form data after save
 
         Notification::make()
             ->title('Hub Footer Saved successfully')
@@ -355,6 +349,22 @@ final class Hub extends ManageRelatedRecords implements HasForms
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
             // Optionally rethrow or handle further
         }
+    }
+
+    // Initialize forms with existing HubZone data
+    protected function initializeForms(): void
+    {
+        if ($this->hubZone) {
+            $data = $this->hubZone->toArray();
+            $this->headerData = ['header' => $data['header'] ?? ''];
+            $this->footerData = ['footer' => $data['footer'] ?? ''];
+        } else {
+            $this->headerData = ['header' => ''];
+            $this->footerData = ['footer' => ''];
+        }
+
+        $this->headerForm->fill($this->headerData);
+        $this->footerForm->fill($this->footerData);
     }
 
     #[Override]
