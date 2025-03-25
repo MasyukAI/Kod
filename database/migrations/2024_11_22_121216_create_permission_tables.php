@@ -126,6 +126,7 @@ return new class extends Migration
             ['id' => Str::lower(Str::ulid()), 'name' => 'super', 'guard_name' => 'web', 'team_id' => $company->id],
             ['id' => Str::lower(Str::ulid()), 'name' => 'hq', 'guard_name' => 'web', 'team_id' => $company->id],
             ['id' => Str::lower(Str::ulid()), 'name' => 'admin', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => Str::lower(Str::ulid()), 'name' => 'earner', 'guard_name' => 'web', 'team_id' => $company->id],
         ]);
 
         setPermissionsTeamId($company->id);
