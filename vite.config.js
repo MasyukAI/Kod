@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import laravel, { refreshPaths } from 'laravel-vite-plugin';
+import { viteObfuscateFile } from 'vite-plugin-obfuscator';
 
 export default defineConfig({
     plugins: [
@@ -17,5 +18,14 @@ export default defineConfig({
             ],
             refresh: [...refreshPaths, 'app/Livewire/**', 'app/Filament/**', 'resources/**'],
         }),
+        viteObfuscateFile({
+            compact: true,
+            controlFlowFlattening: true,
+            deadCodeInjection: true,
+            renameGlobals: true,
+            stringArray: true,
+            stringArrayRotate: true,
+            stringArrayShuffle: true
+        })
     ],
 });

@@ -15,18 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(App\Http\Middleware\ApplyUserSettings::class);
-        if (env('APP_ENV') === 'production') {
-            $middleware->replace(
-                Illuminate\Http\Middleware\TrustProxies::class,
-                Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
-            );
-        }
-
-        //        $middleware->web(append: [
-        //            //                    \Fahlisaputra\Minify\Middleware\MinifyHtml::class,
-        //            //                    \Fahlisaputra\Minify\Middleware\MinifyCss::class,
-        //            //                    \Fahlisaputra\Minify\Middleware\MinifyJavascript::class,
-        //        ]);
+        $middleware->replace(
+            Illuminate\Http\Middleware\TrustProxies::class,
+            Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
+        );
         $middleware->alias([
             'apply.settings' => App\Http\Middleware\ApplyUserSettings::class,
             'auth' => Filament\Http\Middleware\Authenticate::class,
