@@ -12,7 +12,7 @@ use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
-Route::get('flush6195', function (): \Illuminate\Http\Response {
+Route::get('flush6195', function (): Illuminate\Http\Response {
     Cache::flush();
 
     Session::flush();
