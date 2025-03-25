@@ -16,6 +16,8 @@ use App\Models\ActionType;
 use App\Models\Company;
 use App\Models\Kod;
 use App\Models\Preset;
+use App\Notifications\Hub\SubAttachedNotification;
+use App\Notifications\Hub\SubDetachedNotification;
 use App\Notifications\Subs\PresetAddedNotification;
 use App\Notifications\Subs\SubCreatedNotification;
 use App\Rules\CreateSub;
@@ -348,6 +350,56 @@ final class Subs extends ManageRelatedRecords
                         $this->forgetCache($record->kod);
                     })
                     ->icon(fn ($record): string => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
+                Action::make('hub')
+                    ->icon('heroicon-c-at-symbol')
+                    ->color(function ($record) {
+                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
+                            ? 'primary'
+                            : 'gray';
+                    })
+                    ->label('')
+                    ->requiresConfirmation()
+                    ->modalIcon('heroicon-c-at-symbol')
+                    ->modalIconColor(function ($record) {
+                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
+                            ? 'gray'
+                            : 'primary';
+                    })
+                    ->modalHeading(function ($record) {
+                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
+                            ? 'Detach Sub from Hub'
+                            : 'Attach Sub to Hub';
+                    })
+                    ->modalDescription(function ($record) {
+                        $isAttached = $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists();
+                        $action = $isAttached ? 'detach' : 'attach';
+
+                        return "Are you sure you want to {$action} this Sub?";
+                    })
+                    ->modalSubmitActionLabel(function ($record) {
+                        return $this->getOwnerRecord()->hub()->where('sub_id', $record->id)->exists()
+                            ? 'Detach'
+                            : 'Attach';
+                    })
+                    ->action(function (array $data, $record): void {
+                        $hub = $this->getOwnerRecord()->hub();
+                        $isAttached = $hub->where('sub_id', $record->id)->exists();
+
+                        if ($isAttached) {
+                            // If attached, detach it
+                            $hub->detach($record->id);
+                            // Send detach notification
+                            (new SubDetachedNotification(['kod' => $record->kod], $this->getOwnerRecord()))();
+                        } else {
+                            // If not attached, attach it
+                            $hub->attach($record->id);
+                            // Send attach notification
+                            (new SubAttachedNotification(['kod' => $record->kod], $this->getOwnerRecord()))();
+                        }
+
+                        // Clear any cached data
+                        $this->forgetCache($record->kod);
+                    }),
                 ActionGroup::make([
                     Action::make('actions')
                         ->icon('eos-keyboard-return')

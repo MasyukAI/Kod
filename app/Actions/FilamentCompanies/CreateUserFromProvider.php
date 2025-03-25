@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
+use App\Actions\Earn\CreateReferral;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Laravel\Socialite\Contracts\User as ProviderUserContract;
@@ -45,6 +46,8 @@ final class CreateUserFromProvider implements CreatesUserFromProvider
             $user->switchConnectedAccount(
                 $this->createsConnectedAccounts->create($user, $provider, $providerUser)
             );
+
+            new CreateReferral()->handle($user);
         }));
     }
 

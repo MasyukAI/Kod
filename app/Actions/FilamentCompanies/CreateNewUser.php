@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
+use App\Actions\Earn\CreateReferral;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -30,10 +31,12 @@ final class CreateNewUser implements CreatesNewUsers
             'terms' => FilamentCompanies::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        return DB::transaction(fn () => User::create([
+        return DB::transaction(fn () => tap(User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-        ]));
+        ]), function ($user) {
+            new CreateReferral()->handle($user);
+        }));
     }
 }
