@@ -53,6 +53,8 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     public ?array $footerData = [];
 
+    public ?HubZone $hubZone = null;
+
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
@@ -98,15 +100,14 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     }
 
-    #[Override]
     public function mount(int|string $record): void
     {
         parent::mount($record);
 
-        $hubZone = HubZone::where('kod_id', $this->record->id)->first();
+        $this->hubZone = HubZone::where('kod_id', $this->record->id)->first();
 
-        if ($hubZone) {
-            $data = $hubZone->toArray();
+        if ($this->hubZone) {
+            $data = $this->hubZone->toArray();
             $this->headerData = ['header' => $data['header'] ?? null];
             $this->footerData = ['footer' => $data['footer'] ?? null];
         }
@@ -131,7 +132,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('headerData')
-            ->model(HubZone::class);
+            ->model($this->hubZone);
     }
 
     public function footerForm(Form $form): Form
@@ -145,7 +146,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('footerData')
-            ->model(HubZone::class);
+            ->model($this->hubZone);
     }
 
     public function saveHeader(): void
