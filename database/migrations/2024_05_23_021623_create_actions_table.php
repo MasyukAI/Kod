@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignUlid('kod_id')->index();
             $table->string('name');
             $table->text('value')->nullable();
-            $table->json('message')->nullable();
+            $table->jsonb('message')->nullable();
             $table->boolean('is_active')->default(false)->index();
             $table->timestamps();
         });

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('name')->unique();
             $table->text('description')->nullable();
             $table->string('commission_type')->default('single');
-            $table->json('commission_structure');
+            $table->jsonb('commission_structure');
             $table->string('attribution_model')->default('last_kod_id');
             $table->unsignedSmallInteger('cookie_expiry');
             $table->timestamp('expires_at')->nullable();

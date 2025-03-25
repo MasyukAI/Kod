@@ -25,7 +25,7 @@ return new class extends Migration
             $table->boolean('is_hub')->default(false);
             $table->foreignId('action_type_id')->nullable()->index();
             $table->text('value')->nullable();
-            $table->json('message')->nullable();
+            $table->jsonb('message')->nullable();
             $table->foreignUlid('first_kod_id')->nullable()->index();
             $table->timestamp('first_kod_at')->nullable();
             $table->foreignUlid('last_kod_id')->nullable()->index();

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->foreignUlid('user_id');
             $table->string('method_type');
-            $table->json('details');
+            $table->jsonb('details');
             $table->boolean('is_preferred')->default(false);
             $table->string('status')->default('pending');
             $table->timestamp('verified_at')->nullable();
