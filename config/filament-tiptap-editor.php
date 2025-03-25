@@ -66,7 +66,7 @@ return [
     |
     */
     'accepted_file_types' => ['image/jpeg', 'image/jpg', 'image/gif', 'image/png', 'image/webp', 'image/svg+xml', 'application/pdf'],
-    'disk' => env('TIPTAP_DISK', 'public'),
+    'disk' => app()->environment('production') ? 'cloud' : 'public',
     'directory' => 'tiptap',
     'visibility' => 'public',
     'preserve_file_names' => false,
