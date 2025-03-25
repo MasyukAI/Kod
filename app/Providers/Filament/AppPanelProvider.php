@@ -10,6 +10,7 @@ use App\Filament\App\Pages\Auth\Login;
 use App\Filament\App\Pages\Auth\Register;
 use App\Filament\App\Pages\Auth\RequestPasswordReset;
 use App\Filament\App\Resources\KodResource\Pages\Hub;
+use App\Filament\App\Widgets\EarnOverview;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
@@ -95,7 +96,7 @@ final class AppPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/App/Widgets'), for: 'App\\Filament\\App\\Widgets')
             ->widgets([
-
+//                EarnOverview::class
             ])
             ->middleware([
                 EncryptCookies::class,

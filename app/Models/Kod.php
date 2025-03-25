@@ -81,11 +81,6 @@ final class Kod extends BaseModel implements HasMedia
         return $media->last();
     }
 
-    public function referral(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'ref_id');
-    }
-
     public function subs(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
@@ -94,6 +89,26 @@ final class Kod extends BaseModel implements HasMedia
     public function activeSubs()
     {
         return $this->subs()->where('is_active', true);
+    }
+
+    // Relationship for referrals where this Kod is referenced by 'first_kod_id'
+    public function firstReferrals(): HasMany
+    {
+        return $this->hasMany(EarnReferral::class, 'first_kod_id');
+    }
+
+    // Relationship for referrals where this Kod is referenced by 'last_kod_id'
+    public function lastReferrals(): HasMany
+    {
+        return $this->hasMany(EarnReferral::class, 'last_kod_id');
+    }
+
+    /**
+     * Get all referrals where this Kod is either the first or last Kod.
+     */
+    public function referrals()
+    {
+        return $this->firstReferrals->merge($this->lastReferrals);
     }
 
     public function preset(): BelongsTo
