@@ -221,7 +221,22 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->fillForm(fn (): array => [
                         'affix' => 'suffix',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action): void {
+                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                        $countryKod = auth()->user()->kods()
+                            ->where('is_test', false)
+                            ->where('is_premium', false)
+                            ->whereNotNull('country')
+                            ->exists();
+
+                        $regularKod = auth()->user()->kods()
+                            ->where('is_test', false)
+                            ->where('is_premium', false)
+                            ->whereNull('country')
+                            ->exists();
+
+                        $disabled = $regularKod && !$livewire->countryChecked;
+
+                        $action->disabled(fn (): bool => $disabled);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet class="w-5 h-5" /></span>')));
                     })
                     ->icon('heroicon-m-plus')
@@ -476,12 +491,6 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         ':class' => '$wire.data[\'affix\'] == "suffix" && "text-right"',
                     ], true)
                     ->inputMode('text')
-//                    ->hint(Action::make('Creating Kods')
-//                        ->hiddenLabel()
-//                        ->color(Color::Lime)
-//                        ->link()
-//                        ->icon('gmdi-help')
-//                        ->url(fn () => '#modal-kods.creating-free-kods'))
                     ->autocapitalize(false)
                     ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
                         ->hidden(fn ($livewire): bool => ! $livewire->checkAvailability)
@@ -575,8 +584,16 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         if (mb_strlen((string) $get('kod')) > 5) {
                             $livewire->checkAvailability = true;
                         }
+                        $livewire->countryChecked = (bool) $get('country');
                     })
                     ->columnSpan(2)
+                    ->hidden(function () {
+                        return auth()->user()->kods()
+                            ->where('is_test', false)
+                            ->where('is_premium', false)
+                            ->whereNotNull('country')
+                            ->exists();
+                    })
                     ->visibleOn('create'),
                 Radio::make('affix')
                     ->label('Affix (kod)')
@@ -597,7 +614,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->columnSpan(2)
                     ->visibleOn('create'),
                 Placeholder::make('localKod')
-                    ->label('Kod')
+                    ->label('Kod Preview')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(
@@ -610,7 +627,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
                     )),
                 Placeholder::make('localHub')
-                    ->label('Hub')
+                    ->label('Hub Preview')
                     ->columnSpan(2)
                     ->visibleOn('create')
                     ->content(fn (): HtmlString => new HtmlString(

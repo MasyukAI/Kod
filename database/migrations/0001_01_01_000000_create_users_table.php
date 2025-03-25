@@ -37,6 +37,7 @@ return new class extends Migration
             'id' => Str::lower(Str::ulid()),
             'name' => 'System',
             'email' => 'system@kod.to',
+            'email_verified_at' => now(),
             'created_at' => now(),
             'updated_at' => now(),
         ]);

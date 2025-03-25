@@ -17,6 +17,8 @@ final class ListKods extends ListRecords
 
     public ?bool $kodAvailability = null;
 
+    public bool $countryChecked = false;
+
     public array $data = [];
 
     protected static string $resource = KodResource::class;
