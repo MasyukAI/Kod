@@ -9,13 +9,8 @@ use Imagick;
 use ImagickPixel;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use RuntimeException;
-use Spatie\PdfToText\Pdf;
 use Throwable;
 
-/**
- * @phpstan-import-type Imagick from \Imagick
- * @phpstan-import-type ImagickPixel from \ImagickPixel
- */
 final readonly class OcrService
 {
     public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
@@ -29,22 +24,9 @@ final readonly class OcrService
         }
 
         try {
-            // Create a temporary file for processes that require a file path
-            if ($mime === 'application/pdf') {
-                // PDF processing requires a file path, so we create a temporary file
-                $tempPath = tempnam(sys_get_temp_dir(), 'ocr_pdf_');
-                file_put_contents($tempPath, $file->get());
-                $text = Pdf::getText($tempPath);
-                $kods = $this->extractKodsFromText($text);
-                defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text'));
-
-                // Clean up temp PDF file
-                if (file_exists($tempPath)) {
-                    unlink($tempPath);
-                }
-            } elseif (in_array($mime, $this->geminiService->getAcceptableMimes(), true)) {
+            $imageContent = $file->get();
+            if (in_array($mime, $this->geminiService->getAcceptableMimes(), true)) {
                 // Get file content directly
-                $imageContent = $file->get();
 
                 // Handle SVG conversion if needed
                 if ($mime === 'image/svg+xml') {
@@ -57,16 +39,11 @@ final readonly class OcrService
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-flash-lite'));
             } else {
-                $imageContent = $file->get();
                 throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
 
                 $text = $this->googleVisionService->detectText($imageContent, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));
-            }
-
-            if (isset($tempPath) && file_exists($tempPath)) {
-                unlink($tempPath);
             }
 
             if ($kods === []) {
