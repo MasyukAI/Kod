@@ -297,6 +297,9 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     $record->password = $data['password'] ?? $record->password;
                     $record->save();
                 })
+                ->color(fn ($record): string => $record->is_secure
+                    ? 'primary'
+                    : 'gray')
                 ->label('')
                 ->extraModalWindowAttributes([
                     'class' => 'action-security',
