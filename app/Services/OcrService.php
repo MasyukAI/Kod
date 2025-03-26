@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Exception;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Imagick;
 use ImagickPixel;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use RuntimeException;
 use Spatie\PdfToText\Pdf;
 use Throwable;
 
+/**
+ * @phpstan-import-type Imagick from \Imagick
+ * @phpstan-import-type ImagickPixel from \ImagickPixel
+ */
 final readonly class OcrService
 {
     public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
@@ -21,36 +24,55 @@ final readonly class OcrService
     /**
      * @throws Throwable
      */
-    public function processImage($relativePath): array
+    public function processImage(TemporaryUploadedFile $file): array
     {
-        $imagePath = Storage::disk('local')->path($relativePath);
-
-        $mime = $this->getMimeType($relativePath);
+        $mime = $file->getMimeType();
 
         try {
-            // If it's PDF, use spatie/pdf-to-text
+            // Create a temporary file for processes that require a file path
             if ($mime === 'application/pdf') {
-                $text = Pdf::getText($imagePath);
+                // PDF processing requires a file path, so we create a temporary file
+                $tempPath = tempnam(sys_get_temp_dir(), 'ocr_pdf_');
+                file_put_contents($tempPath, $file->get());
+                $text = Pdf::getText($tempPath);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'pdf-to-text'));
+
+                // Clean up temp PDF file
+                if (file_exists($tempPath)) {
+                    unlink($tempPath);
+                }
             } elseif (in_array($mime, $this->getAcceptableMimesForGemini())) {
-                $imageResource = Storage::disk('local')->get($relativePath);
+                // Get file content directly
+                $imageContent = $file->get();
+                throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
 
-                throw_if($imageResource === null, new RuntimeException('Image file not found'));
-
-                $text = $this->geminiService->detectText($imageResource, $mime);
+                $text = $this->geminiService->detectText($imageContent, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-flash-lite'));
             } else {
-                $this->convert($imagePath, $mime);
+                $imageContent = $file->get();
+                throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
 
-                $imageResource = Storage::disk('local')->get($relativePath);
+                // Handle SVG conversion if needed
+                if ($mime === 'image/svg+xml') {
+                    $imageContent = $this->convertSvg($imageContent);
+                } elseif (! in_array($mime, $this->getAcceptableMimes())) {
+                    throw new RuntimeException("Unsupported image format : $mime");
+                }
 
-                throw_if($imageResource === null, new RuntimeException('Image file not found'));
-
-                $text = $this->googleVisionService->detectText($imageResource, $mime);
+                $text = $this->googleVisionService->detectText($imageContent, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));
+            }
+
+            if (isset($tempPath) && file_exists($tempPath)) {
+                unlink($tempPath);
+            }
+
+            if (isset($image) && $image instanceof Imagick) {
+                $image->clear();
+                $image->destroy();
             }
 
             if ($kods === []) {
@@ -107,61 +129,6 @@ final readonly class OcrService
         ];
     }
 
-    public function getMimeType($relativePath): string
-    {
-        // Step 1: Log the input relative path
-        Log::debug("Starting MIME type detection for relative path: {$relativePath}");
-
-        // Step 2: Resolve and log the full file path
-        $fullPath = Storage::disk('local')->path($relativePath);
-        Log::debug("Resolved full path: {$fullPath}");
-
-        // Step 3: Check if the file exists and log the result
-        $fileExists = file_exists($fullPath);
-        Log::debug("File exists at '{$fullPath}': " . ($fileExists ? 'yes' : 'no'));
-
-        if (! $fileExists) {
-            Log::error("File not found at: {$fullPath}");
-            throw new RuntimeException("Cannot detect MIME type: File does not exist at {$fullPath}");
-        }
-
-        // Step 4: Check file readability and permissions
-        $isReadable = is_readable($fullPath);
-        Log::debug("File is readable: " . ($isReadable ? 'yes' : 'no'));
-        if (! $isReadable) {
-            $permissions = fileperms($fullPath);
-            Log::warning("File permissions: " . sprintf('%o', $permissions) . " (octal)");
-            Log::error("File at '{$fullPath}' is not readable by PHP process");
-        }
-
-        // Step 5: Attempt MIME detection with Storage::mimeType()
-        $mimeFromStorage = Storage::disk('local')->mimeType($relativePath);
-        Log::debug("Result from Storage::mimeType(): " . ($mimeFromStorage ?: 'false'));
-
-        // Step 6: Fallback to mime_content_type() for comparison
-        $mimeFromNative = mime_content_type($fullPath);
-        Log::debug("Result from mime_content_type(): " . ($mimeFromNative ?: 'false'));
-
-        // Step 7: Check Fileinfo extension availability
-        $fileinfoEnabled = extension_loaded('fileinfo');
-        Log::debug("Fileinfo extension loaded: " . ($fileinfoEnabled ? 'yes' : 'no'));
-
-        if (! $fileinfoEnabled) {
-            Log::error("Fileinfo extension is not loaded; MIME detection may fail");
-        }
-
-        // Step 8: Decide on the final MIME type
-        if ($mimeFromStorage === false && $mimeFromNative === false) {
-            Log::error("Both Storage::mimeType() and mime_content_type() failed for '{$fullPath}'");
-            return 'application/octet-stream'; // Fallback MIME type
-        }
-
-        $finalMime = $mimeFromStorage ?: $mimeFromNative;
-        Log::info("Final MIME type for '{$relativePath}': {$finalMime}");
-
-        return $finalMime;
-    }
-
     private function extractKodsFromText(?string $texts): array
     {
         if ($texts === null || $texts === '' || $texts === '0') {
@@ -185,29 +152,32 @@ final readonly class OcrService
         return $results;
     }
 
-    private function convert(string $imagePath, string $mime): void
+    private function convertSvg(string $imageContent): string
     {
         try {
-            if ($mime === 'image/svg+xml') {
-                try {
-                    $image = new Imagick();
-                    $image->readImage($imagePath);
+            $image = new Imagick();
 
-                    // Set background to white for transparency
-                    $image->setBackgroundColor(new ImagickPixel('white'));
-                    $image->setImageFormat('jpg');
+            // Read SVG from binary string
+            $image->readImageBlob($imageContent);
 
-                    // Write the converted image
-                    $image->writeImage('jpg:'.$imagePath);
-                    $image->clear();
-                } catch (Exception $e) {
-                    throw new RuntimeException('Failed to convert SVG to JPEG : '.$e->getMessage(), $e->getCode(), $e);
-                }
-            } elseif (! in_array($mime, $this->getAcceptableMimes())) {
-                throw new RuntimeException("Unsupported image format : $mime");
-            }
+            // Set background to white for transparency
+            $image->setBackgroundColor(new ImagickPixel('white'));
+            $image->setImageFormat('jpg');
+
+            // Get the image blob
+            $jpegContent = $image->getImageBlob();
+
+            // Clean up
+            $image->clear();
+            $image->destroy();
+
+            return $jpegContent;
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
+            throw new RuntimeException(
+                'Failed to convert SVG to JPEG: '.$e->getMessage(),
+                $e->getCode(),
+                $e
+            );
         }
     }
 }
