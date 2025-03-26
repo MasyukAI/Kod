@@ -7,13 +7,12 @@ namespace App\Livewire\Ocr;
 use App\Services\OcrService;
 use Exception;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
-use RuntimeException;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Throwable;
 
 final class DetectFromUrl extends Component
 {
@@ -28,14 +27,14 @@ final class DetectFromUrl extends Component
 
     private OcrService $ocrService;
 
-    #[On('resetOcr')]
+    //    #[On('resetOcr')]
     public function resetOcr(): void
     {
-        Log::debug('DetectFromUrl: Resetting OCR state');
         $this->resetValidation();
+        $this->processing = false;
         $this->detectedText = null;
         $this->detectedKods = [];
-        $this->processing = false;
+        $this->imageUrl = '';
     }
 
     public function boot(OcrService $ocrService): void
@@ -45,89 +44,72 @@ final class DetectFromUrl extends Component
 
     public function processUrl(): void
     {
-        Log::debug('DetectFromUrl: Starting URL processing', [
-            'url' => $this->imageUrl,
-        ]);
 
         $this->validate();
-        $this->resetValidation();
         $this->process();
     }
 
     private function process(): void
     {
+        $this->processing = true;
+
+        $tempPath = null;
+
         try {
-            Log::debug('DetectFromUrl: Fetching image from URL');
-            $response = Http::get($this->imageUrl);
+            // Use Laravel HTTP client to fetch the image
+            $response = Http::timeout(30)
+                ->get($this->imageUrl);
 
             if (! $response->successful()) {
-                Log::error('DetectFromUrl: Failed to download image', [
-                    'status' => $response->status(),
-                    'url' => $this->imageUrl,
-                ]);
-                throw new RuntimeException('Could not download the image from the URL.');
+                throw new Exception('Failed to download image from URL: '.$response->status());
             }
 
-            $contentType = $response->header('Content-Type');
-            $mime = mb_strtolower(mb_trim(explode(';', $contentType)[0]));
+            // Extract the original filename from the URL
+            $fileName = basename(parse_url($this->imageUrl, PHP_URL_PATH));
 
-            Log::debug('DetectFromUrl: Image downloaded', [
-                'contentType' => $contentType,
-                'mime' => $mime,
-            ]);
-
-            if (! in_array($mime, $this->getAcceptableMimes(), true)) {
-                Log::error('DetectFromUrl: Invalid mime type', ['mime' => $mime]);
-                throw new RuntimeException('The URL must point to an image or PDF file');
+            // If no filename is found or it's empty, provide a fallback
+            if (empty($fileName)) {
+                $fileName = 'downloaded_image_'.time().'.tmp';
             }
 
-            // Generate unique filename and save downloaded image
-            $filename = 'url_'.Str::uuid();
-            $relativePath = 'temp/'.$filename;
+            // Store the image content in the 'local' disk using the original filename
+            Storage::disk('local')->put($fileName, $response->body());
+            $tempPath = Storage::disk('local')->path($fileName);
 
-            Log::debug('DetectFromUrl: Saving downloaded image', [
-                'path' => $relativePath,
-            ]);
+            // Convert to TemporaryUploadedFile for OCR processing
+            $temporaryFile = TemporaryUploadedFile::createFromLivewire($tempPath);
 
-            Storage::put($relativePath, $response->body());
-
-            // Process the image
-            Log::debug('DetectFromUrl: Starting OCR processing');
-            $result = $this->ocrService->processImage($relativePath);
+            // Process the image with OCR service
+            $result = $this->ocrService->processImage($temporaryFile);
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
 
-            Log::debug('DetectFromUrl: OCR processing complete', [
-                'textFound' => ! empty($result['detectedText']),
-                'kodsFound' => count($result['detectedKods']),
-            ]);
+            $this->processing = false;
+
+            // Clean up temporary file
+            if (file_exists($tempPath)) {
+                unlink($tempPath);
+            }
 
             if (count($this->detectedKods) > 0) {
-                Log::debug('DetectFromUrl: Dispatching kod-detected event', [
-                    'kodCount' => count($this->detectedKods),
-                ]);
                 $this->dispatch('kod-detected', $this->detectedKods);
             }
 
-        } catch (Exception $e) {
-            Log::error('DetectFromUrl: Error during processing', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
+        } catch (Throwable $e) {
             $this->addError('processing', $e->getMessage());
-        } finally {
-            if (isset($relativePath)) {
-                $this->cleanup($relativePath);
+            $this->processing = false;
+            $this->imageUrl = '';
+
+            // Clean up in case of error
+            if (file_exists($tempPath)) {
+                unlink($tempPath);
             }
         }
     }
 
     private function cleanup(string $relativePath): void
     {
-        Log::debug('DetectFromUrl: Cleaning up temporary file', [
-            'path' => $relativePath,
-        ]);
 
         if (Storage::disk('local')->exists($relativePath)) {
             Storage::disk('local')->delete($relativePath);
