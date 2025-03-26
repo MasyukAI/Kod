@@ -108,7 +108,57 @@ final readonly class OcrService
 
     public function getMimeType($relativePath): string
     {
-        return Storage::disk('public')->mimeType($relativePath);
+        // Step 1: Log the input relative path
+        Log::debug("Starting MIME type detection for relative path: {$relativePath}");
+
+        // Step 2: Resolve and log the full file path
+        $fullPath = Storage::disk('local')->path($relativePath);
+        Log::debug("Resolved full path: {$fullPath}");
+
+        // Step 3: Check if the file exists and log the result
+        $fileExists = file_exists($fullPath);
+        Log::debug("File exists at '{$fullPath}': " . ($fileExists ? 'yes' : 'no'));
+
+        if (! $fileExists) {
+            Log::error("File not found at: {$fullPath}");
+            throw new RuntimeException("Cannot detect MIME type: File does not exist at {$fullPath}");
+        }
+
+        // Step 4: Check file readability and permissions
+        $isReadable = is_readable($fullPath);
+        Log::debug("File is readable: " . ($isReadable ? 'yes' : 'no'));
+        if (! $isReadable) {
+            $permissions = fileperms($fullPath);
+            Log::warning("File permissions: " . sprintf('%o', $permissions) . " (octal)");
+            Log::error("File at '{$fullPath}' is not readable by PHP process");
+        }
+
+        // Step 5: Attempt MIME detection with Storage::mimeType()
+        $mimeFromStorage = Storage::disk('local')->mimeType($relativePath);
+        Log::debug("Result from Storage::mimeType(): " . ($mimeFromStorage ?: 'false'));
+
+        // Step 6: Fallback to mime_content_type() for comparison
+        $mimeFromNative = mime_content_type($fullPath);
+        Log::debug("Result from mime_content_type(): " . ($mimeFromNative ?: 'false'));
+
+        // Step 7: Check Fileinfo extension availability
+        $fileinfoEnabled = extension_loaded('fileinfo');
+        Log::debug("Fileinfo extension loaded: " . ($fileinfoEnabled ? 'yes' : 'no'));
+
+        if (! $fileinfoEnabled) {
+            Log::error("Fileinfo extension is not loaded; MIME detection may fail");
+        }
+
+        // Step 8: Decide on the final MIME type
+        if ($mimeFromStorage === false && $mimeFromNative === false) {
+            Log::error("Both Storage::mimeType() and mime_content_type() failed for '{$fullPath}'");
+            return 'application/octet-stream'; // Fallback MIME type
+        }
+
+        $finalMime = $mimeFromStorage ?: $mimeFromNative;
+        Log::info("Final MIME type for '{$relativePath}': {$finalMime}");
+
+        return $finalMime;
     }
 
     private function extractKodsFromText(?string $texts): array
