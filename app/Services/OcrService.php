@@ -108,7 +108,7 @@ final readonly class OcrService
 
     public function getMimeType($relativePath): string
     {
-        return Storage::disk('local')->mimeType($relativePath);
+        return Storage::disk('public')->mimeType($relativePath);
     }
 
     private function extractKodsFromText(?string $texts): array
