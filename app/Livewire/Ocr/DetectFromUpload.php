@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Livewire\Ocr;
 
 use App\Services\OcrService;
-use Exception;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
+use Throwable;
 
 final class DetectFromUpload extends Component
 {
@@ -53,7 +53,6 @@ final class DetectFromUpload extends Component
         $this->processing = true;
 
         try {
-            // Process the image
             $result = $this->ocrService->processImage($this->image);
 
             $this->detectedText = $result['detectedText'];
@@ -65,7 +64,7 @@ final class DetectFromUpload extends Component
                 $this->dispatch('kod-detected', $this->detectedKods);
             }
 
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->addError('processing', $e->getMessage());
             $this->processing = false;
             $this->image = null;

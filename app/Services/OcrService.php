@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use Exception;
 use Illuminate\Support\Str;
 use Imagick;
 use ImagickPixel;
@@ -21,12 +20,13 @@ final readonly class OcrService
 {
     public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
 
-    /**
-     * @throws Throwable
-     */
     public function processImage(TemporaryUploadedFile $file): array
     {
         $mime = $file->getMimeType();
+
+        if (! in_array($mime, $this->getAcceptableMimes(), true)) {
+            throw new RuntimeException('Unsupported image format : '.$mime);
+        }
 
         try {
             // Create a temporary file for processes that require a file path
@@ -42,9 +42,15 @@ final readonly class OcrService
                 if (file_exists($tempPath)) {
                     unlink($tempPath);
                 }
-            } elseif (in_array($mime, $this->getAcceptableMimesForGemini())) {
+            } elseif (in_array($mime, $this->geminiService->getAcceptableMimes(), true)) {
                 // Get file content directly
                 $imageContent = $file->get();
+
+                // Handle SVG conversion if needed
+                if ($mime === 'image/svg+xml') {
+                    $imageContent = $this->convertSvg($imageContent);
+                }
+
                 throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
 
                 $text = $this->geminiService->detectText($imageContent, $mime);
@@ -54,13 +60,6 @@ final readonly class OcrService
                 $imageContent = $file->get();
                 throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
 
-                // Handle SVG conversion if needed
-                if ($mime === 'image/svg+xml') {
-                    $imageContent = $this->convertSvg($imageContent);
-                } elseif (! in_array($mime, $this->getAcceptableMimes())) {
-                    throw new RuntimeException("Unsupported image format : $mime");
-                }
-
                 $text = $this->googleVisionService->detectText($imageContent, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));
@@ -68,11 +67,6 @@ final readonly class OcrService
 
             if (isset($tempPath) && file_exists($tempPath)) {
                 unlink($tempPath);
-            }
-
-            if (isset($image) && $image instanceof Imagick) {
-                $image->clear();
-                $image->destroy();
             }
 
             if ($kods === []) {
@@ -86,7 +80,7 @@ final readonly class OcrService
                 'detectedText' => $text,
                 'detectedKods' => $kods,
             ];
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->logger->logOcrProcess($mime); // Log only mime type on error
             throw new RuntimeException($e->getMessage(), $e->getCode(), $e);
         }
@@ -114,18 +108,6 @@ final readonly class OcrService
             'image/x-panasonic-rw2', // Panasonic RAW
             'image/x-adobe-dng',   // Adobe RAW
             'application/pdf',
-        ];
-    }
-
-    public function getAcceptableMimesForGemini(): array
-    {
-        return [
-            'image/jpg',
-            'image/jpeg',
-            'image/png',
-            'image/webp',
-            'image/heic',
-            'image/heif',
         ];
     }
 
@@ -167,12 +149,12 @@ final readonly class OcrService
             // Get the image blob
             $jpegContent = $image->getImageBlob();
 
-            // Clean up
+            // Clean up properly
             $image->clear();
-            $image->destroy();
+            $image = null;
 
             return $jpegContent;
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             throw new RuntimeException(
                 'Failed to convert SVG to JPEG: '.$e->getMessage(),
                 $e->getCode(),
