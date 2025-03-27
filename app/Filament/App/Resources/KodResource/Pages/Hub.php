@@ -292,13 +292,15 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->requiresConfirmation()
                     ->modalHeading('Attach All Subs')
                     ->modalDescription('Are you sure you want to attach all active Subs to this Hub?')
-                    ->visible(function (): bool {
+                    ->hidden(function (): bool {
                         $this->hubIds = $this->record->hub()->pluck('sub_id');
 
-                        return Kod::where('parent_id', $this->record->id)
+                        $unattachedCount = Kod::where('parent_id', $this->record->id)
                             ->where('is_active', true)
                             ->whereNotIn('id', $this->hubIds)
-                            ->exists();
+                            ->count();
+
+                        return $unattachedCount <= 1 || $unattachedCount === count($this->hubIds);
                     })
                     ->action(function (): void {
                         // Get current attached sub IDs
