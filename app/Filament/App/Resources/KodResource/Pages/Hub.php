@@ -300,7 +300,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                             ->whereNotIn('id', $this->hubIds)
                             ->count();
 
-                        return $unattachedCount <= 1 || $unattachedCount === count($this->hubIds);
+                        return count($this->hubIds) - $unattachedCount <= 1;
                     })
                     ->action(function (): void {
                         // Get current attached sub IDs
