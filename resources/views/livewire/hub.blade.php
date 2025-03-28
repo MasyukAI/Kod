@@ -14,7 +14,13 @@
                 @endphp
 
                 <img
-                    class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]"
+                    @class([
+                        'm-auto my-10',
+                        // Avatar styling with better fit
+                        'h-28 w-28 rounded-full border border-gray-400 dark:border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $hubZone?->is_avatar,
+                        // Default logo styling
+                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$hubZone?->is_avatar,
+                    ])
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
                     alt="Kod"
                     aria-label="Kod"

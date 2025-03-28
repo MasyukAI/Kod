@@ -55,6 +55,12 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     public ?HubZone $hubZone = null;
 
+    public bool $avatarLogoEnabled = false;
+
+    public bool $headerEnabled = false;
+
+    public bool $footerEnabled = false;
+
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
@@ -103,6 +109,9 @@ final class Hub extends ManageRelatedRecords implements HasForms
         // Load the HubZone and initialize form data
         $this->hubZone = HubZone::where('kod_id', $record)->first();
         $this->initializeForms();
+        $this->avatarLogoEnabled = $this->hubZone?->is_avatar ?? false;
+        $this->headerEnabled = $this->hubZone?->show_header ?? false;
+        $this->footerEnabled = $this->hubZone?->show_footer ?? false;
     }
 
     #[Override]
@@ -348,18 +357,37 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     public function uploadLogo(string $mode): array
     {
+        $isAvatar = $this->hubZone?->is_avatar ?? false;
+
+        $upload = SpatieMediaLibraryFileUpload::make('logo')
+            ->model($this->record)
+            ->collection('hub-logos-'.$mode)
+            ->disk(app()->isProduction() ? 'cloud' : 'public')
+            ->visibility('public')
+            ->image()
+            ->imageEditor()
+            ->required()
+            ->maxSize(1024)
+            ->after(fn () => new LogoUploadedNotification($this->record)())
+            ->getUploadedFileNameForStorageUsing(
+                fn (TemporaryUploadedFile $file): string => $mode
+            );
+
+        if ($isAvatar) {
+            return [
+                $upload->avatar()
+                    ->imageEditorAspectRatios(['1:1'])
+                    ->helperText(new HtmlString(
+                        'Upload a square avatar logo image:<br>
+                        - <strong>Maximum Size:</strong> 1MB<br>
+                        - <strong>Aspect Ratio:</strong> 1:1 (Square)<br>
+                        - Use the editor to <strong>crop</strong> before saving.'
+                    ))
+            ];
+        }
+
         return [
-            SpatieMediaLibraryFileUpload::make('logo')
-                ->avatar()
-                ->model($this->record)
-                ->collection('hub-logos-'.$mode)
-                ->disk(app()->isProduction() ? 'cloud' : 'public')
-                ->visibility('public')
-                ->image()
-                ->imageEditor()
-                ->required()
-                ->maxSize(1024)
-                ->imageEditorAspectRatios([
+            $upload->imageEditorAspectRatios([
                     null,
                     '1:1',
                     '2:1',
@@ -367,14 +395,10 @@ final class Hub extends ManageRelatedRecords implements HasForms
                 ])
                 ->helperText(new HtmlString(
                     'Upload a logo image with these specifications:<br>
-                - <strong>Maximum Size:</strong> 1MB<br>
-                - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
-                - Use the editor to <strong>edit/crop</strong> before submitting.'
+                    - <strong>Maximum Size:</strong> 1MB<br>
+                    - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
+                    - Use the editor to <strong>edit/crop</strong> before saving.'
                 ))
-                ->after(fn () => new LogoUploadedNotification($this->record)())
-                ->getUploadedFileNameForStorageUsing(
-                    fn (TemporaryUploadedFile $file): string => $mode
-                ),
         ];
     }
 
@@ -396,6 +420,30 @@ final class Hub extends ManageRelatedRecords implements HasForms
             Log::error("Failed to delete media for record ID {$this->record->id}: {$e->getMessage()}");
             // Optionally rethrow or handle further
         }
+    }
+
+    public function toggleAvatarLogo(): void
+    {
+        $this->hubZone = HubZone::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            ['is_avatar' => $this->avatarLogoEnabled]
+        );
+    }
+
+    public function toggleHeader(): void
+    {
+        $this->hubZone = HubZone::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            ['show_header' => $this->headerEnabled]
+        );
+    }
+
+    public function toggleFooter(): void
+    {
+        $this->hubZone = HubZone::updateOrCreate(
+            ['kod_id' => $this->record->id],
+            ['show_footer' => $this->footerEnabled]
+        );
     }
 
     // Initialize forms with existing HubZone data

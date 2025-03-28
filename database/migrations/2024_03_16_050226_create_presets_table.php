@@ -48,6 +48,7 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'LinkedIn', 'sub' => 'linkedin', 'prefix' => 'www.linkedin.com/in/'],
             ['action_type_id' => 2, 'name' => 'Lemon8', 'sub' => 'lemon8', 'prefix' => 'www.lemon8-app.com/@'],
             ['action_type_id' => 2, 'name' => 'Threads', 'sub' => 'threads', 'prefix' => 'www.threads.net/@'],
+            ['action_type_id' => 2, 'name' => 'Tinder', 'sub' => 'tinder', 'prefix' => 'tinder.com/@'],
             ['action_type_id' => 2, 'name' => 'Snapchat', 'sub' => 'snapchat', 'prefix' => 'www.snapchat.com/add/'],
             ['action_type_id' => 2, 'name' => 'Reddit', 'sub' => 'reddit', 'prefix' => 'www.reddit.com/user/'],
             ['action_type_id' => 2, 'name' => 'Pinterest', 'sub' => 'pinterest', 'prefix' => 'www.pinterest.com/'],
@@ -110,7 +111,7 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'Address', 'sub' => 'address', 'is_active' => 0],
             ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'is_active' => 0],
             ['action_type_id' => 2, 'name' => 'Goo', 'sub' => 'goo', 'is_active' => 0],
-            ['action_type_id' => 2, 'name' => 'Chat', 'sub' => 'chat', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Chat', 'sub' => 'chat', 'is_active' => 0]
         ];
 
         $counter = 1;

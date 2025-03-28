@@ -16,7 +16,13 @@
         <div class="flex-1 rounded-lg bg-white px-10 pb-5 text-center">
             <h3 class="py-2 text-sm font-medium text-black">Light Mode Logo</h3>
             <img
-                class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px] py-4"
+                @class([
+                    'm-auto my-8',
+                    // Avatar styling with better fit
+                    'h-28 w-28 rounded-full border border-gray-400 object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $record->hubZone?->is_avatar,
+                    // Default logo styling
+                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar,
+                ])
                 src="{{ $lightImageUrl }}"
                 alt="Light Mode Logo"
             />
@@ -34,7 +40,7 @@
                     @if ($record->hasMedia('hub-logos-light'))
                         <x-filament::button
                             wire:click="delete('light')"
-                            wire:confirm="Are you sure you want to delete the light mode logo?"
+                            wire:confirm="Are you sure you want to  delete the light mode logo?"
                         >
                             {{ __('Delete') }}
                         </x-filament::button>
@@ -47,7 +53,13 @@
         <div class="flex-1 rounded-lg bg-black px-10 pb-5 text-center">
             <h3 class="py-2 text-sm font-medium text-white">Dark Mode Logo</h3>
             <img
-                class="m-auto max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px] py-4"
+                @class([
+                    'm-auto my-8',
+                    // Avatar styling with better fit
+                    'h-28 w-28 rounded-full border border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $record->hubZone?->is_avatar,
+                    // Default logo styling
+                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar,
+                ])
                 src="{{ $darkImageUrl }}"
                 alt="Dark Mode Logo"
             />
@@ -75,7 +87,34 @@
         </div>
     </div>
 
+    <div class="mt-8 mb-2">
+        <div class="mt-2">
+            <label for="avatar-logo-toggle" class="inline-flex items-center cursor-pointer">
+                <x-filament::input.checkbox
+                    id="avatar-logo-toggle"
+                    wire:model.live="avatarLogoEnabled"
+                    wire:change="toggleAvatarLogo"
+                />
+                <span class="ml-3 text-sm">Enable avatar version of logo</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="mt-8 mb-2">
+        <div class="mt-2">
+            <label for="header-toggle" class="inline-flex items-center cursor-pointer">
+                <x-filament::input.checkbox
+                    id="header-toggle"
+                    wire:model.live="headerEnabled"
+                    wire:change="toggleHeader"
+                />
+                <span class="ml-3 text-sm">Show Header Content</span>
+            </label>
+        </div>
+    </div>
+
     <div class="my-10">
+        <h3 class="mb-2 text-gray-900 dark:text-white">Header Content</h3>
         <form wire:submit="saveHeader">
             {{ $this->headerForm }}
 
