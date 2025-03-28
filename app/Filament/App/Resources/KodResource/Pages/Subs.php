@@ -305,6 +305,9 @@ final class Subs extends ManageRelatedRecords
                         $record->password = $data['password'] ?? $record->password;
                         $record->save();
                     })
+                    ->color(fn ($record): string => $record->is_secure
+                        ? 'primary'
+                        : 'gray')
                     ->label('')
                     ->extraModalWindowAttributes([
                         'class' => 'action-security',
@@ -381,12 +384,12 @@ final class Subs extends ManageRelatedRecords
                             // If attached, detach it
                             $hub->detach($record->id);
                             // Send detach notification
-                            (new SubDetachedNotification(['kod' => $record->kod], $this->getOwnerRecord()))();
+                            new SubDetachedNotification(['kod' => $record->kod], $this->getOwnerRecord())();
                         } else {
                             // If not attached, attach it
                             $hub->attach($record->id);
                             // Send attach notification
-                            (new SubAttachedNotification(['kod' => $record->kod], $this->getOwnerRecord()))();
+                            new SubAttachedNotification(['kod' => $record->kod], $this->getOwnerRecord())();
                         }
 
                         // Clear any cached data

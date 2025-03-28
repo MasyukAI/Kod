@@ -15,12 +15,15 @@ return new class extends Migration
     {
         Schema::create('hub_zones', function (Blueprint $table): void {
             $table->foreignUlid('kod_id')->primary();
+            $table->boolean('is_avatar')->default(false);
             $table->jsonb('header')->nullable();
             $table->jsonb('footer')->nullable();
             $table->boolean('show_header')->default(true);
             $table->boolean('show_footer')->default(true);
+            $table->string('layout')->default('default'); // For predefined layouts
+            $table->jsonb('layout_options')->nullable();
             $table->jsonb('styles')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };

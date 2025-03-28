@@ -34,8 +34,8 @@ return new class extends Migration
             $table->string('password')->nullable();
             $table->string('country', 2)->nullable();
             $table->string('status')->nullable();
-            $table->timestamp('expires_at')->nullable();
-            $table->timestamps();
+            $table->timestampTz('expires_at')->nullable();
+            $table->timestampsTz();
 
             $table->unique(['sub', 'country']);
             $table->unique(['kod', 'country', 'parent_id']);

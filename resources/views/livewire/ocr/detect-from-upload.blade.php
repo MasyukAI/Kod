@@ -70,7 +70,7 @@
         <!-- Drag-and-Drop Area -->
         <div
             wire:ignore
-            class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-5 transition-colors duration-200"
+            class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 transition-colors duration-200"
             :class="{
                 'border-gray-300 hover:border-gray-400 dark:border-gray-700 dark:hover:border-gray-600': !isDragging && !isProcessing,
                 'border-lime-500 bg-lime-50 dark:border-lime-400 dark:bg-lime-950': isDragging,

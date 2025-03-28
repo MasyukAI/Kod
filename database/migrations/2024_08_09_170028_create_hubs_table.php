@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignUlid('kod_id');
             $table->foreignUlid('sub_id');
             $table->unsignedSmallInteger('sort')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->unique(['kod_id', 'sub_id']);
         });

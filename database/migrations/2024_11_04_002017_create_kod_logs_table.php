@@ -27,13 +27,13 @@ return new class extends Migration
             $table->text('value')->nullable();
             $table->jsonb('message')->nullable();
             $table->foreignUlid('first_kod_id')->nullable()->index();
-            $table->timestamp('first_kod_at')->nullable();
+            $table->timestampTz('first_kod_at')->nullable();
             $table->foreignUlid('last_kod_id')->nullable()->index();
-            $table->timestamp('last_kod_at')->nullable();
-            $table->timestamp('searched_at')->nullable();
-            $table->timestamp('accessed_at')->nullable();
-            $table->timestamp('authenticated_at')->nullable();
-            $table->timestamps();
+            $table->timestampTz('last_kod_at')->nullable();
+            $table->timestampTz('searched_at')->nullable();
+            $table->timestampTz('accessed_at')->nullable();
+            $table->timestampTz('authenticated_at')->nullable();
+            $table->timestampsTz();
         });
     }
 };

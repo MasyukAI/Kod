@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignUlid('company_id');
             $table->string('email');
             $table->string('role')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->unique(['company_id', 'email']);
         });

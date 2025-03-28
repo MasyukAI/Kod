@@ -22,7 +22,7 @@ return new class extends Migration
             $table->ulidMorphs('source');
             $table->string('status')->default('pending');
             $table->foreignUlid('payment_id')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };

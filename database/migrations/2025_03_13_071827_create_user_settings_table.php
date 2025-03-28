@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignUlid('user_id')->primary();
             $table->string('timezone')->nullable();
             $table->string('locale', 2)->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 

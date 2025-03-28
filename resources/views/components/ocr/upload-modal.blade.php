@@ -15,19 +15,19 @@
             @livewire('ocr.detect-from-upload')
         </div>
 
-        <div class="relative px-4">
-            <div class="absolute inset-0 flex items-center">
-                <div class="w-full border-t border-gray-300 dark:border-gray-700"></div>
-            </div>
-            <div class="relative flex justify-center">
-                <span class="bg-white px-2 text-sm text-gray-500 dark:bg-black dark:text-gray-400">OR</span>
-            </div>
-        </div>
+{{--        <div class="relative px-4">--}}
+{{--            <div class="absolute inset-0 flex items-center">--}}
+{{--                <div class="w-full border-t border-gray-300 dark:border-gray-700"></div>--}}
+{{--            </div>--}}
+{{--            <div class="relative flex justify-center">--}}
+{{--                <span class="bg-white px-2 text-sm text-gray-500 dark:bg-black dark:text-gray-400">OR</span>--}}
+{{--            </div>--}}
+{{--        </div>--}}
 
-        {{-- URL Section --}}
-        <div class="px-4 py-1">
-            <livewire:ocr.detect-from-url />
-        </div>
+{{--        --}}{{-- URL Section --}}
+{{--        <div class="px-4 py-1">--}}
+{{--            <livewire:ocr.detect-from-url />--}}
+{{--        </div>--}}
 
 {{--        <div class="relative px-4">--}}
 {{--            <div class="absolute inset-0 flex items-center">--}}

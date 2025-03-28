@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('domain')->nullable();
             $table->boolean('is_active')->default(false);
             $table->unsignedSmallInteger('sort')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
 
         $platforms = [
@@ -110,6 +110,7 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'Address', 'sub' => 'address', 'is_active' => 0],
             ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'is_active' => 0],
             ['action_type_id' => 2, 'name' => 'Goo', 'sub' => 'goo', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Chat', 'sub' => 'chat', 'is_active' => 0],
         ];
 
         $counter = 1;

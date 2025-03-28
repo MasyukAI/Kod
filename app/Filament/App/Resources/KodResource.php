@@ -156,7 +156,8 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
-                                    ->icon(fn ($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
+                                    ->extraAttributes(['class' => 'mb-2'])
+                                    ->icon(fn ($record): ?string => $record->is_premium ? 'fluentui-premium-12' : null)
                                     ->size(IconColumn\IconColumnSize::Medium)
                                     ->color('primary'),
                             ]),
@@ -297,6 +298,9 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     $record->password = $data['password'] ?? $record->password;
                     $record->save();
                 })
+                ->color(fn ($record): string => $record->is_secure
+                    ? 'primary'
+                    : 'gray')
                 ->label('')
                 ->extraModalWindowAttributes([
                     'class' => 'action-security',

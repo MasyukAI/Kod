@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignUlid('user_id')->index();
             $table->string('name');
             $table->boolean('personal_company');
-            $table->timestamps();
+            $table->timestampsTz();
         });
 
         $user = DB::table('users')->first();

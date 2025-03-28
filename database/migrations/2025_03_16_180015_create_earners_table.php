@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('plan_id');
             $table->foreignUlid('kod_id');
             $table->boolean('is_current')->default(false);
-            $table->timestamps();
+            $table->timestampsTz();
             $table->index(['kod_id', 'is_current']);
         });
     }

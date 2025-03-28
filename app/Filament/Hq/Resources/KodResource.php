@@ -8,6 +8,7 @@ use App\Filament\Hq\Resources\KodResource\Pages;
 use App\Models\Kod;
 use Exception;
 use Filament\Forms;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -30,46 +31,44 @@ final class KodResource extends Resource
                 Forms\Components\Select::make('user_id')
                     ->relationship('user', 'name')
                     ->required(),
-                Forms\Components\TextInput::make('parent_id')
+                TextInput::make('parent_id')
                     ->numeric()
                     ->default(null),
-                Forms\Components\TextInput::make('preset_id')
+                TextInput::make('preset_id')
                     ->numeric()
                     ->default(null),
-                Forms\Components\TextInput::make('kod')
+                TextInput::make('kod')
                     ->required()
                     ->maxLength(33),
-                Forms\Components\TextInput::make('sub')
+                TextInput::make('sub')
                     ->maxLength(67)
                     ->default(null),
-                Forms\Components\TextInput::make('name')
+                TextInput::make('name')
+                    ->required()
                     ->maxLength(255)
                     ->default(null),
                 Forms\Components\Textarea::make('desc')
                     ->columnSpanFull(),
-                Forms\Components\Toggle::make('is_active')
-                    ->required(),
-                Forms\Components\TextInput::make('is_secure')
+                TextInput::make('is_secure')
                     ->required()
                     ->maxLength(255)
                     ->default(0),
                 Forms\Components\Toggle::make('is_premium')
                     ->required(),
-                Forms\Components\Toggle::make('is_social')
-                    ->required(),
-                Forms\Components\TextInput::make('passcode')
+                TextInput::make('passcode')
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\TextInput::make('password')
+                TextInput::make('password')
                     ->password()
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\TextInput::make('countries')
+                TextInput::make('country')
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\TextInput::make('status')
+                TextInput::make('status')
                     ->maxLength(255)
                     ->default(null),
+                Forms\Components\DateTimePicker::make('expires_at'),
             ]);
     }
 
@@ -127,12 +126,15 @@ final class KodResource extends Resource
                     ->label('Is Private')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
-                Tables\Columns\TextColumn::make('countries')
+                Tables\Columns\TextColumn::make('country')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('status')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
+                Tables\Columns\TextColumn::make('expires_at')
+                    ->dateTime()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

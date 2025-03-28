@@ -36,7 +36,7 @@ final class CreateAuditsTable extends Migration
             $table->ipAddress()->nullable();
             $table->text('user_agent')->nullable();
             $table->text('tags')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->index([$morphPrefix.'_id', $morphPrefix.'_type']);
         });

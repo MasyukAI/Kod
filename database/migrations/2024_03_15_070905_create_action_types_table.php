@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('protocol')->nullable();
             $table->string('action');
             $table->unsignedSmallInteger('sort')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
 
         DB::table('action_types')->insert([

@@ -21,9 +21,9 @@ return new class extends Migration
             $table->jsonb('commission_structure');
             $table->string('attribution_model')->default('last_kod_id');
             $table->unsignedSmallInteger('cookie_expiry');
-            $table->timestamp('expires_at')->nullable();
+            $table->timestampTz('expires_at')->nullable();
             $table->boolean('is_active')->default(false);
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };

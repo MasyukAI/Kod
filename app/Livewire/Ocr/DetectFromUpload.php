@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace App\Livewire\Ocr;
 
 use App\Services\OcrService;
-use Exception;
-use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
+use Throwable;
 
 final class DetectFromUpload extends Component
 {
@@ -54,11 +53,7 @@ final class DetectFromUpload extends Component
         $this->processing = true;
 
         try {
-            // Store the uploaded file and get its relative path
-            $relativePath = $this->image->store('temp');
-
-            // Process the image
-            $result = $this->ocrService->processImage($relativePath);
+            $result = $this->ocrService->processImage($this->image);
 
             $this->detectedText = $result['detectedText'];
             $this->detectedKods = $result['detectedKods'];
@@ -69,22 +64,10 @@ final class DetectFromUpload extends Component
                 $this->dispatch('kod-detected', $this->detectedKods);
             }
 
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->addError('processing', $e->getMessage());
             $this->processing = false;
-        } finally {
-            if (isset($relativePath)) { // Only clean up if the variable was set
-                $this->cleanup($relativePath);
-            }
+            $this->image = null;
         }
-    }
-
-    private function cleanup($relativePath): void
-    {
-        if (Storage::disk('local')->exists($relativePath)) {
-            Storage::disk('local')->delete($relativePath);
-        }
-
-        $this->image = null;
     }
 }

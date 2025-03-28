@@ -12,6 +12,7 @@ use App\Notifications\Hub\LogoDeletedNotification;
 use App\Notifications\Hub\LogoUploadedNotification;
 use App\Notifications\Hub\SubAttachedNotification;
 use App\Notifications\Hub\SubDetachedNotification;
+use App\Notifications\Hub\SubsAttachedNotification;
 use App\Services\ActionTypeParser;
 use Exception;
 use Filament\Actions\StaticAction;
@@ -258,6 +259,16 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
+                    ->attachAnother(function (): bool {
+                        $this->hubIds = $this->record->hub()->pluck('sub_id');
+
+                        $unattachedCount = Kod::where('parent_id', $this->record->id)
+                            ->where('is_active', true)
+                            ->whereNotIn('id', $this->hubIds)
+                            ->count();
+
+                        return count($this->hubIds) - $unattachedCount <= 1;
+                    })
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => new SubAttachedNotification($record, $this->record)())
                     ->recordSelect(function (Select $select): Select {
@@ -285,6 +296,40 @@ final class Hub extends ManageRelatedRecords implements HasForms
                                     ->get()
                             )->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray());
                     }),
+                Action::make('attach-all')
+                    ->after(fn () => $this->forgetCache())
+                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach All</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
+                    ->requiresConfirmation()
+                    ->modalHeading('Attach All Subs')
+                    ->modalDescription('Are you sure you want to attach all active Subs to this Hub?')
+                    ->visible(function (): bool {
+                        $this->hubIds = $this->record->hub()->pluck('sub_id');
+
+                        $unattachedCount = Kod::where('parent_id', $this->record->id)
+                            ->where('is_active', true)
+                            ->whereNotIn('id', $this->hubIds)
+                            ->count();
+
+                        return count($this->hubIds) - $unattachedCount <= 1;
+                    })
+                    ->action(function (): void {
+                        // Get current attached sub IDs
+                        $this->hubIds = $this->record->hub()->pluck('sub_id');
+
+                        // Get all active subs that aren't already attached
+                        $subsToAttach = Kod::where('parent_id', $this->record->id)
+                            ->where('is_active', true)
+                            ->whereNotIn('id', $this->hubIds)
+                            ->pluck('id');
+
+                        // Attach all the subs
+                        $this->record->hub()->attach($subsToAttach);
+
+                        // Single notification for all attached subs
+                        if ($subsToAttach->count() > 0) {
+                            new SubsAttachedNotification($this->record, $subsToAttach->count())();
+                        }
+                    }),
             ])
             ->defaultSort('sort')
             ->paginated(false);
@@ -305,6 +350,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return [
             SpatieMediaLibraryFileUpload::make('logo')
+                ->avatar()
                 ->model($this->record)
                 ->collection('hub-logos-'.$mode)
                 ->disk(app()->isProduction() ? 'cloud' : 'public')

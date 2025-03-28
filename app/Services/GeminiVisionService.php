@@ -67,6 +67,7 @@ final class GeminiVisionService
             'image/webp',
             'image/heic',
             'image/heif',
+            'image/svg+xml', // Need conversion to jpg
         ];
     }
 }

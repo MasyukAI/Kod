@@ -42,7 +42,7 @@ return new class extends Migration
             $table->string('encoding')->nullable();
             $table->string('error_correction')->nullable();
             $table->dateTime('published_at')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
 
         // Fetch all Kod IDs and skip the first one

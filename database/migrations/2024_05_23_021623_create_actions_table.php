@@ -21,7 +21,7 @@ return new class extends Migration
             $table->text('value')->nullable();
             $table->jsonb('message')->nullable();
             $table->boolean('is_active')->default(false)->index();
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };
