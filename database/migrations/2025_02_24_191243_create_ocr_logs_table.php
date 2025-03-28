@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('kods')->nullable()->index(); // Detected KODs (array or JSON)
             $table->string('service')->nullable(); // Service used for detection (e.g., tesseract, google-vision)
             $table->string('mime_type'); // MIME type of processed image
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };

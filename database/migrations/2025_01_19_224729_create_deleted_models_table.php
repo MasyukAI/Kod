@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('model');
             $table->json('values');
 
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->unique(['model', 'key']);
         });

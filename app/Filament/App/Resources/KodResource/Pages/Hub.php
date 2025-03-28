@@ -259,6 +259,16 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
+                    ->attachAnother(function (): bool {
+                        $this->hubIds = $this->record->hub()->pluck('sub_id');
+
+                        $unattachedCount = Kod::where('parent_id', $this->record->id)
+                            ->where('is_active', true)
+                            ->whereNotIn('id', $this->hubIds)
+                            ->count();
+
+                        return count($this->hubIds) - $unattachedCount <= 1;
+                    })
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => new SubAttachedNotification($record, $this->record)())
                     ->recordSelect(function (Select $select): Select {
@@ -340,6 +350,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return [
             SpatieMediaLibraryFileUpload::make('logo')
+                ->avatar()
                 ->model($this->record)
                 ->collection('hub-logos-'.$mode)
                 ->disk(app()->isProduction() ? 'cloud' : 'public')

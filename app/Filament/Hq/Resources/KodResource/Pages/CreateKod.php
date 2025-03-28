@@ -10,4 +10,13 @@ use Filament\Resources\Pages\CreateRecord;
 final class CreateKod extends CreateRecord
 {
     protected static string $resource = KodResource::class;
+
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        if ($data['expires_at'] === null) {
+            $data['expires_at'] = now()->addYear();
+        }
+
+        return $data;
+    }
 }

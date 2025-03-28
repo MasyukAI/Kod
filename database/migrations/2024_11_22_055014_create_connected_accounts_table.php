@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('secret')->nullable(); // OAuth1
             $table->string('refresh_token', 1000)->nullable(); // OAuth2
             $table->dateTime('expires_at')->nullable(); // OAuth2
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->index(['user_id', 'id']);
             $table->index(['provider', 'provider_id']);

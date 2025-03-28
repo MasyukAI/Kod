@@ -18,8 +18,8 @@ return new class extends Migration
             $table->foreignUlid('user_id');
             $table->foreignUlid('payment_method_id')->nullable();
             $table->unsignedBigInteger('amount');
-            $table->timestamp('paid_at');
-            $table->timestamps();
+            $table->timestampTz('paid_at');
+            $table->timestampsTz();
         });
     }
 };

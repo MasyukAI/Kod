@@ -17,20 +17,20 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->timestampTz('email_verified_at')->nullable();
             $table->foreignId('country_id')->nullable()->index();
             $table->foreignUlid('current_company_id')->nullable();
             $table->foreignUlid('current_connected_account_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
             $table->string('password')->nullable();
             $table->rememberToken();
-            $table->timestamps();
+            $table->timestampsTz();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table): void {
             $table->string('email')->primary();
             $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            $table->timestampTz('created_at')->nullable();
         });
 
         DB::table('users')->insert([

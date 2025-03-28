@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('reason')->nullable();
             $table->unsignedBigInteger('price')->nullable();
             $table->unsignedBigInteger('min_price')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };

@@ -20,8 +20,8 @@ return new class extends Migration
             $table->jsonb('details');
             $table->boolean('is_preferred')->default(false);
             $table->string('status')->default('pending');
-            $table->timestamp('verified_at')->nullable();
-            $table->timestamps();
+            $table->timestampTz('verified_at')->nullable();
+            $table->timestampsTz();
         });
     }
 };

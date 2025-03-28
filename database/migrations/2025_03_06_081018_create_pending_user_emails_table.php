@@ -19,7 +19,7 @@ final class CreatePendingUserEmailsTable extends Migration
             $table->string('user_type');
             $table->string('email')->index();
             $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            $table->timestampTz('created_at')->nullable();
         });
     }
 

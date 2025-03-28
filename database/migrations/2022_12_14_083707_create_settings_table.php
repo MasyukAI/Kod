@@ -18,7 +18,7 @@ return new class extends Migration
             $table->boolean('locked')->default(false);
             $table->json('payload');
 
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->unique(['group', 'name']);
         });

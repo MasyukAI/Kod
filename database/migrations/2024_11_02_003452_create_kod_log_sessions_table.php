@@ -32,7 +32,7 @@ return new class extends Migration
             $table->string('browser_version')->nullable();    // e.g., '91.0.4472.77'
             $table->string('browser_engine')->nullable();    // e.g., '91.0.4472.77'
             $table->boolean('is_bot')->default(false);
-            $table->timestamps();
+            $table->timestampsTz();
         });
     }
 };

@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('cart_storage', function (Blueprint $table): void {
             $table->string('id')->index();
             $table->longText('cart_data');
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->primary('id');
         });

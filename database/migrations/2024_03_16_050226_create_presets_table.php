@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('domain')->nullable();
             $table->boolean('is_active')->default(false);
             $table->unsignedSmallInteger('sort')->nullable();
-            $table->timestamps();
+            $table->timestampsTz();
         });
 
         $platforms = [
