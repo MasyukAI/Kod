@@ -28,9 +28,9 @@ final class HorizonServiceProvider extends HorizonApplicationServiceProvider
      *
      * This gate determines who can access Horizon in non-local environments.
      */
-//    #[Override]
-//    protected function gate(): void
-//    {
-//        Gate::define('viewHorizon', fn ($user): bool => $user->hasPermissionTo('view_horizon'));
-//    }
+    #[Override]
+    protected function gate(): void
+    {
+        Gate::define('viewHorizon', fn ($user): bool => $user->hasPermissionTo('view_horizon'));
+    }
 }

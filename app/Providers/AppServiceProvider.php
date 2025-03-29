@@ -54,13 +54,32 @@ final class AppServiceProvider extends ServiceProvider
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
-        if (Schema::hasTable('companies')) {
-            setPermissionsTeamId(Company::first()?->id);
+        try {
+            if (Schema::hasTable('companies')) {
+                $companyId = Company::query()
+                    ->orderBy('id')
+                    ->value('id');
+
+                if ($companyId) {
+                    setPermissionsTeamId($companyId);
+                    \Log::info('Permission team ID set successfully', ['company_id' => $companyId]);
+                } else {
+                    \Log::warning('No company found to set permission team ID');
+                }
+            } else {
+                \Log::warning('Companies table does not exist');
+            }
+        } catch (\Exception $e) {
+            report($e);
+            \Log::error('Failed to set permission team ID', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
         }
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch
-//                ->visible(fn (): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
+                ->visible(fn (): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
                 ->simple()
                 ->excludes(function (): array {
                     if (auth()->user()->hasAnyRole(['super', 'hq'])) {
