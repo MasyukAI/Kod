@@ -22,11 +22,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Begin configuring a new Laravel application instance.
          *
-         * @param string|null $basePath
-         * @return \Illuminate\Foundation\Configuration\ApplicationBuilder 
-         * @static 
+         * @return \Illuminate\Foundation\Configuration\ApplicationBuilder
+         * @static
          */
-        public static function configure($basePath = null)
+        public static function configure(?string $basePath = null)
         {
             return \Illuminate\Foundation\Application::configure($basePath);
         }
@@ -58,10 +57,9 @@ namespace Illuminate\Support\Facades {
          * Run the given array of bootstrap classes.
          *
          * @param string[] $bootstrappers
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bootstrapWith($bootstrappers)
+        public static function bootstrapWith($bootstrappers): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->bootstrapWith($bootstrappers);
@@ -71,10 +69,9 @@ namespace Illuminate\Support\Facades {
          * Register a callback to run after loading the environment.
          *
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function afterLoadingEnvironment($callback)
+        public static function afterLoadingEnvironment($callback): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->afterLoadingEnvironment($callback);
@@ -85,10 +82,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $bootstrapper
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function beforeBootstrapping($bootstrapper, $callback)
+        public static function beforeBootstrapping($bootstrapper, $callback): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->beforeBootstrapping($bootstrapper, $callback);
@@ -99,10 +95,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $bootstrapper
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function afterBootstrapping($bootstrapper, $callback)
+        public static function afterBootstrapping($bootstrapper, $callback): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->afterBootstrapping($bootstrapper, $callback);
@@ -547,10 +542,9 @@ namespace Illuminate\Support\Facades {
          * Register a new registered listener.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function registered($callback)
+        public static function registered($callback): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->registered($callback);
@@ -559,10 +553,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Register all of the configured providers.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function registerConfiguredProviders()
+        public static function registerConfiguredProviders(): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->registerConfiguredProviders();
@@ -624,10 +617,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Load and boot all of the remaining deferred providers.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function loadDeferredProviders()
+        public static function loadDeferredProviders(): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->loadDeferredProviders();
@@ -637,10 +629,9 @@ namespace Illuminate\Support\Facades {
          * Load the provider for a deferred service.
          *
          * @param string $service
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function loadDeferredProvider($service)
+        public static function loadDeferredProvider($service): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->loadDeferredProvider($service);
@@ -651,10 +642,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $provider
          * @param string|null $service
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function registerDeferredProvider($provider, $service = null)
+        public static function registerDeferredProvider($provider, $service = null): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->registerDeferredProvider($provider, $service);
@@ -704,10 +694,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Boot the application's service providers.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function boot()
+        public static function boot(): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->boot();
@@ -717,10 +706,9 @@ namespace Illuminate\Support\Facades {
          * Register a new boot listener.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function booting($callback)
+        public static function booting($callback): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->booting($callback);
@@ -730,10 +718,9 @@ namespace Illuminate\Support\Facades {
          * Register a new "booted" listener.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function booted($callback)
+        public static function booted($callback): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->booted($callback);
@@ -755,10 +742,9 @@ namespace Illuminate\Support\Facades {
          * Handle the incoming HTTP request and send the response to the browser.
          *
          * @param \Illuminate\Http\Request $request
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function handleRequest($request)
+        public static function handleRequest($request): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->handleRequest($request);
@@ -979,10 +965,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Terminate the application.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function terminate()
+        public static function terminate(): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->terminate();
@@ -1029,10 +1014,9 @@ namespace Illuminate\Support\Facades {
          * Set the application's deferred services.
          *
          * @param array $services
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDeferredServices($services)
+        public static function setDeferredServices($services): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->setDeferredServices($services);
@@ -1055,10 +1039,9 @@ namespace Illuminate\Support\Facades {
          * Add an array of services to the application's deferred services.
          *
          * @param array $services
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addDeferredServices($services)
+        public static function addDeferredServices($services): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->addDeferredServices($services);
@@ -1068,10 +1051,9 @@ namespace Illuminate\Support\Facades {
          * Remove an array of services from the application's deferred services.
          *
          * @param array $services
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function removeDeferredServices($services)
+        public static function removeDeferredServices($services): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->removeDeferredServices($services);
@@ -1081,10 +1063,9 @@ namespace Illuminate\Support\Facades {
          * Configure the real-time facade namespace.
          *
          * @param string $namespace
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function provideFacades($namespace)
+        public static function provideFacades($namespace): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->provideFacades($namespace);
@@ -1130,10 +1111,9 @@ namespace Illuminate\Support\Facades {
          * Set the current application locale.
          *
          * @param string $locale
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setLocale($locale)
+        public static function setLocale($locale): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->setLocale($locale);
@@ -1143,10 +1123,9 @@ namespace Illuminate\Support\Facades {
          * Set the current application fallback locale.
          *
          * @param string $fallbackLocale
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setFallbackLocale($fallbackLocale)
+        public static function setFallbackLocale($fallbackLocale): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->setFallbackLocale($fallbackLocale);
@@ -1168,10 +1147,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Register the core class aliases in the container.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function registerCoreContainerAliases()
+        public static function registerCoreContainerAliases(): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->registerCoreContainerAliases();
@@ -1180,10 +1158,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the container of all bindings and resolved instances.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flush()
+        public static function flush(): void
         {
             /** @var \Illuminate\Foundation\Application $instance */
             $instance->flush();
@@ -1221,10 +1198,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $attribute
          * @param \Closure $handler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function whenHasAttribute($attribute, $handler)
+        public static function whenHasAttribute($attribute, $handler): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1258,6 +1234,7 @@ namespace Illuminate\Support\Facades {
          * @return bool 
          * @static 
          */
+        #[\Override]
         public static function resolved($abstract)
         {
             //Method inherited from \Illuminate\Container\Container 
@@ -1299,12 +1276,11 @@ namespace Illuminate\Support\Facades {
          * @param \Closure|string $abstract
          * @param \Closure|string|null $concrete
          * @param bool $shared
-         * @return void 
          * @throws \TypeError
          * @throws ReflectionException
-         * @static 
+         * @static
          */
-        public static function bind($abstract, $concrete = null, $shared = false)
+        public static function bind($abstract, $concrete = null, $shared = false): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1330,10 +1306,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array|string $method
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bindMethod($method, $callback)
+        public static function bindMethod($method, $callback): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1361,10 +1336,9 @@ namespace Illuminate\Support\Facades {
          * @param string $concrete
          * @param \Closure|string $abstract
          * @param \Closure|string $implementation
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addContextualBinding($concrete, $abstract, $implementation)
+        public static function addContextualBinding($concrete, $abstract, $implementation): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1377,10 +1351,9 @@ namespace Illuminate\Support\Facades {
          * @param \Closure|string $abstract
          * @param \Closure|string|null $concrete
          * @param bool $shared
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bindIf($abstract, $concrete = null, $shared = false)
+        public static function bindIf($abstract, $concrete = null, $shared = false): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1392,10 +1365,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|string|null $concrete
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function singleton($abstract, $concrete = null)
+        public static function singleton($abstract, $concrete = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1407,10 +1379,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|string|null $concrete
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function singletonIf($abstract, $concrete = null)
+        public static function singletonIf($abstract, $concrete = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1422,10 +1393,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|string|null $concrete
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function scoped($abstract, $concrete = null)
+        public static function scoped($abstract, $concrete = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1437,10 +1407,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|string|null $concrete
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function scopedIf($abstract, $concrete = null)
+        public static function scopedIf($abstract, $concrete = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1452,11 +1421,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $abstract
          * @param \Closure $closure
-         * @return void 
          * @throws \InvalidArgumentException
-         * @static 
+         * @static
          */
-        public static function extend($abstract, $closure)
+        public static function extend($abstract, $closure): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1484,10 +1452,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array|string $abstracts
          * @param array|mixed $tags
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function tag($abstracts, $tags)
+        public static function tag($abstracts, $tags): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1513,11 +1480,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $abstract
          * @param string $alias
-         * @return void 
          * @throws \LogicException
-         * @static 
+         * @static
          */
-        public static function alias($abstract, $alias)
+        public static function alias($abstract, $alias): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1670,10 +1636,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function beforeResolving($abstract, $callback = null)
+        public static function beforeResolving($abstract, $callback = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1685,10 +1650,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resolving($abstract, $callback = null)
+        public static function resolving($abstract, $callback = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1700,10 +1664,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Closure|string $abstract
          * @param \Closure|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function afterResolving($abstract, $callback = null)
+        public static function afterResolving($abstract, $callback = null): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1715,10 +1678,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $attribute
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function afterResolvingAttribute($attribute, $callback)
+        public static function afterResolvingAttribute($attribute, $callback): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1730,10 +1692,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \ReflectionAttribute[] $attributes
          * @param mixed $object
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function fireAfterResolvingAttributeCallbacks($attributes, $object)
+        public static function fireAfterResolvingAttributeCallbacks($attributes, $object): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1771,10 +1732,9 @@ namespace Illuminate\Support\Facades {
          * Remove all of the extender callbacks for a given type.
          *
          * @param string $abstract
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetExtenders($abstract)
+        public static function forgetExtenders($abstract): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1785,10 +1745,9 @@ namespace Illuminate\Support\Facades {
          * Remove a resolved instance from the instance cache.
          *
          * @param string $abstract
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetInstance($abstract)
+        public static function forgetInstance($abstract): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1798,10 +1757,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Clear all of the instances from the container.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetInstances()
+        public static function forgetInstances(): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1811,10 +1769,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Clear all of the scoped instances from the container.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetScopedInstances()
+        public static function forgetScopedInstances(): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1836,11 +1793,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the shared instance of the container.
          *
-         * @param \Illuminate\Contracts\Container\Container|null $container
-         * @return \Illuminate\Contracts\Container\Container|static 
-         * @static 
+         * @return \Illuminate\Contracts\Container\Container|static
+         * @static
          */
-        public static function setInstance($container = null)
+        public static function setInstance(?\Illuminate\Contracts\Container\Container $container = null)
         {
             //Method inherited from \Illuminate\Container\Container 
             return \Illuminate\Foundation\Application::setInstance($container);
@@ -1879,10 +1835,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetSet($key, $value)
+        public static function offsetSet($key, $value): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1893,10 +1848,9 @@ namespace Illuminate\Support\Facades {
          * Unset the value at a given offset.
          *
          * @param string $key
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetUnset($key)
+        public static function offsetUnset($key): void
         {
             //Method inherited from \Illuminate\Container\Container 
             /** @var \Illuminate\Foundation\Application $instance */
@@ -1909,10 +1863,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Foundation\Application::macro($name, $macro);
         }
@@ -1922,11 +1875,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Foundation\Application::mixin($mixin, $replace);
         }
@@ -1946,10 +1898,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Foundation\Application::flushMacros();
         }
@@ -1993,10 +1944,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Symfony\Component\Console\Input\InputInterface $input
          * @param int $status
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function terminate($input, $status)
+        public static function terminate($input, $status): void
         {
             /** @var \Illuminate\Foundation\Console\Kernel $instance */
             $instance->terminate($input, $status);
@@ -2007,10 +1957,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \DateTimeInterface|\Carbon\CarbonInterval|float|int $threshold
          * @param callable $handler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function whenCommandLifecycleIsLongerThan($threshold, $handler)
+        public static function whenCommandLifecycleIsLongerThan($threshold, $handler): void
         {
             /** @var \Illuminate\Foundation\Console\Kernel $instance */
             $instance->whenCommandLifecycleIsLongerThan($threshold, $handler);
@@ -2058,10 +2007,9 @@ namespace Illuminate\Support\Facades {
          * Register the given command with the console application.
          *
          * @param \Symfony\Component\Console\Command\Command $command
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function registerCommand($command)
+        public static function registerCommand($command): void
         {
             /** @var \Illuminate\Foundation\Console\Kernel $instance */
             $instance->registerCommand($command);
@@ -2124,10 +2072,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Bootstrap the application for artisan commands.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bootstrap()
+        public static function bootstrap(): void
         {
             /** @var \Illuminate\Foundation\Console\Kernel $instance */
             $instance->bootstrap();
@@ -2136,10 +2083,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Bootstrap the application without booting service providers.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bootstrapWithoutBootingProviders()
+        public static function bootstrapWithoutBootingProviders(): void
         {
             /** @var \Illuminate\Foundation\Console\Kernel $instance */
             $instance->bootstrapWithoutBootingProviders();
@@ -2149,10 +2095,9 @@ namespace Illuminate\Support\Facades {
          * Set the Artisan application instance.
          *
          * @param \Illuminate\Console\Application|null $artisan
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setArtisan($artisan)
+        public static function setArtisan($artisan): void
         {
             /** @var \Illuminate\Foundation\Console\Kernel $instance */
             $instance->setArtisan($artisan);
@@ -2262,10 +2207,9 @@ namespace Illuminate\Support\Facades {
          * Set the default guard driver the factory should serve.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function shouldUse($name)
+        public static function shouldUse($name): void
         {
             /** @var \Illuminate\Auth\AuthManager $instance */
             $instance->shouldUse($name);
@@ -2275,10 +2219,9 @@ namespace Illuminate\Support\Facades {
          * Set the default authentication driver name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Auth\AuthManager $instance */
             $instance->setDefaultDriver($name);
@@ -2418,10 +2361,9 @@ namespace Illuminate\Support\Facades {
          * Log a user into the application without firing the Login event.
          *
          * @param \Illuminate\Contracts\Auth\Authenticatable $user
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function quietLogin($user)
+        public static function quietLogin($user): void
         {
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
             $instance->quietLogin($user);
@@ -2432,10 +2374,9 @@ namespace Illuminate\Support\Facades {
          * and without firing the Logout event.
          *
          * @param void
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function quietLogout()
+        public static function quietLogout(): void
         {
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
             $instance->quietLogout();
@@ -2592,10 +2533,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Illuminate\Contracts\Auth\Authenticatable $user
          * @param bool $remember
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function login($user, $remember = false)
+        public static function login($user, $remember = false): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2605,10 +2545,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Log the user out of the application.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function logout()
+        public static function logout(): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2617,13 +2556,12 @@ namespace Illuminate\Support\Facades {
 
         /**
          * Log the user out of the application on their current device only.
-         * 
+         *
          * This method does not cycle the "remember" token.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function logoutCurrentDevice()
+        public static function logoutCurrentDevice(): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2651,10 +2589,9 @@ namespace Illuminate\Support\Facades {
          * Register an authentication attempt event listener.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function attempting($callback)
+        public static function attempting($callback): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2745,10 +2682,9 @@ namespace Illuminate\Support\Facades {
          * Set the cookie creator instance used by the guard.
          *
          * @param \Illuminate\Contracts\Cookie\QueueingFactory $cookie
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setCookieJar($cookie)
+        public static function setCookieJar($cookie): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2772,10 +2708,9 @@ namespace Illuminate\Support\Facades {
          * Set the event dispatcher instance.
          *
          * @param \Illuminate\Contracts\Events\Dispatcher $events
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDispatcher($events)
+        public static function setDispatcher($events): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2945,10 +2880,9 @@ namespace Illuminate\Support\Facades {
          * Set the user provider used by the guard.
          *
          * @param \Illuminate\Contracts\Auth\UserProvider $provider
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setProvider($provider)
+        public static function setProvider($provider): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             /** @var \Lab404\Impersonate\Guard\SessionGuard $instance */
@@ -2961,10 +2895,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             \Lab404\Impersonate\Guard\SessionGuard::macro($name, $macro);
@@ -2975,11 +2908,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             \Lab404\Impersonate\Guard\SessionGuard::mixin($mixin, $replace);
@@ -3001,10 +2933,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             //Method inherited from \Illuminate\Auth\SessionGuard 
             \Lab404\Impersonate\Guard\SessionGuard::flushMacros();
@@ -3021,10 +2952,9 @@ namespace Illuminate\Support\Facades {
          * Compile the view at the given path.
          *
          * @param string|null $path
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function compile($path = null)
+        public static function compile($path = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->compile($path);
@@ -3046,10 +2976,9 @@ namespace Illuminate\Support\Facades {
          * Set the path currently being compiled.
          *
          * @param string $path
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setPath($path)
+        public static function setPath($path): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->setPath($path);
@@ -3085,11 +3014,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Render a component instance to HTML.
          *
-         * @param \Illuminate\View\Component $component
-         * @return string 
-         * @static 
+         * @return string
+         * @static
          */
-        public static function renderComponent($component)
+        public static function renderComponent(\Illuminate\View\Component $component)
         {
             return \Illuminate\View\Compilers\BladeCompiler::renderComponent($component);
         }
@@ -3111,10 +3039,9 @@ namespace Illuminate\Support\Facades {
          * Register a custom Blade compiler.
          *
          * @param callable $compiler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function extend($compiler)
+        public static function extend($compiler): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->extend($compiler);
@@ -3137,10 +3064,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $name
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function if($name, $callback)
+        public static function if($name, $callback): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->if($name, $callback);
@@ -3166,10 +3092,9 @@ namespace Illuminate\Support\Facades {
          * @param string $class
          * @param string|null $alias
          * @param string $prefix
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function component($class, $alias = null, $prefix = '')
+        public static function component($class, $alias = null, $prefix = ''): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->component($class, $alias, $prefix);
@@ -3180,10 +3105,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array $components
          * @param string $prefix
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function components($components, $prefix = '')
+        public static function components($components, $prefix = ''): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->components($components, $prefix);
@@ -3206,10 +3130,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $path
          * @param string|null $prefix
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function anonymousComponentPath($path, $prefix = null)
+        public static function anonymousComponentPath($path, $prefix = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->anonymousComponentPath($path, $prefix);
@@ -3220,10 +3143,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $directory
          * @param string|null $prefix
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function anonymousComponentNamespace($directory, $prefix = null)
+        public static function anonymousComponentNamespace($directory, $prefix = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->anonymousComponentNamespace($directory, $prefix);
@@ -3234,10 +3156,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $namespace
          * @param string $prefix
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function componentNamespace($namespace, $prefix)
+        public static function componentNamespace($namespace, $prefix): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->componentNamespace($namespace, $prefix);
@@ -3284,10 +3205,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $path
          * @param string|null $alias
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function aliasComponent($path, $alias = null)
+        public static function aliasComponent($path, $alias = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->aliasComponent($path, $alias);
@@ -3298,10 +3218,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $path
          * @param string|null $alias
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function include($path, $alias = null)
+        public static function include($path, $alias = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->include($path, $alias);
@@ -3312,10 +3231,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $path
          * @param string|null $alias
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function aliasInclude($path, $alias = null)
+        public static function aliasInclude($path, $alias = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->aliasInclude($path, $alias);
@@ -3326,11 +3244,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $name
          * @param callable $handler
-         * @return void 
          * @throws \InvalidArgumentException
-         * @static 
+         * @static
          */
-        public static function bindDirective($name, $handler)
+        public static function bindDirective($name, $handler): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->bindDirective($name, $handler);
@@ -3342,11 +3259,10 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param callable $handler
          * @param bool $bind
-         * @return void 
          * @throws \InvalidArgumentException
-         * @static 
+         * @static
          */
-        public static function directive($name, $handler, $bind = false)
+        public static function directive($name, $handler, $bind = false): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->directive($name, $handler, $bind);
@@ -3381,10 +3297,9 @@ namespace Illuminate\Support\Facades {
          * Register a new precompiler.
          *
          * @param callable $precompiler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function precompiler($precompiler)
+        public static function precompiler($precompiler): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->precompiler($precompiler);
@@ -3394,10 +3309,9 @@ namespace Illuminate\Support\Facades {
          * Set the echo format to be used by the compiler.
          *
          * @param string $format
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setEchoFormat($format)
+        public static function setEchoFormat($format): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->setEchoFormat($format);
@@ -3406,10 +3320,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the "echo" format to double encode entities.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function withDoubleEncoding()
+        public static function withDoubleEncoding(): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->withDoubleEncoding();
@@ -3418,10 +3331,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the "echo" format to not double encode entities.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function withoutDoubleEncoding()
+        public static function withoutDoubleEncoding(): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->withoutDoubleEncoding();
@@ -3430,10 +3342,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Indicate that component tags should not be compiled.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function withoutComponentTags()
+        public static function withoutComponentTags(): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->withoutComponentTags();
@@ -3471,11 +3382,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Get a new component hash for a component name.
          *
-         * @param string $component
-         * @return string 
-         * @static 
+         * @return string
+         * @static
          */
-        public static function newComponentHash($component)
+        public static function newComponentHash(string $component)
         {
             return \Illuminate\View\Compilers\BladeCompiler::newComponentHash($component);
         }
@@ -3483,14 +3393,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Compile a class component opening.
          *
-         * @param string $component
-         * @param string $alias
-         * @param string $data
-         * @param string $hash
-         * @return string 
-         * @static 
+         * @return string
+         * @static
          */
-        public static function compileClassComponentOpening($component, $alias, $data, $hash)
+        public static function compileClassComponentOpening(string $component, string $alias, string $data, string $hash)
         {
             return \Illuminate\View\Compilers\BladeCompiler::compileClassComponentOpening($component, $alias, $data, $hash);
         }
@@ -3536,10 +3442,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|callable $class
          * @param callable|null $handler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function stringable($class, $handler = null)
+        public static function stringable($class, $handler = null): void
         {
             /** @var \Illuminate\View\Compilers\BladeCompiler $instance */
             $instance->stringable($class, $handler);
@@ -3590,10 +3495,9 @@ namespace Illuminate\Support\Facades {
          * Register the routes for handling broadcast channel authentication and sockets.
          *
          * @param array|null $attributes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function routes($attributes = null)
+        public static function routes($attributes = null): void
         {
             /** @var \Illuminate\Broadcasting\BroadcastManager $instance */
             $instance->routes($attributes);
@@ -3603,10 +3507,9 @@ namespace Illuminate\Support\Facades {
          * Register the routes for handling broadcast user authentication.
          *
          * @param array|null $attributes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function userRoutes($attributes = null)
+        public static function userRoutes($attributes = null): void
         {
             /** @var \Illuminate\Broadcasting\BroadcastManager $instance */
             $instance->userRoutes($attributes);
@@ -3614,14 +3517,13 @@ namespace Illuminate\Support\Facades {
 
         /**
          * Register the routes for handling broadcast authentication and sockets.
-         * 
+         *
          * Alias of "routes" method.
          *
          * @param array|null $attributes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function channelRoutes($attributes = null)
+        public static function channelRoutes($attributes = null): void
         {
             /** @var \Illuminate\Broadcasting\BroadcastManager $instance */
             $instance->channelRoutes($attributes);
@@ -3690,10 +3592,9 @@ namespace Illuminate\Support\Facades {
          * Queue the given event for broadcast.
          *
          * @param mixed $event
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function queue($event)
+        public static function queue($event): void
         {
             /** @var \Illuminate\Broadcasting\BroadcastManager $instance */
             $instance->queue($event);
@@ -3767,10 +3668,9 @@ namespace Illuminate\Support\Facades {
          * Set the default driver name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Broadcasting\BroadcastManager $instance */
             $instance->setDefaultDriver($name);
@@ -3780,10 +3680,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect the given disk and remove from local cache.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function purge($name = null)
+        public static function purge($name = null): void
         {
             /** @var \Illuminate\Broadcasting\BroadcastManager $instance */
             $instance->purge($name);
@@ -3975,10 +3874,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param mixed $command
          * @param mixed $handler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function dispatchAfterResponse($command, $handler = null)
+        public static function dispatchAfterResponse($command, $handler = null): void
         {
             /** @var \Illuminate\Bus\Dispatcher $instance */
             $instance->dispatchAfterResponse($command, $handler);
@@ -4028,10 +3926,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatched($command, $callback = null)
+        public static function assertDispatched($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatched($command, $callback);
@@ -4042,10 +3939,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param int $times
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedTimes($command, $times = 1)
+        public static function assertDispatchedTimes($command, $times = 1): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatchedTimes($command, $times);
@@ -4056,10 +3952,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotDispatched($command, $callback = null)
+        public static function assertNotDispatched($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNotDispatched($command, $callback);
@@ -4068,10 +3963,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no jobs were dispatched.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingDispatched()
+        public static function assertNothingDispatched(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNothingDispatched();
@@ -4082,10 +3976,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedSync($command, $callback = null)
+        public static function assertDispatchedSync($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatchedSync($command, $callback);
@@ -4096,10 +3989,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param int $times
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedSyncTimes($command, $times = 1)
+        public static function assertDispatchedSyncTimes($command, $times = 1): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatchedSyncTimes($command, $times);
@@ -4110,10 +4002,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotDispatchedSync($command, $callback = null)
+        public static function assertNotDispatchedSync($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNotDispatchedSync($command, $callback);
@@ -4124,10 +4015,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedAfterResponse($command, $callback = null)
+        public static function assertDispatchedAfterResponse($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatchedAfterResponse($command, $callback);
@@ -4138,10 +4028,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param int $times
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedAfterResponseTimes($command, $times = 1)
+        public static function assertDispatchedAfterResponseTimes($command, $times = 1): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatchedAfterResponseTimes($command, $times);
@@ -4152,10 +4041,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotDispatchedAfterResponse($command, $callback = null)
+        public static function assertNotDispatchedAfterResponse($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNotDispatchedAfterResponse($command, $callback);
@@ -4165,10 +4053,9 @@ namespace Illuminate\Support\Facades {
          * Assert if a chain of jobs was dispatched.
          *
          * @param array $expectedChain
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertChained($expectedChain)
+        public static function assertChained($expectedChain): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertChained($expectedChain);
@@ -4177,10 +4064,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert no chained jobs was dispatched.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingChained()
+        public static function assertNothingChained(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNothingChained();
@@ -4191,10 +4077,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $command
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedWithoutChain($command, $callback = null)
+        public static function assertDispatchedWithoutChain($command, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertDispatchedWithoutChain($command, $callback);
@@ -4217,10 +4102,9 @@ namespace Illuminate\Support\Facades {
          * Assert if a batch was dispatched based on a truth-test callback.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertBatched($callback)
+        public static function assertBatched($callback): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertBatched($callback);
@@ -4230,10 +4114,9 @@ namespace Illuminate\Support\Facades {
          * Assert the number of batches that have been dispatched.
          *
          * @param int $count
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertBatchCount($count)
+        public static function assertBatchCount($count): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertBatchCount($count);
@@ -4242,10 +4125,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no batched jobs were dispatched.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingBatched()
+        public static function assertNothingBatched(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNothingBatched();
@@ -4254,10 +4136,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no jobs were dispatched, chained, or batched.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingPlaced()
+        public static function assertNothingPlaced(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\BusFake $instance */
             $instance->assertNothingPlaced();
@@ -4486,10 +4367,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Re-set the event dispatcher on all resolved cache repositories.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function refreshEventDispatcher()
+        public static function refreshEventDispatcher(): void
         {
             /** @var \Illuminate\Cache\CacheManager $instance */
             $instance->refreshEventDispatcher();
@@ -4511,10 +4391,9 @@ namespace Illuminate\Support\Facades {
          * Set the default cache driver name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Cache\CacheManager $instance */
             $instance->setDefaultDriver($name);
@@ -4537,10 +4416,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect the given driver and remove from local cache.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function purge($name = null)
+        public static function purge($name = null): void
         {
             /** @var \Illuminate\Cache\CacheManager $instance */
             $instance->purge($name);
@@ -5013,10 +4891,9 @@ namespace Illuminate\Support\Facades {
          * Set the event dispatcher instance.
          *
          * @param \Illuminate\Contracts\Events\Dispatcher $events
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setEventDispatcher($events)
+        public static function setEventDispatcher($events): void
         {
             /** @var \Illuminate\Cache\Repository $instance */
             $instance->setEventDispatcher($events);
@@ -5053,10 +4930,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetSet($key, $value)
+        public static function offsetSet($key, $value): void
         {
             /** @var \Illuminate\Cache\Repository $instance */
             $instance->offsetSet($key, $value);
@@ -5066,10 +4942,9 @@ namespace Illuminate\Support\Facades {
          * Remove an item from the cache.
          *
          * @param string $key
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetUnset($key)
+        public static function offsetUnset($key): void
         {
             /** @var \Illuminate\Cache\Repository $instance */
             $instance->offsetUnset($key);
@@ -5081,10 +4956,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Cache\Repository::macro($name, $macro);
         }
@@ -5094,11 +4968,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Cache\Repository::mixin($mixin, $replace);
         }
@@ -5118,10 +4991,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Cache\Repository::flushMacros();
         }
@@ -5185,10 +5057,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Remove all expired tag set entries.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushStaleTags()
+        public static function flushStaleTags(): void
         {
             /** @var \Illuminate\Cache\RedisStore $instance */
             $instance->flushStaleTags();
@@ -5222,10 +5093,9 @@ namespace Illuminate\Support\Facades {
          * Specify the name of the connection that should be used to store data.
          *
          * @param string $connection
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setConnection($connection)
+        public static function setConnection($connection): void
         {
             /** @var \Illuminate\Cache\RedisStore $instance */
             $instance->setConnection($connection);
@@ -5272,10 +5142,9 @@ namespace Illuminate\Support\Facades {
          * Set the cache key prefix.
          *
          * @param string $prefix
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setPrefix($prefix)
+        public static function setPrefix($prefix): void
         {
             /** @var \Illuminate\Cache\RedisStore $instance */
             $instance->setPrefix($prefix);
@@ -5359,10 +5228,9 @@ namespace Illuminate\Support\Facades {
          * Set the default instance name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultInstance($name)
+        public static function setDefaultInstance($name): void
         {
             /** @var \Illuminate\Concurrency\ConcurrencyManager $instance */
             $instance->setDefaultInstance($name);
@@ -5413,10 +5281,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect the given instance and remove from local cache.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function purge($name = null)
+        public static function purge($name = null): void
         {
             //Method inherited from \Illuminate\Support\MultipleInstanceManager 
             /** @var \Illuminate\Concurrency\ConcurrencyManager $instance */
@@ -5575,10 +5442,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array|string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function set($key, $value = null)
+        public static function set($key, $value = null): void
         {
             /** @var \Illuminate\Config\Repository $instance */
             $instance->set($key, $value);
@@ -5589,10 +5455,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function prepend($key, $value)
+        public static function prepend($key, $value): void
         {
             /** @var \Illuminate\Config\Repository $instance */
             $instance->prepend($key, $value);
@@ -5603,10 +5468,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function push($key, $value)
+        public static function push($key, $value): void
         {
             /** @var \Illuminate\Config\Repository $instance */
             $instance->push($key, $value);
@@ -5655,10 +5519,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetSet($key, $value)
+        public static function offsetSet($key, $value): void
         {
             /** @var \Illuminate\Config\Repository $instance */
             $instance->offsetSet($key, $value);
@@ -5668,10 +5531,9 @@ namespace Illuminate\Support\Facades {
          * Unset a configuration option.
          *
          * @param string $key
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetUnset($key)
+        public static function offsetUnset($key): void
         {
             /** @var \Illuminate\Config\Repository $instance */
             $instance->offsetUnset($key);
@@ -5683,10 +5545,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Config\Repository::macro($name, $macro);
         }
@@ -5696,11 +5557,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Config\Repository::mixin($mixin, $replace);
         }
@@ -5720,10 +5580,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Config\Repository::flushMacros();
         }
@@ -6239,10 +6098,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Log\Context\Repository::macro($name, $macro);
         }
@@ -6252,11 +6110,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Log\Context\Repository::mixin($mixin, $replace);
         }
@@ -6276,10 +6133,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Log\Context\Repository::flushMacros();
         }
@@ -6393,10 +6249,9 @@ namespace Illuminate\Support\Facades {
          * Queue a cookie to send with the next response.
          *
          * @param mixed $parameters
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function queue(...$parameters)
+        public static function queue(...$parameters): void
         {
             /** @var \Illuminate\Cookie\CookieJar $instance */
             $instance->queue(...$parameters);
@@ -6408,10 +6263,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param string|null $path
          * @param string|null $domain
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function expire($name, $path = null, $domain = null)
+        public static function expire($name, $path = null, $domain = null): void
         {
             /** @var \Illuminate\Cookie\CookieJar $instance */
             $instance->expire($name, $path, $domain);
@@ -6422,10 +6276,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $name
          * @param string|null $path
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function unqueue($name, $path = null)
+        public static function unqueue($name, $path = null): void
         {
             /** @var \Illuminate\Cookie\CookieJar $instance */
             $instance->unqueue($name, $path);
@@ -6477,10 +6330,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Cookie\CookieJar::macro($name, $macro);
         }
@@ -6490,11 +6342,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Cookie\CookieJar::mixin($mixin, $replace);
         }
@@ -6514,10 +6365,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Cookie\CookieJar::flushMacros();
         }
@@ -6757,10 +6607,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Use the default date class when generating dates.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useDefault()
+        public static function useDefault(): void
         {
             \Illuminate\Support\DateFactory::useDefault();
         }
@@ -6768,11 +6617,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Execute the given callable on each date creation.
          *
-         * @param callable $callable
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useCallable($callable)
+        public static function useCallable(callable $callable): void
         {
             \Illuminate\Support\DateFactory::useCallable($callable);
         }
@@ -6781,10 +6628,9 @@ namespace Illuminate\Support\Facades {
          * Use the given date type (class) when generating dates.
          *
          * @param string $dateClass
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useClass($dateClass)
+        public static function useClass($dateClass): void
         {
             \Illuminate\Support\DateFactory::useClass($dateClass);
         }
@@ -6793,10 +6639,9 @@ namespace Illuminate\Support\Facades {
          * Use the given Carbon factory when generating dates.
          *
          * @param object $factory
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useFactory($factory)
+        public static function useFactory($factory): void
         {
             \Illuminate\Support\DateFactory::useFactory($factory);
         }
@@ -6837,11 +6682,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Calculate the dynamic connection name for an on-demand connection based on its configuration.
          *
-         * @param array $config
-         * @return string 
-         * @static 
+         * @return string
+         * @static
          */
-        public static function calculateDynamicConnectionName($config)
+        public static function calculateDynamicConnectionName(array $config)
         {
             return \Illuminate\Database\DatabaseManager::calculateDynamicConnectionName($config);
         }
@@ -6865,10 +6709,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect from the given database and remove from local cache.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function purge($name = null)
+        public static function purge($name = null): void
         {
             /** @var \Illuminate\Database\DatabaseManager $instance */
             $instance->purge($name);
@@ -6878,10 +6721,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect from the given database.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function disconnect($name = null)
+        public static function disconnect($name = null): void
         {
             /** @var \Illuminate\Database\DatabaseManager $instance */
             $instance->disconnect($name);
@@ -6930,10 +6772,9 @@ namespace Illuminate\Support\Facades {
          * Set the default connection name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultConnection($name)
+        public static function setDefaultConnection($name): void
         {
             /** @var \Illuminate\Database\DatabaseManager $instance */
             $instance->setDefaultConnection($name);
@@ -6968,10 +6809,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $name
          * @param callable $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function extend($name, $resolver)
+        public static function extend($name, $resolver): void
         {
             /** @var \Illuminate\Database\DatabaseManager $instance */
             $instance->extend($name, $resolver);
@@ -6981,10 +6821,9 @@ namespace Illuminate\Support\Facades {
          * Remove an extension connection resolver.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetExtension($name)
+        public static function forgetExtension($name): void
         {
             /** @var \Illuminate\Database\DatabaseManager $instance */
             $instance->forgetExtension($name);
@@ -7006,10 +6845,9 @@ namespace Illuminate\Support\Facades {
          * Set the database reconnector callback.
          *
          * @param callable $reconnector
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setReconnector($reconnector)
+        public static function setReconnector($reconnector): void
         {
             /** @var \Illuminate\Database\DatabaseManager $instance */
             $instance->setReconnector($reconnector);
@@ -7034,10 +6872,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Database\DatabaseManager::macro($name, $macro);
         }
@@ -7047,11 +6884,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Database\DatabaseManager::mixin($mixin, $replace);
         }
@@ -7071,10 +6907,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Database\DatabaseManager::flushMacros();
         }
@@ -7135,10 +6970,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the query grammar to the default implementation.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useDefaultQueryGrammar()
+        public static function useDefaultQueryGrammar(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7148,10 +6982,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the schema grammar to the default implementation.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useDefaultSchemaGrammar()
+        public static function useDefaultSchemaGrammar(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7161,10 +6994,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the query post processor to the default implementation.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useDefaultPostProcessor()
+        public static function useDefaultPostProcessor(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7430,10 +7262,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \PDOStatement $statement
          * @param array $bindings
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bindValues($statement, $bindings)
+        public static function bindValues($statement, $bindings): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7460,10 +7291,9 @@ namespace Illuminate\Support\Facades {
          * @param string $query
          * @param array $bindings
          * @param float|null $time
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function logQuery($query, $bindings, $time = null)
+        public static function logQuery($query, $bindings, $time = null): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7475,10 +7305,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \DateTimeInterface|\Carbon\CarbonInterval|float|int $threshold
          * @param callable $handler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function whenQueryingForLongerThan($threshold, $handler)
+        public static function whenQueryingForLongerThan($threshold, $handler): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7488,10 +7317,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Allow all the query duration handlers to run again, even if they have already run.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function allowQueryDurationHandlersToRunAgain()
+        public static function allowQueryDurationHandlersToRunAgain(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7514,10 +7342,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Reset the duration of all run queries.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resetTotalQueryDuration()
+        public static function resetTotalQueryDuration(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7527,10 +7354,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Reconnect to the database if a PDO connection is missing.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function reconnectIfMissingConnection()
+        public static function reconnectIfMissingConnection(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7569,10 +7395,9 @@ namespace Illuminate\Support\Facades {
          * Register a database query listener with the connection.
          *
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function listen($callback)
+        public static function listen($callback): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7625,10 +7450,9 @@ namespace Illuminate\Support\Facades {
          * Indicate if any records have been modified.
          *
          * @param bool $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function recordsHaveBeenModified($value = true)
+        public static function recordsHaveBeenModified($value = true): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7652,10 +7476,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Reset the record modification state.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetRecordModificationState()
+        public static function forgetRecordModificationState(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7920,10 +7743,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Unset the event dispatcher for this connection.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function unsetEventDispatcher()
+        public static function unsetEventDispatcher(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7947,10 +7769,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Unset the transaction manager for this connection.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function unsetTransactionManager()
+        public static function unsetTransactionManager(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -7999,10 +7820,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Clear the query log.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushQueryLog()
+        public static function flushQueryLog(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8012,10 +7832,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Enable the query log on the connection.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function enableQueryLog()
+        public static function enableQueryLog(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8025,10 +7844,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Disable the query log on the connection.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function disableQueryLog()
+        public static function disableQueryLog(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8147,11 +7965,9 @@ namespace Illuminate\Support\Facades {
          * Register a connection resolver.
          *
          * @param string $driver
-         * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resolverFor($driver, $callback)
+        public static function resolverFor($driver, \Closure $callback): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             \Illuminate\Database\PostgresConnection::resolverFor($driver, $callback);
@@ -8192,11 +8008,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Start a new database transaction.
          *
-         * @return void 
          * @throws \Throwable
-         * @static 
+         * @static
          */
-        public static function beginTransaction()
+        public static function beginTransaction(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8206,11 +8021,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Commit the active database transaction.
          *
-         * @return void 
          * @throws \Throwable
-         * @static 
+         * @static
          */
-        public static function commit()
+        public static function commit(): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8221,11 +8035,10 @@ namespace Illuminate\Support\Facades {
          * Rollback the active database transaction.
          *
          * @param int|null $toLevel
-         * @return void 
          * @throws \Throwable
-         * @static 
+         * @static
          */
-        public static function rollBack($toLevel = null)
+        public static function rollBack($toLevel = null): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8249,11 +8062,10 @@ namespace Illuminate\Support\Facades {
          * Execute the callback after a transaction commits.
          *
          * @param callable $callback
-         * @return void 
          * @throws \RuntimeException
-         * @static 
+         * @static
          */
-        public static function afterCommit($callback)
+        public static function afterCommit($callback): void
         {
             //Method inherited from \Illuminate\Database\Connection 
             /** @var \Illuminate\Database\PostgresConnection $instance */
@@ -8273,10 +8085,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Illuminate\Events\Queued\Closure|callable|array|class-string|string $events
          * @param \Illuminate\Events\Queued\Closure|callable|array|class-string|null $listener
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function listen($events, $listener = null)
+        public static function listen($events, $listener = null): void
         {
             /** @var \Illuminate\Events\Dispatcher $instance */
             $instance->listen($events, $listener);
@@ -8313,10 +8124,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $event
          * @param object|array $payload
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function push($event, $payload = [])
+        public static function push($event, $payload = []): void
         {
             /** @var \Illuminate\Events\Dispatcher $instance */
             $instance->push($event, $payload);
@@ -8326,10 +8136,9 @@ namespace Illuminate\Support\Facades {
          * Flush a set of pushed events.
          *
          * @param string $event
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flush($event)
+        public static function flush($event): void
         {
             /** @var \Illuminate\Events\Dispatcher $instance */
             $instance->flush($event);
@@ -8339,10 +8148,9 @@ namespace Illuminate\Support\Facades {
          * Register an event subscriber with the dispatcher.
          *
          * @param object|string $subscriber
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function subscribe($subscriber)
+        public static function subscribe($subscriber): void
         {
             /** @var \Illuminate\Events\Dispatcher $instance */
             $instance->subscribe($subscriber);
@@ -8422,10 +8230,9 @@ namespace Illuminate\Support\Facades {
          * Remove a set of listeners from the dispatcher.
          *
          * @param string $event
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forget($event)
+        public static function forget($event): void
         {
             /** @var \Illuminate\Events\Dispatcher $instance */
             $instance->forget($event);
@@ -8434,10 +8241,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Forget all of the pushed listeners.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetPushed()
+        public static function forgetPushed(): void
         {
             /** @var \Illuminate\Events\Dispatcher $instance */
             $instance->forgetPushed();
@@ -8487,10 +8293,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Events\Dispatcher::macro($name, $macro);
         }
@@ -8500,11 +8305,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Events\Dispatcher::mixin($mixin, $replace);
         }
@@ -8524,10 +8328,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Events\Dispatcher::flushMacros();
         }
@@ -8550,10 +8353,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $expectedEvent
          * @param string|array $expectedListener
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertListening($expectedEvent, $expectedListener)
+        public static function assertListening($expectedEvent, $expectedListener): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\EventFake $instance */
             $instance->assertListening($expectedEvent, $expectedListener);
@@ -8564,10 +8366,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $event
          * @param callable|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatched($event, $callback = null)
+        public static function assertDispatched($event, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\EventFake $instance */
             $instance->assertDispatched($event, $callback);
@@ -8578,10 +8379,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $event
          * @param int $times
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertDispatchedTimes($event, $times = 1)
+        public static function assertDispatchedTimes($event, $times = 1): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\EventFake $instance */
             $instance->assertDispatchedTimes($event, $times);
@@ -8592,10 +8392,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $event
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotDispatched($event, $callback = null)
+        public static function assertNotDispatched($event, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\EventFake $instance */
             $instance->assertNotDispatched($event, $callback);
@@ -8604,10 +8403,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no events were dispatched.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingDispatched()
+        public static function assertNothingDispatched(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\EventFake $instance */
             $instance->assertNothingDispatched();
@@ -8808,10 +8606,9 @@ namespace Illuminate\Support\Facades {
          * @param string $path
          * @param string $content
          * @param int|null $mode
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function replace($path, $content, $mode = null)
+        public static function replace($path, $content, $mode = null): void
         {
             /** @var \Illuminate\Filesystem\Filesystem $instance */
             $instance->replace($path, $content, $mode);
@@ -8823,10 +8620,9 @@ namespace Illuminate\Support\Facades {
          * @param array|string $search
          * @param array|string $replace
          * @param string $path
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function replaceInFile($search, $replace, $path)
+        public static function replaceInFile($search, $replace, $path): void
         {
             /** @var \Illuminate\Filesystem\Filesystem $instance */
             $instance->replaceInFile($search, $replace, $path);
@@ -8935,11 +8731,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $target
          * @param string $link
-         * @return void 
          * @throws \RuntimeException
-         * @static 
+         * @static
          */
-        public static function relativeLink($target, $link)
+        public static function relativeLink($target, $link): void
         {
             /** @var \Illuminate\Filesystem\Filesystem $instance */
             $instance->relativeLink($target, $link);
@@ -9204,10 +8999,9 @@ namespace Illuminate\Support\Facades {
          * @param string $path
          * @param int $mode
          * @param bool $recursive
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function ensureDirectoryExists($path, $mode = 493, $recursive = true)
+        public static function ensureDirectoryExists($path, $mode = 493, $recursive = true): void
         {
             /** @var \Illuminate\Filesystem\Filesystem $instance */
             $instance->ensureDirectoryExists($path, $mode, $recursive);
@@ -9341,10 +9135,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Filesystem\Filesystem::macro($name, $macro);
         }
@@ -9354,11 +9147,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Filesystem\Filesystem::mixin($mixin, $replace);
         }
@@ -9378,10 +9170,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Filesystem\Filesystem::flushMacros();
         }
@@ -10230,10 +10021,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Illuminate\Http\Client\Request $request
          * @param \Illuminate\Http\Client\Response|null $response
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function recordRequestResponsePair($request, $response)
+        public static function recordRequestResponsePair($request, $response): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->recordRequestResponsePair($request, $response);
@@ -10243,10 +10033,9 @@ namespace Illuminate\Support\Facades {
          * Assert that a request / response pair was recorded matching a given truth test.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSent($callback)
+        public static function assertSent($callback): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->assertSent($callback);
@@ -10256,10 +10045,9 @@ namespace Illuminate\Support\Facades {
          * Assert that the given request was sent in the given order.
          *
          * @param array $callbacks
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSentInOrder($callbacks)
+        public static function assertSentInOrder($callbacks): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->assertSentInOrder($callbacks);
@@ -10269,10 +10057,9 @@ namespace Illuminate\Support\Facades {
          * Assert that a request / response pair was not recorded matching a given truth test.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotSent($callback)
+        public static function assertNotSent($callback): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->assertNotSent($callback);
@@ -10281,10 +10068,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no request / response pair was recorded.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingSent()
+        public static function assertNothingSent(): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->assertNothingSent();
@@ -10294,10 +10080,9 @@ namespace Illuminate\Support\Facades {
          * Assert how many requests have been recorded.
          *
          * @param int $count
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSentCount($count)
+        public static function assertSentCount($count): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->assertSentCount($count);
@@ -10306,10 +10091,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that every created response sequence is empty.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSequencesAreEmpty()
+        public static function assertSequencesAreEmpty(): void
         {
             /** @var \Illuminate\Http\Client\Factory $instance */
             $instance->assertSequencesAreEmpty();
@@ -10370,10 +10154,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Http\Client\Factory::macro($name, $macro);
         }
@@ -10383,11 +10166,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Http\Client\Factory::mixin($mixin, $replace);
         }
@@ -10407,10 +10189,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Http\Client\Factory::flushMacros();
         }
@@ -10504,10 +10285,9 @@ namespace Illuminate\Support\Facades {
          * @param array $lines
          * @param string $locale
          * @param string $namespace
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addLines($lines, $locale, $namespace = '*')
+        public static function addLines($lines, $locale, $namespace = '*'): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->addLines($lines, $locale, $namespace);
@@ -10519,10 +10299,9 @@ namespace Illuminate\Support\Facades {
          * @param string $namespace
          * @param string $group
          * @param string $locale
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function load($namespace, $group, $locale)
+        public static function load($namespace, $group, $locale): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->load($namespace, $group, $locale);
@@ -10546,10 +10325,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $namespace
          * @param string $hint
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addNamespace($namespace, $hint)
+        public static function addNamespace($namespace, $hint): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->addNamespace($namespace, $hint);
@@ -10559,10 +10337,9 @@ namespace Illuminate\Support\Facades {
          * Add a new path to the loader.
          *
          * @param string $path
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addPath($path)
+        public static function addPath($path): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->addPath($path);
@@ -10572,10 +10349,9 @@ namespace Illuminate\Support\Facades {
          * Add a new JSON path to the loader.
          *
          * @param string $path
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addJsonPath($path)
+        public static function addJsonPath($path): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->addJsonPath($path);
@@ -10598,10 +10374,9 @@ namespace Illuminate\Support\Facades {
          * Specify a callback that should be invoked to determined the applicable locale array.
          *
          * @param callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function determineLocalesUsing($callback)
+        public static function determineLocalesUsing($callback): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->determineLocalesUsing($callback);
@@ -10623,10 +10398,9 @@ namespace Illuminate\Support\Facades {
          * Set the message selector instance.
          *
          * @param \Illuminate\Translation\MessageSelector $selector
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setSelector($selector)
+        public static function setSelector($selector): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->setSelector($selector);
@@ -10672,11 +10446,10 @@ namespace Illuminate\Support\Facades {
          * Set the default locale.
          *
          * @param string $locale
-         * @return void 
          * @throws \InvalidArgumentException
-         * @static 
+         * @static
          */
-        public static function setLocale($locale)
+        public static function setLocale($locale): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->setLocale($locale);
@@ -10698,10 +10471,9 @@ namespace Illuminate\Support\Facades {
          * Set the fallback locale being used.
          *
          * @param string $fallback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setFallback($fallback)
+        public static function setFallback($fallback): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->setFallback($fallback);
@@ -10711,10 +10483,9 @@ namespace Illuminate\Support\Facades {
          * Set the loaded translation groups.
          *
          * @param array $loaded
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setLoaded($loaded)
+        public static function setLoaded($loaded): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->setLoaded($loaded);
@@ -10725,10 +10496,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param callable|string $class
          * @param callable|null $handler
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function stringable($class, $handler = null)
+        public static function stringable($class, $handler = null): void
         {
             /** @var \Illuminate\Translation\Translator $instance */
             $instance->stringable($class, $handler);
@@ -10739,10 +10509,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param array $parsed
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setParsedKey($key, $parsed)
+        public static function setParsedKey($key, $parsed): void
         {
             //Method inherited from \Illuminate\Support\NamespacedItemResolver 
             /** @var \Illuminate\Translation\Translator $instance */
@@ -10752,10 +10521,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the cache of parsed keys.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushParsedKeys()
+        public static function flushParsedKeys(): void
         {
             //Method inherited from \Illuminate\Support\NamespacedItemResolver 
             /** @var \Illuminate\Translation\Translator $instance */
@@ -10768,10 +10536,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Translation\Translator::macro($name, $macro);
         }
@@ -10781,11 +10548,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Translation\Translator::mixin($mixin, $replace);
         }
@@ -10805,10 +10571,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Translation\Translator::flushMacros();
         }
@@ -10946,10 +10711,9 @@ namespace Illuminate\Support\Facades {
          * Set the default log driver name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->setDefaultDriver($name);
@@ -10974,10 +10738,9 @@ namespace Illuminate\Support\Facades {
          * Unset the given channel instance.
          *
          * @param string|null $driver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forgetChannel($driver = null)
+        public static function forgetChannel($driver = null): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->forgetChannel($driver);
@@ -11000,10 +10763,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function emergency($message, $context = [])
+        public static function emergency($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->emergency($message, $context);
@@ -11011,16 +10773,15 @@ namespace Illuminate\Support\Facades {
 
         /**
          * Action must be taken immediately.
-         * 
+         *
          * Example: Entire website down, database unavailable, etc. This should
          * trigger the SMS alerts and wake you up.
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function alert($message, $context = [])
+        public static function alert($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->alert($message, $context);
@@ -11028,15 +10789,14 @@ namespace Illuminate\Support\Facades {
 
         /**
          * Critical conditions.
-         * 
+         *
          * Example: Application component unavailable, unexpected exception.
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function critical($message, $context = [])
+        public static function critical($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->critical($message, $context);
@@ -11048,10 +10808,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function error($message, $context = [])
+        public static function error($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->error($message, $context);
@@ -11059,16 +10818,15 @@ namespace Illuminate\Support\Facades {
 
         /**
          * Exceptional occurrences that are not errors.
-         * 
+         *
          * Example: Use of deprecated APIs, poor use of an API, undesirable things
          * that are not necessarily wrong.
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function warning($message, $context = [])
+        public static function warning($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->warning($message, $context);
@@ -11079,10 +10837,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function notice($message, $context = [])
+        public static function notice($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->notice($message, $context);
@@ -11090,15 +10847,14 @@ namespace Illuminate\Support\Facades {
 
         /**
          * Interesting events.
-         * 
+         *
          * Example: User logs in, SQL logs.
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function info($message, $context = [])
+        public static function info($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->info($message, $context);
@@ -11109,10 +10865,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function debug($message, $context = [])
+        public static function debug($message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->debug($message, $context);
@@ -11124,10 +10879,9 @@ namespace Illuminate\Support\Facades {
          * @param mixed $level
          * @param string|\Stringable $message
          * @param array $context
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function log($level, $message, $context = [])
+        public static function log($level, $message, $context = []): void
         {
             /** @var \Illuminate\Log\LogManager $instance */
             $instance->log($level, $message, $context);
@@ -11241,10 +10995,9 @@ namespace Illuminate\Support\Facades {
          * Set the default mail driver name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Mail\MailManager $instance */
             $instance->setDefaultDriver($name);
@@ -11254,10 +11007,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect the given mailer and remove from local cache.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function purge($name = null)
+        public static function purge($name = null): void
         {
             /** @var \Illuminate\Mail\MailManager $instance */
             $instance->purge($name);
@@ -11319,10 +11071,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $mailable
          * @param callable|array|string|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSent($mailable, $callback = null)
+        public static function assertSent($mailable, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertSent($mailable, $callback);
@@ -11333,10 +11084,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $mailable
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotOutgoing($mailable, $callback = null)
+        public static function assertNotOutgoing($mailable, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertNotOutgoing($mailable, $callback);
@@ -11347,10 +11097,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $mailable
          * @param callable|array|string|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotSent($mailable, $callback = null)
+        public static function assertNotSent($mailable, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertNotSent($mailable, $callback);
@@ -11359,10 +11108,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no mailables were sent or queued to be sent.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingOutgoing()
+        public static function assertNothingOutgoing(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertNothingOutgoing();
@@ -11371,10 +11119,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no mailables were sent.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingSent()
+        public static function assertNothingSent(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertNothingSent();
@@ -11385,10 +11132,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $mailable
          * @param callable|array|string|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertQueued($mailable, $callback = null)
+        public static function assertQueued($mailable, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertQueued($mailable, $callback);
@@ -11399,10 +11145,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $mailable
          * @param callable|array|string|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotQueued($mailable, $callback = null)
+        public static function assertNotQueued($mailable, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertNotQueued($mailable, $callback);
@@ -11411,10 +11156,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no mailables were queued.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingQueued()
+        public static function assertNothingQueued(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertNothingQueued();
@@ -11424,10 +11168,9 @@ namespace Illuminate\Support\Facades {
          * Assert the total number of mailables that were sent.
          *
          * @param int $count
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSentCount($count)
+        public static function assertSentCount($count): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertSentCount($count);
@@ -11437,10 +11180,9 @@ namespace Illuminate\Support\Facades {
          * Assert the total number of mailables that were queued.
          *
          * @param int $count
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertQueuedCount($count)
+        public static function assertQueuedCount($count): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertQueuedCount($count);
@@ -11450,10 +11192,9 @@ namespace Illuminate\Support\Facades {
          * Assert the total number of mailables that were sent or queued.
          *
          * @param int $count
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertOutgoingCount($count)
+        public static function assertOutgoingCount($count): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->assertOutgoingCount($count);
@@ -11557,10 +11298,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $text
          * @param \Closure|string $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function raw($text, $callback)
+        public static function raw($text, $callback): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->raw($text, $callback);
@@ -11587,10 +11327,9 @@ namespace Illuminate\Support\Facades {
          * @param \Illuminate\Contracts\Mail\Mailable|string|array $mailable
          * @param array $data
          * @param \Closure|string|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function sendNow($mailable, $data = [], $callback = null)
+        public static function sendNow($mailable, $data = [], $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\MailFake $instance */
             $instance->sendNow($mailable, $data, $callback);
@@ -11638,10 +11377,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Illuminate\Support\Collection|array|mixed $notifiables
          * @param mixed $notification
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function send($notifiables, $notification)
+        public static function send($notifiables, $notification): void
         {
             /** @var \Illuminate\Notifications\ChannelManager $instance */
             $instance->send($notifiables, $notification);
@@ -11653,10 +11391,9 @@ namespace Illuminate\Support\Facades {
          * @param \Illuminate\Support\Collection|array|mixed $notifiables
          * @param mixed $notification
          * @param array|null $channels
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function sendNow($notifiables, $notification, $channels = null)
+        public static function sendNow($notifiables, $notification, $channels = null): void
         {
             /** @var \Illuminate\Notifications\ChannelManager $instance */
             $instance->sendNow($notifiables, $notification, $channels);
@@ -11703,10 +11440,9 @@ namespace Illuminate\Support\Facades {
          * Set the default channel driver name.
          *
          * @param string $channel
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function deliverVia($channel)
+        public static function deliverVia($channel): void
         {
             /** @var \Illuminate\Notifications\ChannelManager $instance */
             $instance->deliverVia($channel);
@@ -11813,11 +11549,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $notification
          * @param callable|null $callback
-         * @return void 
          * @throws \Exception
-         * @static 
+         * @static
          */
-        public static function assertSentOnDemand($notification, $callback = null)
+        public static function assertSentOnDemand($notification, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertSentOnDemand($notification, $callback);
@@ -11829,11 +11564,10 @@ namespace Illuminate\Support\Facades {
          * @param mixed $notifiable
          * @param string|\Closure $notification
          * @param callable|null $callback
-         * @return void 
          * @throws \Exception
-         * @static 
+         * @static
          */
-        public static function assertSentTo($notifiable, $notification, $callback = null)
+        public static function assertSentTo($notifiable, $notification, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertSentTo($notifiable, $notification, $callback);
@@ -11844,10 +11578,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $notification
          * @param int $times
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSentOnDemandTimes($notification, $times = 1)
+        public static function assertSentOnDemandTimes($notification, $times = 1): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertSentOnDemandTimes($notification, $times);
@@ -11859,10 +11592,9 @@ namespace Illuminate\Support\Facades {
          * @param mixed $notifiable
          * @param string $notification
          * @param int $times
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSentToTimes($notifiable, $notification, $times = 1)
+        public static function assertSentToTimes($notifiable, $notification, $times = 1): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertSentToTimes($notifiable, $notification, $times);
@@ -11874,11 +11606,10 @@ namespace Illuminate\Support\Facades {
          * @param mixed $notifiable
          * @param string|\Closure $notification
          * @param callable|null $callback
-         * @return void 
          * @throws \Exception
-         * @static 
+         * @static
          */
-        public static function assertNotSentTo($notifiable, $notification, $callback = null)
+        public static function assertNotSentTo($notifiable, $notification, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertNotSentTo($notifiable, $notification, $callback);
@@ -11887,10 +11618,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no notifications were sent.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingSent()
+        public static function assertNothingSent(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertNothingSent();
@@ -11900,11 +11630,10 @@ namespace Illuminate\Support\Facades {
          * Assert that no notifications were sent to the given notifiable.
          *
          * @param mixed $notifiable
-         * @return void 
          * @throws \Exception
-         * @static 
+         * @static
          */
-        public static function assertNothingSentTo($notifiable)
+        public static function assertNothingSentTo($notifiable): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertNothingSentTo($notifiable);
@@ -11915,10 +11644,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $notification
          * @param int $expectedCount
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertSentTimes($notification, $expectedCount)
+        public static function assertSentTimes($notification, $expectedCount): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertSentTimes($notification, $expectedCount);
@@ -11928,10 +11656,9 @@ namespace Illuminate\Support\Facades {
          * Assert the total count of notification that were sent.
          *
          * @param int $expectedCount
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertCount($expectedCount)
+        public static function assertCount($expectedCount): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\NotificationFake $instance */
             $instance->assertCount($expectedCount);
@@ -11997,10 +11724,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Support\Testing\Fakes\NotificationFake::macro($name, $macro);
         }
@@ -12010,11 +11736,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Support\Testing\Fakes\NotificationFake::mixin($mixin, $replace);
         }
@@ -12034,10 +11759,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Support\Testing\Fakes\NotificationFake::flushMacros();
         }
@@ -12086,10 +11810,9 @@ namespace Illuminate\Support\Facades {
          * Set the default password broker name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Auth\Passwords\PasswordBrokerManager $instance */
             $instance->setDefaultDriver($name);
@@ -12360,10 +12083,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Process\Factory::macro($name, $macro);
         }
@@ -12373,11 +12095,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Process\Factory::mixin($mixin, $replace);
         }
@@ -12397,10 +12118,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Process\Factory::flushMacros();
         }
@@ -12433,10 +12153,9 @@ namespace Illuminate\Support\Facades {
          * Register an event listener for the before job event.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function before($callback)
+        public static function before($callback): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->before($callback);
@@ -12446,10 +12165,9 @@ namespace Illuminate\Support\Facades {
          * Register an event listener for the after job event.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function after($callback)
+        public static function after($callback): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->after($callback);
@@ -12459,10 +12177,9 @@ namespace Illuminate\Support\Facades {
          * Register an event listener for the exception occurred job event.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function exceptionOccurred($callback)
+        public static function exceptionOccurred($callback): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->exceptionOccurred($callback);
@@ -12472,10 +12189,9 @@ namespace Illuminate\Support\Facades {
          * Register an event listener for the daemon queue loop.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function looping($callback)
+        public static function looping($callback): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->looping($callback);
@@ -12485,10 +12201,9 @@ namespace Illuminate\Support\Facades {
          * Register an event listener for the failed job event.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function failing($callback)
+        public static function failing($callback): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->failing($callback);
@@ -12498,10 +12213,9 @@ namespace Illuminate\Support\Facades {
          * Register an event listener for the daemon queue stopping.
          *
          * @param mixed $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function stopping($callback)
+        public static function stopping($callback): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->stopping($callback);
@@ -12538,10 +12252,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $driver
          * @param \Closure $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function extend($driver, $resolver)
+        public static function extend($driver, $resolver): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->extend($driver, $resolver);
@@ -12552,10 +12265,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $driver
          * @param \Closure $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addConnector($driver, $resolver)
+        public static function addConnector($driver, $resolver): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->addConnector($driver, $resolver);
@@ -12577,10 +12289,9 @@ namespace Illuminate\Support\Facades {
          * Set the name of the default queue connection.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Queue\QueueManager $instance */
             $instance->setDefaultDriver($name);
@@ -12642,10 +12353,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $job
          * @param callable|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertPushed($job, $callback = null)
+        public static function assertPushed($job, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertPushed($job, $callback);
@@ -12657,10 +12367,9 @@ namespace Illuminate\Support\Facades {
          * @param string $queue
          * @param string|\Closure $job
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertPushedOn($queue, $job, $callback = null)
+        public static function assertPushedOn($queue, $job, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertPushedOn($queue, $job, $callback);
@@ -12672,10 +12381,9 @@ namespace Illuminate\Support\Facades {
          * @param string $job
          * @param array $expectedChain
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertPushedWithChain($job, $expectedChain = [], $callback = null)
+        public static function assertPushedWithChain($job, $expectedChain = [], $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertPushedWithChain($job, $expectedChain, $callback);
@@ -12686,10 +12394,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $job
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertPushedWithoutChain($job, $callback = null)
+        public static function assertPushedWithoutChain($job, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertPushedWithoutChain($job, $callback);
@@ -12699,10 +12406,9 @@ namespace Illuminate\Support\Facades {
          * Assert if a closure was pushed based on a truth-test callback.
          *
          * @param callable|int|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertClosurePushed($callback = null)
+        public static function assertClosurePushed($callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertClosurePushed($callback);
@@ -12712,10 +12418,9 @@ namespace Illuminate\Support\Facades {
          * Assert that a closure was not pushed based on a truth-test callback.
          *
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertClosureNotPushed($callback = null)
+        public static function assertClosureNotPushed($callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertClosureNotPushed($callback);
@@ -12726,10 +12431,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|\Closure $job
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNotPushed($job, $callback = null)
+        public static function assertNotPushed($job, $callback = null): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertNotPushed($job, $callback);
@@ -12739,10 +12443,9 @@ namespace Illuminate\Support\Facades {
          * Assert the total count of jobs that were pushed.
          *
          * @param int $expectedCount
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertCount($expectedCount)
+        public static function assertCount($expectedCount): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertCount($expectedCount);
@@ -12751,10 +12454,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Assert that no jobs were pushed.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function assertNothingPushed()
+        public static function assertNothingPushed(): void
         {
             /** @var \Illuminate\Support\Testing\Fakes\QueueFake $instance */
             $instance->assertNothingPushed();
@@ -13011,10 +12713,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $from
          * @param string $to
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function migrateExpiredJobs($from, $to)
+        public static function migrateExpiredJobs($from, $to): void
         {
             /** @var \Laravel\Horizon\RedisQueue $instance */
             $instance->migrateExpiredJobs($from, $to);
@@ -13025,10 +12726,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $queue
          * @param \Illuminate\Queue\Jobs\RedisJob $job
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function deleteReserved($queue, $job)
+        public static function deleteReserved($queue, $job): void
         {
             /** @var \Laravel\Horizon\RedisQueue $instance */
             $instance->deleteReserved($queue, $job);
@@ -13040,10 +12740,9 @@ namespace Illuminate\Support\Facades {
          * @param string $queue
          * @param \Illuminate\Queue\Jobs\RedisJob $job
          * @param int $delay
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function deleteAndRelease($queue, $job, $delay)
+        public static function deleteAndRelease($queue, $job, $delay): void
         {
             /** @var \Laravel\Horizon\RedisQueue $instance */
             $instance->deleteAndRelease($queue, $job, $delay);
@@ -13149,10 +12848,9 @@ namespace Illuminate\Support\Facades {
          * Register a callback to be executed when creating job payloads.
          *
          * @param callable|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function createPayloadUsing($callback)
+        public static function createPayloadUsing($callback): void
         {
             //Method inherited from \Illuminate\Queue\Queue 
             \Laravel\Horizon\RedisQueue::createPayloadUsing($callback);
@@ -13175,10 +12873,9 @@ namespace Illuminate\Support\Facades {
          * Set the IoC container instance.
          *
          * @param \Illuminate\Container\Container $container
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setContainer($container)
+        public static function setContainer($container): void
         {
             //Method inherited from \Illuminate\Queue\Queue 
             /** @var \Laravel\Horizon\RedisQueue $instance */
@@ -13351,10 +13048,9 @@ namespace Illuminate\Support\Facades {
          * Clear the hits and lockout timer for the given key.
          *
          * @param string $key
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function clear($key)
+        public static function clear($key): void
         {
             /** @var \Illuminate\Cache\RateLimiter $instance */
             $instance->clear($key);
@@ -13582,10 +13278,9 @@ namespace Illuminate\Support\Facades {
          * Set the active session store.
          *
          * @param \Illuminate\Session\Store $session
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setSession($session)
+        public static function setSession($session): void
         {
             /** @var \Illuminate\Routing\Redirector $instance */
             $instance->setSession($session);
@@ -13622,10 +13317,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Routing\Redirector::macro($name, $macro);
         }
@@ -13635,11 +13329,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Routing\Redirector::mixin($mixin, $replace);
         }
@@ -13659,10 +13352,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Routing\Redirector::flushMacros();
         }
@@ -14072,7 +13764,7 @@ namespace Illuminate\Support\Facades {
          * @return static 
          * @static 
          */
-        public static function createFrom($from, $to = null)
+        public static function createFrom(self $from, $to = null)
         {
             return \Illuminate\Http\Request::createFrom($from, $to);
         }
@@ -14080,11 +13772,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Create an Illuminate request from a Symfony instance.
          *
-         * @param \Symfony\Component\HttpFoundation\Request $request
-         * @return static 
-         * @static 
+         * @return static
+         * @static
          */
-        public static function createFromBase($request)
+        public static function createFromBase(\Symfony\Component\HttpFoundation\Request $request)
         {
             return \Illuminate\Http\Request::createFromBase($request);
         }
@@ -14152,10 +13843,9 @@ namespace Illuminate\Support\Facades {
          * Set the session instance on the request.
          *
          * @param \Illuminate\Contracts\Session\Session $session
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setLaravelSession($session)
+        public static function setLaravelSession($session): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->setLaravelSession($session);
@@ -14165,10 +13855,9 @@ namespace Illuminate\Support\Facades {
          * Set the locale for the request instance.
          *
          * @param string $locale
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setRequestLocale($locale)
+        public static function setRequestLocale($locale): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->setRequestLocale($locale);
@@ -14178,10 +13867,9 @@ namespace Illuminate\Support\Facades {
          * Set the default locale for the request instance.
          *
          * @param string $locale
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultRequestLocale($locale)
+        public static function setDefaultRequestLocale($locale): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->setDefaultRequestLocale($locale);
@@ -14333,10 +14021,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $offset
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetSet($offset, $value)
+        public static function offsetSet($offset, $value): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->offsetSet($offset, $value);
@@ -14346,10 +14033,9 @@ namespace Illuminate\Support\Facades {
          * Remove the value at the given offset.
          *
          * @param string $offset
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function offsetUnset($offset)
+        public static function offsetUnset($offset): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->offsetUnset($offset);
@@ -14381,7 +14067,7 @@ namespace Illuminate\Support\Facades {
          *
          * @static 
          */
-        public static function createFromGlobals()
+        public static function createFromGlobals(): \Symfony\Component\HttpFoundation\Request
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::createFromGlobals();
@@ -14403,7 +14089,7 @@ namespace Illuminate\Support\Facades {
          * @throws BadRequestException When the URI is invalid
          * @static 
          */
-        public static function create($uri, $method = 'GET', $parameters = [], $cookies = [], $files = [], $server = [], $content = null)
+        public static function create(string $uri, string $method = 'GET', array $parameters = [], array $cookies = [], array $files = [], array $server = [], $content = null): \Symfony\Component\HttpFoundation\Request
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::create($uri, $method, $parameters, $cookies, $files, $server, $content);
@@ -14418,7 +14104,7 @@ namespace Illuminate\Support\Facades {
          *
          * @static 
          */
-        public static function setFactory($callable)
+        public static function setFactory(?callable $callable)
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::setFactory($callable);
@@ -14448,7 +14134,7 @@ namespace Illuminate\Support\Facades {
          * @param int-mask-of<Request::HEADER_*> $trustedHeaderSet A bit field to set which headers to trust from your proxies
          * @static 
          */
-        public static function setTrustedProxies($proxies, $trustedHeaderSet)
+        public static function setTrustedProxies(array $proxies, int $trustedHeaderSet)
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::setTrustedProxies($proxies, $trustedHeaderSet);
@@ -14460,7 +14146,7 @@ namespace Illuminate\Support\Facades {
          * @return string[] 
          * @static 
          */
-        public static function getTrustedProxies()
+        public static function getTrustedProxies(): array
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::getTrustedProxies();
@@ -14472,7 +14158,7 @@ namespace Illuminate\Support\Facades {
          * @return int A bit field of Request::HEADER_* that defines which headers are trusted from your proxies
          * @static 
          */
-        public static function getTrustedHeaderSet()
+        public static function getTrustedHeaderSet(): int
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::getTrustedHeaderSet();
@@ -14486,7 +14172,7 @@ namespace Illuminate\Support\Facades {
          * @param array $hostPatterns A list of trusted host patterns
          * @static 
          */
-        public static function setTrustedHosts($hostPatterns)
+        public static function setTrustedHosts(array $hostPatterns)
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::setTrustedHosts($hostPatterns);
@@ -14498,7 +14184,7 @@ namespace Illuminate\Support\Facades {
          * @return string[] 
          * @static 
          */
-        public static function getTrustedHosts()
+        public static function getTrustedHosts(): array
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::getTrustedHosts();
@@ -14512,7 +14198,7 @@ namespace Illuminate\Support\Facades {
          *
          * @static 
          */
-        public static function normalizeQueryString($qs)
+        public static function normalizeQueryString(?string $qs): string
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::normalizeQueryString($qs);
@@ -14542,7 +14228,7 @@ namespace Illuminate\Support\Facades {
          *
          * @static 
          */
-        public static function getHttpMethodParameterOverride()
+        public static function getHttpMethodParameterOverride(): bool
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::getHttpMethodParameterOverride();
@@ -14975,7 +14661,7 @@ namespace Illuminate\Support\Facades {
          * @return string[] 
          * @static 
          */
-        public static function getMimeTypes($format)
+        public static function getMimeTypes(string $format): array
         {
             //Method inherited from \Symfony\Component\HttpFoundation\Request 
             return \Illuminate\Http\Request::getMimeTypes($format);
@@ -15523,10 +15209,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flash the input for the current request to the session.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flash()
+        public static function flash(): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->flash();
@@ -15536,10 +15221,9 @@ namespace Illuminate\Support\Facades {
          * Flash only some of the input to the session.
          *
          * @param array|mixed $keys
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flashOnly($keys)
+        public static function flashOnly($keys): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->flashOnly($keys);
@@ -15549,10 +15233,9 @@ namespace Illuminate\Support\Facades {
          * Flash only some of the input to the session.
          *
          * @param array|mixed $keys
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flashExcept($keys)
+        public static function flashExcept($keys): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->flashExcept($keys);
@@ -15561,10 +15244,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush all of the old input from the session.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flush()
+        public static function flush(): void
         {
             /** @var \Illuminate\Http\Request $instance */
             $instance->flush();
@@ -16141,10 +15823,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Http\Request::macro($name, $macro);
         }
@@ -16154,11 +15835,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Http\Request::mixin($mixin, $replace);
         }
@@ -16178,10 +15858,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Http\Request::flushMacros();
         }
@@ -16450,10 +16129,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Routing\ResponseFactory::macro($name, $macro);
         }
@@ -16463,11 +16141,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Routing\ResponseFactory::mixin($mixin, $replace);
         }
@@ -16487,10 +16164,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Routing\ResponseFactory::flushMacros();
         }
@@ -16699,10 +16375,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array $resources
          * @param array $options
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resources($resources, $options = [])
+        public static function resources($resources, $options = []): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->resources($resources, $options);
@@ -16728,10 +16403,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array $resources
          * @param array $options
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function apiResources($resources, $options = [])
+        public static function apiResources($resources, $options = []): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->apiResources($resources, $options);
@@ -16757,10 +16431,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array $singletons
          * @param array $options
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function singletons($singletons, $options = [])
+        public static function singletons($singletons, $options = []): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->singletons($singletons, $options);
@@ -16786,10 +16459,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array $singletons
          * @param array $options
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function apiSingletons($singletons, $options = [])
+        public static function apiSingletons($singletons, $options = []): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->apiSingletons($singletons, $options);
@@ -16992,12 +16664,11 @@ namespace Illuminate\Support\Facades {
          * Substitute the implicit route bindings for the given route.
          *
          * @param \Illuminate\Routing\Route $route
-         * @return void 
          * @throws \Illuminate\Database\Eloquent\ModelNotFoundException<\Illuminate\Database\Eloquent\Model>
          * @throws \Illuminate\Routing\Exceptions\BackedEnumCaseNotFoundException
-         * @static 
+         * @static
          */
-        public static function substituteImplicitBindings($route)
+        public static function substituteImplicitBindings($route): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->substituteImplicitBindings($route);
@@ -17020,10 +16691,9 @@ namespace Illuminate\Support\Facades {
          * Register a route matched event listener.
          *
          * @param string|callable $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function matched($callback)
+        public static function matched($callback): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->matched($callback);
@@ -17157,10 +16827,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param string|callable $binder
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function bind($key, $binder)
+        public static function bind($key, $binder): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->bind($key, $binder);
@@ -17172,10 +16841,9 @@ namespace Illuminate\Support\Facades {
          * @param string $key
          * @param string $class
          * @param \Closure|null $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function model($key, $class, $callback = null)
+        public static function model($key, $class, $callback = null): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->model($key, $class, $callback);
@@ -17211,10 +16879,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param string $pattern
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function pattern($key, $pattern)
+        public static function pattern($key, $pattern): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->pattern($key, $pattern);
@@ -17224,10 +16891,9 @@ namespace Illuminate\Support\Facades {
          * Set a group of global where patterns on all routes.
          *
          * @param array $patterns
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function patterns($patterns)
+        public static function patterns($patterns): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->patterns($patterns);
@@ -17400,10 +17066,9 @@ namespace Illuminate\Support\Facades {
          * Set the unmapped global resource parameters to singular.
          *
          * @param bool $singular
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function singularResourceParameters($singular = true)
+        public static function singularResourceParameters($singular = true): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->singularResourceParameters($singular);
@@ -17413,10 +17078,9 @@ namespace Illuminate\Support\Facades {
          * Set the global resource parameter mapping.
          *
          * @param array $parameters
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resourceParameters($parameters = [])
+        public static function resourceParameters($parameters = []): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->resourceParameters($parameters);
@@ -17451,10 +17115,9 @@ namespace Illuminate\Support\Facades {
          * Set the route collection instance.
          *
          * @param \Illuminate\Routing\RouteCollection $routes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setRoutes($routes)
+        public static function setRoutes($routes): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->setRoutes($routes);
@@ -17464,10 +17127,9 @@ namespace Illuminate\Support\Facades {
          * Set the compiled route collection instance.
          *
          * @param array $routes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setCompiledRoutes($routes)
+        public static function setCompiledRoutes($routes): void
         {
             /** @var \Illuminate\Routing\Router $instance */
             $instance->setCompiledRoutes($routes);
@@ -17476,11 +17138,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Remove any duplicate middleware from the given array.
          *
-         * @param array $middleware
-         * @return array 
-         * @static 
+         * @return array
+         * @static
          */
-        public static function uniqueMiddleware($middleware)
+        public static function uniqueMiddleware(array $middleware)
         {
             return \Illuminate\Routing\Router::uniqueMiddleware($middleware);
         }
@@ -17504,10 +17165,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Routing\Router::macro($name, $macro);
         }
@@ -17517,11 +17177,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Routing\Router::mixin($mixin, $replace);
         }
@@ -17541,10 +17200,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Routing\Router::flushMacros();
         }
@@ -17707,11 +17365,10 @@ namespace Illuminate\Support\Facades {
          * Create new schedule group.
          *
          * @param \Illuminate\Console\Scheduling\Event $event
-         * @return void 
          * @throws \RuntimeException
-         * @static 
+         * @static
          */
-        public static function group($events)
+        public static function group($events): void
         {
             /** @var \Illuminate\Console\Scheduling\Schedule $instance */
             $instance->group($events);
@@ -17789,10 +17446,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Console\Scheduling\Schedule::macro($name, $macro);
         }
@@ -17802,11 +17458,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Console\Scheduling\Schedule::mixin($mixin, $replace);
         }
@@ -17826,10 +17481,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Console\Scheduling\Schedule::flushMacros();
         }
@@ -17859,10 +17513,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Drop all tables from the database.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function dropAllTables()
+        public static function dropAllTables(): void
         {
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
             $instance->dropAllTables();
@@ -17871,10 +17524,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Drop all views from the database.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function dropAllViews()
+        public static function dropAllViews(): void
         {
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
             $instance->dropAllViews();
@@ -17883,10 +17535,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Drop all types from the database.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function dropAllTypes()
+        public static function dropAllTypes(): void
         {
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
             $instance->dropAllTypes();
@@ -17908,10 +17559,9 @@ namespace Illuminate\Support\Facades {
          * Set the default string length for migrations.
          *
          * @param int $length
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function defaultStringLength($length)
+        public static function defaultStringLength($length): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::defaultStringLength($length);
@@ -17922,7 +17572,7 @@ namespace Illuminate\Support\Facades {
          *
          * @static 
          */
-        public static function defaultTimePrecision($precision)
+        public static function defaultTimePrecision(?int $precision)
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             return \Illuminate\Database\Schema\PostgresBuilder::defaultTimePrecision($precision);
@@ -17931,12 +17581,10 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the default morph key type for migrations.
          *
-         * @param string $type
-         * @return void 
          * @throws \InvalidArgumentException
-         * @static 
+         * @static
          */
-        public static function defaultMorphKeyType($type)
+        public static function defaultMorphKeyType(string $type): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::defaultMorphKeyType($type);
@@ -17945,10 +17593,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the default morph key type for migrations to UUIDs.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function morphUsingUuids()
+        public static function morphUsingUuids(): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::morphUsingUuids();
@@ -17957,10 +17604,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Set the default morph key type for migrations to ULIDs.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function morphUsingUlids()
+        public static function morphUsingUlids(): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::morphUsingUlids();
@@ -18128,10 +17774,9 @@ namespace Illuminate\Support\Facades {
          * @param string $table
          * @param string $column
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function whenTableHasColumn($table, $column, $callback)
+        public static function whenTableHasColumn($table, $column, $callback): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18144,10 +17789,9 @@ namespace Illuminate\Support\Facades {
          * @param string $table
          * @param string $column
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function whenTableDoesntHaveColumn($table, $column, $callback)
+        public static function whenTableDoesntHaveColumn($table, $column, $callback): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18261,10 +17905,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $table
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function table($table, $callback)
+        public static function table($table, $callback): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18276,10 +17919,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $table
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function create($table, $callback)
+        public static function create($table, $callback): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18290,10 +17932,9 @@ namespace Illuminate\Support\Facades {
          * Drop a table from the schema.
          *
          * @param string $table
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function drop($table)
+        public static function drop($table): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18304,10 +17945,9 @@ namespace Illuminate\Support\Facades {
          * Drop a table from the schema if it exists.
          *
          * @param string $table
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function dropIfExists($table)
+        public static function dropIfExists($table): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18319,10 +17959,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $table
          * @param string|array $columns
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function dropColumns($table, $columns)
+        public static function dropColumns($table, $columns): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18334,10 +17973,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $from
          * @param string $to
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function rename($from, $to)
+        public static function rename($from, $to): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18429,10 +18067,9 @@ namespace Illuminate\Support\Facades {
          * Set the Schema Blueprint resolver callback.
          *
          * @param \Closure $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function blueprintResolver($resolver)
+        public static function blueprintResolver($resolver): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             /** @var \Illuminate\Database\Schema\PostgresBuilder $instance */
@@ -18445,10 +18082,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::macro($name, $macro);
@@ -18459,11 +18095,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::mixin($mixin, $replace);
@@ -18485,10 +18120,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             //Method inherited from \Illuminate\Database\Schema\Builder 
             \Illuminate\Database\Schema\PostgresBuilder::flushMacros();
@@ -18577,10 +18211,9 @@ namespace Illuminate\Support\Facades {
          * Set the default session driver name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Illuminate\Session\SessionManager $instance */
             $instance->setDefaultDriver($name);
@@ -18684,10 +18317,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Save the session data to storage.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function save()
+        public static function save(): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->save();
@@ -18696,10 +18328,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Age the flash data for the session.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function ageFlashData()
+        public static function ageFlashData(): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->ageFlashData();
@@ -18854,10 +18485,9 @@ namespace Illuminate\Support\Facades {
          * Replace the given session attributes entirely.
          *
          * @param array $attributes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function replace($attributes)
+        public static function replace($attributes): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->replace($attributes);
@@ -18868,10 +18498,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string|array $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function put($key, $value = null)
+        public static function put($key, $value = null): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->put($key, $value);
@@ -18896,10 +18525,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function push($key, $value)
+        public static function push($key, $value): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->push($key, $value);
@@ -18938,10 +18566,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flash($key, $value = true)
+        public static function flash($key, $value = true): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->flash($key, $value);
@@ -18952,10 +18579,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $key
          * @param mixed $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function now($key, $value)
+        public static function now($key, $value): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->now($key, $value);
@@ -18964,10 +18590,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Reflash all of the session flash data.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function reflash()
+        public static function reflash(): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->reflash();
@@ -18977,10 +18602,9 @@ namespace Illuminate\Support\Facades {
          * Reflash a subset of the current flash data.
          *
          * @param array|mixed $keys
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function keep($keys = null)
+        public static function keep($keys = null): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->keep($keys);
@@ -18990,10 +18614,9 @@ namespace Illuminate\Support\Facades {
          * Flash an input array to the session.
          *
          * @param array $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flashInput($value)
+        public static function flashInput($value): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->flashInput($value);
@@ -19016,10 +18639,9 @@ namespace Illuminate\Support\Facades {
          * Remove one or many items from the session.
          *
          * @param string|array $keys
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forget($keys)
+        public static function forget($keys): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->forget($keys);
@@ -19028,10 +18650,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Remove all of the items from the session.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flush()
+        public static function flush(): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->flush();
@@ -19103,10 +18724,9 @@ namespace Illuminate\Support\Facades {
          * Set the name of the session.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setName($name)
+        public static function setName($name): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->setName($name);
@@ -19140,10 +18760,9 @@ namespace Illuminate\Support\Facades {
          * Set the session ID.
          *
          * @param string|null $id
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setId($id)
+        public static function setId($id): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->setId($id);
@@ -19166,10 +18785,9 @@ namespace Illuminate\Support\Facades {
          * Set the existence of the session on the handler if applicable.
          *
          * @param bool $value
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setExists($value)
+        public static function setExists($value): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->setExists($value);
@@ -19190,10 +18808,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Regenerate the CSRF token value.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function regenerateToken()
+        public static function regenerateToken(): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->regenerateToken();
@@ -19240,10 +18857,9 @@ namespace Illuminate\Support\Facades {
          * Set the "previous" URL in the session.
          *
          * @param string $url
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setPreviousUrl($url)
+        public static function setPreviousUrl($url): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->setPreviousUrl($url);
@@ -19252,10 +18868,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Specify that the user has confirmed their password.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function passwordConfirmed()
+        public static function passwordConfirmed(): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->passwordConfirmed();
@@ -19302,10 +18917,9 @@ namespace Illuminate\Support\Facades {
          * Set the request on the handler instance.
          *
          * @param \Illuminate\Http\Request $request
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setRequestOnHandler($request)
+        public static function setRequestOnHandler($request): void
         {
             /** @var \Illuminate\Session\Store $instance */
             $instance->setRequestOnHandler($request);
@@ -19317,10 +18931,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Session\Store::macro($name, $macro);
         }
@@ -19330,11 +18943,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Session\Store::mixin($mixin, $replace);
         }
@@ -19354,10 +18966,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Session\Store::flushMacros();
         }
@@ -19548,10 +19159,9 @@ namespace Illuminate\Support\Facades {
          * Disconnect the given disk and remove from local cache.
          *
          * @param string|null $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function purge($name = null)
+        public static function purge($name = null): void
         {
             /** @var \Illuminate\Filesystem\FilesystemManager $instance */
             $instance->purge($name);
@@ -20277,10 +19887,9 @@ namespace Illuminate\Support\Facades {
          * Define a custom callback that generates file download responses.
          *
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function serveUsing($callback)
+        public static function serveUsing($callback): void
         {
             //Method inherited from \Illuminate\Filesystem\FilesystemAdapter 
             /** @var \Illuminate\Filesystem\LocalFilesystemAdapter $instance */
@@ -20291,10 +19900,9 @@ namespace Illuminate\Support\Facades {
          * Define a custom temporary URL builder callback.
          *
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function buildTemporaryUrlsUsing($callback)
+        public static function buildTemporaryUrlsUsing($callback): void
         {
             //Method inherited from \Illuminate\Filesystem\FilesystemAdapter 
             /** @var \Illuminate\Filesystem\LocalFilesystemAdapter $instance */
@@ -20341,10 +19949,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             //Method inherited from \Illuminate\Filesystem\FilesystemAdapter 
             \Illuminate\Filesystem\LocalFilesystemAdapter::macro($name, $macro);
@@ -20355,11 +19962,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             //Method inherited from \Illuminate\Filesystem\FilesystemAdapter 
             \Illuminate\Filesystem\LocalFilesystemAdapter::mixin($mixin, $replace);
@@ -20381,10 +19987,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             //Method inherited from \Illuminate\Filesystem\FilesystemAdapter 
             \Illuminate\Filesystem\LocalFilesystemAdapter::flushMacros();
@@ -20760,10 +20365,9 @@ namespace Illuminate\Support\Facades {
          * Set the default named parameters used by the URL generator.
          *
          * @param array $defaults
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function defaults($defaults)
+        public static function defaults($defaults): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->defaults($defaults);
@@ -20785,10 +20389,9 @@ namespace Illuminate\Support\Facades {
          * Force the scheme for URLs.
          *
          * @param string|null $scheme
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forceScheme($scheme)
+        public static function forceScheme($scheme): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->forceScheme($scheme);
@@ -20798,10 +20401,9 @@ namespace Illuminate\Support\Facades {
          * Force the use of the HTTPS scheme for all generated URLs.
          *
          * @param bool $force
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function forceHttps($force = true)
+        public static function forceHttps($force = true): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->forceHttps($force);
@@ -20811,10 +20413,9 @@ namespace Illuminate\Support\Facades {
          * Set the URL origin for all generated URLs.
          *
          * @param string|null $root
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useOrigin($root)
+        public static function useOrigin($root): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->useOrigin($root);
@@ -20824,11 +20425,10 @@ namespace Illuminate\Support\Facades {
          * Set the forced root URL.
          *
          * @param string|null $root
-         * @return void 
          * @deprecated Use useOrigin
-         * @static 
+         * @static
          */
-        public static function forceRootUrl($root)
+        public static function forceRootUrl($root): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->forceRootUrl($root);
@@ -20838,10 +20438,9 @@ namespace Illuminate\Support\Facades {
          * Set the URL origin for all generated asset URLs.
          *
          * @param string|null $root
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function useAssetOrigin($root)
+        public static function useAssetOrigin($root): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->useAssetOrigin($root);
@@ -20901,10 +20500,9 @@ namespace Illuminate\Support\Facades {
          * Set the current request instance.
          *
          * @param \Illuminate\Http\Request $request
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setRequest($request)
+        public static function setRequest($request): void
         {
             /** @var \Illuminate\Routing\UrlGenerator $instance */
             $instance->setRequest($request);
@@ -21006,10 +20604,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Routing\UrlGenerator::macro($name, $macro);
         }
@@ -21019,11 +20616,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Routing\UrlGenerator::mixin($mixin, $replace);
         }
@@ -21043,10 +20639,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Routing\UrlGenerator::flushMacros();
         }
@@ -21097,10 +20692,9 @@ namespace Illuminate\Support\Facades {
          * @param string $rule
          * @param \Closure|string $extension
          * @param string|null $message
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function extend($rule, $extension, $message = null)
+        public static function extend($rule, $extension, $message = null): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->extend($rule, $extension, $message);
@@ -21112,10 +20706,9 @@ namespace Illuminate\Support\Facades {
          * @param string $rule
          * @param \Closure|string $extension
          * @param string|null $message
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function extendImplicit($rule, $extension, $message = null)
+        public static function extendImplicit($rule, $extension, $message = null): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->extendImplicit($rule, $extension, $message);
@@ -21127,10 +20720,9 @@ namespace Illuminate\Support\Facades {
          * @param string $rule
          * @param \Closure|string $extension
          * @param string|null $message
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function extendDependent($rule, $extension, $message = null)
+        public static function extendDependent($rule, $extension, $message = null): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->extendDependent($rule, $extension, $message);
@@ -21141,10 +20733,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $rule
          * @param \Closure|string $replacer
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function replacer($rule, $replacer)
+        public static function replacer($rule, $replacer): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->replacer($rule, $replacer);
@@ -21153,10 +20744,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Indicate that unvalidated array keys should be included in validated data when the parent array is validated.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function includeUnvalidatedArrayKeys()
+        public static function includeUnvalidatedArrayKeys(): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->includeUnvalidatedArrayKeys();
@@ -21165,10 +20755,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Indicate that unvalidated array keys should be excluded from the validated data, even if the parent array was validated.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function excludeUnvalidatedArrayKeys()
+        public static function excludeUnvalidatedArrayKeys(): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->excludeUnvalidatedArrayKeys();
@@ -21178,10 +20767,9 @@ namespace Illuminate\Support\Facades {
          * Set the Validator instance resolver.
          *
          * @param \Closure $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resolver($resolver)
+        public static function resolver($resolver): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->resolver($resolver);
@@ -21215,10 +20803,9 @@ namespace Illuminate\Support\Facades {
          * Set the Presence Verifier implementation.
          *
          * @param \Illuminate\Validation\PresenceVerifierInterface $presenceVerifier
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setPresenceVerifier($presenceVerifier)
+        public static function setPresenceVerifier($presenceVerifier): void
         {
             /** @var \Illuminate\Validation\Factory $instance */
             $instance->setPresenceVerifier($presenceVerifier);
@@ -21394,10 +20981,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Increment the rendering counter.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function incrementRender()
+        public static function incrementRender(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->incrementRender();
@@ -21406,10 +20992,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Decrement the rendering counter.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function decrementRender()
+        public static function decrementRender(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->decrementRender();
@@ -21444,10 +21029,9 @@ namespace Illuminate\Support\Facades {
          * Mark the given once token as having been rendered.
          *
          * @param string $id
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function markAsRenderedOnce($id)
+        public static function markAsRenderedOnce($id): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->markAsRenderedOnce($id);
@@ -21457,10 +21041,9 @@ namespace Illuminate\Support\Facades {
          * Add a location to the array of view locations.
          *
          * @param string $location
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addLocation($location)
+        public static function addLocation($location): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->addLocation($location);
@@ -21470,10 +21053,9 @@ namespace Illuminate\Support\Facades {
          * Prepend a location to the array of view locations.
          *
          * @param string $location
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function prependLocation($location)
+        public static function prependLocation($location): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->prependLocation($location);
@@ -21527,10 +21109,9 @@ namespace Illuminate\Support\Facades {
          * @param string $extension
          * @param string $engine
          * @param \Closure|null $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addExtension($extension, $engine, $resolver = null)
+        public static function addExtension($extension, $engine, $resolver = null): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->addExtension($extension, $engine, $resolver);
@@ -21539,10 +21120,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush all of the factory state like sections and stacks.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushState()
+        public static function flushState(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->flushState();
@@ -21551,10 +21131,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush all of the section contents if done rendering.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushStateIfDoneRendering()
+        public static function flushStateIfDoneRendering(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->flushStateIfDoneRendering();
@@ -21600,10 +21179,9 @@ namespace Illuminate\Support\Facades {
          * Set the view finder instance.
          *
          * @param \Illuminate\View\ViewFinderInterface $finder
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setFinder($finder)
+        public static function setFinder($finder): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->setFinder($finder);
@@ -21612,10 +21190,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the cache of views located by the finder.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushFinderCache()
+        public static function flushFinderCache(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->flushFinderCache();
@@ -21637,10 +21214,9 @@ namespace Illuminate\Support\Facades {
          * Set the event dispatcher instance.
          *
          * @param \Illuminate\Contracts\Events\Dispatcher $events
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDispatcher($events)
+        public static function setDispatcher($events): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->setDispatcher($events);
@@ -21662,10 +21238,9 @@ namespace Illuminate\Support\Facades {
          * Set the IoC container instance.
          *
          * @param \Illuminate\Contracts\Container\Container $container
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setContainer($container)
+        public static function setContainer($container): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->setContainer($container);
@@ -21703,10 +21278,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\View\Factory::macro($name, $macro);
         }
@@ -21716,11 +21290,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\View\Factory::mixin($mixin, $replace);
         }
@@ -21740,10 +21313,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\View\Factory::flushMacros();
         }
@@ -21753,10 +21325,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param \Illuminate\Contracts\View\View|\Illuminate\Contracts\Support\Htmlable|\Closure|string $view
          * @param array $data
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startComponent($view, $data = [])
+        public static function startComponent($view, $data = []): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startComponent($view, $data);
@@ -21767,10 +21338,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param array $names
          * @param array $data
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startComponentFirst($names, $data = [])
+        public static function startComponentFirst($names, $data = []): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startComponentFirst($names, $data);
@@ -21808,10 +21378,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param string|null $content
          * @param array $attributes
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function slot($name, $content = null, $attributes = [])
+        public static function slot($name, $content = null, $attributes = []): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->slot($name, $content, $attributes);
@@ -21820,10 +21389,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Save the slot content for rendering.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function endSlot()
+        public static function endSlot(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->endSlot();
@@ -21874,10 +21442,9 @@ namespace Illuminate\Support\Facades {
          * Call the composer for a given view.
          *
          * @param \Illuminate\Contracts\View\View $view
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function callComposer($view)
+        public static function callComposer($view): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->callComposer($view);
@@ -21887,10 +21454,9 @@ namespace Illuminate\Support\Facades {
          * Call the creator for a given view.
          *
          * @param \Illuminate\Contracts\View\View $view
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function callCreator($view)
+        public static function callCreator($view): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->callCreator($view);
@@ -21900,10 +21466,9 @@ namespace Illuminate\Support\Facades {
          * Start injecting content into a fragment.
          *
          * @param string $fragment
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startFragment($fragment)
+        public static function startFragment($fragment): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startFragment($fragment);
@@ -21951,10 +21516,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush all of the fragments.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushFragments()
+        public static function flushFragments(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->flushFragments();
@@ -21965,10 +21529,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $section
          * @param string|null $content
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startSection($section, $content = null)
+        public static function startSection($section, $content = null): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startSection($section, $content);
@@ -21979,10 +21542,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $section
          * @param string $content
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function inject($section, $content)
+        public static function inject($section, $content): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->inject($section, $content);
@@ -22108,10 +21670,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush all of the sections.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushSections()
+        public static function flushSections(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->flushSections();
@@ -22121,10 +21682,9 @@ namespace Illuminate\Support\Facades {
          * Add new loop to the stack.
          *
          * @param \Countable|array $data
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function addLoop($data)
+        public static function addLoop($data): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->addLoop($data);
@@ -22133,10 +21693,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Increment the top loop's indices.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function incrementLoopIndices()
+        public static function incrementLoopIndices(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->incrementLoopIndices();
@@ -22145,10 +21704,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Pop a loop from the top of the loop stack.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function popLoop()
+        public static function popLoop(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->popLoop();
@@ -22183,10 +21741,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $section
          * @param string $content
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startPush($section, $content = '')
+        public static function startPush($section, $content = ''): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startPush($section, $content);
@@ -22210,10 +21767,9 @@ namespace Illuminate\Support\Facades {
          *
          * @param string $section
          * @param string $content
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startPrepend($section, $content = '')
+        public static function startPrepend($section, $content = ''): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startPrepend($section, $content);
@@ -22249,10 +21805,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush all of the stacks.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushStacks()
+        public static function flushStacks(): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->flushStacks();
@@ -22262,10 +21817,9 @@ namespace Illuminate\Support\Facades {
          * Start a translation block.
          *
          * @param array $replacements
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function startTranslation($replacements = [])
+        public static function startTranslation($replacements = []): void
         {
             /** @var \Illuminate\View\Factory $instance */
             $instance->startTranslation($replacements);
@@ -22605,10 +22159,9 @@ namespace Illuminate\Support\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Foundation\Vite::macro($name, $macro);
         }
@@ -22618,11 +22171,10 @@ namespace Illuminate\Support\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Foundation\Vite::mixin($mixin, $replace);
         }
@@ -22642,10 +22194,9 @@ namespace Illuminate\Support\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Foundation\Vite::flushMacros();
         }
@@ -23307,7 +22858,7 @@ namespace BezhanSalleh\PanelSwitch\Facades {
          *
          * @static 
          */
-        public static function make()
+        public static function make(): \BezhanSalleh\PanelSwitch\PanelSwitch
         {
             return \BezhanSalleh\PanelSwitch\PanelSwitch::make();
         }
@@ -23639,7 +23190,7 @@ namespace BezhanSalleh\PanelSwitch\Facades {
          *
          * @static 
          */
-        public static function configureUsing($modifyUsing, $during = null, $isImportant = false)
+        public static function configureUsing(\Closure $modifyUsing, ?\Closure $during = null, bool $isImportant = false): mixed
         {
             //Method inherited from \Filament\Support\Components\Component 
             return \BezhanSalleh\PanelSwitch\PanelSwitch::configureUsing($modifyUsing, $during, $isImportant);
@@ -23679,7 +23230,7 @@ namespace BezhanSalleh\PanelSwitch\Facades {
          *
          * @static 
          */
-        public static function macro($name, $macro)
+        public static function macro(string $name, callable $macro)
         {
             //Method inherited from \Filament\Support\Components\Component 
             return \BezhanSalleh\PanelSwitch\PanelSwitch::macro($name, $macro);
@@ -23690,7 +23241,7 @@ namespace BezhanSalleh\PanelSwitch\Facades {
          *
          * @static 
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin(object $mixin, bool $replace = true)
         {
             //Method inherited from \Filament\Support\Components\Component 
             return \BezhanSalleh\PanelSwitch\PanelSwitch::mixin($mixin, $replace);
@@ -23769,7 +23320,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function generateForPage($page)
+        public static function generateForPage(string $page)
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::generateForPage($page);
         }
@@ -23779,7 +23330,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function generateForWidget($widget)
+        public static function generateForWidget(string $widget)
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::generateForWidget($widget);
         }
@@ -23789,7 +23340,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function createRole($name = null, $tenantId = null)
+        public static function createRole(?string $name = null, int|string|null $tenantId = null): \Spatie\Permission\Models\Role
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::createRole($name, $tenantId);
         }
@@ -23810,7 +23361,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function getLocalizedResourceLabel($entity)
+        public static function getLocalizedResourceLabel(string $entity): string
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::getLocalizedResourceLabel($entity);
         }
@@ -23820,7 +23371,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function getLocalizedResourcePermissionLabel($permission)
+        public static function getLocalizedResourcePermissionLabel(string $permission): string
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::getLocalizedResourcePermissionLabel($permission);
         }
@@ -23830,7 +23381,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function getPages()
+        public static function getPages(): ?array
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::getPages();
         }
@@ -23840,7 +23391,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function getLocalizedPageLabel($page)
+        public static function getLocalizedPageLabel(string $page): string
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::getLocalizedPageLabel($page);
         }
@@ -23850,7 +23401,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function getWidgets()
+        public static function getWidgets(): ?array
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::getWidgets();
         }
@@ -23860,7 +23411,7 @@ namespace BezhanSalleh\FilamentShield\Facades {
          *
          * @static 
          */
-        public static function getLocalizedWidgetLabel($widget)
+        public static function getLocalizedWidgetLabel(string $widget): string
         {
             return \BezhanSalleh\FilamentShield\FilamentShield::getLocalizedWidgetLabel($widget);
         }
@@ -23889,13 +23440,12 @@ namespace BezhanSalleh\FilamentShield\Facades {
 
         /**
          * Indicate if destructive Shield commands should be prohibited.
-         * 
+         *
          * Prohibits: shield:setup, shield:install, and shield:generate
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function prohibitDestructiveCommands($prohibit = true)
+        public static function prohibitDestructiveCommands(bool $prohibit = true): void
         {
             \BezhanSalleh\FilamentShield\FilamentShield::prohibitDestructiveCommands($prohibit);
         }
@@ -24150,14 +23700,12 @@ namespace Intervention\Image\Laravel\Facades {
          * Create image manager with given driver
          *
          * @link https://image.intervention.io/v3/basics/image-manager
-         * @param string|\Intervention\Image\Interfaces\DriverInterface $driver
          * @param mixed $options
          * @throws DriverException
          * @throws InputException
-         * @return \Intervention\Image\ImageManager 
-         * @static 
+         * @static
          */
-        public static function withDriver($driver, ...$options)
+        public static function withDriver(string|\Intervention\Image\Interfaces\DriverInterface $driver, ...$options): \Intervention\Image\ImageManager
         {
             return \Intervention\Image\ImageManager::withDriver($driver, ...$options);
         }
@@ -24169,10 +23717,9 @@ namespace Intervention\Image\Laravel\Facades {
          * @param mixed $options
          * @throws DriverException
          * @throws InputException
-         * @return \Intervention\Image\ImageManager 
-         * @static 
+         * @static
          */
-        public static function gd(...$options)
+        public static function gd(...$options): \Intervention\Image\ImageManager
         {
             return \Intervention\Image\ImageManager::gd(...$options);
         }
@@ -24184,10 +23731,9 @@ namespace Intervention\Image\Laravel\Facades {
          * @param mixed $options
          * @throws DriverException
          * @throws InputException
-         * @return \Intervention\Image\ImageManager 
-         * @static 
+         * @static
          */
-        public static function imagick(...$options)
+        public static function imagick(...$options): \Intervention\Image\ImageManager
         {
             return \Intervention\Image\ImageManager::imagick(...$options);
         }
@@ -24620,10 +24166,9 @@ namespace Joelwmale\Cart\Facades {
          * Set the config
          *
          * @param array $config
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setConfig($config)
+        public static function setConfig($config): void
         {
             /** @var \Joelwmale\Cart\Cart $instance */
             $instance->setConfig($config);
@@ -24891,10 +24436,9 @@ namespace Joelwmale\Cart\Facades {
          *
          * @param string $id
          * @param mixed $model
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function associate($model)
+        public static function associate($model): void
         {
             /** @var \Joelwmale\Cart\Cart $instance */
             $instance->associate($model);
@@ -24926,7 +24470,7 @@ namespace Laravel\Octane\Facades {
          *
          * @static 
          */
-        public static function formatExceptionForClient($e, $debug = false)
+        public static function formatExceptionForClient(\Throwable $e, bool $debug = false): string
         {
             return \Laravel\Octane\Octane::formatExceptionForClient($e, $debug);
         }
@@ -24936,7 +24480,7 @@ namespace Laravel\Octane\Facades {
          *
          * @static 
          */
-        public static function writeError($message)
+        public static function writeError(string $message)
         {
             return \Laravel\Octane\Octane::writeError($message);
         }
@@ -24974,7 +24518,7 @@ namespace Laravel\Octane\Facades {
          *
          * @static 
          */
-        public static function prepareApplicationForNextRequest()
+        public static function prepareApplicationForNextRequest(): array
         {
             return \Laravel\Octane\Octane::prepareApplicationForNextRequest();
         }
@@ -24984,7 +24528,7 @@ namespace Laravel\Octane\Facades {
          *
          * @static 
          */
-        public static function prepareApplicationForNextOperation()
+        public static function prepareApplicationForNextOperation(): array
         {
             return \Laravel\Octane\Octane::prepareApplicationForNextOperation();
         }
@@ -24994,7 +24538,7 @@ namespace Laravel\Octane\Facades {
          *
          * @static 
          */
-        public static function defaultServicesToWarm()
+        public static function defaultServicesToWarm(): array
         {
             return \Laravel\Octane\Octane::defaultServicesToWarm();
         }
@@ -25180,10 +24724,9 @@ namespace Laravel\Pennant {
         /**
          * Flush the driver caches.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushCache()
+        public static function flushCache(): void
         {
             /** @var \Laravel\Pennant\FeatureManager $instance */
             $instance->flushCache();
@@ -25193,10 +24736,9 @@ namespace Laravel\Pennant {
          * Set the default scope resolver.
          *
          * @param (callable(string): mixed) $resolver
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function resolveScopeUsing($resolver)
+        public static function resolveScopeUsing($resolver): void
         {
             /** @var \Laravel\Pennant\FeatureManager $instance */
             $instance->resolveScopeUsing($resolver);
@@ -25218,10 +24760,9 @@ namespace Laravel\Pennant {
          * Set the default store name.
          *
          * @param string $name
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function setDefaultDriver($name)
+        public static function setDefaultDriver($name): void
         {
             /** @var \Laravel\Pennant\FeatureManager $instance */
             $instance->setDefaultDriver($name);
@@ -26413,10 +25954,9 @@ namespace Stevebauman\Location\Facades {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Stevebauman\Location\LocationManager::macro($name, $macro);
         }
@@ -26426,11 +25966,10 @@ namespace Stevebauman\Location\Facades {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Stevebauman\Location\LocationManager::mixin($mixin, $replace);
         }
@@ -26450,10 +25989,9 @@ namespace Stevebauman\Location\Facades {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Stevebauman\Location\LocationManager::flushMacros();
         }
@@ -31330,10 +30868,9 @@ namespace  {
          * Register a replacement for the default delete function.
          *
          * @param \Closure $callback
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function onDelete($callback)
+        public static function onDelete($callback): void
         {
             /** @var \Illuminate\Database\Eloquent\Builder $instance */
             $instance->onDelete($callback);
@@ -34910,10 +34447,9 @@ namespace  {
         /**
          * Invoke the "before query" modification callbacks.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function applyBeforeQueryCallbacks()
+        public static function applyBeforeQueryCallbacks(): void
         {
             /** @var \Illuminate\Database\Query\Builder $instance */
             $instance->applyBeforeQueryCallbacks();
@@ -35256,10 +34792,9 @@ namespace  {
         /**
          * Run a truncate statement on the table.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function truncate()
+        public static function truncate(): void
         {
             /** @var \Illuminate\Database\Query\Builder $instance */
             $instance->truncate();
@@ -35742,10 +35277,9 @@ namespace  {
          * @param string $name
          * @param object|callable $macro
          * @param-closure-this static  $macro
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function macro($name, $macro)
+        public static function macro($name, $macro): void
         {
             \Illuminate\Database\Query\Builder::macro($name, $macro);
         }
@@ -35755,11 +35289,10 @@ namespace  {
          *
          * @param object $mixin
          * @param bool $replace
-         * @return void 
          * @throws \ReflectionException
-         * @static 
+         * @static
          */
-        public static function mixin($mixin, $replace = true)
+        public static function mixin($mixin, $replace = true): void
         {
             \Illuminate\Database\Query\Builder::mixin($mixin, $replace);
         }
@@ -35767,10 +35300,9 @@ namespace  {
         /**
          * Flush the existing macros.
          *
-         * @return void 
-         * @static 
+         * @static
          */
-        public static function flushMacros()
+        public static function flushMacros(): void
         {
             \Illuminate\Database\Query\Builder::flushMacros();
         }

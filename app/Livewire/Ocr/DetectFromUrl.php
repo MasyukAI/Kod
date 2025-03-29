@@ -60,16 +60,14 @@ final class DetectFromUrl extends Component
             $response = Http::timeout(30)
                 ->get($this->imageUrl);
 
-            if (! $response->successful()) {
-                throw new Exception('Failed to download image from URL: '.$response->status());
-            }
+            throw_unless($response->successful(), new Exception('Failed to download image from URL: '.$response->status()));
 
             // Extract the original filename from the URL
             $fileName = basename(parse_url($this->imageUrl, PHP_URL_PATH));
 
             // If no filename is found or it's empty, provide a fallback
-            if (empty($fileName)) {
-                $fileName = 'downloaded_image_'.time().'.tmp';
+            if ($fileName === '' || $fileName === '0') {
+                $fileName = 'downloaded_image_'.\Carbon\Carbon::now()->getTimestamp().'.tmp';
             }
 
             // Store the image content in the 'local' disk using the original filename

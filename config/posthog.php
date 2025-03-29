@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'enabled' => env('POSTHOG_ENABLED', true),
     'host' => env('POSTHOG_HOST', 'https://app.posthog.com'),

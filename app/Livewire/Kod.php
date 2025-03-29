@@ -185,7 +185,7 @@ final class Kod extends Component
         }
 
         // 4. If Kod is secure, switch input type and await authentication steps.
-        if ($this->kod->is_secure && !Str::startsWith($this->inputKod, '@')) {
+        if ($this->kod->is_secure && ! Str::startsWith($this->inputKod, '@')) {
             $this->inputType = $this->kod->is_secure;
 
             return;
@@ -351,6 +351,7 @@ final class Kod extends Component
     /**
      * Called when the user provides a passcode array for a secure Kod.
      * If correct, sets $auth and proceeds; otherwise, dispatches an invalid event.
+     *
      * @throws Throwable
      */
     public function handlePasscode(array $passcode): void
@@ -375,6 +376,7 @@ final class Kod extends Component
     /**
      * Called when the user provides a password for a secure Kod.
      * If correct, sets $auth and proceeds; otherwise, dispatches an invalid event.
+     *
      * @throws Throwable
      */
     public function handlePassword(string $password): void
@@ -451,6 +453,7 @@ final class Kod extends Component
 
     /**
      * The main Kod behavior: open a hub link or dispatch the Kod's action logic.
+     *
      * @throws Throwable
      */
     protected function executeKodAction(): void
