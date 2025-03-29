@@ -98,11 +98,6 @@ final class KodResource extends Resource implements HasKnowledgeBase
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-untitledui-code-snippet class="w-4 h-4" />
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->emptyStateHeading('')
-            ->emptyStateActions([
-                CreateAction::make()
-                    ->icon('heroicon-m-plus')
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet class="w-5 h-5" /></span>'))),
-            ])
             ->recordClasses('mykods')
             ->recordUrl(null)
             ->recordAction('viewAction')

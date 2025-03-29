@@ -44,14 +44,6 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Register the cached auth provider
-        //        Auth::provider('cachedEloquent', function (Application $app, array $config) {
-        //            return new CachedEloquentUserProvider(
-        //                $app['hash'],
-        //                $config['model']
-        //            );
-        //        });
-
         $this->configureCommands();
         $this->configureModels();
         $this->configureDates();
