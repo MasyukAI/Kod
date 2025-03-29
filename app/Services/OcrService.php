@@ -19,9 +19,7 @@ final readonly class OcrService
     {
         $mime = $file->getMimeType();
 
-        if (! in_array($mime, $this->getAcceptableMimes(), true)) {
-            throw new RuntimeException('Unsupported file format : '.$mime);
-        }
+        throw_unless(in_array($mime, $this->getAcceptableMimes(), true), new RuntimeException('Unsupported file format : '.$mime));
 
         try {
             $imageContent = $file->get();

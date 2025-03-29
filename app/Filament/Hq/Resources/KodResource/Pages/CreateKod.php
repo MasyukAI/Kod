@@ -11,6 +11,7 @@ final class CreateKod extends CreateRecord
 {
     protected static string $resource = KodResource::class;
 
+    #[\Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         if ($data['expires_at'] === null) {

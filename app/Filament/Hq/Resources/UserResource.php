@@ -53,6 +53,14 @@ final class UserResource extends Resource
                     ->multiple()
                     ->preload()
                     ->searchable(),
+                Select::make('permissions')
+                    ->relationship('permissions', 'name')
+                    ->saveRelationshipsUsing(function (User $record, $state): void {
+                        $record->permissions()->syncWithPivotValues($state, [config('permission.column_names.team_foreign_key') => getPermissionsTeamId()]);
+                    })
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
             ]);
     }
 

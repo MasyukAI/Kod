@@ -31,8 +31,6 @@ final class HorizonServiceProvider extends HorizonApplicationServiceProvider
     #[Override]
     protected function gate(): void
     {
-        Gate::define('viewHorizon', fn ($user): bool => in_array($user->email, [
-            //
-        ]));
+        Gate::define('viewHorizon', fn ($user): bool => $user->hasPermissionTo('view_horizon'));
     }
 }

@@ -382,23 +382,23 @@ final class Hub extends ManageRelatedRecords implements HasForms
                         - <strong>Maximum Size:</strong> 1MB<br>
                         - <strong>Aspect Ratio:</strong> 1:1 (Square)<br>
                         - Use the editor to <strong>crop</strong> before saving.'
-                    ))
+                    )),
             ];
         }
 
         return [
             $upload->imageEditorAspectRatios([
-                    null,
-                    '1:1',
-                    '2:1',
-                    '3:1',
-                ])
+                null,
+                '1:1',
+                '2:1',
+                '3:1',
+            ])
                 ->helperText(new HtmlString(
                     'Upload a logo image with these specifications:<br>
                     - <strong>Maximum Size:</strong> 1MB<br>
                     - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                     - Use the editor to <strong>edit/crop</strong> before saving.'
-                ))
+                )),
         ];
     }
 
