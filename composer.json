@@ -96,10 +96,10 @@
         "stevebauman/location": "^7.5",
         "stevebauman/purify": "^6.2",
         "tapp/filament-auditing": "^3.0",
-        "ysfkaya/filament-phone-input": "^3.1"
+        "ysfkaya/filament-phone-input": "^3.1",
+        "barryvdh/laravel-debugbar": "^3.13"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.13",
         "barryvdh/laravel-ide-helper": "^3.5",
         "driftingly/rector-laravel": "^2.0",
         "fakerphp/faker": "^1.23",
