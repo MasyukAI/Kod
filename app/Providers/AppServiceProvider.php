@@ -60,7 +60,7 @@ final class AppServiceProvider extends ServiceProvider
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch
-                ->visible(fn (): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
+//                ->visible(fn (): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
                 ->simple()
                 ->excludes(function (): array {
                     if (auth()->user()->hasAnyRole(['super', 'hq'])) {
