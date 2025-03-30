@@ -510,13 +510,15 @@ final class Kod extends Component
         // Reset cached_null to null
         if ($this->kod === 'cached_null') {
             $this->kod = null;
+
             return;
         }
 
         // Check if it's a test kod and user isn't authorized
         if ($this->kod && $this->kod->is_test &&
-            (!auth()->check() || $this->kod->user_id !== auth()->id())) {
+            (! auth()->check() || $this->kod->user_id !== auth()->id())) {
             $this->kod = null;
+
             return;
         }
     }
@@ -557,9 +559,9 @@ final class Kod extends Component
             ])
             ->where(function ($query): void {
                 if (! is_null($this->theSub)) {
-                    $query->whereRaw('LOWER(kods.sub) = LOWER(?)', [$this->theKod.'/'.$this->theSub]);
+                    $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
                 } else {
-                    $query->whereRaw('LOWER(kod) = LOWER(?)', [$this->theKod])
+                    $query->where('kod', $this->theKod)
                         ->whereNull('parent_id');
                 }
             })
