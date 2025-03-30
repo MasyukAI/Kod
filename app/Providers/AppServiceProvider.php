@@ -55,13 +55,20 @@ final class AppServiceProvider extends ServiceProvider
             ->setRoleClass(Role::class);
 
         if (Schema::hasTable('companies')) {
-            logger()->info('Setting permissions team ID', [
-                'company_id' => Company::first()?->id,
-                'has_companies_table' => true
-            ]);
-            setPermissionsTeamId(Company::first()?->id);
-        } else {
-            logger()->warning('Companies table does not exist when setting permissions team ID');
+            $companyId = Company::first()?->id;
+
+            if ($companyId) {
+                $permissionRegistrar = app(PermissionRegistrar::class);
+
+                // Clear both the permission cache and runtime cache
+                $permissionRegistrar->forgetCachedPermissions();
+
+                // Set the new team ID
+                setPermissionsTeamId($companyId);
+
+                // Reset the permission class instance to ensure fresh state
+                $permissionRegistrar->setPermissionClass(Permission::class);
+            }
         }
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
