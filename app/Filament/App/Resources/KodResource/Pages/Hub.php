@@ -349,10 +349,6 @@ final class Hub extends ManageRelatedRecords implements HasForms
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
 
         Cache::forget($hub);
-
-        if (auth()->check()) {
-            Cache::forget($hub.'$'.auth()->id());
-        }
     }
 
     public function uploadLogo(string $mode): array

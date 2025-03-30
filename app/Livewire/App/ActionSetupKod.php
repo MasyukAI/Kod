@@ -136,10 +136,5 @@ final class ActionSetupKod extends Component implements HasForms
 
         Cache::forget($key);
         Cache::forget($hub);
-
-        if (auth()->check()) {
-            Cache::forget($key.'$'.auth()->id());
-            Cache::forget($hub.'$'.auth()->id());
-        }
     }
 }

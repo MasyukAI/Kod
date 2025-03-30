@@ -261,7 +261,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                             $data['country'] = $data['country'] ? mb_strtolower((string) auth()->user()?->country?->iso2) : null;
                         }
 
-                        $data['expires_at'] = now()->addMonths(3);
+                        $data['expires_at'] = now()->addDays(90);
 
                         unset($data['affix']);
 
@@ -698,11 +698,6 @@ final class KodResource extends Resource implements HasKnowledgeBase
 
         Cache::forget($key);
         Cache::forget($hub);
-
-        if (auth()->check()) {
-            Cache::forget($key.'$'.auth()->id());
-            Cache::forget($hub.'$'.auth()->id());
-        }
     }
 
     public static function fullKod($record): string
