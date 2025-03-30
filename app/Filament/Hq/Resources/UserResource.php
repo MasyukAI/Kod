@@ -15,6 +15,7 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 use Override;
+use STS\FilamentImpersonate\Tables\Actions\Impersonate;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
 final class UserResource extends Resource
@@ -101,6 +102,7 @@ final class UserResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Impersonate::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

@@ -15,31 +15,67 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // 1. Ensure the citext extension is enabled in PostgreSQL
+        // This should be done first so the type is available.
+        DB::statement('CREATE EXTENSION IF NOT EXISTS citext;');
+
+        // 2. Create the table using standard Blueprint methods
+        // Define 'kod', 'sub', and 'country' as standard string types initially.
         Schema::create('kods', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('parent_id')->nullable();
+            $table->foreignUlid('parent_id')->nullable()->constrained('kods')->nullOnDelete();
             $table->foreignUlid('user_id')->nullable()->index();
             $table->foreignUlid('company_id')->nullable()->index();
             $table->foreignId('preset_id')->nullable();
+
+            // Define columns that will become citext as string first
             $table->string('kod', 33);
             $table->string('sub', 67)->nullable();
+            $table->string('country', 2)->nullable();
+
+            // Other columns
             $table->string('name', 255);
             $table->text('desc')->nullable();
             $table->boolean('is_active')->default(false)->index();
-            $table->string('is_secure')->default(0);
+            $table->string('is_secure')->default(0); // Re-evaluate if boolean is more appropriate
             $table->boolean('is_premium')->default(false);
             $table->boolean('is_test')->default(false)->index();
             $table->boolean('is_private')->default(true)->index();
             $table->string('passcode')->nullable();
-            $table->string('password')->nullable();
-            $table->string('country', 2)->nullable();
+            $table->string('password')->nullable(); // Ensure hashing mechanism is in place
             $table->string('status')->nullable();
             $table->timestampTz('expires_at')->nullable();
             $table->timestampsTz();
 
-            $table->unique(['sub', 'country']);
-            $table->unique(['kod', 'country', 'parent_id']);
+            // These unique constraints will operate on the FINAL column types (citext)
+            // making them automatically case-insensitive where citext columns are involved.
+            $table->unique(['sub', 'country']); // Becomes case-insensitive for both columns
+            $table->unique(['kod', 'country', 'parent_id']); // Becomes case-insensitive for 'kod' and 'country'
         });
+
+        // 3. Alter the specific column types to citext using raw SQL statements
+        // This runs after the table structure is initially created.
+
+        // Statement for 'kod' column: Alter type and add constraint
+        DB::statement('
+            ALTER TABLE kods
+                ALTER COLUMN kod TYPE citext,
+                ADD CONSTRAINT kods_kod_length_check CHECK (length(kod) <= 33);
+        ');
+
+        // Statement for 'sub' column: Alter type and add constraint
+        DB::statement('
+            ALTER TABLE kods
+                ALTER COLUMN sub TYPE citext,
+                ADD CONSTRAINT kods_sub_length_check CHECK (length(sub) <= 67);
+        ');
+
+        // Statement for 'country' column: Alter type and add constraint
+        DB::statement('
+            ALTER TABLE kods
+                ALTER COLUMN country TYPE citext,
+                ADD CONSTRAINT kods_country_length_check CHECK (length(country) <= 2);
+        ');
 
         $user = User::first();
 
