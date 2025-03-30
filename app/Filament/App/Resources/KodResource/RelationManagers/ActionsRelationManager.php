@@ -319,11 +319,6 @@ final class ActionsRelationManager extends RelationManager
 
         Cache::forget($key);
         Cache::forget($hub);
-
-        if (auth()->check()) {
-            Cache::forget($key.'$'.auth()->id());
-            Cache::forget($hub.'$'.auth()->id());
-        }
     }
 
     protected function selectField(): array

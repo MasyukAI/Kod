@@ -698,11 +698,6 @@ final class KodResource extends Resource implements HasKnowledgeBase
 
         Cache::forget($key);
         Cache::forget($hub);
-
-        if (auth()->check()) {
-            Cache::forget($key.'$'.auth()->id());
-            Cache::forget($hub.'$'.auth()->id());
-        }
     }
 
     public static function fullKod($record): string

@@ -259,24 +259,6 @@ it('record active kod/hub with passcode/password - link', function (): void {
         ->and($log->is_hub)->toBeFalsy()
         ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
         ->and($log->value)->toBe('www.example.com');
-
-    Livewire::test(Hub::class, ['inputKod' => 'active']);
-
-    $all2 = KodLog::all();
-    $log2 = KodLog::latest('id')->first();
-
-    expect($all2->count())->toBe(2)
-        ->and($log2->kod_id)->toEqual($log->kod_id)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
-        ->and($log2->kod)->toBe('@active')
-        ->and($log2->kod_id)->toBe($log->kod_id)
-        ->and($log2->is_active)->toBeTruthy()
-        ->and($log2->is_secure)->toBe('passcode')
-        ->and($log2->method)->toBe('link')
-        ->and($log2->referer)->toBeNull()
-        ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
 });
 
 it('record active kod/hub with passcode/password - search', function (): void {

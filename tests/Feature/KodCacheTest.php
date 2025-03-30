@@ -60,32 +60,6 @@ it('caches kod queries correctly', function (): void {
     expect($component->get('hint'))->toBe('');
 });
 
-it('handles cache with auth correctly', function (): void {
-    $kod = KodModel::factory()->create([
-        'user_id' => $this->user->id,
-        'kod' => 'cached',
-        'country' => null,
-        'is_active' => true,
-    ]);
-
-    $kod->actions()->create([
-        'name' => 'Cached Action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
-        'is_active' => true,
-        'value' => 'www.example.com',
-    ]);
-
-    // Cache key should include auth user ID
-    $this->actingAs($this->user);
-
-    // Trigger caching
-    $component = Livewire::test(Kod::class);
-    $component->set('inputKod', 'cached');
-
-    $cacheKey = sprintf('q_%s$%s$%s$%s', null, 'cached', 'null', $this->user->id);
-    expect(Cache::has($cacheKey))->toBeTrue();
-});
-
 it('caches null results correctly', function (): void {
     // Query non-existent kod
     $component = Livewire::test(Kod::class);

@@ -505,15 +505,19 @@ final class Kod extends Component
         $subPart = $this->theSub ?? 'null';
         $cacheKey = sprintf('q_%s$%s$%s', $this->country, $this->theKod, $subPart);
 
-        if (auth()->check()) {
-            $cacheKey .= '$'.auth()->id();
-        }
-
         $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn () => $this->executeKodQuery());
 
         // Reset cached_null to null
         if ($this->kod === 'cached_null') {
             $this->kod = null;
+            return;
+        }
+
+        // Check if it's a test kod and user isn't authorized
+        if ($this->kod && $this->kod->is_test &&
+            (!auth()->check() || $this->kod->user_id !== auth()->id())) {
+            $this->kod = null;
+            return;
         }
     }
 
@@ -560,16 +564,6 @@ final class Kod extends Component
                 }
             })
             ->where('country', $this->country)
-            ->when(! auth()->check(), function ($query): void {
-                // Guests only see non-test Kods
-                $query->where('kods.is_test', false);
-            }, function ($query): void {
-                // Auth users see their own or non-test Kods
-                $query->where(function ($subQuery): void {
-                    $subQuery->where('kods.user_id', auth()->id())
-                        ->orWhere('kods.is_test', false);
-                });
-            })
             ->first() ?? 'cached_null';
     }
 

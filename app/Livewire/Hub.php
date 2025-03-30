@@ -183,23 +183,25 @@ final class Hub extends Component
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        if (auth()->check()) {
-            $cacheKey .= '$'.auth()->id();
-        }
-
         // Check if we have a cached result
         $cached = Cache::get($cacheKey);
 
-        // If cache says "cached_null", we have no hubs
         if ($cached === 'cached_null') {
             $this->hubs = null;
 
             return;
         }
 
-        // If we actually have a collection cached, use it
         if ($cached instanceof Collection) {
             $this->hubs = $cached;
+
+            // If it's a test kod but user isn't authorized, return null
+            if ($this->hubs->isNotEmpty() && $this->hubs[0]['is_test'] &&
+                (! auth()->check() || $this->hubs[0]['user_id'] !== auth()->id())) {
+                $this->hubs = null;
+
+                return;
+            }
 
             // Load the hub zone data for the primary kod
             if ($this->hubs->isNotEmpty()) {
@@ -215,7 +217,7 @@ final class Hub extends Component
             ->where('kods.kod', $this->parsedKod)
             ->leftJoin('kods as subs', function ($join): void {
                 $join->on('hubs.sub_id', '=', 'subs.id')
-                    ->where('subs.is_active', true); // Ensure the sub is not deleted
+                    ->where('subs.is_active', true);
             })
             ->leftJoin('actions', function ($join): void {
                 $join->on('subs.id', '=', 'actions.kod_id')
@@ -226,6 +228,7 @@ final class Hub extends Component
                 'kods.id as kodId',
                 'kods.user_id',
                 'kods.is_active',
+                'kods.is_test',
                 'kods.company_id',
                 'subs.preset_id',
                 'hubs.sort',
@@ -237,29 +240,25 @@ final class Hub extends Component
             ->whereNull('kods.parent_id')
             ->where('kods.country', $this->country)
             ->whereNotNull('kods.id')
-            ->when(! auth()->check(), function ($query): void {
-                // Guests only see non-test Kods
-                $query->where('kods.is_test', false);
-            }, function ($query): void {
-                // Auth users see their own or non-test Kods
-                $query->where(function ($subQuery): void {
-                    $subQuery->where('kods.user_id', auth()->id())
-                        ->orWhere('kods.is_test', false);
-                });
-            })
-            ->orderBy('hubs.sort')
             ->get();
 
         if ($result->isNotEmpty()) {
-            // Found hubs
+            // Check test kod authorization
+            if ($result[0]['is_test'] &&
+                (! auth()->check() || $result[0]['user_id'] !== auth()->id())) {
+                $this->hubs = null;
+                Cache::put($cacheKey, 'cached_null', now()->addDays(7));
+
+                return;
+            }
+
+            // Found authorized hubs
             $this->hubs = $this->addLogoName($result);
             Cache::put($cacheKey, $this->hubs, now()->addDays(7));
 
             // Load the hub zone data for the primary kod
-            if ($this->hubs->isNotEmpty()) {
-                $primaryKodId = $this->hubs[0]['kodId'];
-                $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
-            }
+            $primaryKodId = $this->hubs[0]['kodId'];
+            $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
 
             return;
         }
