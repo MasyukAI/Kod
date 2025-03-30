@@ -60,14 +60,21 @@ final class AppServiceProvider extends ServiceProvider
             if ($companyId) {
                 $permissionRegistrar = app(PermissionRegistrar::class);
 
-                // Clear both the permission cache and runtime cache
-                $permissionRegistrar->forgetCachedPermissions();
+                // Log the cache key and current cached value
+                logger()->debug('Permission cache debug', [
+                    'cache_key' => $permissionRegistrar->getCacheKey(),
+                    'cached_permissions' => cache()->get($permissionRegistrar->getCacheKey()),
+                    'setting_company_id' => $companyId
+                ]);
 
-                // Set the new team ID
                 setPermissionsTeamId($companyId);
 
-                // Reset the permission class instance to ensure fresh state
-                $permissionRegistrar->setPermissionClass(Permission::class);
+                // Log after setting to verify cache update
+                logger()->debug('Permission cache after set', [
+                    'cache_key' => $permissionRegistrar->getCacheKey(),
+                    'cached_permissions' => cache()->get($permissionRegistrar->getCacheKey()),
+                    'company_id' => $companyId
+                ]);
             }
         }
 
