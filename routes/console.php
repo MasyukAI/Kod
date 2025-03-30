@@ -12,3 +12,6 @@ Schedule::command('ip2location:download')->monthlyOn(1, '05:30');
 // Schedule::command('model:prune', [
 //    '--model' => [DeletedModel::class],
 // ])->daily();
+
+// Update expiry for non-premium and non-test kods
+Schedule::command('kods:update-expiry')->daily();
