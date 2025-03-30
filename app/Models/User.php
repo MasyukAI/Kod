@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Override;
@@ -99,6 +100,8 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
      */
     public function canAccessPanel(Panel $panel): bool
     {
+        setPermissionsTeamId(config('filament-shield.default_company_id') ?? Company::first()?->id);
+
         if ($panel->getId() === 'hq') {
             return $this->hasAnyRole([
                 'super',
