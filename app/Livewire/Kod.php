@@ -553,9 +553,9 @@ final class Kod extends Component
             ])
             ->where(function ($query): void {
                 if (! is_null($this->theSub)) {
-                    $query->whereRaw('LOWER(kods.sub) = LOWER(?)', [$this->theKod.'/'.$this->theSub]);
+                    $query->where('kods.sub', $this->theKod.'/'.$this->theSub);
                 } else {
-                    $query->whereRaw('LOWER(kod) = LOWER(?)', [$this->theKod])
+                    $query->where('kod', $this->theKod)
                         ->whereNull('parent_id');
                 }
             })
