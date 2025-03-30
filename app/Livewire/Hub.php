@@ -111,13 +111,6 @@ final class Hub extends Component
             return;
         }
 
-        // 7) Check if the kod is secure (and user is not from 'kod')
-        if ($this->hubs[0]->is_secure && session('from') !== 'kod') {
-            redirect('/'.$this->inputKod)->with('from', 'hub');
-
-            return;
-        }
-
         // 8) Compute the image/logo URL
         $this->lightLogoUrl = $this->buildImageUrl($this->hubs[0]['kodId'], 'light');
         $this->darkLogoUrl = $this->buildImageUrl($this->hubs[0]['kodId'], 'dark');
@@ -233,7 +226,6 @@ final class Hub extends Component
                 'kods.id as kodId',
                 'kods.user_id',
                 'kods.is_active',
-                'kods.is_secure',
                 'kods.company_id',
                 'subs.preset_id',
                 'hubs.sort',
@@ -295,7 +287,6 @@ final class Hub extends Component
                 new HubModel([
                     'kodId' => $kod->id,
                     'is_active' => $kod->is_active,
-                    'is_secure' => $kod->is_secure,
                     'user_id' => $kod->user_id,
                     'company_id' => $kod->company_id,
                 ]),
@@ -366,7 +357,6 @@ final class Hub extends Component
             'kod' => '@'.$this->inputKod,
             'is_hub' => true,
             'is_active' => $this->hubs[0]['is_active'] ?? null,
-            'is_secure' => $this->hubs[0]['is_secure'] ?? null,
             'referer' => request()->headers->get('referer'),
         ];
 
