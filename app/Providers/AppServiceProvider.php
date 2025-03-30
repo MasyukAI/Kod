@@ -28,6 +28,7 @@ use Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -44,14 +45,6 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Register the cached auth provider
-        //        Auth::provider('cachedEloquent', function (Application $app, array $config) {
-        //            return new CachedEloquentUserProvider(
-        //                $app['hash'],
-        //                $config['model']
-        //            );
-        //        });
-
         $this->configureCommands();
         $this->configureModels();
         $this->configureDates();
@@ -63,7 +56,8 @@ final class AppServiceProvider extends ServiceProvider
             ->setRoleClass(Role::class);
 
         if (Schema::hasTable('companies')) {
-            setPermissionsTeamId(Company::first()?->id);
+            $companyId = Config::get('filament-shield.default_company_id') ?? Company::first()?->id;
+            setPermissionsTeamId($companyId);
         }
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
