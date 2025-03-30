@@ -12,6 +12,7 @@ use App\Filament\App\Pages\Auth\RequestPasswordReset;
 use App\Filament\App\Resources\KodResource\Pages\Hub;
 use App\Filament\App\Widgets\EarnOverview;
 use App\Http\Middleware\JsFilamentData;
+use App\Http\Middleware\SetPermissionTeamId;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Exception;
@@ -105,6 +106,7 @@ final class AppPanelProvider extends PanelProvider
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 VerifyCsrfToken::class,
+                SetPermissionTeamId::class,
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,

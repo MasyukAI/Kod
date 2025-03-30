@@ -56,26 +56,7 @@ final class AppServiceProvider extends ServiceProvider
 
         if (Schema::hasTable('companies')) {
             $companyId = Company::first()?->id;
-
-            if ($companyId) {
-                $permissionRegistrar = app(PermissionRegistrar::class);
-
-                // Log the cache key and current cached value
-                logger()->debug('Permission cache debug', [
-                    'cache_key' => $permissionRegistrar->getCacheKey(),
-                    'cached_permissions' => cache()->get($permissionRegistrar->getCacheKey()),
-                    'setting_company_id' => $companyId
-                ]);
-
-                setPermissionsTeamId($companyId);
-
-                // Log after setting to verify cache update
-                logger()->debug('Permission cache after set', [
-                    'cache_key' => $permissionRegistrar->getCacheKey(),
-                    'cached_permissions' => cache()->get($permissionRegistrar->getCacheKey()),
-                    'company_id' => $companyId
-                ]);
-            }
+            setPermissionsTeamId($companyId);
         }
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
