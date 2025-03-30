@@ -17,7 +17,7 @@ final class SetPermissionTeamId
     public function handle(Request $request, Closure $next): Response
     {
         if (! empty(auth()->user())) {
-            setPermissionsTeamId(Company::first()?->id);
+            setPermissionsTeamId(config('filament-shield.default_company_id') ?? Company::first()?->id);
         }
 
         return $next($request);

@@ -28,6 +28,7 @@ use Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -55,7 +56,7 @@ final class AppServiceProvider extends ServiceProvider
             ->setRoleClass(Role::class);
 
         if (Schema::hasTable('companies')) {
-            $companyId = Company::first()?->id;
+            $companyId = Config::get('filament-shield.default_company_id') ?? Company::first()?->id;
             setPermissionsTeamId($companyId);
         }
 

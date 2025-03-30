@@ -185,4 +185,6 @@ return [
 
         'store' => 'default',
     ],
+
+    'default_company_id' => env('DEFAULT_COMPANY_ID'),
 ];
