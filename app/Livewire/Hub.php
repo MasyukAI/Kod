@@ -227,6 +227,7 @@ final class Hub extends Component
             ->select([
                 'kods.id as kodId',
                 'kods.user_id',
+                'kods.desc',
                 'kods.is_active',
                 'kods.is_test',
                 'kods.company_id',
@@ -286,6 +287,7 @@ final class Hub extends Component
             $this->hubs = collect([
                 new HubModel([
                     'kodId' => $kod->id,
+                    'desc' => $kod->desc,
                     'is_active' => $kod->is_active,
                     'user_id' => $kod->user_id,
                     'company_id' => $kod->company_id,
