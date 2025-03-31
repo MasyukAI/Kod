@@ -98,7 +98,6 @@ final class HqPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->databaseTransactions()
             ->topNavigation()
-            ->viteTheme('resources/css/filament/hq/theme.css')
-            ->spa();
+            ->viteTheme('resources/css/filament/hq/theme.css');
     }
 }

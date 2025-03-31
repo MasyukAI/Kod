@@ -363,7 +363,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->image()
             ->imageEditor()
             ->required()
-            ->maxSize(1024)
+            ->maxSize(3072)
             ->after(fn () => new LogoUploadedNotification($this->record)())
             ->getUploadedFileNameForStorageUsing(
                 fn (TemporaryUploadedFile $file): string => $mode
@@ -375,9 +375,9 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->imageEditorAspectRatios(['1:1'])
                     ->helperText(new HtmlString(
                         'Upload a square avatar logo image:<br>
-                        - <strong>Maximum Size:</strong> 1MB<br>
+                        - <strong>Maximum Size:</strong> 3MB<br>
                         - <strong>Aspect Ratio:</strong> 1:1 (Square)<br>
-                        - Use the editor to <strong>crop</strong> before saving.'
+                        - Use the editor to <strong>edit/crop</strong> before saving.'
                     )),
             ];
         }
@@ -391,7 +391,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ])
                 ->helperText(new HtmlString(
                     'Upload a logo image with these specifications:<br>
-                    - <strong>Maximum Size:</strong> 1MB<br>
+                    - <strong>Maximum Size:</strong> 3MB<br>
                     - <strong>Dimensions:</strong> Minimum height 50px, maximum height 150px, minimum width 100px, maximum width 300px<br>
                     - Use the editor to <strong>edit/crop</strong> before saving.'
                 )),
