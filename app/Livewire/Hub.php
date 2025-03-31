@@ -335,8 +335,7 @@ final class Hub extends Component
         }])->find($kodId);
 
         if ($kod && $kod->hasMedia('hub-logos-'.$mode)) {
-            return $kod->getFirstMediaUrl('hub-logos-'.$mode)
-                .'?v='.Cache::get('hl-'.$mode.'-'.$kodId, now()->timestamp);
+            return $kod->getFirstMediaUrl('hub-logos-'.$mode);
         }
 
         return Storage::url($mode === 'dark' ? 'ui/logo-dark.png' : 'ui/logo.png');
