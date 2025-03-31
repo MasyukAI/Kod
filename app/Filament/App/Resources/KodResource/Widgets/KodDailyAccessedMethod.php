@@ -102,11 +102,11 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
             ],
             'legend' => [
                 'labels' => [
-                    'colors' => ['#00FF00', '#1E90FF', '#FF00FF'],
+                    'colors' => ['#00FF00', '#1E90FF', '#FF00FF', '#000000'],
                     'fontWeight' => 600,
                 ],
                 'markers' => [
-                    'fillColors' => ['#00FF00', '#1E90FF', '#FF00FF'],
+                    'fillColors' => ['#00FF00', '#1E90FF', '#FF00FF', '#000000'],
                 ],
             ],
             'xaxis' => [
@@ -116,7 +116,7 @@ final class KodDailyAccessedMethod extends BaseMatrixTheme
                 'width' => [0, 0, 0],
                 'curve' => 'smooth',
             ],
-            'colors' => ['#00FF00', '#1E90FF', '#FF00FF'],
+            'colors' => ['#00FF00', '#1E90FF', '#FF00FF', '#000000'],
         ];
     }
 
