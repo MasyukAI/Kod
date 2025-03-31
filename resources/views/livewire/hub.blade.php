@@ -8,11 +8,6 @@
         <!-- Your existing content -->
         <div class="mt-5 flex justify-center pb-0"> <!-- Added pb-16 for footer space -->
             <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12">
-                @php
-                    $lightLogoUrl = $lightLogoUrl ?: Storage::url('ui/logo.png');
-                    $darkLogoUrl = $darkLogoUrl ?: Storage::url('ui/logo-dark.png');
-                @endphp
-
                 <img
                     @class([
                         'm-auto my-10',
