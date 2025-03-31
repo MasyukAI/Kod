@@ -291,11 +291,6 @@ final class ActionsRelationManager extends RelationManager
                 <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet-02 class="w-4 h-4" /></span>'))
                 : new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-eos-keyboard-return class="w-4 h-4" />
                 <span class="ml-1 mr-1 align-middle">to start using your</span><x-untitledui-code-snippet class="w-4 h-4" /></span>')))
-            ->emptyStateActions([
-                Tables\Actions\CreateAction::make('create')
-                    ->icon('heroicon-m-plus')
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>'))),
-            ])
             ->filters([
                 SelectFilter::make('action_type')
                     ->visible(fn (): bool => ! $this->ownerRecord->preset_id)

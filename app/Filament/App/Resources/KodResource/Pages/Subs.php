@@ -149,11 +149,6 @@ final class Subs extends ManageRelatedRecords
             ->emptyStateDescription(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create a new</span><x-untitledui-code-snippet-02 class="w-4 h-4" />
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->emptyStateHeading('')
-            ->emptyStateActions([
-                CreateAction::make()
-                    ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
-                    ->icon('heroicon-m-plus'),
-            ])
             ->recordClasses('subs')
             ->recordUrl(null)
             ->recordAction('viewAction')
