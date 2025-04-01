@@ -518,8 +518,6 @@ final class Kod extends Component
         if ($this->kod && $this->kod->is_test &&
             (! auth()->check() || $this->kod->user_id !== auth()->id())) {
             $this->kod = null;
-
-            return;
         }
     }
 
