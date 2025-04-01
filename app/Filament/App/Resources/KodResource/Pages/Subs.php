@@ -191,7 +191,9 @@ final class Subs extends ManageRelatedRecords
                                     ->copyableState(fn ($record): string => '< '.$record->fullKod.' >')
                                     ->copyable()
                                     ->copyMessage('</> copied')
-                                    ->searchable()
+                                    ->searchable(query: function (Builder $query, string $search): void {
+                                        $query->where('kods.sub', 'ILIKE', "%{$search}%");
+                                    })
                                     ->formatStateUsing(fn ($record): HtmlString => new HtmlString(
                                         Blade::render('
                                             <span class="kod-style inline-flex items-center text-2xl">

@@ -10,7 +10,7 @@
             <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12">
                 <img
                     @class([
-                        'm-auto my-10',
+                        'm-auto mt-10 mb-4',
                         // Avatar styling with better fit
                         'h-28 w-28 rounded-full border border-gray-400 dark:border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $hubZone?->is_avatar,
                         // Default logo styling
@@ -21,7 +21,7 @@
                     aria-label="Kod"
                 />
 
-                <h1 class="mb-5 mt-3 text-center text-2xl font-extrabold">
+                <h1 class="text-center text-2xl font-extrabold">
                     <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
                         <span class="kod-value-style inline-flex items-center">
                             <x-gmdi-chevron-left-r class="h-8 w-8 dark:text-[#00FF00] text-black" />
@@ -31,16 +31,16 @@
                     </a>
                 </h1>
 
-                <div class="text-center">{!! $hubs[0]['desc'] !!}</div>
+                <div class="text-center text-sm">{!! $hubs[0]['desc'] !!}</div>
 
                 <!-- Header -->
                 @if($hubZone && $hubZone->show_header && $hubZone->header)
-                    <div class="hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
+                    <div class="mt-10 hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
                         {!! tiptap_converter()->asHTML($hubZone->header) !!}
                     </div>
                 @endif
 
-                <div class="subs-list p-1.5 overflow-hidden">
+                <div class="mt-6 subs-list p-1.5 overflow-hidden">
                     @if (isset($hubs[0]['sub']))
                         @foreach ($hubs as $sub)
                             <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
