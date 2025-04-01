@@ -37,6 +37,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
+use Livewire\Attributes\Computed;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
 
@@ -64,8 +65,6 @@ final class Hub extends ManageRelatedRecords implements HasForms
     protected static string $resource = KodResource::class;
 
     protected static string $relationship = 'hub';
-
-    protected ?Collection $hubIds = null;
 
     #[Override]
     public static function getNavigationIcon(): string
@@ -184,6 +183,21 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->send();
     }
 
+    #[Computed]
+    public function unattachedCount(): int
+    {
+        return Kod::where('parent_id', $this->record->id)
+            ->where('is_active', true)
+            ->whereNotIn('id', $this->hubIds)
+            ->count();
+    }
+
+    #[Computed]
+    public function hubIds(): Collection
+    {
+        return $this->record->hub()->pluck('sub_id');
+    }
+
     public function table(Table $table): Table
     {
         $error = new HtmlString('<br /><a href="/kods/'.$this->record->id.'/actions"><span class="text-red-500">Activate an action to enable this Hub</span></a>');
@@ -269,20 +283,14 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
                     ->attachAnother(function (): bool {
-                        $this->hubIds = $this->record->hub()->pluck('sub_id');
-
-                        $unattachedCount = Kod::where('parent_id', $this->record->id)
-                            ->where('is_active', true)
-                            ->whereNotIn('id', $this->hubIds)
-                            ->count();
-
-                        return count($this->hubIds) - $unattachedCount <= 1;
+                        return $this->unattachedCount >= 2;
+                    })
+                    ->visible(function (): bool {
+                        return $this->unattachedCount >= 1;
                     })
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => new SubAttachedNotification($record, $this->record)())
                     ->recordSelect(function (Select $select): Select {
-                        $this->hubIds = $this->record->hub()->pluck('sub_id');
-
                         return $select->placeholder(fn (): HtmlString => new HtmlString('Select </>'))
                             ->searchable()
                             ->allowHtml()
@@ -312,19 +320,9 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->modalHeading('Attach All Subs')
                     ->modalDescription('Are you sure you want to attach all active Subs to this Hub?')
                     ->visible(function (): bool {
-                        $this->hubIds = $this->record->hub()->pluck('sub_id');
-
-                        $unattachedCount = Kod::where('parent_id', $this->record->id)
-                            ->where('is_active', true)
-                            ->whereNotIn('id', $this->hubIds)
-                            ->count();
-
-                        return $unattachedCount >= 2;
+                        return $this->unattachedCount >= 2;
                     })
                     ->action(function (): void {
-                        // Get current attached sub IDs
-                        $this->hubIds = $this->record->hub()->pluck('sub_id');
-
                         // Get all active subs that aren't already attached
                         $subsToAttach = Kod::where('parent_id', $this->record->id)
                             ->where('is_active', true)
