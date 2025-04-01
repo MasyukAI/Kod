@@ -35,7 +35,7 @@
 
                 <!-- Header -->
                 @if($hubZone && $hubZone->show_header && $hubZone->header)
-                    <div class="hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
+                    <div class="mt-10 hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
                         {!! tiptap_converter()->asHTML($hubZone->header) !!}
                     </div>
                 @endif
