@@ -282,11 +282,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
-                    ->attachAnother(fn(): bool => $this->unattachedCount >= 2)
-                    ->visible(fn(): bool => $this->unattachedCount >= 1)
+                    ->attachAnother(fn (): bool => $this->unattachedCount >= 2)
+                    ->visible(fn (): bool => $this->unattachedCount >= 1)
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => new SubAttachedNotification($record, $this->record)())
-                    ->recordSelect(fn(Select $select): Select => $select->placeholder(fn (): HtmlString => new HtmlString('Select </>'))
+                    ->recordSelect(fn (Select $select): Select => $select->placeholder(fn (): HtmlString => new HtmlString('Select </>'))
                         ->searchable()
                         ->allowHtml()
                         ->getSearchResultsUsing(function (string $search) {
@@ -313,7 +313,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->requiresConfirmation()
                     ->modalHeading('Attach All Subs')
                     ->modalDescription('Are you sure you want to attach all active Subs to this Hub?')
-                    ->visible(fn(): bool => $this->unattachedCount >= 2)
+                    ->visible(fn (): bool => $this->unattachedCount >= 2)
                     ->action(function (): void {
                         // Get all active subs that aren't already attached
                         $subsToAttach = Kod::where('parent_id', $this->record->id)

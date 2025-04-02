@@ -86,7 +86,7 @@ final class KodResource extends Resource
         ];
     }
 
-    #[\Override]
+    #[Override]
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()

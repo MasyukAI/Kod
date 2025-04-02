@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
-use App\Models\HubZone;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Traits\HasLogSession;
@@ -45,8 +44,6 @@ final class Hub extends Component
      */
     #[Locked]
     public ?string $logId = null;
-
-    public ?HubZone $hubZone = null;
 
     public ?KodModel $kod = null;
 
@@ -179,8 +176,6 @@ final class Hub extends Component
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        // Using Cache::flexible with 5 minutes (300 seconds) fresh period
-        // and 10 minutes (600 seconds) total lifetime including stale period
         $result = Cache::flexible($cacheKey, [now()->addDay(), now()->addDays(2)], function () {
             // Database query logic
             $kod = KodModel::withoutGlobalScope('owner')
