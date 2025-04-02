@@ -176,9 +176,9 @@ final class Hub extends Component
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        $result = Cache::flexible($cacheKey, [now()->addDay(), now()->addDays(2)], function () {
+        $result = Cache::flexible($cacheKey, [now()->addDay(), now()->addDays(2)], fn () =>
             // Database query logic
-            $kod = KodModel::withoutGlobalScope('owner')
+            KodModel::withoutGlobalScope('owner')
                 ->select([
                     'id',
                     'desc',
@@ -200,20 +200,10 @@ final class Hub extends Component
                         });
                 }])
                 ->with('hubZone')
-                ->first();
+                ->first() ?? 'cached_null');
 
-            if (! $kod) {
-                return 'cached_null';
-            }
-
-            // Transform media relation
-            $kod->setRelation('media', $kod->media->keyBy('file_name'));
-
-            return $kod;
-        });
-
-        // Handle the result
-        if ($result === 'cached_null') {
+        if ($result === 'cached_null' ||
+            ($result->is_test && (! auth()->check() || $result->user_id !== auth()->id()))) {
             $this->kod = null;
 
             return;
@@ -221,11 +211,7 @@ final class Hub extends Component
 
         $this->kod = $result;
 
-        if ($this->kod->is_test &&
-            (! auth()->check() || $this->kod->user_id !== auth()->id())) {
-            $this->kod = null;
-            Cache::put($cacheKey, 'cached_null', now()->addDay());
-        }
+        $this->kod->setRelation('media', $this->kod->media->keyBy('file_name'));
     }
 
     /**
