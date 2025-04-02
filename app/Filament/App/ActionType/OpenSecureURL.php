@@ -172,8 +172,8 @@ final class OpenSecureURL implements ActionTypeInterface
     public static function setHint($kod): string
     {
         $fullUrl = $kod->preset_id ?
-            ($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix) :
-            $kod->value;
+            ($kod->preset->prefix ? $kod->preset->prefix.$kod->action->value : $kod->action->value.$kod->preset->suffix) :
+            $kod->action->value;
         $hostName = UrlParser::urlToHost('https://'.$fullUrl);
 
         return 'Go to '.$hostName;
@@ -201,7 +201,7 @@ final class OpenSecureURL implements ActionTypeInterface
 
     public static function logo($kod): string
     {
-        $value = $kod->value ?? $kod->action->value;
+        $value = $kod->action->value ?? $kod->action->value;
 
         $host = mb_strtolower((string) self::extractWebName('https://'.$value));
 
@@ -226,9 +226,9 @@ final class OpenSecureURL implements ActionTypeInterface
     public static function goToUrl($kod): string
     {
         if ($kod->preset_id) {
-            return 'https://'.($kod->prefix ? $kod->prefix.$kod->value : $kod->value.$kod->suffix);
+            return 'https://'.($kod->preset->prefix ? $kod->preset->prefix.$kod->action->value : $kod->action->value.$kod->preset->suffix);
         }
 
-        return 'https://'.$kod->value;
+        return 'https://'.$kod->action->value;
     }
 }

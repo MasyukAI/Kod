@@ -102,7 +102,7 @@ final class ConnectwithFaceTime implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
-        return 'facetime:'.$kod->value;
+        return 'facetime:'.$kod->action->value;
     }
 
     public static function setMutateDataForm($data): array

@@ -44,31 +44,7 @@ final class Kod extends Component
      */
     public bool $submit = false;
 
-    /**
-     * @var object{
-     *     id: string,
-     *     user_id: string|null,
-     *     is_active: bool,
-     *     is_test: bool,
-     *     company_id: string|null,
-     *     preset_id: int|null,
-     *     prefix: string|null,
-     *     suffix: string|null,
-     *     value: string|null,
-     *     message: array|null,
-     *     action_type_id: int|null,
-     *     action: string|null,
-     *     action_name: string|null,
-     *     key: string|null,
-     *     protocol?: string|null,
-     *     is_secure?: string,
-     *     passcode?: string|null,
-     *     password?: string|null,
-     * }|null
-     *
-     * `null` if no Kod found or not cached yet.
-     */
-    protected $kod;
+    protected ?KodModel $kod = null;
 
     /**
      * @var string The resolved action from the Kod.
@@ -108,6 +84,8 @@ final class Kod extends Component
     /**
      * Lifecycle hook that fires upon component mount.
      * If a Kod is already provided, handle it as a direct link.
+     *
+     * @throws Throwable
      */
     public function mount(): void
     {
@@ -144,6 +122,8 @@ final class Kod extends Component
 
     /**
      * Sets an informational hint based on the discovered Kod record.
+     *
+     * @throws Throwable
      */
     public function setHint(): void
     {
@@ -155,13 +135,15 @@ final class Kod extends Component
         }
 
         // Otherwise, parse the Kod's action type and let it generate a hint.
-        $actionParser = new ActionTypeParser($this->kod->action);
+        $actionParser = new ActionTypeParser($this->kod->action->type->action);
         $this->hint = $actionParser()::setHint($this->kod);
     }
 
     /**
      * Logs Kod usage and either sets up secure input, marks submission as invalid,
      * or executes the Kod's action.
+     *
+     * @throws Throwable
      */
     public function processKod(string $method): void
     {
@@ -219,23 +201,28 @@ final class Kod extends Component
      */
     public function getMessage($name = false): ?string
     {
-        if (! $this->kod) {
+        if (! $this->kod instanceof KodModel) {
             return null;
         }
 
         if ($name) {
             if ($this->kod->is_secure) {
-                return $this->auth ? $this->kod->action_name : '';
+                return $this->auth ? $this->kod->action->name : '';
             }
 
-            return $this->kod->action_name;
+            return $this->kod->action?->name;
         }
 
         if ($this->kod->is_secure) {
-            return $this->auth ? $this->kod->value : '';
+            return $this->auth ? $this->kod->action->value : '';
         }
 
-        return $this->kod->action_type_id !== 3 ? $this->kod->value : tiptap_converter()->asHTML($this->kod->message);
+        if ($this->kod->action) {
+            return $this->kod->action->action_type_id !== 3 ? $this->kod->action->value : tiptap_converter()->asHTML($this->kod->action->message);
+        }
+
+        return '';
+
     }
 
     /**
@@ -259,7 +246,7 @@ final class Kod extends Component
         if ($shouldUseDeepLayout) {
             return view('livewire.kod')->layout('components.layouts.deep', [
                 'goToUrl' => $this->goToUrl,
-                'action' => $this->kod->action ?? '',
+                'action' => $this->kod->action->type->action ?? '',
             ]);
         }
 
@@ -268,6 +255,8 @@ final class Kod extends Component
 
     /**
      * Called from the UI to search for a Kod if not empty.
+     *
+     * @throws Throwable
      */
     public function search(): void
     {
@@ -282,6 +271,8 @@ final class Kod extends Component
     /**
      * Triggers whenever Livewire detects a change in 'inputKod'.
      * Revalidates and attempts to prefetch or log the Kod.
+     *
+     * @throws Throwable
      */
     public function updatedInputKod(): void
     {
@@ -292,7 +283,7 @@ final class Kod extends Component
 
         $this->handleInputKod();
 
-        if ($this->kod) {
+        if ($this->kod instanceof KodModel) {
             if ($this->kod->is_active) {
                 $this->setHint();
                 $this->prefetchIfHttp();
@@ -309,15 +300,17 @@ final class Kod extends Component
 
     /**
      * If Kod's protocol starts with 'http', dispatch a "preconnect" event to speed up subsequent network requests.
+     *
+     * @throws Throwable
      */
     public function prefetchIfHttp(): void
     {
-        if (! $this->kod) {
+        if (! $this->kod instanceof KodModel) {
             return;
         }
 
-        if (Str::startsWith($this->kod->protocol, 'http')) {
-            $actionParserClass = new ActionTypeParser($this->kod->action)();
+        if (Str::startsWith($this->kod->action->type->protocol, 'http')) {
+            $actionParserClass = new ActionTypeParser($this->kod->action->type->action)();
             $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 
             // If external domain, dispatch preconnect event
@@ -357,7 +350,7 @@ final class Kod extends Component
     public function handlePasscode(array $passcode): void
     {
         $this->handleInputKod();
-        if (! $this->kod) {
+        if (! $this->kod instanceof KodModel) {
             return;
         }
 
@@ -382,7 +375,7 @@ final class Kod extends Component
     public function handlePassword(string $password): void
     {
         $this->handleInputKod();
-        if (! $this->kod || $password === '') {
+        if (! $this->kod instanceof KodModel || $password === '') {
             return;
         }
 
@@ -403,10 +396,10 @@ final class Kod extends Component
     {
         $this->handleInputKod();
         if (
-            $this->kod !== null &&
+            $this->kod instanceof KodModel &&
             $this->kod->is_active &&
-            isset($this->kod->protocol) &&
-            $this->kod->protocol === 'filament-message' &&
+            isset($this->kod->action->type->protocol) &&
+            $this->kod->action->type->protocol === 'filament-message' &&
             empty($this->kod->is_secure)
         ) {
             $this->dispatch('open-modal', id: 'message-dialog');
@@ -466,7 +459,7 @@ final class Kod extends Component
         }
 
         // Otherwise, dispatch logic based on the Kod's action key.
-        match ($this->kod->key) {
+        match ($this->kod->action->type->key) {
             'url' => $this->doRedirectToUrl(),
             'modal' => $this->doDisplayModal(),
             default => null,
@@ -505,20 +498,17 @@ final class Kod extends Component
         $subPart = $this->theSub ?? 'null';
         $cacheKey = sprintf('q_%s$%s$%s', $this->country, $this->theKod, $subPart);
 
-        $this->kod = Cache::remember($cacheKey, now()->addDays(7), fn () => $this->executeKodQuery());
+        $result = Cache::flexible($cacheKey, [now()->addDay(), now()->addDays(2)], fn () => $this->executeKodQuery());
 
         // Reset cached_null to null
-        if ($this->kod === 'cached_null') {
+        if ($result === 'cached_null' ||
+            ($result && $result->is_test && (! auth()->check() || $result->user_id !== auth()->id()))) {
             $this->kod = null;
 
             return;
         }
 
-        // Check if it's a test kod and user isn't authorized
-        if ($this->kod && $this->kod->is_test &&
-            (! auth()->check() || $this->kod->user_id !== auth()->id())) {
-            $this->kod = null;
-        }
+        $this->kod = $result;
     }
 
     /**
@@ -527,33 +517,20 @@ final class Kod extends Component
     protected function executeKodQuery()
     {
         return KodModel::withoutGlobalScope('owner')
-            ->leftJoin('actions', function ($join): void {
-                $join->on('kods.id', '=', 'actions.kod_id')
-                    ->where('actions.is_active', true);
-            })
-            ->leftJoin('presets', function ($join): void {
-                $join->on('kods.preset_id', '=', 'presets.id');
-            })
-            ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
+            ->with([
+                'preset:prefix,suffix',
+                'action:id,kod_id,action_type_id,value,message,name',
+                'action.type:id,key,protocol,action',
+            ])
             ->select([
-                'kods.id',
-                'kods.user_id',
-                'kods.is_active',
-                'kods.company_id',
-                'kods.is_secure',
-                'kods.is_test',
-                'kods.passcode',
-                'kods.password',
-                'kods.preset_id',
-                'presets.prefix',
-                'presets.suffix',
-                'actions.action_type_id',
-                'actions.value',
-                'actions.message',
-                'actions.name as action_name',
-                'action_types.key',
-                'action_types.protocol',
-                'action_types.action',
+                'id',
+                'user_id',
+                'is_active',
+                'is_secure',
+                'is_test',
+                'passcode',
+                'password',
+                'preset_id',
             ])
             ->where(function ($query): void {
                 if (! is_null($this->theSub)) {
@@ -596,9 +573,9 @@ final class Kod extends Component
 
         // If this Kod isn't a hub code, record the action type and value.
         if (! Str::startsWith($this->inputKod, '@')) {
-            $baseData['action_type_id'] = $this->kod?->action_type_id;
-            $baseData['value'] = $this->kod?->value;
-            $baseData['message'] = $this->kod?->message;
+            $baseData['action_type_id'] = $this->kod?->action?->action_type_id;
+            $baseData['value'] = $this->kod?->action?->value;
+            $baseData['message'] = $this->kod?->action?->message;
         }
 
         // Merge base log data with the provided $data
@@ -665,7 +642,7 @@ final class Kod extends Component
      */
     protected function doRedirectToUrl(): void
     {
-        $actionParserClass = new ActionTypeParser($this->kod->action)();
+        $actionParserClass = new ActionTypeParser($this->kod->action->type->action)();
         $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 
         // If direct link and an HTTP URL, do a server-side redirect immediately.
@@ -676,7 +653,7 @@ final class Kod extends Component
         }
 
         // Otherwise, let the front-end handle the redirect.
-        $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action);
+        $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action->type->action);
     }
 
     /**

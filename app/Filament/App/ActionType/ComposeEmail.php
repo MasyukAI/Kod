@@ -54,7 +54,7 @@ final class ComposeEmail implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
-        return 'mailto:'.$kod->value;
+        return 'mailto:'.$kod->action->value;
     }
 
     public static function setMutateDataForm($data): array

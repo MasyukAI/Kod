@@ -95,7 +95,7 @@ final class SendSMS implements ActionTypeInterface
     public static function goToUrl($kod): string
     {
         // Decode the JSON value
-        $wa = json_decode((string) $kod->value, true);
+        $wa = json_decode((string) $kod->action->value, true);
 
         // Ensure $wa is an array and contains the required keys
         if (is_array($wa) && isset($wa['sms_phone'])) {

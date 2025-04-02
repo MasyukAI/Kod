@@ -118,7 +118,7 @@ final class MakeCall implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
-        return 'tel://'.$kod->value;
+        return 'tel://'.$kod->action->value;
     }
 
     public static function setMutateDataForm($data): array

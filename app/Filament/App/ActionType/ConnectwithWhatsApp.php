@@ -106,7 +106,7 @@ final class ConnectwithWhatsApp implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
-        $wa = json_decode((string) $kod->value, true);
+        $wa = json_decode((string) $kod->action->value, true);
 
         // Ensure $wa is an array and contains the necessary keys before accessing them
         if (is_array($wa)) {
