@@ -34,14 +34,14 @@ return new class extends Migration
 
             // Add composite unique constraint on 'kod' and 'country'
             $table->unique(['kod', 'country'], 'reserved_kods_kod_country_unique');
+        });
 
-            DB::statement('ALTER TABLE reserved_kods
+        DB::statement('ALTER TABLE reserved_kods
                 ALTER COLUMN kod TYPE citext,
                 ADD CONSTRAINT kod_length_check CHECK (length(kod) <= 33)');
 
-            DB::statement('ALTER TABLE reserved_kods
+        DB::statement('ALTER TABLE reserved_kods
                 ALTER COLUMN country TYPE citext,
                 ADD CONSTRAINT country_length_check CHECK (length(country) <= 2)');
-        });
     }
 };

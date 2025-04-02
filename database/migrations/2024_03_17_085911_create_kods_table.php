@@ -23,7 +23,7 @@ return new class extends Migration
         // Define 'kod', 'sub', and 'country' as standard string types initially.
         Schema::create('kods', function (Blueprint $table): void {
             $table->ulid('id')->primary();
-            $table->foreignUlid('parent_id')->nullable()->constrained('kods')->nullOnDelete();
+            $table->foreignUlid('parent_id')->nullable();
             $table->foreignUlid('user_id')->nullable()->index();
             $table->foreignUlid('company_id')->nullable()->index();
             $table->foreignId('preset_id')->nullable();
