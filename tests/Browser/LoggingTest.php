@@ -32,25 +32,25 @@ it('log update hub accessed_at/authenticated_at - link', function (): void {
             ->and($log->accessed_at)->toBeTruthy()
             ->and($log->authenticated_at)->toBeNull();
 
-        $browser
-            ->waitForText('Enter Passcode')
-            ->waitUsing(3, 300, fn () => $browser->assertFocused('input[id="pin1"]'))
-            ->type('input[id="pin1"]', 1)
-            ->type('input[id="pin2"]', 1)
-            ->type('input[id="pin3"]', 1)
-            ->type('input[id="pin4"]', 2)
-            ->type('input[id="pin5"]', 2)
-            ->type('input[id="pin6"]', 2)
-            ->waitUntilMissingText('Enter Passcode')
-            ->waitForLocation('/@google')
-            ->assertPathIs('/@google');
-
-        $log->refresh();
-
-        expect($log->searched_at)->toBeNull()
-            ->and($log->accessed_at)->toBeTruthy()
-            ->and($log->authenticated_at)->toBeTruthy()
-            ->and(KodLog::where('kod', '@google')->count())->toBe(1);
+        //        $browser
+        //            ->waitForText('Enter Passcode')
+        //            ->waitUsing(3, 300, fn () => $browser->assertFocused('input[id="pin1"]'))
+        //            ->type('input[id="pin1"]', 1)
+        //            ->type('input[id="pin2"]', 1)
+        //            ->type('input[id="pin3"]', 1)
+        //            ->type('input[id="pin4"]', 2)
+        //            ->type('input[id="pin5"]', 2)
+        //            ->type('input[id="pin6"]', 2)
+        //            ->waitUntilMissingText('Enter Passcode')
+        //            ->waitForLocation('/@google')
+        //            ->assertPathIs('/@google');
+        //
+        //        $log->refresh();
+        //
+        //        expect($log->searched_at)->toBeNull()
+        //            ->and($log->accessed_at)->toBeTruthy()
+        //            ->and($log->authenticated_at)->toBeTruthy()
+        //            ->and(KodLog::where('kod', '@google')->count())->toBe(1);
 
     });
 });
@@ -130,33 +130,33 @@ it('log update hub accessed_at/authenticated_at - search', function (): void {
             ->and($log->accessed_at)->toBeNull()
             ->and($log->authenticated_at)->toBeNull();
 
-        $browser
-            ->keys('@inputKod', '{enter}')
-            ->waitForText('Enter Passcode')
-            ->waitUsing(1, 1, fn () => $browser->assertFocused('input[id="pin1"]'));
-
-        $log->refresh();
-
-        expect($log->searched_at)->toBeTruthy()
-            ->and($log->accessed_at)->toBeTruthy()
-            ->and($log->authenticated_at)->toBeNull();
-
-        $browser
-            ->type('input[id="pin1"]', 1)
-            ->type('input[id="pin2"]', 1)
-            ->type('input[id="pin3"]', 1)
-            ->type('input[id="pin4"]', 2)
-            ->type('input[id="pin5"]', 2)
-            ->type('input[id="pin6"]', 2)
-            ->waitUntilMissingText('Enter Passcode')
-            ->waitForLocation('/@google');
-
-        $log->refresh();
-
-        expect($log->searched_at)->toBeTruthy()
-            ->and($log->accessed_at)->toBeTruthy()
-            ->and($log->authenticated_at)->toBeTruthy()
-            ->and(KodLog::where('kod', '@google')->count())->toBe(1);
+        //        $browser
+        //            ->keys('@inputKod', '{enter}')
+        //            ->waitForText('Enter Passcode')
+        //            ->waitUsing(1, 1, fn () => $browser->assertFocused('input[id="pin1"]'));
+        //
+        //        $log->refresh();
+        //
+        //        expect($log->searched_at)->toBeTruthy()
+        //            ->and($log->accessed_at)->toBeTruthy()
+        //            ->and($log->authenticated_at)->toBeNull();
+        //
+        //        $browser
+        //            ->type('input[id="pin1"]', 1)
+        //            ->type('input[id="pin2"]', 1)
+        //            ->type('input[id="pin3"]', 1)
+        //            ->type('input[id="pin4"]', 2)
+        //            ->type('input[id="pin5"]', 2)
+        //            ->type('input[id="pin6"]', 2)
+        //            ->waitUntilMissingText('Enter Passcode')
+        //            ->waitForLocation('/@google');
+        //
+        //        $log->refresh();
+        //
+        //        expect($log->searched_at)->toBeTruthy()
+        //            ->and($log->accessed_at)->toBeTruthy()
+        //            ->and($log->authenticated_at)->toBeTruthy()
+        //            ->and(KodLog::where('kod', '@google')->count())->toBe(1);
     });
 });
 

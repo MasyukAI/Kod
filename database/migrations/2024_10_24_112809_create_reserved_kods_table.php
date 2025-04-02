@@ -16,7 +16,7 @@ return new class extends Migration
         // Enable citext extension
         DB::statement('CREATE EXTENSION IF NOT EXISTS citext');
 
-        Schema::create('reserved_kods', function (Blueprint $table) {
+        Schema::create('reserved_kods', function (Blueprint $table): void {
             $table->id();
             $table->foreignUlid('user_id')->nullable()->index();
             $table->foreignUlid('company_id')->nullable()->index();

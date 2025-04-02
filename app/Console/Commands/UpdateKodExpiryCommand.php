@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 
 use App\Models\Kod;
 use App\Models\KodLog;
+use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -28,6 +29,7 @@ final class UpdateKodExpiryCommand extends Command
 
             if ($accessedKodIds->isEmpty()) {
                 $this->info('No kods accessed in the last 24 hours.');
+
                 return self::SUCCESS;
             }
 
@@ -38,6 +40,7 @@ final class UpdateKodExpiryCommand extends Command
 
             if ($kods->isEmpty()) {
                 $this->info('No valid kods found to process.');
+
                 return self::SUCCESS;
             }
 
@@ -45,11 +48,11 @@ final class UpdateKodExpiryCommand extends Command
             $updatedCount = 0;
             $skippedCount = 0;
 
-            DB::transaction(function () use ($kods, &$updatedCount, &$skippedCount) {
+            DB::transaction(function () use ($kods, &$updatedCount, &$skippedCount): void {
                 foreach ($kods as $kod) {
                     // If this is a main kod (no parent)
                     if ($kod->parent_id === null) {
-                        if (!$kod->is_premium && !$kod->is_test) {
+                        if (! $kod->is_premium && ! $kod->is_test) {
                             $kod->expires_at = now()->addDays(90);
                             $kod->save();
                             $updatedCount++;
@@ -60,7 +63,7 @@ final class UpdateKodExpiryCommand extends Command
                     // If this is a sub kod, update its parent if eligible
                     else {
                         $mainKod = $kod->primary;
-                        if ($mainKod && !$mainKod->is_premium && !$mainKod->is_test) {
+                        if ($mainKod && ! $mainKod->is_premium && ! $mainKod->is_test) {
                             $mainKod->expires_at = now()->addDays(90);
                             $mainKod->save();
                             $updatedCount++;
@@ -79,16 +82,17 @@ final class UpdateKodExpiryCommand extends Command
             } else {
                 $this->info('No eligible non-premium, non-test main kods to update.');
             }
-            
+
             return self::SUCCESS;
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error('Failed to update kod expiry dates', [
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
+                'trace' => $e->getTraceAsString(),
             ]);
-            
-            $this->error('Failed to update kod expiry dates: ' . $e->getMessage());
+
+            $this->error('Failed to update kod expiry dates: '.$e->getMessage());
+
             return self::FAILURE;
         }
     }

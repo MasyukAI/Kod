@@ -100,7 +100,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        setPermissionsTeamId(config('filament-shield.default_company_id') ?? Company::first()?->id);
+        setPermissionsTeamId(config('filament-shield.default_company_id', Company::first()?->id));
 
         if ($panel->getId() === 'hq') {
             return $this->hasAnyRole([

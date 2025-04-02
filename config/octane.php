@@ -37,7 +37,7 @@ return [
     |
     */
 
-    'server' => env('OCTANE_SERVER', 'swoole'),
+    'server' => env('OCTANE_SERVER', 'frankenphp'),
 
     /*
     |--------------------------------------------------------------------------
@@ -185,10 +185,6 @@ return [
     'watch' => [
         'app',
         'bootstrap',
-        'config/**/*KodCreatedNotification.php',
-        'database/**/*KodCreatedNotification.php',
-        'public/**/*KodCreatedNotification.php',
-        'resources/**/*KodCreatedNotification.php',
         'routes',
         'composer.lock',
         '.env',

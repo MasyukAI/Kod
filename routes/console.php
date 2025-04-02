@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Spatie\DeletedModels\Models\DeletedModel;
 use Illuminate\Support\Facades\Schedule;
+use Spatie\DeletedModels\Models\DeletedModel;
 
 Schedule::command('cloudflare:reload')->daily();
 

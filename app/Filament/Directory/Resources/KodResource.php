@@ -51,7 +51,6 @@ final class KodResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->whereNull('parent_id')->with('user', 'company'))
             ->columns([
                 Tables\Columns\TextColumn::make('kod')
                     ->searchable()
@@ -85,5 +84,16 @@ final class KodResource extends Resource
             'create' => Pages\CreateKod::route('/create'),
             'edit' => Pages\EditKod::route('/{record}/edit'),
         ];
+    }
+
+    #[\Override]
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->where('is_private', false)
+            ->where('is_active', true)
+            ->where('is_test', false)
+            ->whereNull('parent_id')
+            ->with('user', 'company');
     }
 }

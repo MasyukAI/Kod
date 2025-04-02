@@ -31,7 +31,6 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
@@ -60,9 +59,6 @@ final class AppServiceProvider extends ServiceProvider
             $companyId = Config::get('filament-shield.default_company_id') ?? Company::first()?->id;
             setPermissionsTeamId($companyId);
         }
-
-        Log::info('Service Provider');
-
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch

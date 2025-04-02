@@ -282,46 +282,38 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading('Attach </>')
                     ->preloadRecordSelect()
-                    ->attachAnother(function (): bool {
-                        return $this->unattachedCount >= 2;
-                    })
-                    ->visible(function (): bool {
-                        return $this->unattachedCount >= 1;
-                    })
+                    ->attachAnother(fn(): bool => $this->unattachedCount >= 2)
+                    ->visible(fn(): bool => $this->unattachedCount >= 1)
                     ->recordSelectSearchColumns(['kod', 'name'])
                     ->successNotification(fn ($record) => new SubAttachedNotification($record, $this->record)())
-                    ->recordSelect(function (Select $select): Select {
-                        return $select->placeholder(fn (): HtmlString => new HtmlString('Select </>'))
-                            ->searchable()
-                            ->allowHtml()
-                            ->getSearchResultsUsing(function (string $search) {
-                                $subs = Kod::where('parent_id', $this->record->id)
-                                    ->where('is_active', true)
-                                    ->when($search !== '' && $search !== '0', function ($query) use ($search): void {
-                                        $query->whereAny(['kod', 'name'], 'ILIKE', '%'.$search.'%');
-                                    })
-                                    ->whereNotIn('id', $this->hubIds)
-                                    ->get();
+                    ->recordSelect(fn(Select $select): Select => $select->placeholder(fn (): HtmlString => new HtmlString('Select </>'))
+                        ->searchable()
+                        ->allowHtml()
+                        ->getSearchResultsUsing(function (string $search) {
+                            $subs = Kod::where('parent_id', $this->record->id)
+                                ->where('is_active', true)
+                                ->when($search !== '' && $search !== '0', function ($query) use ($search): void {
+                                    $query->whereAny(['kod', 'name'], 'ILIKE', '%'.$search.'%');
+                                })
+                                ->whereNotIn('id', $this->hubIds)
+                                ->get();
 
-                                return $subs->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
-                            })
-                            ->options(fn () => collect(
-                                $this->record->subs()->where('kods.is_active', true)
-                                    ->with('preset')
-                                    ->whereNotIn('id', $this->hubIds)
-                                    ->with('action')
-                                    ->get()
-                            )->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray());
-                    }),
+                            return $subs->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
+                        })
+                        ->options(fn () => collect(
+                            $this->record->subs()->where('kods.is_active', true)
+                                ->with('preset')
+                                ->whereNotIn('id', $this->hubIds)
+                                ->with('action')
+                                ->get()
+                        )->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray())),
                 Action::make('attach-all')
                     ->after(fn () => $this->forgetCache())
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach All</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->requiresConfirmation()
                     ->modalHeading('Attach All Subs')
                     ->modalDescription('Are you sure you want to attach all active Subs to this Hub?')
-                    ->visible(function (): bool {
-                        return $this->unattachedCount >= 2;
-                    })
+                    ->visible(fn(): bool => $this->unattachedCount >= 2)
                     ->action(function (): void {
                         // Get all active subs that aren't already attached
                         $subsToAttach = Kod::where('parent_id', $this->record->id)
