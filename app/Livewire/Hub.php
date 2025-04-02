@@ -224,6 +224,11 @@ final class Hub extends Component
                     ->where('actions.is_active', true);
             })
             ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
+            ->leftJoin('media', function ($join): void {
+                $join->on('kods.id', '=', 'media.model_id')
+                    ->where('media.model_type', KodModel::class)
+                    ->where('media.collection_name', 'LIKE', 'hub-logos-%');
+            })
             ->select([
                 'kods.id as kodId',
                 'kods.user_id',
@@ -237,6 +242,10 @@ final class Hub extends Component
                 'subs.name as name',
                 'actions.value',
                 'action_types.action as action',
+                'media.id as media_id',
+                'media.collection_name',
+                'media.file_name',
+                'media.updated_at as media_updated_at',
             ])
             ->whereNull('kods.parent_id')
             ->where('kods.country', $this->country)
@@ -280,6 +289,18 @@ final class Hub extends Component
                         ->orWhere('kods.is_test', false);
                 });
             })
+            ->leftJoin('media', function ($join): void {
+                $join->on('kods.id', '=', 'media.model_id')
+                    ->where('media.model_type', KodModel::class)
+                    ->where('media.collection_name', 'LIKE', 'hub-logos-%');
+            })
+            ->select([
+                'kods.*',
+                'media.id as media_id',
+                'media.collection_name',
+                'media.file_name',
+                'media.updated_at as media_updated_at',
+            ])
             ->first();
 
         if ($kod) {
@@ -332,14 +353,17 @@ final class Hub extends Component
      */
     protected function buildImageUrl(string $kodId, string $mode): string
     {
-        $kod = KodModel::with(['media' => function ($query) use ($mode): void {
-            $query->where('collection_name', 'hub-logos-'.$mode);
-        }])->find($kodId);
+        if (! $this->hubs || $this->hubs->isEmpty()) {
+            return Storage::url($mode === 'dark' ? 'ui/logo-dark.png' : 'ui/logo.png');
+        }
 
-        if ($kod && $kod->hasMedia('hub-logos-'.$mode)) {
-            $media = $kod->getFirstMedia('hub-logos-'.$mode);
+        $kod = $this->hubs->first(fn ($item) => $item['kodId'] === $kodId);
 
-            return $kod->getFirstMediaUrl('hub-logos-'.$mode).'?v='.$media->updated_at->timestamp;
+        if ($kod &&
+            $kod['collection_name'] === 'hub-logos-'.$mode &&
+            $kod['media_id']) {
+            return Storage::url("kods/{$kodId}/hub-logos/{$kod['file_name']}")
+                .'?v='.$kod['media_updated_at'];
         }
 
         return Storage::url($mode === 'dark' ? 'ui/logo-dark.png' : 'ui/logo.png');
