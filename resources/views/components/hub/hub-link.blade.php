@@ -8,7 +8,7 @@
     <a
         target="_blank"
         class="text-decoration-none z-10 flex min-h-[60px] items-center justify-center rounded-lg py-2.5 font-inter"
-        href="{{ config('app.url') . '/' . $inputKod . '/' . $sub->sub }}"
+        href="{{ config('app.url') . '/' . $sub->sub }}"
         data-type="page_item"
     >
         @php
