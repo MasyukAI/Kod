@@ -1,3 +1,4 @@
+@php use App\Services\ActionTypeParser; @endphp
 @props([
     'sub' => $sub,
     'inputKod' => $inputKod,
@@ -11,7 +12,12 @@
         data-type="page_item"
     >
         @php
-            $imagePath = 'ui/presets/' . strtolower($sub->logo) . '.svg';
+            if($sub->preset) {
+                $imagePath = 'ui/presets/' . strtolower($sub->preset->sub) . '.svg';
+            } else {
+                $classWithNamespace = new ActionTypeParser($sub->action->type->action)();
+                $imagePath = 'ui/presets/' . strtolower($classWithNamespace::logo($sub)) . '.svg';
+            }
         @endphp
 
         <img
@@ -22,7 +28,7 @@
 
         <span class="w-[70%] break-words text-center text-white">
             <div class="font-bold text-lg">{{ $sub->name }}</div>
-            <div class="text-gray-200 text-xs font-light">< {{ $inputKod . '/' . $sub->sub }} ></div>
+            <div class="text-gray-200 text-xs font-light">< {{ $sub->sub }} ></div>
         </span>
     </a>
 </div>

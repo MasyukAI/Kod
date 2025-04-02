@@ -4,18 +4,14 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
-use App\Models\Hub as HubModel;
 use App\Models\HubZone;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
-use App\Services\ActionTypeParser;
 use App\Traits\HasLogSession;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
@@ -25,8 +21,6 @@ use Livewire\Component;
 final class Hub extends Component
 {
     use HasLogSession;
-
-    public ?Collection $hubs = null;
 
     /**
      * @var string|null The URL for the displayed light logo.
@@ -53,6 +47,8 @@ final class Hub extends Component
     public ?string $logId = null;
 
     public ?HubZone $hubZone = null;
+
+    public ?KodModel $kod = null;
 
     /**
      * @var string|null The parsed kod from (e.g., 'kod123').
@@ -97,23 +93,23 @@ final class Hub extends Component
         $this->query();
         $logId = $this->logAndCache();
 
-        // 5) If no hubs found, redirect
-        if (is_null($this->hubs)) {
+        // 5) If no kod found, redirect
+        if (is_null($this->kod)) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
         // 6) Check if the kod is active
-        if (! $this->hubs[0]->is_active) {
+        if (! $this->kod->is_active) {
             redirect('/'.$this->inputKod)->with('from', 'hub');
 
             return;
         }
 
         // 8) Compute the image/logo URL
-        $this->lightLogoUrl = $this->buildImageUrl($this->hubs[0]['kodId'], 'light');
-        $this->darkLogoUrl = $this->buildImageUrl($this->hubs[0]['kodId'], 'dark');
+        $this->lightLogoUrl = $this->buildImageUrl('light');
+        $this->darkLogoUrl = $this->buildImageUrl('dark');
 
         // 9) Clean up any old log session cache
         if (isset($logId)) {
@@ -177,170 +173,73 @@ final class Hub extends Component
 
     /**
      * Query the database (or cache) for the given kod/country combination,
-     * populating $this->hubs.
+     * populating $this->kod.
      */
     protected function query(): void
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        // Check if we have a cached result
-        $cached = Cache::get($cacheKey);
+        // Using Cache::flexible with 5 minutes (300 seconds) fresh period
+        // and 10 minutes (600 seconds) total lifetime including stale period
+        $result = Cache::flexible($cacheKey, [now()->addDay(), now()->addDays(2)], function () {
+            // Database query logic
+            $kod = KodModel::withoutGlobalScope('owner')
+                ->select([
+                    'id',
+                    'desc',
+                    'is_active',
+                    'is_test',
+                    'user_id',
+                ])
+                ->where('kod', $this->parsedKod)
+                ->whereNull('parent_id')
+                ->where('country', $this->country)
+                ->with(['hub' => function ($query): void {
+                    $query->orderBy('hubs.sort');
+                }])
+                ->with(['media' => function ($query): void {
+                    $query->select('model_id', 'file_name', 'updated_at')
+                        ->where(function ($q): void {
+                            $q->where('collection_name', 'hub-logos-light')
+                                ->orWhere('collection_name', 'hub-logos-dark');
+                        });
+                }])
+                ->with('hubZone')
+                ->first();
 
-        if ($cached === 'cached_null') {
-            $this->hubs = null;
-
-            return;
-        }
-
-        if ($cached instanceof Collection) {
-            $this->hubs = $cached;
-
-            // If it's a test kod but user isn't authorized, return null
-            if ($this->hubs->isNotEmpty() && $this->hubs[0]['is_test'] &&
-                (! auth()->check() || $this->hubs[0]['user_id'] !== auth()->id())) {
-                $this->hubs = null;
-
-                return;
+            if (! $kod) {
+                return 'cached_null';
             }
 
-            // Load the hub zone data for the primary kod
-            if ($this->hubs->isNotEmpty()) {
-                $primaryKodId = $this->hubs[0]['kodId'];
-                $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
-            }
+            // Transform media relation
+            $kod->setRelation('media', $kod->media->keyBy('file_name'));
 
-            return;
-        }
-
-        // Otherwise, attempt a fresh DB query
-        $result = HubModel::leftJoin('kods', 'kods.id', '=', 'hubs.kod_id')
-            ->where('kods.kod', $this->parsedKod)
-            ->leftJoin('kods as subs', function ($join): void {
-                $join->on('hubs.sub_id', '=', 'subs.id')
-                    ->where('subs.is_active', true);
-            })
-            ->leftJoin('actions', function ($join): void {
-                $join->on('subs.id', '=', 'actions.kod_id')
-                    ->where('actions.is_active', true);
-            })
-            ->leftJoin('action_types', 'actions.action_type_id', '=', 'action_types.id')
-            ->select([
-                'kods.id as kodId',
-                'kods.user_id',
-                'kods.desc',
-                'kods.is_active',
-                'kods.is_test',
-                'kods.company_id',
-                'subs.preset_id',
-                'hubs.sort',
-                'subs.kod as sub',
-                'subs.name as name',
-                'actions.value',
-                'action_types.action as action',
-            ])
-            ->whereNull('kods.parent_id')
-            ->where('kods.country', $this->country)
-            ->whereNotNull('kods.id')
-            ->orderBy('hubs.sort')
-            ->get();
-
-        if ($result->isNotEmpty()) {
-            // Check test kod authorization
-            if ($result[0]['is_test'] &&
-                (! auth()->check() || $result[0]['user_id'] !== auth()->id())) {
-                $this->hubs = null;
-                Cache::put($cacheKey, 'cached_null', now()->addDays(7));
-
-                return;
-            }
-
-            // Found authorized hubs
-            $this->hubs = $this->addLogoName($result);
-            Cache::put($cacheKey, $this->hubs, now()->addDays(7));
-
-            // Load the hub zone data for the primary kod
-            $primaryKodId = $this->hubs[0]['kodId'];
-            $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
-
-            return;
-        }
-
-        // If no hubs, check if there's a single Kod with no subs
-        $kod = KodModel::withoutGlobalScope('owner')
-            ->where('kod', $this->parsedKod)
-            ->whereNull('parent_id')
-            ->where('country', $this->country)
-            ->when(! auth()->check(), function ($query): void {
-                // Guests only see non-test Kods
-                $query->where('kods.is_test', false);
-            }, function ($query): void {
-                // Auth users see their own or non-test Kods
-                $query->where(function ($subQuery): void {
-                    $subQuery->where('kods.user_id', auth()->id())
-                        ->orWhere('kods.is_test', false);
-                });
-            })
-            ->first();
-
-        if ($kod) {
-            // Single Kod result => create a 'hub' object artificially
-            $this->hubs = collect([
-                new HubModel([
-                    'kodId' => $kod->id,
-                    'desc' => $kod->desc,
-                    'is_active' => $kod->is_active,
-                    'user_id' => $kod->user_id,
-                    'company_id' => $kod->company_id,
-                ]),
-            ]);
-            Cache::put($cacheKey, $this->hubs, now()->addDays(7));
-            // Load the hub zone data for the primary kod
-            if ($this->hubs->isNotEmpty()) {
-                $primaryKodId = $this->hubs[0]['kodId'];
-                $this->hubZone = HubZone::where('kod_id', $primaryKodId)->first();
-            }
-        } else {
-            // No result => store 'cached_null'
-            $this->hubs = null;
-            Cache::put($cacheKey, 'cached_null', now()->addDays(7));
-        }
-    }
-
-    /**
-     * Mutate the query result to add a 'logo' field.
-     */
-    protected function addLogoName(Collection $result): Collection
-    {
-        return $result->transform(function ($item) {
-            if ($item['preset_id']) {
-                // Sub Kod has a preset => use the sub KOD itself as logo
-                $item['logo'] = $item['sub'];
-            } else {
-                throw_if(empty($item['action']), new InvalidArgumentException('Action is missing or null for item: '.json_encode($item)));
-
-                // Dynamically fetch an action type parser to compute the logo
-                $classWithNamespace = new ActionTypeParser($item['action'])();
-                $item['logo'] = $classWithNamespace::logo($item);
-            }
-
-            return $item;
+            return $kod;
         });
+
+        // Handle the result
+        if ($result === 'cached_null') {
+            $this->kod = null;
+
+            return;
+        }
+
+        $this->kod = $result;
+
+        if ($this->kod->is_test &&
+            (! auth()->check() || $this->kod->user_id !== auth()->id())) {
+            $this->kod = null;
+            Cache::put($cacheKey, 'cached_null', now()->addDay());
+        }
     }
 
     /**
      * Build or retrieve the logo/image URL for the current kod.
      */
-    protected function buildImageUrl(string $kodId, string $mode): string
+    protected function buildImageUrl(string $mode): string
     {
-        $kod = KodModel::withoutGlobalScope('owner')
-            ->with(['media' => function ($query) use ($mode): void {
-            $query->where('collection_name', 'hub-logos-'.$mode);
-        }])->find($kodId);
-
-        if ($kod && $kod->hasMedia('hub-logos-'.$mode)) {
-            $media = $kod->getFirstMedia('hub-logos-'.$mode);
-
-            return $kod->getFirstMediaUrl('hub-logos-'.$mode).'?v='.$media->updated_at->timestamp;
+        if (isset($this->kod->media[$mode])) {
+            return Storage::url('kods/'.$this->kod->id.'/hub-logos/'.$mode.'?v='.$this->kod->media[$mode]->updated_at->timestamp);
         }
 
         return Storage::url($mode === 'dark' ? 'ui/logo-dark.png' : 'ui/logo.png');
@@ -354,13 +253,13 @@ final class Hub extends Component
         // 1. get the KodLogSession ID (cached in DB only if changed)
         $kodLogSessionId = $this->getLogSessionIdWithChanges();
 
-        // 2. Merge with your base data (only do this if $this->hubs isn't empty)
+        // 2. Merge with your base data (only do this if $this->kod isn't empty)
         $baseData = [
-            'kod_id' => $this->hubs[0]['kodId'] ?? null,
+            'kod_id' => $this->kod?->id,
             'session_id' => $kodLogSessionId,
             'kod' => '@'.$this->inputKod,
             'is_hub' => true,
-            'is_active' => $this->hubs[0]['is_active'] ?? null,
+            'is_active' => $this->kod?->is_active,
             'referer' => request()->headers->get('referer'),
         ];
 

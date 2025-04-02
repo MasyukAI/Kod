@@ -1,5 +1,5 @@
 <div class="flex min-h-screen flex-col hub-container"
-    @if($hubZone && $hubZone->styles)
+    @if($kod->hubZone && $kod->hubZone->styles)
         style="{{ $this->generateCssFromStyles($hubZone->styles) }}"
     @endif
 >
@@ -12,9 +12,9 @@
                     @class([
                         'm-auto mt-10 mb-4',
                         // Avatar styling with better fit
-                        'h-28 w-28 rounded-full border border-gray-400 dark:border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $hubZone?->is_avatar,
+                        'h-28 w-28 rounded-full border border-gray-400 dark:border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $kod->hubZone?->is_avatar,
                         // Default logo styling
-                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$hubZone?->is_avatar,
+                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar,
                     ])
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
                     alt="Kod"
@@ -31,27 +31,27 @@
                     </a>
                 </h1>
 
-                <div class="text-center text-sm">{!! $hubs[0]['desc'] !!}</div>
+                <div class="text-center text-sm">{!! $kod->desc !!}</div>
 
                 <!-- Header -->
-                @if($hubZone && $hubZone->show_header && $hubZone->header)
+                @if($kod->hubZone && $kod->hubZone->show_header && $kod->hubZone->header)
                     <div class="mt-10 hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
-                        {!! tiptap_converter()->asHTML($hubZone->header) !!}
+                        {!! tiptap_converter()->asHTML($kod->hubZone->header) !!}
                     </div>
                 @endif
 
                 <div class="mt-6 subs-list p-1.5 overflow-hidden">
-                    @if (isset($hubs[0]['sub']))
-                        @foreach ($hubs as $sub)
+                    @if (isset($kod->hub))
+                        @foreach ($kod->hub as $sub)
                             <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
                         @endforeach
                     @endif
                 </div>
 
                 <!-- Footer -->
-                @if($hubZone && $hubZone->show_footer && $hubZone->footer)
+                @if($kod->hubZone && $kod->hubZone->show_footer && $kod->hubZone->footer)
                     <div class="hub-footer p-1.5 prose dark:prose-invert dark:text-white text-black">
-                        {!! tiptap_converter()->asHTML($hubZone->footer) !!}
+                        {!! tiptap_converter()->asHTML($kod->hubZone->footer) !!}
                     </div>
                 @endif
             </div>
