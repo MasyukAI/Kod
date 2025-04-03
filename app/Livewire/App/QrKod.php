@@ -33,7 +33,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
-use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
@@ -42,7 +41,6 @@ use SimpleSoftwareIO\QrCode\Generator;
  * @property Form $form
  * @property Kod $record
  */
-#[Lazy]
 class QrKod extends Component implements HasForms
 {
     use InteractsWithForms;

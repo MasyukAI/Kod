@@ -17,14 +17,12 @@ use Filament\Forms\Form;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
-use Livewire\Attributes\Lazy;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
  * @property Kod $record
  */
-#[Lazy]
 final class ActionSetupKod extends Component implements HasForms
 {
     use InteractsWithForms;
