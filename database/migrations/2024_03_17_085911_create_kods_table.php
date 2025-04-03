@@ -38,7 +38,7 @@ return new class extends Migration
             $table->text('desc')->nullable();
             $table->boolean('is_active')->default(false)->index();
             $table->string('is_secure')->default(0); // Re-evaluate if boolean is more appropriate
-            $table->boolean('is_premium')->default(false);
+            $table->boolean('is_premium')->default(false)->index();
             $table->boolean('is_test')->default(false)->index();
             $table->boolean('is_private')->default(true)->index();
             $table->string('passcode')->nullable();
