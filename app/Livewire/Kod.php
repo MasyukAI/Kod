@@ -518,7 +518,7 @@ final class Kod extends Component
     {
         return KodModel::withoutGlobalScope('owner')
             ->with([
-                'preset:prefix,suffix',
+                'preset:id,prefix,suffix',
                 'action:id,kod_id,action_type_id,value,message,name',
                 'action.type:id,key,protocol,action',
             ])
