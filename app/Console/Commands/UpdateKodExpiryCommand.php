@@ -6,10 +6,11 @@ namespace App\Console\Commands;
 
 use App\Models\Kod;
 use App\Models\KodLog;
-use Exception;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 final class UpdateKodExpiryCommand extends Command
 {
@@ -53,7 +54,7 @@ final class UpdateKodExpiryCommand extends Command
                     // If this is a main kod (no parent)
                     if ($kod->parent_id === null) {
                         if (! $kod->is_premium && ! $kod->is_test) {
-                            $kod->expires_at = now()->addDays(90);
+                            $kod->expires_at = Carbon::now()->addDays(90);
                             $kod->save();
                             $updatedCount++;
                         } else {
@@ -62,9 +63,9 @@ final class UpdateKodExpiryCommand extends Command
                     }
                     // If this is a sub kod, update its parent if eligible
                     else {
-                        $mainKod = $kod->primary;
+                        $mainKod = $kod->primary ?? null;
                         if ($mainKod && ! $mainKod->is_premium && ! $mainKod->is_test) {
-                            $mainKod->expires_at = now()->addDays(90);
+                            $mainKod->expires_at = Carbon::now()->addDays(90);
                             $mainKod->save();
                             $updatedCount++;
                         } else {
@@ -85,7 +86,7 @@ final class UpdateKodExpiryCommand extends Command
 
             return self::SUCCESS;
 
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             Log::error('Failed to update kod expiry dates', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),

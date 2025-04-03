@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use DateTime;
 use Exception;
 use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -30,7 +31,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property Kod $primary
  * @property Kod|null $subs
  * @property Action|null $action
- * @property mixed|null $action_active
+ * @property DateTime|null $expires_at
  */
 final class Kod extends BaseModel implements HasMedia
 {

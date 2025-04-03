@@ -45,6 +45,8 @@ use Override;
  * @property Kod $record
  * @property Form $headerForm
  * @property Form $footerForm
+ * @property Collection $hubIds
+ * @property int $unattachedCount
  */
 final class Hub extends ManageRelatedRecords implements HasForms
 {
@@ -108,9 +110,9 @@ final class Hub extends ManageRelatedRecords implements HasForms
         // Load the HubZone and initialize form data
         $this->hubZone = HubZone::where('kod_id', $record)->first();
         $this->initializeForms();
-        $this->avatarLogoEnabled = $this->hubZone?->is_avatar ?? false;
-        $this->headerEnabled = $this->hubZone?->show_header ?? false;
-        $this->footerEnabled = $this->hubZone?->show_footer ?? false;
+        $this->avatarLogoEnabled = $this->hubZone->is_avatar ?? false;
+        $this->headerEnabled = $this->hubZone->show_header ?? false;
+        $this->footerEnabled = $this->hubZone->show_footer ?? false;
     }
 
     #[Override]
@@ -343,7 +345,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
 
     public function uploadLogo(string $mode): array
     {
-        $isAvatar = $this->hubZone?->is_avatar ?? false;
+        $isAvatar = $this->hubZone->is_avatar ?? false;
 
         $upload = SpatieMediaLibraryFileUpload::make('logo')
             ->model($this->record)

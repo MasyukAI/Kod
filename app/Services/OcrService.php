@@ -15,6 +15,9 @@ final readonly class OcrService
 {
     public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
 
+    /**
+     * @throws Throwable
+     */
     public function processImage(TemporaryUploadedFile $file): array
     {
         $mime = $file->getMimeType();
@@ -31,14 +34,10 @@ final readonly class OcrService
                     $imageContent = $this->convertSvg($imageContent);
                 }
 
-                throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
-
                 $text = $this->geminiService->detectText($imageContent, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'gemini-flash-lite'));
             } else {
-                throw_if($imageContent === null, new RuntimeException('Failed to read image content'));
-
                 $text = $this->googleVisionService->detectText($imageContent, $mime);
                 $kods = $this->extractKodsFromText($text);
                 defer(fn () => $this->logger->logOcrProcess($mime, $text, $kods, 'google-vision'));

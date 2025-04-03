@@ -105,38 +105,4 @@ final class DetectFromUrl extends Component
             }
         }
     }
-
-    private function cleanup(string $relativePath): void
-    {
-
-        if (Storage::disk('local')->exists($relativePath)) {
-            Storage::disk('local')->delete($relativePath);
-        }
-    }
-
-    private function getAcceptableMimes(): array
-    {
-        return [
-            'image/jpg',
-            'image/jpeg',
-            'image/png',
-            'image/webp',
-            'image/gif',
-            'image/bmp',
-            'image/x-ms-bmp',
-            'image/x-icon',
-            'image/ico',
-            'image/heic',
-            'image/heif',
-            'image/tiff',
-            'image/svg+xml',      // SVG format
-            'image/x-canon-cr2',  // Canon RAW
-            'image/x-nikon-nef',   // Nikon RAW
-            'image/x-sony-arw',    // Sony RAW
-            'image/x-fuji-raf',    // Fuji film RAW
-            'image/x-panasonic-rw2', // Panasonic RAW
-            'image/x-adobe-dng',   // Adobe RAW
-            'application/pdf',
-        ];
-    }
 }
