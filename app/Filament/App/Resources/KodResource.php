@@ -497,7 +497,8 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         ->label('Check Availability')
 //                        ->color(fn ($livewire) => dd($livewire))
                         ->icon('tabler-checkup-list')
-                        ->action(function (Get $get, $livewire, string $state): void {
+                        ->action(function (Get $get, $livewire, ?string $state): void {
+                            $state = $state ?? '';
                             if (mb_strlen($state) < 5 || mb_strlen($state) > 30) {
                                 $livewire->kodAvailability = false;
 
