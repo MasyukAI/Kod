@@ -14,6 +14,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Override;
 
 /**
@@ -44,8 +45,8 @@ final class Edit extends EditRecord
         $key = 'q_'.$this->record->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
 
-        Cache::forget($key);
-        Cache::forget($hub);
+        Cache::forget(Str::lower($key));
+        Cache::forget(Str::lower($hub));
     }
 
     #[Override]

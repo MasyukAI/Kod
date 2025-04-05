@@ -37,6 +37,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
@@ -340,7 +341,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
 
-        Cache::forget($hub);
+        Cache::forget(Str::lower($hub));
     }
 
     public function uploadLogo(string $mode): array

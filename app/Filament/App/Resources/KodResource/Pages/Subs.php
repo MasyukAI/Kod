@@ -536,8 +536,8 @@ final class Subs extends ManageRelatedRecords
         $key = 'q_'.$this->record->country.'$'.$this->record->kod.'$'.$sub;
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
 
-        Cache::forget($key);
-        Cache::forget($hub);
+        Cache::forget(Str::lower($key));
+        Cache::forget(Str::lower($hub));
     }
 
     #[Override]

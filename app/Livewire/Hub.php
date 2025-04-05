@@ -176,31 +176,29 @@ final class Hub extends Component
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        $result = Cache::remember($cacheKey, now()->addDay(), fn () =>
-
-            KodModel::withoutGlobalScope('owner')
-                ->select([
-                    'id',
-                    'desc',
-                    'is_active',
-                    'is_test',
-                    'user_id',
-                ])
-                ->where('kod', $this->parsedKod)
-                ->whereNull('parent_id')
-                ->where('country', $this->country)
-                ->with(['hub' => function ($query): void {
-                    $query->orderBy('hubs.sort');
-                }])
-                ->with(['media' => function ($query): void {
-                    $query->select('model_id', 'file_name', 'updated_at')
-                        ->where(function ($q): void {
-                            $q->where('collection_name', 'hub-logos-light')
-                                ->orWhere('collection_name', 'hub-logos-dark');
-                        });
-                }])
-                ->with('hubZone')
-                ->first() ?? 'cached_null');
+        $result = Cache::flexible(Str::lower($cacheKey), [now()->addDay(), now()->addDays(2)], fn () => KodModel::withoutGlobalScope('owner')
+            ->select([
+                'id',
+                'desc',
+                'is_active',
+                'is_test',
+                'user_id',
+            ])
+            ->where('kod', $this->parsedKod)
+            ->whereNull('parent_id')
+            ->where('country', $this->country)
+            ->with(['hub' => function ($query): void {
+                $query->orderBy('hubs.sort');
+            }])
+            ->with(['media' => function ($query): void {
+                $query->select('model_id', 'file_name', 'updated_at')
+                    ->where(function ($q): void {
+                        $q->where('collection_name', 'hub-logos-light')
+                            ->orWhere('collection_name', 'hub-logos-dark');
+                    });
+            }])
+            ->with('hubZone')
+            ->first() ?? 'cached_null');
 
         if ($result === 'cached_null' ||
             ($result->is_test && (! auth()->check() || $result->user_id !== auth()->id()))) {

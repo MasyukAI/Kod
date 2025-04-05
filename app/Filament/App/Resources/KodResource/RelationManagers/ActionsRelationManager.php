@@ -45,6 +45,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use JaOcero\RadioDeck\Forms\Components\RadioDeck;
 use Livewire\Component as Livewire;
 use Override;
@@ -313,26 +314,8 @@ final class ActionsRelationManager extends RelationManager
         $key = 'q_'.$this->ownerRecord->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         $hub = 'h_'.$this->ownerRecord->country.'$'.$kod;
 
-        if (config('cache.default') === 'redis') {
-            $redis = Redis::connection(config('cache.stores.redis.connection'));
-            \Log::info('Redis keys before forget', [
-                'key_exists' => $redis->exists($key),
-                'hub_exists' => $redis->exists($hub)
-            ]);
-        }
-
-        Cache::forget($key);
-        Cache::forget($hub);
-
-        // Verify deletion
-        if (Cache::has($key) || Cache::has($hub)) {
-            \Log::error('Cache not forgotten', [
-                'key' => $key,
-                'hub' => $hub,
-                'cache_driver' => config('cache.default'),
-                'cache_store' => config('cache.stores.'.config('cache.default'))
-            ]);
-        }
+        Cache::forget(Str::lower($key));
+        Cache::forget(Str::lower($hub));
     }
 
     protected function selectField(): array

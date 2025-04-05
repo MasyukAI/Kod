@@ -59,6 +59,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Override;
 
 final class KodResource extends Resource implements HasKnowledgeBase
@@ -696,8 +697,8 @@ final class KodResource extends Resource implements HasKnowledgeBase
         $key = 'q_'.$record->country.'$'.$record->kod.'$null';
         $hub = 'h_'.$record->country.'$'.$record->kod;
 
-        Cache::forget($key);
-        Cache::forget($hub);
+        Cache::forget(Str::lower($key));
+        Cache::forget(Str::lower($hub));
     }
 
     public static function fullKod($record): string

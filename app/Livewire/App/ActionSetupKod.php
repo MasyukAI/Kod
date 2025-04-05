@@ -17,6 +17,7 @@ use Filament\Forms\Form;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -132,7 +133,7 @@ final class ActionSetupKod extends Component implements HasForms
         $key = 'q_'.$this->record->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         $hub = 'h_'.$this->record->country.'$'.$kod;
 
-        Cache::forget($key);
-        Cache::forget($hub);
+        Cache::forget(Str::lower($key));
+        Cache::forget(Str::lower($hub));
     }
 }

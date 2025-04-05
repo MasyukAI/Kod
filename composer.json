@@ -56,7 +56,7 @@
         "jaocero/radio-deck": "^1.2",
         "joelwmale/laravel-cart": "^1.2.0",
         "lab404/laravel-impersonate": "^1.7.7",
-        "laravel/framework": "12.3.0",
+        "laravel/framework": "^12.7",
         "laravel/horizon": "^5.31",
         "laravel/octane": "^2.3",
         "laravel/sanctum": "^4.0",
@@ -165,9 +165,7 @@
             "@php artisan filament:upgrade"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@php artisan ide-helper:generate",
-            "@php artisan ide-helper:meta"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
