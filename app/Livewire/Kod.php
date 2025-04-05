@@ -498,9 +498,8 @@ final class Kod extends Component
         $subPart = $this->theSub ?? 'null';
         $cacheKey = sprintf('q_%s$%s$%s', $this->country, $this->theKod, $subPart);
 
-        $result = Cache::flexible($cacheKey, [now()->addDay(), now()->addDays(2)], fn () => $this->executeKodQuery());
+        $result = Cache::remember($cacheKey, now()->addDay(), fn () => $this->executeKodQuery());
 
-        // Reset cached_null to null
         if ($result === 'cached_null' ||
             ($result && $result->is_test && (! auth()->check() || $result->user_id !== auth()->id()))) {
             $this->kod = null;
