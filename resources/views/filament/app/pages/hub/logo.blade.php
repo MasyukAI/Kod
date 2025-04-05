@@ -89,31 +89,23 @@
 
     <div class="mt-8 mb-2">
         <div class="mt-2">
-            <label for="avatar-logo-toggle" class="inline-flex items-center cursor-pointer">
-                <x-filament::input.checkbox
-                    id="avatar-logo-toggle"
-                    wire:model.live="avatarLogoEnabled"
-                    wire:change="toggleAvatarLogo"
-                />
-                <span class="ml-3 text-sm">Enable avatar version of logo</span>
-            </label>
+            <div class="flex items-center">
+                <label for="avatar-logo-toggle" class="relative inline-flex items-center cursor-pointer">
+                    <input
+                        type="checkbox"
+                        id="avatar-logo-toggle"
+                        class="sr-only peer"
+                        wire:model.live="avatarLogoEnabled"
+                        wire:change="toggleAvatarLogo"
+                    >
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 dark:peer-focus:ring-primary-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
+                    <span class="ml-3 text-sm font-medium">Enable avatar version of logo</span>
+                </label>
+            </div>
         </div>
     </div>
 
-    <div class="mt-8 mb-2">
-        <div class="mt-2">
-            <label for="header-toggle" class="inline-flex items-center cursor-pointer">
-                <x-filament::input.checkbox
-                    id="header-toggle"
-                    wire:model.live="headerEnabled"
-                    wire:change="toggleHeader"
-                />
-                <span class="ml-3 text-sm">Show Header Content</span>
-            </label>
-        </div>
-    </div>
-
-    <div class="my-10">
+    <div class="mt-14">
         <h3 class="mb-2 text-gray-900 dark:text-white">Header Content</h3>
         <form wire:submit="saveHeader">
             {{ $this->headerForm }}
@@ -122,6 +114,21 @@
                 <x-filament::button type="submit" wire:loading.attr="disabled" class="mt-4">Save</x-filament::button>
             </div>
         </form>
-    </div>
 
+        <div class="mt-10 mb-10">
+            <div class="flex items-center">
+                <label for="header-toggle" class="relative inline-flex items-center cursor-pointer">
+                    <input
+                        type="checkbox"
+                        id="header-toggle"
+                        class="sr-only peer"
+                        wire:model.live="headerEnabled"
+                        wire:change="toggleHeader"
+                    >
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 dark:peer-focus:ring-primary-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
+                    <span class="ml-3 text-sm font-medium">Show Header Content</span>
+                </label>
+            </div>
+        </div>
+    </div>
 </div>
