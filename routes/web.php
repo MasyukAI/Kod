@@ -6,6 +6,7 @@ use App\Livewire\Hub;
 use App\Livewire\Kod;
 use App\Models\EarnReferral;
 use App\Models\Kod as KodModel;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
@@ -39,7 +40,7 @@ Route::get('flush6195', function (): Illuminate\Http\Response {
 
 })->name('clear');
 
-if (app()->environment('local')) {
+
     Route::get('/debug/cookie', function (Request $request) {
         $cookieData = Cookie::has('kde')
             ? json_decode(Cookie::get('kde'), true)
@@ -58,7 +59,56 @@ if (app()->environment('local')) {
             'message' => 'No earn_referral cookie found.',
         ]);
     })->name('debug.cookie');
-}
+
+    // Debug route to create a cache entry with a specified key and value
+    Route::get('/debug/cache/set/{key}', function (string $key, Request $request) {
+        $value = $request->input('value', 'default-value');
+        $ttl = (int) $request->input('ttl', 60); // Default TTL: 60 minutes, cast to integer
+
+        Cache::put($key, $value, now()->addMinutes($ttl));
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Cache entry created",
+            'data' => [
+                'key' => $key,
+                'value' => $value,
+                'ttl' => $ttl . ' minutes'
+            ]
+        ]);
+    })->name('debug.cache.set');
+
+    // Debug route to forget (delete) a cache entry with a specified key
+    Route::get('/debug/cache/forget/{key}', function (string $key) {
+        $exists = Cache::has($key);
+        Cache::forget($key);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $exists ? "Cache entry deleted" : "Cache entry not found",
+            'data' => [
+                'key' => $key,
+                'existed' => $exists
+            ]
+        ]);
+    })->name('debug.cache.forget');
+
+    // Debug route to view a cache entry by its key
+    Route::get('/debug/cache/get/{key}', function (string $key) {
+        $exists = Cache::has($key);
+        $value = $exists ? Cache::get($key) : null;
+
+        return response()->json([
+            'status' => $exists ? 'success' : 'error',
+            'message' => $exists ? "Cache entry found" : "Cache entry not found",
+            'data' => [
+                'key' => $key,
+                'exists' => $exists,
+                'value' => $value,
+                'type' => $exists ? gettype($value) : null
+            ]
+        ]);
+    })->name('debug.cache.get');
 
 Route::get('/test-tesseract', function (): string|false|null {
     return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
