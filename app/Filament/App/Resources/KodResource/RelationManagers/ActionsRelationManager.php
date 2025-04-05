@@ -312,8 +312,26 @@ final class ActionsRelationManager extends RelationManager
         $key = 'q_'.$this->ownerRecord->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
         $hub = 'h_'.$this->ownerRecord->country.'$'.$kod;
 
+        if (config('cache.default') === 'redis') {
+            $redis = Redis::connection(config('cache.stores.redis.connection'));
+            \Log::info('Redis keys before forget', [
+                'key_exists' => $redis->exists($key),
+                'hub_exists' => $redis->exists($hub)
+            ]);
+        }
+
         Cache::forget($key);
         Cache::forget($hub);
+
+        // Verify deletion
+        if (Cache::has($key) || Cache::has($hub)) {
+            \Log::error('Cache not forgotten', [
+                'key' => $key,
+                'hub' => $hub,
+                'cache_driver' => config('cache.default'),
+                'cache_store' => config('cache.stores.'.config('cache.default'))
+            ]);
+        }
     }
 
     protected function selectField(): array
