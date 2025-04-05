@@ -356,7 +356,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->image()
             ->imageEditor()
             ->required()
-            ->maxSize(3072)
+            ->maxSize(4096)
             ->after(fn () => new LogoUploadedNotification($this->record)())
             ->getUploadedFileNameForStorageUsing(
                 fn (TemporaryUploadedFile $file): string => $mode
@@ -365,6 +365,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         if ($isAvatar) {
             return [
                 $upload->avatar()
+                    ->circleCropper()
                     ->imageEditorAspectRatios(['1:1'])
                     ->helperText(new HtmlString(
                         'Upload a square avatar logo image:<br>
