@@ -56,7 +56,7 @@
         "jaocero/radio-deck": "^1.2",
         "joelwmale/laravel-cart": "^1.2.0",
         "lab404/laravel-impersonate": "^1.7.7",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "12.3.0",
         "laravel/horizon": "^5.31",
         "laravel/octane": "^2.3",
         "laravel/sanctum": "^4.0",
