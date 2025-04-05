@@ -11,7 +11,7 @@
         <x-filament-panels::form wire:submit="updateProfileInformation">
             <!-- Profile Photo -->
             @if (Wallo\FilamentCompanies\FilamentCompanies::managesProfilePhotos())
-                <div x-data="{ photoName: null, photoPreview: null }" class="space-y-2">
+                <div x-data="{ photoName: null, photoPreview: null }" class="space-y-4">
                     <!-- Profile Photo File Input -->
                     <input type="file" class="hidden"
                         wire:model.live="photo"
@@ -26,36 +26,76 @@
                                 reader.readAsDataURL($refs.photo.files[0]);
                     " />
 
-                    <x-filament-forms::field-wrapper.label for="photo">
-                        {{ __('filament-companies::default.labels.photo') }}
-                    </x-filament-forms::field-wrapper.label>
+                    <!-- Photo Section - Centered -->
+                    <div class="flex flex-col items-center text-center space-y-2">
+                        <x-filament-forms::field-wrapper.label for="photo">
+                            {{ __('filament-companies::default.labels.photo') }}
+                        </x-filament-forms::field-wrapper.label>
 
-                    <!-- Current Profile Photo -->
-                    <div x-show="! photoPreview">
-                        <x-filament-panels::avatar.user style="height: 5rem; width: 5rem;" />
+                        <!-- Current Profile Photo -->
+                        <div x-show="! photoPreview" class="flex justify-center">
+                            <x-filament-panels::avatar.user style="height: 5rem; width: 5rem;" />
+                        </div>
+
+                        <!-- New Profile Photo Preview -->
+                        <template x-if="photoPreview">
+                            <div class="flex justify-center">
+                                <img :src="photoPreview" style="height: 5rem; width: 5rem; border-radius: 9999px; object-fit: cover;">
+                            </div>
+                        </template>
                     </div>
 
-                    <!-- New Profile Photo Preview -->
-                    <template x-if="photoPreview">
-                        <div class="space-y-2">
-                            <img :src="photoPreview" style="height: 5rem; width: 5rem; border-radius: 9999px; object-fit: cover;">
-                            <p class="text-sm text-warning-600 dark:text-warning-400 font-medium">
-                                ⚠️ Don't forget to save your new photo
-                            </p>
+                    <!-- Buttons - Centered -->
+                    <div class="flex justify-center space-x-2">
+                        <!-- Show New Photo button when no photo is being previewed -->
+                        <div x-show="!photoPreview">
+                            <x-filament::button size="sm" x-on:click.prevent="$refs.photo.click()">
+                                {{ __('filament-companies::default.buttons.new_photo') }}
+                            </x-filament::button>
                         </div>
-                    </template>
 
-                    <x-filament::button size="sm" x-on:click.prevent="$refs.photo.click()">
-                        {{ __('filament-companies::default.buttons.new_photo') }}
-                    </x-filament::button>
+                        <!-- Show Save button when a photo is being previewed -->
+                        <div x-show="photoPreview">
+                            <x-filament::button
+                                size="sm"
+                                type="submit"
+                                wire:loading.attr="disabled"
+                                wire:target="updateProfileInformation">
+                                <div class="flex items-center gap-x-2">
+                                    <x-filament::loading-indicator class="h-4 w-4" wire:loading wire:target="updateProfileInformation" />
+                                    <span wire:loading.remove wire:target="updateProfileInformation">
+                                        {{ __('Save Photo') }}
+                                    </span>
+                                    <span wire:loading wire:target="updateProfileInformation">
+                                        {{ __('Saving...') }}
+                                    </span>
+                                </div>
+                            </x-filament::button>
+                        </div>
 
-                    @if ($this->user->profile_photo_path)
-                        <x-filament::button size="sm" color="danger" wire:click="deleteProfilePhoto">
-                            {{ __('filament-companies::default.buttons.remove_photo') }}
-                        </x-filament::button>
-                    @endif
+                        <!-- Cancel button when a photo is being previewed -->
+                        <div x-show="photoPreview">
+                            <x-filament::button
+                                size="sm"
+                                color="gray"
+                                x-on:click.prevent="photoPreview = null">
+                                {{ __('Cancel') }}
+                            </x-filament::button>
+                        </div>
 
-                    <x-filament-companies::input-error for="photo" />
+                        <!-- Remove Photo button (only shown when not previewing a new photo) -->
+                        @if ($this->user->profile_photo_path)
+                            <div x-show="!photoPreview">
+                                <x-filament::button size="sm" color="danger" wire:click="deleteProfilePhoto">
+                                    {{ __('filament-companies::default.buttons.remove_photo') }}
+                                </x-filament::button>
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="flex justify-center">
+                        <x-filament-companies::input-error for="photo" />
+                    </div>
                 </div>
             @endif
 
@@ -177,7 +217,8 @@
                 </div>
             </div>
 
-            <div class="text-left">
+            <!-- Main Save Button (hidden when photo preview is active) -->
+            <div class="text-left" id="main-save-button">
                 @if(empty($this->user->country_id) && !empty($this->state['country_id']))
                     <x-filament::button
                         type="button"

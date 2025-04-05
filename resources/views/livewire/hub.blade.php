@@ -12,7 +12,7 @@
                     @class([
                         'm-auto mt-10 mb-4',
                         // Avatar styling with better fit
-                        'h-28 w-28 rounded-full border border-gray-400 dark:border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $kod->hubZone?->is_avatar,
+                        'h-28 w-28 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-white dark:bg-black transition-all duration-200' => $kod->hubZone?->is_avatar,
                         // Default logo styling
                         'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar,
                     ])

@@ -13,13 +13,13 @@
 <div>
     <div class="flex flex-col gap-6 sm:flex-row sm:gap-8">
         {{-- Light Mode Logo --}}
-        <div class="flex-1 rounded-lg bg-white px-10 pb-5 text-center">
+        <div class="flex-1 rounded-lg bg-white dark:bg-white px-10 pb-5 text-center">
             <h3 class="py-2 text-sm font-medium text-black">Light Mode Logo</h3>
             <img
                 @class([
-                    'm-auto my-8',
+                    'm-auto my-8 dark:bg-white bg-white',
                     // Avatar styling with better fit
-                    'h-28 w-28 rounded-full border border-gray-400 object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $record->hubZone?->is_avatar,
+                    'h-28 w-28 rounded-full border border-gray-400 object-contain transition-all duration-200' => $record->hubZone?->is_avatar,
                     // Default logo styling
                     'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar,
                 ])
@@ -50,13 +50,13 @@
         </div>
 
         {{-- Dark Mode Logo --}}
-        <div class="flex-1 rounded-lg bg-black px-10 pb-5 text-center">
+        <div class="flex-1 rounded-lg bg-black dark:bg-black px-10 pb-5 text-center">
             <h3 class="py-2 text-sm font-medium text-white">Dark Mode Logo</h3>
             <img
                 @class([
-                    'm-auto my-8',
+                    'm-auto my-8 bg-black dark:bg-black',
                     // Avatar styling with better fit
-                    'h-28 w-28 rounded-full border border-black object-contain bg-white dark:bg-gray-900 transition-all duration-200' => $record->hubZone?->is_avatar,
+                    'h-28 w-28 rounded-full border border-gray-100 object-contain ransition-all duration-200' => $record->hubZone?->is_avatar,
                     // Default logo styling
                     'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar,
                 ])
