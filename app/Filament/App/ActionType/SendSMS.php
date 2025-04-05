@@ -11,6 +11,7 @@ use Filament\Forms\Get;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
+use Stevebauman\Location\Facades\Location;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
@@ -40,7 +41,7 @@ final class SendSMS implements ActionTypeInterface
                 ->displayNumberFormat(PhoneInputNumberType::NATIONAL)
                 ->inputNumberFormat(PhoneInputNumberType::E164)
                 ->columnStart(1)
-                ->ipLookup(fn () => rescue(fn () => Http::get('https://ipinfo.io/json')->json('country'), app()->getLocale(), report: false))
+                ->ipLookup(fn () => rescue(fn () => Location::get()->countryCode, app()->getLocale(), report: false))
                 ->live(debounce: 250)
                 ->validationAttribute('phone')
                 ->validateFor('AUTO', [libPhoneNumberType::MOBILE, libPhoneNumberType::FIXED_LINE])

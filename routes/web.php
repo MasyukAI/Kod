@@ -9,6 +9,7 @@ use App\Models\Kod as KodModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
@@ -16,16 +17,7 @@ use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 
 Route::get('refer', function (): mixed {
-    $user = auth()->user();
-
-    $kod = KodModel::withoutGlobalScope('owner')->find('01jq4h7rscbg210e4we530nfbw');
-
-    //    $referrals = EarnReferral::whereIn('first_kod_id',
-    //        $user->kods()->pluck('id')
-    //    )->get();
-
-    return $user->kods()->with(['firstReferrals', 'lastReferrals'])->get()
-        ->flatMap(fn ($kod) => $kod->firstReferrals->merge($kod->lastReferrals));
+    return Location::get();
 })->name('refer');
 
 Route::get('flush6195', function (): Illuminate\Http\Response {
