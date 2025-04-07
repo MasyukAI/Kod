@@ -99,7 +99,7 @@ export default () => ({
         const caretPosition = this.getCaretPosition(this.$refs.inputKod);
 
         // Validate and filter characters
-        if (this.isInvalidInput(event, text, caretPosition)) {
+        if (this.isInvalidInput(event)) {
             this.revertToPreviousState(caretPosition);
             return;
         }
@@ -112,20 +112,13 @@ export default () => ({
         this.$wire.set('inputKod', this.$refs.inputKod.textContent);
     },
 
-    isInvalidInput(event, text, caretPosition) {
+    isInvalidInput(event) {
         return this.isNotAllowedCharacter(event.data);
     },
 
     isNotAllowedCharacter(char) {
         const allowedCharacters = /[a-zA-Z0-9~\-._\/@]/;
         return !allowedCharacters.test(char);
-    },
-
-    removeAtSymbol(text) {
-        if (text.startsWith('@')) {
-            return text.substring(1);
-        }
-        return text;
     },
 
     revertToPreviousState(caretPosition) {
