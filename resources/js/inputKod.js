@@ -98,24 +98,9 @@ export default () => ({
         let text = this.$refs.inputKod.innerText;
         const caretPosition = this.getCaretPosition(this.$refs.inputKod);
 
-        const atSymbolPosition = text.indexOf('@');
-
-        // If there is an '@' symbol and the caret is before it, revert the input
-        if (atSymbolPosition !== -1 && caretPosition <= atSymbolPosition) {
-            // Revert to the previous state if trying to input before the '@' symbol
-            this.revertToPreviousState(caretPosition);
-            return;
-        }
 
         // Validate and filter characters
         if (this.isInvalidInput(event, text, caretPosition)) {
-            this.revertToPreviousState(caretPosition);
-            return;
-        }
-
-        // Validate based on number of slashes
-        const slashCount = (text.match(/\//g) || []).length;
-        if (!this.validateBySlashCount(slashCount, text)) {
             this.revertToPreviousState(caretPosition);
             return;
         }
@@ -129,11 +114,7 @@ export default () => ({
     },
 
     isInvalidInput(event, text, caretPosition) {
-        return (
-            this.isNotAllowedCharacter(event.data) ||
-            this.isAtOrSlashSymbolNotAllowed(event, text, caretPosition) ||
-            this.isTooManySlashes(event, text)
-        );
+        return this.isNotAllowedCharacter(event.data);
     },
 
     isNotAllowedCharacter(char) {
@@ -277,6 +258,10 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
+        if(this.isShiftKey(event)){
+            return;
+        }
+
         // Doesnt work on android hence a workaround inside handleInputKod
         if (this.isNotAllowedCharacter(event.key)) {
             event.preventDefault();
@@ -309,6 +294,10 @@ export default () => ({
 
     isEnterKey(event) {
         return event.key === 'Enter' || event.code === 'Enter' || event.keyCode === 13 || event.which === 13;
+    },
+
+    isShiftKey(event) {
+        return event.key === 'Shift' || event.keyCode === 16 || event.which === 16;
     },
 
     isDeleteOrBackspaceKey(event) {

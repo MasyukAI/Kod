@@ -36,7 +36,8 @@ final class Kod extends Component
     /**
      * @var string The Kod value input by the user.
      */
-    #[Validate('required|min:1|max:70|regex:/^[a-zA-Z0-9~._@\/-]+$/')]
+    //    #[Validate('required|min:1|max:70|regex:/^[a-zA-Z0-9~._@\/-]+$/')]
+    #[Validate(['required', 'min:1', 'max:70', 'regex:/^[a-zA-Z]{2}\/[a-zA-Z0-9~._-]{1,33}$|^[a-zA-Z0-9~._-]{1,33}\/[a-zA-Z0-9~._-]{1,33}$|^@[a-zA-Z0-9~._-]{1,33}$|^@[a-zA-Z]{2}\/[a-zA-Z0-9~._-]{1,33}$|^[a-zA-Z]{2}\/[a-zA-Z0-9~._-]{1,33}\/[a-zA-Z0-9~._-]{1,33}$|^[a-zA-Z0-9~._-]{1,33}$/'], as: 'search Kod')]
     public string $inputKod = '';
 
     /**
@@ -114,7 +115,12 @@ final class Kod extends Component
         }
 
         if ($this->inputKod !== '' && $this->inputKod !== '0') {
-            $this->validate();
+            try {
+                $this->validate();
+            } catch (Throwable) {
+                $this->kod = null;
+                return;
+            }
             $this->parseInputKod();
             $this->queryKod();
         }
@@ -484,8 +490,6 @@ final class Kod extends Component
             ),
 
             3 => [$this->country, $this->theKod, $this->theSub] = $parts,
-
-            default => redirect('/'),
         };
     }
 
