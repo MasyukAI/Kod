@@ -98,7 +98,6 @@ export default () => ({
         let text = this.$refs.inputKod.innerText;
         const caretPosition = this.getCaretPosition(this.$refs.inputKod);
 
-
         // Validate and filter characters
         if (this.isInvalidInput(event, text, caretPosition)) {
             this.revertToPreviousState(caretPosition);
@@ -122,67 +121,11 @@ export default () => ({
         return !allowedCharacters.test(char);
     },
 
-    isAtOrSlashSymbolNotAllowed(event, text, caretPosition) {
-        const isAtSymbol = event.data === '@';
-        const isSlashSymbol = event.data === '/';
-        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 0;
-        const slashSymbolAlreadyPresent = (text.match(/\//g) || []).length > 1;
-
-        // Disallow "@" if:
-        // - It's being inserted anywhere other than the beginning (caretPosition > 0)
-        // - "/" is already present
-        if (isAtSymbol) {
-            return (
-                caretPosition !== 1 ||
-                slashSymbolAlreadyPresent ||
-                ((text.match(/\//g) || []).length === 1 && text[3] !== '/')
-            );
-        }
-
-        // Disallow "/" if "@" is already present
-        if (isSlashSymbol) {
-            return (atSymbolAlreadyPresent && text[3] !== '/') || (atSymbolAlreadyPresent && slashSymbolAlreadyPresent);
-        }
-
-        return false;
-    },
-
-    isTooManySlashes(event, text) {
-        const slashCount = (text.match(/\//g) || []).length;
-        return event.data === '/' && slashCount >= 3;
-    },
-
     removeAtSymbol(text) {
         if (text.startsWith('@')) {
             return text.substring(1);
         }
         return text;
-    },
-
-    validateBySlashCount(slashCount, text) {
-        const parts = text.split('/');
-        const atSymbolAlreadyPresent = (text.match(/@/g) || []).length > 0;
-
-        if (atSymbolAlreadyPresent && slashCount === 1) {
-            const firstPartValid = parts[0].length <= 3;
-            const secondPartValid = parts[1].length <= 33;
-            return firstPartValid && secondPartValid;
-        }
-
-        const newtext = this.removeAtSymbol(text);
-        const newparts = newtext.split('/');
-
-        if (slashCount === 0 && newtext.length > 33) return false;
-
-        if (slashCount === 1 && !newparts.every((part) => part.length <= 33)) return false;
-
-        if (slashCount === 2) {
-            const firstPartValid = newparts[0].length <= 2;
-            const secondAndThirdValid = newparts[1].length <= 33 && newparts[2].length <= 33;
-            return firstPartValid && secondAndThirdValid;
-        }
-
-        return true;
     },
 
     revertToPreviousState(caretPosition) {
@@ -258,7 +201,13 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
+        if(this.prevText.length === 70){
+            event.preventDefault();
+            return;
+        }
+
         if(this.isShiftKey(event)){
+            event.preventDefault();
             return;
         }
 
@@ -308,31 +257,17 @@ export default () => ({
     },
 
     handlePasteKod(event) {
-        // Prevent the default paste behavior
         event.preventDefault();
 
         // Get the pasted text from clipboard
         let pastedText = (event.clipboardData || window.clipboardData).getData('text');
 
-        // Remove all unallowed characters
+        // Remove all disallowed characters
         pastedText = this.removeDisallowedCharacters(pastedText);
 
-        const atSymbolPosition = pastedText.indexOf('@');
-
-        if (atSymbolPosition !== -1) {
-            if (!pastedText.startsWith('@')) {
-                this.$nextTick(() => {
-                    this.revertToPreviousState(this.getCaretPosition(this.$refs.inputKod));
-                });
-            }
-        }
-
-        // Validate if the pasted text complies with the format
-        if (this.validateBySlashCount((pastedText.match(/\//g) || []).length, pastedText)) {
-            // If valid, update the content
+        if(pastedText.length <= 70){
             this.updateContent(pastedText);
         } else {
-            // If invalid, revert to previous state
             this.revertToPreviousState(this.getCaretPosition(this.$refs.inputKod));
         }
     },
