@@ -72,7 +72,7 @@ Alpine.store('theme', {
 
 // Matrix animation component - clean implementation for application background
 Alpine.data('matrixAnimation', () => ({
-    chars: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>こんにちは世界ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃ',
+    chars: 'こんにちは世界ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｶﾞｷﾞｸﾞｹﾞｺﾞｻﾞｼﾞｽﾞｾﾞｿﾞﾀﾞﾁﾞﾂﾞﾃﾞﾄﾞﾊﾞﾋﾞﾌﾞﾍﾞﾎﾞﾊﾟﾋﾟﾌﾟﾍﾟﾎﾟ',
     streams: [],
     fps: 15,
     canvas: null,
