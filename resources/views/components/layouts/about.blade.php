@@ -82,7 +82,7 @@
                     >
                         <span class="mx-2">How Kod Works</span>
                     </a>
-                    <x-app.dark-mode-toggle />
+                    <x-dark-mode-toggle />
                 </div>
             </div>
         </nav>
