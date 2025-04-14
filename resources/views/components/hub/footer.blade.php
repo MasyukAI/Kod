@@ -6,6 +6,6 @@
         <a target="_blank" href="{{ config('app.url') }}" class="text-[10px] lg:text-xs xl:text-sm text-neutral-700 dark:text-gray-300 hover:text-green-400">
             < Kod >
         </a>
-        <x-app.dark-mode-toggle />
+        <x-hub.dark-mode-toggle />
     </div>
 </div>

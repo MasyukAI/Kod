@@ -13,7 +13,7 @@
             <a href="{{ route('about') }}" class="mx-2 hover:text-black dark:hover:text-white">About</a>
             <a href="{{ route('privacy') }}" class="mx-2 hover:text-black dark:hover:text-white">Privacy</a>
             <a href="{{ route('terms') }}" class="mx-2 hover:text-black dark:hover:text-white">Terms</a>
-            <x-app.dark-mode-toggle />
+            <x-app.settings />
         </div>
     </div>
 </div>
