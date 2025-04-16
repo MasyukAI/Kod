@@ -72,13 +72,12 @@ Alpine.store('theme', {
 
 // Matrix animation component - clean implementation for application background
 Alpine.data('matrixAnimation', () => ({
-    chars: 'こんにちは世界ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝｶﾞｷﾞｸﾞｹﾞｺﾞｻﾞｼﾞｽﾞｾﾞｿﾞﾀﾞﾁﾞﾂﾞﾃﾞﾄﾞﾊﾞﾋﾞﾌﾞﾍﾞﾎﾞﾊﾟﾋﾟﾌﾟﾍﾟﾎﾟ',
-    streams: [],
-    fps: 15,
+    chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:,.<>?',
+    drops: [],
+    fontSize: 14,
+    columns: 0,
     canvas: null,
     ctx: null,
-    columnCount: 0,
-    charSize: 14,
     animation: null,
     
     init() {
@@ -86,134 +85,67 @@ Alpine.data('matrixAnimation', () => ({
         this.ctx = this.canvas.getContext('2d');
         
         this.resizeCanvas();
-        this.initializeStreams();
-        this.fillScreen();
+        this.initializeDrops();
         this.startAnimation();
         
         // Apply the initial visibility state
         this.$el.style.display = Alpine.store('theme').matrixEnabled ? 'block' : 'none';
+        this.$el.style.opacity = '0.3'; // Set default opacity for subtlety
         
         window.addEventListener('resize', () => {
             this.resizeCanvas();
-            this.initializeStreams();
-            this.fillScreen();
+            this.initializeDrops();
         });
     },
 
     resizeCanvas() {
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
-        this.columnCount = Math.floor(window.innerWidth / this.charSize);
+        // Calculate columns with wider spacing
+        this.columns = Math.floor(this.canvas.width / this.fontSize / 1.5);
     },
     
-    initializeStreams() {
-        this.streams = [];
-        for (let i = 0; i < this.columnCount; i++) {
-            this.streams[i] = {
-                x: i * this.charSize,
-                y: Math.random() * -1000, // Start above viewport
-                speed: Math.random() * 0.8 + 0.4, // Slower, more subtle movement
-                length: Math.floor(Math.random() * 10) + 5, 
-                head: 0, // Position of the head character
-                chars: this.generateChars(15) // Pre-generate characters
-            };
-        }
-    },
-    
-    generateChars(length) {
-        return Array(length).fill().map(() => this.chars[Math.floor(Math.random() * this.chars.length)]);
-    },
-    
-    fillScreen() {
-        this.ctx.fillStyle = Alpine.store('theme').dark ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)';
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-        
-        // Distribute some streams across the screen for initial fill
-        this.streams.forEach(stream => {
-            stream.y = Math.random() * this.canvas.height;
-        });
-        
-        // Run several frames to populate the screen
-        for (let i = 0; i < 15; i++) {
-            this.draw();
-        }
-        
-        // Reset all streams to top after fill
-        this.streams.forEach(stream => {
-            stream.y = Math.random() * -500 - 50; // Reset to above screen
-        });
+    initializeDrops() {
+        // Initialize the y position of each drop
+        this.drops = Array(this.columns).fill(1);
     },
     
     startAnimation() {
+        // Run at a slower rate for subtlety (50ms interval)
         this.animation = setInterval(() => {
             this.draw();
-        }, 1000 / this.fps);
+        }, 50);
     },
     
     draw() {
-        // Apply semi-transparent background to create subtle fade effect
-        const bgOpacity = 0.18; // Higher opacity = less trail
-        this.ctx.fillStyle = Alpine.store('theme').dark ? 
-            `rgba(0, 0, 0, ${bgOpacity})` : 
-            `rgba(255, 255, 255, ${bgOpacity})`;
+        // Add semi-transparent background to create fade effect
+        const isDark = Alpine.store('theme').dark;
+        const bgColor = isDark ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.15)';
+        this.ctx.fillStyle = bgColor;
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
-        const isDark = Alpine.store('theme').dark;
-        const baseHue = isDark ? 120 : 140; // Green hue
+        // Set text color - softer green in dark mode, darker green in light mode
+        this.ctx.fillStyle = isDark ? '#00cc00' : '#006600';
+        this.ctx.font = `${this.fontSize}px monospace`;
         
-        this.streams.forEach(stream => {
-            // Update position
-            stream.y += stream.speed;
+        // Loop through each column
+        for (let i = 0; i < this.drops.length; i++) {
+            // Pick a random character
+            const text = this.chars.charAt(Math.floor(Math.random() * this.chars.length));
             
-            // Reset if stream is off screen
-            if (stream.y - (stream.length * this.charSize) > this.canvas.height) {
-                stream.y = Math.random() * -100 - 50; // Start again from top
-                stream.speed = Math.random() * 0.8 + 0.4;
-                stream.length = Math.floor(Math.random() * 10) + 5;
-                stream.chars = this.generateChars(15); // New characters
+            // Draw the character at position
+            const x = i * this.fontSize * 1.5; // Wider spacing
+            const y = this.drops[i] * this.fontSize;
+            this.ctx.fillText(text, x, y);
+            
+            // Reset drop to top with low probability for a more scattered effect
+            if (y > this.canvas.height && Math.random() > 0.985) {
+                this.drops[i] = 0;
             }
             
-            // Occasionally change the head character (1 in 10 frames)
-            if (Math.random() < 0.1) {
-                stream.head = (stream.head + 1) % stream.chars.length;
-            }
-            
-            // Draw characters in the stream
-            for (let i = 0; i < stream.length; i++) {
-                const y = stream.y - (i * this.charSize);
-                
-                // Only draw visible characters
-                if (y < -this.charSize || y > this.canvas.height) continue;
-                
-                // Get character based on head position with wraparound
-                const charIndex = (stream.head + i) % stream.chars.length;
-                const char = stream.chars[charIndex];
-                
-                // Color gradient: bright at head, gradually fading
-                const posRatio = i / stream.length;
-                
-                if (i === 0) {
-                    // Head character - whitish-green
-                    this.ctx.fillStyle = isDark ? '#CCFFCC' : '#00AA00';
-                } else if (posRatio < 0.4) {
-                    // Upper part - bright to medium green
-                    const bright = 200 - Math.floor(posRatio * 150 / 0.4);
-                    this.ctx.fillStyle = isDark ? 
-                        `hsl(${baseHue}, 100%, ${bright/3}%)` : 
-                        `hsl(${baseHue}, 100%, ${40 - posRatio * 15}%)`;
-                } else {
-                    // Lower part - fading green
-                    const alpha = (1 - posRatio) * 0.8;
-                    this.ctx.fillStyle = isDark ? 
-                        `hsla(${baseHue}, 100%, 30%, ${alpha})` : 
-                        `hsla(${baseHue}, 100%, 25%, ${alpha})`;
-                }
-                
-                // Draw the character
-                this.ctx.font = `${this.charSize}px monospace`;
-                this.ctx.fillText(char, stream.x, y);
-            }
-        });
+            // Move the drop down
+            this.drops[i]++;
+        }
     }
 }));
 
