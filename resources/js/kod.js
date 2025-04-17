@@ -72,10 +72,9 @@ Alpine.store('theme', {
 
 // Matrix animation component - clean implementation for application background
 Alpine.data('matrixAnimation', () => ({
-    chars: '259817034Z:."=*+-¦|_ ╌ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ日',
+    chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:,.<>?',
     drops: [],
-    fontSize: 20,
-    // fontSize: 14,
+    fontSize: 14,
     columns: 0,
     canvas: null,
     ctx: null,
@@ -103,9 +102,7 @@ Alpine.data('matrixAnimation', () => ({
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
         // Calculate columns with wider spacing
-        this.columns = Math.floor(this.canvas.width / this.fontSize / 2);
-        // this.columns = Math.floor(this.canvas.width / this.fontSize / 1.5);
-
+        this.columns = Math.floor(this.canvas.width / this.fontSize / 1.5);
     },
     
     initializeDrops() {
@@ -117,14 +114,13 @@ Alpine.data('matrixAnimation', () => ({
         // Run at a slower rate for subtlety (50ms interval)
         this.animation = setInterval(() => {
             this.draw();
-        },50);
+        }, 50);
     },
     
     draw() {
         // Add semi-transparent background to create fade effect
         const isDark = Alpine.store('theme').dark;
-        const bgColor = isDark ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.2)';
-        // const bgColor = isDark ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.15)';
+        const bgColor = isDark ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.15)';
         this.ctx.fillStyle = bgColor;
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
@@ -138,8 +134,7 @@ Alpine.data('matrixAnimation', () => ({
             const text = this.chars.charAt(Math.floor(Math.random() * this.chars.length));
             
             // Draw the character at position
-            const x = i * this.fontSize * 2; // Wider spacing
-            // const x = i * this.fontSize * 1.5; // Wider spacing
+            const x = i * this.fontSize * 1.5; // Wider spacing
             const y = this.drops[i] * this.fontSize;
             this.ctx.fillText(text, x, y);
             
