@@ -72,7 +72,7 @@ Alpine.store('theme', {
 
 // Matrix animation component - clean implementation for application background
 Alpine.data('matrixAnimation', () => ({
-    chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:,.<>?',
+    chars: '=ﾒ7ﾐﾇｺﾎﾀｳ|0ｱﾏﾕﾓ9ｶ*ｻ+日"ﾜ8_ ﾘﾋﾃｾｷ¦ﾗ.6Zｴｦﾅ2ｽ3-ﾈ:4ﾂﾆ1ｵﾔﾑﾊｼ',
     drops: [],
     fontSize: 14,
     columns: 0,
