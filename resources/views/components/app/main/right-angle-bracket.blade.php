@@ -13,7 +13,7 @@
         <img
                 dusk="more-than-green"
                 @click="$wire.call('search')"
-                class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
+                class="chevron h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                 :src="$store.theme.dark ? '{{ Storage::url('ui/more-than-green-dark.svg') }}' : '{{ Storage::url('ui/more-than-green.svg') }}'"
                 alt="more-than-green"
         />
@@ -21,7 +21,7 @@
         <img
                 dusk="more-than-red"
                 @click="$wire.call('search')"
-                class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
+                class="chevron h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                 :src="$store.theme.dark ? '{{ Storage::url('ui/more-than-red-dark.svg') }}' : '{{ Storage::url('ui/more-than-red.svg') }}'"
                 alt="more-than-red"
         />
@@ -29,7 +29,7 @@
         <img
                 dusk="more-than"
                 @click="$wire.call('search')"
-                class="h-full w-10 cursor-pointer lg:w-11 xl:w-12"
+                class="chevron h-full w-10 cursor-pointer lg:w-11 xl:w-12"
                 :src="$store.theme.dark ? '{{ Storage::url('ui/more-than-dark.svg') }}' : '{{ Storage::url('ui/more-than.svg') }}'"
                 alt="more-than"
         />

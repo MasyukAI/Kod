@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Share+Tech+Mono&display=swap');
 @import 'utilities.css';
 
 @tailwind base;
@@ -170,7 +171,8 @@ input[type="password"]::placeholder {
 }
 
 [contentEditable=true] {
-    @apply font-inter font-bold border-none outline-none text-left !important;
+    @apply font-bold border-none outline-none text-left !important;
+    font-family: 'Share Tech Mono', monospace !important; /* Replace font-inter with Share Tech Mono */
     position: relative;
 }
 
@@ -269,3 +271,15 @@ a {
 .dark .matrix-background {
     opacity: 0.5; /* Slightly more subtle in dark mode */
 }
+
+@keyframes kod-pulse {
+    0%, 100% { transform: scale(1); filter: brightness(100%); }
+    50% { transform: scale(1.05); filter: brightness(120%); }
+  }
+
+#kod-logo { 
+    animation: kod-pulse 4s ease-in-out infinite !important; 
+}
+
+.chevron { transition: transform 0.3s ease, filter 0.3s ease; }
+.chevron:hover { transform: translateX(5px); filter: brightness(150%); }
