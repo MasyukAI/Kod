@@ -159,6 +159,8 @@ final class AppServiceProvider extends ServiceProvider
                 dd($model, $relation);
             }
         });
+
+        Model::automaticallyEagerLoadRelationships();
     }
 
     /**
