@@ -270,6 +270,8 @@ final class Kod extends Component
             return;
         }
 
+        $this->inputKod = $this->sanitize($this->inputKod);
+
         $this->handleInputKod();
         $this->processKod('search');
     }

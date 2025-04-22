@@ -18,7 +18,7 @@
                 'width': width + 'px',
                 'font-size': fontSize + 'px'
             }"
-            class="empty whitespace-pre-wrap leading-6"
+            class="empty leading-6"
             x-ref="inputKod"
             id="inputKod"
             @keydown="handleKeydownKod($event)"

@@ -174,6 +174,9 @@ input[type="password"]::placeholder {
     @apply font-bold border-none outline-none text-left !important;
     font-family: 'Share Tech Mono', monospace !important; /* Replace font-inter with Share Tech Mono */
     position: relative;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
 }
 
 [contentEditable=true].empty {
@@ -218,10 +221,20 @@ input[type="password"]::placeholder {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
 }
 
 a {
     margin: 0 0.5rem;
+}
+
+.settings-button {
+    display: inline-flex; /* Change to flex for better alignment */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+    height: 1.5rem; /* Set a consistent height to match link text */
+    width: 1.5rem; /* Optional: ensure consistent width */
+    transition: all 0.3s ease-in-out; /* Keep transitions smooth */
 }
 
 .google-sign-in-circle {

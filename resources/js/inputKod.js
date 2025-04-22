@@ -104,10 +104,71 @@ export default () => ({
             return;
         }
 
+        if (event.data === '/') {
+            if (text.match(/\//g).length > 2 || text.includes('//') || text.includes('/ /')) {
+                this.revertToPreviousState(caretPosition);
+                return;
+            } 
+            
+            if(caretPosition === 1) {
+                this.$refs.inputKod.textContent = text + ' ';
+                this.setCaretPosition(this.$refs.inputKod, caretPosition + 2);
+            } else {
+                this.$refs.inputKod.textContent = this.addLeftRightSpacing(text);
+                this.setCaretPosition(this.$refs.inputKod, caretPosition + 3);
+            } 
+            // else {
+            //     this.initialLineHeight = 36,
+            //     this.initialFontSize = 24;
+            //     this.fontSize = 24;
+            //     this.handleSlashSpacing(event);
+            // }
+        }
+
         // Handle font size and line height adjustment
         if (!this.deleteKey) {
             this.adjustFontSizeAndLineHeight(this.$refs.inputKod);
         }
+
+        this.$wire.set('inputKod', this.$refs.inputKod.textContent);
+    },
+
+    addLeftRightSpacing(str) {
+        return str.replace(/([^ ])\/([^ ]|$)/g, '$1 / $2')       // no space left and right
+                  .replace(/([^ ])\/ /g, '$1 / ')                // no space left
+                  .replace(/ \/([^ ])/g, ' / $1');               // no space right
+    },
+
+    handleSlashSpacing(event) {
+        console.log('[handleSlashSpacing] triggered');
+    
+        const inputElement = this.$refs.inputKod;
+        console.log('[handleSlashSpacing] inputElement:', inputElement);
+    
+        const caretPos = this.getCaretPosition(inputElement);
+        console.log('[handleSlashSpacing] caretPos:', caretPos);
+    
+        const text = inputElement.innerText;
+        console.log('[handleSlashSpacing] text:', JSON.stringify(text));
+    
+        // Insert spacing and newline
+        const before = text.slice(0, caretPos - 1);
+        const after = text.slice(caretPos);
+        console.log('[handleSlashSpacing] before:', JSON.stringify(before));
+        console.log('[handleSlashSpacing] after:', JSON.stringify(after));
+    
+        const newText = before + ' /\n\n' + after;
+        console.log('[handleSlashSpacing] newText:', JSON.stringify(newText));
+    
+        inputElement.textContent = newText;
+        console.log('[handleSlashSpacing] textContent updated');
+    
+        // Move caret to just after inserted newline
+        const newCaretPos = (before + ' /\n\n').length;
+        console.log('[handleSlashSpacing] newCaretPos:', newCaretPos);
+    
+        this.setCaretPosition(inputElement, newCaretPos);
+        console.log('[handleSlashSpacing] caret repositioned');
 
         this.$wire.set('inputKod', this.$refs.inputKod.textContent);
     },
@@ -157,7 +218,7 @@ export default () => ({
         let lines = getLineCount();
 
         // Increment font size while the content still fits within max lines
-        while (lines <= this.maxLines && this.fontSize < this.initialFontSize) {
+        while (lines <= this.maxLines) {
             this.fontSize += 1;
             element.style.fontSize = this.fontSize + 'px';
             lines = getLineCount();
@@ -194,7 +255,7 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
-        if(this.prevText.length === 70){
+        if(this.prevText.length === 70 && !this.isDeleteOrBackspaceKey(event)){
             event.preventDefault();
             return;
         }
