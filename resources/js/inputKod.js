@@ -111,10 +111,10 @@ export default () => ({
             } 
             
             if(caretPosition === 1) {
-                this.$refs.inputKod.innerText = text + ' ';
+                this.$refs.inputKod.textContent = text + ' ';
                 this.setCaretPosition(this.$refs.inputKod, caretPosition + 2);
             } else {
-                this.$refs.inputKod.innerText = this.addLeftRightSpacing(text);
+                this.$refs.inputKod.textContent = this.addLeftRightSpacing(text);
                 this.setCaretPosition(this.$refs.inputKod, caretPosition + 3);
             } 
             // else {
@@ -218,7 +218,7 @@ export default () => ({
         let lines = getLineCount();
 
         // Increment font size while the content still fits within max lines
-        while (lines <= this.maxLines) {
+        while (lines <= this.maxLines && this.fontSize < this.initialFontSize) {
             this.fontSize += 1;
             element.style.fontSize = this.fontSize + 'px';
             lines = getLineCount();
