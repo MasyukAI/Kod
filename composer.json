@@ -37,7 +37,7 @@
         "codeat3/blade-vaadin-icons": "^1.5",
         "codewithdennis/filament-simple-alert": "^3.0",
         "codewithdennis/filament-theme-inspector": "^0.0.7",
-        "davidhsianturi/blade-bootstrap-icons": "dev-l12-compatibility",
+        "davidhsianturi/blade-bootstrap-icons": "^2.0.0",
         "dutchcodingcompany/filament-developer-logins": "^1.8.0",
         "eduard9969/blade-polaris-icons": "^2.7",
         "filament/filament": "^3.3",
@@ -74,9 +74,9 @@
         "nnjeim/world": "1.1.33",
         "owen-it/laravel-auditing": "^14.0.0",
         "owenvoke/blade-fontawesome": "^2.8",
-        "postare/blade-mdi": "dev-master",
+        "postare/blade-mdi": "^1.1.2",
         "posthog/posthog-php": "^3.3",
-        "protonemedia/laravel-verify-new-email": "dev-master",
+        "protonemedia/laravel-verify-new-email": "^1.13.0",
         "qodenl/laravel-posthog": "^1.2",
         "saade/blade-iconsax": "^1.2",
         "secondnetwork/blade-tabler-icons": "^3.28",
@@ -128,18 +128,6 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/blade-mdi.git"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/laravel-shift/blade-bootstrap-icons.git"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/laravel-verify-new-email.git"
         },
         {
             "type": "vcs",

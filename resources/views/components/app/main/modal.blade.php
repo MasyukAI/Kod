@@ -17,6 +17,8 @@
         displayClasses="displayClasses"
         id="action-unsupported"
     >
+        <x-slot name="heading">
+        </x-slot>
         {!! $this->getMessageActionUnsupported() !!}
     </x-filament::modal>
 
