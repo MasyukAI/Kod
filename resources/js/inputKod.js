@@ -111,10 +111,10 @@ export default () => ({
             } 
             
             if(caretPosition === 1) {
-                this.$refs.inputKod.textContent = text + ' ';
+                this.$refs.inputKod.innerText = text + ' ';
                 this.setCaretPosition(this.$refs.inputKod, caretPosition + 2);
             } else {
-                this.$refs.inputKod.textContent = this.addLeftRightSpacing(text);
+                this.$refs.inputKod.innerText = this.addLeftRightSpacing(text);
                 this.setCaretPosition(this.$refs.inputKod, caretPosition + 3);
             } 
             // else {
