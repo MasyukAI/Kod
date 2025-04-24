@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Hq\Resources;
 
 use App\Filament\Hq\Resources\KodResource\Pages;
+use App\Filament\Hq\Resources\KodResource\RelationManagers\SubRelationManager;
+use App\Filament\Hq\Resources\KodResource\RelationManagers\HubRelationManager;
+use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Models\Kod;
 use Exception;
 use Filament\Forms;
@@ -164,7 +167,8 @@ final class KodResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            SubRelationManager::class,
+            HubRelationManager::class,
         ];
     }
 

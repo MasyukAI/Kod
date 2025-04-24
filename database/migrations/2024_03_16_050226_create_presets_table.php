@@ -112,6 +112,8 @@ return new class extends Migration
             ['action_type_id' => 2, 'name' => 'Phone', 'sub' => 'phone', 'is_active' => 0],
             ['action_type_id' => 2, 'name' => 'Goo', 'sub' => 'goo', 'is_active' => 0],
             ['action_type_id' => 2, 'name' => 'Chat', 'sub' => 'chat', 'is_active' => 0],
+            ['action_type_id' => 2, 'name' => 'Truth Social', 'sub' => 'truthsocial', 'prefix' => 'truthsocial.com/@'],
+            ['action_type_id' => 2, 'name' => 'Substack','sub' => 'substack','prefix' => 'substack.com/@'],
         ];
 
         $counter = 1;
