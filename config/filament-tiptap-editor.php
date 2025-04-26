@@ -22,10 +22,10 @@ return [
         'default' => [
             'heading', 'bullet-list', 'ordered-list', 'checked-list', 'blockquote', 'hr', '|',
             'bold', 'italic', 'strike', 'underline', 'superscript', 'subscript', 'lead', 'small', 'color', 'highlight', 'align-left', 'align-center', 'align-right', '|',
-            'link', 'media', 'oembed', 'table', 'grid-builder', 'details', '|', 'code', 'code-block', 'source', 'blocks',
+            'link', 'media', 'oembed', 'table', 'grid-builder', 'details', '|', 'code', 'code-block', 'source', 'blocks', 'clear-formatting',
         ],
-        'simple' => ['heading', 'hr', 'bullet-list', 'ordered-list', 'checked-list', '|', 'bold', 'italic', 'lead', 'small', '|', 'link', 'media'],
-        'minimal' => ['bold', 'italic', 'link', 'bullet-list', 'ordered-list'],
+        'simple' => ['heading', 'hr', 'bullet-list', 'ordered-list', 'checked-list', '|', 'bold', 'italic', 'lead', 'small', '|', 'link', 'media', 'clear-formatting'],
+        'minimal' => ['bold', 'italic', 'link', 'bullet-list', 'ordered-list', 'clear-formatting'],
         'none' => [],
     ],
 
@@ -99,7 +99,13 @@ return [
     */
     'extensions_script' => null,
     'extensions_styles' => null,
-    'extensions' => [],
+    'extensions' => [
+        [
+            'id'     => 'clear-formatting',
+            'name'   => 'Clear Formatting',
+            'button' => 'tiptap.clear-formatting',
+        ],
+    ],
 
     /*
     |--------------------------------------------------------------------------
