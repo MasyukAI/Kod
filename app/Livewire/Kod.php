@@ -220,7 +220,7 @@ final class Kod extends Component
         }
 
         if ($this->kod->is_secure) {
-            return $this->auth ? $this->kod->action->value : '';
+            return $this->auth ? ($this->kod->action->action_type_id !== 3 ? $this->kod->action->value : tiptap_converter()->asHTML($this->kod->action->message)) : '';
         }
 
         if ($this->kod->action) {
