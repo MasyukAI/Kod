@@ -26,7 +26,7 @@
             alt="{{ strtolower($sub->name) }}"
         />
 
-        <span class="w-[70%] break-words text-center text-white no-underline">
+        <span class="w-[70%] break-words text-center text-white">
             <div class="font-bold text-lg">{{ $sub->name }}</div>
             <div class="text-gray-200 text-xs font-light">< {{ $sub->sub }} ></div>
         </span>

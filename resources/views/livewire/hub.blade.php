@@ -7,7 +7,7 @@
     <div class="flex-grow overflow-y-auto scrollable-content">
         <!-- Your existing content -->
         <div class="mt-5 flex justify-center pb-0"> <!-- Added pb-16 for footer space -->
-            <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12 prose">
+            <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12 max-w-prose">
                 <img
                     @class([
                         'm-auto mt-10 mb-4',
@@ -40,7 +40,7 @@
                     </div>
                 @endif
 
-                <div class="mt-6 subs-list p-1.5 prose overflow-hidden">
+                <div class="mt-6 subs-list p-1.5 overflow-hidden">
                     @if (isset($kod->hub))
                         @foreach ($kod->hub as $sub)
                             <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
