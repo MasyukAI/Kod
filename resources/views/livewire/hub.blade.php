@@ -7,7 +7,7 @@
     <div class="flex-grow overflow-y-auto scrollable-content">
         <!-- Your existing content -->
         <div class="mt-5 flex justify-center pb-0"> <!-- Added pb-16 for footer space -->
-            <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12">
+            <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12 prose">
                 <img
                     @class([
                         'm-auto mt-10 mb-4',
@@ -25,13 +25,13 @@
                     <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
                         <span class="kod-value-style inline-flex items-center">
                             <x-gmdi-chevron-left-r class="h-8 w-8 dark:text-[#00FF00] text-black" />
-                            <span class="align-middle">{{ $inputKod }}</span>
+                            <span class="align-middle root-kod">{{ $inputKod }}</span>
                             <x-gmdi-chevron-right-r class="h-8 w-8 dark:text-[#00FF00] text-black" />
                         </span>
                     </a>
                 </h1>
 
-                <div class="text-center text-sm">{!! $kod->desc !!}</div>
+                <div class="text-center text-sm dark:text-white text-black">{!! $kod->desc !!}</div>
 
                 <!-- Header -->
                 @if($kod->hubZone && $kod->hubZone->show_header && $kod->hubZone->header)
@@ -40,7 +40,7 @@
                     </div>
                 @endif
 
-                <div class="mt-6 subs-list p-1.5 overflow-hidden">
+                <div class="mt-6 subs-list p-1.5 prose overflow-hidden">
                     @if (isset($kod->hub))
                         @foreach ($kod->hub as $sub)
                             <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
