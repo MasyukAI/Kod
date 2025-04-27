@@ -1,8 +1,8 @@
-@import '/vendor/filament/filament/resources/css/theme.css';
-@import '../panel.css';
-@import '../../utilities.css';
-@import url('https://rsms.me/inter/inter.css');
-@import '/vendor/awcodes/filament-tiptap-editor/resources/css/plugin.css';
+@import '/vendor/filament/filament/resources/css/theme.css'; /* Base styles */
+@import url('https://rsms.me/inter/inter.css'); /* Fonts */
+@import '../../utilities.css'; /* Utility classes */
+@import '../panel.css'; /* Custom panel styles */
+@import '/vendor/awcodes/filament-tiptap-editor/resources/css/plugin.css'; /* Plugin styles */
 @import 'app.css';
 
 @config 'tailwind.config.js';
