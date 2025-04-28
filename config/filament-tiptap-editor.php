@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'direction' => 'ltr',
-    'max_content_width' => '3xl',
+    'max_content_width' => '2xl',
     'disable_stylesheet' => false,
     'disable_link_as_button' => false,
 
