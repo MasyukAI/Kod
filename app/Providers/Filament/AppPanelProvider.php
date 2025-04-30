@@ -24,6 +24,8 @@ use Filament\Navigation\MenuItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Facades\FilamentView;
+use Filament\Support\Facades\FilamentAsset;
+use Filament\Support\Assets\Css;
 use Filament\View\PanelsRenderHook;
 use Guava\FilamentKnowledgeBase\KnowledgeBasePlugin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -160,5 +162,9 @@ final class AppPanelProvider extends PanelProvider
             fn () => view('filament.app.pages.hub.footer'),
             scopes: Hub::class,
         );
+
+        FilamentAsset::register([
+            Css::make('grapesjs', 'https://unpkg.com/grapesjs/dist/css/grapes.min.css')
+        ]);
     }
 }

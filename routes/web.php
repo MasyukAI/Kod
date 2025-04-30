@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Session;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
+use App\Livewire\Web;
+
+Route::get('web', Web::class)->name('web');
 
 Route::get('refer', function (): mixed {
     return Location::get();

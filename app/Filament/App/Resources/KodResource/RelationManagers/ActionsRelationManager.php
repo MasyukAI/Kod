@@ -152,10 +152,10 @@ final class ActionsRelationManager extends RelationManager
 
                                     return new HtmlString('<span class="kod-value-style">'.$data.'</span>');
                                 }),
-                            Tables\Columns\TextColumn::make('message')
-                                ->searchable(! $this->ownerRecord->preset_id)
-                                ->wrap()
-                                ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>')),
+                            // Tables\Columns\TextColumn::make('message')
+                            //     ->searchable(! $this->ownerRecord->preset_id)
+                            //     ->wrap()
+                            //     ->formatStateUsing(fn ($state, $record): HtmlString => new HtmlString('<span class="kod-value-style">'.tiptap_converter()->asHTML($state).'</span>')),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
@@ -243,6 +243,11 @@ final class ActionsRelationManager extends RelationManager
                         ->icon('far-edit')
                         ->color('primary')
                         ->mountUsing(function (Form $form, $record): void {
+                            if ($record->action_type === 'Open Webpage') {
+                                $this->redirectRoute('filament.app.resources.kods.web', ['record' => $this->ownerRecord->id, 'action' => $record->id]);
+                                return;
+                            }
+                            
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
                             $data = $classWithNamespace::getDataFillForm($record);
                             self::$valid = true;

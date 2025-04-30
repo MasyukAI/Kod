@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data>
+    <head>
+        <title>Aloha</title>
+        <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css" />
+
+        @livewireStyles
+    </head>
+    <body>
+        {{ $slot }}
+
+        @assets
+            <script src="https://unpkg.com/grapesjs"></script>
+            <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
+            <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
+            <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
+        @endassets
+
+        @livewireScriptsConfig
+    </body>
+</html>
