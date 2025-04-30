@@ -10,17 +10,21 @@ use Livewire\Component;
 #[Layout('components.layouts.web')]
 class Web extends Component
 {
-    public Action $action;
+    public Action $action; 
 
-    public $content = [
-        'html' => '<div>Hello, GrapesJS!</div>',
-        'css' => '* { box-sizing: border-box; } body { margin: 0; }',
-    ];
+    public $message;
+
+    public function mount(Action $action)
+    {
+        $this->message = $action->message;
+    }
 
     public function saveContent($data)
     {
-        $this->action->update([
-            'message' => json_encode($data),
-        ]);
+        if ($this->action) {
+            $this->action->update([
+                'message' => $data,
+            ]);
+        }
     }
 }

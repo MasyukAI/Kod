@@ -9,38 +9,45 @@
         id="gjs"
         x-data="{}"
     >
+    </div>
 
+   
         <script src="https://unpkg.com/grapesjs"></script>
         <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
         <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
         <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
 
-        <script type="text/javascript">
-            var editor = grapesjs.init({
-                // fromElement: 1,
-                container: '#gjs',
-                components: '',
-                plugins: [
-                    'grapesjs-preset-webpage', 
-                    'grapesjs-plugin-ckeditor', 
-                    'gjs-blocks-basic'
-                ],
-                pluginsOpts: {
-                    // 'grapesjs-preset-webpage': {
-                    // // options
-                    // },
-                    'grapesjs-plugin-ckeditor': { 
-                        options: { versionCheck: false } 
-                    },
-                    // "gjs-blocks-basic": {
-                    //     /* ...options */
-                    // }
-                }
-            });
-
-            window.editor = editor;
-        </script>
-    </div>
+        @script
+            <script>
+                // Initialize the editor first
+                editor = grapesjs.init({
+                    container: '#gjs',
+                    plugins: [
+                        'grapesjs-preset-webpage', 
+                        'grapesjs-plugin-ckeditor', 
+                        'gjs-blocks-basic'
+                    ],
+                    pluginsOpts: {
+                        'grapesjs-plugin-ckeditor': { 
+                            options: { versionCheck: false } 
+                        }
+                    }
+                });
+                
+                // Use Livewire's $wire API to get data and set up events
+                document.addEventListener('livewire:initialized', () => {
+                    // Check if action property has a message
+                    if ($wire.message) {
+                        try {
+                            console.log($wire.message);
+                            editor.loadProjectData($wire.message);
+                        } catch(e) {
+                            console.error('Error loading project data:', e);
+                        }
+                    }
+                });
+            </script>
+        @endscript
 </div>
 
 
