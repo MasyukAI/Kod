@@ -140,6 +140,7 @@ final class AppPanelProvider extends PanelProvider
             ->maxContentWidth('full')
             ->topNavigation()
             ->breadcrumbs(false)
+            ->sidebarCollapsibleOnDesktop()
             ->databaseTransactions()
             ->viteTheme('resources/css/filament/app/theme.css');
     }

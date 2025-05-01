@@ -245,6 +245,14 @@ final class Kod extends Component
      */
     public function render()
     {
+        if ($this->kod?->action->type->key === 'web') {        
+            // Make sure we're passing the right variable name expected by the template
+            return view('web', [
+                'projectData' => $this->kod->action->message,
+                'pageTitle' => $this->kod->action->name
+            ])->layout('components.layouts.web');
+        }
+
         $shouldUseDeepLayout = $this->goToUrl !== '' && $this->goToUrl !== '0'
             && $this->directLink
             && ! Str::startsWith($this->goToUrl, 'http');

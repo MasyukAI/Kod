@@ -7,6 +7,7 @@ use App\Livewire\Kod;
 use App\Models\EarnReferral;
 use App\Models\Kod as KodModel;
 use Illuminate\Http\Request;
+use App\Http\Controllers\WebBuilderController;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Http;
@@ -17,7 +18,15 @@ use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
 use App\Livewire\Web;
 
-Route::get('web', Web::class)->name('web');
+Route::middleware(['auth:filament'])
+    ->domain('builder.' . config('filament.domain'))
+    ->group(function () {
+        Route::get('{kod}/{action}', [WebBuilderController::class, 'show'])
+            ->name('web.builder.show')
+            ->middleware('signed');
+        Route::put('action/{kod}/{action}', [WebBuilderController::class, 'update'])
+          ->name('web.builder.update');
+    });
 
 Route::get('refer', function (): mixed {
     return Location::get();

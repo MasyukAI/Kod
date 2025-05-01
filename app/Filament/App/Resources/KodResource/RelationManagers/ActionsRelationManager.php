@@ -20,6 +20,7 @@ use App\Notifications\Actions\ActionCreatedNotification;
 use App\Notifications\Actions\ActionDeletedNotification;
 use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
+use Filament\Actions\Action as FilamentActionsAction;
 use Filament\Actions\StaticAction;
 use Filament\Forms;
 use Filament\Forms\Components\Hidden;
@@ -32,6 +33,7 @@ use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\IconPosition;
 use Filament\Support\Enums\IconSize;
 use Filament\Tables;
+use Filament\Tables\Actions\Action as ActionsAction;
 use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
@@ -43,6 +45,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -232,22 +235,35 @@ final class ActionsRelationManager extends RelationManager
                     ->after(function (Action $record, $livewire): void {
                         $this->forgetCache();
                         $livewire->dispatch('refreshKod');
+
+                        $signedUrl = URL::signedRoute('web.builder.show', [
+                            'kod' => $this->ownerRecord->id,
+                            'action' => $record->id,
+                        ]);
+
+                        $livewire->js("window.open('$signedUrl', '_blank');");
                     }),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
             ->actions([
                 Tables\Actions\ActionGroup::make([
+                    Tables\Actions\Action::make('builder')
+                        ->label('Edit')
+                        ->url(fn (Action $record): string => URL::signedRoute('web.builder.show', [
+                            'kod' => $this->ownerRecord->id,
+                            'action' => $record->id,
+                        ]))
+                        ->openUrlInNewTab()
+                        ->icon('far-edit')
+                        ->color('primary')
+                        ->visible(fn ($record): bool => $record->action_type === 'Open Webpage'),
                     Tables\Actions\EditAction::make()
+                        ->hidden(fn ($record): bool => $record->action_type === 'Open Webpage')
                         ->extraAttributes(['dusk' => 'edit-action'])
                         ->icon('far-edit')
                         ->color('primary')
                         ->mountUsing(function (Form $form, $record): void {
-                            if ($record->action_type === 'Open Webpage') {
-                                $this->redirectRoute('filament.app.resources.kods.web', ['record' => $this->ownerRecord->id, 'action' => $record->id]);
-                                return;
-                            }
-                            
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
                             $data = $classWithNamespace::getDataFillForm($record);
                             self::$valid = true;

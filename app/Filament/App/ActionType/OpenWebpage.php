@@ -30,7 +30,7 @@ final class OpenWebpage implements ActionTypeInterface
 
     public static function goToUrl($kod): string
     {
-        return 'https://google.com';
+        return $kod->url;
     }
 
     public static function setMutateDataForm($data): array
@@ -44,17 +44,7 @@ final class OpenWebpage implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'This action will open the webpage editor.';
-    }
-
-    public static function display($value, $ownerRecord): string
-    {
-        return 'Webpage Editor';
-    }
-
-    public static function displaySetup($value, $ownerRecord): string|array
-    {
-        return 'Webpage Editor';
+        return 'Open Webpage';
     }
 
     public static function url($value, $preset): string

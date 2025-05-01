@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{{ $title ?? 'Page Builder' }}</title>
+  <style>
+        *,
+        ::after,
+        ::before,
+        ::backdrop,
+        ::file-selector-button {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border: 0 solid;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        ol,
+        ul,
+        menu {
+            list-style: none;
+        }
+
+        img,
+        svg,
+        video,
+        canvas,
+        audio,
+        iframe,
+        embed,
+        object {
+            display: block;
+            vertical-align: middle;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .change-theme-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 5px;
+        }
+
+        .change-theme-button:focus {
+            /* background-color: yellow; */
+            outline: none;
+            box-shadow: 0 0 0 2pt #c5c5c575;
+        }
+
+        /* Make blocks full width
+        .gjs-block {
+            padding: 0 !important;
+            width: 100% !important;
+            min-height: auto !important;
+        }
+
+        Fit icons properly
+        .gjs-block svg {
+            width: 100%;
+        } */
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  @stack('styles')
+</head>
+<body>
+    @yield('content')
+
+    <script src="https://unpkg.com/grapesjs"></script>
+    <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
+    <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
+    <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
+    <script src="https://unpkg.com/grapesjs-tui-image-editor"></script>
+    <script src="https://unpkg.com/grapesjs-tailwind"></script>
+
+    @stack('scripts')
+</body>
+</html>

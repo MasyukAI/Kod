@@ -11,11 +11,11 @@
     >
     </div>
 
-   
         <script src="https://unpkg.com/grapesjs"></script>
         <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
         <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
         <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
+        <script src="https://unpkg.com/grapesjs-tui-image-editor"></script>
 
         @script
             <script>
@@ -25,22 +25,31 @@
                     plugins: [
                         'grapesjs-preset-webpage', 
                         'grapesjs-plugin-ckeditor', 
-                        'gjs-blocks-basic'
+                        'gjs-blocks-basic',
+                        'grapesjs-tui-image-editor'
                     ],
                     pluginsOpts: {
                         'grapesjs-plugin-ckeditor': { 
                             options: { versionCheck: false } 
+                        },
+                        'grapesjs-tui-image-editor': {
+                            config: {
+                                includeUI: {
+                                initMenu: 'filter',
+                                },
+                            },
                         }
+                    },
+                    storageManager: {
+                        type: 'none',
                     }
                 });
                 
                 // Use Livewire's $wire API to get data and set up events
                 document.addEventListener('livewire:initialized', () => {
-                    // Check if action property has a message
                     if ($wire.message) {
                         try {
-                            console.log($wire.message);
-                            editor.loadProjectData($wire.message);
+                            editor.loadProjectData(JSON.parse($wire.message));
                         } catch(e) {
                             console.error('Error loading project data:', e);
                         }

@@ -48,15 +48,6 @@ final class Web extends ViewRecord
         // If action_id is provided, load data from the action
         if ($this->actionId) {
             $this->action = Action::find($this->actionId);
-
-            // if ($this->action && $this->action->kod_id === $this->record->id) {
-            //     // Load data from action's message column if available
-            //     $actionData = $this->action->message
-            //         ? json_decode($this->action->message, true)
-            //         : [];
-
-            //     $this->form->fill($actionData);
-            // }
         }
     }
 
@@ -73,7 +64,10 @@ final class Web extends ViewRecord
     {
         return $infolist
             ->schema([
-                Livewire::make(\App\Livewire\Web::class, ['action' => $this->action])
+                Livewire::make(\App\Livewire\Web::class, [
+                        'action' => $this->action,
+                        'record' => $this->record
+                    ])
                     ->columnSpanFull()
             ])->columns(1);
     }
