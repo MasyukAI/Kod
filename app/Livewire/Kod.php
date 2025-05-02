@@ -241,11 +241,10 @@ final class Kod extends Component
 
     /**
      * Render the Livewire component.
-     * If $goToUrl is set and is a non-http route, we might opt into a different layout.
      */
     public function render()
     {
-        if ($this->kod?->action->type->key === 'web' && $this->directLink) {        
+        if ($this->kod?->action?->type->key === 'web' && $this->directLink && $this->kod?->is_active) {        
             // Make sure we're passing the right variable name expected by the template
             return view('web/web', [
                 'projectData' => $this->kod->action->message,
