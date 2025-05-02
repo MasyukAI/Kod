@@ -640,14 +640,19 @@ final class Kod extends Component
             case 'link':
                 // We skip hub codes for link logging
                 if (! Str::startsWith($this->inputKod, '@') && ! request()->has('web')) {
-                    //                    if (! in_array(request()->header('Purpose'), ['prefetch', 'preview']) && ! in_array(request()->header('X-Purpose'), ['prefetch', 'preview'])) {
-                    $method = request()->has('qr') ? 'qr' : (request()->has('image') ? 'image' : 'link');
-                    $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => $method]);
-                    Cache::put($cacheKey, $logId, now()->addHours(2));
-                    //                    }
+                    $mainDomain = config('filament.domain');
+                    $referrer = request()->header('Referer');
+                    // Check if referrer exists and is a subdomain of main domain (but not the main domain itself)
+                    $isSubdomain = $referrer && Str::contains($referrer, $mainDomain) && ! Str::is("https://{$mainDomain}/*", $referrer) && ! Str::is("http://{$mainDomain}/*", $referrer);
+
+                    if (! $isSubdomain) {
+                        $method = request()->has('qr') ? 'qr' : (request()->has('image') ? 'image' : 'link');
+                        $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => $method]);
+                        Cache::put($cacheKey, $logId, now()->addHours(2));
+                    }
                 }
                 break;
-        }
+    }
 
         return $logId;
     }
