@@ -33,7 +33,11 @@
                   'grapesjs-plugin-ckeditor', 
                   'gjs-blocks-basic',
                   'grapesjs-tui-image-editor',
-                  'grapesjs-tailwind'
+                  'grapesjs-tailwind',
+                  'grapesjs-plugin-forms',
+                  'grapesjs-parser-postcss',
+                  'grapesjs-preset-newsletter',
+                  'grapesjs-blocks-flexbox'
               ],
               pluginsOpts: {
                   'grapesjs-plugin-ckeditor': { 

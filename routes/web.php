@@ -25,7 +25,7 @@ Route::middleware(['auth:filament'])
             ->name('web.builder.show')
             ->middleware('signed');
         Route::put('action/{kod}/{action}', [WebBuilderController::class, 'update'])
-          ->name('web.builder.update');
+            ->name('web.builder.update');
     });
 
 Route::get('refer', function (): mixed {

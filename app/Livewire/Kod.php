@@ -247,9 +247,9 @@ final class Kod extends Component
     {
         if ($this->kod?->action->type->key === 'web') {        
             // Make sure we're passing the right variable name expected by the template
-            return view('web', [
+            return view('web/web', [
                 'projectData' => $this->kod->action->message,
-                'pageTitle' => $this->kod->action->name
+                'pageTitle' => $this->kod->action->name.' - < '.$this->inputKod.' >',
             ])->layout('components.layouts.web');
         }
 

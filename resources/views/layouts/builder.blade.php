@@ -88,6 +88,11 @@
     <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
     <script src="https://unpkg.com/grapesjs-tui-image-editor"></script>
     <script src="https://unpkg.com/grapesjs-tailwind"></script>
+    <script src="https://unpkg.com/grapesjs-parser-postcss"></script>
+    <script src="https://unpkg.com/grapesjs-preset-newsletter"></script>
+    <script src="https://unpkg.com/grapesjs-plugin-forms"></script>
+    <script src="https://unpkg.com/grapesjs-blocks-flexbox"></script>
+    
 
     @stack('scripts')
 </body>

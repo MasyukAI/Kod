@@ -228,7 +228,7 @@ final class ActionsRelationManager extends RelationManager
                     })
                     ->successNotification(fn ($data) => (new ActionCreatedNotification($data))())
                     ->before(function (array $data): void {
-                        if ($data['is_active'] && $this->ownerRecord->action()->exists()) {
+                        if (isset($data['is_active']) && $data['is_active'] && $this->ownerRecord->action()->exists()) {
                             $this->ownerRecord->action->update(['is_active' => false]);
                         }
                     })
@@ -236,12 +236,14 @@ final class ActionsRelationManager extends RelationManager
                         $this->forgetCache();
                         $livewire->dispatch('refreshKod');
 
-                        $signedUrl = URL::signedRoute('web.builder.show', [
-                            'kod' => $this->ownerRecord->id,
-                            'action' => $record->id,
-                        ]);
-
-                        $livewire->js("window.open('$signedUrl', '_blank');");
+                        if($record->type->action === 'Open Webpage') {
+                            $signedUrl = URL::signedRoute('web.builder.show', [
+                                'kod' => $this->ownerRecord->id,
+                                'action' => $record->id,
+                            ]);
+    
+                            $livewire->js("window.open('$signedUrl', '_blank');");
+                        }
                     }),
             ])
             ->actionsPosition(ActionsPosition::BeforeColumns)
@@ -355,6 +357,7 @@ final class ActionsRelationManager extends RelationManager
                     7 => 'mdi-email-edit',
                     8 => 'si-imessage',
                     9 => 'fas-sms',
+                    10 => 'eos-web'
                 ])
                 ->required()
                 ->iconSize(IconSize::Small) // Small | Medium | Large | (string - sm | md | lg)
@@ -368,7 +371,7 @@ final class ActionsRelationManager extends RelationManager
                 ->extraCardsAttributes([ // Extra Attributes to add to the card HTML element
                     'class' => 'rounded-xl',
                 ])
-                ->extraOptionsAttributes([ // Extra Attributes to add to the option HTML element
+                ->extraOptionsAttributes([
                     'class' => 'text-sm leading-none w-full flex flex-col items-center justify-center p-3',
                 ])
                 ->extraDescriptionsAttributes([ // Extra Attributes to add to the description HTML element
@@ -399,10 +402,11 @@ final class ActionsRelationManager extends RelationManager
                 ->columnSpan(1)
                 ->columnStart(1),
             Forms\Components\Toggle::make('is_active')
-                ->visible(fn (Get $get): bool => $get('action_type') !== null)
+                ->visible(fn (Get $get): bool => $get('action_type') !== null) 
+                ->disabled(fn (Get $get): bool => $get('action_type') === 'Open Webpage')
                 ->columnStart(1)
                 ->label('Active')
-                ->default(true),
+                ->default(false),
         ];
     }
 }

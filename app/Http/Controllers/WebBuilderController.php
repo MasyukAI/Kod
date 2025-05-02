@@ -13,12 +13,13 @@ class WebBuilderController
     public function show(Kod $kod, Action $action)
     {
         // $this->authorize('view', $web_page)
-        // $action = Action::where('id', $actionId)->firstOrFail();
+
+        $pageTitle = $action->name . ' - < ' . $kod->fullKodWithSpaces . ' >';
 
         return view('web.builder', [
-            'pageTitle' =>  $action->name,
+            'pageTitle' =>  $pageTitle,
             'projectData'   => $action->message,
-            'actionUrl' => route('web.builder.update', $kod->id, $action->id),
+            'actionUrl' => route('web.builder.update', ['kod' => $kod->id, 'action' => $action->id]),
         ]);
     }
 
@@ -30,7 +31,7 @@ class WebBuilderController
             'projectData' => 'required',
         ]);
 
-        $actionId->update(['message' => $data['projectData']]);
+        $action->update(['message' => $data['projectData']]);
 
         $this->forgetCache($kod);
 
