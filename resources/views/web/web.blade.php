@@ -52,6 +52,9 @@
                         document.head.appendChild(styleElement);
                     }
                     styleElement.textContent = css;
+                    
+                    window.history.replaceState({}, document.title, window.location.href.replace(/\/*\?web$/, ''));
+                    
                 } catch (e) {
                     console.error('Error loading project data:', e);
                 }

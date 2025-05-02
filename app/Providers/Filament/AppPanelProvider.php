@@ -163,9 +163,5 @@ final class AppPanelProvider extends PanelProvider
             fn () => view('filament.app.pages.hub.footer'),
             scopes: Hub::class,
         );
-
-        FilamentAsset::register([
-            Css::make('grapesjs', 'https://unpkg.com/grapesjs/dist/css/grapes.min.css')
-        ]);
     }
 }

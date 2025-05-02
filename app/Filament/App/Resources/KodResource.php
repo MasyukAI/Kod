@@ -15,7 +15,6 @@ use App\Filament\App\Resources\KodResource\Pages\Overview;
 use App\Filament\App\Resources\KodResource\Pages\Qr;
 use App\Filament\App\Resources\KodResource\Pages\Share;
 use App\Filament\App\Resources\KodResource\Pages\Subs;
-use App\Filament\App\Resources\KodResource\Pages\Web;
 use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
 use App\Models\Company;
 use App\Models\Kod;
@@ -726,7 +725,6 @@ final class KodResource extends Resource implements HasKnowledgeBase
             Share::class,
             Insights::class,
             Analytics::class,
-            Web::class
             //            Overview::class,
             //            HubZoneSettings::class,
         ]);
@@ -746,8 +744,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
             'insights' => Insights::route('/{record}/insights'),
             'subs' => Subs::route('/{record}/subs'),
             'qr' => Qr::route('/{record}/qr'),
-            'share' => Share::route('/{record}/share'),
-            'web' => Web::route('/{record}/web/{action}'),
+            'share' => Share::route('/{record}/share')
         ];
     }
 

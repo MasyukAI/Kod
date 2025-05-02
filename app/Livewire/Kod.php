@@ -245,7 +245,7 @@ final class Kod extends Component
      */
     public function render()
     {
-        if ($this->kod?->action->type->key === 'web') {        
+        if ($this->kod?->action->type->key === 'web' && $this->directLink) {        
             // Make sure we're passing the right variable name expected by the template
             return view('web/web', [
                 'projectData' => $this->kod->action->message,
@@ -478,6 +478,7 @@ final class Kod extends Component
         match ($this->kod->action->type->key) {
             'url' => $this->doRedirectToUrl(),
             'modal' => $this->doDisplayModal(),
+            'web' => $this->doRedirectToSelf(),
             default => null,
         };
     }
@@ -538,6 +539,9 @@ final class Kod extends Component
             ->select([
                 'id',
                 'user_id',
+                'kod',
+                'sub',
+                'country',
                 'is_active',
                 'is_secure',
                 'is_test',
@@ -635,7 +639,7 @@ final class Kod extends Component
 
             case 'link':
                 // We skip hub codes for link logging
-                if (! Str::startsWith($this->inputKod, '@')) {
+                if (! Str::startsWith($this->inputKod, '@') && ! request()->has('web')) {
                     //                    if (! in_array(request()->header('Purpose'), ['prefetch', 'preview']) && ! in_array(request()->header('X-Purpose'), ['prefetch', 'preview'])) {
                     $method = request()->has('qr') ? 'qr' : (request()->has('image') ? 'image' : 'link');
                     $logId = $this->createOrUpdateLog(['accessed_at' => now(), 'method' => $method]);
@@ -664,6 +668,24 @@ final class Kod extends Component
 
             return;
         }
+
+        // Otherwise, let the front-end handle the redirect.
+        $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action->type->action);
+    }
+
+    /**
+     * This is specific handling open Open Webpage Action Type
+     *
+     * @throws Throwable
+     */
+    protected function doRedirectToSelf(): void
+    {
+        if ($this->directLink) {
+            return;
+        }
+
+        // $actionParserClass = new ActionTypeParser($this->kod->action->type->action)();
+        $this->goToUrl = $this->kod->url.'/?web';
 
         // Otherwise, let the front-end handle the redirect.
         $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action->type->action);
