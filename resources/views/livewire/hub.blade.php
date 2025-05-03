@@ -1,8 +1,4 @@
-<div class="flex min-h-screen flex-col hub-container"
-    @if($kod->hubZone && $kod->hubZone->styles)
-        style="{{ $this->generateCssFromStyles($hubZone->styles) }}"
-    @endif
->
+<div class="flex min-h-screen flex-col hub-container">
     <!-- Main Content -->
     <div class="flex-grow overflow-y-auto scrollable-content">
         <!-- Your existing content -->

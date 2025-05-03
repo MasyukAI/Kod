@@ -187,6 +187,8 @@ final class Hub extends Component
                         'is_active',
                         'is_test',
                         'user_id',
+                        'kod',
+                        'country',
                     ])
                     ->whereNull('parent_id')
                     ->where([
@@ -194,22 +196,46 @@ final class Hub extends Component
                         ['country', $this->country],
                     ])
                     ->with([
-                        // Hub: preserve custom ordering
-                        'hub'      => fn ($q) => $q->orderBy('hubs.sort'),
+                        // Hub: only load necessary fields for the subs with their relations
+                        'hub' => fn ($q) => $q
+                            ->select([
+                                'kods.id', 
+                                'kods.kod',
+                                'kods.sub', 
+                                'kods.name', 
+                                'kods.parent_id',
+                                'kods.preset_id'
+                            ])
+                            ->orderBy('hubs.sort')
+                            ->with([
+                                'preset' => fn ($q) => $q->select(['id', 'sub']),
+                                'action' => fn ($q) => $q
+                                    ->select(['id', 'kod_id', 'action_type_id', 'is_active', 'value']) // Added 'value' field
+                                    ->where('is_active', true)
+                                    ->with(['type' => fn ($q) => $q->select(['id', 'action'])])
+                            ]),
     
-                        // Media: only the two logo collections + the columns we use later
-                        'media'    => fn ($q) => $q
-                            ->select('model_id', 'file_name', 'updated_at')
+                        // Media: only the two logo collections + minimal required fields
+                        'media' => fn ($q) => $q
+                            ->select(['model_id', 'file_name', 'updated_at', 'collection_name'])
                             ->whereIn('collection_name', ['hub-logos-light', 'hub-logos-dark']),
     
-                        // Extra relation required by the component
-                        'hubZone',
+                        // HubZone: only select the fields used in the blade template
+                        'hubZone' => fn ($q) => $q->select([
+                            'kod_id', 
+                            'is_avatar', 
+                            'header', 
+                            'footer', 
+                            'show_header', 
+                            'show_footer',
+                            'styles'
+                        ]),
                     ])
                     ->first() ?? 'cached_null';
             }
         );
     
-        // Handle “not found” or unauthorised test‑Kod cases
+        // Handle "not found" or unauthorised test‑Kod cases
         if (
             $kod === 'cached_null' ||
             ($kod->is_test && (auth()->guest() || $kod->user_id !== auth()->id()))
@@ -218,14 +244,13 @@ final class Hub extends Component
             return;
         }
     
-        // Re‑index media by file name for faster look‑ups later
+        // Re‑index media by file name for faster look‑ups later
         if ($kod->relationLoaded('media')) {
             $kod->setRelation('media', $kod->media->keyBy('file_name'));
         }
     
         $this->kod = $kod;
     }
-    
 
     /**
      * Build or retrieve the logo/image URL for the current kod.
