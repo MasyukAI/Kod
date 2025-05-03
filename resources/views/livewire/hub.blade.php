@@ -25,7 +25,7 @@
                     <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
                         <span class="kod-value-style inline-flex items-center">
                             <x-gmdi-chevron-left-r class="h-8 w-8 dark:text-[#00FF00] text-black" />
-                            <span class="align-middle root-kod">{{ $inputKod }}</span>
+                                <span class="align-middle root-kod">{{ strtolower($inputKod) }}</span>
                             <x-gmdi-chevron-right-r class="h-8 w-8 dark:text-[#00FF00] text-black" />
                         </span>
                     </a>
