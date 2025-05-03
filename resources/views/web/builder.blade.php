@@ -28,6 +28,12 @@
               storageManager: false,
               height: '100vh',
               selectorManager: { escapeName },
+              // commands: {
+              //   defaults: [
+              //     window['grapesjs-code-editor'].codeCommand,
+              //   ],
+              // },
+              // panels: window['grapesjs-code-editor'].panels,
               plugins: [
                   'grapesjs-preset-webpage', 
                   'grapesjs-plugin-ckeditor', 
@@ -37,7 +43,19 @@
                   'grapesjs-plugin-forms',
                   'grapesjs-parser-postcss',
                   'grapesjs-preset-newsletter',
-                  'grapesjs-blocks-flexbox'
+                  'grapesjs-blocks-flexbox',
+                  'grapesjs-navbar',
+                  'grapesjs-style-bg',
+                  'grapesjs-tabs',
+                  'grapesjs-typed',
+                  'grapesjs-code-editor',
+                  'grapesjs-tooltip',
+                  'grapesjs-style-gradient',
+                  'grapesjs-style-filter',
+                  'grapesjs-touch',
+                  // 'grapesjs-lory-slider',
+                  'grapesjs-component-countdown'
+
               ],
               pluginsOpts: {
                   'grapesjs-plugin-ckeditor': { 
@@ -50,6 +68,20 @@
                           },
                       },
                   }
+              },
+              // Use the property on init
+              styleManager: {
+                sectors: [
+                  // ...
+                  {
+                    id: 'extra',
+                    name: 'Extra',
+                    properties: [
+                      { extend: 'filter' },
+                      { extend: 'filter', property: 'backdrop-filter' },
+                    ],
+                  }
+                ]
               },
           });
 

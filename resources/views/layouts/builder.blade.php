@@ -63,6 +63,10 @@
             box-shadow: 0 0 0 2pt #c5c5c575;
         }
 
+        /* .gjs-one-bg {
+            background-color: #000000 !important; 
+        } */
+
         /* Make blocks full width
         .gjs-block {
             padding: 0 !important;
@@ -76,6 +80,7 @@
         } */
   </style>
   <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+  <link href="https://unpkg.com/grapick/dist/grapick.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   @stack('styles')
 </head>
@@ -92,8 +97,19 @@
     <script src="https://unpkg.com/grapesjs-preset-newsletter"></script>
     <script src="https://unpkg.com/grapesjs-plugin-forms"></script>
     <script src="https://unpkg.com/grapesjs-blocks-flexbox"></script>
+    <script src="https://unpkg.com/grapesjs-navbar"></script>
+    <script src="https://unpkg.com/grapesjs-tabs"></script>
+    <script src="https://unpkg.com/grapesjs-typed"></script>
+    <script src="https://unpkg.com/grapesjs-style-bg"></script>
+    <script src="https://unpkg.com/grapesjs-code-editor"></script>
+    <script src="https://unpkg.com/grapesjs-tooltip"></script>
+    <script src="https://unpkg.com/grapesjs-parser-postcss"></script>
+    <script src="https://unpkg.com/grapesjs-style-gradient"></script>
+    <script src="https://unpkg.com/grapesjs-style-filter"></script>
+    <script src="https://unpkg.com/grapesjs-touch"></script>
+    <script src="https://unpkg.com/grapesjs-lory-slider"></script>
+    <script src="https://unpkg.com/grapesjs-component-countdown"></script>
     
-
     @stack('scripts')
 </body>
 </html>
