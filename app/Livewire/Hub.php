@@ -176,7 +176,7 @@ final class Hub extends Component
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
-        $result = Cache::flexible(Str::lower($cacheKey), [now()->addDay(), now()->addDays(2)], fn () => KodModel::withoutGlobalScope('owner')
+        $result = Cache::remember($cacheKey, now()->addDay(), fn () => KodModel::withoutGlobalScope('owner')
             ->select([
                 'id',
                 'desc',
@@ -192,10 +192,10 @@ final class Hub extends Component
             }])
             ->with(['media' => function ($query): void {
                 $query->select('model_id', 'file_name', 'updated_at')
-                    ->where(function ($q): void {
-                        $q->where('collection_name', 'hub-logos-light')
-                            ->orWhere('collection_name', 'hub-logos-dark');
-                    });
+            ->where(function ($q): void {
+                $q->where('collection_name', 'hub-logos-light')
+            ->orWhere('collection_name', 'hub-logos-dark');
+            });
             }])
             ->with('hubZone')
             ->first() ?? 'cached_null');
