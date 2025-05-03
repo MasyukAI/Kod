@@ -175,42 +175,57 @@ final class Hub extends Component
     protected function query(): void
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
-
-        $result = Cache::remember($cacheKey, now()->addDay(), fn () => KodModel::withoutGlobalScope('owner')
-            ->select([
-                'id',
-                'desc',
-                'is_active',
-                'is_test',
-                'user_id',
-            ])
-            ->where('kod', $this->parsedKod)
-            ->whereNull('parent_id')
-            ->where('country', $this->country)
-            ->with(['hub' => function ($query): void {
-                $query->orderBy('hubs.sort');
-            }])
-            ->with(['media' => function ($query): void {
-                $query->select('model_id', 'file_name', 'updated_at')
-            ->where(function ($q): void {
-                $q->where('collection_name', 'hub-logos-light')
-            ->orWhere('collection_name', 'hub-logos-dark');
-            });
-            }])
-            ->with('hubZone')
-            ->first() ?? 'cached_null');
-
-        if ($result === 'cached_null' ||
-            ($result->is_test && (! auth()->check() || $result->user_id !== auth()->id()))) {
+    
+        $kod = Cache::remember(
+            $cacheKey,
+            now()->addDay(),
+            function () {
+                return KodModel::withoutGlobalScope('owner')
+                    ->select([
+                        'id',
+                        'desc',
+                        'is_active',
+                        'is_test',
+                        'user_id',
+                    ])
+                    ->whereNull('parent_id')
+                    ->where([
+                        ['kod', $this->parsedKod],
+                        ['country', $this->country],
+                    ])
+                    ->with([
+                        // Hub: preserve custom ordering
+                        'hub'      => fn ($q) => $q->orderBy('hubs.sort'),
+    
+                        // Media: only the two logo collections + the columns we use later
+                        'media'    => fn ($q) => $q
+                            ->select('model_id', 'file_name', 'updated_at')
+                            ->whereIn('collection_name', ['hub-logos-light', 'hub-logos-dark']),
+    
+                        // Extra relation required by the component
+                        'hubZone',
+                    ])
+                    ->first() ?? 'cached_null';
+            }
+        );
+    
+        // Handle “not found” or unauthorised test‑Kod cases
+        if (
+            $kod === 'cached_null' ||
+            ($kod->is_test && (auth()->guest() || $kod->user_id !== auth()->id()))
+        ) {
             $this->kod = null;
-
             return;
         }
-
-        $this->kod = $result;
-
-        $this->kod->setRelation('media', $this->kod->media->keyBy('file_name'));
+    
+        // Re‑index media by file name for faster look‑ups later
+        if ($kod->relationLoaded('media')) {
+            $kod->setRelation('media', $kod->media->keyBy('file_name'));
+        }
+    
+        $this->kod = $kod;
     }
+    
 
     /**
      * Build or retrieve the logo/image URL for the current kod.
