@@ -350,4 +350,8 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
     -webkit-text-fill-color: #000 !important;
 }
 
+.tiptap-editor .tiptap-wrapper {
+    @apply dark:bg-black;
+}
+
 
