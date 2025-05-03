@@ -33,26 +33,32 @@
 
                 <div class="text-center text-sm dark:text-white text-black">{!! $kod->desc !!}</div>
 
-                <!-- Header -->
-                @if($kod->hubZone && $kod->hubZone->show_header && $kod->hubZone->header)
-                    <div class="mt-10 hub-header p-1.5 prose dark:prose-invert dark:text-white text-black">
-                        {!! tiptap_converter()->asHTML($kod->hubZone->header) !!}
-                    </div>
-                @endif
-
-                <div class="mt-6 subs-list p-1.5 overflow-hidden">
-                    @if (isset($kod->hub))
-                        @foreach ($kod->hub as $sub)
-                            <x-hub.hub-link :sub="$sub" :inputKod="$inputKod" wire:key="{{ $sub->sub }}" />
-                        @endforeach
+                {{-- Make sure $kod is present before you touch its relations --}}
+                @if ($kod)
+                    {{-- Header --}}
+                    @if ($kod->hubZone && $kod->hubZone->show_header && $kod->hubZone->header)
+                        <div class="mt-10 hub-header p-1.5 prose dark:prose-invert">
+                            {!! tiptap_converter()->asHTML($kod->hubZone->header) !!}
+                        </div>
                     @endif
-                </div>
 
-                <!-- Footer -->
-                @if($kod->hubZone && $kod->hubZone->show_footer && $kod->hubZone->footer)
-                    <div class="hub-footer p-1.5 prose dark:prose-invert dark:text-white text-black">
-                        {!! tiptap_converter()->asHTML($kod->hubZone->footer) !!}
+                    {{-- Sub‑links --}}
+                    <div class="mt-6 subs-list p-1.5 overflow-hidden">
+                        @foreach ($kod->hub as $sub)
+                            <x-hub.hub-link
+                                :sub="$sub"
+                                :inputKod="$inputKod"
+                                wire:key="hub-{{ $sub->id }}"  {{-- unique Livewire key --}}
+                            />
+                        @endforeach
                     </div>
+
+                    {{-- Footer --}}
+                    @if ($kod->hubZone && $kod->hubZone->show_footer && $kod->hubZone->footer)
+                        <div class="hub-footer p-1.5 prose dark:prose-invert">
+                            {!! tiptap_converter()->asHTML($kod->hubZone->footer) !!}
+                        </div>
+                    @endif
                 @endif
             </div>
         </div>
