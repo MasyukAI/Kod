@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
+use App\Data\HubData;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Traits\HasLogSession;
@@ -45,7 +46,7 @@ final class Hub extends Component
     #[Locked]
     public ?string $logId = null;
 
-    public ?KodModel $kod = null;
+    public ?HubData $kod = null;
 
     /**
      * @var string|null The parsed kod from (e.g., 'kod123').
@@ -175,12 +176,12 @@ final class Hub extends Component
     protected function query(): void
     {
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
-    
+
         $kod = Cache::remember(
             $cacheKey,
             now()->addDay(),
             function () {
-                return KodModel::withoutGlobalScope('owner')
+                $model = KodModel::withoutGlobalScope('owner')
                     ->select([
                         'id',
                         'desc',
@@ -210,16 +211,16 @@ final class Hub extends Component
                             ->with([
                                 'preset' => fn ($q) => $q->select(['id', 'sub']),
                                 'action' => fn ($q) => $q
-                                    ->select(['id', 'kod_id', 'action_type_id', 'is_active', 'value']) // Added 'value' field
+                                    ->select(['id', 'kod_id', 'action_type_id', 'is_active', 'value'])
                                     ->where('is_active', true)
                                     ->with(['type' => fn ($q) => $q->select(['id', 'action'])])
                             ]),
-    
+
                         // Media: only the two logo collections + minimal required fields
                         'media' => fn ($q) => $q
                             ->select(['model_id', 'file_name', 'updated_at', 'collection_name'])
                             ->whereIn('collection_name', ['hub-logos-light', 'hub-logos-dark']),
-    
+
                         // HubZone: only select the fields used in the blade template
                         'hubZone' => fn ($q) => $q->select([
                             'kod_id', 
@@ -231,11 +232,13 @@ final class Hub extends Component
                             'styles'
                         ]),
                     ])
-                    ->first() ?? 'cached_null';
+                    ->first();
+                
+                return $model ? HubData::fromModel($model) : 'cached_null';
             }
         );
-    
-        // Handle "not found" or unauthorised test‑Kod cases
+
+        // Handle "not found" or unauthorized test-Kod cases
         if (
             $kod === 'cached_null' ||
             ($kod->is_test && (auth()->guest() || $kod->user_id !== auth()->id()))
@@ -243,12 +246,7 @@ final class Hub extends Component
             $this->kod = null;
             return;
         }
-    
-        // Re‑index media by file name for faster look‑ups later
-        if ($kod->relationLoaded('media')) {
-            $kod->setRelation('media', $kod->media->keyBy('file_name'));
-        }
-    
+
         $this->kod = $kod;
     }
 
