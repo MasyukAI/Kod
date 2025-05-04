@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
+use App\Data\KodData;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Services\ActionTypeParser;
@@ -36,7 +37,6 @@ final class Kod extends Component
     /**
      * @var string The Kod value input by the user.
      */
-    //    #[Validate('required|min:1|max:70|regex:/^[a-zA-Z0-9~._@\/-]+$/')]
     #[Validate(['required', 'min:1', 'max:70', 'regex:/^[a-zA-Z]{2}\/[a-zA-Z0-9~._-]{1,33}$|^[a-zA-Z0-9~._-]{1,33}\/[a-zA-Z0-9~._-]{1,33}$|^@[a-zA-Z0-9~._-]{1,33}$|^@[a-zA-Z]{2}\/[a-zA-Z0-9~._-]{1,33}$|^[a-zA-Z]{2}\/[a-zA-Z0-9~._-]{1,33}\/[a-zA-Z0-9~._-]{1,33}$|^[a-zA-Z0-9~._-]{1,33}$/'], as: 'search Kod')]
     public string $inputKod = '';
 
@@ -45,7 +45,7 @@ final class Kod extends Component
      */
     public bool $submit = false;
 
-    protected ?KodModel $kod = null;
+    public ?KodData $kod = null;
 
     /**
      * @var string The resolved action from the Kod.
@@ -140,6 +140,11 @@ final class Kod extends Component
             return;
         }
 
+        // Only proceed if we have a valid kod with action
+        if (!$this->kod || !$this->kod->action || !isset($this->kod->action->type)) {
+            return;
+        }
+
         // Otherwise, parse the Kod's action type and let it generate a hint.
         $actionParser = new ActionTypeParser($this->kod->action->type->action);
         $this->hint = $actionParser()::setHint($this->kod);
@@ -205,30 +210,13 @@ final class Kod extends Component
     /**
      * Returns the Kod's stored message if not secure, or if the user is authenticated.
      */
-    public function getMessage($name = false): ?string
+    public function getMessage(bool $nameOnly = false): ?string
     {
-        if (! $this->kod instanceof KodModel) {
+        if (!$this->kod) {
             return null;
         }
-
-        if ($name) {
-            if ($this->kod->is_secure) {
-                return $this->auth ? $this->kod->action->name : '';
-            }
-
-            return $this->kod->action?->name;
-        }
-
-        if ($this->kod->is_secure) {
-            return $this->auth ? ($this->kod->action->action_type_id !== 3 ? $this->kod->action->value : tiptap_converter()->asHTML($this->kod->action->message)) : '';
-        }
-
-        if ($this->kod->action) {
-            return $this->kod->action->action_type_id !== 3 ? $this->kod->action->value : tiptap_converter()->asHTML($this->kod->action->message);
-        }
-
-        return '';
-
+        
+        return $this->kod->getMessage($this->auth, $nameOnly);
     }
 
     /**
@@ -244,7 +232,7 @@ final class Kod extends Component
      */
     public function render()
     {
-        if ($this->kod?->action?->type->key === 'web' && $this->directLink && $this->kod?->is_active) {        
+        if ($this->kod && $this->kod->isWebType() && $this->directLink && $this->kod->is_active) {
             // Make sure we're passing the right variable name expected by the template
             return view('web/web', [
                 'projectData' => $this->kod->action->message,
@@ -298,7 +286,7 @@ final class Kod extends Component
 
         $this->handleInputKod();
 
-        if ($this->kod instanceof KodModel) {
+        if ($this->kod) {
             if ($this->kod->is_active) {
                 $this->setHint();
                 $this->prefetchIfHttp();
@@ -320,7 +308,7 @@ final class Kod extends Component
      */
     public function prefetchIfHttp(): void
     {
-        if (! $this->kod instanceof KodModel) {
+        if (!$this->kod || !$this->kod->action || !isset($this->kod->action->type)) {
             return;
         }
 
@@ -365,7 +353,7 @@ final class Kod extends Component
     public function handlePasscode(array $passcode): void
     {
         $this->handleInputKod();
-        if (! $this->kod instanceof KodModel) {
+        if (!$this->kod) {
             return;
         }
 
@@ -390,7 +378,7 @@ final class Kod extends Component
     public function handlePassword(string $password): void
     {
         $this->handleInputKod();
-        if (! $this->kod instanceof KodModel || $password === '') {
+        if (!$this->kod || $password === '') {
             return;
         }
 
@@ -411,9 +399,10 @@ final class Kod extends Component
     {
         $this->handleInputKod();
         if (
-            $this->kod instanceof KodModel &&
+            $this->kod &&
             $this->kod->is_active &&
-            isset($this->kod->action->type->protocol) &&
+            $this->kod->action && 
+            isset($this->kod->action->type) &&
             $this->kod->action->type->protocol === 'filament-message' &&
             empty($this->kod->is_secure)
         ) {
@@ -474,12 +463,14 @@ final class Kod extends Component
         }
 
         // Otherwise, dispatch logic based on the Kod's action key.
-        match ($this->kod->action->type->key) {
-            'url' => $this->doRedirectToUrl(),
-            'modal' => $this->doDisplayModal(),
-            'web' => $this->doRedirectToSelf(),
-            default => null,
-        };
+        if ($this->kod && $this->kod->action && isset($this->kod->action->type)) {
+            match ($this->kod->action->type->key) {
+                'url' => $this->doRedirectToUrl(),
+                'modal' => $this->doDisplayModal(),
+                'web' => $this->doRedirectToSelf(),
+                default => null,
+            };
+        }
     }
 
     /**
@@ -512,12 +503,21 @@ final class Kod extends Component
         $subPart = $this->theSub ?? 'null';
         $cacheKey = sprintf('q_%s$%s$%s', $this->country, $this->theKod, $subPart);
 
-        $result = Cache::remember($cacheKey, now()->addDay(), fn () => $this->executeKodQuery());
+        $result = Cache::remember(
+            $cacheKey,
+            now()->addDay(),
+            fn () => $this->executeKodQuery()
+        );
         
-        if ($result === 'cached_null' ||
-            ($result && $result->is_test && (! auth()->check() || $result->user_id !== auth()->id()))) {
+        if ($result === 'cached_null') {
             $this->kod = null;
-
+            return;
+        }
+        
+        // Handle unauthorized test-Kod cases
+        if ($result && $result->is_test && 
+            (auth()->guest() || $result->user_id !== auth()->id())) {
+            $this->kod = null;
             return;
         }
 
@@ -529,10 +529,10 @@ final class Kod extends Component
      */
     protected function executeKodQuery()
     {
-        return KodModel::withoutGlobalScope('owner')
+        $model = KodModel::withoutGlobalScope('owner')
             ->with([
-                'preset:id,prefix,suffix',
-                'action:id,kod_id,action_type_id,value,message,name',
+                'preset:id,prefix,suffix,sub',
+                'action:id,kod_id,action_type_id,value,message,name,is_active',
                 'action.type:id,key,protocol,action',
             ])
             ->select([
@@ -541,12 +541,16 @@ final class Kod extends Component
                 'kod',
                 'sub',
                 'country',
+                'name',
+                'desc',
                 'is_active',
                 'is_secure',
                 'is_test',
+                'is_premium',
                 'passcode',
                 'password',
                 'preset_id',
+                'parent_id',  // Added parent_id for KodData
             ])
             ->where(function ($query): void {
                 if (! is_null($this->theSub)) {
@@ -557,7 +561,9 @@ final class Kod extends Component
                 }
             })
             ->where('country', $this->country)
-            ->first() ?? 'cached_null';
+            ->first();
+            
+        return $model ? KodData::fromModel($model) : 'cached_null';
     }
 
     /**
@@ -587,11 +593,12 @@ final class Kod extends Component
             'last_kod_at' => $lastKodAt,
         ];
 
-        // If this Kod isn't a hub code, record the action type and value.
-        if (! Str::startsWith($this->inputKod, '@')) {
-            $baseData['action_type_id'] = $this->kod?->action?->action_type_id;
-            $baseData['value'] = $this->kod?->action?->value;
-            $baseData['message'] = $this->kod?->action?->message;
+        // If this Kod isn't a hub code and has action data, record the action type and value.
+        if (!Str::startsWith($this->inputKod, '@') && 
+            $this->kod && $this->kod->action) {
+            $baseData['action_type_id'] = $this->kod->action->action_type_id;
+            $baseData['value'] = $this->kod->action->value;
+            $baseData['message'] = $this->kod->action->message;
         }
 
         // Merge base log data with the provided $data
@@ -614,7 +621,6 @@ final class Kod extends Component
         $log = KodLog::create($data);
 
         return $log->id;
-
     }
 
     /**
@@ -651,7 +657,7 @@ final class Kod extends Component
                     }
                 }
                 break;
-    }
+        }
 
         return $logId;
     }
@@ -663,6 +669,10 @@ final class Kod extends Component
      */
     protected function doRedirectToUrl(): void
     {
+        if (!$this->kod->action || !isset($this->kod->action->type)) {
+            return;
+        }
+        
         $actionParserClass = new ActionTypeParser($this->kod->action->type->action)();
         $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 
@@ -688,10 +698,9 @@ final class Kod extends Component
             return;
         }
 
-        // $actionParserClass = new ActionTypeParser($this->kod->action->type->action)();
-        $this->goToUrl = $this->kod->url.'/?web';
+        $this->goToUrl = $this->kod->getUrl().'/?web';
 
-        // Otherwise, let the front-end handle the redirect.
+        // Let the front-end handle the redirect.
         $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action->type->action);
     }
 
