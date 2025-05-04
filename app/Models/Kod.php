@@ -152,8 +152,6 @@ final class Kod extends BaseModel implements HasMedia
     public function hub(): BelongsToMany
     {
         return $this->belongsToMany(self::class, 'hubs', 'kod_id', 'sub_id', 'id', 'id')
-            ->with('preset')
-            ->with('action')
             ->withPivot('sort')
             ->withTimestamps()
             ->using(Hub::class);
