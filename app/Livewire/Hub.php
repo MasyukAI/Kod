@@ -209,7 +209,7 @@ final class Hub extends Component
                             ])
                             ->orderBy('hubs.sort')
                             ->with([
-                                'preset' => fn ($q) => $q->select(['id', 'sub']),
+                                'preset' => fn ($q) => $q->select(['id', 'sub']), // Always eager load preset
                                 'action' => fn ($q) => $q
                                     ->select(['id', 'kod_id', 'action_type_id', 'is_active', 'value'])
                                     ->where('is_active', true)
@@ -239,10 +239,13 @@ final class Hub extends Component
         );
 
         // Handle "not found" or unauthorized test-Kod cases
-        if (
-            $kod === 'cached_null' ||
-            ($kod->is_test && (auth()->guest() || $kod->user_id !== auth()->id()))
-        ) {
+        if ($kod === 'cached_null') {
+            $this->kod = null;
+            return;
+        }
+
+        // Handle unauthorized test-Kod cases
+        if ($kod->is_test && (auth()->guest() || $kod->user_id !== auth()->id())) {
             $this->kod = null;
             return;
         }

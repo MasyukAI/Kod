@@ -70,6 +70,9 @@ final class HubData extends Data
                 $hubItemData->parent_id = $hubItem->parent_id;
                 $hubItemData->preset_id = $hubItem->preset_id;
                 
+                // Always define preset property, even if null
+                $hubItemData->preset = null;
+                
                 // Handle nested preset relation
                 if ($hubItem->relationLoaded('preset') && $hubItem->preset) {
                     $presetData = new \stdClass();
@@ -77,6 +80,9 @@ final class HubData extends Data
                     $presetData->sub = $hubItem->preset->sub;
                     $hubItemData->preset = $presetData;
                 }
+                
+                // Always define action property, even if null
+                $hubItemData->action = null;
                 
                 // Handle nested action relation
                 if ($hubItem->relationLoaded('action') && $hubItem->action) {
@@ -86,6 +92,9 @@ final class HubData extends Data
                     $actionData->action_type_id = $hubItem->action->action_type_id;
                     $actionData->is_active = $hubItem->action->is_active;
                     $actionData->value = $hubItem->action->value;
+                    
+                    // Always define type property, even if null
+                    $actionData->type = null;
                     
                     // Handle nested type relation within action
                     if ($hubItem->action->relationLoaded('type') && $hubItem->action->type) {
