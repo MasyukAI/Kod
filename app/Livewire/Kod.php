@@ -596,9 +596,7 @@ final class Kod extends Component
         // If this Kod isn't a hub code and has action data, record the action type and value.
         if (!Str::startsWith($this->inputKod, '@') && 
             $this->kod && $this->kod->action) {
-            $baseData['action_type_id'] = $this->kod->action->action_type_id;
-            $baseData['value'] = $this->kod->action->value;
-            $baseData['message'] = $this->kod->action->message;
+            $baseData['action_id'] = $this->kod->action->id;
         }
 
         // Merge base log data with the provided $data

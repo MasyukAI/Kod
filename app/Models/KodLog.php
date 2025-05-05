@@ -32,6 +32,11 @@ final class KodLog extends Model
         return $this->belongsTo(Kod::class);
     }
 
+    public function action(): BelongsTo
+    {
+        return $this->belongsTo(Action::class);
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

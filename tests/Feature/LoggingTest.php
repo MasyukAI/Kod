@@ -33,8 +33,7 @@ it('record invalid kod/hub - link', function (): void {
         ->and($log->method)->toBe('link')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBeNull()
-        ->and($log->value)->toBeNull();
+        ->and($log->action_id)->toBeNull();
 
     Livewire::test(Hub::class, ['inputKod' => 'invalidKod']);
 
@@ -50,8 +49,7 @@ it('record invalid kod/hub - link', function (): void {
         ->and($log2->method)->toBe('link')
         ->and($log2->referer)->toBeNull()
         ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
+        ->and($log2->action_id)->toBeNull();
 });
 
 it('record invalid kod/hub - search', function (): void {
@@ -71,8 +69,7 @@ it('record invalid kod/hub - search', function (): void {
         ->and($log->method)->toBe('search')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBeNull()
-        ->and($log->value)->toBeNull();
+        ->and($log->action_id)->toBeNull();
 
     Livewire::test(Kod::class)
         ->set('inputKod', '@invalidKod')
@@ -90,8 +87,7 @@ it('record invalid kod/hub - search', function (): void {
         ->and($log2->method)->toBe('search')
         ->and($log2->referer)->toBeNull()
         ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
+        ->and($log2->action_id)->toBeNull();
 });
 
 it('record inactive kod/hub - link', function (): void {
@@ -114,8 +110,7 @@ it('record inactive kod/hub - link', function (): void {
         ->and($log->method)->toBe('link')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBeNull()
-        ->and($log->value)->toBeNull();
+        ->and($log->action_id)->toBeNull();
 
     Livewire::test(Hub::class, ['inputKod' => 'inactiveKod']);
 
@@ -132,8 +127,7 @@ it('record inactive kod/hub - link', function (): void {
         ->and($log2->method)->toBe('link')
         ->and($log2->referer)->toBeNull()
         ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
+        ->and($log2->action_id)->toBeNull();
 });
 
 it('record inactive kod/hub - search', function (): void {
@@ -158,8 +152,7 @@ it('record inactive kod/hub - search', function (): void {
         ->and($log->method)->toBe('search')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBeNull()
-        ->and($log->value)->toBeNull();
+        ->and($log->action_id)->toBeNull();
 
     Livewire::test(Kod::class)
         ->set('inputKod', '@inactiveKod')
@@ -178,8 +171,7 @@ it('record inactive kod/hub - search', function (): void {
         ->and($log2->method)->toBe('search')
         ->and($log2->referer)->toBeNull()
         ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
+        ->and($log2->action_id)->toBeNull();
 });
 
 it('record active kod/hub - link', function (): void {
@@ -208,8 +200,7 @@ it('record active kod/hub - link', function (): void {
         ->and($log->method)->toBe('link')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
-        ->and($log->value)->toBe('www.example.com');
+        ->and($log->action_id)->toBeTruthy(Ulid::isValid($log->action_id));
 
     Livewire::test(Hub::class, ['inputKod' => 'active']);
 
@@ -226,8 +217,7 @@ it('record active kod/hub - link', function (): void {
         ->and($log2->method)->toBe('link')
         ->and($log2->referer)->toBeNull()
         ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
+        ->and($log2->action_id)->toBeNull();
 });
 
 it('record active kod/hub with passcode/password - link', function (): void {
@@ -257,8 +247,7 @@ it('record active kod/hub with passcode/password - link', function (): void {
         ->and($log->method)->toBe('link')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
-        ->and($log->value)->toBe('www.example.com');
+        ->and($log->action_id)->toBeTruthy(Ulid::isValid($log->action_id));
 });
 
 it('record active kod/hub with passcode/password - search', function (): void {
@@ -290,8 +279,7 @@ it('record active kod/hub with passcode/password - search', function (): void {
         ->and($log->method)->toBe('search')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_type_id)->toBe(App\Enums\ActionType::getId('Open Secure URL'))
-        ->and($log->value)->toBe('www.example.com');
+        ->and($log->action_id)->toBeTruthy(Ulid::isValid($log->action_id));
 
     Livewire::test(Kod::class)
         ->set('inputKod', '@active')
@@ -310,8 +298,7 @@ it('record active kod/hub with passcode/password - search', function (): void {
         ->and($log2->method)->toBe('search')
         ->and($log2->referer)->toBeNull()
         ->and($log2->is_hub)->toBeTruthy()
-        ->and($log2->action_type_id)->toBeNull()
-        ->and($log2->value)->toBeNull();
+        ->and($log2->action_id)->toBeNull();
 });
 
 it('record refreshed access - link', function (): void {

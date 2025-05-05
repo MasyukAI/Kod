@@ -6,15 +6,14 @@
             <div class="relative z-10 w-11/12 pb-0 md:w-4/5 lg:w-3/5 xl:w-6/12 2xl:w-5/12 max-w-prose">
                 <img
                     @class([
-                        'm-auto mt-10 mb-4',
-                        // Avatar styling with better fit
+                        'm-auto mt-10 mb-4 cursor-pointer',
                         'h-28 w-28 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-white dark:bg-black transition-all duration-200' => $kod->hubZone?->is_avatar,
-                        // Default logo styling
                         'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar,
                     ])
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
                     alt="Kod"
-                    aria-label="Kod"
+                    aria-label="Kod" 
+                    onclick="document.getElementById('logo-dialog').showModal()"
                 />
 
                 <h1 class="text-center text-2xl font-extrabold">
@@ -26,6 +25,19 @@
                         </span>
                     </a>
                 </h1>
+
+                <!-- Native HTML dialog element for the logo modal with solid background -->
+                <dialog 
+                    id="logo-dialog"
+                    class="backdrop:bg-black backdrop:opacity-90 p-0 dark:bg-black bg-white border-none ring-0 outline-none"
+                    onclick="this.close()"
+                >
+                    <img
+                        :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
+                        class="w-auto h-auto block border-none ring-0"
+                        alt="Kod Logo"
+                    />
+                </dialog>
 
                 <div class="text-center text-sm dark:text-white text-black">{!! $kod->desc !!}</div>
 
