@@ -48,7 +48,7 @@
                             </path>
                         </svg>
                         <label class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
-                            <span x-text="!isDarkMode ? 'Light Mode' : 'Dark Mode'"></span>
+                            <span>Dark Mode</span>
                         </label>
                     </div>
                     <button 

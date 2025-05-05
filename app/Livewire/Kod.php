@@ -259,6 +259,7 @@ final class Kod extends Component
      *
      * @throws Throwable
      */
+    #[Renderless] 
     public function search(): void
     {
         if ($this->inputKod === '') {
@@ -696,7 +697,7 @@ final class Kod extends Component
             return;
         }
 
-        $this->goToUrl = $this->kod->getUrl().'/?web';
+        $this->goToUrl = config('app.url').'/'.$this->inputKod.'/?web';
 
         // Let the front-end handle the redirect.
         $this->dispatch('goToUrl', $this->goToUrl, $this->kod->action->type->action);

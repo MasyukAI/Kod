@@ -14,6 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->validateCsrfTokens(except: [
+            'http://kod.test',
+            'http://kod.to',
+            'http://kod.my',
+        ]);
         $middleware->append(App\Http\Middleware\ApplyUserSettings::class);
         $middleware->replace(
             Illuminate\Http\Middleware\TrustProxies::class,

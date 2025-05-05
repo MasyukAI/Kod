@@ -4,7 +4,7 @@
     >
         <span>@Hub by&nbsp;</span>
         <a target="_blank" href="{{ config('app.url') }}" class="text-[10px] lg:text-xs xl:text-sm text-neutral-700 dark:text-gray-300 hover:text-green-400">
-            < Kod >
+            < KOD >
         </a>
         <x-dark-mode-toggle />
     </div>
