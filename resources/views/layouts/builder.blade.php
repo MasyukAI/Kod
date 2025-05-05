@@ -81,13 +81,14 @@
   </style>
   <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
   <link href="https://unpkg.com/grapick/dist/grapick.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  {{-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> --}}
   @stack('styles')
 </head>
 <body>
     @yield('content')
-
-    <script src="https://unpkg.com/grapesjs"></script>
+    
+    <!-- GrapesJS and plugins -->
+    <script src="https://unpkg.com/grapesjs@0.22.7/dist/grapes.min.js"></script>
     <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
     <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
     <script src="https://unpkg.com/grapesjs-blocks-basic"></script>

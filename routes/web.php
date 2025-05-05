@@ -26,7 +26,11 @@ Route::middleware(['auth:filament'])
             ->middleware('signed');
         Route::put('action/{kod}/{action}', [WebBuilderController::class, 'update'])
             ->name('web.builder.update');
-    });
+        Route::post('builder/presign/{actionId}', [WebBuilderController::class, 'presign'])
+            ->name('web.builder.presign'); 
+        Route::post('builder/proxy-upload', [WebBuilderController::class, 'proxyUpload'])
+            ->name('web.builder.proxy-upload');
+    });   
 
 Route::get('refer', function (): mixed {
     return Location::get();
