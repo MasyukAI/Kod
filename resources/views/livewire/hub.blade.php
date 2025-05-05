@@ -151,3 +151,11 @@
         </div>
     </div>
 </div>
+
+@script
+    <script>
+        const pageTitle = @json($inputKod);
+        document.title = '< @' + pageTitle + ' >';
+    </script>
+@endscript
+

@@ -9,7 +9,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ Storage::url('ui/favicon.ico') }}" type="image/x-icon" />
-        <title>< Kod ></title>
+        <title>< KOD ></title>
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>

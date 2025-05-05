@@ -259,7 +259,6 @@ final class Kod extends Component
      *
      * @throws Throwable
      */
-    #[Renderless] 
     public function search(): void
     {
         if ($this->inputKod === '') {

@@ -10,7 +10,7 @@
         />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <link rel="icon" href="{{ Storage::url('ui/favicon.ico') }}" type="image/x-icon" />
-        <title>@ Hub</title>
+        <title>@ Hub - < KOD ></title>
         @livewireStyles
         @vite('resources/js/hub.js')
     </head>
