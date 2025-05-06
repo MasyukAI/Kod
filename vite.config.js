@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/js/hub.js',
                 'resources/js/deep.js',
                 'resources/js/directory.js',
+                'resources/js/web.js',
                 'resources/css/filament/app/theme.css',
                 'resources/css/filament/hq/theme.css',
                 'resources/css/filament/company/theme.css',

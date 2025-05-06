@@ -24,6 +24,7 @@
         "vite-plugin-obfuscator": "^1.0.5"
     },
     "dependencies": {
+        "grapesjs": "^0.22.7",
         "puppeteer": "^24.8.1",
         "shiki": "^1.29.2",
         "tesseract.js": "^6.0.0",
