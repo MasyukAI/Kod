@@ -13,7 +13,6 @@
     @yield('content')
     
     <!-- GrapesJS and plugins -->
-    <script src="https://unpkg.com/grapesjs@0.22.7/dist/grapes.min.js"></script>
     <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
     <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
     <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
