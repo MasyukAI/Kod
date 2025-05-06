@@ -24,7 +24,7 @@
         "vite-plugin-obfuscator": "^1.0.5"
     },
     "dependencies": {
-        "puppeteer": "^22.6.5",
+        "puppeteer": "^24.8.1",
         "shiki": "^1.29.2",
         "tesseract.js": "^6.0.0",
         "tippy.js": "^6.3.7"
