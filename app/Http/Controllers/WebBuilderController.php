@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Action;
 use App\Models\Kod;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Aws\S3\PostObjectV4;
@@ -43,7 +45,7 @@ class WebBuilderController
 
     public function presign(Request $request, $actionId)
     {
-        \Log::info('Presign request received', [
+        Log::info('Presign request received', [
             'mime' => $request->mime,
             'ext' => $request->ext,
             'environment' => app()->environment()
@@ -59,15 +61,15 @@ class WebBuilderController
             $isProduction = app()->environment('production');
             $disk = $isProduction ? 'cloud' : 'public';
             
-            \Log::info('Storage configuration', [
+            Log::info('Storage configuration', [
                 'environment' => app()->environment(),
                 'using_disk' => $disk
             ]);
 
-            \Log::info($request);
+            Log::info($request);
             
             // Generate unique filename
-            $filename = 'actions/'.$actionId.'/'.now()->format('Y-m-').Str::random(8).'.'.$request->ext;
+            $filename = 'actions/'.$actionId.'/'.now()->format('Y-m-').Str::random(5).'.'.$request->ext;
             
             if ($disk === 'cloud') {
                 // Cloud storage (S3/R2) for production
@@ -77,7 +79,7 @@ class WebBuilderController
                 return $this->handleLocalStorage($request, $filename);
             }
         } catch (\Exception $e) {
-            \Log::error('Error generating upload URL', [
+            Log::error('Error generating upload URL', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
                 'file' => $e->getFile(),
@@ -98,7 +100,7 @@ class WebBuilderController
         // Get S3 configuration from filesystems config
         $s3Config = config('filesystems.disks.cloud');
         
-        \Log::info('S3 config check', [
+        Log::info('S3 config check', [
             'driver' => $s3Config['driver'] ?? null,
             'bucket_exists' => isset($s3Config['bucket']),
             'region_exists' => isset($s3Config['region']),
@@ -124,7 +126,7 @@ class WebBuilderController
             'use_path_style_endpoint' => $s3Config['use_path_style_endpoint'] ?? false,
         ]);
         
-        \Log::info('S3 client created successfully');
+        Log::info('S3 client created successfully');
         
         // Short-lived presigned URL
         $expires = '+5 minutes';
@@ -140,7 +142,7 @@ class WebBuilderController
             'https://*.kod.my'
         ];
         
-        \Log::info('CORS configuration', [
+        Log::info('CORS configuration', [
             'request_origin' => $requestOrigin,
             'allowed_origins' => $allowedOrigins
         ]);
@@ -182,7 +184,7 @@ class WebBuilderController
         
         $publicUrl = rtrim($baseUrl, '/')."/{$key}";
         
-        \Log::info('Cloud presigned URL generated successfully', [
+        Log::info('Cloud presigned URL generated successfully', [
             'action_url' => $formAttributes['action'],
             'key' => $key,
             'public_url' => $publicUrl
@@ -208,7 +210,6 @@ class WebBuilderController
         // Generate paths
         $storagePath = storage_path('app/public/' . $filename);
         $publicUrl = url('storage/' . $filename);
-        $uploadUrl = url('/api/upload-local');
         
         // Ensure directory exists
         $directory = dirname($storagePath);
@@ -216,15 +217,14 @@ class WebBuilderController
             mkdir($directory, 0755, true);
         }
         
-        \Log::info('Local storage configuration', [
+        Log::info('Local storage configuration', [
             'filename' => $filename,
             'storage_path' => $storagePath,
-            'public_url' => $publicUrl,
-            'upload_url' => $uploadUrl
+            'public_url' => $publicUrl
         ]);
         
         return response()->json([
-            'url' => $uploadUrl,
+            'url' => route('web.builder.upload-local'),
             'fields' => [
                 'filename' => $filename,
                 '_token' => csrf_token(),
@@ -236,117 +236,43 @@ class WebBuilderController
     }
 
     /**
-     * Handle file upload via proxy to avoid CORS issues
+     * Handle local file upload
      */
-    public function proxyUpload(Request $request)
+    public function uploadLocal(Request $request)
     {
-        \Log::info('Proxy upload request received');
-        
         try {
             $request->validate([
-                'file' => 'required|file|max:10240', // 10MB max
-                's3_url' => 'required|url',
-                's3_fields' => 'required',
-                'public_url' => 'required|url',
-            ]);
-            
-            $s3Url = $request->input('s3_url');
-            $publicUrl = $request->input('public_url');
-            $file = $request->file('file');
-            
-            // Handle s3_fields which may be JSON string or already decoded array
-            $s3Fields = $request->input('s3_fields');
-            if (is_string($s3Fields)) {
-                $s3Fields = json_decode($s3Fields, true);
-                
-                if (json_last_error() !== JSON_ERROR_NONE) {
-                    \Log::error('Failed to decode s3_fields JSON', [
-                        'error' => json_last_error_msg(),
-                        's3_fields' => $s3Fields,
-                    ]);
-                    throw new \Exception('Invalid s3_fields format: ' . json_last_error_msg());
-                }
-            }
-            
-            if (!is_array($s3Fields)) {
-                throw new \Exception('s3_fields must be a valid JSON object');
-            }
-            
-            \Log::info('Proxy upload details', [
-                'url' => $s3Url,
-                'fields_count' => count($s3Fields),
-                'fields_keys' => array_keys($s3Fields),
-                'filename' => $file->getClientOriginalName(),
-                'size' => $file->getSize(),
-                'mime' => $file->getMimeType(),
-                'public_url' => $publicUrl,
+                'file' => 'required|file',
+                'filename' => 'required|string',
             ]);
 
-            // Create multipart request to S3
-            $client = new \GuzzleHttp\Client(['timeout' => 30]);
+            $file = $request->file('file');
+            $filename = $request->input('filename');
             
-            $multipart = [];
-            
-            // Add all the S3 fields first
-            foreach ($s3Fields as $name => $value) {
-                $multipart[] = [
-                    'name' => $name,
-                    'contents' => $value,
-                ];
+            // Store the file
+            $path = Storage::disk('public')->putFileAs(
+                dirname($filename),
+                $file,
+                basename($filename)
+            );
+
+            if (!$path) {
+                throw new \Exception('Failed to store file');
             }
-            
-            // Add the file last (important for S3)
-            $multipart[] = [
-                'name' => 'file',
-                'contents' => fopen($file->getRealPath(), 'r'),
-                'filename' => $file->getClientOriginalName(),
-                'headers' => [
-                    'Content-Type' => $file->getMimeType(),
-                ]
-            ];
-            
-            // Send the request to S3
-            $response = $client->post($s3Url, [
-                'multipart' => $multipart,
-                'http_errors' => false, // Don't throw exceptions on 4xx/5xx responses
-            ]);
-            
-            $statusCode = $response->getStatusCode();
-            $body = (string) $response->getBody();
-            
-            \Log::info('S3 response', [
-                'status' => $statusCode,
-                'body' => $body,
-            ]);
-            
-            // S3 returns 201 Created on successful upload with POST
-            if ($statusCode === 200 || $statusCode === 201 || $statusCode === 204) {
-                \Log::info('Proxy upload completed successfully');
-                
-                return response()->json([
-                    'success' => true,
-                    'url' => $publicUrl,
-                ]);
-            } else {
-                \Log::error('S3 upload failed', [
-                    'status' => $statusCode,
-                    'body' => $body,
-                ]);
-                
-                return response()->json([
-                    'error' => "S3 upload failed with status: {$statusCode}"
-                ], 500);
-            }
-        } catch (\Exception $e) {
-            \Log::error('Error in proxy upload', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
-            
+
             return response()->json([
-                'error' => 'Failed to upload file via proxy: ' . $e->getMessage()
+                'url' => url('storage/' . $filename),
+                'success' => true
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Local upload failed', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'error' => $e->getMessage()
             ], 500);
         }
     }

@@ -27,9 +27,9 @@ Route::middleware(['auth:filament'])
         Route::put('action/{kod}/{action}', [WebBuilderController::class, 'update'])
             ->name('web.builder.update');
         Route::post('builder/presign/{actionId}', [WebBuilderController::class, 'presign'])
-            ->name('web.builder.presign'); 
-        Route::post('builder/proxy-upload', [WebBuilderController::class, 'proxyUpload'])
-            ->name('web.builder.proxy-upload');
+            ->name('web.builder.presign');
+        Route::post('api/upload-local', [WebBuilderController::class, 'uploadLocal'])
+            ->name('web.builder.upload-local');
     });   
 
 Route::get('refer', function (): mixed {

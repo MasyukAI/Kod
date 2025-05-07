@@ -84,14 +84,9 @@ async function uploadFile(file, config) {
   // Handle upload based on storage type
   if (presignRes.storage === 'cloud' && presignRes.direct_upload) {
     uploadSuccessful = await handleCloudUpload(file, presignRes);
-  }
-  
-  // If direct upload failed or not available, try proxy upload
-  if (presignRes.storage === 'cloud' && !uploadSuccessful) {
-    uploadSuccessful = await handleProxyUpload(file, presignRes, config);
   } else if (presignRes.storage === 'local') {
     uploadSuccessful = await handleLocalUpload(file, presignRes);
-  } else if (!uploadSuccessful) {
+  } else {
     throw new Error('Unknown storage configuration received');
   }
   
@@ -158,43 +153,6 @@ async function handleCloudUpload(file, config) {
     return useNoCors || response.ok || response.status === 201;
   } catch (error) {
     console.warn('Cloud upload error:', error);
-    return false;
-  }
-}
-
-/**
- * Handle proxy upload for cloud storage
- * @param {File} file File to upload
- * @param {Object} config Upload configuration
- * @param {Object} builderConfig Builder configuration
- * @returns {Promise<boolean>} Upload success status
- */
-async function handleProxyUpload(file, config, builderConfig) {
-  try {
-    console.log('Using proxy upload for cloud storage');
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('s3_url', config.url);
-    formData.append('s3_fields', JSON.stringify(config.fields));
-    formData.append('public_url', config.public);
-    
-    const response = await fetch(builderConfig.proxyUploadUrl, {
-      method: 'POST',
-      headers: {
-        'X-CSRF-TOKEN': getCsrfToken(),
-      },
-      body: formData
-    });
-    
-    if (!response.ok) {
-      throw new Error(`Proxy upload failed: ${response.status}`);
-    }
-    
-    await response.json();
-    console.log('Proxy upload successful!');
-    return true;
-  } catch (error) {
-    console.error('Proxy upload error:', error);
     return false;
   }
 }

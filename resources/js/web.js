@@ -46,6 +46,7 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
             styleElement = document.createElement('style');
             document.head.appendChild(styleElement);
         }
+
         styleElement.textContent = css;
         
         // Clean up URL

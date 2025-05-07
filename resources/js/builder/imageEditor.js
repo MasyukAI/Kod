@@ -40,15 +40,49 @@ export async function handleImageEditorApply(imageEditor, editor, config) {
     console.log('Upload configuration received for edited image');
     
     // Generate a unique filename
-    const filename = `edited-${Date.now()}.${ext}`;
+    const datePart = new Date().toISOString().slice(0, 7); // Gets YYYY-MM
+    const randomId = Math.random().toString(36).substring(2, 7); // 5 char random string
+    const filename = `actions/${config.actionId}/${datePart}-${randomId}.${ext}`;
     let uploadSuccessful = false;
     let uploadedUrl = null;
     
     if (pre.storage === 'cloud') {
-      uploadSuccessful = await handleCloudUpload(pre, blob, filename, config);
+      const formData = new FormData();
+      Object.entries(pre.fields).forEach(([k, v]) => {
+        formData.append(k, v);
+      });
+      formData.append('file', blob, filename);
+
+      // Direct cloud upload
+      const response = await fetch(pre.url, {
+        method: 'POST',
+        body: formData,
+        mode: pre.cors_enabled ? 'cors' : 'no-cors'
+      });
+
+      if (pre.cors_enabled && !response.ok && response.status !== 201) {
+        throw new Error(`Cloud upload failed: ${response.status}`);
+      }
+
+      uploadSuccessful = true;
       uploadedUrl = pre.public;
     } else {
-      const result = await handleLocalUpload(pre, blob, filename);
+      // Local storage
+      const formData = new FormData();
+      formData.append('file', blob, filename);
+      formData.append('filename', pre.fields.filename);
+      formData.append('_token', pre.fields._token);
+      
+      const response = await fetch(pre.url, {
+        method: 'POST',
+        body: formData
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Local upload failed: ${response.status}`);
+      }
+      
+      const result = await response.json();
       uploadSuccessful = true;
       uploadedUrl = result.url || pre.public;
     }
@@ -60,74 +94,6 @@ export async function handleImageEditorApply(imageEditor, editor, config) {
     console.error('Error uploading edited image:', error);
     alert('Error uploading edited image: ' + error.message);
   }
-}
-
-/**
- * Handle cloud storage upload
- * @param {Object} pre Upload configuration
- * @param {Blob} blob Image blob
- * @param {string} filename File name
- * @param {Object} config Builder configuration
- * @returns {Promise<boolean>} Upload success status
- */
-async function handleCloudUpload(pre, blob, filename, config) {
-  try {
-    console.log('Using proxy upload for cloud');
-    const formData = new FormData();
-    formData.append('file', blob, filename);
-    formData.append('s3_url', pre.url);
-    formData.append('s3_fields', JSON.stringify(pre.fields));
-    formData.append('public_url', pre.public);
-    
-    const proxyResponse = await fetch(config.proxyUploadUrl, {
-      method: 'POST',
-      headers: {
-        'X-CSRF-TOKEN': getCsrfToken(),
-      },
-      body: formData
-    });
-    
-    if (!proxyResponse.ok) {
-      throw new Error(`Proxy upload failed: ${proxyResponse.status}`);
-    }
-    
-    await proxyResponse.json();
-    console.log('Proxy upload successful for edited image!');
-    return true;
-  } catch (proxyError) {
-    console.error('Proxy upload error:', proxyError);
-    return false;
-  }
-}
-
-/**
- * Handle local storage upload
- * @param {Object} pre Upload configuration
- * @param {Blob} blob Image blob
- * @param {string} filename File name
- * @returns {Promise<Object>} Upload result
- */
-async function handleLocalUpload(pre, blob, filename) {
-  console.log('Using local storage for edited image');
-  
-  const formData = new FormData();
-  formData.append('file', blob, filename);
-  formData.append('filename', pre.fields.filename);
-  formData.append('_token', pre.fields._token);
-  
-  console.log('Uploading edited image to local storage:', pre.url);
-  const response = await fetch(pre.url, {
-    method: 'POST',
-    body: formData
-  });
-  
-  if (!response.ok) {
-    throw new Error(`Local upload failed: ${response.status}`);
-  }
-  
-  const result = await response.json();
-  console.log('Local upload successful for edited image:', result);
-  return result;
 }
 
 /**

@@ -1,19 +1,21 @@
 /**
- * Configuration management for GrapesJS builder
+ * Configuration helper functions
  */
 
 /**
- * Get the builder configuration from the global object
- * @returns {Object} The builder configuration
+ * Get configuration from global object
+ * @returns {Object} Configuration object
  */
 export function getConfig() {
-  return window.builderConfig || {};
+    return window.builderConfig || {};
 }
 
 /**
- * Set the page title based on configuration
- * @param {Object} config The builder configuration
+ * Set page title
+ * @param {Object} config Configuration object
  */
 export function setPageTitle(config) {
-  document.title = config.pageTitle;
+    if (config.pageTitle) {
+        document.title = config.pageTitle;
+    }
 }

@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ $title ?? 'Page Builder' }}</title>
-  <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
-  <link href="https://unpkg.com/grapick/dist/grapick.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   @stack('styles')
   @vite('resources/js/builder.js')
 </head>
@@ -32,7 +31,6 @@
     <script src="https://unpkg.com/grapesjs-style-gradient"></script>
     <script src="https://unpkg.com/grapesjs-style-filter"></script>
     <script src="https://unpkg.com/grapesjs-touch"></script>
-    <script src="https://unpkg.com/grapesjs-lory-slider"></script>
     <script src="https://unpkg.com/grapesjs-component-countdown"></script>
     
     @stack('scripts')

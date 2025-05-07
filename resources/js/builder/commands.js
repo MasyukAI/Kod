@@ -55,9 +55,11 @@ export function registerPanels(editor) {
   // Add save button to options panel
   editor.Panels.addButton('options', [{
     id: 'save-db',
-    className: 'far fa-save',
+    label: 'Save',
+    className: 'text-sm pt-1.5',
     command: 'save-db',
     attributes: {
+      viewBox: '0 0 24 24',
       title: 'Save Changes'
     }
   }]);
