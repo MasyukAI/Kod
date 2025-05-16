@@ -24,7 +24,7 @@ interface ActionTypeInterface
 
     public static function display($value, $ownerRecord): string;
 
-    public static function displaySetup($value, $ownerRecord): string|array;
+    public static function displaySetup($value, $ownerRecord): string|array|null;
 
     public static function url($value, $preset): string;
 }
