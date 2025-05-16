@@ -142,7 +142,10 @@ final class AppPanelProvider extends PanelProvider
             ->breadcrumbs(false)
             ->databaseTransactions()
             ->viteTheme('resources/css/filament/app/theme.css')
-            ->spa();
+            ->spa()
+            ->spaUrlExceptions([
+                'https://app.kod.to/kods/*/qr'
+            ]);
     }
 
     public function boot(): void
