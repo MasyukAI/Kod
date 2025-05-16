@@ -49,6 +49,11 @@ final class Hub extends Component
     public ?HubData $kod = null;
 
     /**
+     * Flag to ensure hub reload is attempted only once per component lifecycle.
+     */
+    public bool $hubReloadAttempted = false;
+
+    /**
      * @var string|null The parsed kod from (e.g., 'kod123').
      */
     protected ?string $parsedKod = null;
@@ -322,5 +327,24 @@ final class Hub extends Component
         }
 
         return $css;
+    }
+
+    /**
+     * Attempt to reload the hub data, if not already attempted in this lifecycle.
+     */
+    public function attemptHubReload(): void
+    {
+        if ($this->hubReloadAttempted) {
+            return;
+        }
+
+        $this->hubReloadAttempted = true;
+
+        // Re-run the query and re-validate the data
+        $this->query();
+
+        if ($this->kod) {
+            $this->validate();
+        }
     }
 }

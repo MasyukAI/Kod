@@ -130,14 +130,18 @@
                     @endif
 
                     {{-- Sub‑links --}}
-                    <div class="mt-6 subs-list p-1.5 overflow-hidden">
-                        @foreach ($kod->hub as $sub)
-                            <x-hub.hub-link
-                                :sub="$sub"
-                                :inputKod="$inputKod"
-                                wire:key="hub-{{ $sub->id }}"  {{-- unique Livewire key --}}
-                            />
-                        @endforeach
+                    <div class="mt-6 subs-list p-1.5 overflow-hidden" wire:init="attemptHubReload">
+                        @if (is_null($kod->hub) && !$hubReloadAttempted)
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Loading links...</p>
+                        @elseif (!is_null($kod->hub))
+                            @forelse ($kod->hub as $sub)
+                                <x-hub.hub-link
+                                    :sub="$sub"
+                                    :inputKod="$inputKod"
+                                    wire:key="hub-{{ $sub->id }}"  {{-- unique Livewire key --}}
+                                />
+                            @endforelse
+                        @endif
                     </div>
 
                     {{-- Footer --}}
