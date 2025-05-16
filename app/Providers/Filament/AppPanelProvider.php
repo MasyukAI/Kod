@@ -144,7 +144,7 @@ final class AppPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/app/theme.css')
             ->spa()
             ->spaUrlExceptions([
-                'kods/*/qr'
+                '*/kods/*/qr'
             ]);
     }
 
