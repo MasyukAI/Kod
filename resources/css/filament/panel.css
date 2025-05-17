@@ -54,7 +54,7 @@
 }
 
 .fi-main-ctn {
-    @apply dark:bg-black bg-[#d8f3dc];
+    @apply dark:bg-kod-bg-dark bg-kod-bg;
 }
 
 .fi-modal-close-overlay {
