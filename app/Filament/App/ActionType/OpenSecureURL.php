@@ -175,12 +175,25 @@ final class OpenSecureURL implements ActionTypeInterface
             ($kod->preset->prefix ? $kod->preset->prefix.$kod->action->value : $kod->action->value.$kod->preset->suffix) :
             $kod->action->value;
         $hostName = UrlParser::urlToHost('https://'.$fullUrl);
-
+        
+        // Check for preset's image first
         if ($kod->preset_id && $kod->preset->sub) {
-            $imagePath = Storage::url('ui/presets/' . strtolower($kod->preset->sub) . '.svg');
-            return Blade::render('<span class="inline-flex items-center">Go to '.$hostName. ' <img src="'.$imagePath.'" alt="'.$hostName.'" class="ml-1 h-4 w-4" /></span>');
+            $imagePath = 'ui/presets/' . strtolower($kod->preset->sub) . '.svg';
+            if (Storage::exists($imagePath)) {
+                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName. ' <img src="'.Storage::url($imagePath).'" alt="'.$hostName.'" class="ml-1 h-4 w-4" /></span>');
+            }
         }
-
+        
+        // If not preset or preset image doesn't exist, try to use hostname-based image
+        $domainName = self::extractWebName('https://'.$hostName);
+        if ($domainName) {
+            $domainImagePath = 'ui/presets/' . strtolower($domainName) . '.svg';
+            if (Storage::exists($domainImagePath)) {
+                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName. ' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-1 h-4 w-4" /></span>');
+            }
+        }
+        
+        // Fallback to just text if no image is available
         return 'Go to '.$hostName;
     }
 
