@@ -13,7 +13,7 @@
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>
-    <body class="grid h-dvh items-center justify-center overflow-hidden bg-white text-black subpixel-antialiased dark:bg-black dark:text-white">
+    <body class="grid h-dvh items-center justify-center overflow-hidden bg-[#cee0dc] text-black subpixel-antialiased dark:bg-[#002921] dark:text-white">
         {{-- Matrix Background Animation --}}
         <div x-data="matrixAnimation" class="matrix-background">
             <canvas x-ref="matrix"></canvas>
