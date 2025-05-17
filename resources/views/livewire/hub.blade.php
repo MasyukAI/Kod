@@ -86,8 +86,9 @@
                 <img
                     @class([
                         'm-auto mt-10 mb-4 cursor-pointer',
-                        'h-28 w-28 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-kod-bg dark:bg-kod-bg-dark transition-all duration-200' => $kod->hubZone?->is_avatar,
-                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar,
+                        'h-24 w-24 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-kod-bg dark:bg-kod-bg-dark transition-all duration-200' => $kod->hubZone?->is_avatar,
+                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar && !str_contains($lightLogoUrl, 'logo-v2') && !str_contains($darkLogoUrl, 'logo-v2'),
+                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[160px] object-contain' => !$kod->hubZone?->is_avatar && (str_contains($lightLogoUrl, 'logo-v2') || str_contains($darkLogoUrl, 'logo-v2')),
                     ])
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
                     alt="Kod"
@@ -113,7 +114,8 @@
                 >
                     <img
                         :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
-                        class="w-auto h-auto block border-none ring-0"
+                        @class([
+                            'w-auto h-auto block border-none ring-0'                        ])
                         alt="Kod Logo"
                     />
                 </dialog>
