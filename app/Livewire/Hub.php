@@ -178,7 +178,7 @@ final class Hub extends Component
         $cacheKey = sprintf('h_%s$%s', $this->country, $this->parsedKod);
 
         $kod = Cache::remember(
-            $cacheKey,
+            Str::lower($cacheKey),
             now()->addDay(),
             function () {
                 $model = KodModel::withoutGlobalScope('owner')

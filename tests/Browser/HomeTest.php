@@ -24,7 +24,7 @@ it('renders the homepage successfully', function (): void {
         $browser->assertSourceHas('dusk="less-than"');
         $browser->assertSourceHas('dusk="more-than"');
         $browser->assertScript('document.querySelector("img[alt=\'Kod\']").complete && document.querySelector("img[alt=\'Kod\']").naturalHeight > 0');
-        $browser->assertSee('How Kod Works');
+        $browser->assertSee('How KOD Works');
         $browser->assertSee('About');
         $browser->assertSee('Privacy');
         $browser->assertSee('Terms');

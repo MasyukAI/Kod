@@ -30,7 +30,7 @@ it('renders the homepage successfully', function (): void {
         ->assertSeeHtml('dusk="less-than"')
         ->assertSee('enter kod')
         // ->assertSee('Directory')
-        ->assertSee('How Kod Works')
+        ->assertSee('How KOD Works')
         ->assertSee('About')
         ->assertSee('Privacy')
         ->assertSee('Terms')
@@ -40,7 +40,7 @@ it('renders the homepage successfully', function (): void {
 
     expect($html)->toContain('contenteditable')
         ->and($html)->toContain('placeholder="enter kod"')
-        ->and($html)->toContain('alt="Kod"');
+        ->and($html)->toContain('alt="KOD"');
 });
 
 it('loads page with invalid kod - link', function (): void {

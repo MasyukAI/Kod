@@ -504,7 +504,7 @@ final class Kod extends Component
         $cacheKey = sprintf('q_%s$%s$%s', $this->country, $this->theKod, $subPart);
 
         $result = Cache::remember(
-            $cacheKey,
+            Str::lower($cacheKey),
             now()->addDay(),
             fn () => $this->executeKodQuery()
         );
