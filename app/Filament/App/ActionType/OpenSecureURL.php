@@ -180,7 +180,7 @@ final class OpenSecureURL implements ActionTypeInterface
         if ($kod->preset_id && $kod->preset->sub) {
             $imagePath = 'ui/presets/' . strtolower($kod->preset->sub) . '.svg';
             if (Storage::exists($imagePath)) {
-                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName. ' <img src="'.Storage::url($imagePath).'" alt="'.$hostName.'" class="ml-1 h-4 w-4" /></span>');
+                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($imagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }
         }
         
@@ -189,7 +189,7 @@ final class OpenSecureURL implements ActionTypeInterface
         if ($domainName) {
             $domainImagePath = 'ui/presets/' . strtolower($domainName) . '.svg';
             if (Storage::exists($domainImagePath)) {
-                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName. ' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-1 h-4 w-4" /></span>');
+                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }
         }
         
