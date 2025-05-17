@@ -53,7 +53,7 @@
                     <img
                         alt="logo"
                         :src="$store.theme.dark ? '{{ Storage::url('ui/logo-v2-dark.png') }}' : '{{ Storage::url('ui/logo-v2.png') }}'"
-                        style="height: 2.5rem"
+                        style="height: 1.75rem"
                     />
                 </a>
                 <div class="flex items-center">
