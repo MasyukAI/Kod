@@ -184,6 +184,8 @@ final class Kod extends Component
             return;
         }
 
+        dd('Kod is not secure');
+
         // 5. Non-secure Kod => free to execute. Forget log from cache and proceed.
         if ($logId) {
             Cache::forget($sessionCacheKey);
@@ -232,7 +234,7 @@ final class Kod extends Component
      */
     public function render()
     {
-        if ($this->kod && $this->kod->isWebType() && $this->directLink && $this->kod->is_active) {
+        if ($this->kod && $this->kod->isWebType() && $this->directLink && $this->kod->is_active && request()->has('web')) {
             // Make sure we're passing the right variable name expected by the template
             return view('web/web', [
                 'projectData' => $this->kod->action->message,
