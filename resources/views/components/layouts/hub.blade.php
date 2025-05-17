@@ -14,7 +14,7 @@
         @livewireStyles
         @vite('resources/js/hub.js')
     </head>
-    <body class="h-dvh flex flex-col bg-white text-black subpixel-antialiased dark:bg-black dark:text-white">
+    <body class="h-dvh flex flex-col bg-kod-bg text-black subpixel-antialiased dark:bg-kod-bg-dark dark:text-white">
 
         <div class="flex-grow overflow-auto">
             {{ $slot }}

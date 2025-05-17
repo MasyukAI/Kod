@@ -13,6 +13,12 @@ export default {
     ],
     theme: {
         extend: {
+            colors: {
+                'kod-bg-dark': '#002921',
+                'kod-bg': '#cee0dc',
+                'kod-dark' : '#b8ff00',
+                'kod' : '#008000',
+            },
             boxShadow: {
                 'fi-modal': '0 4px 30px rgba(0, 0, 0, 0.1)', // Add custom shadow
                 'footer': '0 -2px 10px rgba(0, 0, 0, 0.1)',

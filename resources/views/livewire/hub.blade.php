@@ -86,7 +86,7 @@
                 <img
                     @class([
                         'm-auto mt-10 mb-4 cursor-pointer',
-                        'h-28 w-28 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-white dark:bg-black transition-all duration-200' => $kod->hubZone?->is_avatar,
+                        'h-28 w-28 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-kod-bg dark:bg-kod-bg-dark transition-all duration-200' => $kod->hubZone?->is_avatar,
                         'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar,
                     ])
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"

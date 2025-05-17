@@ -65,7 +65,7 @@ final class AppServiceProvider extends ServiceProvider
                 ->visible(fn (): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
                 ->simple()
                 ->excludes(function (): array {
-                    if (auth()->user()->hasAnyRole(['super', 'hq'])) {
+                    if (auth()->user()?->hasAnyRole(['super', 'hq'])) {
                         return ['directory', 'knowledge-base'];
                     }
 

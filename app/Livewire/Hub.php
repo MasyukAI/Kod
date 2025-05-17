@@ -262,7 +262,7 @@ final class Hub extends Component
             return Storage::url('kods/'.$this->kod->id.'/hub-logos/'.$mode.'?v='.$this->kod->media[$mode]->updated_at->timestamp);
         }
 
-        return Storage::url($mode === 'dark' ? 'ui/logo-dark.png' : 'ui/logo.png');
+        return Storage::url($mode === 'dark' ? 'ui/logov2-dark.png' : 'ui/logov2.png');
     }
 
     /**
