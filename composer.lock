@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "724bf08e4ac89a8e95d061477a911311",
+    "content-hash": "2edeec856cbceaa86121f5e148bd1be7",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -1443,20 +1443,21 @@
         },
         {
             "name": "bezhansalleh/filament-panel-switch",
-            "version": "1.0.5",
+            "version": "1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bezhanSalleh/filament-panel-switch.git",
-                "reference": "85fdf7ec35a7c35f380d952146594cd423af683d"
+                "reference": "9df5d1d85e6b7d8690e1e865340636dcd3b294eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bezhanSalleh/filament-panel-switch/zipball/85fdf7ec35a7c35f380d952146594cd423af683d",
-                "reference": "85fdf7ec35a7c35f380d952146594cd423af683d",
+                "url": "https://api.github.com/repos/bezhanSalleh/filament-panel-switch/zipball/9df5d1d85e6b7d8690e1e865340636dcd3b294eb",
+                "reference": "9df5d1d85e6b7d8690e1e865340636dcd3b294eb",
                 "shasum": ""
             },
             "require": {
                 "filament/filament": "^3.0",
+                "league/uri": "^7.0",
                 "php": "^8.1",
                 "spatie/laravel-package-tools": "^1.15.0"
             },
@@ -1517,7 +1518,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-01-12T02:52:11+00:00"
+            "time": "2025-05-14T22:37:57+00:00"
         },
         {
             "name": "bezhansalleh/filament-shield",
@@ -5180,21 +5181,23 @@
         },
         {
             "name": "google-gemini-php/client",
-            "version": "1.0.15",
+            "version": "2.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/google-gemini-php/client.git",
-                "reference": "6dca9a5e6a6de39b230fe4593a8d041efd02e34e"
+                "reference": "9c59cbd64a47de192179a59045258192308e30af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/google-gemini-php/client/zipball/6dca9a5e6a6de39b230fe4593a8d041efd02e34e",
-                "reference": "6dca9a5e6a6de39b230fe4593a8d041efd02e34e",
+                "url": "https://api.github.com/repos/google-gemini-php/client/zipball/9c59cbd64a47de192179a59045258192308e30af",
+                "reference": "9c59cbd64a47de192179a59045258192308e30af",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.1.0",
-                "php-http/discovery": "^1.19.2"
+                "php-http/discovery": "^1.19.2",
+                "psr/http-client-implementation": "*",
+                "psr/http-factory-implementation": "*"
             },
             "require-dev": {
                 "guzzlehttp/guzzle": "^7.8.1",
@@ -5203,6 +5206,9 @@
                 "mockery/mockery": "^1.6.7",
                 "pestphp/pest": "^2.30",
                 "phpstan/phpstan": "^1.10"
+            },
+            "suggest": {
+                "ext-fileinfo": "Reads upload file size and mime type if not provided"
             },
             "type": "library",
             "autoload": {
@@ -5237,26 +5243,26 @@
             ],
             "support": {
                 "issues": "https://github.com/google-gemini-php/client/issues",
-                "source": "https://github.com/google-gemini-php/client/tree/1.0.15"
+                "source": "https://github.com/google-gemini-php/client/tree/2.1.2"
             },
-            "time": "2024-12-29T12:53:49+00:00"
+            "time": "2025-05-16T08:18:59+00:00"
         },
         {
             "name": "google-gemini-php/laravel",
-            "version": "dev-main",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sairiz/laravel.git",
-                "reference": "c4b7253241d0d010d5ff40a81c00ff6267e7aecb"
+                "url": "https://github.com/google-gemini-php/laravel.git",
+                "reference": "561c3921f449ede58ab89ad3e8017f2eef16aca7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sairiz/laravel/zipball/c4b7253241d0d010d5ff40a81c00ff6267e7aecb",
-                "reference": "c4b7253241d0d010d5ff40a81c00ff6267e7aecb",
+                "url": "https://api.github.com/repos/google-gemini-php/laravel/zipball/561c3921f449ede58ab89ad3e8017f2eef16aca7",
+                "reference": "561c3921f449ede58ab89ad3e8017f2eef16aca7",
                 "shasum": ""
             },
             "require": {
-                "google-gemini-php/client": "^1.0",
+                "google-gemini-php/client": "^2.0",
                 "laravel/framework": "^9.0|^10.0|^11.0|^12.0",
                 "php": "^8.1.0"
             },
@@ -5268,7 +5274,6 @@
                 "phpstan/phpstan": "^1.10.47",
                 "symfony/var-dumper": "^6.4.0|^7.0.1"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -5282,30 +5287,7 @@
                     "Gemini\\Laravel\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "lint": [
-                    "pint -v"
-                ],
-                "test:lint": [
-                    "pint --test -v"
-                ],
-                "test:types": [
-                    "phpstan analyse --ansi"
-                ],
-                "test:unit": [
-                    "pest --colors=always"
-                ],
-                "test": [
-                    "@test:lint",
-                    "@test:types",
-                    "@test:unit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5317,9 +5299,9 @@
             ],
             "description": "Google Gemini PHP for Laravel is a supercharged PHP API client that allows you to interact with the Google Gemini AI API",
             "keywords": [
+                "Gemini",
                 "api",
                 "client",
-                "gemini",
                 "language",
                 "laravel",
                 "natural",
@@ -5328,9 +5310,10 @@
                 "sdk"
             ],
             "support": {
-                "source": "https://github.com/sairiz/laravel/tree/main"
+                "issues": "https://github.com/google-gemini-php/laravel/issues",
+                "source": "https://github.com/google-gemini-php/laravel/tree/2.0.1"
             },
-            "time": "2025-03-11T07:17:12+00:00"
+            "time": "2025-05-12T15:56:40+00:00"
         },
         {
             "name": "google/auth",
@@ -10813,16 +10796,16 @@
         },
         {
             "name": "nnjeim/world",
-            "version": "1.1.33",
+            "version": "1.1.35",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nnjeim/world.git",
-                "reference": "4fb2bf0689103b743dc345fc85671cc4d8d76913"
+                "reference": "4b21654da9e6e89ed237f26dc8ae49b7aeac5309"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nnjeim/world/zipball/4fb2bf0689103b743dc345fc85671cc4d8d76913",
-                "reference": "4fb2bf0689103b743dc345fc85671cc4d8d76913",
+                "url": "https://api.github.com/repos/nnjeim/world/zipball/4b21654da9e6e89ed237f26dc8ae49b7aeac5309",
+                "reference": "4b21654da9e6e89ed237f26dc8ae49b7aeac5309",
                 "shasum": ""
             },
             "require": {
@@ -10873,9 +10856,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nnjeim/world/issues",
-                "source": "https://github.com/nnjeim/world/tree/1.1.33"
+                "source": "https://github.com/nnjeim/world/tree/1.1.35"
             },
-            "time": "2025-02-07T06:09:43+00:00"
+            "time": "2025-05-14T10:36:36+00:00"
         },
         {
             "name": "nunomaduro/termwind",
@@ -23568,7 +23551,6 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "google-gemini-php/laravel": 20,
         "simplesoftwareio/simple-qrcode": 20
     },
     "prefer-stable": true,

@@ -19,7 +19,7 @@
         "awcodes/filament-tiptap-editor": "^3.0",
         "awcodes/light-switch": "^1.0",
         "aws/aws-sdk-php": "^3.340",
-        "bezhansalleh/filament-panel-switch": "1.0.5",
+        "bezhansalleh/filament-panel-switch": "^1.0.5",
         "bezhansalleh/filament-shield": "^3.2",
         "blade-ui-kit/blade-zondicons": "^1.6",
         "calebporzio/sushi": "^2.5",
@@ -46,7 +46,7 @@
         "filament/spatie-laravel-media-library-plugin": "^3.3",
         "filament/spatie-laravel-settings-plugin": "^3.2",
         "flowframe/laravel-trend": "^0.4.0",
-        "google-gemini-php/laravel": "dev-main",
+        "google-gemini-php/laravel": "^2.0.1",
         "google/cloud-vision": "^1.10.3",
         "guava/filament-knowledge-base": "^1.13",
         "hisorange/browser-detect": "^5.0",
@@ -73,7 +73,7 @@
         "mckenziearts/blade-untitledui-icons": "^1.3",
         "mobiledetect/mobiledetectlib": "^4.8",
         "monicahq/laravel-cloudflare": "^3.7",
-        "nnjeim/world": "1.1.33",
+        "nnjeim/world": "^1.1.35",
         "owen-it/laravel-auditing": "^14.0.0",
         "owenvoke/blade-fontawesome": "^2.8",
         "postare/blade-mdi": "^1.1.2",
@@ -130,10 +130,6 @@
         {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/laravel.git"
         }
     ],
     "autoload": {
