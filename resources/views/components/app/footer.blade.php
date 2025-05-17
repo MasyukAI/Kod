@@ -5,7 +5,7 @@
 {{--                Directory--}}
 {{--            </a>--}}
             <a href="{{ route('howkodworks') }}" class="mx-2 hover:text-black dark:hover:text-white">
-                How Kod Works
+                How KOD Works
             </a>
         </div>
 

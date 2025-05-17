@@ -52,7 +52,7 @@
                 <a href="{{ config('app.url') }}" class="accent-green text-xl font-bold">
                     <img
                         alt="logo"
-                        :src="$store.theme.dark ? '{{ Storage::url('ui/logo-dark.png') }}' : '{{ Storage::url('ui/logo.png') }}'"
+                        :src="$store.theme.dark ? '{{ Storage::url('ui/logo-v2-dark.png') }}' : '{{ Storage::url('ui/logo-v2.png') }}'"
                         style="height: 2.5rem"
                     />
                 </a>
@@ -80,7 +80,7 @@
                         href="{{ route('howkodworks') }}"
                         class="link-green mx-2 hover:text-green-600 dark:hover:text-green-400"
                     >
-                        <span class="mx-2">How Kod Works</span>
+                        <span class="mx-2">How KOD Works</span>
                     </a>
                     <x-dark-mode-toggle />
                 </div>
