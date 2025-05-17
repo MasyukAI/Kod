@@ -14,7 +14,7 @@
                 dusk="more-than-green"
                 @click="$wire.call('search')"
                 class="chevron h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                :src="$store.theme.dark ? '{{ Storage::url('ui/more-than-green-dark.svg') }}' : '{{ Storage::url('ui/more-than-green.svg') }}'"
+                :src="$store.theme.dark ? '{{ Storage::url('ui/more-than-green-v2-dark.svg') }}' : '{{ Storage::url('ui/more-than-green-v2.svg') }}'"
                 alt="more-than-green"
         />
     @elseif ($this->invalidKod)

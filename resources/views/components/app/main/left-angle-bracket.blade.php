@@ -14,7 +14,7 @@
                 dusk="less-than-green"
                 @click="$dispatch('clear')"
                 class="chevron h-full w-10 cursor-pointer lg:w-11 xl:w-12"
-                :src="$store.theme.dark ? '{{ Storage::url('ui/less-than-green-dark.svg') }}' : '{{ Storage::url('ui/less-than-green.svg') }}'"
+                :src="$store.theme.dark ? '{{ Storage::url('ui/less-than-green-v2-dark.svg') }}' : '{{ Storage::url('ui/less-than-green-v2.svg') }}'"
                 alt="less-than-green"
         />
     @elseif ($this->invalidKod)
