@@ -47,7 +47,7 @@
         "filament/spatie-laravel-settings-plugin": "^3.2",
         "flowframe/laravel-trend": "^0.4.0",
         "google-gemini-php/laravel": "^2.0.1",
-        "google/cloud-vision": "^1.10.3",
+        "google/cloud-vision": "^2.0",
         "guava/filament-knowledge-base": "^1.13",
         "hisorange/browser-detect": "^5.0",
         "hugomyb/filament-media-action": "^3.1",

@@ -27,8 +27,6 @@ final readonly class OcrService
         try {
             $imageContent = $file->get();
             if (in_array($mime, $this->geminiService->getAcceptableMimes(), true)) {
-                // Get file content directly
-
                 // Handle SVG conversion if needed
                 if ($mime === 'image/svg+xml') {
                     $imageContent = $this->convertSvg($imageContent);

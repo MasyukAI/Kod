@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2edeec856cbceaa86121f5e148bd1be7",
+    "content-hash": "e834a942a623284b2c887650d07d92ad",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -5444,16 +5444,16 @@
         },
         {
             "name": "google/cloud-vision",
-            "version": "v1.10.3",
+            "version": "v2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-cloud-php-vision.git",
-                "reference": "8d01d61c04571e2cf85f6823af45f9fcbe693b9f"
+                "reference": "109e6345350772e7f4579cb43e12f37acc079bcd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-cloud-php-vision/zipball/8d01d61c04571e2cf85f6823af45f9fcbe693b9f",
-                "reference": "8d01d61c04571e2cf85f6823af45f9fcbe693b9f",
+                "url": "https://api.github.com/repos/googleapis/google-cloud-php-vision/zipball/109e6345350772e7f4579cb43e12f37acc079bcd",
+                "reference": "109e6345350772e7f4579cb43e12f37acc079bcd",
                 "shasum": ""
             },
             "require": {
@@ -5496,9 +5496,9 @@
             ],
             "description": "Cloud Vision Client for PHP",
             "support": {
-                "source": "https://github.com/googleapis/google-cloud-php-vision/tree/v1.10.3"
+                "source": "https://github.com/googleapis/google-cloud-php-vision/tree/v2.0.1"
             },
-            "time": "2025-01-24T21:24:06+00:00"
+            "time": "2025-05-09T21:18:44+00:00"
         },
         {
             "name": "google/common-protos",
