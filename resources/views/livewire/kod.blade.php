@@ -65,7 +65,7 @@
                 x-transition:leave-start="scale-100 opacity-100"
                 x-transition:leave-end="scale-50 opacity-0"
             >
-                {{ $hint }}
+                {!! $hint !!}
             </div>
         </div>
 

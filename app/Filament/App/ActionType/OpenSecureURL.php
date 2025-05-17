@@ -176,6 +176,11 @@ final class OpenSecureURL implements ActionTypeInterface
             $kod->action->value;
         $hostName = UrlParser::urlToHost('https://'.$fullUrl);
 
+        if ($kod->preset_id && $kod->preset->sub) {
+            $imagePath = Storage::url('ui/presets/' . strtolower($kod->preset->sub) . '.svg');
+            return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.$imagePath.'" alt="'.$hostName.'" class="ml-1 h-4 w-4" /></span>');
+        }
+
         return 'Go to '.$hostName;
     }
 
