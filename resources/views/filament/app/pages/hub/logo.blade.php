@@ -3,25 +3,27 @@
 
     $lightImageUrl = $record->hasMedia('hub-logos-light')
         ? $record->getFirstMediaUrl('hub-logos-light') . '?v=' . now()->timestamp
-        : Storage::url('ui/logo.png');
+        : Storage::url('ui/logo-v2.png');
 
     $darkImageUrl = $record->hasMedia('hub-logos-dark')
         ? $record->getFirstMediaUrl('hub-logos-dark') . '?v=' . now()->timestamp
-        : Storage::url('ui/logo-dark.png');
+        : Storage::url('ui/logo-v2-dark.png');
 @endphp
 
 <div>
     <div class="flex flex-col gap-6 sm:flex-row sm:gap-8">
         {{-- Light Mode Logo --}}
         <div class="flex-1 rounded-lg bg-white dark:bg-white px-10 pb-5 text-center">
-            <h3 class="py-2 text-sm font-medium text-black">Light Mode Logo</h3>
+            <h3 class="py-5 text-sm font-medium text-black">Light Mode Logo</h3>
             <img
                 @class([
                     'm-auto my-8 dark:bg-white bg-white',
                     // Avatar styling with better fit
-                    'h-28 w-28 rounded-full border border-gray-400 object-contain transition-all duration-200' => $record->hubZone?->is_avatar,
+                    'h-24 w-24 rounded-full border border-gray-400 object-contain transition-all duration-200' => $record->hubZone?->is_avatar,
                     // Default logo styling
-                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar,
+                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar && !str_contains($lightImageUrl, 'logo-v2'),
+                    // Logo-v2 styling with max width 256px
+                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[160px] object-contain' => !$record->hubZone?->is_avatar && str_contains($lightImageUrl, 'logo-v2'),
                 ])
                 src="{{ $lightImageUrl }}"
                 alt="Light Mode Logo"
@@ -51,14 +53,16 @@
 
         {{-- Dark Mode Logo --}}
         <div class="flex-1 rounded-lg bg-black dark:bg-black px-10 pb-5 text-center">
-            <h3 class="py-2 text-sm font-medium text-white">Dark Mode Logo</h3>
+            <h3 class="py-5 text-sm font-medium text-white">Dark Mode Logo</h3>
             <img
                 @class([
                     'm-auto my-8 bg-black dark:bg-black',
                     // Avatar styling with better fit
-                    'h-28 w-28 rounded-full border border-gray-100 object-contain ransition-all duration-200' => $record->hubZone?->is_avatar,
+                    'h-24 w-24 rounded-full border border-gray-100 object-contain transition-all duration-200' => $record->hubZone?->is_avatar,
                     // Default logo styling
-                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar,
+                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$record->hubZone?->is_avatar && !str_contains($darkImageUrl, 'logo-v2'),
+                    // Logo-v2 styling with max width 256px
+                    'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[160px] object-contain' => !$record->hubZone?->is_avatar && str_contains($darkImageUrl, 'logo-v2'),
                 ])
                 src="{{ $darkImageUrl }}"
                 alt="Dark Mode Logo"
