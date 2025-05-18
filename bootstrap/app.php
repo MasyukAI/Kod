@@ -15,9 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->validateCsrfTokens(except: [
-            'http://kod.test',
-            'http://kod.to',
-            'http://kod.my',
+            '/',
         ]);
         $middleware->append(App\Http\Middleware\ApplyUserSettings::class);
         $middleware->replace(
