@@ -184,8 +184,6 @@ final class Kod extends Component
             return;
         }
 
-        dd('Kod is not secure');
-
         // 5. Non-secure Kod => free to execute. Forget log from cache and proceed.
         if ($logId) {
             Cache::forget($sessionCacheKey);
