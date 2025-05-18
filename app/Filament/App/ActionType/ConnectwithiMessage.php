@@ -10,7 +10,9 @@ use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -142,7 +144,10 @@ final class ConnectwithiMessage implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'Connect with iMessage';
+        $imagePath = 'ui/presets/imessage.svg';
+
+        return Storage::exists($imagePath) ?
+            Blade::render('<span class="inline-flex items-center">Connect with iMessage <img src="'.Storage::url($imagePath).'" alt="iMessage" class="ml-2 h-4 w-4" /></span>') : 'Connect with iMessage';
     }
 
     public static function goToUrl($kod): string

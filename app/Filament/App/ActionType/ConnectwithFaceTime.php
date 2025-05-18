@@ -9,7 +9,9 @@ use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
@@ -123,6 +125,9 @@ final class ConnectwithFaceTime implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'Connect with FaceTime';
+        $imagePath = 'ui/presets/facetime.svg';
+
+        return Storage::exists($imagePath) ?
+            Blade::render('<span class="inline-flex items-center">Connect with FaceTime <img src="'.Storage::url($imagePath).'" alt="FaceTime" class="ml-2 h-4 w-4" /></span>') : 'Connect with FaceTime';
     }
 }

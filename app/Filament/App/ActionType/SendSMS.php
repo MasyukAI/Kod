@@ -8,7 +8,9 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
 use Stevebauman\Location\Facades\Location;
@@ -90,7 +92,10 @@ final class SendSMS implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'Send SMS';
+        $imagePath = 'ui/presets/sms.svg';
+
+        return Storage::exists($imagePath) ?
+            Blade::render('<span class="inline-flex items-center">Send SMS <img src="'.Storage::url($imagePath).'" alt="SMS" class="ml-2 h-4 w-4" /></span>') : 'Send SMS';
     }
 
     public static function goToUrl($kod): string

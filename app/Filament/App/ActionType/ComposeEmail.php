@@ -8,6 +8,8 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 final class ComposeEmail implements ActionTypeInterface
@@ -67,6 +69,9 @@ final class ComposeEmail implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'Compose Email';
+        $imagePath = 'ui/presets/email.svg';
+
+        return Storage::exists($imagePath) ?
+            Blade::render('<span class="inline-flex items-center">Compose Email <img src="'.Storage::url($imagePath).'" alt="Email" class="ml-2 h-4 w-4" /></span>') : 'Compose Email';
     }
 }

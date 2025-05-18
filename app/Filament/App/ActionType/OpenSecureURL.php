@@ -184,10 +184,8 @@ final class OpenSecureURL implements ActionTypeInterface
             }
         }
         
-        // If not preset or preset image doesn't exist, try to use hostname-based image
-        $domainName = self::extractWebName('https://'.$hostName);
-        if ($domainName) {
-            $domainImagePath = 'ui/presets/' . strtolower($domainName) . '.svg';
+        if ($hostName) {
+            $domainImagePath = 'ui/presets/' . strtolower($hostName) . '.svg';
             if (Storage::exists($domainImagePath)) {
                 return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }

@@ -8,7 +8,9 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use libphonenumber\PhoneNumberType as libPhoneNumberType;
@@ -140,6 +142,9 @@ final class MakeCall implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'Make Call';
+        $imagePath = 'ui/presets/call.svg';
+
+        return Storage::exists($imagePath) ?
+            Blade::render('<span class="inline-flex items-center">Make Call <img src="'.Storage::url($imagePath).'" alt="Call" class="ml-2 h-4 w-4" /></span>') : 'Make Call';
     }
 }

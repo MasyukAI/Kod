@@ -110,7 +110,21 @@ final class OpenURL implements ActionTypeInterface
             ($kod->preset->prefix ? $kod->preset->prefix.$kod->action->value : $kod->action->value.$kod->preset->suffix) :
             $kod->action->value;
         $hostName = UrlParser::urlToHost('http://'.$fullUrl);
+        
+        if ($hostName) {
+            $domainImagePath = 'ui/presets/' . strtolower($hostName) . '.svg';
+            if (Storage::exists($domainImagePath)) {
+            return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
+            } else {
+            // Use default url.svg if domain image doesn't exist
+            $defaultImagePath = 'ui/presets/url.svg';
+            if (Storage::exists($defaultImagePath)) {
+                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($defaultImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
+            }
+            }
+        }
 
+        // Fallback to just text if no image is available
         return 'Go to '.$hostName;
     }
 

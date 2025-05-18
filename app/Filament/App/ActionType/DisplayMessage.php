@@ -7,6 +7,8 @@ namespace App\Filament\App\ActionType;
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Get;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Storage;
 use FilamentTiptapEditor\Enums\TiptapOutput;
 use FilamentTiptapEditor\TiptapEditor;
 
@@ -52,6 +54,9 @@ final class DisplayMessage implements ActionTypeInterface
 
     public static function setHint($kod): string
     {
-        return 'Display Message';
+        $imagePath = 'ui/presets/message.svg';
+
+        return Storage::exists($imagePath) ?
+            Blade::render('<span class="inline-flex items-center">Display Message <img src="'.Storage::url($imagePath).'" alt="Message" class="ml-2 h-4 w-4" /></span>') : 'Display Message';
     }
 }
