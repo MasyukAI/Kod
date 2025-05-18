@@ -7,7 +7,7 @@
     <!-- Settings Gear Icon -->
     <button
         type="button"
-        class="settings-button hover:text-neutral-700 dark:hover:text-gray-300 transition-transform duration-300 ease-in-out hover:rotate-45"
+        class="settings-button hover:text-kod-dark dark:hover:text-kod transition-transform duration-300 ease-in-out hover:rotate-45 hover:scale-105"
         aria-label="Settings"
     >
         <svg class="lg:h-5 lg:w-5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -31,30 +31,30 @@
         x-transition:leave-end="opacity-0 scale-95"
     >
         <!-- Settings Card -->
-        <div class="rounded-md shadow-lg ring-1 ring-black ring-opacity-5 backdrop-blur-md bg-white/90 dark:bg-black/90 p-4 border dark:border-gray-800 overflow-hidden">
+        <div class="rounded-md shadow-xl ring-1 ring-black ring-opacity-5 backdrop-blur-md bg-kod-bg-dark dark:bg-kod-bg p-4 border dark:border-transparent border-slate-200 overflow-hidden">
             <div class="text-center mb-3 pb-2 border-b dark:border-gray-700">
-                <h3 class="text-sm font-medium text-gray-900 dark:text-white">Appearance</h3>
+                <h3 class="text-sm font-medium text-white dark:text-gray-900">Appearance</h3>
             </div>
             
             <div class="space-y-3">
                 <!-- Dark Mode Toggle -->
                 <div class="flex items-center justify-between group">
                     <div class="flex items-center">
-                        <svg class="h-4 w-4 mr-2 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="h-4 w-4 mr-2 text-white dark:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                                   x-bind:d="!isDarkMode 
                                     ? 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z'
                                     : 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z'">
                             </path>
                         </svg>
-                        <label class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                        <label class="text-sm font-medium text-white dark:text-gray-700 group-hover:text-kod-bg-light dark:group-hover:text-kod-bg-darker transition-colors">
                             <span>Dark Mode</span>
                         </label>
                     </div>
                     <button 
                         @click="toggleDarkMode" 
                         class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
-                        :class="isDarkMode ? 'bg-green-600 group-hover:bg-green-700' : 'bg-gray-200 dark:bg-gray-700 group-hover:bg-gray-300 dark:group-hover:bg-gray-600'"
+                        :class="isDarkMode ? 'bg-kod hover:bg-kod-dark' : 'bg-kod-dark hover:bg-kod'"
                     >
                         <span class="sr-only">Toggle Dark Mode</span>
                         <span 
@@ -67,7 +67,7 @@
                 <!-- Matrix Animation Toggle -->
                 <div class="flex items-center justify-between group">
                     <div class="flex items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="h-4 w-4 mr-2 text-gray-600 dark:text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="h-4 w-4 mr-2 text-white dark:text-gray-700">
                             <style>
                                 @keyframes fall {
                                     0% { transform: translateY(-50%); opacity: 0.1; }
@@ -77,7 +77,7 @@
                                 .matrix-char {
                                     font-family: 'Courier New', monospace;
                                     font-size: 5px; /* Slightly larger for visibility */
-                                    fill: currentColor; /* text-gray-600 (black) in light mode, dark:text-gray-300 (white-ish) in dark mode */
+                                    fill: currentColor; /* text-white in light mode, text-gray-700 in dark mode */
                                     animation: fall 1.2s linear infinite;
                                     text-anchor: middle;
                                 }
@@ -92,14 +92,14 @@
                             <text x="18" y="0" class="matrix-char char3">0</text>
                             <text x="24" y="0" class="matrix-char char4">ナ</text>
                         </svg>
-                        <label class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                        <label class="text-sm font-medium text-white dark:text-gray-700 group-hover:text-kod-bg-light dark:group-hover:text-kod-bg-darker transition-colors">
                             Kod Effect
                         </label>
                     </div>
                     <button 
                         @click="toggleMatrix" 
                         class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
-                        :class="isMatrixEnabled ? 'bg-green-600 group-hover:bg-green-700' : 'bg-gray-200 dark:bg-gray-700 group-hover:bg-gray-300 dark:group-hover:bg-gray-600'"
+                        :class="isMatrixEnabled ? 'bg-kod hover:bg-kod-dark' : 'bg-kod-dark hover:bg-kod'"
                     >
                         <span class="sr-only">Toggle Matrix Effect</span>
                         <span 
