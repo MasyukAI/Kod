@@ -68,7 +68,7 @@
                 <!-- About Link -->
                 <div class="overflow-hidden">
                     <a href="https://about.{{  config('filament.domain') }}/howkodworks" class="block w-full px-4 py-2 text-sm font-medium text-white dark:text-black hover:bg-kod-bg-darker dark:hover:bg-kod-bg-light transition-all duration-150 hover:pl-6 hover:font-semibold border-l-4 border-transparent hover:border-kod-dark dark:hover:border-kod">
-                        How Kod Works
+                        How KOD Works
                     </a>
                 </div>
                 
@@ -100,12 +100,12 @@
                     onclick="document.getElementById('logo-dialog').showModal()"
                 />
 
-                <h1 class="text-center text-2xl font-extrabold">
+                <h1 class="text-center text-2xl">
                     <div class="font-sans font-semibold">Saiffil Fariz</div>
                     <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
                         <span class="kod-value-style inline-flex items-center">
                             <x-gmdi-chevron-left-r class="h-4 w-4 dark:text-kod-dark text-black" />
-                                <span class="align-middle root-kod text-sm">{{ strtolower($inputKod) }}</span>
+                                <span class="align-middle text-sm font-normal text-slate-500 dark:text-slate-400">{{ strtolower($inputKod) }}</span>
                             <x-gmdi-chevron-right-r class="h-4 w-4 dark:text-kod-dark text-black" />
                         </span>
                     </a>
