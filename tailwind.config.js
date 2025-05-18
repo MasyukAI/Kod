@@ -15,7 +15,9 @@ export default {
         extend: {
             colors: {
                 'kod-bg-dark': '#002921',
+                'kod-bg-darker': '#001a14', // Darker variant
                 'kod-bg': '#d8f3dc',
+                'kod-bg-light': '#e8fff0', // Lighter variant
                 'kod-dark' : '#b8ff00',
                 'kod' : '#008000',
             },
