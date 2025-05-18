@@ -165,7 +165,7 @@ final class Share extends Component
     // Build sharing URLs dynamically using the custom share text.
     public function getSharingUrl($platform): string
     {
-        $url = "https://kod.to/{$this->record->kod}";
+        $url = "https://kod.to/{$this->record->fullKod}";
         // Combine your custom share text and the URL, separated by a newline or space as you prefer.
         $shareMessage = "$this->customShareText\n$url";
         // URL-encode the share message.

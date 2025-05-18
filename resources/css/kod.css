@@ -123,7 +123,7 @@ input.filled {
 
 .valid-pin {
     /*background-color: #000000 !important;*/
-    @apply dark:bg-black bg-white !important;
+    @apply dark:bg-kod-bg-dark bg-kod-bg !important;
     border-color: #00ff00;
     box-shadow: 0 0 0.6rem #00ff00;
     caret-color: transparent;

@@ -45,7 +45,6 @@
                             role="button"
                             aria-label="Share on {{ $config['name'] }}"
                             class="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg {{ $buttonClass }} text-white font-medium shadow-sm hover:shadow-md active:shadow-sm transition-all duration-200 transform hover:-translate-y-0.5"
-                            wire:click="trackShareClick('{{ $platform }}')"
                         >
                             <x-social-icon :platform="$platform" class="flex-shrink-0 w-5 h-5" />
                             <span class="text-sm">{{ $config['name'] }}</span>
