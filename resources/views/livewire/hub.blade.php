@@ -6,7 +6,7 @@
             <button 
                 @click="open = !open" 
                 title="Menu" 
-                class="inline-flex items-center rounded-md border dark:border-transparent border-slate-200 dark:bg-kod-bg bg-kod-bg-dark px-3 py-2 text-sm font-medium leading-4 dark:text-slate-800 text-white transition duration-150 ease-in-out dark:hover:text-black hover:text-slate-100 dark:hover:bg-kod-bg-light hover:bg-kod-bg-darker focus:outline-none transform hover:scale-105 shadow-md"
+                class="inline-flex items-center rounded-md border dark:border-transparent border-slate-200 dark:bg-kod-bg bg-kod-bg-dark px-1.5 py-1 text-sm font-medium leading-4 dark:text-slate-800 text-white transition duration-150 ease-in-out dark:hover:text-black hover:text-slate-100 dark:hover:bg-kod-bg-light hover:bg-kod-bg-darker focus:outline-none transform hover:scale-105 shadow-md"
             >
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="size-6">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>

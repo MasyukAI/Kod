@@ -6,7 +6,7 @@
 .fi-modal-window,
 .fi-section-content-ctn,
 .fi-ta-header-ctn {
-    @apply dark:bg-black bg-white !important;
+    @apply dark:bg-[#081c15] bg-[#b7e4c7] !important;
 }
 
 .fi-ta-content,
