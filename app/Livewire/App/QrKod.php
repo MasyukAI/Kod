@@ -92,7 +92,7 @@ class QrKod extends Component implements HasForms
                     Section::make([
                         Placeholder::make('qr')
                             ->hiddenLabel()
-                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.$this->qrCode().'" alt="qr" />')),
+                            ->content(fn (): HtmlString => new HtmlString('<img class="shadow-2xl shadow-gray-800 dark:shadow-gray-950" src="data:image/png;base64,'.$this->qrCode().'" alt="qr" />')),
                         Select::make('qr_id')
                             ->label('Theme')
                             ->options(fn () => Cache::remember('qr_theme', now()->addDays(7), function () {
