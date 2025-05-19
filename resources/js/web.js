@@ -1,5 +1,6 @@
 import '../css/web.css';
 import grapesjs from 'grapesjs';
+import basicBlocks from 'grapesjs-plugin-forms';
 
 /**
  * Renders a web project using GrapesJS
@@ -9,69 +10,142 @@ import grapesjs from 'grapesjs';
  * @param {string} baseUrl - Base URL for the footer link
  */
 function renderWebProject(projectData, pageTitle, baseUrl) {
-    // Initialize the editor
-    const editor = grapesjs.init({ 
+    const editor = grapesjs.init({
         headless: true,
-        allowScripts: true 
+        allowScripts: true,
+        plugins: [basicBlocks],
     });
-    
+
     try {
-        editor.loadProjectData(JSON.parse(projectData));
-        document.title = pageTitle;
+        let parsedData;
+        try {
+            parsedData = JSON.parse(projectData);
+        } catch (parseError) {
+            console.error('Failed to parse project data:', parseError);
+            document.body.innerHTML = '<div class="error">Error: Invalid project data</div>';
+            return;
+        }
+
+        editor.loadProjectData(parsedData);
+        document.title = pageTitle || 'Web Project';
 
         const html = editor.getHtml();
         const css = editor.getCss();
-        const doc = new DOMParser().parseFromString(html, 'text/html');
 
-        // Create a temporary body for batched DOM updates
-        const tempBody = document.createElement('body');
+        // Inject CSS
+        let styleElement = document.head.querySelector('style#kod-project-styles');
+        if (!styleElement) {
+            styleElement = document.createElement('style');
+            styleElement.id = 'kod-project-styles';
+            document.head.appendChild(styleElement);
+        }
+        styleElement.textContent = css;
 
-        // Set body attributes
-        Array.from(doc.body.attributes).forEach(attr => {
-            tempBody.setAttribute(attr.name, attr.value);
-        });
+        // Parse HTML to DOM
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
 
-        // Set body content
-        tempBody.innerHTML = doc.body.innerHTML;
+        // Prepare script collections
+        const allScripts = doc.querySelectorAll('script');
+        const importMaps = [];
+        const normalScripts = [];
 
-        // Explicitly append script tags to ensure they are included
-        const scripts = doc.body.getElementsByTagName('script');
-        Array.from(scripts).forEach(script => {
+        allScripts.forEach(script => {
             const newScript = document.createElement('script');
+
+            // Copy all attributes
+            for (const attr of script.attributes) {
+                newScript.setAttribute(attr.name, attr.value);
+            }
+
+            // Add src or textContent
             if (script.src) {
                 newScript.src = script.src;
-            } else {
+            } else if (script.textContent.trim()) {
                 newScript.textContent = script.textContent;
             }
-            tempBody.appendChild(newScript);
+
+            // Remove original from doc
+            script.remove();
+
+            // Categorize
+            if (script.type === 'importmap') {
+                importMaps.push(newScript);
+            } else {
+                normalScripts.push(newScript);
+            }
         });
+
+        // Set body attributes
+        const newBody = document.createElement('div');
+        newBody.innerHTML = doc.body.innerHTML;
+
+        if (doc.body.hasAttributes()) {
+            const attrs = doc.body.attributes;
+            for (let i = 0; i < attrs.length; i++) {
+                const attr = attrs[i];
+                if (attr.name === 'class') {
+                    const current = document.body.className.split(' ').filter(Boolean);
+                    const incoming = attr.value.split(' ').filter(Boolean);
+                    document.body.className = [...new Set([...current, ...incoming])].join(' ');
+                } else {
+                    document.body.setAttribute(attr.name, attr.value);
+                }
+            }
+        }
+
+        // Clear and rebuild body
+        document.body.innerHTML = '';
+        Array.from(newBody.children).forEach(child => {
+            document.body.appendChild(child);
+        });
+
+        // Inject import maps first
+        importMaps.forEach(script => {
+            document.head.appendChild(script);
+        });
+
+        // Helper: inject normal scripts sequentially
+        function injectScriptsSequentially(scripts) {
+            if (scripts.length === 0) return;
+
+            const script = scripts.shift();
+            const next = () => injectScriptsSequentially(scripts);
+
+            if (script.src || script.type === 'module') {
+                script.onload = next;
+                script.onerror = next;
+                document.body.appendChild(script);
+            } else {
+                document.body.appendChild(script);
+                next();
+            }
+        }
+
+        // Delay to ensure import maps are parsed
+        setTimeout(() => {
+            injectScriptsSequentially(normalScripts);
+        }, 0);
 
         // Add footer
         const footer = document.createElement('div');
         footer.className = 'kod-micro-footer';
         footer.innerHTML = `<a href="${baseUrl}" target="_blank">< Kod ></a>`;
-        tempBody.appendChild(footer);
+        document.body.appendChild(footer);
 
-        // Update body in one go
-        document.body.replaceWith(tempBody);
-
-        // Update styles
-        let styleElement = document.head.querySelector('style');
-        if (!styleElement) {
-            styleElement = document.createElement('style');
-            document.head.appendChild(styleElement);
+        // Clean URL
+        try {
+            window.history.replaceState({}, document.title,
+                window.location.href.replace(/\/*\?web$/, ''));
+        } catch (err) {
+            console.warn('Could not update URL:', err);
         }
 
-        styleElement.textContent = css;
-        
-        // Clean up URL
-        window.history.replaceState({}, document.title, 
-            window.location.href.replace(/\/*\?web$/, ''));
-        
     } catch (e) {
-        console.error('Error loading project data:', e);
+        console.error('Error rendering project:', e);
+        document.body.innerHTML += '<div class="error">Error rendering project</div>';
     }
 }
 
-// Export the function globally
+// Expose globally
 window.renderWebProject = renderWebProject;

@@ -25,6 +25,8 @@
     },
     "dependencies": {
         "grapesjs": "^0.22.7",
+        "grapesjs-blocks-basic": "^1.0.2",
+        "grapesjs-plugin-forms": "^2.0.6",
         "puppeteer": "^24.8.1",
         "shiki": "^1.29.2",
         "tesseract.js": "^6.0.0",
