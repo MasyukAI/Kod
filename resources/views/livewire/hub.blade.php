@@ -92,7 +92,10 @@
                         'm-auto mt-10 mb-4 cursor-pointer',
                         'h-24 w-24 rounded-full border border-gray-400 dark:border-gray-100 object-contain bg-kod-bg dark:bg-kod-bg-dark transition-all duration-200' => $kod->hubZone?->is_avatar,
                         'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[300px]' => !$kod->hubZone?->is_avatar && !str_contains($lightLogoUrl, 'logo-v2') && !str_contains($darkLogoUrl, 'logo-v2'),
-                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[160px] object-contain' => !$kod->hubZone?->is_avatar && (str_contains($lightLogoUrl, 'logo-v2') || str_contains($darkLogoUrl, 'logo-v2')),
+                        'max-h-[150px] min-h-[50px] min-w-[100px] max-w-[160px] object-contain
+                        filter drop-shadow-[4px_4px_6px_rgba(0,0,0,0.5)]
+                        dark:drop-shadow-[4px_4px_6px_rgba(255,255,255,0.2)]' 
+                            => !$kod->hubZone?->is_avatar && (str_contains($lightLogoUrl, 'logo-v2') || str_contains($darkLogoUrl, 'logo-v2')),
                     ])
                     :src="$store.theme.dark ? '{{ $darkLogoUrl }}' : '{{ $lightLogoUrl }}'"
                     alt="Kod"

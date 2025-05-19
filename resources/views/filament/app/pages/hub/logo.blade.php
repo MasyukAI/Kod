@@ -13,11 +13,11 @@
 <div>
     <div class="flex flex-col gap-6 sm:flex-row sm:gap-8">
         {{-- Light Mode Logo --}}
-        <div class="flex-1 rounded-lg bg-white dark:bg-white px-10 pb-5 text-center">
+        <div class="flex-1 rounded-lg bg-[#d8f3dc] px-10 pb-5 text-center border-[#002921] border shadow-xl">
             <h3 class="py-5 text-sm font-medium text-black">Light Mode Logo</h3>
             <img
                 @class([
-                    'm-auto my-8 dark:bg-white bg-white',
+                    'm-auto my-8',
                     // Avatar styling with better fit
                     'h-24 w-24 rounded-full border border-gray-400 object-contain transition-all duration-200' => $record->hubZone?->is_avatar,
                     // Default logo styling
@@ -52,11 +52,11 @@
         </div>
 
         {{-- Dark Mode Logo --}}
-        <div class="flex-1 rounded-lg bg-black dark:bg-black px-10 pb-5 text-center">
+        <div class="flex-1 rounded-lg bg-[#002921] px-10 pb-5 text-center border-[#d8f3dc] border shadow-xl">
             <h3 class="py-5 text-sm font-medium text-white">Dark Mode Logo</h3>
             <img
                 @class([
-                    'm-auto my-8 bg-black dark:bg-black',
+                    'm-auto my-8',
                     // Avatar styling with better fit
                     'h-24 w-24 rounded-full border border-gray-100 object-contain transition-all duration-200' => $record->hubZone?->is_avatar,
                     // Default logo styling
