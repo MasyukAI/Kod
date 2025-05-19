@@ -35,7 +35,6 @@ final class KodResource extends Resource
                     ->relationship('user', 'name')
                     ->required(),
                 TextInput::make('parent_id')
-                    ->numeric()
                     ->default(null),
                 TextInput::make('preset_id')
                     ->numeric()
