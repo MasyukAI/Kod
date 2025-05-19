@@ -1,12 +1,15 @@
 .fi-simple-main,
 .fi-topbar nav,
-.fi-ta-record,
 .fi-sidebar,
 .fi-sidebar-header,
 .fi-modal-window,
 .fi-section-content-ctn,
 .fi-ta-header-ctn {
     @apply dark:bg-[#081c15] bg-[#b7e4c7] !important;
+}
+
+.fi-ta-record {
+    @apply bg-white dark:bg-[#081c15];
 }
 
 .fi-ta-content,

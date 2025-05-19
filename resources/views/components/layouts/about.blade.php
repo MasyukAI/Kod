@@ -53,6 +53,7 @@
                     <img
                         alt="logo"
                         :src="$store.theme.dark ? '{{ Storage::url('ui/logo-v2-dark.png') }}' : '{{ Storage::url('ui/logo-v2.png') }}'"
+                        class="filter drop-shadow-[2px_2px_4px_rgba(0,0,0,0.2)] dark:drop-shadow-[2px_2px_6px_rgba(255,255,255,0.2)]"
                         style="height: 1.75rem"
                     />
                 </a>
