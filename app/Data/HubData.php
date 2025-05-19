@@ -14,6 +14,7 @@ final class HubData extends Data
 {
     /**
      * @param string $id
+     * @param string $name
      * @param string|null $desc
      * @param bool $is_active
      * @param bool $is_test
@@ -26,6 +27,7 @@ final class HubData extends Data
      */
     public function __construct(
         public string $id,
+        public string $name,
         public ?string $desc,
         public bool $is_active,
         public bool $is_test,
@@ -49,6 +51,7 @@ final class HubData extends Data
         // Create with base properties
         $data = new self(
             id: $model->id,
+            name: $model->name,
             desc: $model->desc,
             is_active: $model->is_active,
             is_test: $model->is_test,

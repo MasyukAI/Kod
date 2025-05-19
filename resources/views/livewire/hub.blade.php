@@ -101,7 +101,7 @@
                 />
 
                 <h1 class="text-center text-2xl">
-                    <div class="font-sans font-semibold">Saiffil Fariz</div>
+                    <div class="font-sans font-semibold">{{ $kod->name }}</div>
                     <a href="{{ config('app.url') . '/' . $inputKod }}" target="_blank">
                         <span class="kod-value-style inline-flex items-center">
                             <x-gmdi-chevron-left-r class="h-4 w-4 dark:text-kod-dark text-black" />

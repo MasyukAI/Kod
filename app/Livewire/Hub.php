@@ -184,6 +184,7 @@ final class Hub extends Component
                 $model = KodModel::withoutGlobalScope('owner')
                     ->select([
                         'id',
+                        'name',
                         'desc',
                         'is_active',
                         'is_test',
