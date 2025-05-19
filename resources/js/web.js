@@ -10,7 +10,10 @@ import grapesjs from 'grapesjs';
  */
 function renderWebProject(projectData, pageTitle, baseUrl) {
     // Initialize the editor
-    const editor = grapesjs.init({ headless: true });
+    const editor = grapesjs.init({ 
+        headless: true,
+        allowScripts: true 
+    });
     
     try {
         editor.loadProjectData(JSON.parse(projectData));
@@ -30,6 +33,18 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
 
         // Set body content
         tempBody.innerHTML = doc.body.innerHTML;
+
+        // Explicitly append script tags to ensure they are included
+        const scripts = doc.body.getElementsByTagName('script');
+        Array.from(scripts).forEach(script => {
+            const newScript = document.createElement('script');
+            if (script.src) {
+                newScript.src = script.src;
+            } else {
+                newScript.textContent = script.textContent;
+            }
+            tempBody.appendChild(newScript);
+        });
 
         // Add footer
         const footer = document.createElement('div');

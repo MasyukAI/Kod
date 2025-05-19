@@ -9,7 +9,7 @@
         @vite('resources/js/web.js')
     </head>
     <body>
-        {!! $slot !!}
+        {{ $slot }}
         @livewireScriptConfig
     </body>
 </html>
