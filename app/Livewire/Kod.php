@@ -232,11 +232,10 @@ final class Kod extends Component
      */
     public function render()
     {
-        if ($this->kod && $this->kod->isWebType() && $this->directLink && $this->kod->is_active && request()->has('web')) {
-            // Make sure we're passing the right variable name expected by the template
+        if ($this->kod && $this->kod->isWebType() && $this->directLink && $this->kod->is_active && (!$this->kod->is_secure || ($this->kod->is_secure && request()->has('web')))) {
             return view('web/web', [
                 'projectData' => $this->kod->action->message,
-                'pageTitle' => $this->kod->action->name.' - < '.$this->inputKod.' >',
+                'pageTitle' => $this->kod->action->name . ' - < ' . $this->inputKod . ' >',
             ])->layout('components.layouts.web');
         }
 
