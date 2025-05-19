@@ -41,42 +41,11 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
         }
         styleElement.textContent = css;
 
-        // Parse HTML to DOM
+        // Parse HTML
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
 
-        // Prepare script collections
-        const allScripts = doc.querySelectorAll('script');
-        const importMaps = [];
-        const normalScripts = [];
-
-        allScripts.forEach(script => {
-            const newScript = document.createElement('script');
-
-            // Copy all attributes
-            for (const attr of script.attributes) {
-                newScript.setAttribute(attr.name, attr.value);
-            }
-
-            // Add src or textContent
-            if (script.src) {
-                newScript.src = script.src;
-            } else if (script.textContent.trim()) {
-                newScript.textContent = script.textContent;
-            }
-
-            // Remove original from doc
-            script.remove();
-
-            // Categorize
-            if (script.type === 'importmap') {
-                importMaps.push(newScript);
-            } else {
-                normalScripts.push(newScript);
-            }
-        });
-
-        // Set body attributes
+        // Inject content body
         const newBody = document.createElement('div');
         newBody.innerHTML = doc.body.innerHTML;
 
@@ -94,38 +63,13 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
             }
         }
 
-        // Clear and rebuild body
         document.body.innerHTML = '';
         Array.from(newBody.children).forEach(child => {
             document.body.appendChild(child);
         });
 
-        // Inject import maps first
-        importMaps.forEach(script => {
-            document.head.appendChild(script);
-        });
-
-        // Helper: inject normal scripts sequentially
-        function injectScriptsSequentially(scripts) {
-            if (scripts.length === 0) return;
-
-            const script = scripts.shift();
-            const next = () => injectScriptsSequentially(scripts);
-
-            if (script.src || script.type === 'module') {
-                script.onload = next;
-                script.onerror = next;
-                document.body.appendChild(script);
-            } else {
-                document.body.appendChild(script);
-                next();
-            }
-        }
-
-        // Delay to ensure import maps are parsed
-        setTimeout(() => {
-            injectScriptsSequentially(normalScripts);
-        }, 0);
+        // Inject scripts safely
+        processAndInjectScripts(doc);
 
         // Add footer
         const footer = document.createElement('div');
@@ -145,6 +89,76 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
         console.error('Error rendering project:', e);
         document.body.innerHTML += '<div class="error">Error rendering project</div>';
     }
+}
+
+/**
+ * Safely processes and injects scripts in correct order
+ * Handles importmap, modules, externals, and inline
+ */
+function processAndInjectScripts(doc) {
+    const allScripts = Array.from(doc.querySelectorAll('script'));
+    const importMapScripts = [];
+    const externalScripts = [];
+    const moduleScripts = [];
+    const inlineScripts = [];
+
+    allScripts.forEach(script => {
+        const newScript = document.createElement('script');
+
+        // Copy attributes
+        for (const attr of script.attributes) {
+            newScript.setAttribute(attr.name, attr.value);
+        }
+
+        // Content
+        if (script.src) {
+            newScript.src = script.src;
+        } else if (script.textContent.trim()) {
+            newScript.textContent = script.textContent;
+        }
+
+        // Remove from doc
+        script.remove();
+
+        // Sort
+        if (newScript.type === 'importmap') {
+            importMapScripts.push(newScript);
+        } else if (newScript.type === 'module') {
+            moduleScripts.push(newScript);
+        } else if (newScript.src) {
+            externalScripts.push(newScript);
+        } else {
+            inlineScripts.push(newScript);
+        }
+    });
+
+    // 1. Inject import maps immediately
+    importMapScripts.forEach(s => document.head.appendChild(s));
+
+    // 2. Load external scripts (src) sequentially
+    function loadScriptsSequentially(scripts, callback) {
+        if (!scripts.length) {
+            callback();
+            return;
+        }
+
+        const script = scripts.shift();
+        script.onload = () => loadScriptsSequentially(scripts, callback);
+        script.onerror = () => {
+            console.warn('Failed to load script:', script.src);
+            loadScriptsSequentially(scripts, callback);
+        };
+        document.head.appendChild(script);
+    }
+
+    // 3. Once externals are ready, load inline and modules
+    loadScriptsSequentially([...externalScripts], () => {
+        // Inline scripts
+        inlineScripts.forEach(s => document.body.appendChild(s));
+
+        // Module scripts
+        moduleScripts.forEach(s => document.body.appendChild(s));
+    });
 }
 
 // Expose globally
