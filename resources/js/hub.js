@@ -65,6 +65,11 @@ Alpine.store('theme', {
         if (localStorage.getItem('theme') !== 'system') {
             localStorage.setItem('theme', this.dark ? 'dark' : 'light');
         }
+        
+        // Dispatch a custom event that components can listen for
+        window.dispatchEvent(new CustomEvent('theme-changed', {
+            detail: { theme: localStorage.getItem('theme') }
+        }));
     },
 });
 
@@ -72,12 +77,32 @@ Alpine.data('themeSwitch', () => ({
     theme: localStorage.getItem('theme') || 'system',
     
     init() {
+        // Initialize theme based on the current store value
+        this.syncWithStore();
+        
         // Add listener for system preference changes
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
             if (this.theme === 'system') {
                 this.$store.theme.setTheme('system');
             }
         });
+        
+        // Listen for changes in localStorage (from other parts of the app)
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'theme') {
+                this.syncWithStore();
+            }
+        });
+        
+        // Listen for custom theme change events
+        window.addEventListener('theme-changed', () => {
+            this.syncWithStore();
+        });
+    },
+    
+    syncWithStore() {
+        // Sync with the current theme state in localStorage
+        this.theme = localStorage.getItem('theme') || 'system';
     },
     
     setTheme(mode) {

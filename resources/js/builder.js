@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fromElement: false,
     storageManager: false,
     height: '100vh',
+    allowScripts: true,
     selectorManager: { escapeName },
     plugins,
     pluginsOpts: {
