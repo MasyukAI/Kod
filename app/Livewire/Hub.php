@@ -211,23 +211,20 @@ final class Hub extends Component
                             ])
                             ->orderBy('hubs.sort')
                             ->with([
-                                'preset' => fn ($q) => $q->withoutGlobalScope('owner')->select(['id', 'sub']), // Always eager load preset
+                                'preset:id,sub',
                                 'action' => fn ($q) => $q
-                                    ->withoutGlobalScope('owner')
                                     ->select(['id', 'kod_id', 'action_type_id', 'is_active', 'value'])
                                     ->where('is_active', true)
-                                    ->with(['type' => fn ($q) => $q->withoutGlobalScope('owner')->select(['id', 'action'])])
+                                    ->with('type:id,action'),
                             ]),
 
                         // Media: only the two logo collections + minimal required fields
                         'media' => fn ($q) => $q
-                            ->withoutGlobalScope('owner')
                             ->select(['model_id', 'file_name', 'updated_at', 'collection_name'])
                             ->whereIn('collection_name', ['hub-logos-light', 'hub-logos-dark']),
 
                         // HubZone: only select the fields used in the blade template
                         'hubZone' => fn ($q) => $q
-                            ->withoutGlobalScope('owner')
                             ->select([
                                 'kod_id', 
                                 'is_avatar', 
