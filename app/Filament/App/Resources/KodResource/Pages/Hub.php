@@ -129,6 +129,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         return $form
             ->schema([
                 TiptapEditor::make('header')
+                    ->extraFieldWrapperAttributes(['class' => 'header-form'])
                     ->label('')
                     ->directory("kods/{$this->record->id}/hub-header")
                     ->output(TiptapOutput::Json)
