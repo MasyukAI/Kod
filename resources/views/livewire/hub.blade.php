@@ -161,8 +161,9 @@
 
 @script
     <script>
-        const pageTitle = @json($inputKod);
-        document.title = '< @' + pageTitle + ' >';
+        const inputKod = @json($inputKod);
+        const name = @json($kod->name);
+        document.title = name + ' ' + '< @' + inputKod + ' >';
     </script>
 @endscript
 
