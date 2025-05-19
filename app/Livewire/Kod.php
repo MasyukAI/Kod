@@ -531,9 +531,11 @@ final class Kod extends Component
     {
         $model = KodModel::withoutGlobalScope('owner')
             ->with([
-                'preset:id,prefix,suffix,sub',
-                'action:id,kod_id,action_type_id,value,message,name,is_active',
-                'action.type:id,key,protocol,action',
+                'preset' => fn ($q) => $q->withoutGlobalScope('owner')->select(['id', 'prefix', 'suffix', 'sub']),
+                'action' => fn ($q) => $q->withoutGlobalScope('owner')
+                    ->select(['id', 'kod_id', 'action_type_id', 'value', 'message', 'name', 'is_active']),
+                'action.type' => fn ($q) => $q->withoutGlobalScope('owner')
+                    ->select(['id', 'key', 'protocol', 'action']),
             ])
             ->select([
                 'id',

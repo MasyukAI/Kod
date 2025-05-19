@@ -200,6 +200,7 @@ final class Hub extends Component
                     ->with([
                         // Hub: only load necessary fields for the subs with their relations
                         'hub' => fn ($q) => $q
+                            ->withoutGlobalScope('owner')
                             ->select([
                                 'kods.id', 
                                 'kods.kod',
@@ -210,28 +211,32 @@ final class Hub extends Component
                             ])
                             ->orderBy('hubs.sort')
                             ->with([
-                                'preset' => fn ($q) => $q->select(['id', 'sub']), // Always eager load preset
+                                'preset' => fn ($q) => $q->withoutGlobalScope('owner')->select(['id', 'sub']), // Always eager load preset
                                 'action' => fn ($q) => $q
+                                    ->withoutGlobalScope('owner')
                                     ->select(['id', 'kod_id', 'action_type_id', 'is_active', 'value'])
                                     ->where('is_active', true)
-                                    ->with(['type' => fn ($q) => $q->select(['id', 'action'])])
+                                    ->with(['type' => fn ($q) => $q->withoutGlobalScope('owner')->select(['id', 'action'])])
                             ]),
 
                         // Media: only the two logo collections + minimal required fields
                         'media' => fn ($q) => $q
+                            ->withoutGlobalScope('owner')
                             ->select(['model_id', 'file_name', 'updated_at', 'collection_name'])
                             ->whereIn('collection_name', ['hub-logos-light', 'hub-logos-dark']),
 
                         // HubZone: only select the fields used in the blade template
-                        'hubZone' => fn ($q) => $q->select([
-                            'kod_id', 
-                            'is_avatar', 
-                            'header', 
-                            'footer', 
-                            'show_header', 
-                            'show_footer',
-                            'styles'
-                        ]),
+                        'hubZone' => fn ($q) => $q
+                            ->withoutGlobalScope('owner')
+                            ->select([
+                                'kod_id', 
+                                'is_avatar', 
+                                'header', 
+                                'footer', 
+                                'show_header', 
+                                'show_footer',
+                                'styles'
+                            ]),
                     ])
                     ->first();
                 
