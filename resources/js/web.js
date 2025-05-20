@@ -27,18 +27,13 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
         }
 
         editor.loadProjectData(parsedData);
-        document.title = pageTitle || 'Web Project';
+        document.title = pageTitle;
 
         const html = editor.getHtml();
         const css = editor.getCss();
 
         // Inject CSS
-        let styleElement = document.head.querySelector('style#kod-project-styles');
-        if (!styleElement) {
-            styleElement = document.createElement('style');
-            styleElement.id = 'kod-project-styles';
-            document.head.appendChild(styleElement);
-        }
+        let styleElement = document.head.querySelector('style');
         styleElement.textContent = css;
 
         // Parse HTML
