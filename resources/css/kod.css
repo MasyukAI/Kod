@@ -100,6 +100,14 @@ input.invalid-kod {
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
 }
 
+.fi-modal-window {
+    @apply dark:bg-kod-bg-dark bg-kod-bg !important;
+    @apply dark:text-white text-black !important;
+    @apply rounded-lg shadow-lg !important;
+    @apply border border-gray-300 dark:border-gray-700 !important;
+    @apply p-4 !important;
+}
+
 .fi-modal-close-overlay {
     @apply bg-black bg-opacity-90 !important;
 }
