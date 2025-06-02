@@ -99,6 +99,7 @@
         "stechstudio/filament-impersonate": "^3.15",
         "stevebauman/location": "^7.5",
         "stevebauman/purify": "^6.2",
+        "stripe/stripe-php": "^17.3",
         "tapp/filament-auditing": "^3.0",
         "ysfkaya/filament-phone-input": "^3.1"
     },
