@@ -39,7 +39,11 @@
             }
         }
         
-        document.addEventListener('DOMContentLoaded', initRender);
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(initRender, 1);
+        } else {
+            document.addEventListener('DOMContentLoaded', initRender);
+        }
     </script>
 </body>
 </html>
