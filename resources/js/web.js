@@ -10,6 +10,12 @@ import basicBlocks from 'grapesjs-plugin-forms';
  * @param {string} baseUrl - Base URL for the footer link
  */
 function renderWebProject(projectData, pageTitle, baseUrl) {
+    // Add safety checks
+    if (!document || !document.body) {
+        console.error('Document or document.body not available');
+        return;
+    }
+
     const editor = grapesjs.init({
         headless: true,
         allowScripts: true,
@@ -22,23 +28,43 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
             parsedData = JSON.parse(projectData);
         } catch (parseError) {
             console.error('Failed to parse project data:', parseError);
-            document.body.innerHTML = '<div class="error">Error: Invalid project data</div>';
+            if (document.body) {
+                document.body.innerHTML = '<div class="error">Error: Invalid project data</div>';
+            }
             return;
         }
 
         editor.loadProjectData(parsedData);
-        document.title = pageTitle;
+        
+        if (document.title !== undefined) {
+            document.title = pageTitle;
+        }
 
         const html = editor.getHtml();
         const css = editor.getCss();
 
         // Inject CSS
-        let styleElement = document.head.querySelector('style');
-        styleElement.textContent = css;
+        if (document.head) {
+            let styleElement = document.head.querySelector('style');
+            if (!styleElement) {
+                styleElement = document.createElement('style');
+                document.head.appendChild(styleElement);
+            }
+            styleElement.textContent = css;
+        }
 
-        // Parse HTML
+        // Parse HTML with safety checks
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
+        
+        // Safety check for parsed document
+        if (!doc || !doc.body) {
+            console.error('Failed to parse HTML document');
+            if (document.body) {
+                document.body.innerHTML = '<div class="error">Error: Failed to parse HTML</div>';
+            }
+            return;
+        }
 
         // Inject content body
         const newBody = document.createElement('div');
@@ -74,15 +100,19 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
 
         // Clean URL
         try {
-            window.history.replaceState({}, document.title,
-                window.location.href.replace(/\/*\?web$/, ''));
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title,
+                    window.location.href.replace(/\/*\?web$/, ''));
+            }
         } catch (err) {
             console.warn('Could not update URL:', err);
         }
 
     } catch (e) {
         console.error('Error rendering project:', e);
-        document.body.innerHTML += '<div class="error">Error rendering project</div>';
+        if (document.body) {
+            document.body.innerHTML += '<div class="error">Error rendering project</div>';
+        }
     }
 }
 
@@ -91,6 +121,17 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
  * Handles importmap, modules, externals, and inline
  */
 function processAndInjectScripts(doc) {
+    // Safety checks
+    if (!doc || !doc.querySelectorAll) {
+        console.warn('Invalid document passed to processAndInjectScripts');
+        return;
+    }
+
+    if (!document || !document.head || !document.body) {
+        console.warn('Main document not ready for script injection');
+        return;
+    }
+
     const allScripts = Array.from(doc.querySelectorAll('script'));
     const importMapScripts = [];
     const externalScripts = [];
@@ -98,22 +139,28 @@ function processAndInjectScripts(doc) {
     const inlineScripts = [];
 
     allScripts.forEach(script => {
+        if (!script) return; // Safety check
+        
         const newScript = document.createElement('script');
 
         // Copy attributes
-        for (const attr of script.attributes) {
-            newScript.setAttribute(attr.name, attr.value);
+        if (script.attributes) {
+            for (const attr of script.attributes) {
+                newScript.setAttribute(attr.name, attr.value);
+            }
         }
 
         // Content
         if (script.src) {
             newScript.src = script.src;
-        } else if (script.textContent.trim()) {
+        } else if (script.textContent && script.textContent.trim()) {
             newScript.textContent = script.textContent;
         }
 
         // Remove from doc
-        script.remove();
+        if (script.remove) {
+            script.remove();
+        }
 
         // Sort
         if (newScript.type === 'importmap') {
@@ -128,12 +175,16 @@ function processAndInjectScripts(doc) {
     });
 
     // 1. Inject import maps immediately
-    importMapScripts.forEach(s => document.head.appendChild(s));
+    importMapScripts.forEach(s => {
+        if (document.head) {
+            document.head.appendChild(s);
+        }
+    });
 
     // 2. Load external scripts (src) sequentially
     function loadScriptsSequentially(scripts, callback) {
         if (!scripts.length) {
-            callback();
+            if (callback) callback();
             return;
         }
 
@@ -143,18 +194,31 @@ function processAndInjectScripts(doc) {
             console.warn('Failed to load script:', script.src);
             loadScriptsSequentially(scripts, callback);
         };
-        document.head.appendChild(script);
+        
+        if (document.head) {
+            document.head.appendChild(script);
+        }
     }
 
     // 3. Once externals are ready, load inline and modules
     loadScriptsSequentially([...externalScripts], () => {
         // Inline scripts
-        inlineScripts.forEach(s => document.body.appendChild(s));
+        inlineScripts.forEach(s => {
+            if (document.body) {
+                document.body.appendChild(s);
+            }
+        });
 
         // Module scripts
-        moduleScripts.forEach(s => document.body.appendChild(s));
+        moduleScripts.forEach(s => {
+            if (document.body) {
+                document.body.appendChild(s);
+            }
+        });
     });
 }
 
 // Expose globally
-window.renderWebProject = renderWebProject;
+if (typeof window !== 'undefined') {
+    window.renderWebProject = renderWebProject;
+}
