@@ -138,6 +138,7 @@ function processAndInjectScripts(doc) {
     const moduleScripts = [];
     const inlineScripts = [];
 
+    // Temporarily disabled script filtering and sequential loading
     allScripts.forEach(script => {
         if (!script) return; // Safety check
         
@@ -162,6 +163,17 @@ function processAndInjectScripts(doc) {
             script.remove();
         }
 
+        // Inject all scripts directly
+        if (document.body) {
+             document.body.appendChild(newScript);
+        } else if (document.head && newScript.type === 'importmap') { // importmap still needs to be in head
+             document.head.appendChild(newScript);
+        } else if (document.head) { // other scripts can also go to head if body not ready, though less ideal
+             document.head.appendChild(newScript);
+        }
+
+        // Original categorization and loading logic commented out for temporary full script loading:
+        /*
         // Sort
         if (newScript.type === 'importmap') {
             importMapScripts.push(newScript);
@@ -172,8 +184,10 @@ function processAndInjectScripts(doc) {
         } else {
             inlineScripts.push(newScript);
         }
+        */
     });
 
+    /*
     // 1. Inject import maps immediately
     importMapScripts.forEach(s => {
         if (document.head) {
@@ -216,6 +230,7 @@ function processAndInjectScripts(doc) {
             }
         });
     });
+    */
 }
 
 // Expose globally
