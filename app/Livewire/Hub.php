@@ -262,7 +262,8 @@ final class Hub extends Component
     protected function buildImageUrl(string $mode): string
     {
         if (isset($this->kod->media[$mode])) {
-            return Storage::url('kods/'.$this->kod->id.'/hub-logos/'.$mode.'?v='.$this->kod->media[$mode]->updated_at->timestamp);
+            $baseUrl = Storage::url('kods/'.$this->kod->id.'/hub-logos/'.$mode);
+            return $baseUrl . '?v=' . $this->kod->media[$mode]->updated_at->timestamp;
         }
 
         return Storage::url($mode === 'dark' ? 'ui/logo-v2-dark.png' : 'ui/logo-v2.png');
