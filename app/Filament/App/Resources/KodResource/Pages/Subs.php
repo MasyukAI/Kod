@@ -798,6 +798,6 @@ final class Subs extends ManageRelatedRecords
     #[Override]
     protected function canCreate(): bool
     {
-        return $this->record->subs()->count() < 30;
+        return $this->record->subs()->count() < 50;
     }
 }
