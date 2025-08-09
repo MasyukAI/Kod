@@ -106,7 +106,7 @@ input.invalid-kod {
 }
 
 .fi-modal-close-overlay {
-    @apply !bg-black !bg-opacity-90;
+    @apply !bg-black/90;
 }
 
 .fi-modal .relative.grid {

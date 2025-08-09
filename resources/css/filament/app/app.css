@@ -240,7 +240,7 @@ input:-webkit-autofill:active {
 
 .choices__placeholder.choices__item,
 .choices__placeholder.choices__item {
-    @apply dark:!text-white dark:!text-opacity-70 !text-black;
+    @apply dark:!text-white/70 !text-black;
 }
 
 .choices__input.choices__input--cloned,
