@@ -19,7 +19,7 @@
     position: fixed;
     width: 100%;
     z-index: 10;
-    @apply lg:text-xs xl:text-sm text-[10px] !important;
+    @apply lg:!text-xs xl:!text-sm !text-[10px];
 }
 
 .left-side, .right-side {

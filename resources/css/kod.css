@@ -98,15 +98,15 @@ input.invalid-kod {
 }
 
 .fi-modal-window {
-    @apply dark:bg-kod-bg-dark bg-kod-bg !important;
-    @apply dark:text-white text-black !important;
-    @apply rounded-lg shadow-lg !important;
-    @apply border border-gray-300 dark:border-gray-700 !important;
-    @apply p-4 !important;
+    @apply dark:!bg-kod-bg-dark !bg-kod-bg;
+    @apply dark:!text-white !text-black;
+    @apply !rounded-lg !shadow-lg;
+    @apply !border !border-gray-300 dark:!border-gray-700;
+    @apply !p-4;
 }
 
 .fi-modal-close-overlay {
-    @apply bg-black bg-opacity-90 !important;
+    @apply !bg-black !bg-opacity-90;
 }
 
 .fi-modal .relative.grid {
@@ -128,7 +128,7 @@ input.filled {
 
 .valid-pin {
     /*background-color: #000000 !important;*/
-    @apply dark:bg-kod-bg-dark bg-kod-bg !important;
+    @apply dark:!bg-kod-bg-dark !bg-kod-bg;
     border-color: #00ff00;
     box-shadow: 0 0 0.6rem #00ff00;
     caret-color: transparent;
@@ -168,7 +168,7 @@ input[type="password"] {
 }
 
 input[type="password"]::placeholder {
-    @apply text-neutral-500 dark:text-gray-300 !important;
+    @apply !text-neutral-500 dark:!text-gray-300;
 }
 
 .grid-cols-3 {
@@ -176,7 +176,7 @@ input[type="password"]::placeholder {
 }
 
 [contentEditable=true] {
-    @apply font-bold border-none outline-none text-left !important;
+    @apply !font-bold !border-none !outline-none !text-left;
     font-family: 'Share Tech Mono', monospace !important; /* Replace font-inter with Share Tech Mono */
     position: relative;
     white-space: pre-wrap !important;
@@ -192,7 +192,7 @@ input[type="password"]::placeholder {
 [contentEditable=true].empty:before {
     content: attr(placeholder);
     display: block;
-    @apply text-neutral-500 dark:text-gray-300 !important;
+    @apply !text-neutral-500 dark:!text-gray-300;
     left: 50%;
     pointer-events: none;
     position: absolute;

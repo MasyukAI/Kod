@@ -90,8 +90,8 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 /* Fix tooltip position for the link` */
-.kods-grid-content div:nth-child(3) {
-    @apply self-start !important;
+.fi-ac-icon {
+    @apply !self-start;
 }
 
 .qr-left .fi-fo-component-ctn {
@@ -129,7 +129,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 
     .password-field .fi-input,
     .passcode-field .fi-input {
-        @apply placeholder:text-sm !important;
+        @apply !placeholder:text-sm;
     }
 
     .qr-right .fi-fo-component-ctn {
@@ -158,60 +158,60 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .fi-topbar {
-    @apply border-b-[0.5px] border-[#33cc33] dark:border-white !important;
+    @apply !border-b-[0.5px] !border-[#33cc33] dark:!border-white;
 }
 
 .mykods .fi-ta-actions,
 .subs .fi-ta-actions,
 .actions-action .fi-ta-actions {
-    @apply justify-end !important;
+    @apply !justify-end;
 }
 
 .mykods .flex.w-full.flex-col.gap-y-3.py-4,
 .subs .flex.w-full.flex-col.gap-y-3.py-4 {
-    @apply gap-y-0 !important;
+    @apply !gap-y-0;
 }
 
 .fi-dropdown-list-item-label {
-    @apply dark:text-white text-black !important;
+    @apply dark:!text-white !text-black;
 }
 
 .mykods .fi-dropdown-trigger button.fi-btn,
 .subs .fi-dropdown-trigger button.fi-btn {
-    @apply gap-0 !important;
+    @apply !gap-0;
 }
 
 .action-grid .grid > div:nth-child(2) {
-    @apply content-center !important;
+    @apply !content-center;
 }
 
 .password-field .fi-input,
 .passcode-field .fi-input {
-    @apply md:placeholder:text-sm placeholder:text-xs !important;
+    @apply md:!placeholder:text-sm !placeholder:text-xs;
 }
 
 .action-disabled .filament-simple-alert {
-    @apply bg-red-700 !important;
+    @apply !bg-red-700;
 }
 
 .kod-disabled .filament-simple-alert {
-    @apply bg-yellow-700 !important;
+    @apply !bg-yellow-700;
 }
 
 .fi-modal-window.kods-create {
-    @apply max-w-md !important;
+    @apply !max-w-md;
 }
 
 .fi-modal-window.subs-create, .fi-modal-window.action-security {
-    @apply max-w-xl !important;
+    @apply !max-w-xl;
 }
 
 .fi-modal-window.subs-preset {
-    @apply max-w-lg !important;
+    @apply !max-w-lg;
 }
 
 sup.text-danger-600.font-medium {
-    @apply ml-1 !important;
+    @apply !ml-1;
 }
 
 input:-webkit-autofill,
@@ -225,7 +225,7 @@ input:-webkit-autofill:active {
 }
 
 #tippy-6 {
-    @apply font-extrabold text-red-700 !important;
+    @apply !font-extrabold !text-red-700;
 }
 
 /*.subs-preset .choices__placeholder.choices__item,*/
@@ -240,32 +240,32 @@ input:-webkit-autofill:active {
 
 .choices__placeholder.choices__item,
 .choices__placeholder.choices__item {
-    @apply dark:text-white dark:text-opacity-70 text-black !important;
+    @apply dark:!text-white dark:!text-opacity-70 !text-black;
 }
 
 .choices__input.choices__input--cloned,
 .choices__input.choices__input--cloned {
-    @apply dark:placeholder:text-slate-400  !important;
+    @apply dark:!placeholder:text-slate-400;
 }
 
 .attach-sub .choices__item.choices__item--selectable {
-    @apply break-all !important;
+    @apply !break-all;
 }
 
 .fi-modal-heading {
-    @apply break-all  !important;
+    @apply !break-all;
 }
 
 .kods-create nav.fi-tabs, .subs-create nav.fi-tabs {
-    @apply dark:bg-[#000000] !important;
+    @apply dark:!bg-[#000000];
 }
 
 .kods-create button.fi-tabs-item, .subs-create button.fi-tabs-item {
-    @apply dark:bg-[#1b4332] text-white !important;
+    @apply dark:!bg-[#1b4332] !text-white;
 }
 
 .kods-create button.fi-tabs-item-active, .subs-create button.fi-tabs-item-active {
-    @apply dark:bg-[#081c15] text-white !important;
+    @apply dark:!bg-[#081c15] !text-white;
 }
 
 /* Define the glow effect */
@@ -281,7 +281,7 @@ input:-webkit-autofill:active {
 }
 
 .searchKod {
-    @apply h-14 w-full rounded-lg border border-white bg-white p-2 pr-16 pl-7 placeholder:text-center text-xl text-black focus:border-white focus:ring-2 focus:ring-green-400 !important;
+    @apply !h-14 !w-full !rounded-lg !border !border-white !bg-white !p-2 !pr-16 !pl-7 placeholder:!text-center !text-xl !text-black focus:!border-white focus:!ring-2 focus:!ring-green-400;
 }
 
 .searchKod:not(:placeholder-shown) {
@@ -289,7 +289,7 @@ input:-webkit-autofill:active {
 }
 
 table:has(.hub) thead .fi-ta-header-cell {
-    @apply p-0 m-0 border-0 !important;
+    @apply !p-0 !m-0 !border-0;
 }
 
 .upload-logo, .toggle-theme {
@@ -308,13 +308,13 @@ table:has(.hub) thead .fi-ta-header-cell {
 }
 
 .qr-logo-tabs .fi-fo-tabs-tab {
-    @apply dark:bg-[#002921] bg-[#d8f3dc] !important;
+    @apply dark:!bg-[#002921] !bg-[#d8f3dc];
 }
 
 .qr-logo-tabs .choices__placeholder.choices__item,
 .qr-logo-tabs .choices__input.choices__input--cloned,
 .qr-logo-tabs .fi-fo-field-wrp-helper-text {
-    @apply dark:text-gray-300 dark:placeholder-gray-300 !important;
+    @apply dark:!text-gray-300 dark:!placeholder-gray-300;
 }
 
 .qr-logo-tabs .fi-tabs {
@@ -363,6 +363,6 @@ form > div.fi-fo-component-ctn,
 }
 
 .filament-apex-charts-chart-container, .fi-wi-stats-overview-stat {
-    @apply dark:bg-black bg-white !important;
+    @apply dark:!bg-black !bg-white;
 }
 

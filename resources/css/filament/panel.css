@@ -5,7 +5,7 @@
 .fi-modal-window,
 .fi-section-content-ctn,
 .fi-ta-header-ctn {
-    @apply dark:bg-[#081c15] bg-[#b7e4c7] !important;
+    @apply dark:!bg-[#081c15] !bg-[#b7e4c7];
 }
 
 .fi-ta-record {
@@ -16,7 +16,7 @@
 .fi-ta-header-toolbar,
 .fi-pagination,
 .fi-ta-content-grid {
-    @apply dark:bg-[#081c15] bg-[#b7e4c7] !important;
+    @apply dark:!bg-[#081c15] !bg-[#b7e4c7];
 }
 
 .fi-topbar-item.fi-active .fi-topbar-item-icon,
@@ -25,35 +25,35 @@
 }
 
 .fi-ta-header {
-    @apply dark:bg-[#081c15] bg-[#95d5b2] !important;
+    @apply dark:!bg-[#081c15] !bg-[#95d5b2];
 }
 
 .fi-dropdown-panel {
-    @apply dark:bg-[#1b4332] !important;
+    @apply dark:!bg-[#1b4332];
 }
 
 .fi-ta-content > div:first-child {
-    @apply dark:bg-[#1b4332] !important;
+    @apply dark:!bg-[#1b4332];
 }
 
 .fi-ta-filter-indicators {
-    @apply dark:bg-[#143109] !important;
+    @apply dark:!bg-[#143109];
 }
 
 .fi-no-notification {
-    @apply dark:bg-[#d8f3dc] bg-[#1b4332] !important;
+    @apply dark:!bg-[#d8f3dc] !bg-[#1b4332];
 }
 
 .fi-no-notification-title {
-    @apply dark:text-[#081c15] text-white !important;
+    @apply dark:!text-[#081c15] !text-white;
 }
 
 .fi-no-notification-body {
-    @apply dark:text-[#1b4332] text-gray-200 !important;
+    @apply dark:!text-[#1b4332] !text-gray-200;
 }
 
 .fi-no-notification-icon {
-    @apply dark:text-[#2d6a4f] !important;
+    @apply dark:!text-[#2d6a4f];
 }
 
 .fi-main-ctn {
@@ -65,16 +65,16 @@
 }
 
 #qr-tabs .fi-tabs {
-    @apply dark:bg-[#081c15] bg-[#95d5b2] !important;
+    @apply dark:!bg-[#081c15] !bg-[#95d5b2];
 }
 
 .apexcharts-xaxis-label, .apexcharts-yaxis-label {
     fill: currentColor !important;
-    @apply dark:text-white text-black !important;
+    @apply dark:!text-white !text-black;
 }
 
 .apexcharts-legend-text {
-    @apply text-black dark:text-white !important;
+    @apply !text-black dark:!text-white;
 }
 
 
