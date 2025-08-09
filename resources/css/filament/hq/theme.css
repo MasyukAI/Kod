@@ -1,13 +1,6 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
 @import '../panel.css';
-@import '../../tw.css';
 @import '../app/app.css';
-
-@source './vendor/filament/**/*.blade.php',
-@source './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
-@source './storage/framework/views/*.php',
-@source './resources/**/*.blade.php',
-@source './resources/**/*.js',
 
 .qr-left .fi-fo-component-ctn {
     grid-template-columns: auto !important;

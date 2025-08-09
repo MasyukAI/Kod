@@ -1,3 +1,12 @@
+@import 'tailwindcss';
+
+@source '/resources/views/**/*.blade.php';
+@source '/node_modules/flowbite/**/*.js';
+@source '/vendor/filament/**/*.blade.php';
+@source '/vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
+@source '/vendor/guava/filament-knowledge-base/resources/**/*.blade.php';
+@source '/vendor/guava/filament-knowledge-base/src/**/*.php';
+
 :root {
     font-family: Inter, sans-serif;
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
