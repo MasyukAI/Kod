@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-@import './tw.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap')
+layer(base);
+@import './tw.css' layer(base);
+
+@import 'tailwindcss';
 
 @config "../../tailwind.config.js";
 
@@ -8,8 +11,3 @@
 @source '/storage/framework/views/*.php';
 @source '/resources/**/*.blade.php';
 @source '/resources/**/*.js';
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind variants;

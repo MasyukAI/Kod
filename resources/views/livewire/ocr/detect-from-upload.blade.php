@@ -191,15 +191,15 @@
         </div>
 
         @error('image')
-            <p class="text-sm !text-center !justify-center !text-red-600 !dark:text-red-600">An error occurred: Please try again</p>
+            <p class="text-sm text-center! justify-center! text-red-600! !dark:text-red-600">An error occurred: Please try again</p>
         @enderror
     </div>
 
     @if(!count($detectedKods) && !is_null($detectedText))
-        <h4 class="text-sm justify-center text-center font-medium !text-red-600 !dark:text-red-600">No Kod Detected</h4>
+        <h4 class="text-sm justify-center text-center font-medium text-red-600! !dark:text-red-600">No Kod Detected</h4>
     @endif
 
     @error('processing')
-        <p class="text-sm text-center !text-red-600 !dark:text-red-600">{{ $message }}</p>
+        <p class="text-sm text-center text-red-600! !dark:text-red-600">{{ $message }}</p>
     @enderror
 </div>

@@ -2,7 +2,7 @@
     wire:click="$dispatch('open-modal', { id: 'kod-ocr-modal' })"
     id="kodOcrButton"
     type="button"
-    class="group relative mb-2 ms-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br dark:from-teal-300 dark:to-lime-300 from-teal-600 to-lime-600 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
+    class="group relative mb-2 ms-2 inline-flex items-center justify-center overflow-hidden rounded-lg bg-linear-to-br dark:from-teal-300 dark:to-lime-300 from-teal-600 to-lime-600 p-0.5 text-[10px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-lime-200 group-hover:from-teal-300 group-hover:to-lime-300 lg:text-xs dark:text-white dark:hover:text-gray-900 dark:focus:ring-lime-800"
 >
     <span class="relative rounded-md bg-kod-bg px-2 py-1 text-black transition-all duration-75 ease-in group-hover:bg-opacity-0 lg:px-3 lg:py-1.5 dark:bg-kod-bg-dark dark:text-white dark:hover:text-black">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 lg:h-5 lg:w-5 group-hover:stroke-white dark:group-hover:stroke-black">

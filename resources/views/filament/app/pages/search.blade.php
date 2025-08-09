@@ -33,7 +33,7 @@
                                 type="submit"
                                 wire:click="search"
                                 :disabled="!searchKod.trim()"
-                                class="group absolute inset-y-0 right-0 flex h-14 items-center justify-center rounded-r-lg bg-gradient-to-br from-teal-300 to-lime-300 text-black"
+                                class="group absolute inset-y-0 right-0 flex h-14 items-center justify-center rounded-r-lg bg-linear-to-br from-teal-300 to-lime-300 text-black"
                             >
                                 <span class="relative px-5 font-bold">Search</span>
                             </button>
@@ -182,7 +182,7 @@
         @endif
 
         <div
-            class="mx-auto w-full max-w-4xl rounded-lg bg-gradient-to-br from-green-100 to-green-50 p-8 shadow-xl transition-shadow hover:shadow-2xl"
+            class="mx-auto w-full max-w-4xl rounded-lg bg-linear-to-br from-green-100 to-green-50 p-8 shadow-xl transition-shadow hover:shadow-2xl"
         >
             <h2 class="text-center text-3xl font-extrabold text-black">Unlock the Power of Your Kod</h2>
             <p class="mt-2 text-center text-lg text-green-700">
@@ -307,7 +307,7 @@
                 <a href="{{ $available ? '#addToCart' : '#search' }}">
                     <button
                         type="button"
-                        class="mb-2 me-2 rounded-lg bg-gradient-to-r from-lime-200 via-lime-400 to-lime-500 px-5 py-2.5 text-center text-3xl font-extrabold text-gray-900 hover:bg-gradient-to-br focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800"
+                        class="mb-2 me-2 rounded-lg bg-linear-to-r from-lime-200 via-lime-400 to-lime-500 px-5 py-2.5 text-center text-3xl font-extrabold text-gray-900 hover:bg-linear-to-br focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800"
                     >
                         Get Your Kod Today !
                     </button>

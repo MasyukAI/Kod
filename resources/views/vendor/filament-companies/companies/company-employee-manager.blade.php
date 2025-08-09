@@ -153,7 +153,7 @@
                         <tr>
                             <td colspan="2" class="px-6 py-4 text-left whitespace-nowrap">
                                 <div class="flex items-center text-sm">
-                                    <div class="flex-shrink-0">
+                                    <div class="shrink-0">
                                         <x-filament-panels::avatar.user :user="$user" size="lg" />
                                     </div>
                                     <div class="ml-4">

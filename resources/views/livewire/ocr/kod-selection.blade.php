@@ -5,7 +5,7 @@
             $length = strlen($formattedKod);
             $fontClass = $length >= 36 ? 'text-sm' : ($length >= 26 ? 'text-md' : ($length >= 16 ? 'text-lg' : 'text-xl'));
         @endphp
-        <div class="page-item-wrap bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-2xl">
+        <div class="page-item-wrap bg-linear-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-2xl">
             <a href="{{ config('app.url').'/'.$kod }}"
                target="_self"
                class="unstyled-link"

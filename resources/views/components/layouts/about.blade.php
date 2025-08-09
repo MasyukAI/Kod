@@ -89,7 +89,7 @@
         </nav>
 
         <!-- Main Content -->
-        <main class="container mx-auto flex-grow p-6">
+        <main class="container mx-auto grow p-6">
             <div
                 class="bg-gradient-green dark:bg-gradient-green rounded border border-green-200 bg-white p-6 shadow dark:border-green-700 dark:bg-gray-800"
             >

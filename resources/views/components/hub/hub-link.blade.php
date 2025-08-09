@@ -4,7 +4,7 @@
     'inputKod' => $inputKod,
 ])
 
-<div class="page-item-wrap bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-lg">
+<div class="page-item-wrap bg-linear-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-lg">
     <a
         target="_blank"
         class="text-decoration-none z-10 flex min-h-[60px] items-center justify-center rounded-lg py-2.5 font-inter"

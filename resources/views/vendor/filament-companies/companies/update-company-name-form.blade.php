@@ -15,7 +15,7 @@
                 </x-filament-forms::field-wrapper.label>
 
                 <div class="flex items-center text-sm">
-                    <div class="flex-shrink-0">
+                    <div class="shrink-0">
                         <x-filament-panels::avatar.user :user="$company->owner" style="height: 3rem; width: 3rem;" />
                     </div>
                     <div class="ml-4">

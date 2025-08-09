@@ -53,7 +53,7 @@
                     </div>
                     <button 
                         @click="toggleDarkMode" 
-                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
+                        class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
                         :class="isDarkMode ? 'bg-kod hover:bg-kod-dark' : 'bg-kod-dark hover:bg-kod'"
                     >
                         <span class="sr-only">Toggle Dark Mode</span>
@@ -98,7 +98,7 @@
                     </div>
                     <button 
                         @click="toggleMatrix" 
-                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
+                        class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
                         :class="isMatrixEnabled ? 'bg-kod hover:bg-kod-dark' : 'bg-kod-dark hover:bg-kod'"
                     >
                         <span class="sr-only">Toggle Matrix Effect</span>

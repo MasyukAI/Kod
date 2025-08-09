@@ -16,7 +16,7 @@
     </head>
     <body class="h-dvh flex flex-col bg-kod-bg text-black subpixel-antialiased dark:bg-kod-bg-dark dark:text-white">
 
-        <div class="flex-grow overflow-auto">
+        <div class="grow overflow-auto">
             {{ $slot }}
         </div>
 
