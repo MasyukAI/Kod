@@ -1,9 +1,12 @@
 @import '/vendor/filament/filament/resources/css/theme.css'; /* Base styles */
 @import url('https://rsms.me/inter/inter.css'); /* Fonts */
-@import '../../utilities.css'; /* Utility classes */
+@import '../../tw.css'; /* Utility classes */
 @import '../panel.css'; /* Custom panel styles */
-@import '/vendor/awcodes/filament-tiptap-editor/resources/css/plugin.css'; /* Plugin styles */
 @import 'app.css';
 
-@config 'tailwind.config.js';
+@source './vendor/filament/**/*.blade.php',
+@source './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
+@source './storage/framework/views/*.php',
+@source './resources/**/*.blade.php',
+@source './resources/**/*.js',
 

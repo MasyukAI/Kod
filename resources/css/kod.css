@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Share+Tech+Mono&display=swap');
-@import 'utilities.css';
+@import './tw.css';
 
 @tailwind base;
 @tailwind components;
@@ -298,8 +298,8 @@ a {
     50% { transform: scale(1.05); }
   }
 
-#kod-logo { 
-    animation: kod-pulse 4s ease-in-out infinite !important; 
+#kod-logo {
+    animation: kod-pulse 4s ease-in-out infinite !important;
 } */
 
 .chevron-r, .chevron-l { transition: transform 0.3s ease, filter 0.3s ease; }

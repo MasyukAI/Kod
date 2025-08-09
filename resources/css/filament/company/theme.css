@@ -1,7 +1,11 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
 @import '../panel.css';
-@import '../../utilities.css';
+@import '../../tw.css';
 @import url('https://rsms.me/inter/inter.css');
 @import '../app/app.css';
 
-@config 'tailwind.config.js';
+@source './vendor/filament/**/*.blade.php',
+@source './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
+@source './storage/framework/views/*.php',
+@source './resources/**/*.blade.php',
+@source './resources/**/*.js',
