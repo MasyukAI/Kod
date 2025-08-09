@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources\RoleResource\Pages;
 
+use Filament\Actions\DeleteAction;
 use App\Filament\Hq\Resources\RoleResource;
 use App\Models\Role;
 use BezhanSalleh\FilamentShield\Support\Utils;
@@ -25,7 +26,7 @@ final class EditRole extends EditRecord
     protected function getActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 

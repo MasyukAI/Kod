@@ -18,7 +18,7 @@ final class HubDailyAccessedMethod extends BaseMatrixTheme
 
     protected static ?string $heading = '@ Accessed Method';
 
-    protected static ?string $pollingInterval = null;
+//    protected static ?string $pollingInterval = null;
 
     protected int|string|array $columnSpan = 1;
 

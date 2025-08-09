@@ -4,6 +4,19 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Hq\Resources\KodResource\Pages\ListKods;
+use App\Filament\Hq\Resources\KodResource\Pages\CreateKod;
+use App\Filament\Hq\Resources\KodResource\Pages\EditKod;
 use App\Filament\Hq\Resources\KodResource\Pages;
 use App\Filament\Hq\Resources\KodResource\RelationManagers\SubRelationManager;
 use App\Filament\Hq\Resources\KodResource\RelationManagers\HubRelationManager;
@@ -12,7 +25,6 @@ use App\Models\Kod;
 use Exception;
 use Filament\Forms;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Filters\TernaryFilter;
@@ -24,14 +36,14 @@ final class KodResource extends Resource
 {
     protected static ?string $model = Kod::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\Select::make('user_id')
+        return $schema
+            ->components([
+                Select::make('user_id')
                     ->relationship('user', 'name')
                     ->required(),
                 TextInput::make('parent_id')
@@ -49,13 +61,13 @@ final class KodResource extends Resource
                     ->required()
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\Textarea::make('desc')
+                Textarea::make('desc')
                     ->columnSpanFull(),
                 TextInput::make('is_secure')
                     ->required()
                     ->maxLength(255)
                     ->default(0),
-                Forms\Components\Toggle::make('is_premium')
+                Toggle::make('is_premium')
                     ->required(),
                 TextInput::make('passcode')
                     ->maxLength(255)
@@ -70,7 +82,7 @@ final class KodResource extends Resource
                 TextInput::make('status')
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\DateTimePicker::make('expires_at'),
+                DateTimePicker::make('expires_at'),
             ]);
     }
 
@@ -85,63 +97,63 @@ final class KodResource extends Resource
                 $query->withoutGlobalScopes(['owner']);
             })
             ->columns([
-                Tables\Columns\TextColumn::make('user.name')
+                TextColumn::make('user.name')
                     ->numeric()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->url(fn ($record): string => route('filament.hq.resources.users.view', $record->user)),
-                Tables\Columns\TextColumn::make('fullKod')
+                TextColumn::make('fullKod')
                     ->label('Kods')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('primary.kod')
+                TextColumn::make('primary.kod')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('preset.name')
+                TextColumn::make('preset.name')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->sortable(),
-                Tables\Columns\TextColumn::make('kod')
+                TextColumn::make('kod')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\TextColumn::make('sub')
+                TextColumn::make('sub')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\IconColumn::make('is_active')
+                IconColumn::make('is_active')
                     ->label('Is Active')
                     ->boolean(),
-                Tables\Columns\TextColumn::make('is_secure')
+                TextColumn::make('is_secure')
                     ->label(('Is Secure'))
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\IconColumn::make('is_premium')
+                IconColumn::make('is_premium')
                     ->label('Is Premium')
                     ->boolean(),
-                Tables\Columns\IconColumn::make('is_test')
+                IconColumn::make('is_test')
                     ->label('Is Test')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
-                Tables\Columns\IconColumn::make('is_private')
+                IconColumn::make('is_private')
                     ->label('Is Private')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->boolean(),
-                Tables\Columns\TextColumn::make('country')
+                TextColumn::make('country')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\TextColumn::make('status')
+                TextColumn::make('status')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\TextColumn::make('expires_at')
+                TextColumn::make('expires_at')
                     ->dateTime()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -152,12 +164,12 @@ final class KodResource extends Resource
                     ->label('Test Kod')
                     ->default(false),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -175,9 +187,9 @@ final class KodResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListKods::route('/'),
-            'create' => Pages\CreateKod::route('/create'),
-            'edit' => Pages\EditKod::route('/{record}/edit'),
+            'index' => ListKods::route('/'),
+            'create' => CreateKod::route('/create'),
+            'edit' => EditKod::route('/{record}/edit'),
         ];
     }
 

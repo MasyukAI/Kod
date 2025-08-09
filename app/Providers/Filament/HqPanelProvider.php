@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use Filament\Widgets\AccountWidget;
+use Filament\Widgets\FilamentInfoWidget;
 use App\Filament\App\Pages\Auth\Login;
 use App\Filament\Hq\Pages\Pulse;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
@@ -60,8 +62,8 @@ final class HqPanelProvider extends PanelProvider
 //            ->tenant(Company::class)
             ->discoverWidgets(in: app_path('Filament/Hq/Widgets'), for: 'App\\Filament\\Hq\\Widgets')
             ->widgets([
-                Widgets\AccountWidget::class,
-                Widgets\FilamentInfoWidget::class,
+                AccountWidget::class,
+                FilamentInfoWidget::class,
             ])
             ->plugins([
                 FilamentShieldPlugin::make()

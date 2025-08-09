@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 namespace App\Livewire\Account;
 
+use Filament\Schemas\Schema;
 use Carbon\CarbonImmutable;
 use DateTimeZone;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 /**
- * @property Form $form
+ * @property \Filament\Schemas\Schema $form
  */
 final class UpdateUserSettings extends Component implements HasForms
 {
@@ -38,10 +38,10 @@ final class UpdateUserSettings extends Component implements HasForms
         }
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Select::make('timezone')
                     ->label('Timezone')
                     ->searchable()

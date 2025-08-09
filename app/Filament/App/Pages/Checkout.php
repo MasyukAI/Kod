@@ -9,9 +9,9 @@ use Override;
 
 final class Checkout extends Page
 {
-    protected static ?string $navigationIcon = 'polaris-payment-icon';
+    protected static string | \BackedEnum | null $navigationIcon = 'polaris-payment-icon';
 
-    protected static string $view = 'filament.app.pages.checkout';
+    protected string $view = 'filament.app.pages.checkout';
 
     protected static ?int $navigationSort = 40;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use stdClass;
 use App\Models\Kod as KodModel;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Data;
@@ -65,7 +66,7 @@ final class HubData extends Data
             $hubCollection = collect();
             
             foreach ($model->hub as $hubItem) {
-                $hubItemData = new \stdClass();
+                $hubItemData = new stdClass();
                 $hubItemData->id = $hubItem->id;
                 $hubItemData->kod = $hubItem->kod;
                 $hubItemData->sub = $hubItem->sub;
@@ -78,7 +79,7 @@ final class HubData extends Data
                 
                 // Handle nested preset relation
                 if ($hubItem->relationLoaded('preset') && $hubItem->preset) {
-                    $presetData = new \stdClass();
+                    $presetData = new stdClass();
                     $presetData->id = $hubItem->preset->id;
                     $presetData->sub = $hubItem->preset->sub;
                     $hubItemData->preset = $presetData;
@@ -89,7 +90,7 @@ final class HubData extends Data
                 
                 // Handle nested action relation
                 if ($hubItem->relationLoaded('action') && $hubItem->action) {
-                    $actionData = new \stdClass();
+                    $actionData = new stdClass();
                     $actionData->id = $hubItem->action->id;
                     $actionData->kod_id = $hubItem->action->kod_id;
                     $actionData->action_type_id = $hubItem->action->action_type_id;
@@ -101,7 +102,7 @@ final class HubData extends Data
                     
                     // Handle nested type relation within action
                     if ($hubItem->action->relationLoaded('type') && $hubItem->action->type) {
-                        $typeData = new \stdClass();
+                        $typeData = new stdClass();
                         $typeData->id = $hubItem->action->type->id;
                         $typeData->action = $hubItem->action->type->action;
                         $actionData->type = $typeData;
@@ -121,7 +122,7 @@ final class HubData extends Data
             // Reindex media by file_name for consistency with the original code
             $mediaCollection = collect();
             foreach ($model->media as $mediaItem) {
-                $mediaData = new \stdClass();
+                $mediaData = new stdClass();
                 $mediaData->model_id = $mediaItem->model_id;
                 $mediaData->file_name = $mediaItem->file_name;
                 $mediaData->updated_at = $mediaItem->updated_at;
@@ -135,7 +136,7 @@ final class HubData extends Data
 
         // Process the 'hubZone' relation if loaded
         if ($model->relationLoaded('hubZone') && $model->hubZone) {
-            $hubZoneData = new \stdClass();
+            $hubZoneData = new stdClass();
             $hubZoneData->kod_id = $model->hubZone->kod_id;
             $hubZoneData->is_avatar = $model->hubZone->is_avatar;
             $hubZoneData->header = $model->hubZone->header;

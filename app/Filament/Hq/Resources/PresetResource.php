@@ -4,16 +4,28 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Actions\Action;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Hq\Resources\PresetResource\Pages\ListPresets;
+use App\Filament\Hq\Resources\PresetResource\Pages\CreatePreset;
+use App\Filament\Hq\Resources\PresetResource\Pages\EditPreset;
 use App\Filament\Hq\Resources\PresetResource\Pages;
 use App\Models\ActionType;
 use App\Models\Preset;
 use Exception;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
@@ -24,7 +36,7 @@ final class PresetResource extends Resource
 {
     protected static ?string $model = Preset::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function getBreadcrumb(): string
@@ -33,22 +45,22 @@ final class PresetResource extends Resource
     }
 
     #[Override]
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\Select::make('action_type_id')
+        return $schema
+            ->components([
+                Select::make('action_type_id')
                     ->relationship('actionType', 'action')
                     ->required(),
-                Forms\Components\TextInput::make('name')
+                TextInput::make('name')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('sub')
+                TextInput::make('sub')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('prefix')
+                TextInput::make('prefix')
                     ->maxLength(255),
-                Forms\Components\TextInput::make('suffix')
+                TextInput::make('suffix')
                     ->maxLength(255),
                 FileUpload::make('preset-logo')
                     ->dehydrated(false)
@@ -74,21 +86,21 @@ final class PresetResource extends Resource
 
                         return Storage::url('ui/presets/'.$name.'.svg?v='.now()->timestamp);
                     }),
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->sortable()
                     ->searchable(),
-                Tables\Columns\TextColumn::make('sub')
+                TextColumn::make('sub')
                     ->sortable()
                     ->searchable(),
-                Tables\Columns\TextColumn::make('actionType.action')
+                TextColumn::make('actionType.action')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('prefix')
+                TextColumn::make('prefix')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\TextColumn::make('suffix')
+                TextColumn::make('suffix')
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                Tables\Columns\IconColumn::make('is_active')
+                IconColumn::make('is_active')
                     ->label('Is Active')
                     ->boolean()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -101,19 +113,19 @@ final class PresetResource extends Resource
             ->reorderable('sort')
             ->striped()
             ->filters([
-                Tables\Filters\TernaryFilter::make('is_active')
+                TernaryFilter::make('is_active')
                     ->label('Is Active'),
-                Tables\Filters\SelectFilter::make('action_type_id')
+                SelectFilter::make('action_type_id')
                     ->label('Action Type')
                     ->relationship('actionType', 'action')
                     ->options(fn () => ActionType::pluck('action', 'id')->toArray()),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -130,9 +142,9 @@ final class PresetResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListPresets::route('/'),
-            'create' => Pages\CreatePreset::route('/create'),
-            'edit' => Pages\EditPreset::route('/{record}/edit'),
+            'index' => ListPresets::route('/'),
+            'create' => CreatePreset::route('/create'),
+            'edit' => EditPreset::route('/{record}/edit'),
         ];
     }
 }

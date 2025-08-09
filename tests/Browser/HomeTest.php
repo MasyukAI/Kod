@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ActionType;
 use App\Models\Kod as KodModel;
 use App\Models\User;
 use Laravel\Dusk\Browser;
@@ -72,7 +73,7 @@ it('redirected successfully', function (): void {
     // Attach the action to the Kod
     $action = $kod->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.google.com', // Use HTTPS to avoid mismatched expectations
     ]);

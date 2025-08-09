@@ -10,11 +10,11 @@ use Override;
 
 final class Dashboard extends BaseDashboard
 {
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-document-text';
 
     protected static ?string $title = 'Dashboard';
 
-    protected static ?string $navigationGroup = 'Earn';
+    protected static string | \UnitEnum | null $navigationGroup = 'Earn';
 
     protected static string $routePath = 'earn';
 

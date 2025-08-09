@@ -15,17 +15,16 @@ use App\Notifications\Hub\SubDetachedNotification;
 use App\Notifications\Hub\SubsAttachedNotification;
 use App\Services\ActionTypeParser;
 use Exception;
-use Filament\Actions\StaticAction;
+use Filament\Actions\Action;
+use Filament\Actions\AttachAction;
+use Filament\Actions\DetachAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRelatedRecords;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\AttachAction;
-use Filament\Tables\Actions\DetachAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 use FilamentTiptapEditor\Enums\TiptapOutput;
@@ -44,8 +43,8 @@ use Override;
 
 /**
  * @property Kod $record
- * @property Form $headerForm
- * @property Form $footerForm
+ * @property \Filament\Schemas\Schema $headerForm
+ * @property \Filament\Schemas\Schema $footerForm
  * @property Collection $hubIds
  * @property int $unattachedCount
  */
@@ -124,10 +123,10 @@ final class Hub extends ManageRelatedRecords implements HasForms
             <span class="mr-2 hidden sm:block align-middle">Hub</span></span>'));
     }
 
-    public function headerForm(Form $form): Form
+    public function headerForm(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TiptapEditor::make('header')
                     ->label('')
                     ->directory("kods/{$this->record->id}/hub-header")
@@ -138,10 +137,10 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->model($this->hubZone ?? HubZone::class);
     }
 
-    public function footerForm(Form $form): Form
+    public function footerForm(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TiptapEditor::make('footer')
                     ->label('')
                     ->directory("kods/{$this->record->id}/hub-footer")
@@ -233,7 +232,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
             ->modifyQueryUsing(function (Builder $query): void {
                 $query->with('action');
             })
-            ->actions([
+            ->recordActions([
                 Action::make('Up')
                     ->extraAttributes(['id' => 'up-order'])
                     ->hidden(fn ($record) => $record->pivot->isFirstInOrder())
@@ -260,8 +259,8 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraAttributes([
                         'class' => 'upload-logo',
                     ])
-                    ->form($this->uploadLogo('light'))
-                    ->modalSubmitAction(function (StaticAction $action): void {
+                    ->schema($this->uploadLogo('light'))
+                    ->modalSubmitAction(function (Action $action): void {
                         $action->label('Save');
                     })
                     ->after(fn () => Cache::put('hl-light-'.$this->record->id, now()->timestamp, now()->addDays(7)))
@@ -270,8 +269,8 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->extraAttributes([
                         'class' => 'upload-logo',
                     ])
-                    ->form($this->uploadLogo('dark'))
-                    ->modalSubmitAction(function (StaticAction $action): void {
+                    ->schema($this->uploadLogo('dark'))
+                    ->modalSubmitAction(function (Action $action): void {
                         $action->label('Save');
                     })
                     ->after(fn () => Cache::put('hl-dark-'.$this->record->id, now()->timestamp, now()->addDays(7)))
@@ -452,7 +451,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         $this->footerForm->fill($this->footerData);
     }
 
-    #[Override]
+//    #[Override]
     protected function getForms(): array
     {
         return [

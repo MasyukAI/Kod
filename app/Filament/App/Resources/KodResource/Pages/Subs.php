@@ -4,6 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use Filament\Tables\Enums\RecordActionsPosition;
+use Filament\Actions\Action;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Actions\ActionGroup;
+use Filament\Support\Enums\Size;
+use Filament\Actions\CreateAction;
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Utilities\Set;
 use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
 use App\Filament\App\ActionType\ConnectwithiMessage;
@@ -24,31 +33,21 @@ use App\Rules\CreateSub;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
 use Exception;
-use Filament\Actions\StaticAction;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Resources\Pages\ManageRelatedRecords;
-use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconSize;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\ActionGroup;
-use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -88,7 +87,7 @@ final class Subs extends ManageRelatedRecords
 
     protected static string $relationship = 'subs';
 
-    protected static ?string $navigationIcon = 'untitledui-code-snippet-02';
+    protected static string | \BackedEnum | null $navigationIcon = 'untitledui-code-snippet-02';
 
     //    protected ?Preset $preset = null;
 
@@ -205,7 +204,7 @@ final class Subs extends ManageRelatedRecords
                                     ),
                                 IconColumn::make('is_premium')
                                     ->icon(fn ($record): ?string => $record->is_premium ? 'heroicon-c-check-badge' : null)
-                                    ->size(IconColumn\IconColumnSize::Medium)
+                                    ->size(IconSize::Medium)
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
@@ -288,8 +287,8 @@ final class Subs extends ManageRelatedRecords
                         blank: fn (Builder $query): Builder => $query, // In this example, we do not want to filter the query when it is blank.
                     ),
             ])
-            ->actionsPosition(ActionsPosition::BeforeColumns)
-            ->actions([
+            ->recordActionsPosition(RecordActionsPosition::BeforeColumns)
+            ->recordActions([
                 Action::make('security')
                     ->fillForm(fn ($record): array => [
                         'is_secure' => $record->is_secure,
@@ -310,7 +309,7 @@ final class Subs extends ManageRelatedRecords
                         'class' => 'action-security',
                     ])
                     ->iconSize(IconSize::Small)
-                    ->form([
+                    ->schema([
                         Radio::make('is_secure')
                             ->columnSpan(1)
                             ->label('Type')
@@ -397,44 +396,44 @@ final class Subs extends ManageRelatedRecords
                         ->icon('eos-keyboard-return')
                         ->color('primary')
                         ->label('Actions')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.actions',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.actions',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('edit')
                         ->icon('far-edit')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.edit',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.edit',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
                         ->color('primary')
                         ->label('QR')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.qr',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.qr',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('share')
                         ->color('primary')
                         ->icon('phosphor-share-network-bold')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.share',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.share',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.insights',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.insights',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.analytics',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.analytics',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.overview',
+                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.overview',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                 ])
                     ->dropdownPlacement('bottom-end')
                     ->label('')
                     ->icon('heroicon-m-ellipsis-horizontal')
-                    ->size(ActionSize::ExtraLarge)
+                    ->size(Size::ExtraLarge)
                     ->color('kod'),
             ])
             ->headerActions([
@@ -442,13 +441,13 @@ final class Subs extends ManageRelatedRecords
                     ->extraModalWindowAttributes([
                         'class' => 'subs-preset',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action): void {
+                    ->modalSubmitAction(function (Action $action): void {
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Add Preset</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
                     ->icon('heroicon-m-plus')
-                    ->form($this->presetFields())
+                    ->schema($this->presetFields())
                     ->action(function (array $data): void {
                         $preset = Preset::find($data['preset_id']);
 
@@ -464,9 +463,9 @@ final class Subs extends ManageRelatedRecords
                             'country' => $this->record->country,
                         ]);
 
-                        if (Filament::getCurrentPanel()->getId() === 'app') {
+                        if (Filament::getCurrentOrDefaultPanel()->getId() === 'app') {
                             $kodData['user_id'] = auth()->id();
-                        } elseif (Filament::getCurrentPanel()->getId() === 'company') {
+                        } elseif (Filament::getCurrentOrDefaultPanel()->getId() === 'company') {
                             $kodData['company_id'] = $this->tenant->id;
                         }
 
@@ -483,7 +482,7 @@ final class Subs extends ManageRelatedRecords
 
                         new PresetAddedNotification($preset)();
                     })
-                    ->mutateFormDataUsing(function (array $data): array {
+                    ->mutateDataUsing(function (array $data): array {
                         $classWithNamespace = new ActionTypeParser($data['action_type'])();
                         $data = $classWithNamespace::setMutateDataForm($data);
                         unset($data['action_type']);
@@ -493,12 +492,12 @@ final class Subs extends ManageRelatedRecords
                 CreateAction::make()
                     ->icon('heroicon-m-plus')
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
-                    ->mountUsing(function (Form $form): void {
+                    ->mountUsing(function (Schema $schema): void {
                         $this->kodAvailability = null;
                         $this->primary = $this->record->fullKod;
-                        $form->fill();
+                        $schema->fill();
                     })
-                    ->modalSubmitAction(function (StaticAction $action): void {
+                    ->modalSubmitAction(function (Action $action): void {
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')));
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -512,11 +511,11 @@ final class Subs extends ManageRelatedRecords
                         default => route('filament.dashboard'), // Optional fallback route
                     })
                     ->successNotification(fn ($data) => new SubCreatedNotification($data, $this->record)())
-                    ->mutateFormDataUsing(function (array $data): array {
+                    ->mutateDataUsing(function (array $data): array {
                         $data['parent_id'] = $this->record->id;
-                        if (Filament::getCurrentPanel()->getId() === 'app') {
+                        if (Filament::getCurrentOrDefaultPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
-                        } elseif (Filament::getCurrentPanel()->getId() === 'company') {
+                        } elseif (Filament::getCurrentOrDefaultPanel()->getId() === 'company') {
                             $data['company_id'] = $this->tenant->id;
                         }
                         $data['sub'] = $this->record->kod.'/'.$data['kod'];
@@ -541,9 +540,9 @@ final class Subs extends ManageRelatedRecords
     }
 
     #[Override]
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
@@ -563,7 +562,7 @@ final class Subs extends ManageRelatedRecords
                         kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? "");
                     ',
             ])
-            ->schema([
+            ->components([
                 TextInput::make('kod')
                     ->extraAlpineAttributes([
                         '@input' => 'sanitizeKod($event)',
@@ -572,7 +571,7 @@ final class Subs extends ManageRelatedRecords
                     ->autocapitalize(false)
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><x-untitledui-code-snippet-02 class="w-5 h-5" /><span class="ml-1 align-middle">Sub</span></span>')))
                     ->columnSpanFull()
-                    ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
+                    ->hintAction(Action::make('Check Availability')
                         ->hidden(fn (): bool => ! $this->checkAvailability)
                         ->label('Check Availability')
                         ->color(fn (): string => $this->checkAvailability ? 'primary' : 'gray')

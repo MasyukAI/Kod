@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Livewire;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
-use Filament\Infolists\Components\Livewire;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
@@ -25,7 +25,7 @@ final class Share extends ViewRecord
 
     protected static ?string $navigationLabel = 'Share';
 
-    protected static ?string $navigationIcon = 'phosphor-share-network-bold';
+    protected static string | \BackedEnum | null $navigationIcon = 'phosphor-share-network-bold';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -36,7 +36,7 @@ final class Share extends ViewRecord
     }
 
     #[Override]
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
         return $infolist
             ->schema([

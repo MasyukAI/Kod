@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Http\Drivers\Ip2Location;
+use Stevebauman\Location\Drivers\Ip2locationio;
+use Stevebauman\Location\Drivers\IpInfo;
+use Stevebauman\Location\Drivers\GeoPlugin;
+use Stevebauman\Location\Drivers\MaxMind;
+use Stevebauman\Location\Position;
+
 return [
 
     /*
@@ -13,7 +20,7 @@ return [
     |
     */
 
-    'driver' => App\Http\Drivers\Ip2Location::class,
+    'driver' => Ip2Location::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -28,10 +35,10 @@ return [
     */
 
     'fallbacks' => [
-        Stevebauman\Location\Drivers\Ip2locationio::class,
-        Stevebauman\Location\Drivers\IpInfo::class,
-        Stevebauman\Location\Drivers\GeoPlugin::class,
-        Stevebauman\Location\Drivers\MaxMind::class,
+        Ip2locationio::class,
+        IpInfo::class,
+        GeoPlugin::class,
+        MaxMind::class,
     ],
 
     /*
@@ -45,7 +52,7 @@ return [
     |
     */
 
-    'position' => Stevebauman\Location\Position::class,
+    'position' => Position::class,
 
     /*
     |--------------------------------------------------------------------------

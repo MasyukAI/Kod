@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Ocr;
 
+use Carbon\Carbon;
 use App\Services\OcrService;
 use Exception;
 use Illuminate\Support\Facades\Http;
@@ -67,7 +68,7 @@ final class DetectFromUrl extends Component
 
             // If no filename is found or it's empty, provide a fallback
             if ($fileName === '' || $fileName === '0') {
-                $fileName = 'downloaded_image_'.\Carbon\Carbon::now()->getTimestamp().'.tmp';
+                $fileName = 'downloaded_image_'.Carbon::now()->getTimestamp().'.tmp';
             }
 
             // Store the image content in the 'local' disk using the original filename

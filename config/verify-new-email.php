@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use ProtoneMedia\LaravelVerifyNewEmail\PendingUserEmail;
+use ProtoneMedia\LaravelVerifyNewEmail\Mail\VerifyFirstEmail;
 use App\Mail\VerifyNewEmail;
 
 return [
@@ -28,13 +30,13 @@ return [
     /**
      * Model class that will be used to store and retrieve the tokens.
      */
-    'model' => ProtoneMedia\LaravelVerifyNewEmail\PendingUserEmail::class,
+    'model' => PendingUserEmail::class,
 
     /**
      * The Mailable that will be sent when the User wants to verify
      * its initial email address (that got used with registering).
      */
-    'mailable_for_first_verification' => ProtoneMedia\LaravelVerifyNewEmail\Mail\VerifyFirstEmail::class,
+    'mailable_for_first_verification' => VerifyFirstEmail::class,
 
     /**
      * The Mailable that will be sent when the User wants to verify

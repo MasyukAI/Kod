@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use stdClass;
 use App\Models\Kod as KodModel;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Data;
@@ -107,7 +108,7 @@ final class KodData extends Data
         
         // Process the 'preset' relation if loaded
         if ($model->relationLoaded('preset') && $model->preset) {
-            $presetData = new \stdClass();
+            $presetData = new stdClass();
             $presetData->id = $model->preset->id;
             $presetData->prefix = $model->preset->prefix;
             $presetData->suffix = $model->preset->suffix;
@@ -118,7 +119,7 @@ final class KodData extends Data
 
         // Process the 'action' relation if loaded
         if ($model->relationLoaded('action') && $model->action) {
-            $actionData = new \stdClass();
+            $actionData = new stdClass();
             $actionData->id = $model->action->id;
             $actionData->kod_id = $model->action->kod_id;
             $actionData->action_type_id = $model->action->action_type_id;
@@ -129,7 +130,7 @@ final class KodData extends Data
             
             // Handle nested type relation within action
             if ($model->action->relationLoaded('type') && $model->action->type) {
-                $typeData = new \stdClass();
+                $typeData = new stdClass();
                 $typeData->id = $model->action->type->id;
                 $typeData->key = $model->action->type->key;
                 $typeData->action = $model->action->type->action;
@@ -145,7 +146,7 @@ final class KodData extends Data
             // Create a collection of media items
             $mediaCollection = collect();
             foreach ($model->media as $mediaItem) {
-                $mediaData = new \stdClass();
+                $mediaData = new stdClass();
                 $mediaData->model_id = $mediaItem->model_id;
                 $mediaData->file_name = $mediaItem->file_name;
                 $mediaData->updated_at = $mediaItem->updated_at;

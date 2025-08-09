@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources;
 
+use Filament\Tables\Enums\RecordActionsPosition;
+use Filament\Actions\CreateAction;
+use Filament\Actions\Action;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Actions\ActionGroup;
+use Filament\Support\Enums\Size;
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Fieldset;
 use App\Enums\Icon;
 use App\Filament\App\Resources\KodResource\Pages\Actions;
 use App\Filament\App\Resources\KodResource\Pages\Analytics;
@@ -24,32 +32,23 @@ use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
 use Exception;
-use Filament\Actions\StaticAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
-use Filament\Support\Enums\ActionSize;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconSize;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\ActionGroup;
-use Filament\Tables\Actions\CreateAction;
 use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Table;
 use Guava\FilamentKnowledgeBase\Contracts\HasKnowledgeBase;
 use Illuminate\Contracts\Support\Htmlable;
@@ -154,7 +153,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                 IconColumn::make('is_premium')
                                     ->extraAttributes(['class' => 'mb-2'])
                                     ->icon(fn ($record): ?string => $record->is_premium ? 'fluentui-premium-12' : null)
-                                    ->size(IconColumn\IconColumnSize::Medium)
+                                    ->size(IconSize::Medium)
                                     ->color('primary'),
                             ]),
                             TextColumn::make('name')
@@ -209,7 +208,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 '2xl' => 2,
                 '3xl' => 3,
             ])
-            ->actionsPosition(ActionsPosition::BeforeColumns)
+            ->recordActionsPosition(RecordActionsPosition::BeforeColumns)
             ->headerActions([
                 CreateAction::make()
                     ->mountUsing(function ($livewire): void {
@@ -218,7 +217,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->fillForm(fn (): array => [
                         'affix' => 'suffix',
                     ])
-                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                    ->modalSubmitAction(function (Action $action, $livewire): void {
                         $countryKod = auth()->user()->kods()
                             ->where('is_test', false)
                             ->where('is_premium', false)
@@ -249,10 +248,10 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         default => route('filament.dashboard'), // Optional fallback route
                     })
                     ->successNotification(fn ($record) => new KodCreatedNotification($record)())
-                    ->mutateFormDataUsing(function (array $data) use ($tenant): array {
-                        if (Filament::getCurrentPanel()->getId() === 'app') {
+                    ->mutateDataUsing(function (array $data) use ($tenant): array {
+                        if (Filament::getCurrentOrDefaultPanel()->getId() === 'app') {
                             $data['user_id'] = auth()->id();
-                        } elseif (Filament::getCurrentPanel()->getId() === 'company') {
+                        } elseif (Filament::getCurrentOrDefaultPanel()->getId() === 'company') {
                             $data['company_id'] = $tenant->id;
                         }
 
@@ -270,7 +269,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     }),
             ])
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
-            ->actions(self::actions())
+            ->recordActions(self::actions())
             ->paginated(fn (): array|false => auth()->id() === 1 ? [6, 14, 30] : false);
     }
 
@@ -281,7 +280,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
     {
         /** @var Company|null $tenant */
         $tenant = Filament::getTenant();
-        $currentPanelId = Filament::getCurrentPanel()->getId();
+        $currentPanelId = Filament::getCurrentOrDefaultPanel()->getId();
 
         return [
             Action::make('security')
@@ -302,7 +301,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     'class' => 'action-security',
                 ])
                 ->iconSize(IconSize::Small)
-                ->form([
+                ->schema([
                     Radio::make('is_secure')
                         ->columnSpan(1)
                         ->label('Type')
@@ -449,15 +448,15 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 ->dropdownPlacement('bottom-end')
                 ->label('')
                 ->icon('heroicon-m-ellipsis-horizontal')
-                ->size(ActionSize::ExtraLarge)
+                ->size(Size::ExtraLarge)
                 ->color('kod'),
         ];
     }
 
     #[Override]
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
@@ -484,7 +483,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                kodPreview = country + tempPreview,
                                hubPreview = "@" + kodPreview',
             ])
-            ->schema([
+            ->components([
                 TextInput::make('kod')
                     ->extraAlpineAttributes([
                         '@input' => 'sanitizeKod($event)',
@@ -492,7 +491,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ], true)
                     ->inputMode('text')
                     ->autocapitalize(false)
-                    ->hintAction(\Filament\Forms\Components\Actions\Action::make('Check Availability')
+                    ->hintAction(Action::make('Check Availability')
                         ->hidden(fn ($livewire): bool => ! $livewire->checkAvailability)
                         ->label('Check Availability')
 //                        ->color(fn ($livewire) => dd($livewire))

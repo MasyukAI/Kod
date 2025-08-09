@@ -32,29 +32,29 @@ final class GoogleVisionService
             // Create image object
             $image = (new Image())
                 ->setContent($imageResource);
-            
+
             // Create text detection feature
             $feature = (new Feature())
                 ->setType(Type::DOCUMENT_TEXT_DETECTION);
-            
+
             // Create image request
             $request = (new AnnotateImageRequest())
                 ->setImage($image)
                 ->setFeatures([$feature]);
-            
+
             // Create batch request
             $batchRequest = (new BatchAnnotateImagesRequest())
                 ->setRequests([$request]);
 
             // Send request
             $batchResponse = $this->getClient()->batchAnnotateImages($batchRequest);
-            
+
             // Process response
             $responses = $batchResponse->getResponses();
             if (empty($responses)) {
                 return null;
             }
-            
+
             $response = $responses[0];
             if ($response->hasError()) {
                 $message = $response->getError()->getMessage();

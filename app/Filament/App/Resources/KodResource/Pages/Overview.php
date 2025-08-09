@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Livewire;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
-use Filament\Infolists\Components\Livewire;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
@@ -21,7 +21,7 @@ final class Overview extends ViewRecord
 
     protected static ?string $navigationLabel = 'Overview';
 
-    protected static ?string $navigationIcon = 'bi-eye';
+    protected static string | \BackedEnum | null $navigationIcon = 'bi-eye';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -32,7 +32,7 @@ final class Overview extends ViewRecord
     }
 
     #[Override]
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
         return $infolist
             ->schema([

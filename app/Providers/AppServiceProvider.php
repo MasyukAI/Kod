@@ -23,8 +23,6 @@ use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
 use Filament\Forms\Components\TextInput;
-use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
-use Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -113,12 +111,12 @@ final class AppServiceProvider extends ServiceProvider
     {
         parent::register();
 
-        KnowledgeBasePanel::configureUsing(
-            fn (KnowledgeBasePanel $panel): KnowledgeBasePanel => $panel
-                ->viteTheme('resources/css/filament/app/theme.css')
-        );
+//        KnowledgeBasePanel::configureUsing(
+//            fn (KnowledgeBasePanel $panel): KnowledgeBasePanel => $panel
+//                ->viteTheme('resources/css/filament/app/theme.css')
+//        );
 
-        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
+        $this->app->bind(\Filament\Auth\Http\Responses\Contracts\LogoutResponse::class, LogoutResponse::class);
     }
 
     /**

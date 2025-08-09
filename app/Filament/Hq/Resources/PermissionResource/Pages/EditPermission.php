@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources\PermissionResource\Pages;
 
+use Filament\Actions\DeleteAction;
 use App\Filament\Hq\Resources\PermissionResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
@@ -15,7 +16,7 @@ final class EditPermission extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 }

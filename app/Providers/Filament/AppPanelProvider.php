@@ -10,7 +10,6 @@ use App\Filament\App\Pages\Auth\Login;
 use App\Filament\App\Pages\Auth\Register;
 use App\Filament\App\Pages\Auth\RequestPasswordReset;
 use App\Filament\App\Resources\KodResource\Pages\Hub;
-use App\Filament\App\Widgets\EarnOverview;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
@@ -24,10 +23,7 @@ use Filament\Navigation\MenuItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Facades\FilamentView;
-use Filament\Support\Facades\FilamentAsset;
-use Filament\Support\Assets\Css;
 use Filament\View\PanelsRenderHook;
-use Guava\FilamentKnowledgeBase\KnowledgeBasePlugin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -114,21 +110,14 @@ final class AppPanelProvider extends PanelProvider
 
             ])
             ->plugins([
-                KnowledgeBasePlugin::make()
-                    ->helpMenuRenderHook(PanelsRenderHook::USER_MENU_BEFORE)
-                    ->modalPreviews()
-                    ->slideOverPreviews(),
+//                KnowledgeBasePlugin::make()
+//                    ->helpMenuRenderHook(PanelsRenderHook::USER_MENU_BEFORE)
+//                    ->modalPreviews()
+//                    ->slideOverPreviews(),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
                 FilamentApexChartsPlugin::make(),
-                FilamentDeveloperLoginsPlugin::make()
-                    ->switchable(false)
-                    ->enabled(app()->environment('local'))
-                    ->users([
-                        'Super' => 'super@kod.to',
-                        'User' => 'user@kod.to',
-                    ]),
             ])
             ->authMiddleware([
                 Authenticate::class,

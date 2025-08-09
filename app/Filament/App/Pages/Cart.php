@@ -11,9 +11,9 @@ final class Cart extends Page
 {
     public $content;
 
-    protected static ?string $navigationIcon = 'heroicon-o-shopping-cart';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-shopping-cart';
 
-    protected static string $view = 'filament.app.pages.cart';
+    protected string $view = 'filament.app.pages.cart';
 
     protected static bool $shouldRegisterNavigation = true;
 

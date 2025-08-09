@@ -4,6 +4,18 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Actions\CreateAction;
+use Filament\Tables\Enums\RecordActionsPosition;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Forms\Components\Toggle;
 use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
 use App\Filament\App\ActionType\ConnectwithiMessage;
@@ -21,23 +33,17 @@ use App\Notifications\Actions\ActionDeletedNotification;
 use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
 use Filament\Actions\Action as FilamentActionsAction;
-use Filament\Actions\StaticAction;
 use Filament\Forms;
 use Filament\Forms\Components\Hidden;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\IconPosition;
 use Filament\Support\Enums\IconSize;
 use Filament\Tables;
-use Filament\Tables\Actions\Action as ActionsAction;
 use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
-use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -91,7 +97,7 @@ final class ActionsRelationManager extends RelationManager
     }
 
     #[Override]
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
         $fields = $this->selectField();
 
@@ -108,8 +114,8 @@ final class ActionsRelationManager extends RelationManager
         // Merge bottom fields
         $fields = array_merge($fields, $this->bottomField());
 
-        return $form
-            ->schema(
+        return $schema
+            ->components(
                 $fields
             )->model(Action::class);
     }
@@ -133,13 +139,13 @@ final class ActionsRelationManager extends RelationManager
                 ])->extraAttributes(['class' => 'kods-grid'])
                     ->schema([
                         Stack::make([
-                            Tables\Columns\TextColumn::make('name')
+                            TextColumn::make('name')
                                 ->searchable(! $this->ownerRecord->preset_id)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="kod-value-style font-bold">'.$state.'</span>')),
-                            Tables\Columns\TextColumn::make('action_type')
+                            TextColumn::make('action_type')
                                 ->columnStart(1)
                                 ->formatStateUsing(fn ($state): HtmlString => new HtmlString('<span class="italic">'.$state.'</span>')),
-                            Tables\Columns\TextColumn::make('value')
+                            TextColumn::make('value')
                                 ->html()
                                 ->searchable(! $this->ownerRecord->preset_id)
                                 ->lineClamp(1)
@@ -162,7 +168,7 @@ final class ActionsRelationManager extends RelationManager
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                Tables\Columns\ToggleColumn::make('is_active')
+                                ToggleColumn::make('is_active')
                                     ->alignEnd()
                                     ->label('Active')
                                     ->beforeStateUpdated(function ($state): void {
@@ -204,22 +210,22 @@ final class ActionsRelationManager extends RelationManager
                 'sm' => 1,
             ])
             ->headerActions([
-                Tables\Actions\CreateAction::make()
+                CreateAction::make()
                     ->extraAttributes(['dusk' => 'create-action'])
                     ->hidden(fn () => $this->ownerRecord->preset_id)
                     ->icon('heroicon-m-plus')
-                    ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                    ->modalSubmitAction(function (\Filament\Actions\Action $action, $livewire): void {
                         //                        $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
                         $action->visible(fn (): bool => $livewire->mountedTableActionsData[0]['action_type'] !== null);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                     })
-                    ->modalCancelAction(function (StaticAction $action, $livewire): void {
+                    ->modalCancelAction(function (\Filament\Actions\Action $action, $livewire): void {
                         $action->visible(fn (): bool => $livewire->mountedTableActionsData[0]['action_type'] !== null);
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->createAnother(false)
-                    ->mutateFormDataUsing(function ($data): array {
+                    ->mutateDataUsing(function ($data): array {
                         $classWithNamespace = (new ActionTypeParser($data['action_type']))();
                         $data = $classWithNamespace::setMutateDataForm($data);
                         unset($data['action_type']);
@@ -246,11 +252,11 @@ final class ActionsRelationManager extends RelationManager
                         }
                     }),
             ])
-            ->actionsPosition(ActionsPosition::BeforeColumns)
+            ->recordActionsPosition(RecordActionsPosition::BeforeColumns)
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
-            ->actions([
-                Tables\Actions\ActionGroup::make([
-                    Tables\Actions\Action::make('builder')
+            ->recordActions([
+                ActionGroup::make([
+                    \Filament\Actions\Action::make('builder')
                         ->label('Edit')
                         ->url(fn (Action $record): string => URL::signedRoute('web.builder.show', [
                             'kod' => $this->ownerRecord->id,
@@ -260,24 +266,24 @@ final class ActionsRelationManager extends RelationManager
                         ->icon('far-edit')
                         ->color('primary')
                         ->visible(fn ($record): bool => $record->action_type === 'Open Webpage'),
-                    Tables\Actions\EditAction::make()
+                    EditAction::make()
                         ->hidden(fn ($record): bool => $record->action_type === 'Open Webpage')
                         ->extraAttributes(['dusk' => 'edit-action'])
                         ->icon('far-edit')
                         ->color('primary')
-                        ->mountUsing(function (Form $form, $record): void {
+                        ->mountUsing(function (Schema $schema, $record): void {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
                             $data = $classWithNamespace::getDataFillForm($record);
                             self::$valid = true;
-                            $form->fill($data);
+                            $schema->fill($data);
                         })
-                        ->modalSubmitAction(function (StaticAction $action, $livewire): void {
+                        ->modalSubmitAction(function (\Filament\Actions\Action $action, $livewire): void {
                             $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
                             //                            $action->disabled(fn (): bool => ! self::$valid !== false);
                             $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Save</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                         })
                         ->modalHeading(fn ($record): string => 'Edit '.$record->action_type)
-                        ->mutateFormDataUsing(function ($data, $record): array {
+                        ->mutateDataUsing(function ($data, $record): array {
                             $classWithNamespace = (new ActionTypeParser($record->action_type))();
 
                             return $classWithNamespace::setMutateDataForm($data);
@@ -302,12 +308,12 @@ final class ActionsRelationManager extends RelationManager
                             $this->forgetCache();
                             $livewire->dispatch('refreshKod');
                         }),
-                    Tables\Actions\DeleteAction::make()
+                    DeleteAction::make()
                         ->successNotification(fn ($record) => (new ActionDeletedNotification($record))())
                         ->hidden(fn ($record): bool => (bool) $record->is_active),
                 ])->extraAttributes(['dusk' => 'actions-action']),
             ])
-            ->bulkActions([
+            ->toolbarActions([
             ])
             ->emptyStateHeading('')
             ->emptyStateIcon('eos-keyboard-return')
@@ -392,7 +398,7 @@ final class ActionsRelationManager extends RelationManager
     protected function bottomField(): array
     {
         return [
-            Forms\Components\TextInput::make('name')
+            TextInput::make('name')
                 ->visible(fn (Get $get): bool => $get('action_type') !== null)
                 ->required()
                 ->label('Action Name')
@@ -401,7 +407,7 @@ final class ActionsRelationManager extends RelationManager
                 ->autocapitalize('words')
                 ->columnSpan(1)
                 ->columnStart(1),
-            Forms\Components\Toggle::make('is_active')
+            Toggle::make('is_active')
                 ->visible(fn (Get $get): bool => $get('action_type') !== null) 
                 ->disabled(fn (Get $get): bool => $get('action_type') === 'Open Webpage')
                 ->columnStart(1)

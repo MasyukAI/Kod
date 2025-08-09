@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\Response;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use App\Models\EarnReferral;
@@ -36,12 +37,12 @@ Route::get('refer', function (): mixed {
     return Location::get();
 })->name('refer');
 
-Route::get('flush6195', function (): Illuminate\Http\Response {
+Route::get('flush6195', function (): Response {
     Cache::flush();
 
     Session::flush();
 
-    $response = new Illuminate\Http\Response('Cache, Session and Cookie cleared');
+    $response = new Response('Cache, Session and Cookie cleared');
     $response->withCookie(Cookie::forget('kde'));
 
     return $response;

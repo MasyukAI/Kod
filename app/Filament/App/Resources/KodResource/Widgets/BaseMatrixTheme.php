@@ -12,7 +12,7 @@ abstract class BaseMatrixTheme extends ApexChartWidget
 {
     use ApexMatrixTheme;
 
-    protected static ?string $pollingInterval = '60s';
+//    protected static ?string $pollingInterval = '60s';
 
     protected static bool $deferLoading = true;
 

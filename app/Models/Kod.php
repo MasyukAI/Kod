@@ -199,7 +199,7 @@ final class Kod extends BaseModel implements HasMedia
 
         self::addGlobalScope('owner', function ($query): void {
             if (auth()->check()) {
-                $panelId = Filament::getCurrentPanel()->getId();
+                $panelId = Filament::getCurrentOrDefaultPanel()->getId();
 
                 if ($panelId === 'app') {
                     $query->where('user_id', auth()->user()->id);

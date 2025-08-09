@@ -4,6 +4,16 @@ declare(strict_types=1);
 
 namespace App\Livewire\App;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Flex;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Actions;
+use Filament\Actions\Action;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use App\Models\Kod;
 use App\Models\Qr;
 use App\Notifications\Qr\QrClearedNotification;
@@ -11,23 +21,14 @@ use App\Notifications\Qr\QrLogoDeletedNotification;
 use App\Notifications\Qr\QrResetNotification;
 use App\Notifications\Qr\QrSavedNotification;
 use Exception;
-use Filament\Forms\Components\Actions;
-use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Forms\Components\Split;
-use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Support\Colors\Color;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -38,7 +39,7 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SimpleSoftwareIO\QrCode\Generator;
 
 /**
- * @property Form $form
+ * @property \Filament\Schemas\Schema $form
  * @property Kod $record
  */
 class QrKod extends Component implements HasForms
@@ -78,17 +79,17 @@ class QrKod extends Component implements HasForms
         $this->link = $this->is_hub ? $this->record->hubUrl : $this->record->url;
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->extraAttributes(['class' => 'qr-main'])
-            ->schema([
+            ->components([
                 Placeholder::make('link')
                     ->hiddenLabel()
                     ->extraAttributes(['class' => 'text-center font-bold'])
                     ->content(fn (): HtmlString => new HtmlString('<a target="_blank" href="'.$this->link.'">'.$this->link.'</a>'))
                     ->columnSpanFull(),
-                Split::make([
+                Flex::make([
                     Section::make([
                         Placeholder::make('qr')
                             ->hiddenLabel()
@@ -325,7 +326,7 @@ class QrKod extends Component implements HasForms
                             ->columnStart(1)
                             ->extraAttributes(['class' => 'qr-logo-tabs'])
                             ->tabs([
-                                Tabs\Tab::make('Select Logo')
+                                Tab::make('Select Logo')
                                     ->schema([
                                         Select::make('merge')
                                             ->hiddenLabel()
@@ -351,7 +352,7 @@ class QrKod extends Component implements HasForms
                                                     ])->render(),
                                                 ])->toArray()),
                                     ]),
-                                Tabs\Tab::make('Upload Logo')
+                                Tab::make('Upload Logo')
                                     ->schema([
                                         SpatieMediaLibraryFileUpload::make('logo')
                                             ->hiddenLabel()

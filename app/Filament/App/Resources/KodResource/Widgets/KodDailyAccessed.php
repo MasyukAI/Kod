@@ -19,7 +19,7 @@ final class KodDailyAccessed extends BaseMatrixTheme
 
     protected static ?string $heading = '<> Accessed';
 
-    protected static ?string $pollingInterval = null;
+//    protected static ?string $pollingInterval = null;
 
     protected int|string|array $columnSpan = 1;
 

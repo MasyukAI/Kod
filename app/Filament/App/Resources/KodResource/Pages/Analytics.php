@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use Filament\Schemas\Schema;
+use App\Filament\App\Resources\KodResource\Widgets\KodOverview;
+use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessed;
+use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessedMethod;
+use App\Filament\App\Resources\KodResource\Widgets\HubDailyAccessed;
+use App\Filament\App\Resources\KodResource\Widgets\HubDailyAccessedMethod;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
@@ -24,7 +29,7 @@ final class Analytics extends ViewRecord
 
     protected static ?string $navigationLabel = 'Analytics';
 
-    protected static ?string $navigationIcon = 'majestic-analytics-plus-line';
+    protected static string | \BackedEnum | null $navigationIcon = 'majestic-analytics-plus-line';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -35,7 +40,7 @@ final class Analytics extends ViewRecord
     }
 
     #[Override]
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
         return $infolist;
     }
@@ -49,11 +54,11 @@ final class Analytics extends ViewRecord
     protected function getHeaderWidgets(): array
     {
         return [
-            KodResource\Widgets\KodOverview::class,
-            KodResource\Widgets\KodDailyAccessed::class,
-            KodResource\Widgets\KodDailyAccessedMethod::class,
-            KodResource\Widgets\HubDailyAccessed::class,
-            KodResource\Widgets\HubDailyAccessedMethod::class,
+            KodOverview::class,
+            KodDailyAccessed::class,
+            KodDailyAccessedMethod::class,
+            HubDailyAccessed::class,
+            HubDailyAccessedMethod::class,
         ];
     }
 }

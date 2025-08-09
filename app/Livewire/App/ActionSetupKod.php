@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Livewire\App;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Fieldset;
 use App\Filament\App\ActionType\DisplayMessage;
 use App\Models\Kod;
 use App\Services\ActionTypeParser;
 use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
@@ -43,12 +43,12 @@ final class ActionSetupKod extends Component implements HasForms
         $this->is_active = $this->record->is_active;
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
         $exists = $this->record->action()->exists();
 
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Fieldset::make('Setup')
                     ->extraAttributes(['class' => 'actions-setup'])
                     ->columnSpanFull()

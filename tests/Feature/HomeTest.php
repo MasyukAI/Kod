@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ActionType;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use App\Models\User;
@@ -323,7 +324,7 @@ it('shows green symbols & hint for active kod', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -348,7 +349,7 @@ it('shows green symbols & hint for my/active kod', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -374,7 +375,7 @@ it('shows green symbols & hint for my/active/sub kod', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);

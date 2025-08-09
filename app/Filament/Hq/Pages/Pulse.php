@@ -2,6 +2,8 @@
 
 namespace App\Filament\Hq\Pages;
 
+use Filament\Pages\Dashboard;
+use Filament\Support\Enums\Size;
 use Dotswan\FilamentLaravelPulse\Widgets\PulseCache;
 use Dotswan\FilamentLaravelPulse\Widgets\PulseExceptions;
 use Dotswan\FilamentLaravelPulse\Widgets\PulseQueues;
@@ -13,9 +15,8 @@ use Dotswan\FilamentLaravelPulse\Widgets\PulseUsage;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Pages\Dashboard\Concerns\HasFiltersAction;
-use Filament\Support\Enums\ActionSize;
 
-class Pulse extends \Filament\Pages\Dashboard
+class Pulse extends Dashboard
 {
     use HasFiltersAction;
 
@@ -25,7 +26,7 @@ class Pulse extends \Filament\Pages\Dashboard
 
     protected static ?int $navigationSort = 15;
  
-    public function getColumns(): int|string|array
+    public function getColumns(): int|array
     {
         return 12;
     }
@@ -43,7 +44,7 @@ class Pulse extends \Filament\Pages\Dashboard
             ])
                 ->label(__('Filter'))
                 ->icon('heroicon-m-funnel')
-                ->size(ActionSize::Small)
+                ->size(Size::Small)
                 ->color('gray')
                 ->button()
         ];

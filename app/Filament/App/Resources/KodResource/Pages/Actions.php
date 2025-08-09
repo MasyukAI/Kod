@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Livewire;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\ActionSetupKod;
 use App\Models\Kod;
-use Filament\Infolists\Components\Livewire;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
@@ -27,7 +27,7 @@ final class Actions extends ViewRecord
 
     protected static ?string $navigationLabel = 'Actions';
 
-    protected static ?string $navigationIcon = 'eos-keyboard-return';
+    protected static string | \BackedEnum | null $navigationIcon = 'eos-keyboard-return';
 
     #[Override]
     public function getTitle(): Htmlable
@@ -43,7 +43,7 @@ final class Actions extends ViewRecord
     }
 
     #[Override]
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
         return $infolist
             ->schema([

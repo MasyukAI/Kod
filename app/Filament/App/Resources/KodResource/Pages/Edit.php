@@ -28,7 +28,7 @@ final class Edit extends EditRecord
 
     protected static ?string $navigationLabel = 'Edit';
 
-    protected static ?string $navigationIcon = 'far-edit';
+    protected static string | \BackedEnum | null $navigationIcon = 'far-edit';
 
     #[Override]
     public function getTitle(): Htmlable

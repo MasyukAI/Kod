@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Models\Action;
 use App\Models\Kod;
 use Illuminate\Support\Facades\Cache;
@@ -78,7 +79,7 @@ class WebBuilderController
                 // Local storage for development
                 return $this->handleLocalStorage($request, $filename);
             }
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error('Error generating upload URL', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
@@ -111,7 +112,7 @@ class WebBuilderController
         
         // Ensure essential S3 configuration exists
         if ($s3Config['driver'] !== 's3' || empty($s3Config['bucket']) || empty($s3Config['region'])) {
-            throw new \Exception('S3 configuration is incomplete. Check cloud disk configuration.');
+            throw new Exception('S3 configuration is incomplete. Check cloud disk configuration.');
         }
         
         // Create S3 client directly rather than using app('aws')
@@ -257,7 +258,7 @@ class WebBuilderController
             );
 
             if (!$path) {
-                throw new \Exception('Failed to store file');
+                throw new Exception('Failed to store file');
             }
 
             return response()->json([
@@ -265,7 +266,7 @@ class WebBuilderController
                 'success' => true
             ]);
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error('Local upload failed', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()

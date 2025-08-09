@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Livewire;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\HubQrKod;
 use App\Livewire\App\QrKod as QrKodComponent;
-use Filament\Infolists\Components\Livewire;
-use Filament\Infolists\Components\Tabs;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
@@ -24,7 +25,7 @@ final class Qr extends ViewRecord
 
     protected static ?string $navigationLabel = 'QR';
 
-    protected static ?string $navigationIcon = 'solar-qr-code-outline';
+    protected static string | \BackedEnum | null $navigationIcon = 'solar-qr-code-outline';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -35,20 +36,20 @@ final class Qr extends ViewRecord
     }
 
     #[Override]
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
         return $infolist
             ->schema([
                 Tabs::make('Tabs')
                     ->tabs([
-                        Tabs\Tab::make('Tab 1')
+                        Tab::make('Tab 1')
                             ->label(new HtmlString(Blade::render('<span class="inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-8 h-8" /><x-gmdi-chevron-right-r class="w-8 h-8" />
             </span>')))
                             ->schema([
                                 Livewire::make(QrKodComponent::class)->key('qr'),
                             ]),
-                        Tabs\Tab::make('Tab 2')
+                        Tab::make('Tab 2')
                             ->label(new HtmlString(Blade::render('<span class="inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-8 h-8" />@<x-gmdi-chevron-right-r class="w-8 h-8" />
             </span>')))

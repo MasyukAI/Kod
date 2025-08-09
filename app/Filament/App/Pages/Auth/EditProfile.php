@@ -4,22 +4,21 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages\Auth;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Utilities\Set;
 use App\Models\Country;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
-use Filament\Forms\Set;
-use Filament\Pages\Auth\EditProfile as BaseEditProfile;
 use Override;
 use Stevebauman\Location\Facades\Location;
 
-final class EditProfile extends BaseEditProfile
+final class EditProfile extends \Filament\Auth\Pages\EditProfile
 {
     #[Override]
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 $this->getNameFormComponent(),
                 $this->getEmailFormComponent(),
                 $this->getPasswordFormComponent(),

@@ -2,12 +2,20 @@
 
 declare(strict_types=1);
 
+use App\Providers\AppServiceProvider;
+use App\Providers\FilamentCompaniesServiceProvider;
+use App\Providers\Filament\AppPanelProvider;
+use App\Providers\Filament\DirectoryPanelProvider;
+use App\Providers\Filament\HqPanelProvider;
+use App\Providers\HorizonServiceProvider;
+use SocialiteProviders\Manager\ServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\FilamentCompaniesServiceProvider::class,
-    App\Providers\Filament\AppPanelProvider::class,
-    App\Providers\Filament\DirectoryPanelProvider::class,
-    App\Providers\Filament\HqPanelProvider::class,
-    App\Providers\HorizonServiceProvider::class,
-    SocialiteProviders\Manager\ServiceProvider::class,
+    AppServiceProvider::class,
+    FilamentCompaniesServiceProvider::class,
+    AppPanelProvider::class,
+    DirectoryPanelProvider::class,
+    HqPanelProvider::class,
+    HorizonServiceProvider::class,
+    ServiceProvider::class,
 ];

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources\ProductResource\Pages;
 
+use Filament\Actions\DeleteAction;
 use App\Filament\Hq\Resources\ProductResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
@@ -16,7 +17,7 @@ final class EditProduct extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 
