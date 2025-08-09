@@ -1,4 +1,4 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
 @import url('https://rsms.me/inter/inter.css'); /* Fonts */
 @import '../panel.css'; /* Custom panel styles */
-@import 'app.css';
+@import './app.css';

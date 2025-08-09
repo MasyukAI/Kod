@@ -4,12 +4,6 @@
 
 @import 'tailwindcss';
 
-@source './vendor/filament/**/*.blade.php',
-@source './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
-@source './storage/framework/views/*.php',
-@source './resources/**/*.blade.php',
-@source './resources/**/*.js',
-
 .sticky-bar {
     align-items: center;
     bottom: 0;
