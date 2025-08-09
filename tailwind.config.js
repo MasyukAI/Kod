@@ -24,7 +24,7 @@ export default {
             },
             fontFamily: {
                 inter: ['Inter', 'sans-serif'],
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Figtree'],
             },
             zIndex: {
                 '20': '20',
