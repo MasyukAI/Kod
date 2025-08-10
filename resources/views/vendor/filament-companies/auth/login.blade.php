@@ -7,14 +7,14 @@
         </x-slot>
     @endif
 
-    <x-filament-panels::form wire:submit="authenticate">
+    <x-filament-schemas::form wire:submit="authenticate">
         {{ $this->form }}
 
-        <x-filament-panels::form.actions
+        <x-filament-schemas::actions
             :actions="$this->getCachedFormActions()"
             :full-width="$this->hasFullWidthFormActions()"
         />
-    </x-filament-panels::form>
+    </x-filament-schemas::form>
 
     @if (Wallo\FilamentCompanies\FilamentCompanies::hasSocialiteFeatures())
         <x-filament-companies::socialite :error-message="$errors->first('filament-companies')" />

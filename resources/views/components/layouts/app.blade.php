@@ -21,5 +21,6 @@
 
         {{ $slot }}
         @livewireScriptConfig
+        @filamentScripts
     </body>
 </html>

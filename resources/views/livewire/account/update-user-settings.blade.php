@@ -13,7 +13,7 @@
     </x-slot>
 
     <x-filament::section>
-        <x-filament-panels::form wire:submit="save">
+        <x-filament-schemas::form wire:submit="save">
             {{ $this->form }}
 
             <div class="text-left">
@@ -21,6 +21,6 @@
                     {{ __('Save') }}
                 </x-filament::button>
             </div>
-        </x-filament-panels::form>
+        </x-filament-schemas::form>
     </x-filament::section>
 </x-filament-companies::grid-section>

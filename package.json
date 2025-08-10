@@ -24,6 +24,7 @@
         "vite-plugin-obfuscator": "^1.0.5"
     },
     "dependencies": {
+        "@tailwindcss/postcss": "^4.1.11",
         "grapesjs": "^0.22.7",
         "grapesjs-blocks-basic": "^1.0.2",
         "grapesjs-plugin-forms": "^2.0.6",

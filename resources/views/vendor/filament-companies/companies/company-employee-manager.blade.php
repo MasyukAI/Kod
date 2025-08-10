@@ -17,7 +17,7 @@
             </x-slot>
 
             <x-filament::section>
-                <x-filament-panels::form wire:submit="addCompanyEmployee">
+                <x-filament-schemas::form wire:submit="addCompanyEmployee">
                     <p class="text-sm text-gray-600 dark:text-gray-400">
                         {{ __('filament-companies::default.subheadings.companies.company_employee_manager') }}
                     </p>
@@ -70,7 +70,7 @@
                             {{ __('filament-companies::default.buttons.add') }}
                         </x-filament::button>
                     </div>
-                </x-filament-panels::form>
+                </x-filament-schemas::form>
             </x-filament::section>
         </x-filament-companies::grid-section>
     @endif

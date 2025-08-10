@@ -8,7 +8,7 @@
     </x-slot>
 
     <x-filament::section>
-        <x-filament-panels::form wire:submit="setPassword">
+        <x-filament-schemas::form wire:submit="setPassword">
             <x-filament-forms::field-wrapper id="password" statePath="password" required="required" label="{{ __('filament-companies::default.labels.new_password') }}">
                 <x-filament::input.wrapper class="overflow-hidden">
                     <x-filament::input id="password" type="password" wire:model="state.password" autocomplete="new-password" />
@@ -26,6 +26,6 @@
                     {{ __('filament-companies::default.buttons.save') }}
                 </x-filament::button>
             </div>
-        </x-filament-panels::form>
+        </x-filament-schemas::form>
     </x-filament::section>
 </x-filament-companies::grid-section>

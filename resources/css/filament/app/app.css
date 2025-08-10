@@ -131,7 +131,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 
     .password-field .fi-input,
     .passcode-field .fi-input {
-        @apply !placeholder:text-sm;
+        @apply placeholder:!text-sm;
     }
 
     .qr-right .fi-fo-component-ctn {
@@ -189,7 +189,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 
 .password-field .fi-input,
 .passcode-field .fi-input {
-    @apply md:!placeholder:text-sm !placeholder:text-xs;
+    @apply md:placeholder:!text-sm placeholder:!text-xs;
 }
 
 .action-disabled .filament-simple-alert {
@@ -247,7 +247,7 @@ input:-webkit-autofill:active {
 
 .choices__input.choices__input--cloned,
 .choices__input.choices__input--cloned {
-    @apply dark:!placeholder:text-slate-400;
+    @apply dark:placeholder:!text-slate-400;
 }
 
 .attach-sub .choices__item.choices__item--selectable {
@@ -316,7 +316,7 @@ table:has(.hub) thead .fi-ta-header-cell {
 .qr-logo-tabs .choices__placeholder.choices__item,
 .qr-logo-tabs .choices__input.choices__input--cloned,
 .qr-logo-tabs .fi-fo-field-wrp-helper-text {
-    @apply dark:!text-gray-300 dark:!placeholder-gray-300;
+    @apply dark:!text-gray-300 dark:placeholder:!text-gray-300;
 }
 
 .qr-logo-tabs .fi-tabs {
