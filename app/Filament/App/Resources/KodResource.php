@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources;
 
-use Filament\Tables\Enums\RecordActionsPosition;
-use Filament\Actions\CreateAction;
-use Filament\Actions\Action;
-use Filament\Schemas\Components\Utilities\Get;
-use Filament\Actions\ActionGroup;
-use Filament\Support\Enums\Size;
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Fieldset;
 use App\Enums\Icon;
 use App\Filament\App\Resources\KodResource\Pages\Actions;
 use App\Filament\App\Resources\KodResource\Pages\Analytics;
@@ -30,8 +22,10 @@ use App\Models\ReservedKod;
 use App\Notifications\Kods\KodCreatedNotification;
 use App\Rules\CreateKod;
 use App\Services\ActionTypeParser;
-use App\Tables\Columns\ToggleSizeable;
 use Exception;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Placeholder;
@@ -41,14 +35,19 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\Page;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\IconSize;
+use Filament\Support\Enums\Size;
 use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Table;
 use Guava\FilamentKnowledgeBase\Contracts\HasKnowledgeBase;
 use Illuminate\Contracts\Support\Htmlable;
@@ -99,7 +98,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->emptyStateHeading('')
             ->recordClasses('mykods')
-            ->recordUrl(null)
+            ->recordUrl(fn($record) => KodResource::getUrl('actions', ['record' => $record->id]))
             ->recordAction('viewAction')
             ->modifyQueryUsing(function (Builder $query): void {
                 $query->whereNull('parent_id')
@@ -193,14 +192,14 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                ToggleSizeable::make('is_active')
-                                    ->tooltip(fn ($record): string => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
-                                    ->grow(false)
-                                    ->label('Active Status')
-                                    ->afterStateUpdated(function ($record): void {
-                                        self::forgetCache($record);
-                                    })
-                                    ->disabled(fn ($record): bool => ! $record?->action_active),
+                                // ToggleSizeable::make('is_active')
+                                //     ->tooltip(fn ($record): string => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
+                                //     ->grow(false)
+                                //     ->label('Active Status')
+                                //     ->afterStateUpdated(function ($record): void {
+                                //         self::forgetCache($record);
+                                //     })
+                                //     ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
                     ]),
             ])

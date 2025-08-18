@@ -9,6 +9,8 @@ use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Services\ActionTypeParser;
 use App\Traits\HasLogSession;
+use Filament\Schemas\Concerns\InteractsWithSchemas;
+use Filament\Schemas\Contracts\HasSchemas;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
@@ -20,8 +22,10 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Throwable;
 
-final class Kod extends Component
+final class Kod extends Component implements HasSchemas
 {
+    use InteractsWithSchemas;
+
     use HasLogSession;
 
     /**
@@ -215,7 +219,7 @@ final class Kod extends Component
         if (!$this->kod) {
             return null;
         }
-        
+
         return $this->kod->getMessage($this->auth, $nameOnly);
     }
 
@@ -400,7 +404,7 @@ final class Kod extends Component
         if (
             $this->kod &&
             $this->kod->is_active &&
-            $this->kod->action && 
+            $this->kod->action &&
             isset($this->kod->action->type) &&
             $this->kod->action->type->protocol === 'filament-message' &&
             empty($this->kod->is_secure)
@@ -507,14 +511,14 @@ final class Kod extends Component
             now()->addDay(),
             fn () => $this->executeKodQuery()
         );
-        
+
         if ($result === 'cached_null') {
             $this->kod = null;
             return;
         }
-        
+
         // Handle unauthorized test-Kod cases
-        if ($result && $result->is_test && 
+        if ($result && $result->is_test &&
             (auth()->guest() || $result->user_id !== auth()->id())) {
             $this->kod = null;
             return;
@@ -561,7 +565,7 @@ final class Kod extends Component
             })
             ->where('country', $this->country)
             ->first();
-            
+
         return $model ? KodData::fromModel($model) : 'cached_null';
     }
 
@@ -593,7 +597,7 @@ final class Kod extends Component
         ];
 
         // If this Kod isn't a hub code and has action data, record the action type and value.
-        if (!Str::startsWith($this->inputKod, '@') && 
+        if (!Str::startsWith($this->inputKod, '@') &&
             $this->kod && $this->kod->action) {
             $baseData['action_id'] = $this->kod->action->id;
         }
@@ -669,7 +673,7 @@ final class Kod extends Component
         if (!$this->kod->action || !isset($this->kod->action->type)) {
             return;
         }
-        
+
         $actionParserClass = new ActionTypeParser($this->kod->action->type->action)();
         $this->goToUrl = $actionParserClass::goToUrl($this->kod);
 

@@ -51,7 +51,7 @@ final class AppPanelProvider extends PanelProvider
             ->registration(Register::class)
             ->passwordReset(RequestPasswordReset::class)
             ->emailVerification(EmailVerification::class)
-            ->profile(EditProfile::class)
+            // ->profile(EditProfile::class)
             ->brandLogoHeight('1.75rem')
             ->darkMode()
             ->defaultThemeMode(ThemeMode::Light)

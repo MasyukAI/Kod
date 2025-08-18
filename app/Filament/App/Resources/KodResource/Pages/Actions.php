@@ -45,9 +45,12 @@ final class Actions extends ViewRecord
     #[Override]
     public function infolist(Schema $schema): Schema
     {
-        return $infolist
-            ->schema([
-                Livewire::make(ActionSetupKod::class),
-            ])->columns(1);
+        return $schema->components([
+            Livewire::make(ActionSetupKod::class)
+        ]);
+        
+        // ([
+        //         Livewire::make(ActionSetupKod::class),
+        //     ])->columns(1);
     }
 }
