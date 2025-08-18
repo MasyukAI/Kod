@@ -2,9 +2,5 @@ import preset from '../../../../vendor/filament/filament/tailwind.config.preset'
 
 export default {
     presets: [preset],
-    content: [
-        './app/Filament/Hq/**/*KodCreatedNotification.php',
-        './resources/views/filament/hq/**/*.blade.php',
-        './vendor/filament/**/*.blade.php',
-    ],
+    // In Tailwind 4, content is managed via @source directives in CSS files
 };

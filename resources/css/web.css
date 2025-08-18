@@ -1,7 +1,5 @@
 @import './tw.css';
 
-@config "../../tailwind.config.js";
-
 @source '/vendor/filament/**/*.blade.php';
 @source '/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '/storage/framework/views/*.php';

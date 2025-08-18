@@ -1,15 +1,18 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
-@import '../panel.css';
-@import url('https://rsms.me/inter/inter.css');
 
 @import 'tailwindcss';
 
-@source '/resources/views/**/*.blade.php';
-@source '/node_modules/flowbite/**/*.js';
-@source '/vendor/filament/**/*.blade.php';
-@source '/vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
-@source '/vendor/guava/filament-knowledge-base/resources/**/*.blade.php';
-@source '/vendor/guava/filament-knowledge-base/src/**/*.php';
+@source '../../../../app/Filament/Directory';
+@source '../../../../resources/views/filament/directory';
+@source '../../../../resources/views/**/*.blade.php';
+@source '../../../../node_modules/flowbite/**/*.js';
+@source '../../../../vendor/filament/**/*.blade.php';
+@source '../../../../vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
+@source '../../../../vendor/guava/filament-knowledge-base/resources/**/*.blade.php';
+@source '../../../../vendor/guava/filament-knowledge-base/src/**/*.php';
+
+@import '../panel.css';
+@import url('https://rsms.me/inter/inter.css');
 
 .sticky-bar {
     align-items: center;

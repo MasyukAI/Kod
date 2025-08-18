@@ -1,4 +1,9 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/Hq';
+@source '../../../../resources/views/filament/hq';
+@source '../../../../vendor/filament/**/*.blade.php';
+
 @import '../panel.css';
 @import '../app/app.css';
 

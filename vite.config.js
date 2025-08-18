@@ -1,9 +1,12 @@
 import { defineConfig } from 'vite';
-import laravel, { refreshPaths } from 'laravel-vite-plugin';
-import { viteObfuscateFile } from 'vite-plugin-obfuscator';
+import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+// Temporarily removing obfuscator as it may conflict with Tailwind 4
+// import { viteObfuscateFile } from 'vite-plugin-obfuscator';
 
 export default defineConfig({
     plugins: [
+        tailwindcss(),
         laravel({
             input: [
                 'resources/js/kod.js',
@@ -18,16 +21,17 @@ export default defineConfig({
                 'resources/css/filament/company/theme.css',
                 'resources/css/filament/directory/theme.css',
             ],
-            refresh: [...refreshPaths, 'app/Livewire/**', 'app/Filament/**', 'resources/**'],
+            refresh: ['app/Livewire/**', 'app/Filament/**', 'resources/**'],
         }),
-        viteObfuscateFile({
-            compact: true,
-            controlFlowFlattening: true,
-            deadCodeInjection: true,
-            renameGlobals: true,
-            stringArray: true,
-            stringArrayRotate: true,
-            stringArrayShuffle: true
-        })
+        // Re-enable after confirming Tailwind 4 works properly
+        // viteObfuscateFile({
+        //     compact: true,
+        //     controlFlowFlattening: true,
+        //     deadCodeInjection: true,
+        //     renameGlobals: true,
+        //     stringArray: true,
+        //     stringArrayRotate: true,
+        //     stringArrayShuffle: true
+        // })
     ],
 });

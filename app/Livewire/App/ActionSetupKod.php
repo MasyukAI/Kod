@@ -9,7 +9,7 @@ use Filament\Schemas\Components\Fieldset;
 use App\Filament\App\ActionType\DisplayMessage;
 use App\Models\Kod;
 use App\Services\ActionTypeParser;
-use CodeWithDennis\SimpleAlert\Components\Forms\SimpleAlert;
+use CodeWithDennis\SimpleAlert\Components\SimpleAlert;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
