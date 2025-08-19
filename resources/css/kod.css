@@ -11,12 +11,18 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*@custom-variant dark (:where(.dark, .dark *) &, @media (prefers-color-scheme: dark));*/
+
+/*@variant dark (:where(.dark, .dark *) &, @media (prefers-color-scheme: dark) { & } );*/
+
 @theme {
     --color-kod-bg-dark: #002921;
     --color-kod-bg-darker: #001a14;
     --color-kod-bg: #d8f3dc;
     --color-kod-bg-light: #e8fff0;
     --color-kod-dark: #b8ff00;
+    --color-kod-text: #737373;
+    --color-kod-text-dark: #D1D5DB;
     --color-kod: #008000;
 
     --box-shadow-fi-modal: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -219,19 +225,20 @@ input[type="password"]::placeholder {
 [contentEditable=true].empty {
     padding-left: 20px;
     text-align: left !important;
+    @apply relative before:content-[attr(placeholder)] before:block before:text-kod-text dark:before:text-kod-text-dark before:left-1/2 before:pointer-events-none before:absolute before:!text-center before:translate-x-[-50%] before:w-full;
 }
 
-[contentEditable=true].empty:before {
-    content: attr(placeholder);
-    display: block;
-    @apply text-neutral-500! dark:text-gray-300!;
-    left: 50%;
-    pointer-events: none;
-    position: absolute;
-    text-align: center !important;
-    transform: translateX(-50%);
-    width: 100%;
-}
+/*[contentEditable=true].empty:before {*/
+/*    content: attr(placeholder);*/
+/*    display: block;*/
+/*    @apply text-black dark:text-white;*/
+/*    left: 50%;*/
+/*    pointer-events: none;*/
+/*    position: absolute;*/
+/*    text-align: center !important;*/
+/*    transform: translateX(-50%);*/
+/*    width: 100%;*/
+/*}*/
 
 [contentEditable=true]:not(.empty) {
     padding-left: 0;

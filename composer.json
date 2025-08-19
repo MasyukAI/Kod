@@ -37,7 +37,7 @@
         "codewithdennis/filament-simple-alert": "4.x",
         "davidhsianturi/blade-bootstrap-icons": "^2.0.0",
         "eduard9969/blade-polaris-icons": "^2.7",
-        "filament/filament": "^4.0",
+        "filament/filament": "^4.0.0",
         "filament/spatie-laravel-google-fonts-plugin": "^4.0",
         "filament/spatie-laravel-media-library-plugin": "^4.0",
         "filament/spatie-laravel-settings-plugin": "^4.0",
