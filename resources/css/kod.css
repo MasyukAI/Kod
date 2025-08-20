@@ -152,9 +152,9 @@ input.invalid-kod {
     @apply bg-black/90!;
 }
 
-.fi-modal .relative.grid {
+/* .fi-modal .relative.grid {
     grid-template-rows: 1fr auto 1fr !important;
-}
+} */
 
 input.filled {
     @apply dark:bg-white bg-black;
@@ -346,3 +346,10 @@ a {
 .chevron-r, .chevron-l { transition: transform 0.3s ease, filter 0.3s ease; }
 .chevron-r:hover { transform: translateX(5px); }
 .chevron-l:hover { transform: translateX(-5px); }
+
+.fi-modal {
+    & > .fi-modal-window-ctn {
+        @apply sm:grid-rows-[1fr_auto_1fr];
+    }
+}
+
