@@ -102,6 +102,7 @@
         "driftingly/rector-laravel": "^2.0",
         "fakerphp/faker": "^1.23",
         "filament/upgrade": "^4.0",
+        "laradumps/laradumps-core": "^3.0",
         "larastan/larastan": "^3.0",
         "laravel/boost": "^1.0",
         "laravel/dusk": "^8.2",

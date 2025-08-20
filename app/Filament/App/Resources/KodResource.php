@@ -59,6 +59,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Override;
+use App\Tables\Columns\ToggleSizeable;
 
 final class KodResource extends Resource implements HasKnowledgeBase
 {
@@ -192,14 +193,14 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         ])->extraAttributes(['class' => 'kods-grid-content']),
                         Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
-                                // ToggleSizeable::make('is_active')
-                                //     ->tooltip(fn ($record): string => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
-                                //     ->grow(false)
-                                //     ->label('Active Status')
-                                //     ->afterStateUpdated(function ($record): void {
-                                //         self::forgetCache($record);
-                                //     })
-                                //     ->disabled(fn ($record): bool => ! $record?->action_active),
+                                 ToggleSizeable::make('is_active')
+                                     ->tooltip(fn ($record): string => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
+                                     ->grow(false)
+                                     ->label('Active Status')
+                                     ->afterStateUpdated(function ($record): void {
+                                         self::forgetCache($record);
+                                     })
+                                     ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
                     ]),
             ])
