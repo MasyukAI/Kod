@@ -41,10 +41,10 @@
         "dotswan/filament-laravel-pulse": "^1.1",
         "dutchcodingcompany/filament-developer-logins": "^1.8.0",
         "eduard9969/blade-polaris-icons": "^2.7",
-        "filament/filament": "^3.3",
-        "filament/spatie-laravel-google-fonts-plugin": "^3.3",
-        "filament/spatie-laravel-media-library-plugin": "^3.3",
-        "filament/spatie-laravel-settings-plugin": "^3.2",
+        "filament/filament": "^4.0",
+        "filament/spatie-laravel-google-fonts-plugin": "^4.0",
+        "filament/spatie-laravel-media-library-plugin": "^4.0",
+        "filament/spatie-laravel-settings-plugin": "^4.0",
         "flowframe/laravel-trend": "^0.4.0",
         "google-gemini-php/laravel": "^2.0.1",
         "google/cloud-vision": "^2.0",
@@ -149,7 +149,7 @@
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",
-            "@php artisan filament:upgrade"
+            "@php artisan filament:optimize"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"

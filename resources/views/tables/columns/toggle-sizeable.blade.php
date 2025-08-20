@@ -120,7 +120,7 @@
             <span
                 class="pointer-events-none relative inline-block h-5 w-5 transform rounded-full border bg-[#e8f5e9] shadow ring-0 transition duration-200 ease-in-out md:h-8 md:w-8"
                 x-bind:class="{
-                    'border-green-600 md:translate-x-8 translate-x-5 md:rtl:-translate-x-8 rtl:translate-x-5':
+                    'border-green-600 md:translate-x-8 translate-x-5 md:rtl:-translate-x-8 rtl:-translate-x-5':
                         state,
                     'border-gray-400 translate-x-0': ! state,
                 }"
