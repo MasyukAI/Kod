@@ -2,18 +2,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Share+Tech+Mono&display=swap');
 @import './tw.css';
 
-/*@import "../../vendor/filament/support/resources/css/components/modal.css";*/
+/*@import "../../vendor/filament/support/resources/css/utilities.css" layer(utilities);*/
+/*@import "../../vendor/filament/support/resources/css/components/modal.css" layer(components);*/
+
 @import "../../vendor/filament/support/resources/css/index.css";
 /*@import "../../vendor/filament/forms/resources/css/index.css";*/
 /*@import "../../vendor/filament/actions/resources/css/index.css";*/
 
-@import 'tailwindcss';
-
 @custom-variant dark (&:where(.dark, .dark *));
-
-/*@custom-variant dark (:where(.dark, .dark *) &, @media (prefers-color-scheme: dark));*/
-
-/*@variant dark (:where(.dark, .dark *) &, @media (prefers-color-scheme: dark) { & } );*/
 
 @theme {
     --color-kod-bg-dark: #002921;
@@ -24,6 +20,13 @@
     --color-kod-text: #737373;
     --color-kod-text-dark: #D1D5DB;
     --color-kod: #008000;
+    --color-lime-200: #d9f99d;
+    --color-lime-300: #bef264;
+    --color-lime-600: #65a30d;
+    --color-lime-800: #3f6212; /* Confirmed: lime-800 is defined */
+    --color-teal-300: #5eead4;
+    --color-teal-600: #0d9488;
+
 
     --box-shadow-fi-modal: 0 4px 30px rgba(0, 0, 0, 0.1);
     --box-shadow-footer: 0 -2px 10px rgba(0, 0, 0, 0.1);
@@ -33,6 +36,8 @@
 
     --z-index-20: 20;
 }
+
+@import 'tailwindcss';
 
 @plugin "@tailwindcss/typography";
 

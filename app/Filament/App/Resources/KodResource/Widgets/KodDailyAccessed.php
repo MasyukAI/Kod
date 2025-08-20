@@ -7,6 +7,7 @@ namespace App\Filament\App\Resources\KodResource\Widgets;
 use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
+use Filament\Schemas\Schema;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
 use Illuminate\Support\Carbon;
@@ -31,8 +32,8 @@ final class KodDailyAccessed extends BaseMatrixTheme
                 ->where('is_hub', false)
         )
             ->between(
-                start: Carbon::parse($this->filterFormData['date_start'])->startOfDay(),
-                end: Carbon::parse($this->filterFormData['date_end'])->endOfDay(),
+                start: Carbon::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay(),
+                end: Carbon::parse($this->filters['date_end'] ?? now())->endOfDay(),
             )
             ->perDay()
             ->count('id');
@@ -55,15 +56,15 @@ final class KodDailyAccessed extends BaseMatrixTheme
         ];
     }
 
-    protected function getFormSchema(): array
+    public function filtersSchema(Schema $schema): Schema
     {
-        return [
+        return $schema->components([
             DatePicker::make('date_start')
                 ->default(now()->subWeek())
                 ->closeOnDateSelection(),
             DatePicker::make('date_end')
                 ->default(now())
                 ->closeOnDateSelection(),
-        ];
+        ]);
     }
 }

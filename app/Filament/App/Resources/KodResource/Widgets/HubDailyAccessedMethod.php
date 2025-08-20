@@ -7,6 +7,7 @@ namespace App\Filament\App\Resources\KodResource\Widgets;
 use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -24,8 +25,8 @@ final class HubDailyAccessedMethod extends BaseMatrixTheme
 
     public function defineChartData(): array
     {
-        $startDate = Carbon::parse($this->filterFormData['date_start'])->startOfDay();
-        $endDate = Carbon::parse($this->filterFormData['date_end'])->endOfDay();
+        $startDate = Carbon::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay();
+        $endDate = Carbon::parse($this->filters['date_end'] ?? now())->endOfDay();
 
         // Prepare a date range to ensure all dates are represented
         $dateRange = [];
@@ -116,15 +117,15 @@ final class HubDailyAccessedMethod extends BaseMatrixTheme
         ];
     }
 
-    protected function getFormSchema(): array
+    public function filtersSchema(Schema $schema): Schema
     {
-        return [
+        return $schema->components([
             DatePicker::make('date_start')
                 ->default(now()->subWeek())
                 ->closeOnDateSelection(),
             DatePicker::make('date_end')
                 ->default(now())
                 ->closeOnDateSelection(),
-        ];
+        ]);
     }
 }
