@@ -56,6 +56,7 @@
     @apply dark:!text-[#2d6a4f];
 }
 
+.fi-body.fi-panel-app,
 .fi-main-ctn {
     @apply dark:bg-[#002921] bg-[#d8f3dc];
 }

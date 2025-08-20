@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
-use Filament\Schemas\Schema;
-use App\Filament\App\Resources\KodResource\Widgets\KodOverview;
-use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessed;
-use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessedMethod;
+use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Resources\KodResource\Widgets\HubDailyAccessed;
 use App\Filament\App\Resources\KodResource\Widgets\HubDailyAccessedMethod;
-use App\Filament\App\Resources\KodResource;
+use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessed;
+use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessedMethod;
+use App\Filament\App\Resources\KodResource\Widgets\KodOverview;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Override;
@@ -42,7 +42,7 @@ final class Analytics extends ViewRecord
     #[Override]
     public function infolist(Schema $schema): Schema
     {
-        return $infolist;
+        return $schema;
     }
 
     public function getRecordTitle(): string

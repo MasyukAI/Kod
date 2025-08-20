@@ -18,6 +18,7 @@ use Exception;
 use Filament\Actions\Action;
 use Filament\Actions\AttachAction;
 use Filament\Actions\DetachAction;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -127,11 +128,16 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return $schema
             ->components([
-                TiptapEditor::make('header')
+                  RichEditor::make('header')
                     ->label('')
-                    ->directory("kods/{$this->record->id}/hub-header")
-                    ->output(TiptapOutput::Json)
+                    ->fileAttachmentsDirectory("kods/{$this->record->id}/hub-header")
+                    ->json()
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
+//                TiptapEditor::make('header')
+//                    ->label('')
+//                    ->directory("kods/{$this->record->id}/hub-header")
+//                    ->output(TiptapOutput::Json)
+//                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('headerData')
             ->model($this->hubZone ?? HubZone::class);
@@ -141,11 +147,16 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return $schema
             ->components([
-                TiptapEditor::make('footer')
+                RichEditor::make('footer')
                     ->label('')
-                    ->directory("kods/{$this->record->id}/hub-footer")
-                    ->output(TiptapOutput::Json)
+                    ->fileAttachmentsDirectory("kods/{$this->record->id}/hub-footer")
+                    ->json()
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
+//                TiptapEditor::make('footer')
+//                    ->label('')
+//                    ->directory("kods/{$this->record->id}/hub-footer")
+//                    ->output(TiptapOutput::Json)
+//                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('footerData')
             ->model($this->hubZone ?? HubZone::class);

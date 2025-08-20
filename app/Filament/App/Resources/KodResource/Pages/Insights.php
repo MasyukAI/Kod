@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Livewire;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\ComingSoon;
 use App\Models\Kod;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Livewire;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Override;
@@ -39,8 +39,7 @@ final class Insights extends ViewRecord
     #[Override]
     public function infolist(Schema $schema): Schema
     {
-        return $infolist
-            ->schema([
+        return $schema->components([
                 Livewire::make(ComingSoon::class),
             ])->columns(1);
     }

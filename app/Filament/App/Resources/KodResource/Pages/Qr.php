@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\Pages;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Tabs;
-use Filament\Schemas\Components\Tabs\Tab;
-use Filament\Schemas\Components\Livewire;
 use App\Filament\App\Resources\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\HubQrKod;
 use App\Livewire\App\QrKod as QrKodComponent;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Livewire;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Override;
@@ -38,8 +38,7 @@ final class Qr extends ViewRecord
     #[Override]
     public function infolist(Schema $schema): Schema
     {
-        return $infolist
-            ->schema([
+        return $schema->components([
                 Tabs::make('Tabs')
                     ->tabs([
                         Tab::make('Tab 1')

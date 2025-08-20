@@ -4,18 +4,6 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Resources\KodResource\RelationManagers;
 
-use Filament\Schemas\Schema;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ToggleColumn;
-use Filament\Actions\CreateAction;
-use Filament\Tables\Enums\RecordActionsPosition;
-use Filament\Actions\ActionGroup;
-use Filament\Actions\EditAction;
-use Filament\Actions\DeleteAction;
-use Filament\Schemas\Components\Utilities\Set;
-use Filament\Forms\Components\TextInput;
-use Filament\Schemas\Components\Utilities\Get;
-use Filament\Forms\Components\Toggle;
 use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;
 use App\Filament\App\ActionType\ConnectwithiMessage;
@@ -32,18 +20,25 @@ use App\Notifications\Actions\ActionCreatedNotification;
 use App\Notifications\Actions\ActionDeletedNotification;
 use App\Notifications\Actions\ActionUpdatedNotification;
 use App\Services\ActionTypeParser;
-use Filament\Actions\Action as FilamentActionsAction;
-use Filament\Forms;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
-use Filament\Support\Enums\IconPosition;
-use Filament\Support\Enums\IconSize;
-use Filament\Tables;
 use Filament\Tables\Actions\HeaderActionsPosition;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -52,7 +47,6 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use JaOcero\RadioDeck\Forms\Components\RadioDeck;
@@ -216,11 +210,11 @@ final class ActionsRelationManager extends RelationManager
                     ->icon('heroicon-m-plus')
                     ->modalSubmitAction(function (\Filament\Actions\Action $action, $livewire): void {
                         //                        $action->color(fn (): string => self::$valid ? 'primary' : 'gray');
-                        $action->visible(fn (): bool => $livewire->mountedTableActionsData[0]['action_type'] !== null);
+                        $action->visible(fn (): bool => $livewire->mountedActions[0]['data']['action_type'] !== null);
                         $action->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Create</span><x-eos-keyboard-return class="w-5 h-5" /></span>')));
                     })
                     ->modalCancelAction(function (\Filament\Actions\Action $action, $livewire): void {
-                        $action->visible(fn (): bool => $livewire->mountedTableActionsData[0]['action_type'] !== null);
+                        $action->visible(fn (): bool => $livewire->mountedActions[0]['data']['action_type'] !== null);
                     })
                     ->modalHeading(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">New</span><x-eos-keyboard-return class="w-5 h-5" /></span>')))
@@ -247,7 +241,7 @@ final class ActionsRelationManager extends RelationManager
                                 'kod' => $this->ownerRecord->id,
                                 'action' => $record->id,
                             ]);
-    
+
                             $livewire->js("window.open('$signedUrl', '_blank');");
                         }
                     }),
@@ -366,11 +360,11 @@ final class ActionsRelationManager extends RelationManager
                     10 => 'eos-web'
                 ])
                 ->required()
-                ->iconSize(IconSize::Small) // Small | Medium | Large | (string - sm | md | lg)
+//                ->iconSize(IconSize::Small) // Small | Medium | Large | (string - sm | md | lg)
                 ->iconSizes([ // Customize the values for each icon size
                     'sm' => 'h-8 w-8',
                 ])
-                ->iconPosition(IconPosition::Before) // Before | After | (string - before | after)
+//                ->iconPosition(IconPosition::Before) // Before | After | (string - before | after)
                 ->alignment(Alignment::Center) // Start | Center | End | (string - start | center | end)Icon and Description (Any TailwindCSS gap-* utility)
                 ->padding('px-4 px-6 ') // Padding around the deck (Any TailwindCSS padding utility)
                 ->direction('row') // Column | Row (Allows to place the Icon on top)
@@ -408,7 +402,7 @@ final class ActionsRelationManager extends RelationManager
                 ->columnSpan(1)
                 ->columnStart(1),
             Toggle::make('is_active')
-                ->visible(fn (Get $get): bool => $get('action_type') !== null) 
+                ->visible(fn (Get $get): bool => $get('action_type') !== null)
                 ->disabled(fn (Get $get): bool => $get('action_type') === 'Open Webpage')
                 ->columnStart(1)
                 ->label('Active')
