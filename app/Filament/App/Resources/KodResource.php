@@ -199,8 +199,8 @@ final class KodResource extends Resource implements HasKnowledgeBase
                                      ->label('Active Status')
                                      ->afterStateUpdated(function ($record): void {
                                          self::forgetCache($record);
-                                     })
-                                     ->disabled(fn ($record): bool => ! $record?->action_active),
+                                     }),
+                                    //  ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
                     ]),
             ])

@@ -21,7 +21,7 @@ export default defineConfig({
                 'resources/css/filament/company/theme.css',
                 'resources/css/filament/directory/theme.css',
             ],
-            refresh: ['app/Livewire/**', 'app/Filament/**', 'resources/**'],
+            refresh: ['app/Livewire/**', 'app/Filament/**', 'app/Tables/**', 'resources/**'],
         }),
         // Re-enable after confirming Tailwind 4 works properly
         // viteObfuscateFile({

@@ -1,0 +1,99 @@
+/* Custom Toggle Sizeable Styling */
+
+.fi-toggle-sizeable {
+    /* Base styling for sizeable toggles */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Size-specific classes for toggle buttons */
+.fi-toggle-xs {
+    @apply h-4 w-7;
+}
+
+.fi-toggle-xs > div {
+    @apply h-4 w-7;
+}
+
+.fi-toggle-xs > div > div {
+    @apply h-3 w-3;
+}
+
+.fi-toggle-sm {
+    @apply h-5 w-9;
+}
+
+.fi-toggle-sm > div {
+    @apply h-5 w-9;
+}
+
+.fi-toggle-sm > div > div {
+    @apply h-4 w-4;
+}
+
+.fi-toggle-md {
+    @apply h-6 w-11;
+}
+
+.fi-toggle-md > div {
+    @apply h-6 w-11;
+}
+
+.fi-toggle-md > div > div {
+    @apply h-5 w-5;
+}
+
+.fi-toggle-lg {
+    @apply h-8 w-14;
+}
+
+.fi-toggle-lg > div {
+    @apply h-8 w-14;
+}
+
+.fi-toggle-lg > div > div {
+    @apply h-7 w-7;
+}
+
+.fi-toggle-xl {
+    @apply h-10 w-18;
+}
+
+.fi-toggle-xl > div {
+    @apply h-10 w-18;
+}
+
+.fi-toggle-xl > div > div {
+    @apply h-9 w-9;
+}
+
+/* Customize the toggle switch circle/thumb position */
+.fi-toggle-xs.fi-toggle-on > div > div:last-child {
+    @apply translate-x-3;
+}
+
+.fi-toggle-sm.fi-toggle-on > div > div:last-child {
+    @apply translate-x-4;
+}
+
+.fi-toggle-md.fi-toggle-on > div > div:last-child {
+    @apply translate-x-5;
+}
+
+.fi-toggle-lg.fi-toggle-on > div > div:last-child {
+    @apply translate-x-6;
+}
+
+.fi-toggle-xl.fi-toggle-on > div > div:last-child {
+    @apply translate-x-8;
+}
+
+/* Make sure the container has enough space */
+.fi-ta-toggle-sizeable {
+    @apply flex items-center justify-center;
+}
+
+/* Additional padding for larger toggles */
+.fi-ta-toggle-sizeable.fi-toggle-lg,
+.fi-ta-toggle-sizeable.fi-toggle-xl {
+    @apply py-2;
+}

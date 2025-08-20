@@ -10,7 +10,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source '../../../../app/Filament';
-@source '../../../../resources/views/filament';
+@source '../../../../app/Tables';
+@source '../../../../resources/views';
 /*@source '../../../../vendor/filament!**!*.blade.php';*/
 @source '../../../../node_modules/flowbite/**/*.js';
 /*@source '../../../../vendor/jaocero/radio-deck/resources/views!**!*.blade.php';*/

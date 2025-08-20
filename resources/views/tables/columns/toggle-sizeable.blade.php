@@ -1,175 +1,69 @@
 @php
+    use Filament\Support\View\Components\ToggleComponent;
+    use Illuminate\Support\Arr;
     $isDisabled = $isDisabled();
     $state = $getState();
 @endphp
 
-<div
-    wire:key="{{ $this->getId() }}.table.record.{{ $recordKey }}.column.{{ $getName() }}.toggle-column.{{ $state ? "true" : "false" }}"
+@props([
+    'state',
+    'offColor' => 'gray',
+    'offIcon' => null,
+    'onColor' => 'primary',
+    'onIcon' => null,
+])
+
+<button
+    x-data="{ state: {{ $state }} }"
+    x-bind:aria-checked="state?.toString()"
+    x-on:click="state = ! state"
+    x-bind:class="
+        state ? @js(Arr::toCssClasses([
+                    'fi-toggle-on',
+                    ...\Filament\Support\get_component_color_classes(ToggleComponent::class, $onColor),
+                ])) : @js(Arr::toCssClasses([
+                            'fi-toggle-off',
+                            ...\Filament\Support\get_component_color_classes(ToggleComponent::class, $offColor),
+                        ]))
+    "
+    @if ($state)
+        x-cloak
+    @endif
+    {{
+        $attributes
+            ->merge([
+                'role' => 'switch',
+                'type' => 'button',
+            ], escape: false)
+            ->class(['fi-toggle'])
+    }}
 >
-    <div
-        x-data="{
-            error: undefined,
-            state: @js((bool) $state),
-            isLoading: false
-        }"
-        wire:ignore
-        {{
-            $attributes
-                ->merge($getExtraAttributes(), escape: false)
-                ->class([
-                    "fi-ta-toggle",
-                    "px-3 py-4" => ! $isInline(),
-                ])
-        }}
-    >
-        @php
-            $offColor = $getOffColor() ?? "gray";
-            $onColor = $getOnColor() ?? "primary";
-        @endphp
+    <div>
+        <div aria-hidden="true">
+            {{ \Filament\Support\generate_icon_html($offIcon, size: \Filament\Support\Enums\IconSize::ExtraSmall) }}
+        </div>
 
-        <div
-            role="switch"
-            aria-checked="false"
-            x-bind:aria-checked="state.toString()"
-            @if (! $isDisabled)
-                x-on:click.stop="
-                    if (isLoading) {
-                        return
-                    }
-
-                    const updatedState = ! state
-
-                    // Only update the state if the toggle is being turned off,
-                    // otherwise it will flicker on twice when Livewire replaces
-                    // the element.
-                    if (state) {
-                        state = false
-                    }
-
-                    isLoading = true
-
-                    const response = await $wire.updateTableColumnState(
-                        @js($getName()),
-                        @js($recordKey),
-                        updatedState,
-                    )
-
-                    error = response?.error ?? undefined
-
-                    // The state is only updated on the frontend if the toggle is
-                    // being turned off, so we only need to reset it then.
-                    if (! state && error) {
-                        state = ! state
-                    }
-
-                    isLoading = false
-                "
-                x-tooltip="
-                    error === undefined
-                        ? false
-                        : {
-                              content: error,
-                              theme: $store.theme,
-                          }
-                "
-            @endif
-            x-bind:class="
-                (state
-                    ? '{{
-                        \Illuminate\Support\Arr::toCssClasses([
-                            match ($onColor) {
-                                "gray" => "bg-gray-200 dark:bg-gray-700",
-                                default => "fi-color-custom bg-custom-600",
-                            },
-                            is_string($onColor) ? "fi-color-{$onColor}" : null,
-                        ])
-                    }}'
-                    : '{{
-                        \Illuminate\Support\Arr::toCssClasses([
-                            match ($offColor) {
-                                "gray" => "bg-gray-200 dark:bg-gray-700",
-                                default => "fi-color-custom bg-custom-600",
-                            },
-                            is_string($offColor) ? "fi-color-{$offColor}" : null,
-                        ])
-                    }}') +
-                    (isLoading ? ' opacity-70 pointer-events-none' : '')
-            "
-            x-bind:style="
-                state
-                    ? '{{
-                        \Filament\Support\get_color_css_variables(
-                            $onColor,
-                            shades: [600],
-                            alias: "tables::columns.toggle-column.on",
-                        )
-                    }}'
-                    : '{{
-                        \Filament\Support\get_color_css_variables(
-                            $offColor,
-                            shades: [600],
-                            alias: "tables::columns.toggle-column.off",
-                        )
-                    }}'
-            "
-            @class([
-                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent outline-none transition-colors duration-200 ease-in-out md:h-8 md:w-16",
-                "pointer-events-none opacity-70" => $isDisabled,
-            ])
-        >
-            <span
-                class="pointer-events-none relative inline-block h-5 w-5 transform rounded-full border bg-[#e8f5e9] shadow ring-0 transition duration-200 ease-in-out md:h-8 md:w-8"
-                x-bind:class="{
-                    'border-green-600 md:translate-x-8 translate-x-5 md:rtl:-translate-x-8 rtl:translate-x-5':
-                        state,
-                    'border-gray-400 translate-x-0': ! state,
-                }"
-            >
-                <span
-                    class="absolute inset-0 flex h-full w-full items-center justify-center transition-opacity"
-                    aria-hidden="true"
-                    x-bind:class="{
-                        'opacity-0 ease-out duration-100': state,
-                        'opacity-100 ease-in duration-200': ! state,
-                    }"
-                >
-                    @if ($hasOffIcon())
-                        <x-filament::icon
-                            :icon="$getOffIcon()"
-                            @class([
-                                "fi-ta-toggle-off-icon h-3 w-3",
-                                match ($offColor) {
-                                    "gray" => "text-gray-400 dark:text-gray-700",
-                                    default => "text-custom-600",
-                                },
-                            ])
-                        />
-                    @endif
-                </span>
-
-                <span
-                    class="absolute inset-0 flex h-full w-full items-center justify-center transition-opacity"
-                    aria-hidden="true"
-                    x-bind:class="{
-                        'opacity-100 ease-in duration-200': state,
-                        'opacity-0 ease-out duration-100': ! state,
-                    }"
-                >
-                    @if ($hasOnIcon())
-                        <x-filament::icon
-                            :icon="$getOnIcon()"
-                            x-cloak="x-cloak"
-                            @class([
-                                "fi-ta-toggle-on-icon h-3 w-3",
-                                match ($onColor) {
-                                    "gray" => "text-gray-400 dark:text-gray-700",
-                                    default => "text-custom-600",
-                                },
-                            ])
-                        />
-                    @endif
-                </span>
-            </span>
+        <div aria-hidden="true">
+            {{ \Filament\Support\generate_icon_html($onIcon, size: \Filament\Support\Enums\IconSize::ExtraSmall) }}
         </div>
     </div>
-</div>
+</button>
+
+@if ($state)
+    <div
+        x-cloak="inline-flex"
+        wire:ignore
+        @class([
+            'fi-toggle fi-toggle-on fi-hidden',
+            ...\Filament\Support\get_component_color_classes(ToggleComponent::class, $onColor),
+        ])
+    >
+        <div>
+            <div aria-hidden="true"></div>
+
+            <div aria-hidden="true">
+                {{ \Filament\Support\generate_icon_html($onIcon, size: \Filament\Support\Enums\IconSize::ExtraSmall) }}
+            </div>
+        </div>
+    </div>
+@endif
