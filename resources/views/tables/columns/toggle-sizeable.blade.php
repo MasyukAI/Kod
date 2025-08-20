@@ -118,9 +118,9 @@
             ])
         >
             <span
-                class="pointer-events-none relative inline-block h-5 w-5 transform rounded-full border bg-[#e8f5e9] shadow ring-0 transition duration-200 ease-in-out md:h-8 md:w-8"
+                class="pointer-events-none relative inline-block h-5 w-5 transform rounded-full border bg-[#e8f5e9] shadow ring-0 transition duration-200 ease-in-out md:h-7 md:w-7"
                 x-bind:class="{
-                    'border-green-600 md:translate-x-8 translate-x-5 md:rtl:-translate-x-8 rtl:translate-x-5':
+                    'border-green-600 md:translate-x-9 translate-x-5 md:rtl:-translate-x-9 rtl:-translate-x-5':
                         state,
                     'border-gray-400 translate-x-0': ! state,
                 }"
@@ -137,7 +137,7 @@
                         <x-filament::icon
                             :icon="$getOffIcon()"
                             @class([
-                                "fi-ta-toggle-off-icon h-3 w-3",
+                                "fi-ta-toggle-off-icon h-3 w-3 md:h-4 md:w-4",
                                 match ($offColor) {
                                     "gray" => "text-gray-400 dark:text-gray-700",
                                     default => "text-custom-600",
@@ -160,7 +160,7 @@
                             :icon="$getOnIcon()"
                             x-cloak="x-cloak"
                             @class([
-                                "fi-ta-toggle-on-icon h-3 w-3",
+                                "fi-ta-toggle-on-icon h-3 w-3 md:h-4 md:w-4",
                                 match ($onColor) {
                                     "gray" => "text-gray-400 dark:text-gray-700",
                                     default => "text-custom-600",
