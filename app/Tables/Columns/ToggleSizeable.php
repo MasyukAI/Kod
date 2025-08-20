@@ -46,7 +46,6 @@ final class ToggleSizeable extends ToggleColumn
                 'fi-ta-toggle',
                 ((($alignment = $this->getAlignment()) instanceof Alignment) ? "fi-align-{$alignment->value}" : (is_string($alignment) ? $alignment : '')),
                 'fi-inline' => $this->isInline(),
-                'scale-125' => true, // Added to scale up the entire toggle component
             ]);
 
         $buttonAttributes = (new ComponentAttributeBag)
@@ -55,10 +54,7 @@ final class ToggleSizeable extends ToggleColumn
                 'wire:loading.attr' => 'disabled',
                 'wire:target' => implode(',', Table::LOADING_TARGETS),
             ], escape: false)
-            ->class([
-                'fi-toggle',
-                'w-11 h-6' => true, // Increased width and height for larger toggle
-            ]);
+            ->class(['fi-toggle']);
 
         ob_start(); ?>
 
@@ -92,11 +88,11 @@ final class ToggleSizeable extends ToggleColumn
             >
                 <div>
                     <div aria-hidden="true">
-                        <?= generate_icon_html($offIcon, size: IconSize::Medium)?->toHtml() ?>
+                        <?= generate_icon_html($offIcon, size: IconSize::ExtraSmall)?->toHtml() ?>
                     </div>
 
                     <div aria-hidden="true">
-                        <?= generate_icon_html($onIcon, size: IconSize::Medium)?->toHtml() ?>
+                        <?= generate_icon_html($onIcon, size: IconSize::ExtraSmall)?->toHtml() ?>
                     </div>
                 </div>
             </div>
@@ -114,7 +110,7 @@ final class ToggleSizeable extends ToggleColumn
                         <div aria-hidden="true"></div>
 
                         <div aria-hidden="true">
-                            <?= generate_icon_html($onIcon, size: IconSize::Medium)?->toHtml() ?>
+                            <?= generate_icon_html($onIcon, size: IconSize::ExtraSmall)?->toHtml() ?>
                         </div>
                     </div>
                 </div>
