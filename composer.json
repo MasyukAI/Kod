@@ -50,7 +50,7 @@
         "intervention/image-laravel": "^1.5",
         "ip2location/ip2location-laravel": "^1.3",
         "itsgoingd/clockwork": "^5.2",
-        "jaocero/radio-deck": "v4.x-dev",
+        "jaocero/radio-deck": "dev-main",
         "joelwmale/laravel-cart": "^1.2.0",
         "laravel/framework": "^12.7",
         "laravel/horizon": "^5.31",
@@ -60,7 +60,7 @@
         "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.10.1",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "leandrocfe/filament-apex-charts": "^4.0",
+        "leandrocfe/filament-apex-charts": "^4.x-dev",
         "maestroerror/php-heic-to-jpg": "^1.0",
         "mallardduck/blade-boxicons": "^2.4",
         "mallardduck/blade-lucide-icons": "^1.23",
@@ -76,6 +76,7 @@
         "protonemedia/laravel-verify-new-email": "^1.13.0",
         "qodenl/laravel-posthog": "^1.2",
         "saade/blade-iconsax": "^1.2",
+        "saiffil/picky": "4.x-dev",
         "secondnetwork/blade-tabler-icons": "^3.28",
         "simplesoftwareio/simple-qrcode": "dev-develop",
         "socialiteproviders/apple": "^5.6",
@@ -103,7 +104,7 @@
         "driftingly/rector-laravel": "^2.0",
         "fakerphp/faker": "^1.23",
         "filament/upgrade": "^4.0",
-        "laradumps/laradumps-core": "^3.0",
+        "laradumps/laradumps": "^4.0",
         "larastan/larastan": "^3.0",
         "laravel/boost": "^1.0",
         "laravel/dusk": "^8.2",
@@ -113,31 +114,39 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "peckphp/peck": "^0.1.1",
-        "pestphp/pest": "^3.7",
-        "pestphp/pest-plugin-faker": "^3.0",
-        "pestphp/pest-plugin-laravel": "^3.1.0",
-        "pestphp/pest-plugin-livewire": "^3.0",
-        "pestphp/pest-plugin-stressless": "^3.1",
-        "pestphp/pest-plugin-type-coverage": "^3.2",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-faker": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "pestphp/pest-plugin-livewire": "^4.0",
+        "pestphp/pest-plugin-stressless": "^4.0",
+        "pestphp/pest-plugin-type-coverage": "^4.0",
         "psalm/plugin-laravel": "^3.0",
-        "rector/rector": "^2.0",
+        "rector/rector": "^2.1",
         "symplify/phpstan-rules": "^14.2",
         "wire-elements/wire-spy": "^0.0.12"
     },
-    "repositories": [
-        {
+    "repositories": {
+        "picky": {
+            "type": "path",
+            "url": "./packages/picky"
+        },
+        "0": {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
         },
-        {
-            "type": "path",
-            "url": "./packages/radio-deck"
+        "1": {
+            "type": "vcs",
+            "url": "https://github.com/d8vjork/radio-deck"
         },
-        {
+        "2": {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/pest-plugin-livewire"
+        },
+        "3": {
             "type": "vcs",
             "url": "https://github.com/sairiz/filament-companies"
         }
-    ],
+    },
     "autoload": {
         "psr-4": {
             "App\\": "app/",

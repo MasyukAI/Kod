@@ -41,6 +41,7 @@
 
 @plugin "@tailwindcss/typography";
 
+@source '/app/Livewire';
 @source '/vendor/filament/**/*.blade.php';
 /*@source '/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';*/
 @source '/storage/framework/views/*.php';

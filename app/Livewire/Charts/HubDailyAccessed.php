@@ -8,6 +8,7 @@ use App\Filament\App\Resources\KodResource\Widgets\BaseMatrixTheme;
 use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
+use Filament\Schemas\Schema;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
 use Illuminate\Support\Carbon;
@@ -22,7 +23,7 @@ final class HubDailyAccessed extends BaseMatrixTheme
 
     protected static ?string $heading = 'Hub Daily Accessed';
 
-    protected static ?string $pollingInterval = null;
+//    protected static ?string $pollingInterval = null;
 
     public function defineChartData(): array
     {
@@ -67,6 +68,18 @@ final class HubDailyAccessed extends BaseMatrixTheme
                 ->default(now())
                 ->closeOnDateSelection(),
         ];
+    }
+
+    public function filtersSchema(Schema $schema): Schema
+    {
+        return $schema->components([
+            DatePicker::make('date_start')
+                ->default(now()->subWeek())
+                ->closeOnDateSelection(),
+            DatePicker::make('date_end')
+                ->default(now())
+                ->closeOnDateSelection(),
+        ]);
     }
 
     //    public function rendering(): void
