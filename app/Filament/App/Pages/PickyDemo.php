@@ -33,7 +33,7 @@ final class PickyDemo extends Page implements HasSchemas
     #[Override]
     public static function shouldRegisterNavigation(): bool
     {
-        return true;
+        return false;
     }
 
     public function mount(): void

@@ -34,7 +34,6 @@ use Override;
 use OwenIt\Auditing\Auditable;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 use ProtoneMedia\LaravelVerifyNewEmail\MustVerifyNewEmail;
-use Spatie\Color\Rgb;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
@@ -174,7 +173,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->profile_photo_url;
     }
 
-    public function uiAvatar(Model|Authenticatable $record): string
+    public function uiAvatar(Model|Authenticatable $record, bool $isDark = false): string
     {
         $name = str(Filament::getNameForDefaultAvatar($record))
             ->trim()
@@ -182,9 +181,21 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
             ->map(fn (string $segment): string => filled($segment) ? mb_substr($segment, 0, 1) : '')
             ->join(' ');
 
-        $backgroundColor = Rgb::fromString('rgb('.FilamentColor::getColors()['gray'][950].')')->toHex();
+        // Use different background colors for light and dark modes
+        $backgroundColor = !$isDark ? '1f2937' : 'f3f4f6'; // Dark gray for dark mode, light gray for light mode
+        $textColor = !$isDark ? 'FFFFFF' : '000000'; // White text for dark mode, black text for light mode
 
-        return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color=FFFFFF&background='.str($backgroundColor)->after('#');
+        return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color='.$textColor.'&background='.$backgroundColor;
+    }
+
+    public function uiAvatarLight(Model|Authenticatable $record): string
+    {
+        return $this->uiAvatar($record, false);
+    }
+
+    public function uiAvatarDark(Model|Authenticatable $record): string
+    {
+        return $this->uiAvatar($record, true);
     }
 
     public function canAccessTenant(Model $tenant): bool

@@ -1,13 +1,13 @@
 <div
     x-data="settingsMenu"
-    class="relative inline-flex items-center mx-2"
+    class="relative inline-flex items-center ml-2"
     @mouseenter="showMenu"
     @mouseleave="startCloseTimer"
 >
     <!-- Settings Gear Icon -->
     <button
         type="button"
-        class="settings-button hover:text-kod-dark dark:hover:text-kod transition-transform duration-300 ease-in-out hover:rotate-45 hover:scale-105"
+        class="settings-button hover:text-kod transition-transform duration-300 ease-in-out hover:rotate-45 hover:scale-105"
         aria-label="Settings"
     >
         <svg class="lg:h-5 lg:w-5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -31,7 +31,7 @@
         x-transition:leave-end="opacity-0 scale-95"
     >
         <!-- Settings Card -->
-        <div class="rounded-md shadow-xl ring-1 ring-black ring-opacity-5 backdrop-blur-md bg-kod-bg-dark dark:bg-kod-bg p-4 border dark:border-transparent border-slate-200 overflow-hidden">
+        <div class="rounded-md shadow-xl ring-1 ring-black ring-opacity-5 backdrop-blur-md bg-kod-bg-dark dark:bg-kod-bg p-4 border overflow-hidden">
             <div class="text-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
                 <h3 class="text-sm font-medium text-white dark:text-kod-bg-darker">Appearance</h3>
             </div>

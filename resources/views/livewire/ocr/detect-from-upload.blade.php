@@ -72,7 +72,7 @@
             wire:ignore
             class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 transition-colors duration-200"
             :class="{
-                'border-gray-300 hover:border-gray-400 dark:border-gray-700 dark:hover:border-gray-600': !isDragging && !isProcessing,
+                'border-gray-300 hover:border-black dark:border-zinc-500 dark:hover:border-white': !isDragging && !isProcessing,
                 'border-lime-500 bg-lime-50 dark:border-lime-400 dark:bg-lime-950': isDragging,
                 'border-yellow-500 bg-yellow-50 dark:border-yellow-400 dark:bg-yellow-950': isProcessing
             }"
@@ -94,7 +94,7 @@
                 </div>
             </div>
 
-            <div class="pt-5 text-sm font-medium text-gray-900 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></div>
+            <div class="pt-5 text-sm font-medium text-black/80 dark:text-white" x-text="isProcessing ? 'Processing image...' : 'Drop image / file here or browse'"></div>
 
             <input
                 type="file"
