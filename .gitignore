@@ -30,3 +30,5 @@ frankenphp
 frankenphp-worker.php
 database/ip2location/*.BIN
 /packages/
+
+**/caddy
