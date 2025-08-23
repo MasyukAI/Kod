@@ -7,12 +7,12 @@
 
     <x-filament::modal id="displayingToken" icon="heroicon-o-key" icon-color="primary" alignment="{{ $modals['alignment'] }}" footer-actions-alignment="{{ $modals['formActionsAlignment'] }}" width="{{ $modals['width'] }}">
         <x-slot name="heading">
-            {{ __('filament-companies::default.modal_titles.token') }}
+            {{ __('filament-companies-old::default.modal_titles.token') }}
         </x-slot>
 
         <x-slot name="description">
             <div>
-                {{ __('filament-companies::default.modal_descriptions.copy_token') }}
+                {{ __('filament-companies-old::default.modal_descriptions.copy_token') }}
             </div>
         </x-slot>
 
@@ -25,7 +25,7 @@
         @if($modals['cancelButtonAction'])
             <x-slot name="footerActions">
                 <x-filament::button color="gray" wire:click="cancelDisplayingToken">
-                    {{ __('filament-companies::default.buttons.close') }}
+                    {{ __('filament-companies-old::default.buttons.close') }}
                 </x-filament::button>
             </x-slot>
         @endif

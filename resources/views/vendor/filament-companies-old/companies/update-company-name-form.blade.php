@@ -2,11 +2,11 @@
 
 <x-filament-companies::grid-section md="2">
     <x-slot name="title">
-        {{ __('filament-companies::default.grid_section_titles.company_name') }}
+        {{ __('filament-companies-old::default.grid_section_titles.company_name') }}
     </x-slot>
 
     <x-slot name="description">
-        {{ __('filament-companies::default.grid_section_descriptions.company_name') }}
+        {{ __('filament-companies-old::default.grid_section_descriptions.company_name') }}
     </x-slot>
 
     <x-filament::section>
@@ -14,7 +14,7 @@
 
             {{-- Company Owner (replacement for field-wrapper.label) --}}
             <p class="fi-fo-field-wrp-label inline-flex items-center gap-x-3 text-sm font-medium">
-                {{ __('filament-companies::default.labels.company_owner') }}
+                {{ __('filament-companies-old::default.labels.company_owner') }}
             </p>
 
             <div class="flex items-center text-sm">
@@ -32,7 +32,7 @@
                 id="name"
                 statePath="name"
                 required="required"
-                label="{{ __('filament-companies::default.labels.company_name') }}"
+                label="{{ __('filament-companies-old::default.labels.company_name') }}"
             >
                 <x-filament::input.wrapper class="overflow-hidden">
                     <x-filament::input
@@ -48,7 +48,7 @@
             @if ($canUpdate)
                 <div class="text-left">
                     <x-filament::button type="submit">
-                        {{ __('filament-companies::default.buttons.save') }}
+                        {{ __('filament-companies-old::default.buttons.save') }}
                     </x-filament::button>
                 </div>
             @endif

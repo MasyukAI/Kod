@@ -20,7 +20,7 @@
                     @if (!empty($createdAt))
                         <div
                             class="filament-companies-connected-account-connected text-xs text-primary-700 dark:text-primary-500">
-                            {{ __('filament-companies::default.labels.connected') }}
+                            {{ __('filament-companies-old::default.labels.connected') }}
                             <div
                                 class="filament-companies-connected-account-connected-date text-xs text-gray-600 dark:text-gray-300">
                                 {{ $createdAt }}
@@ -28,7 +28,7 @@
                         </div>
                     @else
                         <div class="filament-companies-connected-account-not-connected text-xs text-gray-400">
-                            {{ __('filament-companies::default.labels.not_connected') }}
+                            {{ __('filament-companies-old::default.labels.not_connected') }}
                         </div>
                     @endif
                 </div>

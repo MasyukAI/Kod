@@ -2,7 +2,7 @@
 
 <x-filament-schemas::grid
     :default="1" :md="2"
-    {{ $attributes->class(['pt-6 gap-4 filament-companies-grid-section']) }}
+    {{ $attributes->class(['pt-6 gap-4 filament-companies-old-grid-section']) }}
 >
     <div class="col-span-1">
         <h3 class="text-lg font-medium filament-companies-grid-title">{{ $title }}</h3>

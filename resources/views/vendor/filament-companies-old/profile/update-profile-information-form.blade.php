@@ -1,10 +1,10 @@
 <x-filament-companies::grid-section md="2">
     <x-slot name="title">
-        {{ __('filament-companies::default.grid_section_titles.profile_information') }}
+        {{ __('filament-companies-old::default.grid_section_titles.profile_information') }}
     </x-slot>
 
     <x-slot name="description">
-        {{ __('filament-companies::default.grid_section_descriptions.profile_information') }}
+        {{ __('filament-companies-old::default.grid_section_descriptions.profile_information') }}
     </x-slot>
 
     <x-filament::section>
@@ -33,7 +33,7 @@
                             for="photo"
                             class="fi-fo-field-wrp-label inline-flex items-center gap-x-3 text-sm font-medium"
                         >
-                            {{ __('filament-companies::default.labels.photo') }}
+                            {{ __('filament-companies-old::default.labels.photo') }}
                         </label>
 
                         <div x-show="! photoPreview" class="flex justify-center">
@@ -51,7 +51,7 @@
                     <div class="flex justify-center space-x-2">
                         <div x-show="!photoPreview">
                             <x-filament::button size="sm" x-on:click.prevent="$refs.photo.click()">
-                                {{ __('filament-companies::default.buttons.new_photo') }}
+                                {{ __('filament-companies-old::default.buttons.new_photo') }}
                             </x-filament::button>
                         </div>
 
@@ -79,7 +79,7 @@
                         @if ($this->user->profile_photo_path)
                             <div x-show="!photoPreview">
                                 <x-filament::button size="sm" color="danger" wire:click="deleteProfilePhoto">
-                                    {{ __('filament-companies::default.buttons.remove_photo') }}
+                                    {{ __('filament-companies-old::default.buttons.remove_photo') }}
                                 </x-filament::button>
                             </div>
                         @endif
@@ -96,7 +96,7 @@
                 id="name"
                 statePath="name"
                 required="required"
-                label="{{ __('filament-companies::default.fields.name') }}"
+                label="{{ __('filament-companies-old::default.fields.name') }}"
             >
                 <x-filament::input.wrapper class="overflow-hidden">
                     <x-filament::input id="name" type="text" maxlength="255" required wire:model="state.name" autocomplete="name" />
@@ -108,7 +108,7 @@
                 id="email"
                 statePath="email"
                 required="required"
-                label="{{ __('filament-companies::default.fields.email') }}"
+                label="{{ __('filament-companies-old::default.fields.email') }}"
             >
                 <x-filament::input.wrapper class="overflow-hidden">
                     <x-filament::input id="email" type="email" wire:model="state.email" maxlength="255" required autocomplete="username" />

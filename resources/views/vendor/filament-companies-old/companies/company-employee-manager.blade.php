@@ -9,21 +9,21 @@
         <!-- Add Company Employee -->
         <x-filament-companies::grid-section md="2">
             <x-slot name="title">
-                {{ __('filament-companies::default.grid_section_titles.add_company_employee') }}
+                {{ __('filament-companies-old::default.grid_section_titles.add_company_employee') }}
             </x-slot>
 
             <x-slot name="description">
-                {{ __('filament-companies::default.grid_section_descriptions.add_company_employee') }}
+                {{ __('filament-companies-old::default.grid_section_descriptions.add_company_employee') }}
             </x-slot>
 
             <x-filament::section>
                 <x-filament-schemas::form wire:submit="addCompanyEmployee">
                     <p class="text-sm text-gray-600 dark:text-gray-400">
-                        {{ __('filament-companies::default.subheadings.companies.company_employee_manager') }}
+                        {{ __('filament-companies-old::default.subheadings.companies.company_employee_manager') }}
                     </p>
 
                     <!-- Employee Email -->
-                    <x-filament-forms::field-wrapper id="email" statePath="email" required="required" label="{{ __('filament-companies::default.fields.email') }}">
+                    <x-filament-forms::field-wrapper id="email" statePath="email" required="required" label="{{ __('filament-companies-old::default.fields.email') }}">
                         <x-filament::input.wrapper class="overflow-hidden">
                             <x-filament::input id="email" type="email" wire:model="addCompanyEmployeeForm.email" />
                         </x-filament::input.wrapper>
@@ -31,7 +31,7 @@
 
                     <!-- Role -->
                     @if (count($this->roles) > 0)
-                        <x-filament-forms::field-wrapper id="role" statePath="role" required="required" label="{{ __('filament-companies::default.labels.role') }}">
+                        <x-filament-forms::field-wrapper id="role" statePath="role" required="required" label="{{ __('filament-companies-old::default.labels.role') }}">
                             <div x-data="{ role: @entangle('addCompanyEmployeeForm.role').live }" class="relative z-0 mt-1 cursor-pointer rounded-lg border border-gray-200 dark:border-gray-700">
                                 @foreach ($this->roles as $index => $role)
                                     <button type="button"
@@ -67,7 +67,7 @@
 
                     <div class="text-left">
                         <x-filament::button type="submit">
-                            {{ __('filament-companies::default.buttons.add') }}
+                            {{ __('filament-companies-old::default.buttons.add') }}
                         </x-filament::button>
                     </div>
                 </x-filament-schemas::form>
@@ -81,11 +81,11 @@
         <!-- Pending Employee Invitations -->
         <x-filament-companies::grid-section md="2">
             <x-slot name="title">
-                {{ __('filament-companies::default.action_section_titles.pending_company_invitations') }}
+                {{ __('filament-companies-old::default.action_section_titles.pending_company_invitations') }}
             </x-slot>
 
             <x-slot name="description">
-                {{ __('filament-companies::default.action_section_descriptions.pending_company_invitations') }}
+                {{ __('filament-companies-old::default.action_section_descriptions.pending_company_invitations') }}
             </x-slot>
 
             <div class="overflow-x-auto space-y-2 bg-white rounded-xl shadow dark:border-gray-600 dark:bg-gray-800 col-span-2 mt-5 sm:col-span-1 md:col-start-2 md:mt-0">
@@ -93,7 +93,7 @@
                     <thead class="bg-gray-100 dark:bg-gray-800">
                     <tr>
                         <th colspan="3" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                            {{ __('filament-companies::default.fields.email') }}
+                            {{ __('filament-companies-old::default.fields.email') }}
                         </th>
                     </tr>
                     </thead>
@@ -112,7 +112,7 @@
                                     <!-- Manage Company Employee Role -->
                                     @if (Gate::check('removeCompanyEmployee', $company))
                                         <x-filament::button size="sm" color="danger" outlined="true" wire:click="cancelCompanyInvitation({{ $invitation->id }})">
-                                            {{ __('filament-companies::default.buttons.cancel') }}
+                                            {{ __('filament-companies-old::default.buttons.cancel') }}
                                         </x-filament::button>
                                     @endif
                                 </div>
@@ -131,11 +131,11 @@
         <!-- Manage Company Employees -->
         <x-filament-companies::grid-section md="2">
             <x-slot name="title">
-                {{ __('filament-companies::default.action_section_titles.company_employees') }}
+                {{ __('filament-companies-old::default.action_section_titles.company_employees') }}
             </x-slot>
 
             <x-slot name="description">
-                {{ __('filament-companies::default.action_section_descriptions.company_employees') }}
+                {{ __('filament-companies-old::default.action_section_descriptions.company_employees') }}
             </x-slot>
 
             <!-- Company Employee List -->
@@ -144,7 +144,7 @@
                     <thead class="bg-white dark:bg-gray-800">
                     <tr>
                         <th scope="col" colspan="3" class="px-6 py-3 text-left text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider">
-                            {{ __('filament-companies::default.fields.name') }}
+                            {{ __('filament-companies-old::default.fields.name') }}
                         </th>
                     </tr>
                     </thead>
@@ -178,13 +178,13 @@
                                     <!-- Leave Company -->
                                     @if ($this->user->id === $user->id)
                                         <x-filament::button size="sm" color="danger" wire:click="confirmLeavingCompany">
-                                            {{ __('filament-companies::default.buttons.leave') }}
+                                            {{ __('filament-companies-old::default.buttons.leave') }}
                                         </x-filament::button>
 
                                         <!-- Remove Company Employee -->
                                     @elseif (Gate::check('removeCompanyEmployee', $company))
                                         <x-filament::button size="sm" color="danger" wire:click="confirmCompanyEmployeeRemoval('{{ $user->id }}')">
-                                            {{ __('filament-companies::default.buttons.remove') }}
+                                            {{ __('filament-companies-old::default.buttons.remove') }}
                                         </x-filament::button>
                                     @endif
                                 </div>
@@ -200,7 +200,7 @@
     <!-- Role Management Modal -->
     <x-filament::modal id="currentlyManagingRole" icon="heroicon-o-shield-check" icon-color="primary" alignment="{{ $modals['alignment'] }}" footer-actions-alignment="{{ $modals['formActionsAlignment'] }}" width="{{ $modals['width'] }}">
         <x-slot name="heading">
-            {{ __('filament-companies::default.modal_titles.manage_role') }}
+            {{ __('filament-companies-old::default.modal_titles.manage_role') }}
         </x-slot>
 
         <div x-data="{ role: @entangle('currentRole').live }"
@@ -238,12 +238,12 @@
         <x-slot name="footerActions">
             @if($modals['cancelButtonAction'])
                 <x-filament::button color="gray" wire:click="stopManagingRole">
-                    {{ __('filament-companies::default.buttons.cancel') }}
+                    {{ __('filament-companies-old::default.buttons.cancel') }}
                 </x-filament::button>
             @endif
 
             <x-filament::button wire:click="updateRole">
-                {{ __('filament-companies::default.buttons.save') }}
+                {{ __('filament-companies-old::default.buttons.save') }}
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
@@ -251,22 +251,22 @@
     <!-- Leave Company Confirmation Modal -->
     <x-filament::modal id="confirmingLeavingCompany" icon="heroicon-o-exclamation-triangle" icon-color="danger" alignment="{{ $modals['alignment'] }}" footer-actions-alignment="{{ $modals['formActionsAlignment'] }}" width="{{ $modals['width'] }}">
         <x-slot name="heading">
-            {{ __('filament-companies::default.modal_titles.leave_company') }}
+            {{ __('filament-companies-old::default.modal_titles.leave_company') }}
         </x-slot>
 
         <x-slot name="description">
-            {{ __('filament-companies::default.modal_descriptions.leave_company') }}
+            {{ __('filament-companies-old::default.modal_descriptions.leave_company') }}
         </x-slot>
 
         <x-slot name="footerActions">
             @if($modals['cancelButtonAction'])
                 <x-filament::button color="gray" wire:click="cancelLeavingCompany">
-                    {{ __('filament-companies::default.buttons.cancel') }}
+                    {{ __('filament-companies-old::default.buttons.cancel') }}
                 </x-filament::button>
             @endif
 
             <x-filament::button color="danger" wire:click="leaveCompany">
-                {{ __('filament-companies::default.buttons.leave') }}
+                {{ __('filament-companies-old::default.buttons.leave') }}
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
@@ -274,22 +274,22 @@
     <!-- Remove Company Employee Confirmation Modal -->
     <x-filament::modal id="confirmingCompanyEmployeeRemoval" icon="heroicon-o-exclamation-triangle" icon-color="danger" alignment="{{ $modals['alignment'] }}" footer-actions-alignment="{{ $modals['formActionsAlignment'] }}" width="{{ $modals['width'] }}">
         <x-slot name="heading">
-            {{ __('filament-companies::default.modal_titles.remove_company_employee') }}
+            {{ __('filament-companies-old::default.modal_titles.remove_company_employee') }}
         </x-slot>
 
         <x-slot name="description">
-            {{ __('filament-companies::default.modal_descriptions.remove_company_employee') }}
+            {{ __('filament-companies-old::default.modal_descriptions.remove_company_employee') }}
         </x-slot>
 
         <x-slot name="footerActions">
             @if($modals['cancelButtonAction'])
                 <x-filament::button color="gray" wire:click="cancelCompanyEmployeeRemoval">
-                    {{ __('filament-companies::default.buttons.cancel') }}
+                    {{ __('filament-companies-old::default.buttons.cancel') }}
                 </x-filament::button>
             @endif
 
             <x-filament::button color="danger" wire:click="removeCompanyEmployee">
-                {{ __('filament-companies::default.buttons.remove') }}
+                {{ __('filament-companies-old::default.buttons.remove') }}
             </x-filament::button>
         </x-slot>
     </x-filament::modal>
