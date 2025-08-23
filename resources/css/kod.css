@@ -6,6 +6,8 @@
 /*@import "../../vendor/filament/support/resources/css/components/modal.css" layer(components);*/
 
 @import "../../vendor/filament/support/resources/css/index.css";
+@import 'tailwindcss';
+
 /*@import "../../vendor/filament/forms/resources/css/index.css";*/
 /*@import "../../vendor/filament/actions/resources/css/index.css";*/
 
@@ -20,33 +22,17 @@
     --color-kod-text: #737373;
     --color-kod-text-dark: #D1D5DB;
     --color-kod: #008000;
-    --color-lime-200: #d9f99d;
-    --color-lime-300: #bef264;
-    --color-lime-600: #65a30d;
-    --color-lime-800: #3f6212; /* Confirmed: lime-800 is defined */
-    --color-teal-300: #5eead4;
-    --color-teal-600: #0d9488;
-
-
-    --box-shadow-fi-modal: 0 4px 30px rgba(0, 0, 0, 0.1);
-    --box-shadow-footer: 0 -2px 10px rgba(0, 0, 0, 0.1);
-
-    --font-family-inter: 'Inter', 'sans-serif';
-    --font-family-sans: 'Figtree';
-
-    --z-index-20: 20;
 }
 
-@import 'tailwindcss';
+/*@plugin "@tailwindcss/typography";*/
 
-@plugin "@tailwindcss/typography";
-
-@source '/app/Livewire';
-@source '/vendor/filament/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/Livewire/**/*.php';
+@source '../../vendor/filament/**/*.blade.php';
 /*@source '/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';*/
-@source '/storage/framework/views/*.php';
-@source '/resources/**/*.blade.php';
-@source '/resources/**/*.js';
 
 :root {
     font-family: Inter, sans-serif;
@@ -142,11 +128,11 @@ input.invalid-kod {
 }
 
 .fi-modal-window {
-    @apply dark:bg-kod-bg-dark! bg-kod-bg!;
-    @apply dark:text-white! text-black!;
-    @apply rounded-lg! shadow-lg!;
-    @apply border! border-gray-300! dark:border-gray-700!;
-    @apply p-4!;
+    @apply dark:!bg-kod-bg-dark !bg-kod-bg bg-gradient-to-br from-green-300 via-kod-bg to-emerald-400 text-black subpixel-antialiased dark:bg-gradient-to-br dark:from-emerald-900 dark:via-kod-bg-dark dark:to-green-900 dark:text-white;
+    @apply dark:!text-white !text-black;
+    @apply !rounded-lg !shadow-lg;
+    @apply !border !border-gray-300 dark:!border-gray-700;
+    @apply !p-4;
 }
 
 .fi-modal-close-overlay {
@@ -252,7 +238,7 @@ input[type="password"]::placeholder {
 }
 
 .fi-modal-content, .fi-modal-heading {
-    @apply break-words overflow-auto box-border prose-invert prose;
+    @apply break-words overflow-auto box-border;
 }
 
 .sticky-bar {
@@ -339,10 +325,7 @@ a {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.05); }
   }
-
-#kod-logo {
-    animation: kod-pulse 4s ease-in-out infinite !important;
-} */
+*/
 
 .chevron-r, .chevron-l { transition: transform 0.3s ease, filter 0.3s ease; }
 .chevron-r:hover { transform: translateX(5px); }

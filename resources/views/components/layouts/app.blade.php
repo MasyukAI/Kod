@@ -13,12 +13,11 @@
         @livewireStyles
         @vite('resources/js/kod.js')
     </head>
-    <body class="grid h-dvh items-center justify-center overflow-hidden bg-kod-bg text-black subpixel-antialiased dark:bg-kod-bg-dark dark:text-white">
+    <body class="grid h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-green-300 via-kod-bg to-emerald-400 text-black subpixel-antialiased dark:bg-gradient-to-br dark:from-emerald-900 dark:via-kod-bg-dark dark:to-green-900 dark:text-white">
         {{-- Matrix Background Animation --}}
-        <div x-data="matrixAnimation" class="matrix-background">
-            <canvas x-ref="matrix"></canvas>
+        <div x-data="matrixAnimation" class="matrix-background fixed inset-0 pointer-events-none">
+            <canvas x-ref="matrix" class="w-full h-full opacity-75 mix-blend-multiply dark:mix-blend-screen"></canvas>
         </div>
-
         {{ $slot }}
         @livewireScriptConfig
         @filamentScripts

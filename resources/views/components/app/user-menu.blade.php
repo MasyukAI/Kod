@@ -13,7 +13,7 @@
     <button
         @click="open = !open"
         type="button"
-        class="flex h-8 w-8 items-center justify-center rounded-full dark:bg-white text-gray-600 shadow-lg
+        class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-white text-gray-600 shadow-lg
                border-2 border-transparent hover:border-teal-300/50 focus:border-lime-300/60 
                hover:shadow-[0_0_0_2px_rgba(20,184,166,0.2)] focus:shadow-[0_0_0_3px_rgba(132,204,22,0.3)]
                transition-all duration-300 ease-out focus:outline-none transform active:scale-95"

@@ -12,8 +12,8 @@
         <span class="block ml-5 mb-1">• {{ __('Choose your preferred language for the application interface and content') }}</span>
     </x-slot>
 
-    <x-filament::section>
-        <x-filament-schemas::form wire:submit="save">
+    <div>
+        <form wire:submit="save">
             {{ $this->form }}
 
             <div class="text-left">
@@ -21,6 +21,19 @@
                     {{ __('Save') }}
                 </x-filament::button>
             </div>
-        </x-filament-schemas::form>
-    </x-filament::section>
+        </form>
+
+        <x-filament-actions::modals />
+    </div>
+{{--    <x-filament::section>--}}
+{{--        <x-filament-schemas::form wire:submit="save">--}}
+{{--            {{ $this->form }}--}}
+
+{{--            <div class="text-left">--}}
+{{--                <x-filament::button type="submit">--}}
+{{--                    {{ __('Save') }}--}}
+{{--                </x-filament::button>--}}
+{{--            </div>--}}
+{{--        </x-filament-schemas::form>--}}
+{{--    </x-filament::section>--}}
 </x-filament-companies::grid-section>
