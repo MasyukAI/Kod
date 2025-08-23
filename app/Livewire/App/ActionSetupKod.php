@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire\App;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Fieldset;
 use App\Filament\App\ActionType\DisplayMessage;
 use App\Models\Kod;
 use App\Services\ActionTypeParser;
@@ -14,6 +12,9 @@ use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\HtmlString;
@@ -93,12 +94,20 @@ final class ActionSetupKod extends Component implements HasForms
                                 $this->dispatch('badgeUpdated');
                             })
                             ->disabled(fn (): bool => ! $exists),
-                        SimpleAlert::make('alert')
-                            ->extraFieldWrapperAttributes(['class' => 'action-disabled'])
-                            ->warning()
+                        Grid::make()
                             ->columnSpanFull()
-                            ->visible(fn (): bool => ! $exists)
-                            ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
+                            ->extraAttributes(['class' => 'action-disabled'])
+                            ->columns(2)
+                            ->schema([
+                                SimpleAlert::make('alert')
+                                    ->extraFieldWrapperAttributes(['class' => 'action-disabled'], true)
+                                    ->extraAttributes(['class' => 'action-disabled'], true)
+                                    ->info()
+                                    ->columnSpanFull()
+                                    ->visible(fn (): bool => ! $exists)
+                                    ->description(new HtmlString(Blade::render('<span class="inline-flex items-center text-white"><span class="mr-1 align-middle">Activate an action</span><x-eos-keyboard-return class="mr-1 w-5 h-5" />below</span>'))),
+                            ]),
+
                         SimpleAlert::make('alert')
                             ->extraFieldWrapperAttributes(['class' => 'kod-disabled'])
                             ->warning()

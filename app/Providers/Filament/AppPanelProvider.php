@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
-use App\Filament\App\Pages\Auth\EditProfile;
 use App\Filament\App\Pages\Auth\EmailVerification;
 use App\Filament\App\Pages\Auth\Login;
 use App\Filament\App\Pages\Auth\Register;
@@ -12,14 +11,15 @@ use App\Filament\App\Pages\Auth\RequestPasswordReset;
 use App\Filament\App\Resources\KodResource\Pages\Hub;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
-use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Exception;
+use Filament\Actions\Action;
 use Filament\Enums\ThemeMode;
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Navigation\MenuItem;
+use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Facades\FilamentView;
@@ -29,10 +29,12 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
+use Wallo\FilamentCompanies\FilamentCompanies;
 use Wallo\FilamentCompanies\Pages\User\PersonalAccessTokens;
 use Wallo\FilamentCompanies\Pages\User\Profile;
 
@@ -51,7 +53,7 @@ final class AppPanelProvider extends PanelProvider
             ->registration(Register::class)
             ->passwordReset(RequestPasswordReset::class)
             ->emailVerification(EmailVerification::class)
-            // ->profile(EditProfile::class)
+//            ->profile(EditProfile::class)
             ->brandLogoHeight('1.75rem')
             ->darkMode()
             ->defaultThemeMode(ThemeMode::Light)
@@ -64,22 +66,32 @@ final class AppPanelProvider extends PanelProvider
                 'primary' => '#33cc33',
             ])
             ->userMenuItems([
-                'profile' => MenuItem::make()
-                    ->sort(1)
+                'profile' => Action::make('Profile')
                     ->label('Profile')
                     ->icon('heroicon-o-user-circle')
                     ->url(static fn () => url(Profile::getUrl())),
-                MenuItem::make()
+                Action::make('kod')
                     ->label('< kod >')
                     ->url(fn (): string => config('app.url'))
                     ->icon('zondicon-code'),
-                //                'profile' => MenuItem::make()->label('Profile'),
-                'logout' => MenuItem::make()->label('Log out'),
+                //                                'profile' => MenuItem::make()->label('Profile'),
+                //                'logout' => fn (Action $action) => $action->label('Log out'),
+                Action::make('Team')
+                    ->icon('heroicon-o-building-office')
+                    ->url(static function (): ?string {
+                        $user = Auth::user();
+
+                        if ($company = $user?->primaryCompany()) {
+                            return Pages\Dashboard::getUrl(panel: FilamentCompanies::getCompanyPanel(), tenant: $company);
+                        }
+
+                        return Filament::getPanel(FilamentCompanies::getCompanyPanel())->getTenantRegistrationUrl();
+                    }),
 
             ])
 //            ->navigationItems([
 //                NavigationItem::make('Personal Access Tokens')
-//                    ->label(static fn (): string => __('filament-companies::default.navigation.links.tokens'))
+//                    ->label(static fn (): string => __('filament-companies-old::default.navigation.links.tokens'))
 //                    ->icon('heroicon-o-key')
 //                    ->url(static fn () => url(PersonalAccessTokens::getUrl())),
 //            ])
@@ -110,10 +122,10 @@ final class AppPanelProvider extends PanelProvider
 
             ])
             ->plugins([
-//                KnowledgeBasePlugin::make()
-//                    ->helpMenuRenderHook(PanelsRenderHook::USER_MENU_BEFORE)
-//                    ->modalPreviews()
-//                    ->slideOverPreviews(),
+                //                KnowledgeBasePlugin::make()
+                //                    ->helpMenuRenderHook(PanelsRenderHook::USER_MENU_BEFORE)
+                //                    ->modalPreviews()
+                //                    ->slideOverPreviews(),
                 LightSwitchPlugin::make(),
                 //                FilamentThemeInspectorPlugin::make()
                 //                    ->disabled(fn ():bool => app()->isProduction()),
@@ -130,7 +142,8 @@ final class AppPanelProvider extends PanelProvider
             ->topNavigation()
             ->breadcrumbs(false)
             ->databaseTransactions()
-            ->viteTheme('resources/css/filament/app/theme.css');
+            ->viteTheme('resources/css/filament/app/theme.css')
+            ->spa();
     }
 
     public function boot(): void
@@ -139,6 +152,16 @@ final class AppPanelProvider extends PanelProvider
         //            PanelsRenderHook::USER_MENU_BEFORE,
         //            fn () => Livewire::mount('cart.cart-button')
         //        );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+            fn () => view('filament-companies::components.socialite')
+        );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::AUTH_REGISTER_FORM_AFTER,
+            fn () => view('filament-companies::components.socialite')
+        );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,

@@ -15,7 +15,7 @@
         "ext-zip": "*",
         "aaronfrancis/fast-paginate": "^2.0",
         "andreiio/blade-iconoir": "^4.6",
-        "andrewdwallo/filament-companies": "^5.x-dev",
+        "andrewdwallo/filament-companies": "^5.0",
         "awcodes/light-switch": "^2.0",
         "aws/aws-sdk-php": "^3.340",
         "bezhansalleh/filament-panel-switch": "^2.0",
@@ -34,7 +34,7 @@
         "codeat3/blade-simple-icons": "^6.0",
         "codeat3/blade-solar-icons": "^1.1",
         "codeat3/blade-vaadin-icons": "^1.5",
-        "codewithdennis/filament-simple-alert": "4.x",
+        "codewithdennis/filament-simple-alert": "4.0",
         "davidhsianturi/blade-bootstrap-icons": "^2.0.0",
         "eduard9969/blade-polaris-icons": "^2.7",
         "filament/filament": "^4.0.0",
@@ -50,7 +50,7 @@
         "intervention/image-laravel": "^1.5",
         "ip2location/ip2location-laravel": "^1.3",
         "itsgoingd/clockwork": "^5.2",
-        "jaocero/radio-deck": "dev-main",
+        "jaocero/radio-deck": "^1.3",
         "joelwmale/laravel-cart": "^1.2.0",
         "laravel/framework": "^12.7",
         "laravel/horizon": "^5.31",
@@ -76,7 +76,6 @@
         "protonemedia/laravel-verify-new-email": "^1.13.0",
         "qodenl/laravel-posthog": "^1.2",
         "saade/blade-iconsax": "^1.2",
-        "saiffil/picky": "4.x-dev",
         "secondnetwork/blade-tabler-icons": "^3.28",
         "simplesoftwareio/simple-qrcode": "dev-develop",
         "socialiteproviders/apple": "^5.6",
@@ -115,6 +114,7 @@
         "nunomaduro/collision": "^8.6",
         "peckphp/peck": "^0.1.1",
         "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-browser": "^4.0",
         "pestphp/pest-plugin-faker": "^4.0",
         "pestphp/pest-plugin-laravel": "^4.0",
         "pestphp/pest-plugin-livewire": "^4.0",
@@ -126,25 +126,9 @@
         "wire-elements/wire-spy": "^0.0.12"
     },
     "repositories": {
-        "picky": {
-            "type": "path",
-            "url": "./packages/picky"
-        },
         "0": {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
-        },
-        "1": {
-            "type": "vcs",
-            "url": "https://github.com/d8vjork/radio-deck"
-        },
-        "2": {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/pest-plugin-livewire"
-        },
-        "3": {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/filament-companies"
         }
     },
     "autoload": {
