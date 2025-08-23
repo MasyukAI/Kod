@@ -72,7 +72,7 @@
             wire:ignore
             class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 transition-colors duration-200"
             :class="{
-                'border-gray-300 hover:border-black dark:border-zinc-500 dark:hover:border-white': !isDragging && !isProcessing,
+                'border-zinc-500 hover:border-black dark:border-zinc-500 dark:hover:border-white': !isDragging && !isProcessing,
                 'border-lime-500 bg-lime-50 dark:border-lime-400 dark:bg-lime-950': isDragging,
                 'border-yellow-500 bg-yellow-50 dark:border-yellow-400 dark:bg-yellow-950': isProcessing
             }"
