@@ -34,7 +34,7 @@ Alpine.store('theme', {
         this.dark = !this.dark;
         this.updateDOM();
     },
-    
+
     toggleMatrix() {
         this.matrixEnabled = !this.matrixEnabled;
         this.updateMatrixVisibility();
@@ -69,28 +69,35 @@ Alpine.store('theme', {
     },
 });
 
-// Matrix animation component - clean implementation for application background
+// Matrix animation component - enhanced implementation for stunning visual background
 Alpine.data('matrixAnimation', () => ({
-    chars: '=ﾒ7ﾐﾇｺﾎﾀｳ|0ｱﾏﾕﾓ9ｶ*ｻ+日"ﾜ8_ ﾘﾋﾃｾｷ¦ﾗ.6Zｴｦﾅ2ｽ3-ﾈ:4ﾂﾆ1ｵﾔﾑﾊｼ',
+    chars: '=ﾒ7ﾐﾇｺﾎﾀｳ|0ｱﾏﾕﾓ9ｶ*ｻ+日"ﾜ8_ ﾘﾋﾃｾｷ¦ﾗ.6Zｴｦﾅ2ｽ3-ﾈ:4ﾂﾆ1ｵﾔﾑﾊｼ<>/',
     drops: [],
-    fontSize: 14,
+    fontSize: 16,
     columns: 0,
     canvas: null,
     ctx: null,
     animation: null,
-    
+    colors: {
+        primary: '#00ff41',
+        secondary: '#008000',
+        accent: '#b8ff00',
+        fade: 'rgba(0, 255, 65, 0.1)',
+    },
+
     init() {
         this.canvas = this.$refs.matrix;
         this.ctx = this.canvas.getContext('2d');
-        
+
         this.resizeCanvas();
         this.initializeDrops();
         this.startAnimation();
-        
-        // Apply the initial visibility state
+
+        // Apply enhanced visibility state
         this.$el.style.display = Alpine.store('theme').matrixEnabled ? 'block' : 'none';
-        this.$el.style.opacity = '0.3'; // Set default opacity for subtlety
-        
+        this.$el.style.opacity = '0.6';
+        this.$el.style.filter = 'blur(0.5px)';
+
         window.addEventListener('resize', () => {
             this.resizeCanvas();
             this.initializeDrops();
@@ -103,56 +110,79 @@ Alpine.data('matrixAnimation', () => ({
         // Calculate columns with wider spacing
         this.columns = Math.floor(this.canvas.width / this.fontSize / 1.5);
     },
-    
+
     initializeDrops() {
         // Initialize the y position of each drop
         this.drops = Array(this.columns).fill(1);
     },
-    
+
     startAnimation() {
         // Run at a slower rate for subtlety (50ms interval)
         this.animation = setInterval(() => {
             this.draw();
         }, 50);
     },
-    
+
     draw() {
-        // Add semi-transparent background to create fade effect
+        // Enhanced background fade effect for better visual depth
         const isDark = Alpine.store('theme').dark;
-        const bgColor = isDark ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.15)';
+        const bgColor = isDark ? 'rgba(0, 26, 20, 0.18)' : 'rgba(232, 245, 232, 0.18)';
         this.ctx.fillStyle = bgColor;
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-        
-        // Set text color - softer green in dark mode, darker green in light mode
-        this.ctx.fillStyle = isDark ? '#00cc00' : '#006600';
-        this.ctx.font = `${this.fontSize}px monospace`;
-        
+
+        // Enhanced gradient effect for characters
+        this.ctx.font = `${this.fontSize}px 'Share Tech Mono', monospace`;
+
         // Loop through each column
         for (let i = 0; i < this.drops.length; i++) {
             // Pick a random character
             const text = this.chars.charAt(Math.floor(Math.random() * this.chars.length));
-            
-            // Draw the character at position
-            const x = i * this.fontSize * 1.5; // Wider spacing
+
+            // Calculate position
+            const x = i * this.fontSize * 1.5;
             const y = this.drops[i] * this.fontSize;
+
+            // Create color gradient based on position - brighter at the head of the drop
+            const progress = this.drops[i] / (this.canvas.height / this.fontSize);
+            const opacity = Math.max(0.1, 1 - progress);
+
+            if (isDark) {
+                // Enhanced dark theme colors with more vibrancy
+                const hue = 120 + Math.sin(Date.now() * 0.001 + i * 0.1) * 20;
+                this.ctx.fillStyle = `hsla(${hue}, 100%, ${50 + opacity * 30}%, ${opacity * 0.9})`;
+            } else {
+                // Enhanced light theme colors
+                const hue = 120 + Math.sin(Date.now() * 0.001 + i * 0.1) * 15;
+                this.ctx.fillStyle = `hsla(${hue}, 70%, ${20 + opacity * 20}%, ${opacity * 0.7})`;
+            }
+
+            // Add glow effect for head characters
+            if (progress < 0.1) {
+                this.ctx.shadowColor = isDark ? this.colors.primary : this.colors.secondary;
+                this.ctx.shadowBlur = 8;
+            } else {
+                this.ctx.shadowBlur = 0;
+            }
+
+            // Draw the character
             this.ctx.fillText(text, x, y);
-            
-            // Reset drop to top with low probability for a more scattered effect
-            if (y > this.canvas.height && Math.random() > 0.985) {
+
+            // Reset drop to top with enhanced probability control
+            if (y > this.canvas.height && Math.random() > 0.988) {
                 this.drops[i] = 0;
             }
-            
+
             // Move the drop down
             this.drops[i]++;
         }
-    }
+    },
 }));
 
 // Settings dropdown component for managing appearance
 Alpine.data('settingsMenu', () => ({
     isOpen: false,
     hoverTimeout: null,
-    
+
     init() {
         // Close menu on escape key
         window.addEventListener('keydown', (e) => {
@@ -161,41 +191,41 @@ Alpine.data('settingsMenu', () => ({
             }
         });
     },
-    
+
     showMenu() {
         clearTimeout(this.hoverTimeout);
         this.isOpen = true;
     },
-    
+
     startCloseTimer() {
         this.hoverTimeout = setTimeout(() => {
             this.isOpen = false;
         }, 300); // Small delay before closing to allow moving to menu
     },
-    
+
     keepMenuOpen() {
         clearTimeout(this.hoverTimeout);
     },
-    
+
     closeMenu() {
         this.isOpen = false;
     },
-    
+
     toggleDarkMode() {
         Alpine.store('theme').toggle();
     },
-    
+
     toggleMatrix() {
         Alpine.store('theme').toggleMatrix();
     },
-    
+
     get isDarkMode() {
         return Alpine.store('theme').dark;
     },
-    
+
     get isMatrixEnabled() {
         return Alpine.store('theme').matrixEnabled;
-    }
+    },
 }));
 
 Alpine.data('kod', kodComponent);
@@ -398,5 +428,3 @@ function preconnect(url) {
     preconnectLink.setAttribute('crossorigin', '');
     document.head.appendChild(preconnectLink);
 }
-
-
