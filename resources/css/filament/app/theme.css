@@ -1,6 +1,6 @@
 @import url('https://rsms.me/inter/inter.css'); /* Fonts */
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
-@import '../panel.css'; /* Custom panel styles */
+@import '../theme/index.css'; /* Custom panel styles */
 @import './app.css';
 
 @import 'tailwindcss';
@@ -17,5 +17,39 @@
 @source '../../../../node_modules/flowbite/**/*.js';
 @source '../../../../vendor/jaocero/radio-deck/resources/views/**/*.blade.php';
 @source '../../../../vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
+@source inline('animate-{spin,pulse,bounce}');
 @source '../../../../vendor/guava/filament-knowledge-base/resources/**/*.blade.php';
 @source '../../../../vendor/guava/filament-knowledge-base/src/**/*.php';
+@source '../../../../vendor/andrewdwallo/filament-companies/resources/views';
+
+@theme {
+    --color-kod-bg-dark: #002921;
+    --color-kod-bg-darker: #001a14;
+    --color-kod-bg: #d8f3dc;
+    --color-kod-bg-light: #e8fff0;
+    --color-kod-dark: #b8ff00;
+    --color-kod-text: #737373;
+    --color-kod-text-dark: #D1D5DB;
+    --color-kod: #008000;
+    --color-lime-200: #d9f99d;
+    --color-lime-300: #bef264;
+    --color-lime-600: #65a30d;
+    --color-lime-800: #3f6212; /* Confirmed: lime-800 is defined */
+    --color-teal-300: #5eead4;
+    --color-teal-600: #0d9488;
+
+
+    --box-shadow-fi-modal: 0 4px 30px rgba(0, 0, 0, 0.1);
+    --box-shadow-footer: 0 -2px 10px rgba(0, 0, 0, 0.1);
+
+    --font-family-inter: 'Inter', 'sans-serif';
+    --font-family-sans: 'Figtree';
+
+    --z-index-20: 20;
+}
+
+.fi-body.fi-panel-app .fi-simple-layout {
+    @apply bg-gradient-to-br from-green-300 via-kod-bg to-emerald-400
+    text-black subpixel-antialiased
+    dark:bg-gradient-to-br dark:from-emerald-900 dark:via-kod-bg-dark dark:to-green-900 dark:text-white;
+}

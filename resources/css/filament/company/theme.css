@@ -1,4 +1,6 @@
-@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../theme/index.css';
+@import url('https://rsms.me/inter/inter.css');
+@import '../app/app.css';
 
 @source '../../../../app/Filament/Company';
 @source '../../../../resources/views/filament/company';
@@ -7,7 +9,3 @@
 @source '../../../../vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
 @source '../../../../node_modules/flowbite/**/*.js';
 @source '../../../../vendor/andrewdwallo/filament-companies/resources/views';
-
-@import '../panel.css';
-@import url('https://rsms.me/inter/inter.css');
-@import '../app/app.css';

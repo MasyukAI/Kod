@@ -1,4 +1,5 @@
-@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../theme/index.css';
+@import url('https://rsms.me/inter/inter.css');
 
 @import 'tailwindcss';
 
@@ -10,9 +11,6 @@
 @source '../../../../vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
 @source '../../../../vendor/guava/filament-knowledge-base/resources/**/*.blade.php';
 @source '../../../../vendor/guava/filament-knowledge-base/src/**/*.php';
-
-@import '../panel.css';
-@import url('https://rsms.me/inter/inter.css');
 
 .sticky-bar {
     align-items: center;

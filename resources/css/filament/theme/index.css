@@ -1,3 +1,11 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import './form/index.css';
+@import './notification/index.css';
+@import './panel/index.css';
+@import './support/index.css';
+@import './table/index.css';
+@import './widget/index.css';
+
 .fi-simple-main,
 .fi-topbar,
 .fi-sidebar,
@@ -77,5 +85,3 @@
 .apexcharts-legend-text {
     @apply !text-black dark:!text-white;
 }
-
-
