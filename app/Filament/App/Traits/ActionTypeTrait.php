@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Traits;
 
-use App\Filament\App\Resources\KodResource\RelationManagers\ActionsRelationManager;
+use App\Filament\App\Resources\Kods\RelationManagers\ActionsRelationManager;
 use ReflectionClass;
 
 trait ActionTypeTrait

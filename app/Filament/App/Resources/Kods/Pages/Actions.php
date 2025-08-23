@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\Pages;
+namespace App\Filament\App\Resources\Kods\Pages;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Livewire;
-use App\Filament\App\Resources\KodResource;
+use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\ActionSetupKod;
 use App\Models\Kod;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Livewire;
+use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
@@ -48,7 +48,7 @@ final class Actions extends ViewRecord
         return $schema->components([
             Livewire::make(ActionSetupKod::class)
         ]);
-        
+
         // ([
         //         Livewire::make(ActionSetupKod::class),
         //     ])->columns(1);

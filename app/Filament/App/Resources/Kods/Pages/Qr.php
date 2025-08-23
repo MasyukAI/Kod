@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\Pages;
+namespace App\Filament\App\Resources\Kods\Pages;
 
-use App\Filament\App\Resources\KodResource;
+use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\HubQrKod;
 use App\Livewire\App\QrKod as QrKodComponent;

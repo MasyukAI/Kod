@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\Widgets;
+namespace App\Filament\App\Resources\Kods\Widgets;
 
 use App\Models\Kod;
 use App\Models\KodLog;
@@ -12,13 +12,13 @@ use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
 use Illuminate\Support\Carbon;
 
-final class KodDailyAccessed extends BaseMatrixTheme
+final class HubDailyAccessed extends BaseMatrixTheme
 {
     public Kod $record;
 
-    protected static ?string $chartId = 'kod-daily-accessed';
+    protected static ?string $chartId = 'hub-daily-accessed';
 
-    protected static ?string $heading = '<> Accessed';
+    protected static ?string $heading = '@ Accessed';
 
 //    protected static ?string $pollingInterval = null;
 
@@ -29,7 +29,7 @@ final class KodDailyAccessed extends BaseMatrixTheme
         $data = Trend::query(
             KodLog::where('kod_id', $this->record->id)
                 ->whereNotNull('accessed_at')
-                ->where('is_hub', false)
+                ->where('is_hub', true)
         )
             ->between(
                 start: Carbon::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay(),
@@ -44,7 +44,7 @@ final class KodDailyAccessed extends BaseMatrixTheme
             ],
             'series' => [
                 [
-                    'name' => '<> ',
+                    'name' => '@ ',
                     'data' => $data->map(fn (TrendValue $value): mixed => $value->aggregate),
                     'type' => 'column',
                 ],

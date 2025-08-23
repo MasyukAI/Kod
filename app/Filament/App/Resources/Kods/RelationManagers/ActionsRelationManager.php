@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\RelationManagers;
+namespace App\Filament\App\Resources\Kods\RelationManagers;
 
 use App\Filament\App\ActionType\ComposeEmail;
 use App\Filament\App\ActionType\ConnectwithFaceTime;

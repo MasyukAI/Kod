@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\Pages;
+namespace App\Filament\App\Resources\Kods\Pages;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Livewire;
-use App\Filament\App\Resources\KodResource;
+use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Livewire;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Override;

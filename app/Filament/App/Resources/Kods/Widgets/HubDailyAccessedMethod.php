@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\Widgets;
+namespace App\Filament\App\Resources\Kods\Widgets;
 
 use App\Models\Kod;
 use App\Models\KodLog;

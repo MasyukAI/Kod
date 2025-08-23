@@ -19,7 +19,7 @@ use App\Actions\FilamentCompanies\UpdateCompanyName;
 use App\Actions\FilamentCompanies\UpdateConnectedAccount;
 use App\Actions\FilamentCompanies\UpdateUserPassword;
 use App\Actions\FilamentCompanies\UpdateUserProfileInformation;
-use App\Filament\App\Resources\KodResource;
+use App\Filament\App\Resources\Kods\KodResource;
 use App\Livewire\Account\SetPassword;
 use App\Livewire\Account\UpdateProfileInformation;
 use App\Livewire\Account\UpdateUserSettings;

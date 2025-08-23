@@ -8,7 +8,7 @@ use App\Filament\App\Pages\Auth\EmailVerification;
 use App\Filament\App\Pages\Auth\Login;
 use App\Filament\App\Pages\Auth\Register;
 use App\Filament\App\Pages\Auth\RequestPasswordReset;
-use App\Filament\App\Resources\KodResource\Pages\Hub;
+use App\Filament\App\Resources\Kods\Pages\Hub;
 use App\Http\Middleware\JsFilamentData;
 use Awcodes\LightSwitch\LightSwitchPlugin;
 use Exception;

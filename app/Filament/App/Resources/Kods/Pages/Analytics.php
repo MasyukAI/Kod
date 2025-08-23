@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\App\Resources\KodResource\Pages;
+namespace App\Filament\App\Resources\Kods\Pages;
 
-use App\Filament\App\Resources\KodResource;
-use App\Filament\App\Resources\KodResource\Widgets\HubDailyAccessed;
-use App\Filament\App\Resources\KodResource\Widgets\HubDailyAccessedMethod;
-use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessed;
-use App\Filament\App\Resources\KodResource\Widgets\KodDailyAccessedMethod;
-use App\Filament\App\Resources\KodResource\Widgets\KodOverview;
+use App\Filament\App\Resources\Kods\KodResource;
+use App\Filament\App\Resources\Kods\Widgets\HubDailyAccessed;
+use App\Filament\App\Resources\Kods\Widgets\HubDailyAccessedMethod;
+use App\Filament\App\Resources\Kods\Widgets\KodDailyAccessed;
+use App\Filament\App\Resources\Kods\Widgets\KodDailyAccessedMethod;
+use App\Filament\App\Resources\Kods\Widgets\KodOverview;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
 use Filament\Resources\Pages\ViewRecord;
