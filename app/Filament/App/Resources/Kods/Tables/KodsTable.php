@@ -78,7 +78,7 @@ final class KodsTable
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($record): string => '< '.self::fullKod($record).' >')
+                                    ->copyableState(fn ($record): string => '< '.KodResource::fullKod($record).' >')
                                     ->copyable()
 //                                    ->searchable()
                                     ->copyMessage('<> copied')
@@ -88,7 +88,7 @@ final class KodsTable
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
                                                 <span class="align-middle">{{ $kod }}</span>
                                                 <x-gmdi-chevron-right-r class="w-8 h-8" />
-                                            </span>', ['kod' => self::fullKod($record)]
+                                            </span>', ['kod' => KodResource::fullKod($record)]
                                         ))
                                     ),
                                 IconColumn::make('is_premium')
@@ -139,7 +139,7 @@ final class KodsTable
                                     ->grow(false)
                                     ->label('Active Status')
                                     ->afterStateUpdated(function ($record): void {
-                                        self::forgetCache($record);
+                                        KodResource::forgetCache($record);
                                     }),
                                 //  ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
@@ -210,7 +210,7 @@ final class KodsTable
                     }),
             ])
             ->headerActionsPosition(HeaderActionsPosition::Adaptive)
-            ->recordActions(self::actions())
+            ->recordActions(KodResource::actions())
             ->paginated(fn (): array|false => auth()->id() === 1 ? [6, 14, 30] : false);
     }
 }
