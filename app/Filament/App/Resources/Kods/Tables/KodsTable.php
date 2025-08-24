@@ -40,7 +40,8 @@ final class KodsTable
                 <span class="ml-1 align-middle">to get started</span></span>')))
             ->emptyStateHeading('')
             ->recordClasses('mykods')
-            ->recordUrl(fn ($record) => KodResource::getUrl('actions', ['record' => $record->id]))
+            ->recordUrl(null)
+//            ->recordUrl(fn ($record) => KodResource::getUrl('actions', ['record' => $record->id]))
             ->recordAction('viewAction')
             ->modifyQueryUsing(function (Builder $query): void {
                 $query->whereNull('parent_id')
@@ -132,16 +133,17 @@ final class KodsTable
                                 ->lineClamp(1)
                                 ->html(),
                         ])->extraAttributes(['class' => 'kods-grid-content']),
-                        Grid::make([])->extraAttributes(['class' => 'kods-grid-footer'])
+                        Grid::make()
+                            ->extraAttributes(['class' => 'kods-grid-footer'])
                             ->schema([
                                 ToggleSizeable::make('is_active')
-                                    ->tooltip(fn ($record): string => $record->action_active === 0 ? 'Activate an action to enable <>' : '')
+                                    ->tooltip(fn ($record): string => $record->action_active === null ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
                                     ->afterStateUpdated(function ($record): void {
                                         KodResource::forgetCache($record);
-                                    }),
-                                //  ->disabled(fn ($record): bool => ! $record?->action_active),
+                                    })
+                                    ->disabled(fn ($record): bool => ! $record?->action_active),
                             ]),
                     ]),
             ])

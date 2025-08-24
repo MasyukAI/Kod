@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tables\Columns;
 
+use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\IconSize;
+use Filament\Support\Facades\FilamentAsset;
+use Filament\Support\View\Components\ToggleComponent;
 use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Table;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Js;
 use Illuminate\View\ComponentAttributeBag;
-use Filament\Support\View\Components\ToggleComponent;
-use Filament\Support\Facades\FilamentAsset;
-use Filament\Tables\Table;
 
 use function Filament\Support\generate_icon_html;
 use function Filament\Support\get_component_color_classes;
@@ -31,13 +32,13 @@ final class ToggleSizeable extends ToggleColumn
                 'x-load' => true,
                 'x-load-src' => FilamentAsset::getAlpineComponentSrc('columns/toggle', 'filament/tables'),
                 'x-data' => 'toggleTableColumn({
-                    name: ' . Js::from($this->getName()) . ',
-                    recordKey: ' . Js::from($this->getRecordKey()) . ',
-                    state: ' . Js::from($state) . ',
+                    name: '.Js::from($this->getName()).',
+                    recordKey: '.Js::from($this->getRecordKey()).',
+                    state: '.Js::from($state).',
                 })',
                 'x-tooltip' => filled($tooltip = $this->getTooltip($state))
                     ? '{
-                        content: ' . Js::from($tooltip) . ',
+                        content: '.Js::from($tooltip).',
                         theme: $store.theme,
                     }'
                     : null,
@@ -54,7 +55,7 @@ final class ToggleSizeable extends ToggleColumn
                 'wire:loading.attr' => 'disabled',
                 'wire:target' => implode(',', Table::LOADING_TARGETS),
             ], escape: false)
-            ->class(['fi-toggle']);
+            ->class(['fi-toggle', 'fi-toggle--2x']);
 
         ob_start(); ?>
 
@@ -102,7 +103,7 @@ final class ToggleSizeable extends ToggleColumn
                     x-cloak="inline-flex"
                     wire:ignore
                     class="<?= Arr::toCssClasses([
-                        'fi-toggle fi-toggle-on fi-hidden',
+                        'fi-toggle fi-toggle-on fi-hidden fi-toggle--2x',
                         ...get_component_color_classes(ToggleComponent::class, $onColor),
                     ]) ?>"
                 >

@@ -39,7 +39,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .kods-grid div {
-    align-items: center;
+    /*align-items: center;*/
     grid-template-columns: 1fr;
 }
 
@@ -61,11 +61,11 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 
 .kods-grid-footer div {
     grid-template-columns: auto;
-    justify-self: end;
+    justify-self: end !important;
 }
 
 .kods-grid-footer .fi-ta-col-wrp a {
-    justify-content: end;
+    justify-content: end !important;
 }
 
 .kod-style {
@@ -110,6 +110,15 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 @media (min-width: 768px) {
+    .fi-toggle--2x {
+        transform: scale(2);
+        /*transform-origin: left center;*/
+    }
+
+    .kods-grid {
+        align-items: center;
+    }
+
     .kods-grid div {
         grid-template-columns: 1fr auto;
     }
