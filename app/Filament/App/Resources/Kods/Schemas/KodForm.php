@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\App\Resources\Kods\Schemas;
 
 use App\Models\Kod;
@@ -7,19 +9,19 @@ use App\Models\ReservedKod;
 use App\Rules\CreateKod;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 
-class KodForm
+final class KodForm
 {
     public static function configure(Schema $schema): Schema
     {
@@ -27,34 +29,28 @@ class KodForm
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
-                    kodPreview: "kod",
-                    tempPreview: "",
-                    hubPreview: "@kod",
-                    country: "country",
-                    sanitizeKod($event)
-                    {
-                        $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
-                        let previousCheckAvailability = $wire.checkAvailability;
-                        $wire.checkAvailability = $wire.data[\'kod\'].length < 5 ? false : true;
-                        if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null)
-                        {
-                            $wire.kodAvailability = null;
-                            $wire.$refresh();
-                        }
-                    },
-                }',
-                'x-init' => '$wire.data[\'kod\'] = "", $wire.data[\'affix\'] = "suffix", $wire.data[\'country\'] = false',
-                'x-effect' => '
-                               country = $wire.data[\'country\'] ? window.filamentData.user.country_code + "/" : "",
-                               tempPreview = $wire.data[\'affix\'] === "prefix" ? "kod" + $wire.data[\'kod\'] : $wire.data[\'kod\'] + "kod",
-                               kodPreview = country + tempPreview,
-                               hubPreview = "@" + kodPreview',
+    kodPreview: \'kod\',
+    tempPreview: \'\',
+    hubPreview: \'@kod\',
+    country: \'country\',
+    sanitizeKod($event) {
+        $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, \'\');
+        let previousCheckAvailability = $wire.checkAvailability;
+        $wire.checkAvailability = $wire.data[\'kod\'].length < 5 ? false : true;
+        if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null) {
+            $wire.kodAvailability = null;
+            $wire.$refresh();
+        }
+    }
+}',
+                'x-init' => '$wire.data[\'kod\'] = \'\', $wire.data[\'affix\'] = \'suffix\', $wire.data[\'country\'] = false',
+                'x-effect' => 'country = $wire.data[\'country\'] ? window.filamentData.user.country_code + \'/\' : \'\', tempPreview = $wire.data[\'affix\'] === \'prefix\' ? \'kod\' + $wire.data[\'kod\'] : $wire.data[\'kod\'] + \'kod\', kodPreview = country + tempPreview, hubPreview = \'@\' + kodPreview'
             ])
             ->components([
                 TextInput::make('kod')
                     ->extraAlpineAttributes([
                         '@input' => 'sanitizeKod($event)',
-                        ':class' => '$wire.data[\'affix\'] == "suffix" && "text-right"',
+                        ':class' => '$wire.data[\'affix\'] == \'suffix\' && \'text-right\'',
                     ], true)
                     ->inputMode('text')
                     ->autocapitalize(false)
@@ -88,8 +84,8 @@ class KodForm
 
                             if ($country) {
                                 $reserved = ReservedKod::where('kod', $state)
-                                        ->whereNull('country')
-                                        ->exists() || ReservedKod::where('kod', $state)->where('country', $country)->exists();
+                                    ->whereNull('country')
+                                    ->exists() || ReservedKod::where('kod', $state)->where('country', $country)->exists();
                             } else {
                                 $reserved = ReservedKod::where('kod', $state)
                                     ->whereNull('country')
@@ -138,6 +134,7 @@ class KodForm
                     ->disabled(fn (): bool => ! auth()->user()?->country?->iso2)
                     ->live()
                     ->label(function (): string|HtmlString {
+                        ds(auth()->user()?->country?->iso2);
                         $country = auth()->user()?->country?->iso2;
 
                         if ($country) {
@@ -178,32 +175,51 @@ class KodForm
                     ->required()
                     ->columnSpan(2)
                     ->visibleOn('create'),
-                Placeholder::make('localKod')
-                    ->label('Kod Preview')
-                    ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (): HtmlString => new HtmlString(
-                        Blade::render('
+                Text::make(fn (): HtmlString => new HtmlString(
+                    Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-lg">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                 <span class="align-middle"></span><span x-text="kodPreview"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br />
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
-                    )),
-                Placeholder::make('localHub')
-                    ->label('Hub Preview')
-                    ->columnSpan(2)
-                    ->visibleOn('create')
-                    ->content(fn (): HtmlString => new HtmlString(
-                        Blade::render('
+                ))->columnSpan(2)->visibleOn('create'),
+                //                    ->visibleOn('create')
+                //                Placeholder::make('localKod')
+                //                    ->label('Kod Preview')
+                //                    ->columnSpan(2)
+                //                    ->visibleOn('create')
+                //                    ->content(fn (): HtmlString => new HtmlString(
+                //                        Blade::render('
+                //                                            <span class="kod-value-style inline-flex items-center text-lg">
+                //                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                //                                                <span class="align-middle"></span><span x-text="kodPreview"></span>
+                //                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                //                                            </span><br />
+                //                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="kodPreview"></span></span>')
+                //                    )),
+                Text::make(fn (): HtmlString => new HtmlString(
+                    Blade::render('
                                             <span class="kod-value-style inline-flex items-center text-lg">
                                                 <x-gmdi-chevron-left-r class="w-6 h-6" />
                                                 <span class="align-middle"></span><span x-text="hubPreview"></span>
                                                 <x-gmdi-chevron-right-r class="w-6 h-6" />
                                             </span><br />
                                             <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
-                    )),
+                ))->columnSpan(2)->visibleOn('create'),
+                //                Placeholder::make('localHub')
+                //                    ->label('Hub Preview')
+                //                    ->columnSpan(2)
+                //                    ->visibleOn('create')
+                //                    ->content(fn (): HtmlString => new HtmlString(
+                //                        Blade::render('
+                //                                            <span class="kod-value-style inline-flex items-center text-lg">
+                //                                                <x-gmdi-chevron-left-r class="w-6 h-6" />
+                //                                                <span class="align-middle"></span><span x-text="hubPreview"></span>
+                //                                                <x-gmdi-chevron-right-r class="w-6 h-6" />
+                //                                            </span><br />
+                //                                            <span class="kod-value-style">'.config('filament.domain').'/<span x-text="hubPreview"></span></span>')
+                //                    )),
                 TextInput::make('name')
                     ->autocapitalize('words')
                     ->label('Name')
