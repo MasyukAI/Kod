@@ -44,8 +44,8 @@ use Override;
 
 /**
  * @property Kod $record
- * @property \Filament\Schemas\Schema $headerForm
- * @property \Filament\Schemas\Schema $footerForm
+ * @property Schema $headerForm
+ * @property Schema $footerForm
  * @property Collection $hubIds
  * @property int $unattachedCount
  */
@@ -128,16 +128,16 @@ final class Hub extends ManageRelatedRecords implements HasForms
     {
         return $schema
             ->components([
-                  RichEditor::make('header')
+                RichEditor::make('header')
                     ->label('')
                     ->fileAttachmentsDirectory("kods/{$this->record->id}/hub-header")
                     ->json()
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
-//                TiptapEditor::make('header')
-//                    ->label('')
-//                    ->directory("kods/{$this->record->id}/hub-header")
-//                    ->output(TiptapOutput::Json)
-//                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
+                //                TiptapEditor::make('header')
+                //                    ->label('')
+                //                    ->directory("kods/{$this->record->id}/hub-header")
+                //                    ->output(TiptapOutput::Json)
+                //                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('headerData')
             ->model($this->hubZone ?? HubZone::class);
@@ -152,11 +152,11 @@ final class Hub extends ManageRelatedRecords implements HasForms
                     ->fileAttachmentsDirectory("kods/{$this->record->id}/hub-footer")
                     ->json()
                     ->extraInputAttributes(['style' => 'min-height: 5rem;']),
-//                TiptapEditor::make('footer')
-//                    ->label('')
-//                    ->directory("kods/{$this->record->id}/hub-footer")
-//                    ->output(TiptapOutput::Json)
-//                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
+                //                TiptapEditor::make('footer')
+                //                    ->label('')
+                //                    ->directory("kods/{$this->record->id}/hub-footer")
+                //                    ->output(TiptapOutput::Json)
+                //                    ->extraInputAttributes(['style' => 'min-height: 5rem;']),
             ])
             ->statePath('footerData')
             ->model($this->hubZone ?? HubZone::class);
@@ -311,7 +311,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                                 ->whereNotIn('id', $this->hubIds)
                                 ->get();
 
-                            return $subs->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
+                            return $subs->mapWithKeys(fn ($sub): array => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray();
                         })
                         ->options(fn () => collect(
                             $this->record->subs()->where('kods.is_active', true)
@@ -319,7 +319,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
                                 ->whereNotIn('id', $this->hubIds)
                                 ->with('action')
                                 ->get()
-                        )->mapWithKeys(fn ($sub) => [$sub->getKey() => self::getCleanOptionString($sub)])->toArray())),
+                        )->mapWithKeys(fn ($sub): array => [$sub->getKey() => self::getCleanOptionString($sub)])->all())),
                 Action::make('attach-all')
                     ->after(fn () => $this->forgetCache())
                     ->label(new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="mr-1 align-middle">Attach All</span><x-untitledui-code-snippet-02 class="w-5 h-5" /></span>')))
@@ -462,7 +462,7 @@ final class Hub extends ManageRelatedRecords implements HasForms
         $this->footerForm->fill($this->footerData);
     }
 
-//    #[Override]
+    //    #[Override]
     protected function getForms(): array
     {
         return [

@@ -8,6 +8,7 @@ use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
 use App\Notifications\Kods\KodUpdatedNotification;
+use BackedEnum;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Contracts\Support\Htmlable;
@@ -28,7 +29,7 @@ final class Edit extends EditRecord
 
     protected static ?string $navigationLabel = 'Edit';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'far-edit';
+    protected static string|BackedEnum|null $navigationIcon = 'far-edit';
 
     #[Override]
     public function getTitle(): Htmlable
@@ -42,7 +43,7 @@ final class Edit extends EditRecord
     {
         $kod = $this->record->sub ? $this->record->primary->kod : $this->record->kod;
         $sub = $this->record->sub ? $this->record->kod : null;
-        $key = 'q_'.$this->record->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
+        $key = 'q_'.$this->record->country.'$'.$kod.'$'.($sub ?? 'null');
         $hub = 'h_'.$this->record->country.'$'.$this->record->kod;
 
         Cache::forget(Str::lower($key));

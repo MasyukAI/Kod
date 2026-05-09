@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages;
 
+use BackedEnum;
 use Filament\Pages\Page;
 use Override;
 
 final class Checkout extends Page
 {
-    protected static string | \BackedEnum | null $navigationIcon = 'polaris-payment-icon';
+    protected static string|BackedEnum|null $navigationIcon = 'polaris-payment-icon';
 
     protected string $view = 'filament.app.pages.checkout';
 

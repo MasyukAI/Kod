@@ -178,14 +178,14 @@ final class OpenSecureURL implements ActionTypeInterface
 
         // Check for preset's image first
         if ($kod->preset_id && $kod->preset->sub) {
-            $imagePath = 'ui/presets/' . strtolower($kod->preset->sub) . '.svg';
+            $imagePath = 'ui/presets/'.mb_strtolower((string) $kod->preset->sub).'.svg';
             if (Storage::exists($imagePath)) {
                 return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($imagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }
         }
 
-        if ($hostName) {
-            $domainImagePath = 'ui/presets/' . strtolower($hostName) . '.svg';
+        if ($hostName !== '' && $hostName !== '0') {
+            $domainImagePath = 'ui/presets/'.mb_strtolower($hostName).'.svg';
             if (Storage::exists($domainImagePath)) {
                 return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }

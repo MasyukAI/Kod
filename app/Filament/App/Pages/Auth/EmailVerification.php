@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages\Auth;
 
-use Filament\Auth\Pages\EmailVerification\EmailVerificationPrompt;
 use App\Notifications\VerifyEmailNotification;
 use Exception;
+use Filament\Auth\Pages\EmailVerification\EmailVerificationPrompt;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Override;
 

@@ -10,7 +10,6 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Schemas\Schema;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
-use Illuminate\Support\Carbon;
 
 final class KodDailyAccessed extends BaseMatrixTheme
 {
@@ -20,7 +19,7 @@ final class KodDailyAccessed extends BaseMatrixTheme
 
     protected static ?string $heading = '<> Accessed';
 
-//    protected static ?string $pollingInterval = null;
+    //    protected static ?string $pollingInterval = null;
 
     protected int|string|array $columnSpan = 1;
 
@@ -32,8 +31,8 @@ final class KodDailyAccessed extends BaseMatrixTheme
                 ->where('is_hub', false)
         )
             ->between(
-                start: Carbon::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay(),
-                end: Carbon::parse($this->filters['date_end'] ?? now())->endOfDay(),
+                start: \Illuminate\Support\Facades\Date::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay(),
+                end: \Illuminate\Support\Facades\Date::parse($this->filters['date_end'] ?? now())->endOfDay(),
             )
             ->perDay()
             ->count('id');
@@ -50,7 +49,7 @@ final class KodDailyAccessed extends BaseMatrixTheme
                 ],
             ],
             'xaxis' => [
-                'categories' => $data->map(fn (TrendValue $value): string => Carbon::parse($value->date)->format('j M')),
+                'categories' => $data->map(fn (TrendValue $value): string => \Illuminate\Support\Facades\Date::parse($value->date)->format('j M')),
             ],
             'colors' => ['#FFFFFF'],
         ];

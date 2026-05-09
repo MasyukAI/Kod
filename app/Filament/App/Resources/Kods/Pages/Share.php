@@ -7,6 +7,7 @@ namespace App\Filament\App\Resources\Kods\Pages;
 use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
+use BackedEnum;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Schema;
@@ -25,7 +26,7 @@ final class Share extends ViewRecord
 
     protected static ?string $navigationLabel = 'Share';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'phosphor-share-network-bold';
+    protected static string|BackedEnum|null $navigationIcon = 'phosphor-share-network-bold';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -39,10 +40,11 @@ final class Share extends ViewRecord
     public function infolist(Schema $schema): Schema
     {
         return $schema->components([
-                Livewire::make(\App\Livewire\Share::class),
-            ])->columns(1);
+            Livewire::make(\App\Livewire\Share::class),
+        ])->columns(1);
     }
 
+    #[Override]
     public function getRecordTitle(): string
     {
         return $this->record->kod;

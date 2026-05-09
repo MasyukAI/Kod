@@ -23,6 +23,7 @@ use App\Notifications\Subs\SubCreatedNotification;
 use App\Rules\CreateSub;
 use App\Services\ActionTypeParser;
 use App\Tables\Columns\ToggleSizeable;
+use BackedEnum;
 use Exception;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -87,7 +88,7 @@ final class Subs extends ManageRelatedRecords
 
     protected static string $relationship = 'subs';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'untitledui-code-snippet-02';
+    protected static string|BackedEnum|null $navigationIcon = 'untitledui-code-snippet-02';
 
     //    protected ?Preset $preset = null;
 
@@ -396,38 +397,38 @@ final class Subs extends ManageRelatedRecords
                         ->icon('eos-keyboard-return')
                         ->color('primary')
                         ->label('Actions')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.actions',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.actions',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('edit')
                         ->icon('far-edit')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.edit',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.edit',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('qr')
                         ->icon('solar-qr-code-outline')
                         ->color('primary')
                         ->label('QR')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.qr',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.qr',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('share')
                         ->color('primary')
                         ->icon('phosphor-share-network-bold')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.share',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.share',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('insights')
                         ->icon('carbon-ibm-aiops-insights')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.insights',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.insights',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('analytics')
                         ->icon('majestic-analytics-plus-line')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.analytics',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.analytics',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                     Action::make('overview')
                         ->icon('bi-eye')
                         ->color('primary')
-                        ->url(fn ($record) => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.overview',
+                        ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.overview',
                             ['record' => $record->id, 'tenant' => $this->tenant?->id])),
                 ])
                     ->dropdownPlacement('bottom-end')
@@ -681,7 +682,7 @@ final class Subs extends ManageRelatedRecords
 
     public function viewAction($record): void
     {
-        redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
+        to_route('filament.app.resources.kods.actions', ['record' => $record]);
     }
 
     protected function presetFields(): array
@@ -722,7 +723,7 @@ final class Subs extends ManageRelatedRecords
                         ->where('name', 'ILIKE', '%'.$search.'%')
                         ->where('is_active', true)
                         ->get()
-                        ->mapWithKeys(fn ($preset) => [
+                        ->mapWithKeys(fn ($preset): array => [
                             $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
                         ])->toArray());
                 })
@@ -736,7 +737,7 @@ final class Subs extends ManageRelatedRecords
                     return Cache::remember($optionsKey, now()->addMinutes(10), fn () => Preset::whereNotIn('id', $selectedPresetIds)
                         ->where('is_active', true)
                         ->get()
-                        ->mapWithKeys(fn ($preset) => [
+                        ->mapWithKeys(fn ($preset): array => [
                             $preset->id => self::getCleanOptionString($preset, $this->record->fullKod),
                         ])
                         ->toArray());

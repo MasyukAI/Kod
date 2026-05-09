@@ -4,20 +4,18 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use Filament\Schemas\Schema;
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\EditAction;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use App\Filament\Hq\Resources\ReservedKodResource\Pages\ListReservedKods;
 use App\Filament\Hq\Resources\ReservedKodResource\Pages\CreateReservedKod;
 use App\Filament\Hq\Resources\ReservedKodResource\Pages\EditReservedKod;
-use App\Filament\Hq\Resources\ReservedKodResource\Pages;
+use App\Filament\Hq\Resources\ReservedKodResource\Pages\ListReservedKods;
 use App\Models\ReservedKod;
-use Filament\Forms;
+use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Override;
 
@@ -25,7 +23,7 @@ final class ReservedKodResource extends Resource
 {
     protected static ?string $model = ReservedKod::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function form(Schema $schema): Schema

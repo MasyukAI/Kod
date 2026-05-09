@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Http\Drivers\Ip2Location;
+use Stevebauman\Location\Drivers\GeoPlugin;
 use Stevebauman\Location\Drivers\Ip2locationio;
 use Stevebauman\Location\Drivers\IpInfo;
-use Stevebauman\Location\Drivers\GeoPlugin;
 use Stevebauman\Location\Drivers\MaxMind;
 use Stevebauman\Location\Position;
 

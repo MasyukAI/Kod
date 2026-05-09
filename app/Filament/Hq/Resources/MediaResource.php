@@ -4,23 +4,21 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use Filament\Schemas\Schema;
-use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\EditAction;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use App\Filament\Hq\Resources\MediaResource\Pages\ListMedia;
 use App\Filament\Hq\Resources\MediaResource\Pages\CreateMedia;
 use App\Filament\Hq\Resources\MediaResource\Pages\EditMedia;
-use App\Filament\Hq\Resources\MediaResource\Pages;
+use App\Filament\Hq\Resources\MediaResource\Pages\ListMedia;
 use App\Models\Media;
-use Filament\Forms;
+use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -30,7 +28,7 @@ final class MediaResource extends Resource
 {
     protected static ?string $model = Media::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function form(Schema $schema): Schema

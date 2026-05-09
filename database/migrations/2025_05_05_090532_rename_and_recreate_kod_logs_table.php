@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -22,18 +22,18 @@ return new class extends Migration
                 'kod_logs_kod_id_index',
                 'kod_logs_action_type_id_index',
                 'kod_logs_first_kod_id_index',
-                'kod_logs_last_kod_id_index'
+                'kod_logs_last_kod_id_index',
             ];
-            
+
             foreach ($indexes as $index) {
                 // Check if index exists before attempting to drop
-                $indexExists = DB::select("SELECT 1 FROM pg_indexes WHERE indexname = ?", [$index]);
-                if (!empty($indexExists)) {
+                $indexExists = DB::select('SELECT 1 FROM pg_indexes WHERE indexname = ?', [$index]);
+                if (! empty($indexExists)) {
                     $table->dropIndex($index);
                 }
             }
         });
-        
+
         // Step 1: Rename the existing table to a temporary name
         Schema::rename('kod_logs', 'kod_logs_old');
 

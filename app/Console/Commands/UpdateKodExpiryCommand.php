@@ -7,7 +7,6 @@ namespace App\Console\Commands;
 use App\Models\Kod;
 use App\Models\KodLog;
 use Illuminate\Console\Command;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -54,7 +53,7 @@ final class UpdateKodExpiryCommand extends Command
                     // If this is a main kod (no parent)
                     if ($kod->parent_id === null) {
                         if (! $kod->is_premium && ! $kod->is_test) {
-                            $kod->expires_at = Carbon::now()->addDays(90);
+                            $kod->expires_at = \Illuminate\Support\Facades\Date::now()->addDays(90)->toDateTime();
                             $kod->save();
                             $updatedCount++;
                         } else {
@@ -65,7 +64,7 @@ final class UpdateKodExpiryCommand extends Command
                     else {
                         $mainKod = $kod->primary ?? null;
                         if ($mainKod && ! $mainKod->is_premium && ! $mainKod->is_test) {
-                            $mainKod->expires_at = Carbon::now()->addDays(90);
+                            $mainKod->expires_at = \Illuminate\Support\Facades\Date::now()->addDays(90)->toDateTime();
                             $mainKod->save();
                             $updatedCount++;
                         } else {

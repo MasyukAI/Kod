@@ -118,6 +118,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return true;
     }
 
+    #[\Override]
     public function sendEmailVerificationNotification(): void
     {
         $this->notify(new VerifyEmailNotification());
@@ -182,8 +183,8 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
             ->join(' ');
 
         // Use different background colors for light and dark modes
-        $backgroundColor = !$isDark ? '1f2937' : 'f3f4f6'; // Dark gray for dark mode, light gray for light mode
-        $textColor = !$isDark ? 'FFFFFF' : '000000'; // White text for dark mode, black text for light mode
+        $backgroundColor = $isDark ? 'f3f4f6' : '1f2937'; // Dark gray for dark mode, light gray for light mode
+        $textColor = $isDark ? '000000' : 'FFFFFF'; // White text for dark mode, black text for light mode
 
         return 'https://ui-avatars.com/api/?name='.urlencode($name).'&color='.$textColor.'&background='.$backgroundColor;
     }
@@ -218,6 +219,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
         return $this->profile_photo_url;
     }
 
+    #[\Override]
     public function markEmailAsVerified(): bool
     {
         // Send welcoming email

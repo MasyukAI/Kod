@@ -7,9 +7,9 @@ namespace App\Services;
 use App\Models\Kod;
 use Random\RandomException;
 
-final class TestKodGenerator
+final readonly class TestKodGenerator
 {
-    public function __construct(protected int $length) {}
+    public function __construct(private int $length) {}
 
     /**
      * @throws RandomException

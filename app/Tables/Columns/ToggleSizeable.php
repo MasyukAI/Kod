@@ -19,6 +19,7 @@ use function Filament\Support\get_component_color_classes;
 
 final class ToggleSizeable extends ToggleColumn
 {
+    #[\Override]
     public function toEmbeddedHtml(): string
     {
         $offColor = $this->getOffColor() ?? 'gray';

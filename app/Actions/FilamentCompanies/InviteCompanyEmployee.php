@@ -34,7 +34,7 @@ final class InviteCompanyEmployee implements InvitesCompanyEmployees
 
         $this->validate($company, $email, $role);
 
-        InvitingCompanyEmployee::dispatch($company, $email, $role);
+        event(new InvitingCompanyEmployee($company, $email, $role));
 
         $invitation = $company->companyInvitations()->create([
             'email' => $email,

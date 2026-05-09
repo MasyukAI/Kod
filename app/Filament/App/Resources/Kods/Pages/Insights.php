@@ -8,6 +8,7 @@ use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\ComingSoon;
 use App\Models\Kod;
+use BackedEnum;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Schema;
@@ -26,7 +27,7 @@ final class Insights extends ViewRecord
 
     protected static ?string $navigationLabel = 'Insights';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'carbon-ibm-aiops-insights';
+    protected static string|BackedEnum|null $navigationIcon = 'carbon-ibm-aiops-insights';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -40,10 +41,11 @@ final class Insights extends ViewRecord
     public function infolist(Schema $schema): Schema
     {
         return $schema->components([
-                Livewire::make(ComingSoon::class),
-            ])->columns(1);
+            Livewire::make(ComingSoon::class),
+        ])->columns(1);
     }
 
+    #[Override]
     public function getRecordTitle(): string
     {
         return $this->record->kod;

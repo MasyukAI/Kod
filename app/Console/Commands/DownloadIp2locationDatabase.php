@@ -75,10 +75,10 @@ final class DownloadIp2locationDatabase extends Command
     private function checkRequirements(): void
     {
         $this->components->task('Checking requirements', function (): true {
-            throw_unless(extension_loaded('zip'), new RuntimeException('PHP ZIP extension is not installed'));
+            throw_unless(extension_loaded('zip'), RuntimeException::class, 'PHP ZIP extension is not installed');
 
             $token = Config::get('ip2location.token');
-            throw_if(empty($token), new RuntimeException('IP2Location token is not configured'));
+            throw_if(empty($token), RuntimeException::class, 'IP2Location token is not configured');
 
             return true;
         });
@@ -92,15 +92,15 @@ final class DownloadIp2locationDatabase extends Command
                 'file' => Config::get('ip2location.database_code'),
             ]);
 
-            throw_if($response->failed(), new RuntimeException('Failed to download database'));
+            throw_if($response->failed(), RuntimeException::class, 'Failed to download database');
 
             $content = $response->body();
 
-            throw_if(str_contains($content, 'NO PERMISSION'), new RuntimeException('Permission denied'));
+            throw_if(str_contains($content, 'NO PERMISSION'), RuntimeException::class, 'Permission denied');
 
-            throw_if(str_contains($content, '5 times'), new RuntimeException('Download quota exceeded'));
+            throw_if(str_contains($content, '5 times'), RuntimeException::class, 'Download quota exceeded');
 
-            throw_if(mb_strlen($content) < 102400, new RuntimeException('Invalid database file size'));
+            throw_if(mb_strlen($content) < 102400, RuntimeException::class, 'Invalid database file size');
 
             File::put($this->tempPath.'/database.zip', $content);
 
@@ -113,14 +113,14 @@ final class DownloadIp2locationDatabase extends Command
         $this->components->task('Extracting database', function (): true {
             $zip = new ZipArchive;
 
-            throw_if($zip->open($this->tempPath.'/database.zip') !== true, new RuntimeException('Failed to open downloaded file'));
+            throw_if($zip->open($this->tempPath.'/database.zip') !== true, RuntimeException::class, 'Failed to open downloaded file');
 
             $zip->extractTo($this->tempPath);
             $zip->close();
 
             $binFiles = glob($this->tempPath.'/*.BIN');
 
-            throw_if($binFiles === [] || $binFiles === false, new RuntimeException('No BIN file found in archive'));
+            throw_if($binFiles === [] || $binFiles === false, RuntimeException::class, 'No BIN file found in archive');
 
             return true;
         });

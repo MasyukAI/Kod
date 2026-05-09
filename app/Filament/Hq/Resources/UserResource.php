@@ -4,35 +4,32 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use Filament\Schemas\Schema;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\DateTimePicker;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\EditAction;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use App\Filament\Hq\Resources\UserResource\Pages\ListUsers;
 use App\Filament\Hq\Resources\UserResource\Pages\CreateUser;
 use App\Filament\Hq\Resources\UserResource\Pages\EditUser;
+use App\Filament\Hq\Resources\UserResource\Pages\ListUsers;
 use App\Filament\Hq\Resources\UserResource\Pages\ViewUser;
-use App\Filament\Hq\Resources\UserResource\Pages;
 use App\Models\User;
-use Filament\Forms;
+use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 use Override;
-use STS\FilamentImpersonate\Tables\Actions\Impersonate;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
 final class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function form(Schema $schema): Schema
@@ -78,6 +75,15 @@ final class UserResource extends Resource
     #[Override]
     public static function table(Table $table): Table
     {
+        $recordActions = [
+            EditAction::make(),
+        ];
+
+        if (class_exists('STS\\FilamentImpersonate\\Tables\\Actions\\Impersonate')) {
+            $impersonateAction = 'STS\\FilamentImpersonate\\Tables\\Actions\\Impersonate';
+            $recordActions[] = call_user_func([$impersonateAction, 'make']);
+        }
+
         return $table
             ->columns([
                 TextColumn::make('name')
@@ -110,10 +116,7 @@ final class UserResource extends Resource
             ->filters([
                 //
             ])
-            ->recordActions([
-                EditAction::make(),
-                Impersonate::make(),
-            ])
+            ->recordActions($recordActions)
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

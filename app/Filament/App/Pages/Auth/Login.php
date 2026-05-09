@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages\Auth;
 
-use Illuminate\Contracts\Support\Htmlable;
+use Override;
 
 final class Login extends \Filament\Auth\Pages\Login
 {
-    public function getHeading(): string | Htmlable
+    #[Override]
+    public function getHeading(): string
     {
         return '';
     }

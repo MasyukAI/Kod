@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages\Auth;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Utilities\Set;
 use App\Models\Country;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Override;
 use Stevebauman\Location\Facades\Location;
 

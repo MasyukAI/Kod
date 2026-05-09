@@ -108,7 +108,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                             Feature::ProviderAvatars,
                             Feature::GenerateMissingEmails,
                             Feature::LoginOnRegistration,
-                            Feature::CreateAccountOnFirstLogin
+                            Feature::CreateAccountOnFirstLogin,
                         ],
                     ),
                 FilamentShieldPlugin::make(),
@@ -130,7 +130,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->userMenuItems([
                 'profile' => Action::make('Profile')
                     ->icon('heroicon-o-user-circle')
-                    ->url(static fn () => route(Profile::getRouteName(Filament::getPanel('app')))),
+                    ->url(static fn (): string => route(Profile::getRouteName(Filament::getPanel('app')))),
             ])
             ->authGuard('web')
             ->discoverWidgets(in: app_path('Filament/Company/Widgets'), for: 'App\\Filament\\Company\\Widgets')

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use ProtoneMedia\LaravelVerifyNewEmail\PendingUserEmail;
-use ProtoneMedia\LaravelVerifyNewEmail\Mail\VerifyFirstEmail;
 use App\Mail\VerifyNewEmail;
+use ProtoneMedia\LaravelVerifyNewEmail\Mail\VerifyFirstEmail;
+use ProtoneMedia\LaravelVerifyNewEmail\PendingUserEmail;
 
 return [
     /**

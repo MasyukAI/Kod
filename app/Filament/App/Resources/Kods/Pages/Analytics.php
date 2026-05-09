@@ -12,6 +12,7 @@ use App\Filament\App\Resources\Kods\Widgets\KodDailyAccessedMethod;
 use App\Filament\App\Resources\Kods\Widgets\KodOverview;
 use App\Filament\App\Traits\BackToMain;
 use App\Models\Kod;
+use BackedEnum;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Blade;
@@ -29,7 +30,7 @@ final class Analytics extends ViewRecord
 
     protected static ?string $navigationLabel = 'Analytics';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'majestic-analytics-plus-line';
+    protected static string|BackedEnum|null $navigationIcon = 'majestic-analytics-plus-line';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -45,6 +46,7 @@ final class Analytics extends ViewRecord
         return $schema;
     }
 
+    #[Override]
     public function getRecordTitle(): string
     {
         return $this->record->kod;

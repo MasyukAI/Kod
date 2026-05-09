@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
-use App\Models\User;
 use App\Models\Company;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 use Wallo\FilamentCompanies\Contracts\DeletesCompanies;
@@ -13,7 +13,6 @@ use Wallo\FilamentCompanies\Contracts\DeletesUsers;
 
 final readonly class DeleteUser implements DeletesUsers
 {
-    
     /**
      * Create a new action instance.
      */
@@ -47,8 +46,10 @@ final readonly class DeleteUser implements DeletesUsers
     {
         $user->companies()->detach();
 
-        $user->ownedCompanies->each(function (Company $company): void {
-            $this->deletesCompanies->delete($company);
+        $user->ownedCompanies->each(function ($company): void {
+            if ($company instanceof Company) {
+                $this->deletesCompanies->delete($company);
+            }
         });
     }
 }

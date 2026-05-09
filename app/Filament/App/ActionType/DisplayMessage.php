@@ -23,14 +23,14 @@ final class DisplayMessage implements ActionTypeInterface
     public static function getFields($ownerRecord): array
     {
         return [
-//            TiptapEditor::make('message')
-//                ->directory("kods/$ownerRecord->id/actions")
-//                ->output(TiptapOutput::Json)
-//                ->extraInputAttributes(['style' => 'min-height: 12rem;'])
-//                ->label('Message')
-//                ->columnSpanFull()
-//                ->required()
-//                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
+            //            TiptapEditor::make('message')
+            //                ->directory("kods/$ownerRecord->id/actions")
+            //                ->output(TiptapOutput::Json)
+            //                ->extraInputAttributes(['style' => 'min-height: 12rem;'])
+            //                ->label('Message')
+            //                ->columnSpanFull()
+            //                ->required()
+            //                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 

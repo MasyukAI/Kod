@@ -10,7 +10,8 @@ if (! function_exists('tiptap_converter')) {
      */
     function tiptap_converter(): object
     {
-        return new class {
+        return new class
+        {
             public function asHTML(mixed $content): string
             {
                 if ($content === null || $content === '') {

@@ -34,7 +34,6 @@ use Filament\Support\Enums\IconSize;
 use Filament\Support\Enums\Size;
 use Filament\Tables\Table;
 use Guava\FilamentKnowledgeBase\Contracts\HasKnowledgeBase;
-use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -66,6 +65,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
     /**
      * @throws Exception
      */
+    #[Override]
     public static function table(Table $table): Table
     {
         return KodsTable::configure($table);
@@ -135,7 +135,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                         ->dehydrated(fn (?string $state): bool => filled($state))
                         ->visible(fn (Get $get): bool => $get('is_secure') === 'password'),
                 ])
-                ->after(function ($record): void {
+                ->after(function (Kod $record): void {
                     self::forgetCache($record);
                 })
                 ->icon(fn ($record): string => $record->is_secure ? 'heroicon-c-lock-closed' : 'heroicon-c-lock-open'),
@@ -144,7 +144,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->icon('bi-arrow-return-left')
                     ->color('primary')
                     ->label('Actions')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.actions',
                         [
                             'record' => $record->id,
@@ -156,7 +156,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->color('primary')
                     ->icon('untitledui-code-snippet-02')
                     ->label('Subs')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.subs',
                         [
                             'record' => $record->id,
@@ -168,7 +168,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->color('primary')
                     ->icon('heroicon-c-at-symbol')
                     ->label('Hub')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.hub',
                         [
                             'record' => $record->id,
@@ -179,7 +179,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 Action::make('edit')
                     ->icon('far-edit')
                     ->color('primary')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.edit',
                         [
                             'record' => $record->id,
@@ -191,7 +191,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                     ->icon('solar-qr-code-outline')
                     ->color('primary')
                     ->label('QR')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.qr',
                         [
                             'record' => $record->id,
@@ -202,7 +202,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 Action::make('share')
                     ->color('primary')
                     ->icon('phosphor-share-network-bold')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.share',
                         [
                             'record' => $record->id,
@@ -213,7 +213,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 Action::make('insights')
                     ->icon('carbon-ibm-aiops-insights')
                     ->color('primary')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.insights',
                         [
                             'record' => $record->id,
@@ -224,7 +224,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 Action::make('analytics')
                     ->icon('majestic-analytics-plus-line')
                     ->color('primary')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.analytics',
                         [
                             'record' => $record->id,
@@ -235,7 +235,7 @@ final class KodResource extends Resource implements HasKnowledgeBase
                 Action::make('overview')
                     ->icon('bi-eye')
                     ->color('primary')
-                    ->url(fn ($record) => route(
+                    ->url(fn ($record): string => route(
                         'filament.'.$currentPanelId.'.resources.kods.overview',
                         [
                             'record' => $record->id,
@@ -251,12 +251,13 @@ final class KodResource extends Resource implements HasKnowledgeBase
         ];
     }
 
+    #[Override]
     public static function form(Schema $schema): Schema
     {
         return KodForm::configure($schema);
     }
 
-    public static function forgetCache($record): void
+    public static function forgetCache(Kod $record): void
     {
         $key = 'q_'.$record->country.'$'.$record->kod.'$null';
         $hub = 'h_'.$record->country.'$'.$record->kod;
@@ -265,14 +266,18 @@ final class KodResource extends Resource implements HasKnowledgeBase
         Cache::forget(Str::lower($hub));
     }
 
-    public static function fullKod($record): string
+    public static function fullKod(Kod $record): string
     {
         return $record->country ? $record->country.'/'.$record->kod : $record->kod;
     }
 
     #[Override]
-    public static function getRecordTitle($record): string|null|Htmlable
+    public static function getRecordTitle($record): ?string
     {
+        if (! $record instanceof Kod) {
+            return null;
+        }
+
         return $record->kod;
     }
 

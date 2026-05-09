@@ -8,7 +8,6 @@ use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 final class HubDailyAccessedMethod extends BaseMatrixTheme
@@ -19,14 +18,14 @@ final class HubDailyAccessedMethod extends BaseMatrixTheme
 
     protected static ?string $heading = '@ Accessed Method';
 
-//    protected static ?string $pollingInterval = null;
+    //    protected static ?string $pollingInterval = null;
 
     protected int|string|array $columnSpan = 1;
 
     public function defineChartData(): array
     {
-        $startDate = Carbon::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay();
-        $endDate = Carbon::parse($this->filters['date_end'] ?? now())->endOfDay();
+        $startDate = \Illuminate\Support\Facades\Date::parse($this->filters['date_start'] ?? now()->subWeek())->startOfDay();
+        $endDate = \Illuminate\Support\Facades\Date::parse($this->filters['date_end'] ?? now())->endOfDay();
 
         // Prepare a date range to ensure all dates are represented
         $dateRange = [];

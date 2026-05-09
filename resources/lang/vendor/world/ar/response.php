@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
 	'exceptions' => [
 		'server_error' => 'خطأ في الخادم',

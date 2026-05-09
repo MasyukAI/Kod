@@ -4,21 +4,27 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources\KodResource\RelationManagers;
 
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\ViewAction;
-use Filament\Actions\EditAction;
+use App\Models\Kod;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 final class HubRelationManager extends RelationManager
 {
     protected static string $relationship = 'hub';
 
+    #[Override]
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
+        if (! $ownerRecord instanceof Kod) {
+            return false;
+        }
+
         return $ownerRecord->parent_id === null;
     }
 

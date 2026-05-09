@@ -4,16 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\Directory\Resources;
 
-use Filament\Schemas\Schema;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\BulkActionGroup;
-use App\Filament\Directory\Resources\KodResource\Pages\ListKods;
 use App\Filament\Directory\Resources\KodResource\Pages\CreateKod;
 use App\Filament\Directory\Resources\KodResource\Pages\EditKod;
-use App\Filament\Directory\Resources\KodResource\Pages;
+use App\Filament\Directory\Resources\KodResource\Pages\ListKods;
 use App\Models\Kod;
+use BackedEnum;
+use Filament\Actions\BulkActionGroup;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -23,7 +22,7 @@ final class KodResource extends Resource
 {
     protected static ?string $model = Kod::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function canAccess(): bool

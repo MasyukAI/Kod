@@ -4,33 +4,27 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\Section;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Select;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\EditAction;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
-use App\Filament\Hq\Resources\RoleResource\Pages\ListRoles;
 use App\Filament\Hq\Resources\RoleResource\Pages\CreateRole;
-use App\Filament\Hq\Resources\RoleResource\Pages\ViewRole;
 use App\Filament\Hq\Resources\RoleResource\Pages\EditRole;
-use Filament\Panel;
-use App\Filament\Hq\Resources\RoleResource\Pages;
+use App\Filament\Hq\Resources\RoleResource\Pages\ListRoles;
+use App\Filament\Hq\Resources\RoleResource\Pages\ViewRole;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
-use BezhanSalleh\FilamentShield\Forms\ShieldSelectAllToggle;
 use BezhanSalleh\FilamentShield\Support\Utils;
 use BezhanSalleh\FilamentShield\Traits\HasShieldFormComponents;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Facades\Filament;
-use Filament\Forms;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Panel;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Contracts\Support\Arrayable;
-use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Override;
 
@@ -77,17 +71,12 @@ final class RoleResource extends Resource implements HasShieldPermissions
                                 Select::make(config('permission.column_names.team_foreign_key'))
                                     ->label(__('filament-shield::filament-shield.field.team'))
                                     ->placeholder(__('filament-shield::filament-shield.field.team.placeholder'))
-                                    ->default([$tenant?->id])
+                                    ->default($tenant?->id)
                                     ->required()
-                                    ->options(fn (): Arrayable => Utils::getTenantModel() ? Utils::getTenantModel()::pluck('name', 'id') : collect())
-                                    ->hidden(fn (): bool => ! (self::shield()->isCentralApp() && Utils::isTenancyEnabled()))
+                                    ->options(fn (): array => Utils::getTenantModel() ? Utils::getTenantModel()::pluck('name', 'id')->toArray() : [])
+                                    ->visible(fn (): bool => self::shield()->isCentralApp() && Utils::isTenancyEnabled())
                                     ->dehydrated(fn (): bool => (self::shield()->isCentralApp() && Utils::isTenancyEnabled())),
-                                ShieldSelectAllToggle::make('select_all')
-                                    ->onIcon('heroicon-s-shield-check')
-                                    ->offIcon('heroicon-s-shield-exclamation')
-                                    ->label(__('filament-shield::filament-shield.field.select_all.name'))
-                                    ->helperText(fn (): HtmlString => new HtmlString(__('filament-shield::filament-shield.field.select_all.message')))
-                                    ->dehydrated(fn (bool $state): bool => $state),
+                                self::getSelectAllFormComponent(),
 
                             ])
                             ->columns([
@@ -163,7 +152,7 @@ final class RoleResource extends Resource implements HasShieldPermissions
     #[Override]
     public static function getCluster(): ?string
     {
-        return Utils::getResourceCluster() ?? self::$cluster;
+        return Utils::getResourceCluster();
     }
 
     #[Override]
@@ -185,20 +174,6 @@ final class RoleResource extends Resource implements HasShieldPermissions
     }
 
     #[Override]
-    public static function shouldRegisterNavigation(): bool
-    {
-        return Utils::isResourceNavigationRegistered();
-    }
-
-    #[Override]
-    public static function getNavigationGroup(): string
-    {
-        return Utils::isResourceNavigationGroupEnabled()
-            ? __('filament-shield::filament-shield.nav.group')
-            : '';
-    }
-
-    #[Override]
     public static function getNavigationLabel(): string
     {
         return __('filament-shield::filament-shield.nav.role.label');
@@ -211,33 +186,8 @@ final class RoleResource extends Resource implements HasShieldPermissions
     }
 
     #[Override]
-    public static function getNavigationSort(): ?int
-    {
-        return Utils::getResourceNavigationSort();
-    }
-
-    #[Override]
     public static function getSlug(?Panel $panel = null): string
     {
         return Utils::getResourceSlug();
-    }
-
-    public static function getNavigationBadge(): ?string
-    {
-        return Utils::isResourceNavigationBadgeEnabled()
-            ? (string) (self::getEloquentQuery()->count())
-            : null;
-    }
-
-    #[Override]
-    public static function isScopedToTenant(): bool
-    {
-        return Utils::isScopedToTenant();
-    }
-
-    #[Override]
-    public static function canGloballySearch(): bool
-    {
-        return Utils::isResourceGloballySearchable() && count(self::getGloballySearchableAttributes()) && self::canViewAny();
     }
 }

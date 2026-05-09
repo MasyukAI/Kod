@@ -30,7 +30,7 @@ final class CreateCompany implements CreatesCompanies
             'name' => ['required', 'string', 'max:255'],
         ])->validateWithBag('createCompany');
 
-        AddingCompany::dispatch($user);
+        event(new AddingCompany($user));
 
         /** @var Company $company */
         $company = $user->ownedCompanies()->create([

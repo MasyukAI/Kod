@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'UM' => 'ABŞ Kiçik Xarici Adaları',
     'VI' => 'ABŞ Virgin Adaları',

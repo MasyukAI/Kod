@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\App\ActionType;
 
-use Filament\Schemas\Components\Utilities\Set;
-use Filament\Schemas\Components\Utilities\Get;
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use App\Rules\ValidateUrl;
 use App\Services\UrlParser;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -110,17 +110,16 @@ final class OpenURL implements ActionTypeInterface
             ($kod->preset->prefix ? $kod->preset->prefix.$kod->action->value : $kod->action->value.$kod->preset->suffix) :
             $kod->action->value;
         $hostName = UrlParser::urlToHost('http://'.$fullUrl);
-        
-        if ($hostName) {
-            $domainImagePath = 'ui/presets/' . strtolower($hostName) . '.svg';
+
+        if ($hostName !== '' && $hostName !== '0') {
+            $domainImagePath = 'ui/presets/'.mb_strtolower($hostName).'.svg';
             if (Storage::exists($domainImagePath)) {
-            return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
-            } else {
+                return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
+            }
             // Use default url.svg if domain image doesn't exist
             $defaultImagePath = 'ui/presets/url.svg';
             if (Storage::exists($defaultImagePath)) {
                 return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($defaultImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
-            }
             }
         }
 

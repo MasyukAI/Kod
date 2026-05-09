@@ -31,9 +31,10 @@ final class ListKods extends ListRecords
 
     public function viewAction($record): void
     {
-        redirect()->route('filament.app.resources.kods.actions', ['record' => $record]);
+        to_route('filament.app.resources.kods.actions', ['record' => $record]);
     }
 
+    #[Override]
     protected function getHeaderActions(): array
     {
         return [];

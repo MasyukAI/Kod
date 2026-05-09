@@ -17,11 +17,6 @@ final class Action extends BaseModel
     use HasFactory;
     use HasUlids;
 
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
-    }
-
     /**
      * @return BelongsTo<ActionType, $this>
      */
@@ -35,7 +30,12 @@ final class Action extends BaseModel
         return $this->belongsTo(Kod::class);
     }
 
-    public function url(): Attribute
+    protected function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    protected function url(): Attribute
     {
         return Attribute::make(
             get: fn (): string => $this->type->protocol.$this->value

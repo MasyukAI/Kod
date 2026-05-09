@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Spatie\LaravelSettings\SettingsRepositories\DatabaseSettingsRepository;
-use Spatie\LaravelSettings\SettingsRepositories\RedisSettingsRepository;
-use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
-use Spatie\LaravelSettings\SettingsCasts\DateTimeZoneCast;
+use App\Settings\GeneralSettings;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
-use App\Settings\GeneralSettings;
+use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
+use Spatie\LaravelSettings\SettingsCasts\DateTimeZoneCast;
+use Spatie\LaravelSettings\SettingsRepositories\DatabaseSettingsRepository;
+use Spatie\LaravelSettings\SettingsRepositories\RedisSettingsRepository;
 
 return [
 

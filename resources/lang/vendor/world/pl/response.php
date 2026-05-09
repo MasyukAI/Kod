@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
 	'errors' => [
 		'server_error' => 'Wewnętrzny błąd serwera',

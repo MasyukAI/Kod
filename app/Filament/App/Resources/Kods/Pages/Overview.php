@@ -6,6 +6,7 @@ namespace App\Filament\App\Resources\Kods\Pages;
 
 use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
+use BackedEnum;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Schema;
@@ -21,7 +22,7 @@ final class Overview extends ViewRecord
 
     protected static ?string $navigationLabel = 'Overview';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'bi-eye';
+    protected static string|BackedEnum|null $navigationIcon = 'bi-eye';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -34,12 +35,13 @@ final class Overview extends ViewRecord
     #[Override]
     public function infolist(Schema $schema): Schema
     {
-        return $infolist
+        return $schema
             ->schema([
                 Livewire::make(\App\Livewire\Overview::class),
             ])->columns(1);
     }
 
+    #[Override]
     public function getRecordTitle(): string
     {
         return $this->record->kod;

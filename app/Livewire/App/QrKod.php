@@ -104,7 +104,7 @@ class QrKod extends Component implements HasForms
                                     ->whereNotNull('published_at')
                                     ->get();
 
-                                return $qr->mapWithKeys(fn ($item) =>
+                                return $qr->mapWithKeys(fn ($item): array =>
                                     /** @var Qr $item */
                                     [$item->id => $item->kod->name]);
                             }))
@@ -342,15 +342,15 @@ class QrKod extends Component implements HasForms
                                                 $set('logo', null);
                                             })
                                             ->options(fn () => $this->kod->getMedia('qr-logos')
-                                                ->mapWithKeys(fn ($item) => [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()])->toArray())
+                                                ->mapWithKeys(fn ($item): array => [$item->file_name => view('filament.hq.pages.qr-theme-logo', ['filename' => $item->file_name, 'name' => $item->name])->render()])->all())
                                             ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('qr-logos')
                                                 ->filter(fn ($item): bool => str_contains($item->name, $search))
-                                                ->mapWithKeys(fn ($item) => [
+                                                ->mapWithKeys(fn ($item): array => [
                                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                                         'filename' => $item->file_name,
                                                         'name' => $item->name,
                                                     ])->render(),
-                                                ])->toArray()),
+                                                ])->all()),
                                     ]),
                                 Tab::make('Upload Logo')
                                     ->schema([

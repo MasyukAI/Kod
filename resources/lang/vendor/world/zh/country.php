@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
 	'AL' => '阿尔巴尼亚',
 	'DZ' => '阿尔及利亚',

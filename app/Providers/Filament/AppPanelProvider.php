@@ -69,7 +69,7 @@ final class AppPanelProvider extends PanelProvider
                 'profile' => Action::make('Profile')
                     ->label('Profile')
                     ->icon('heroicon-o-user-circle')
-                    ->url(static fn () => url(Profile::getUrl())),
+                    ->url(static fn (): string => url(Profile::getUrl())),
                 Action::make('kod')
                     ->label('< kod >')
                     ->url(fn (): string => config('app.url'))
@@ -155,23 +155,23 @@ final class AppPanelProvider extends PanelProvider
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
-            fn () => view('filament-companies::components.socialite')
+            fn (): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('filament-companies::components.socialite')
         );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::AUTH_REGISTER_FORM_AFTER,
-            fn () => view('filament-companies::components.socialite')
+            fn (): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('filament-companies::components.socialite')
         );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_BEFORE,
-            fn () => view('filament.app.pages.hub.logo'),
+            fn (): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('filament.app.pages.hub.logo'),
             scopes: Hub::class,
         );
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::RESOURCE_PAGES_MANAGE_RELATED_RECORDS_TABLE_AFTER,
-            fn () => view('filament.app.pages.hub.footer'),
+            fn (): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('filament.app.pages.hub.footer'),
             scopes: Hub::class,
         );
     }

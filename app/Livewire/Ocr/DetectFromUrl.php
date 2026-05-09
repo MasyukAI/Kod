@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire\Ocr;
 
-use Carbon\Carbon;
 use App\Services\OcrService;
 use Exception;
 use Illuminate\Support\Facades\Http;
@@ -61,14 +60,14 @@ final class DetectFromUrl extends Component
             $response = Http::timeout(30)
                 ->get($this->imageUrl);
 
-            throw_unless($response->successful(), new Exception('Failed to download image from URL: '.$response->status()));
+            throw_unless($response->successful(), Exception::class, 'Failed to download image from URL: '.$response->status());
 
             // Extract the original filename from the URL
             $fileName = basename(parse_url($this->imageUrl, PHP_URL_PATH));
 
             // If no filename is found or it's empty, provide a fallback
             if ($fileName === '' || $fileName === '0') {
-                $fileName = 'downloaded_image_'.Carbon::now()->getTimestamp().'.tmp';
+                $fileName = 'downloaded_image_'.\Illuminate\Support\Facades\Date::now()->getTimestamp().'.tmp';
             }
 
             // Store the image content in the 'local' disk using the original filename

@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\ApplyUserSettings;
-use Illuminate\Http\Middleware\TrustProxies;
 use Filament\Http\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

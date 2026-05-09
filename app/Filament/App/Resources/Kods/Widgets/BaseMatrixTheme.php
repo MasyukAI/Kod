@@ -15,7 +15,7 @@ abstract class BaseMatrixTheme extends ApexChartWidget
     use ApexMatrixTheme;
     use HasFiltersSchema;
 
-//    protected static ?string $pollingInterval = '60s';
+    //    protected static ?string $pollingInterval = '60s';
 
     protected static bool $deferLoading = true;
 
@@ -32,7 +32,7 @@ abstract class BaseMatrixTheme extends ApexChartWidget
     /**
      * Update chart options when filters change.
      */
-    public function updatedInteractsWithSchemas(string $statePath): void
+    final public function updatedInteractsWithSchemas(string $statePath): void
     {
         $this->updateOptions();
     }

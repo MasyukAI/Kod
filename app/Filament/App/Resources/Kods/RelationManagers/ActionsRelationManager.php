@@ -236,7 +236,7 @@ final class ActionsRelationManager extends RelationManager
                         $this->forgetCache();
                         $livewire->dispatch('refreshKod');
 
-                        if($record->type->action === 'Open Webpage') {
+                        if ($record->type->action === 'Open Webpage') {
                             $signedUrl = URL::signedRoute('web.builder.show', [
                                 'kod' => $this->ownerRecord->id,
                                 'action' => $record->id,
@@ -334,7 +334,7 @@ final class ActionsRelationManager extends RelationManager
     {
         $kod = $this->ownerRecord->sub ? $this->ownerRecord->primary->kod : $this->ownerRecord->kod;
         $sub = $this->ownerRecord->sub ? $this->ownerRecord->kod : null;
-        $key = 'q_'.$this->ownerRecord->country.'$'.$kod.'$'.(is_null($sub) ? 'null' : $sub);
+        $key = 'q_'.$this->ownerRecord->country.'$'.$kod.'$'.($sub ?? 'null');
         $hub = 'h_'.$this->ownerRecord->country.'$'.$kod;
 
         Cache::forget(Str::lower($key));
@@ -357,17 +357,14 @@ final class ActionsRelationManager extends RelationManager
                     7 => 'mdi-email-edit',
                     8 => 'si-imessage',
                     9 => 'fas-sms',
-                    10 => 'eos-web'
+                    10 => 'eos-web',
                 ])
                 ->required()
 //                ->iconSize(IconSize::Small) // Small | Medium | Large | (string - sm | md | lg)
-                ->iconSizes([ // Customize the values for each icon size
-                    'sm' => 'h-8 w-8',
-                ])
+                ->iconSize('h-8 w-8')
 //                ->iconPosition(IconPosition::Before) // Before | After | (string - before | after)
                 ->alignment(Alignment::Center) // Start | Center | End | (string - start | center | end)Icon and Description (Any TailwindCSS gap-* utility)
                 ->padding('px-4 px-6 ') // Padding around the deck (Any TailwindCSS padding utility)
-                ->direction('row') // Column | Row (Allows to place the Icon on top)
                 ->extraCardsAttributes([ // Extra Attributes to add to the card HTML element
                     'class' => 'rounded-xl',
                 ])

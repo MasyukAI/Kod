@@ -180,7 +180,7 @@ final class Hub extends Component
         $kod = Cache::remember(
             Str::lower($cacheKey),
             now()->addDay(),
-            function () {
+            function (): HubData|string {
                 $model = KodModel::withoutGlobalScope('owner')
                     ->select([
                         'id',
@@ -202,12 +202,12 @@ final class Hub extends Component
                         'hub' => fn ($q) => $q
                             ->withoutGlobalScope('owner')
                             ->select([
-                                'kods.id', 
+                                'kods.id',
                                 'kods.kod',
-                                'kods.sub', 
-                                'kods.name', 
+                                'kods.sub',
+                                'kods.name',
                                 'kods.parent_id',
-                                'kods.preset_id'
+                                'kods.preset_id',
                             ])
                             ->orderBy('hubs.sort')
                             ->with([
@@ -226,17 +226,17 @@ final class Hub extends Component
                         // HubZone: only select the fields used in the blade template
                         'hubZone' => fn ($q) => $q
                             ->select([
-                                'kod_id', 
-                                'is_avatar', 
-                                'header', 
-                                'footer', 
-                                'show_header', 
+                                'kod_id',
+                                'is_avatar',
+                                'header',
+                                'footer',
+                                'show_header',
                                 'show_footer',
-                                'styles'
+                                'styles',
                             ]),
                     ])
                     ->first();
-                
+
                 return $model ? HubData::fromModel($model) : 'cached_null';
             }
         );
@@ -244,12 +244,14 @@ final class Hub extends Component
         // Handle "not found" or unauthorized test-Kod cases
         if ($kod === 'cached_null') {
             $this->kod = null;
+
             return;
         }
 
         // Handle unauthorized test-Kod cases
         if ($kod->is_test && (auth()->guest() || $kod->user_id !== auth()->id())) {
             $this->kod = null;
+
             return;
         }
 
@@ -263,7 +265,8 @@ final class Hub extends Component
     {
         if (isset($this->kod->media[$mode])) {
             $baseUrl = Storage::url('kods/'.$this->kod->id.'/hub-logos/'.$mode);
-            return $baseUrl . '?v=' . $this->kod->media[$mode]->updated_at->timestamp;
+
+            return $baseUrl.'?v='.$this->kod->media[$mode]->updated_at->timestamp;
         }
 
         return Storage::url($mode === 'dark' ? 'ui/logo-v2-dark.png' : 'ui/logo-v2.png');
@@ -319,7 +322,7 @@ final class Hub extends Component
 
         foreach ($styles as $property => $value) {
             // Convert camelCase to kebab-case for CSS properties
-            $property = preg_replace('/([a-z])([A-Z])/', '$1-$2', $property);
+            $property = preg_replace('/([a-z])([A-Z])/', '$1-$2', (string) $property);
             $property = mb_strtolower((string) $property);
 
             $css .= "$property: $value; ";

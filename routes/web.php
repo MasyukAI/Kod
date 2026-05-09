@@ -2,26 +2,22 @@
 
 declare(strict_types=1);
 
-use Illuminate\Http\Response;
+use App\Http\Controllers\WebBuilderController;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
-use App\Models\EarnReferral;
-use App\Models\Kod as KodModel;
 use Illuminate\Http\Request;
-use App\Http\Controllers\WebBuilderController;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
-use App\Livewire\Web;
 
 Route::middleware(['auth:filament'])
-    ->domain('builder.' . config('filament.domain'))
-    ->group(function () {
+    ->domain('builder.'.config('filament.domain'))
+    ->group(function (): void {
         Route::get('{kod}/{action}', [WebBuilderController::class, 'show'])
             ->name('web.builder.show')
             ->middleware('signed');
@@ -31,11 +27,9 @@ Route::middleware(['auth:filament'])
             ->name('web.builder.presign');
         Route::post('api/upload-local', [WebBuilderController::class, 'uploadLocal'])
             ->name('web.builder.upload-local');
-    });   
+    });
 
-Route::get('refer', function (): mixed {
-    return Location::get();
-})->name('refer');
+Route::get('refer', fn (): mixed => Location::get())->name('refer');
 
 Route::get('flush6195', function (): Response {
     Cache::flush();
@@ -49,75 +43,74 @@ Route::get('flush6195', function (): Response {
 
 })->name('clear');
 
+Route::get('/debug/cookie', function (Request $request) {
+    $cookieData = Cookie::has('kde')
+        ? json_decode(Cookie::get('kde'), true)
+        : null;
 
-    Route::get('/debug/cookie', function (Request $request) {
-        $cookieData = Cookie::has('kde')
-            ? json_decode(Cookie::get('kde'), true)
-            : null;
-
-        if ($cookieData) {
-            return response()->json([
-                'status' => 'success',
-                'cookie' => $cookieData,
-                'raw' => Cookie::get('kde'),
-            ]);
-        }
-
-        return response()->json([
-            'status' => 'empty',
-            'message' => 'No earn_referral cookie found.',
-        ]);
-    })->name('debug.cookie');
-
-    // Debug route to create a cache entry with a specified key and value
-    Route::get('/debug/cache/set/{key}', function (string $key, Request $request) {
-        $value = $request->input('value', 'default-value');
-        $ttl = (int) $request->input('ttl', 60); // Default TTL: 60 minutes, cast to integer
-
-        Cache::put($key, $value, now()->addMinutes($ttl));
-
+    if ($cookieData) {
         return response()->json([
             'status' => 'success',
-            'message' => "Cache entry created",
-            'data' => [
-                'key' => $key,
-                'value' => $value,
-                'ttl' => $ttl . ' minutes'
-            ]
+            'cookie' => $cookieData,
+            'raw' => Cookie::get('kde'),
         ]);
-    })->name('debug.cache.set');
+    }
 
-    // Debug route to forget (delete) a cache entry with a specified key
-    Route::get('/debug/cache/forget/{key}', function (string $key) {
-        $exists = Cache::has($key);
-        Cache::forget($key);
+    return response()->json([
+        'status' => 'empty',
+        'message' => 'No earn_referral cookie found.',
+    ]);
+})->name('debug.cookie');
 
-        return response()->json([
-            'status' => 'success',
-            'message' => $exists ? "Cache entry deleted" : "Cache entry not found",
-            'data' => [
-                'key' => $key,
-                'existed' => $exists
-            ]
-        ]);
-    })->name('debug.cache.forget');
+// Debug route to create a cache entry with a specified key and value
+Route::get('/debug/cache/set/{key}', function (string $key, Request $request) {
+    $value = $request->input('value', 'default-value');
+    $ttl = (int) $request->input('ttl', 60); // Default TTL: 60 minutes, cast to integer
 
-    // Debug route to view a cache entry by its key
-    Route::get('/debug/cache/get/{key}', function (string $key) {
-        $exists = Cache::has($key);
-        $value = $exists ? Cache::get($key) : null;
+    Cache::put($key, $value, now()->addMinutes($ttl));
 
-        return response()->json([
-            'status' => $exists ? 'success' : 'error',
-            'message' => $exists ? "Cache entry found" : "Cache entry not found",
-            'data' => [
-                'key' => $key,
-                'exists' => $exists,
-                'value' => $value,
-                'type' => $exists ? gettype($value) : null
-            ]
-        ]);
-    })->name('debug.cache.get');
+    return response()->json([
+        'status' => 'success',
+        'message' => 'Cache entry created',
+        'data' => [
+            'key' => $key,
+            'value' => $value,
+            'ttl' => $ttl.' minutes',
+        ],
+    ]);
+})->name('debug.cache.set');
+
+// Debug route to forget (delete) a cache entry with a specified key
+Route::get('/debug/cache/forget/{key}', function (string $key) {
+    $exists = Cache::has($key);
+    Cache::forget($key);
+
+    return response()->json([
+        'status' => 'success',
+        'message' => $exists ? 'Cache entry deleted' : 'Cache entry not found',
+        'data' => [
+            'key' => $key,
+            'existed' => $exists,
+        ],
+    ]);
+})->name('debug.cache.forget');
+
+// Debug route to view a cache entry by its key
+Route::get('/debug/cache/get/{key}', function (string $key) {
+    $exists = Cache::has($key);
+    $value = $exists ? Cache::get($key) : null;
+
+    return response()->json([
+        'status' => $exists ? 'success' : 'error',
+        'message' => $exists ? 'Cache entry found' : 'Cache entry not found',
+        'data' => [
+            'key' => $key,
+            'exists' => $exists,
+            'value' => $value,
+            'type' => $exists ? gettype($value) : null,
+        ],
+    ]);
+})->name('debug.cache.get');
 
 Route::get('/test-tesseract', function (): string|false|null {
     return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
@@ -166,14 +159,14 @@ Route::get('cf', function (): array {
 })->name('cf');
 
 Route::domain('about.'.config('filament.domain'))->group(function (): void {
-    Route::get('/', fn () => view('about.about'))->name('about');
+    Route::get('/', fn (): Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('about.about'))->name('about');
 
-    Route::get('/howkodworks', fn () => view('about.howkodworks'))->name('howkodworks');
+    Route::get('/howkodworks', fn (): Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('about.howkodworks'))->name('howkodworks');
 
     Route::prefix('policies')->group(function (): void {
-        Route::get('/terms', fn () => view('about.policies.terms'))->name('terms');
+        Route::get('/terms', fn (): Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('about.policies.terms'))->name('terms');
 
-        Route::get('/privacy', fn () => view('about.policies.privacy'))->name('privacy');
+        Route::get('/privacy', fn (): Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('about.policies.privacy'))->name('privacy');
     });
 });
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\App\Pages;
 
+use BackedEnum;
 use Filament\Pages\Page;
 use Override;
 
@@ -11,7 +12,7 @@ final class Cart extends Page
 {
     public $content;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-shopping-cart';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-shopping-cart';
 
     protected string $view = 'filament.app.pages.cart';
 

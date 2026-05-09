@@ -7,11 +7,11 @@ namespace App\Notifications\Hub;
 use App\Models\Kod;
 use Filament\Notifications\Notification;
 
-final class SubsAttachedNotification
+final readonly class SubsAttachedNotification
 {
     public function __construct(
-        protected Kod $kod,
-        protected int $count
+        private Kod $kod,
+        private int $count
     ) {}
 
     public function __invoke(): Notification

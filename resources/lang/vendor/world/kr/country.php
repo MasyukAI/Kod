@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
 	'GH' => '가나',
 	'GA' => '가봉',

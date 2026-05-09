@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Filament\Directory\Resources\KodResource\Pages;
 
-use Filament\Actions\CreateAction;
 use App\Filament\Directory\Resources\KodResource;
-use Filament\Actions;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Override;
 
@@ -22,6 +21,7 @@ final class ListKods extends ListRecords
         return true;
     }
 
+    #[Override]
     protected function getHeaderActions(): array
     {
         return [

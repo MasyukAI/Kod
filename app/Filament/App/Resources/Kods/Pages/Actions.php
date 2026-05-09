@@ -8,6 +8,7 @@ use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\ActionSetupKod;
 use App\Models\Kod;
+use BackedEnum;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Schema;
@@ -27,7 +28,7 @@ final class Actions extends ViewRecord
 
     protected static ?string $navigationLabel = 'Actions';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'eos-keyboard-return';
+    protected static string|BackedEnum|null $navigationIcon = 'eos-keyboard-return';
 
     #[Override]
     public function getTitle(): Htmlable
@@ -37,6 +38,7 @@ final class Actions extends ViewRecord
             <span class="mr-2 hidden sm:block align-middle">Actions</span></span>'));
     }
 
+    #[Override]
     public function getRecordTitle(): string
     {
         return $this->record->kod;
@@ -46,7 +48,7 @@ final class Actions extends ViewRecord
     public function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Livewire::make(ActionSetupKod::class)
+            Livewire::make(ActionSetupKod::class),
         ]);
 
         // ([

@@ -44,7 +44,7 @@ final class KodForm
     }
 }',
                 'x-init' => '$wire.data[\'kod\'] = \'\', $wire.data[\'affix\'] = \'suffix\', $wire.data[\'country\'] = false',
-                'x-effect' => 'country = $wire.data[\'country\'] ? window.filamentData.user.country_code + \'/\' : \'\', tempPreview = $wire.data[\'affix\'] === \'prefix\' ? \'kod\' + $wire.data[\'kod\'] : $wire.data[\'kod\'] + \'kod\', kodPreview = country + tempPreview, hubPreview = \'@\' + kodPreview'
+                'x-effect' => 'country = $wire.data[\'country\'] ? window.filamentData.user.country_code + \'/\' : \'\', tempPreview = $wire.data[\'affix\'] === \'prefix\' ? \'kod\' + $wire.data[\'kod\'] : $wire.data[\'kod\'] + \'kod\', kodPreview = country + tempPreview, hubPreview = \'@\' + kodPreview',
             ])
             ->components([
                 TextInput::make('kod')
@@ -60,7 +60,7 @@ final class KodForm
 //                        ->color(fn ($livewire) => dd($livewire))
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $livewire, ?string $state): void {
-                            $state = $state ?? '';
+                            $state ??= '';
                             if (mb_strlen($state) < 5 || mb_strlen($state) > 30) {
                                 $livewire->kodAvailability = false;
 

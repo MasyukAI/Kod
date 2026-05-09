@@ -8,6 +8,7 @@ use App\Filament\App\Resources\Kods\KodResource;
 use App\Filament\App\Traits\BackToMain;
 use App\Livewire\App\HubQrKod;
 use App\Livewire\App\QrKod as QrKodComponent;
+use BackedEnum;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Components\Tabs;
@@ -25,7 +26,7 @@ final class Qr extends ViewRecord
 
     protected static ?string $navigationLabel = 'QR';
 
-    protected static string | \BackedEnum | null $navigationIcon = 'solar-qr-code-outline';
+    protected static string|BackedEnum|null $navigationIcon = 'solar-qr-code-outline';
 
     #[Override]
     public function getTitle(): HtmlString
@@ -39,32 +40,33 @@ final class Qr extends ViewRecord
     public function infolist(Schema $schema): Schema
     {
         return $schema->components([
-                Tabs::make('Tabs')
-                    ->tabs([
-                        Tab::make('Tab 1')
-                            ->label(new HtmlString(Blade::render('<span class="inline-flex items-center">
+            Tabs::make('Tabs')
+                ->tabs([
+                    Tab::make('Tab 1')
+                        ->label(new HtmlString(Blade::render('<span class="inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-8 h-8" /><x-gmdi-chevron-right-r class="w-8 h-8" />
             </span>')))
-                            ->schema([
-                                Livewire::make(QrKodComponent::class)->key('qr'),
-                            ]),
-                        Tab::make('Tab 2')
-                            ->label(new HtmlString(Blade::render('<span class="inline-flex items-center">
+                        ->schema([
+                            Livewire::make(QrKodComponent::class)->key('qr'),
+                        ]),
+                    Tab::make('Tab 2')
+                        ->label(new HtmlString(Blade::render('<span class="inline-flex items-center">
             <x-gmdi-chevron-left-r class="w-8 h-8" />@<x-gmdi-chevron-right-r class="w-8 h-8" />
             </span>')))
-                            ->schema([
-                                Livewire::make(HubQrKod::class)->key('hub'),
-                            ]),
-                    ])
+                        ->schema([
+                            Livewire::make(HubQrKod::class)->key('hub'),
+                        ]),
+                ])
 //                    ->persistTab()
-                    ->id('qr-tabs')
-                    ->visible(fn (): bool => $this->record->parent_id === null)
-                    ->contained(false),
-                Livewire::make(QrKodComponent::class)->key('qr')
-                    ->visible(fn () => $this->record->parent_id),
-            ])->columns(1);
+                ->id('qr-tabs')
+                ->visible(fn (): bool => $this->record->parent_id === null)
+                ->contained(false),
+            Livewire::make(QrKodComponent::class)->key('qr')
+                ->visible(fn () => $this->record->parent_id),
+        ])->columns(1);
     }
 
+    #[Override]
     public function getRecordTitle(): string
     {
         return $this->record->kod;

@@ -4,39 +4,36 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use Filament\Schemas\Schema;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Actions\Action;
-use Filament\Tables\Filters\TernaryFilter;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Actions\EditAction;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use App\Filament\Hq\Resources\PresetResource\Pages\ListPresets;
 use App\Filament\Hq\Resources\PresetResource\Pages\CreatePreset;
 use App\Filament\Hq\Resources\PresetResource\Pages\EditPreset;
-use App\Filament\Hq\Resources\PresetResource\Pages;
+use App\Filament\Hq\Resources\PresetResource\Pages\ListPresets;
 use App\Models\ActionType;
 use App\Models\Preset;
+use BackedEnum;
 use Exception;
-use Filament\Forms;
+use Filament\Actions\Action;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\HtmlString;
 use Override;
 
 final class PresetResource extends Resource
 {
     protected static ?string $model = Preset::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function getBreadcrumb(): string

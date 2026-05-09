@@ -6,8 +6,6 @@ namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Get;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 

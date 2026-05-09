@@ -10,6 +10,7 @@ use App\Filament\Hq\Resources\KodResource\Pages\ListKods;
 use App\Filament\Hq\Resources\KodResource\RelationManagers\HubRelationManager;
 use App\Filament\Hq\Resources\KodResource\RelationManagers\SubRelationManager;
 use App\Models\Kod;
+use BackedEnum;
 use Exception;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -32,7 +33,7 @@ final class KodResource extends Resource
 {
     protected static ?string $model = Kod::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
     public static function form(Schema $schema): Schema

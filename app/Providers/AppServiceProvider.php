@@ -23,17 +23,17 @@ use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
 use Filament\Forms\Components\TextInput;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Override;
 use Spatie\Permission\PermissionRegistrar;
@@ -54,7 +54,7 @@ final class AppServiceProvider extends ServiceProvider
         $this->configureUrls();
         $this->configureVite();
 
-        app(PermissionRegistrar::class)
+        resolve(PermissionRegistrar::class)
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
@@ -86,7 +86,7 @@ final class AppServiceProvider extends ServiceProvider
                 ]);
         });
 
-        app(FilamentShield::class)->prohibitDestructiveCommands($this->app->isProduction());
+        resolve(FilamentShield::class)->prohibitDestructiveCommands($this->app->isProduction());
 
         Pivot::unguard();
 
@@ -121,10 +121,10 @@ final class AppServiceProvider extends ServiceProvider
     {
         parent::register();
 
-//        KnowledgeBasePanel::configureUsing(
-//            fn (KnowledgeBasePanel $panel): KnowledgeBasePanel => $panel
-//                ->viteTheme('resources/css/filament/app/theme.css')
-//        );
+        //        KnowledgeBasePanel::configureUsing(
+        //            fn (KnowledgeBasePanel $panel): KnowledgeBasePanel => $panel
+        //                ->viteTheme('resources/css/filament/app/theme.css')
+        //        );
 
         $this->app->bind(\Filament\Auth\Http\Responses\Contracts\LogoutResponse::class, LogoutResponse::class);
     }
