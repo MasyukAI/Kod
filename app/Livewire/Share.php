@@ -4,14 +4,37 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
-use App\Livewire\App\QrKod;
+use App\Contracts\RendersQrCode;
 use App\Models\Kod;
 use App\Models\Qr;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\View;
 use Livewire\Component;
 
 final class Share extends Component
 {
+    private const array DEFAULT_QR_DATA = [
+        'style' => 'round',
+        'eye' => 'circle',
+        'margin' => 1,
+        'style_size' => '0.5',
+        'color' => null,
+        'background_color' => null,
+        'gradient_from' => null,
+        'gradient_to' => null,
+        'gradient_type' => null,
+        'is_gradient' => false,
+        'is_eye_color' => false,
+        'eye_color_inner_0' => null,
+        'eye_color_outer_0' => null,
+        'eye_color_inner_1' => null,
+        'eye_color_outer_1' => null,
+        'eye_color_inner_2' => null,
+        'eye_color_outer_2' => null,
+        'merge' => null,
+        'merge_percentage' => null,
+    ];
+
     public Kod $record;
 
     // Track share clicks
@@ -19,6 +42,8 @@ final class Share extends Component
 
     // Custom share text (bound to the textarea in your view)
     public $customShareText = '';
+
+    protected RendersQrCode $qrCodeRenderer;
 
     // Social platforms configuration with additional platforms
     protected $socialPlatforms = [
@@ -85,82 +110,21 @@ final class Share extends Component
         $this->customShareText = "Check out my Kod: {$this->record->name}";
     }
 
-    // Generate QR code for the Kod URL using QrKod component
-    public function getKodQrCode()
+    public function boot(RendersQrCode $qrCodeRenderer): void
     {
-        $qrComponent = new QrKod();
-        $qrComponent->record = $this->record;
-        $qrComponent->is_hub = false;
-        $qrComponent->link = "https://kod.to/{$this->record->kod}";
+        $this->qrCodeRenderer = $qrCodeRenderer;
+    }
 
-        // Get saved QR settings
-        $data = Qr::where('kod_id', $this->record->id)
-            ->where('is_theme', false)
-            ->where('is_hub', false)
-            ->first();
-
-        $qrComponent->data = $data ? $data->toArray() : [
-            'style' => 'round',
-            'eye' => 'circle',
-            'margin' => 1,
-            'style_size' => '0.5',
-            'color' => null,
-            'background_color' => null,
-            'gradient_from' => null,
-            'gradient_to' => null,
-            'gradient_type' => null,
-            'is_gradient' => false,
-            'is_eye_color' => false,
-            'eye_color_inner_0' => null,
-            'eye_color_outer_0' => null,
-            'eye_color_inner_1' => null,
-            'eye_color_outer_1' => null,
-            'eye_color_inner_2' => null,
-            'eye_color_outer_2' => null,
-            'merge' => null,
-            'merge_percentage' => null,
-        ];
-
-        return $qrComponent->qr();
+    // Generate QR code for the Kod URL using QrKod component
+    public function getKodQrCode(): HtmlString|string
+    {
+        return $this->renderQrCode(false, "https://kod.to/{$this->record->kod}");
     }
 
     // Generate QR code for the Hub URL using QrKod component
-    public function getHubQrCode()
+    public function getHubQrCode(): HtmlString|string
     {
-        $qrComponent = new QrKod();
-        $qrComponent->record = $this->record;
-        $qrComponent->is_hub = true;
-        $qrComponent->link = "https://kod.to/@{$this->record->kod}";
-
-        // Get saved QR settings
-        $data = Qr::where('kod_id', $this->record->id)
-            ->where('is_theme', false)
-            ->where('is_hub', true)
-            ->first();
-
-        $qrComponent->data = $data ? $data->toArray() : [
-            'style' => 'round',
-            'eye' => 'circle',
-            'margin' => 1,
-            'style_size' => '0.5',
-            'color' => null,
-            'background_color' => null,
-            'gradient_from' => null,
-            'gradient_to' => null,
-            'gradient_type' => null,
-            'is_gradient' => false,
-            'is_eye_color' => false,
-            'eye_color_inner_0' => null,
-            'eye_color_outer_0' => null,
-            'eye_color_inner_1' => null,
-            'eye_color_outer_1' => null,
-            'eye_color_inner_2' => null,
-            'eye_color_outer_2' => null,
-            'merge' => null,
-            'merge_percentage' => null,
-        ];
-
-        return $qrComponent->qr();
+        return $this->renderQrCode(true, "https://kod.to/@{$this->record->kod}");
     }
 
     // Build sharing URLs dynamically using the custom share text.
@@ -209,5 +173,27 @@ final class Share extends Component
             'kodQr' => $this->getKodQrCode(),
             'hubQr' => $this->getHubQrCode(),
         ]);
+    }
+
+    private function renderQrCode(bool $isHub, string $link): HtmlString|string
+    {
+        return $this->qrCodeRenderer->render(
+            record: $this->record,
+            data: $this->getQrData($isHub),
+            isHub: $isHub,
+            link: $link,
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function getQrData(bool $isHub): array
+    {
+        return Qr::query()
+            ->where('kod_id', $this->record->id)
+            ->where('is_theme', false)
+            ->where('is_hub', $isHub)
+            ->first()?->toArray() ?? self::DEFAULT_QR_DATA;
     }
 }

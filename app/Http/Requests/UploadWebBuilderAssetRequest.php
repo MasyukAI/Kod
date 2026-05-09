@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Override;
 
 final class UploadWebBuilderAssetRequest extends FormRequest
 {
@@ -26,6 +27,7 @@ final class UploadWebBuilderAssetRequest extends FormRequest
     /**
      * @return array<string, string>
      */
+    #[Override]
     public function messages(): array
     {
         return [

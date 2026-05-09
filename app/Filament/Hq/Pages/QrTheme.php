@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Pages;
 
+use App\Contracts\RendersQrCode;
 use App\Models\Kod;
 use App\Models\Qr;
 use App\Models\User;
@@ -32,10 +33,8 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Colors\Color;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
-use SimpleSoftwareIO\QrCode\Generator;
 
 /** @property Schema $form */
 final class QrTheme extends Page implements HasForms
@@ -48,6 +47,8 @@ final class QrTheme extends Page implements HasForms
     public ?string $tempLogo = null;
 
     public Kod $kod;
+
+    protected RendersQrCode $qrCodeRenderer;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
@@ -62,6 +63,11 @@ final class QrTheme extends Page implements HasForms
     {
         $this->kod = Kod::withoutGlobalScope('owner')->first();
         $this->form->fill();
+    }
+
+    public function boot(RendersQrCode $qrCodeRenderer): void
+    {
+        $this->qrCodeRenderer = $qrCodeRenderer;
     }
 
     #[On('closed-form-component-action-modal')]
@@ -135,7 +141,7 @@ final class QrTheme extends Page implements HasForms
                         Placeholder::make('qr')
                             ->hiddenLabel()
                             ->extraAttributes(['class' => 'mx-auto'])
-                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()->__toString()).'" alt="qr" />')),
+                            ->content(fn (): HtmlString => new HtmlString('<img src="data:image/png;base64,'.base64_encode((string) $this->qr()).'" alt="qr" />')),
                         Actions::make([
                             Action::make('save')
                                 ->requiresConfirmation()
@@ -428,111 +434,20 @@ final class QrTheme extends Page implements HasForms
             ])->statePath('data')->model(Qr::class);
     }
 
-    public function qr()
+    public function qr(): HtmlString|string
     {
-        $gen = (new Generator)->format('png')->size(300);
+        $data = $this->data ?? [];
 
-        if ($this->data['color'] && ! $this->data['is_gradient']) {
-            $rgb = $this->hexToRgb($this->data['color']);
-            $gen->color($rgb['r'], $rgb['g'], $rgb['b']);
+        if (($data['merge'] ?? null) === null && $this->tempLogo === null) {
+            $data['merge'] = 'matrix.png';
         }
 
-        if ($this->data['background_color']) {
-            $rgb = $this->hexToRgb($this->data['background_color']);
-            $gen->backgroundColor($rgb['r'], $rgb['g'], $rgb['b']);
-        }
-
-        if ($this->data['is_gradient'] && $this->data['gradient_from'] && $this->data['gradient_to'] && $this->data['gradient_type']) {
-            $rgb_from = $this->hexToRgb($this->data['gradient_from']);
-            $rgb_to = $this->hexToRgb($this->data['gradient_to']);
-            $gen->gradient($rgb_from['r'], $rgb_from['g'], $rgb_from['b'], $rgb_to['r'], $rgb_to['g'], $rgb_to['b'], $this->data['gradient_type']);
-        }
-
-        if ($this->data['is_eye_color']) {
-            if ($this->data['eye_color_inner_0'] || $this->data['eye_color_outer_0']) {
-                if ($this->data['eye_color_inner_0'] && $this->data['eye_color_outer_0']) {
-                    $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_0']);
-                    $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_0']);
-                    $gen->eyeColor(0, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
-                } elseif ($this->data['eye_color_inner_0']) {
-                    $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_0']);
-                    $gen->eyeColor(0, 0, 0, 0, $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
-                } elseif ($this->data['eye_color_outer_0']) {
-                    $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_0']);
-                    $gen->eyeColor(0, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b']);
-                }
-            }
-
-            if ($this->data['eye_color_inner_1'] || $this->data['eye_color_outer_1']) {
-                if ($this->data['eye_color_inner_1'] && $this->data['eye_color_outer_1']) {
-                    $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_1']);
-                    $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_1']);
-                    $gen->eyeColor(1, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
-                } elseif ($this->data['eye_color_inner_1']) {
-                    $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_1']);
-                    $gen->eyeColor(1, 0, 0, 0, $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
-                } elseif ($this->data['eye_color_outer_1']) {
-                    $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_1']);
-                    $gen->eyeColor(1, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b']);
-                }
-            }
-
-            if ($this->data['eye_color_inner_2'] || $this->data['eye_color_outer_2']) {
-                if ($this->data['eye_color_inner_2'] && $this->data['eye_color_outer_2']) {
-                    $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_2']);
-                    $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_2']);
-                    $gen->eyeColor(2, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b'], $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
-                } elseif ($this->data['eye_color_inner_2']) {
-                    $rgb_inner = $this->hexToRgb($this->data['eye_color_inner_2']);
-                    $gen->eyeColor(2, 0, 0, 0, $rgb_inner['r'], $rgb_inner['g'], $rgb_inner['b']);
-                } elseif ($this->data['eye_color_outer_2']) {
-                    $rgb_outer = $this->hexToRgb($this->data['eye_color_outer_2']);
-                    $gen->eyeColor(2, $rgb_outer['r'], $rgb_outer['g'], $rgb_outer['b']);
-                }
-            }
-        }
-
-        if ($this->data['style']) {
-            $gen->style($this->data['style'], $this->data['style_size'] ? (float) $this->data['style_size'] : 0.5);
-        }
-
-        if ($this->data['eye']) {
-            $gen->eye($this->data['eye']);
-        }
-
-        $gen->margin(
-            isset($this->data['margin']) && is_numeric($this->data['margin'])
-                ? $this->data['margin']
-                : 1
+        return $this->qrCodeRenderer->render(
+            record: $this->kod,
+            data: $data,
+            tempLogo: $this->tempLogo,
+            link: 'qr-design',
         );
-
-        $gen->errorCorrection('H');
-
-        if ($this->tempLogo && file_exists($this->tempLogo)) {
-            $merge = $this->tempLogo;
-            $gen->merge($this->tempLogo, $this->data['merge_percentage'] ? (float) $this->data['merge_percentage'] : 0.25, true);
-        } elseif ($this->data['merge']) {
-            if (app()->environment('production')) {
-                $merge = Storage::url('ui/qr-logos/'.$this->data['merge']);
-            } else {
-                $merge = Storage::disk('local')->url('app/public/ui/qr-logos/'.$this->data['merge']);
-            }
-            $gen->merge($merge, (float) $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
-        } else {
-            if (app()->environment('production')) {
-                $merge = Storage::url('ui/qr-logos/matrix.png');
-            } else {
-                $merge = Storage::disk('local')->url('app/public/ui/qr-logos/matrix.png');
-            }
-            $gen->merge($merge, (float) $this->data['merge_percentage'] ?: 0.2, app()->environment('production'));
-        }
-
-        $cacheKey = md5(json_encode([
-            'data' => $this->data,
-            'merge' => $merge,
-        ]));
-
-        return Cache::remember($cacheKey, now()->addMinutes(30), fn () => $gen->generate('qr-design'));
     }
 
     public function save(): void
@@ -585,21 +500,6 @@ final class QrTheme extends Page implements HasForms
         } else {
             $this->form->fill();
         }
-    }
-
-    protected function hexToRgb($hex): array
-    {
-        $hex = mb_ltrim((string) $hex, '#');
-
-        $r = hexdec(mb_substr($hex, 0, 2));
-        $g = hexdec(mb_substr($hex, 2, 2));
-        $b = hexdec(mb_substr($hex, 4, 2));
-
-        return [
-            'r' => $r,
-            'g' => $g,
-            'b' => $b,
-        ];
     }
 
     protected function isValidHexColor($hex): bool

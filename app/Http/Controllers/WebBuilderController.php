@@ -98,7 +98,7 @@ final class WebBuilderController
 
         abort_unless($action->type?->action === 'Open Webpage', 404);
 
-        if ($kod !== null) {
+        if ($kod instanceof Kod) {
             abort_unless($action->kod?->is($kod), 404);
         }
 

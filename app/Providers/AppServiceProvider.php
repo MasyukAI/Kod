@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Contracts\RendersQrCode;
 use App\Http\Responses\LogoutResponse;
 use App\Models\Action;
 use App\Models\Company;
@@ -19,6 +20,7 @@ use App\Models\Qr;
 use App\Models\Role;
 use App\Models\Timezone;
 use App\Models\User;
+use App\Services\QrCodeRenderer;
 use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
@@ -126,6 +128,7 @@ final class AppServiceProvider extends ServiceProvider
         //                ->viteTheme('resources/css/filament/app/theme.css')
         //        );
 
+        $this->app->bind(RendersQrCode::class, QrCodeRenderer::class);
         $this->app->bind(\Filament\Auth\Http\Responses\Contracts\LogoutResponse::class, LogoutResponse::class);
     }
 

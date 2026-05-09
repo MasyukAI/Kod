@@ -35,7 +35,8 @@ it('renders the homepage successfully', function (): void {
         ->assertSee('About')
         ->assertSee('Privacy')
         ->assertSee('Terms')
-        ->assertSee('Sign In');
+        ->assertSee('Sign In')
+        ->assertDontSee('id="kodOcrButton"', false);
 
     $html = $response->getContent();
 

@@ -10,18 +10,9 @@ use App\Models\CartItems\SubscriptionItem;
 use Exception;
 use Joelwmale\Cart\Exceptions\InvalidItemException;
 use Joelwmale\Cart\Facades\CartFacade as Cart;
-use Livewire\Component;
 
-final class CartService extends Component
+final class CartService
 {
-    public static function removeItem($id): void
-    {
-        \Cart::remove($id);
-        new self()->dispatch('cartUpdated');
-    }
-
-    public function mount(): void {}
-
     /**
      * @throws InvalidItemException
      */

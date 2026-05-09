@@ -11,7 +11,7 @@ final class WebBuilderProjectSecurity
     /**
      * @var array<string, string>
      */
-    public const ALLOWED_IMAGE_MIME_TYPES = [
+    public const array ALLOWED_IMAGE_MIME_TYPES = [
         'image/gif' => 'gif',
         'image/jpeg' => 'jpg',
         'image/png' => 'png',
