@@ -22,7 +22,7 @@ final class ActionPolicy
      */
     public function view(User $user, Action $action): bool
     {
-        return false;
+        return (bool) $action->kod?->owned();
     }
 
     public function create(User $user): bool
@@ -30,11 +30,16 @@ final class ActionPolicy
         return true;
     }
 
+    public function update(User $user, Action $action): bool
+    {
+        return (bool) $action->kod?->owned();
+    }
+
     /**
      * Determine whether the user can delete the model.
      */
     public function delete(User $user, Action $action): bool
     {
-        return true;
+        return (bool) $action->kod?->owned();
     }
 }

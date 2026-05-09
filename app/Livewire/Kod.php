@@ -8,6 +8,7 @@ use App\Data\KodData;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Services\ActionTypeParser;
+use App\Support\WebBuilderProjectSecurity;
 use App\Traits\HasLogSession;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -237,10 +238,14 @@ final class Kod extends Component implements HasSchemas
     public function render()
     {
         if ($this->kod instanceof KodData && $this->kod->isWebType() && $this->directLink && $this->kod->is_active && (! $this->kod->is_secure || request()->has('web'))) {
+            $pageTitle = $this->kod->action->name.' - < '.$this->inputKod.' >';
+
             return view('web/web', [
-                'projectData' => $this->kod->action->message,
-                'pageTitle' => $this->kod->action->name.' - < '.$this->inputKod.' >',
-            ])->layout('components.layouts.web');
+                'projectData' => WebBuilderProjectSecurity::sanitizeProjectData($this->kod->action->message),
+                'pageTitle' => $pageTitle,
+            ])->layout('components.layouts.web', [
+                'pageTitle' => $pageTitle,
+            ]);
         }
 
         $shouldUseDeepLayout = $this->goToUrl !== '' && $this->goToUrl !== '0'

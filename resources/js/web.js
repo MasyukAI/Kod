@@ -2,6 +2,9 @@ import '../css/web.css';
 import grapesjs from 'grapesjs';
 import basicBlocks from 'grapesjs-plugin-forms';
 
+const BLOCKED_ELEMENTS = new Set(['embed', 'iframe', 'link', 'meta', 'object', 'script']);
+const URL_ATTRIBUTES = new Set(['action', 'formaction', 'href', 'poster', 'src', 'xlink:href']);
+
 /**
  * Renders a web project using GrapesJS
  *
@@ -10,7 +13,6 @@ import basicBlocks from 'grapesjs-plugin-forms';
  * @param {string} baseUrl - Base URL for the footer link
  */
 function renderWebProject(projectData, pageTitle, baseUrl) {
-    // Add safety checks
     if (!document || !document.body) {
         console.error('Document or document.body not available');
         return;
@@ -18,222 +20,213 @@ function renderWebProject(projectData, pageTitle, baseUrl) {
 
     const editor = grapesjs.init({
         headless: true,
-        allowScripts: true,
+        allowScripts: false,
         plugins: [basicBlocks],
     });
 
     try {
         let parsedData;
         try {
-            parsedData = JSON.parse(projectData);
+            parsedData = typeof projectData === 'string' ? JSON.parse(projectData) : (projectData ?? {});
         } catch (parseError) {
             console.error('Failed to parse project data:', parseError);
-            if (document.body) {
-                document.body.innerHTML = '<div class="error">Error: Invalid project data</div>';
-            }
+            renderErrorMessage('Error: Invalid project data');
             return;
         }
 
-        editor.loadProjectData(parsedData);
-        
+        editor.loadProjectData(parsedData ?? {});
+
         if (document.title !== undefined) {
             document.title = pageTitle;
         }
 
         const html = editor.getHtml();
-        const css = editor.getCss();
+        const css = sanitizeCss(editor.getCss());
 
-        // Inject CSS
-        if (document.head) {
-            let styleElement = document.head.querySelector('style');
-            if (!styleElement) {
-                styleElement = document.createElement('style');
-                document.head.appendChild(styleElement);
-            }
-            styleElement.textContent = css;
-        }
+        injectCss(css);
 
-        // Parse HTML with safety checks
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
-        
-        // Safety check for parsed document
+
         if (!doc || !doc.body) {
             console.error('Failed to parse HTML document');
-            if (document.body) {
-                document.body.innerHTML = '<div class="error">Error: Failed to parse HTML</div>';
-            }
+            renderErrorMessage('Error: Failed to parse HTML');
             return;
         }
 
-        // Inject content body
-        const newBody = document.createElement('div');
-        newBody.innerHTML = doc.body.innerHTML;
+        sanitizeDocument(doc);
+        syncBodyAttributes(doc.body);
 
-        if (doc.body.hasAttributes()) {
-            const attrs = doc.body.attributes;
-            for (let i = 0; i < attrs.length; i++) {
-                const attr = attrs[i];
-                if (attr.name === 'class') {
-                    const current = document.body.className.split(' ').filter(Boolean);
-                    const incoming = attr.value.split(' ').filter(Boolean);
-                    document.body.className = [...new Set([...current, ...incoming])].join(' ');
-                } else {
-                    document.body.setAttribute(attr.name, attr.value);
-                }
-            }
-        }
+        const sanitizedNodes = Array.from(doc.body.childNodes).map((node) => document.importNode(node, true));
 
-        document.body.innerHTML = '';
-        Array.from(newBody.children).forEach(child => {
-            document.body.appendChild(child);
-        });
+        document.body.replaceChildren(...sanitizedNodes);
 
-        // Inject scripts safely
-        processAndInjectScripts(doc);
+        appendFooter(baseUrl);
 
-        // Add footer
-        const footer = document.createElement('div');
-        footer.className = 'kod-micro-footer';
-        footer.innerHTML = `<a href="${baseUrl}" target="_blank">< Kod ></a>`;
-        document.body.appendChild(footer);
-
-        // Clean URL
         try {
             if (window.history && window.history.replaceState) {
-                window.history.replaceState({}, document.title,
-                    window.location.href.replace(/\/*\?web$/, ''));
+                window.history.replaceState({}, document.title, window.location.href.replace(/\/*\?web$/, ''));
             }
         } catch (err) {
             console.warn('Could not update URL:', err);
         }
-
     } catch (e) {
         console.error('Error rendering project:', e);
-        if (document.body) {
-            document.body.innerHTML += '<div class="error">Error rendering project</div>';
-        }
+        renderErrorMessage('Error rendering project');
     }
 }
 
-/**
- * Safely processes and injects scripts in correct order
- * Handles importmap, modules, externals, and inline
- */
-function processAndInjectScripts(doc) {
-    // Safety checks
-    if (!doc || !doc.querySelectorAll) {
-        console.warn('Invalid document passed to processAndInjectScripts');
+function injectCss(css) {
+    if (!document.head) {
         return;
     }
 
-    if (!document || !document.head || !document.body) {
-        console.warn('Main document not ready for script injection');
-        return;
+    let styleElement = document.getElementById('web-project-styles');
+
+    if (!styleElement) {
+        styleElement = document.createElement('style');
+        styleElement.id = 'web-project-styles';
+        document.head.appendChild(styleElement);
     }
 
-    const allScripts = Array.from(doc.querySelectorAll('script'));
-    const importMapScripts = [];
-    const externalScripts = [];
-    const moduleScripts = [];
-    const inlineScripts = [];
+    styleElement.textContent = css;
+}
 
-    // Temporarily disabled script filtering and sequential loading
-    allScripts.forEach(script => {
-        if (!script) return; // Safety check
-        
-        const newScript = document.createElement('script');
+function sanitizeDocument(doc) {
+    doc.querySelectorAll(Array.from(BLOCKED_ELEMENTS).join(',')).forEach((element) => {
+        element.remove();
+    });
 
-        // Copy attributes
-        if (script.attributes) {
-            for (const attr of script.attributes) {
-                newScript.setAttribute(attr.name, attr.value);
+    doc.querySelectorAll('*').forEach((element) => {
+        Array.from(element.attributes).forEach((attribute) => {
+            if (shouldRemoveAttribute(attribute.name, attribute.value)) {
+                element.removeAttribute(attribute.name);
+                return;
             }
-        }
 
-        // Content
-        if (script.src) {
-            newScript.src = script.src;
-        } else if (script.textContent && script.textContent.trim()) {
-            newScript.textContent = script.textContent;
-        }
+            const sanitizedValue = sanitizeAttributeValue(attribute.name, attribute.value);
 
-        // Remove from doc
-        if (script.remove) {
-            script.remove();
-        }
+            if (sanitizedValue === null || sanitizedValue === '') {
+                element.removeAttribute(attribute.name);
+                return;
+            }
 
-        // Inject all scripts directly
-        if (document.body) {
-             document.body.appendChild(newScript);
-        } else if (document.head && newScript.type === 'importmap') { // importmap still needs to be in head
-             document.head.appendChild(newScript);
-        } else if (document.head) { // other scripts can also go to head if body not ready, though less ideal
-             document.head.appendChild(newScript);
-        }
-
-        // Original categorization and loading logic commented out for temporary full script loading:
-        /*
-        // Sort
-        if (newScript.type === 'importmap') {
-            importMapScripts.push(newScript);
-        } else if (newScript.type === 'module') {
-            moduleScripts.push(newScript);
-        } else if (newScript.src) {
-            externalScripts.push(newScript);
-        } else {
-            inlineScripts.push(newScript);
-        }
-        */
+            if (sanitizedValue !== attribute.value) {
+                element.setAttribute(attribute.name, sanitizedValue);
+            }
+        });
     });
+}
 
-    /*
-    // 1. Inject import maps immediately
-    importMapScripts.forEach(s => {
-        if (document.head) {
-            document.head.appendChild(s);
-        }
-    });
+function syncBodyAttributes(sourceBody) {
+    const currentClasses = document.body.className.split(' ').filter(Boolean);
+    const incomingClasses = (sourceBody.getAttribute('class') || '').split(' ').filter(Boolean);
 
-    // 2. Load external scripts (src) sequentially
-    function loadScriptsSequentially(scripts, callback) {
-        if (!scripts.length) {
-            if (callback) callback();
+    document.body.className = [...new Set([...currentClasses, ...incomingClasses])].join(' ');
+
+    Array.from(sourceBody.attributes).forEach((attribute) => {
+        if (attribute.name === 'class' || shouldRemoveAttribute(attribute.name, attribute.value)) {
             return;
         }
 
-        const script = scripts.shift();
-        script.onload = () => loadScriptsSequentially(scripts, callback);
-        script.onerror = () => {
-            console.warn('Failed to load script:', script.src);
-            loadScriptsSequentially(scripts, callback);
-        };
-        
-        if (document.head) {
-            document.head.appendChild(script);
+        const sanitizedValue = sanitizeAttributeValue(attribute.name, attribute.value);
+
+        if (sanitizedValue !== null && sanitizedValue !== '') {
+            document.body.setAttribute(attribute.name, sanitizedValue);
         }
-    }
-
-    // 3. Once externals are ready, load inline and modules
-    loadScriptsSequentially([...externalScripts], () => {
-        // Inline scripts
-        inlineScripts.forEach(s => {
-            if (document.body) {
-                document.body.appendChild(s);
-            }
-        });
-
-        // Module scripts
-        moduleScripts.forEach(s => {
-            if (document.body) {
-                document.body.appendChild(s);
-            }
-        });
     });
-    */
 }
 
-// Expose globally
+function sanitizeCss(css) {
+    if (!css) {
+        return '';
+    }
+
+    return css
+        .replace(/@import[^;]+;?/gi, '')
+        .replace(/expression\s*\([^)]*\)/gi, '')
+        .replace(/behavior\s*:[^;]+;?/gi, '')
+        .replace(/url\s*\(\s*(["'])?\s*(javascript|vbscript|data:text\/html)[^)]*\)/gi, 'url()');
+}
+
+function shouldRemoveAttribute(name, value) {
+    return /^on/i.test(name) || name.toLowerCase() === 'srcdoc' || hasBlockedUrl(name, value);
+}
+
+function sanitizeAttributeValue(name, value) {
+    if (value == null) {
+        return null;
+    }
+
+    if (name.toLowerCase() === 'style') {
+        return sanitizeCss(value);
+    }
+
+    if (URL_ATTRIBUTES.has(name.toLowerCase()) && hasBlockedProtocol(value)) {
+        return null;
+    }
+
+    return value;
+}
+
+function hasBlockedUrl(name, value) {
+    return URL_ATTRIBUTES.has(name.toLowerCase()) && hasBlockedProtocol(value);
+}
+
+function hasBlockedProtocol(value) {
+    return /^\s*(javascript|vbscript|data:text\/html)/i.test(value);
+}
+
+function appendFooter(baseUrl) {
+    const footer = document.createElement('div');
+    footer.className = 'kod-micro-footer';
+
+    const link = document.createElement('a');
+    link.href = baseUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '< Kod >';
+
+    footer.appendChild(link);
+    document.body.appendChild(footer);
+}
+
+function renderErrorMessage(message) {
+    const errorElement = document.createElement('div');
+    errorElement.className = 'error';
+    errorElement.textContent = message;
+    document.body.appendChild(errorElement);
+}
+
+function initRenderedWebProject() {
+    const projectRoot = document.getElementById('web-project-root');
+    const projectDataTemplate = document.getElementById('web-project-data');
+
+    if (!projectRoot || !projectDataTemplate) {
+        return;
+    }
+
+    const serializedProjectData = projectDataTemplate.textContent?.trim() || 'null';
+    const pageTitle = projectRoot.dataset.pageTitle || document.title;
+    const baseUrl = projectRoot.dataset.baseUrl || window.location.origin;
+
+    try {
+        const projectData = JSON.parse(serializedProjectData);
+        renderWebProject(projectData, pageTitle, baseUrl);
+    } catch (error) {
+        console.error('Failed to initialize rendered project:', error);
+        renderErrorMessage('Error: Project renderer not available');
+    } finally {
+        document.getElementById('app-loading')?.remove();
+    }
+}
+
 if (typeof window !== 'undefined') {
     window.renderWebProject = renderWebProject;
+}
+
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(initRenderedWebProject, 1);
+} else {
+    document.addEventListener('DOMContentLoaded', initRenderedWebProject);
 }

@@ -1,5 +1,5 @@
-@import '../theme/index.css';
 @import url('https://rsms.me/inter/inter.css');
+@import '../theme/index.css';
 @import '../app/app.css';
 
 @source '../../../../app/Filament/Hq';

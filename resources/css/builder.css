@@ -4,36 +4,48 @@
 @import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css';
 @import './tw.css';
 
-@source '/vendor/filament/**/*.blade.php';
-@source '/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '/storage/framework/views/*.php';
-@source '/resources/**/*.blade.php';
-@source '/resources/**/*.js';
-
-
 /* Base reset styles */
-*,::after,::before,::backdrop,::file-selector-button {
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     border: 0 solid;
 }
 
-h1,h2,h3,h4,h5,h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-size: inherit;
     font-weight: inherit;
 }
 
-ol,ul,menu {
+ol,
+ul,
+menu {
     list-style: none;
 }
 
-img,svg,video,canvas,audio,iframe,embed,object {
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
     display: block;
     vertical-align: middle;
 }
 
-img,video {
+img,
+video {
     max-width: 100%;
     height: auto;
 }

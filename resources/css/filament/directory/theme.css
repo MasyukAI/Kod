@@ -1,5 +1,5 @@
-@import '../theme/index.css';
 @import url('https://rsms.me/inter/inter.css');
+@import '../theme/index.css';
 
 @import 'tailwindcss';
 
@@ -22,16 +22,18 @@
     position: fixed;
     width: 100%;
     z-index: 10;
-    @apply lg:text-xs! xl:text-sm! text-[10px]!;
+    @apply text-[10px]! lg:text-xs! xl:text-sm!;
 }
 
-.left-side, .right-side {
+.left-side,
+.right-side {
     display: flex;
 
     flex-wrap: wrap;
     justify-content: center;
 }
 
-.left-side a, .right-side a {
+.left-side a,
+.right-side a {
     margin: 0 0.5rem;
 }

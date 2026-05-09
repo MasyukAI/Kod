@@ -5,12 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\WebBuilderController;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Session;
 use Ip2location\IP2LocationLaravel\Facade\IP2LocationLaravel;
 use Stevebauman\Location\Facades\Location;
 use Wallo\FilamentCompanies\Http\Controllers\OAuthController;
@@ -23,98 +18,11 @@ Route::middleware(['auth:filament'])
             ->middleware('signed');
         Route::put('action/{kod}/{action}', [WebBuilderController::class, 'update'])
             ->name('web.builder.update');
-        Route::post('builder/presign/{actionId}', [WebBuilderController::class, 'presign'])
-            ->name('web.builder.presign');
-        Route::post('api/upload-local', [WebBuilderController::class, 'uploadLocal'])
-            ->name('web.builder.upload-local');
+        Route::post('builder/uploads/{action}', [WebBuilderController::class, 'upload'])
+            ->name('web.builder.upload');
     });
 
 Route::get('refer', fn (): mixed => Location::get())->name('refer');
-
-Route::get('flush6195', function (): Response {
-    Cache::flush();
-
-    Session::flush();
-
-    $response = new Response('Cache, Session and Cookie cleared');
-    $response->withCookie(Cookie::forget('kde'));
-
-    return $response;
-
-})->name('clear');
-
-Route::get('/debug/cookie', function (Request $request) {
-    $cookieData = Cookie::has('kde')
-        ? json_decode(Cookie::get('kde'), true)
-        : null;
-
-    if ($cookieData) {
-        return response()->json([
-            'status' => 'success',
-            'cookie' => $cookieData,
-            'raw' => Cookie::get('kde'),
-        ]);
-    }
-
-    return response()->json([
-        'status' => 'empty',
-        'message' => 'No earn_referral cookie found.',
-    ]);
-})->name('debug.cookie');
-
-// Debug route to create a cache entry with a specified key and value
-Route::get('/debug/cache/set/{key}', function (string $key, Request $request) {
-    $value = $request->input('value', 'default-value');
-    $ttl = (int) $request->input('ttl', 60); // Default TTL: 60 minutes, cast to integer
-
-    Cache::put($key, $value, now()->addMinutes($ttl));
-
-    return response()->json([
-        'status' => 'success',
-        'message' => 'Cache entry created',
-        'data' => [
-            'key' => $key,
-            'value' => $value,
-            'ttl' => $ttl.' minutes',
-        ],
-    ]);
-})->name('debug.cache.set');
-
-// Debug route to forget (delete) a cache entry with a specified key
-Route::get('/debug/cache/forget/{key}', function (string $key) {
-    $exists = Cache::has($key);
-    Cache::forget($key);
-
-    return response()->json([
-        'status' => 'success',
-        'message' => $exists ? 'Cache entry deleted' : 'Cache entry not found',
-        'data' => [
-            'key' => $key,
-            'existed' => $exists,
-        ],
-    ]);
-})->name('debug.cache.forget');
-
-// Debug route to view a cache entry by its key
-Route::get('/debug/cache/get/{key}', function (string $key) {
-    $exists = Cache::has($key);
-    $value = $exists ? Cache::get($key) : null;
-
-    return response()->json([
-        'status' => $exists ? 'success' : 'error',
-        'message' => $exists ? 'Cache entry found' : 'Cache entry not found',
-        'data' => [
-            'key' => $key,
-            'exists' => $exists,
-            'value' => $value,
-            'type' => $exists ? gettype($value) : null,
-        ],
-    ]);
-})->name('debug.cache.get');
-
-Route::get('/test-tesseract', function (): string|false|null {
-    return shell_exec('tesseract --version'); // Should return something like "tesseract 5.x.x"
-});
 
 Route::domain('app.'.config('filament.domain'))->group(function (): void {
     Route::get('/oauth/{provider}', [OAuthController::class, 'redirectToProvider'])->name('oauth.redirect');

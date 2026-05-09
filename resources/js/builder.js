@@ -9,40 +9,40 @@ import { registerCommands, registerPanels } from './builder/commands';
 import { loadProjectData } from './builder/dataLoader';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Get configuration
-  const config = getConfig();
-  
-  // Set page title
-  setPageTitle(config);
-  
-  // Initialize editor
-  const editor = grapesjs.init({
-    container: '#gjs',
-    fromElement: false,
-    storageManager: false,
-    height: '100vh',
-    allowScripts: true,
-    selectorManager: { escapeName },
-    plugins,
-    pluginsOpts: {
-      ...pluginsOpts,
-      'grapesjs-tui-image-editor': {
-        ...imageEditorConfig,
-        onApply: (imageEditor, im) => handleImageEditorApply(imageEditor, editor, config)
-      }
-    },
-    styleManager: styleManagerConfig,
-    assetManager: {
-      upload: true,
-      uploadFile: (e) => handleFileUpload(e, editor, config),
-      customFetch
-    }
-  });
-  
-  // Register commands and panels
-  registerCommands(editor, config);
-  registerPanels(editor);
-  
-  // Load project data
-  loadProjectData(editor, config);
+    // Get configuration
+    const config = getConfig();
+
+    // Set page title
+    setPageTitle(config);
+
+    // Initialize editor
+    const editor = grapesjs.init({
+        container: '#gjs',
+        fromElement: false,
+        storageManager: false,
+        height: '100vh',
+        allowScripts: false,
+        selectorManager: { escapeName },
+        plugins,
+        pluginsOpts: {
+            ...pluginsOpts,
+            'grapesjs-tui-image-editor': {
+                ...imageEditorConfig,
+                onApply: (imageEditor, im) => handleImageEditorApply(imageEditor, editor, config),
+            },
+        },
+        styleManager: styleManagerConfig,
+        assetManager: {
+            upload: true,
+            uploadFile: (e) => handleFileUpload(e, editor, config),
+            customFetch,
+        },
+    });
+
+    // Register commands and panels
+    registerCommands(editor, config);
+    registerPanels(editor);
+
+    // Load project data
+    loadProjectData(editor, config);
 });

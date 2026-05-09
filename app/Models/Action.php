@@ -25,6 +25,9 @@ final class Action extends BaseModel
         return $this->belongsTo(ActionType::class, 'action_type_id');
     }
 
+    /**
+     * @return BelongsTo<Kod, $this>
+     */
     public function kod(): BelongsTo
     {
         return $this->belongsTo(Kod::class);
