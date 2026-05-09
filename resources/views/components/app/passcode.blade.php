@@ -1,13 +1,12 @@
-@props([
-    'class' => 'off-bg-[#202124] h-12 w-12 select-none rounded-full border border-solid border-[#5f6368] bg-kod-bg text-center text-2xl outline-none dark:bg-kod-bg-dark',
-    'index',
+@props ([
+    'class' =>
+        'off-bg-[#202124] h-12 w-12 select-none rounded-full border border-solid border-[#5f6368] bg-kod-bg text-center text-2xl outline-none dark:bg-kod-bg-dark',
+    'index'
 ])
 
 <div>
     <input
-        @class([
-            $class,
-        ])
+        @class ([$class])
         :class="{ 'filled': passcode[{{ $index }}], 'valid-pin': validPasscode, 'invalid-pin': invalidPasscode }"
         type="number"
         pattern="\d*"

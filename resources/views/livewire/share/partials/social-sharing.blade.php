@@ -22,20 +22,20 @@
             <div class="space-y-4">
                 <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">Share Kod</p>
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    @foreach($socialPlatforms as $platform => $config)
+                    @foreach ($socialPlatforms as $platform => $config)
                         @php
-                            $buttonClass = match($platform) {
-                                'facebook'  => 'bg-[#1877F2] hover:bg-[#0C63D4]',
-                                'twitter'   => 'bg-[#000000] hover:bg-[#141414]', // Updated for X (Twitter)
-                                'linkedin'  => 'bg-[#0A66C2] hover:bg-[#084E95]',
-                                'whatsapp'  => 'bg-[#25D366] hover:bg-[#1FAD53]',
-                                'telegram'  => 'bg-[#26A5E4] hover:bg-[#1E8AC0]',
-                                'reddit'    => 'bg-[#FF4500] hover:bg-[#E03D00]',
-                                'email'     => 'bg-[#6B7280] hover:bg-[#4B5563]', // Updated gray colors
+                            $buttonClass = match ($platform) {
+                                'facebook' => 'bg-[#1877F2] hover:bg-[#0C63D4]',
+                                'twitter' => 'bg-[#000000] hover:bg-[#141414]', // Updated for X (Twitter)
+                                'linkedin' => 'bg-[#0A66C2] hover:bg-[#084E95]',
+                                'whatsapp' => 'bg-[#25D366] hover:bg-[#1FAD53]',
+                                'telegram' => 'bg-[#26A5E4] hover:bg-[#1E8AC0]',
+                                'reddit' => 'bg-[#FF4500] hover:bg-[#E03D00]',
+                                'email' => 'bg-[#6B7280] hover:bg-[#4B5563]', // Updated gray colors
                                 'pinterest' => 'bg-[#E60023] hover:bg-[#AD081B]', // Adjusted Pinterest colors
-                                'tumblr'    => 'bg-[#35465C] hover:bg-[#2C3A4C]',
-                                'threads'   => 'bg-[#101010] hover:bg-[#000000]', // Updated Threads colors
-                                default     => 'bg-gray-500 hover:bg-gray-600'
+                                'tumblr' => 'bg-[#35465C] hover:bg-[#2C3A4C]',
+                                'threads' => 'bg-[#101010] hover:bg-[#000000]', // Updated Threads colors
+                                default => 'bg-gray-500 hover:bg-gray-600',
                             };
                         @endphp
                         <a

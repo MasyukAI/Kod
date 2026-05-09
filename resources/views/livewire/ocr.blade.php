@@ -1,4 +1,4 @@
 <div>
     {{-- <x-ocr.button /> --}}
-{{--    <x-ocr.camera-modal />--}}
+    {{--    <x-ocr.camera-modal />--}}
 </div>

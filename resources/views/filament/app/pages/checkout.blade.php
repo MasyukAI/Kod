@@ -776,9 +776,7 @@
                                         <p
                                             id="credit-card-text"
                                             class="mt-1 text-xs font-normal text-gray-500 dark:text-gray-400"
-                                        >
-                                            Pay with your credit card
-                                        </p>
+                                        >Pay with your credit card</p>
                                     </div>
                                 </div>
 
@@ -826,9 +824,7 @@
                                         <p
                                             id="pay-on-delivery-text"
                                             class="mt-1 text-xs font-normal text-gray-500 dark:text-gray-400"
-                                        >
-                                            +$15 payment processing fee
-                                        </p>
+                                        >+$15 payment processing fee</p>
                                     </div>
                                 </div>
 
@@ -876,9 +872,7 @@
                                         <p
                                             id="paypal-text"
                                             class="mt-1 text-xs font-normal text-gray-500 dark:text-gray-400"
-                                        >
-                                            Connect to your account
-                                        </p>
+                                        >Connect to your account</p>
                                     </div>
                                 </div>
 
@@ -965,17 +959,9 @@
                             Proceed to Payment
                         </button>
 
-                        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">
-                            One or more items in your cart require an account.
-                            <a
-                                href="#"
-                                title=""
-                                class="text-primary-700 dark:text-primary-500 font-medium underline hover:no-underline"
-                            >
-                                Sign in or create an account now.
-                            </a>
-                            .
-                        </p>
+                        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">One or more items in your cart require an account.
+                        <a href="#" title="" class="text-primary-700 dark:text-primary-500 font-medium underline hover:no-underline"> Sign in or create an account now. </a>
+                        .</p>
                     </div>
                 </div>
             </div>

@@ -8,12 +8,12 @@
  * @param {Object} config Builder configuration
  */
 export function loadProjectData(editor, config) {
-  if (config.projectData) {
-    try {
-      const data = JSON.parse(config.projectData);
-      editor.loadProjectData(data);
-    } catch (error) {
-      console.error('Error loading project data:', error);
+    if (config.projectData) {
+        try {
+            const data = JSON.parse(config.projectData);
+            editor.loadProjectData(data);
+        } catch (error) {
+            console.error('Error loading project data:', error);
+        }
     }
-  }
 }

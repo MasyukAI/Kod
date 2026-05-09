@@ -3,10 +3,10 @@
         <div
             x-init="
                 $nextTick(() => {
-                    inputPassword = ''
+                    inputPassword = '';
                     setTimeout(() => {
-                        $refs.inputPassword.focus()
-                    }, 300)
+                        $refs.inputPassword.focus();
+                    }, 300);
                 })
             "
         ></div>
@@ -14,7 +14,7 @@
     <form @submit.prevent="handlePassword">
         <label for="inputPassword">
             <input
-                @class([
+                @class ([
                     'w-80',
                     'sm:w-96',
                     'border',
@@ -36,7 +36,7 @@
                     'placeholder:text-[#9ca3af]',
                     'placeholder-shown:text-left',
                     'sm:text-lg',
-                    'sm:placeholder:text-lg',
+                    'sm:placeholder:text-lg'
                 ])
                 :class="{ 'not-focus': notFocus, 'invalid-kod': invalidPassword, 'valid-kod': validPassword }"
                 :disabled="displayClasses === 'inline-block'"

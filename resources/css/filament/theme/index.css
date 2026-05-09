@@ -13,7 +13,7 @@
 .fi-modal-window,
 .fi-section-content-ctn,
 .fi-ta-header-ctn {
-    @apply dark:!bg-[#081c15] !bg-[#b7e4c7];
+    @apply !bg-[#b7e4c7] dark:!bg-[#081c15];
 }
 
 .fi-ta-record {
@@ -24,7 +24,7 @@
 .fi-ta-header-toolbar,
 .fi-pagination,
 .fi-ta-content-grid {
-    @apply dark:!bg-[#081c15] !bg-[#b7e4c7];
+    @apply !bg-[#b7e4c7] dark:!bg-[#081c15];
 }
 
 .fi-topbar-item.fi-active .fi-topbar-item-icon,
@@ -33,7 +33,7 @@
 }
 
 .fi-ta-header {
-    @apply dark:!bg-[#081c15] !bg-[#95d5b2];
+    @apply !bg-[#95d5b2] dark:!bg-[#081c15];
 }
 
 .fi-dropdown-panel {
@@ -49,15 +49,15 @@
 }
 
 .fi-no-notification {
-    @apply dark:!bg-[#d8f3dc] !bg-[#1b4332];
+    @apply !bg-[#1b4332] dark:!bg-[#d8f3dc];
 }
 
 .fi-no-notification-title {
-    @apply dark:!text-[#081c15] !text-white;
+    @apply !text-white dark:!text-[#081c15];
 }
 
 .fi-no-notification-body {
-    @apply dark:!text-[#1b4332] !text-gray-200;
+    @apply !text-gray-200 dark:!text-[#1b4332];
 }
 
 .fi-no-notification-icon {
@@ -66,7 +66,7 @@
 
 .fi-body.fi-panel-app,
 .fi-main-ctn {
-    @apply dark:bg-[#002921] bg-[#d8f3dc];
+    @apply bg-[#d8f3dc] dark:bg-[#002921];
 }
 
 .fi-modal-close-overlay {
@@ -74,12 +74,13 @@
 }
 
 #qr-tabs .fi-tabs {
-    @apply dark:!bg-[#081c15] !bg-[#95d5b2];
+    @apply !bg-[#95d5b2] dark:!bg-[#081c15];
 }
 
-.apexcharts-xaxis-label, .apexcharts-yaxis-label {
+.apexcharts-xaxis-label,
+.apexcharts-yaxis-label {
     fill: currentColor !important;
-    @apply dark:!text-white !text-black;
+    @apply !text-black dark:!text-white;
 }
 
 .apexcharts-legend-text {

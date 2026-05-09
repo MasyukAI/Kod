@@ -2,12 +2,8 @@
     {{-- PAGE HEADER / INTRO --}}
     <x-filament::card>
         <div class="space-y-1">
-            <h2 class="text-xl font-bold">
-                {{ __('Kod Overview') }}: {{ $record->name }}
-            </h2>
-            <p class="text-sm text-gray-600">
-                {{ $record->description ?? 'No description provided.' }}
-            </p>
+            <h2 class="text-xl font-bold">{{ __('Kod Overview') }}: {{ $record->name }}</h2>
+            <p class="text-sm text-gray-600">{{ $record->description ?? 'No description provided.' }}</p>
         </div>
     </x-filament::card>
 
@@ -24,7 +20,7 @@
                         <strong>Variant:</strong>
                         @if ($record->name === 'premium')
                             <span class="text-pink-600 font-semibold">Premium</span>
-                        @elseif($record->name === 'general')
+                        @elseif ($record->name === 'general')
                             <span class="text-blue-600 font-semibold">General</span>
                         @else
                             <span class="text-gray-600">Free</span>
@@ -70,14 +66,16 @@
                             <em class="text-gray-500">Not set</em>
                         @endif
                     </p>
-                    <p><strong>Has Password:</strong>
+                    <p>
+                        <strong>Has Password:</strong>
                         @if ($record->is_secure)
                             <span class="text-green-600 font-semibold">Yes</span>
                         @else
                             <span class="text-gray-500">No</span>
                         @endif
                     </p>
-                    <p><strong>Has Passcode:</strong>
+                    <p>
+                        <strong>Has Passcode:</strong>
                         @if ($record->is_secure)
                             <span class="text-green-600 font-semibold">Yes</span>
                         @else
@@ -92,9 +90,7 @@
     {{-- 2. ACTIONS OVERVIEW --}}
     <x-filament::card class="mt-4">
         <h3 class="text-md font-semibold mb-2">Current Action Setup</h3>
-        <p class="text-sm text-gray-600">
-            Only one action can be active at a time. Below is a summary of all configured actions.
-        </p>
+        <p class="text-sm text-gray-600">Only one action can be active at a time. Below is a summary of all configured actions.</p>
 
         @php
             // Example: Suppose you load actions with $record->actions
@@ -106,63 +102,50 @@
             <div class="overflow-x-auto mt-4">
                 <table class="min-w-full text-sm">
                     <thead>
-                    <tr class="bg-gray-100">
-                        <th class="px-3 py-2 text-left">Action Name</th>
-                        <th class="px-3 py-2 text-left">Type</th>
-                        <th class="px-3 py-2 text-left">Status</th>
-                        <th class="px-3 py-2 text-left">Last Updated</th>
-                    </tr>
+                        <tr class="bg-gray-100">
+                            <th class="px-3 py-2 text-left">Action Name</th>
+                            <th class="px-3 py-2 text-left">Type</th>
+                            <th class="px-3 py-2 text-left">Status</th>
+                            <th class="px-3 py-2 text-left">Last Updated</th>
+                        </tr>
                     </thead>
                     <tbody>
-                    @foreach($actions as $action)
-                        <tr class="border-b last:border-0">
-                            <td class="px-3 py-2">
-                                {{ $action->name ?? $action->type }}
-                            </td>
-                            <td class="px-3 py-2">
-                                {{ $action->type }}
-                            </td>
-                            <td class="px-3 py-2">
-                                @if ($action->is_active)
-                                    <span class="text-green-600 font-semibold">Active</span>
-                                @else
-                                    <span class="text-gray-500">Inactive</span>
-                                @endif
-                            </td>
-                            <td class="px-3 py-2">
-                                {{ $action->updated_at->format('d M Y H:i') }}
-                            </td>
-                        </tr>
-                    @endforeach
+                        @foreach ($actions as $action)
+                            <tr class="border-b last:border-0">
+                                <td class="px-3 py-2">{{ $action->name ?? $action->type }}</td>
+                                <td class="px-3 py-2">{{ $action->type }}</td>
+                                <td class="px-3 py-2">
+                                    @if ($action->is_active)
+                                        <span class="text-green-600 font-semibold">Active</span>
+                                    @else
+                                        <span class="text-gray-500">Inactive</span>
+                                    @endif
+                                </td>
+                                <td class="px-3 py-2">{{ $action->updated_at->format('d M Y H:i') }}</td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
         @else
-            <p class="text-sm text-gray-500 mt-2">
-                No actions configured yet.
-            </p>
+            <p class="text-sm text-gray-500 mt-2">No actions configured yet.</p>
         @endif
     </x-filament::card>
 
     {{-- 3. SUBS (CHILD KODS) & PRESETS --}}
     <x-filament::card class="mt-4">
         <h3 class="text-md font-semibold mb-2">Subs & Presets</h3>
-        <p class="text-sm text-gray-600">
-            Each sub is a Kod appended with <code>/subname</code>. Presets are standardized subs (like /facebook).
-        </p>
+        <p class="text-sm text-gray-600">Each sub is a Kod appended with <code>/subname</code>. Presets are standardized subs (like /facebook).</p>
 
         {{-- SUB LIMIT & COUNT --}}
         <div class="text-sm text-gray-700 mt-2 mb-4">
+            <p><strong>Sub Limit:</strong> {{ $record->kod }}</p>
+            <p><strong>Subs Used:</strong> {{ $record->subs->count() }}</p>
             <p>
-                <strong>Sub Limit:</strong> {{ $record->kod }}
-            </p>
-            <p>
-                <strong>Subs Used:</strong> {{ $record->subs->count() }}
-            </p>
-            <p>
-                <strong>Subs Remaining:</strong> {{ $record->count() - $record->subs->count() >= 0
-                    ? $record->count() - $record->subs->count()
-                    : 0
+                <strong>Subs Remaining:</strong> {{
+                    $record->count() - $record->subs->count() >= 0
+                        ? $record->count() - $record->subs->count()
+                        : 0
                 }}
             </p>
         </div>
@@ -187,7 +170,7 @@
                     </ul>
                     <div class="mt-2">
                         <x-filament::button
-{{--                            href="{{ route('filament.pages.manage-subs', ['kodSlug' => $record->kod]) }}"--}}
+                            {{--                            href="{{ route('filament.pages.manage-subs', ['kodSlug' => $record->kod]) }}"--}}
                             color="secondary"
                             tag="a"
                         >
@@ -195,9 +178,7 @@
                         </x-filament::button>
                     </div>
                 @else
-                    <p class="text-gray-500 text-sm mt-1">
-                        No subs created yet.
-                    </p>
+                    <p class="text-gray-500 text-sm mt-1">No subs created yet.</p>
                 @endif
             </div>
 
@@ -226,7 +207,7 @@
                     </ul>
                     <div class="mt-2">
                         <x-filament::button
-{{--                            href="{{ route('filament.pages.manage-presets', ['kodSlug' => $record->kod]) }}"--}}
+                            {{--                            href="{{ route('filament.pages.manage-presets', ['kodSlug' => $record->kod]) }}"--}}
                             color="secondary"
                             tag="a"
                         >
@@ -234,9 +215,7 @@
                         </x-filament::button>
                     </div>
                 @else
-                    <p class="text-gray-500 text-sm mt-1">
-                        No presets set up for this Kod.
-                    </p>
+                    <p class="text-gray-500 text-sm mt-1">No presets set up for this Kod.</p>
                 @endif
             </div>
         </div>
@@ -248,7 +227,7 @@
         @if ($record->is_active)
             <p class="text-sm text-gray-600">
                 This Kod has a Hub page enabled.
-                <br>
+                <br />
                 <strong>Hub Link:</strong>
                 <a href="https://kod.to/@{{ $record->kod }}" target="_blank" class="text-blue-600 underline">
                     https://kod.to/@{{ $record->kod }}
@@ -258,7 +237,7 @@
                 <x-filament::button
                     color="secondary"
                     tag="a"
-{{--                    href="{{ route('filament.pages.hub-settings', ['kodSlug' => $record->kod]) }}"--}}
+                    {{--                    href="{{ route('filament.pages.hub-settings', ['kodSlug' => $record->kod]) }}"--}}
                 >
                     Manage Hub
                 </x-filament::button>
@@ -266,20 +245,18 @@
                 <x-filament::button
                     color="danger"
                     tag="a"
-{{--                    href="{{ route('filament.pages.disable-hub', ['kodSlug' => $record->kod]) }}"--}}
+                    {{--                    href="{{ route('filament.pages.disable-hub', ['kodSlug' => $record->kod]) }}"--}}
                 >
                     Disable Hub
                 </x-filament::button>
             </div>
         @else
-            <p class="text-gray-500 text-sm">
-                Hub is currently disabled for this Kod.
-            </p>
+            <p class="text-gray-500 text-sm">Hub is currently disabled for this Kod.</p>
             <div class="mt-3">
                 <x-filament::button
                     color="success"
                     tag="a"
-{{--                    href="{{ route('filament.pages.enable-hub', ['kodSlug' => $record->kod]) }}"--}}
+                    {{--                    href="{{ route('filament.pages.enable-hub', ['kodSlug' => $record->kod]) }}"--}}
                 >
                     Enable Hub
                 </x-filament::button>
@@ -314,7 +291,7 @@
                 <x-filament::button
                     color="secondary"
                     tag="a"
-{{--                    href="{{ route('filament.pages.analytics', ['kodSlug' => $record->kod]) }}"--}}
+                    {{--                    href="{{ route('filament.pages.analytics', ['kodSlug' => $record->kod]) }}"--}}
                 >
                     View Analytics
                 </x-filament::button>
@@ -324,7 +301,7 @@
                 <x-filament::button
                     color="secondary"
                     tag="a"
-{{--                    href="{{ route('filament.pages.insights', ['kodSlug' => $record->kod]) }}"--}}
+                    {{--                    href="{{ route('filament.pages.insights', ['kodSlug' => $record->kod]) }}"--}}
                 >
                     View Insights
                 </x-filament::button>
@@ -338,62 +315,50 @@
         @php
             // Example: If your Kod is owned by a user or a team, show that here
             $owner = $record->owner ?? null; // e.g. belongsTo(User::class)
-            $team = $record->team ?? null;   // e.g. belongsTo(Team::class)
+            $team = $record->team ?? null; // e.g. belongsTo(Team::class)
         @endphp
 
         @if ($owner)
-            <p class="text-sm text-gray-600">
-                <strong>Owner:</strong> {{ $owner->name ?? 'N/A' }}
-            </p>
+            <p class="text-sm text-gray-600"><strong>Owner:</strong> {{ $owner->name ?? 'N/A' }}</p>
         @endif
 
         @if ($team)
-            <p class="text-sm text-gray-600">
-                <strong>Team:</strong> {{ $team->name }}
-            </p>
+            <p class="text-sm text-gray-600"><strong>Team:</strong> {{ $team->name }}</p>
             <div class="mt-2">
                 <x-filament::button
                     color="secondary"
                     tag="a"
-{{--                    href="{{ route('filament.pages.team-management', ['teamId' => $team->id]) }}"--}}
+                    {{--                    href="{{ route('filament.pages.team-management', ['teamId' => $team->id]) }}"--}}
                 >
                     Manage Team
                 </x-filament::button>
             </div>
         @else
-            <p class="text-gray-500 text-sm">
-                This Kod is not assigned to any team.
-            </p>
+            <p class="text-gray-500 text-sm">This Kod is not assigned to any team.</p>
         @endif
     </x-filament::card>
 
     {{-- 7. ACTIONS FOOTER: TOGGLE ACTIVE, UPGRADE, ETC. --}}
     <x-filament::card class="mt-4">
         <h3 class="text-md font-semibold mb-2">Kod Actions</h3>
-        <p class="text-sm text-gray-600">
-            Manage Kod status, upgrade/downgrade, or remove.
-        </p>
+        <p class="text-sm text-gray-600">Manage Kod status, upgrade/downgrade, or remove.</p>
         <div class="mt-3 flex items-center flex-wrap gap-2">
             <!-- Toggle Active -->
             @if ($record->is_active)
                 <form
-{{--                    action="{{ route('kod.deactivate', ['id' => $record->id]) }}"--}}
+                    {{--                    action="{{ route('kod.deactivate', ['id' => $record->id]) }}"--}}
                     method="POST"
                 >
                     @csrf
-                    <x-filament::button color="danger">
-                        Deactivate Kod
-                    </x-filament::button>
+                    <x-filament::button color="danger"> Deactivate Kod </x-filament::button>
                 </form>
             @else
                 <form
-{{--                    action="{{ route('kod.activate', ['id' => $record->id]) }}"--}}
+                    {{--                    action="{{ route('kod.activate', ['id' => $record->id]) }}"--}}
                     method="POST"
                 >
                     @csrf
-                    <x-filament::button color="success">
-                        Activate Kod
-                    </x-filament::button>
+                    <x-filament::button color="success"> Activate Kod </x-filament::button>
                 </form>
             @endif
 
@@ -401,7 +366,7 @@
             <x-filament::button
                 color="primary"
                 tag="a"
-{{--                href="{{ route('filament.pages.renew-kod', ['kodSlug' => $record->kod]) }}"--}}
+                {{--                href="{{ route('filament.pages.renew-kod', ['kodSlug' => $record->kod]) }}"--}}
             >
                 Renew / Upgrade
             </x-filament::button>
@@ -409,14 +374,12 @@
             <!-- Example: Delete Kod -->
             <form
                 onsubmit="return confirm('Are you sure you want to delete this Kod? This action cannot be undone.');"
-{{--                action="{{ route('kod.delete', ['id' => $record->id]) }}"--}}
+                {{--                action="{{ route('kod.delete', ['id' => $record->id]) }}"--}}
                 method="POST"
             >
                 @csrf
-                @method('DELETE')
-                <x-filament::button color="danger" outlined>
-                    Delete Kod
-                </x-filament::button>
+                @method ('DELETE')
+                <x-filament::button color="danger" outlined> Delete Kod </x-filament::button>
             </form>
         </div>
     </x-filament::card>

@@ -1,6 +1,8 @@
 :root {
     font-family: Inter, sans-serif;
-    font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+    font-feature-settings:
+        'liga' 1,
+        'calt' 1; /* fix for Chrome */
 }
 
 /*.fi-fo-component-ctn,*/
@@ -35,7 +37,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .kods-grid {
-    @apply pl-2.5 pr-2 pb-1;
+    @apply pr-2 pb-1 pl-2.5;
 }
 
 .kods-grid div {
@@ -77,12 +79,13 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
     @apply break-all;
 }
 
-.kod-link-style, .hub-preview-link {
+.kod-link-style,
+.hub-preview-link {
     @apply dark:text-primary-400 text-primary-700 break-all;
 }
 
 .kod-type-style {
-    @apply italic
+    @apply italic;
 }
 
 .kod-value-style {
@@ -163,7 +166,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .mykods {
-    @apply dark:border-white border-[#33cc33] border rounded-lg;
+    @apply rounded-lg border border-[#33cc33] dark:border-white;
 }
 
 .fi-topbar {
@@ -182,7 +185,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 }
 
 .fi-dropdown-list-item-label {
-    @apply dark:!text-white !text-black;
+    @apply !text-black dark:!text-white;
 }
 
 .mykods .fi-dropdown-trigger button.fi-btn,
@@ -196,7 +199,7 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
 
 .password-field .fi-input,
 .passcode-field .fi-input {
-    @apply md:placeholder:!text-sm placeholder:!text-xs;
+    @apply placeholder:!text-xs md:placeholder:!text-sm;
 }
 
 .action-disabled .filament-simple-alert {
@@ -211,7 +214,8 @@ div.filament-apex-charts-header > div > div:nth-child(3) > div > div.absolute > 
     @apply !max-w-md;
 }
 
-.fi-modal-window.subs-create, .fi-modal-window.action-security {
+.fi-modal-window.subs-create,
+.fi-modal-window.action-security {
     @apply !max-w-xl;
 }
 
@@ -249,7 +253,7 @@ input:-webkit-autofill:active {
 
 .choices__placeholder.choices__item,
 .choices__placeholder.choices__item {
-    @apply dark:!text-white/70 !text-black;
+    @apply !text-black dark:!text-white/70;
 }
 
 .choices__input.choices__input--cloned,
@@ -265,16 +269,19 @@ input:-webkit-autofill:active {
     @apply !break-all;
 }
 
-.kods-create nav.fi-tabs, .subs-create nav.fi-tabs {
+.kods-create nav.fi-tabs,
+.subs-create nav.fi-tabs {
     @apply dark:!bg-[#000000];
 }
 
-.kods-create button.fi-tabs-item, .subs-create button.fi-tabs-item {
-    @apply dark:!bg-[#1b4332] !text-white;
+.kods-create button.fi-tabs-item,
+.subs-create button.fi-tabs-item {
+    @apply !text-white dark:!bg-[#1b4332];
 }
 
-.kods-create button.fi-tabs-item-active, .subs-create button.fi-tabs-item-active {
-    @apply dark:!bg-[#081c15] !text-white;
+.kods-create button.fi-tabs-item-active,
+.subs-create button.fi-tabs-item-active {
+    @apply !text-white dark:!bg-[#081c15];
 }
 
 /* Define the glow effect */
@@ -290,7 +297,7 @@ input:-webkit-autofill:active {
 }
 
 .searchKod {
-    @apply !h-14 !w-full !rounded-lg !border !border-white !bg-white !p-2 !pr-16 !pl-7 placeholder:!text-center !text-xl !text-black focus:!border-white focus:!ring-2 focus:!ring-green-400;
+    @apply !h-14 !w-full !rounded-lg !border !border-white !bg-white !p-2 !pr-16 !pl-7 !text-xl !text-black placeholder:!text-center focus:!border-white focus:!ring-2 focus:!ring-green-400;
 }
 
 .searchKod:not(:placeholder-shown) {
@@ -298,26 +305,27 @@ input:-webkit-autofill:active {
 }
 
 table:has(.hub) thead .fi-ta-header-cell {
-    @apply !p-0 !m-0 !border-0;
+    @apply !m-0 !border-0 !p-0;
 }
 
-.upload-logo, .toggle-theme {
+.upload-logo,
+.toggle-theme {
     display: none;
 }
 
 .toggle-checkbox:checked {
     @apply: right-0 border-green-400;
-    border-color: #68D391;
+    border-color: #68d391;
     right: 0;
 }
 
 .toggle-checkbox:checked + .toggle-label {
     @apply: bg-green-400;
-    background-color: #68D391;
+    background-color: #68d391;
 }
 
 .qr-logo-tabs .fi-fo-tabs-tab {
-    @apply dark:!bg-[#002921] !bg-[#d8f3dc];
+    @apply !bg-[#d8f3dc] dark:!bg-[#002921];
 }
 
 .qr-logo-tabs .choices__placeholder.choices__item,
@@ -327,15 +335,16 @@ table:has(.hub) thead .fi-ta-header-cell {
 }
 
 .qr-logo-tabs .fi-tabs {
-    @apply items-center text-center justify-center ;
+    @apply items-center justify-center text-center;
 }
 
-.actions-setup, .kod-security {
-    @apply border border-green-400 dark:border-white rounded-lg;
+.actions-setup,
+.kod-security {
+    @apply rounded-lg border border-green-400 dark:border-white;
 }
 
 .fi-fo-rich-editor-editor {
-    @apply break-words overflow-auto max-h-52;
+    @apply max-h-52 overflow-auto break-words;
 }
 
 .prose a {
@@ -350,27 +359,33 @@ table:has(.hub) thead .fi-ta-header-cell {
     @apply hidden md:block;
 }
 
-#up-order, #down-order {
+#up-order,
+#down-order {
     @apply hidden md:block;
 }
 
-input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active {
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 1000px white inset !important;
     -webkit-text-fill-color: #000 !important;
 }
 
 .tiptap-editor .tiptap-wrapper {
-    @apply dark:bg-[#002921] bg-[#d8f3dc];
+    @apply bg-[#d8f3dc] dark:bg-[#002921];
 }
 
 .fi-logo,
 form > div.fi-fo-component-ctn,
-#qr-tabs .fi-tabs, .fi-wi-widget,
+#qr-tabs .fi-tabs,
+.fi-wi-widget,
 .fi-fieldset,
 .fi-wi-stats-overview-stat {
-  @apply filter drop-shadow-[4px_4px_6px_rgba(0,0,0,0.25)] dark:drop-shadow-[4px_4px_6px_rgba(255,255,255,0.2)];
+    @apply drop-shadow-[4px_4px_6px_rgba(0,0,0,0.25)] filter dark:drop-shadow-[4px_4px_6px_rgba(255,255,255,0.2)];
 }
 
-.filament-apex-charts-chart-container, .fi-wi-stats-overview-stat {
-    @apply dark:!bg-black !bg-white;
+.filament-apex-charts-chart-container,
+.fi-wi-stats-overview-stat {
+    @apply !bg-white dark:!bg-black;
 }

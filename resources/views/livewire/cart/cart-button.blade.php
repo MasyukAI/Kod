@@ -6,9 +6,7 @@
     >
         <x-slot name="badge">
             @if ($itemCount > 0)
-                <span class="rounded-full bg-green-600 px-2 py-0.5 text-green-100">
-                    {{ $itemCount }}
-                </span>
+                <span class="rounded-full bg-green-600 px-2 py-0.5 text-green-100"> {{ $itemCount }} </span>
             @endif
         </x-slot>
     </x-filament::icon-button>

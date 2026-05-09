@@ -1,7 +1,7 @@
 @php use App\Services\ActionTypeParser; @endphp
-@props([
+@props ([
     'sub' => $sub,
-    'inputKod' => $inputKod,
+    'inputKod' => $inputKod
 ])
 
 <div class="page-item-wrap bg-linear-to-r from-green-400 via-green-500 to-green-600 rounded-2xl shadow-lg">
@@ -12,7 +12,7 @@
         data-type="page_item"
     >
         @php
-            if($sub->preset) {
+            if ($sub->preset) {
                 $imagePath = 'ui/presets/' . strtolower($sub->preset->sub) . '.svg';
             } else {
                 $classWithNamespace = new ActionTypeParser($sub->action->type->action)();
@@ -28,7 +28,7 @@
 
         <span class="w-[70%] break-words text-center text-white">
             <div class="font-bold text-lg">{{ $sub->name }}</div>
-            <div class="text-gray-200 text-xs font-light sub-kod">< {{ $inputKod.' / '.$sub->kod }} ></div>
+            <div class="text-gray-200 text-xs font-light sub-kod">< {{ $inputKod . ' / ' . $sub->kod }} ></div>
         </span>
     </a>
 </div>

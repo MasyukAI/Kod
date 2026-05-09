@@ -8,7 +8,7 @@
  * @returns {string} The escaped name
  */
 export function escapeName(name) {
-  return `${name}`.trim().replace(/([^a-z0-9\w-:/]+)/gi, '-');
+    return `${name}`.trim().replace(/([^a-z0-9\w-:/]+)/gi, '-');
 }
 
 /**
@@ -16,5 +16,5 @@ export function escapeName(name) {
  * @returns {string} The CSRF token
  */
 export function getCsrfToken() {
-  return document.querySelector('meta[name="csrf-token"]')?.content;
+    return document.querySelector('meta[name="csrf-token"]')?.content;
 }

@@ -3,11 +3,11 @@
         <div
             x-init="
                 $nextTick(() => {
-                    passcode = []
+                    passcode = [];
                     setTimeout(() => {
-                        $refs.pin1.readOnly = false
-                        $refs.pin1.focus()
-                    }, 300)
+                        $refs.pin1.readOnly = false;
+                        $refs.pin1.focus();
+                    }, 300);
                 })
             "
         ></div>
@@ -21,11 +21,7 @@
             <x-app.passcode index="4" />
             <x-app.passcode index="5" />
         </div>
-        <div x-show="validPasscode" class="mt-1 select-none text-center text-sm text-gray-500">
-            Redirecting ...
-        </div>
-        <div x-show="!validPasscode" class="mt-1 select-none text-center text-sm text-gray-500">
-            Enter Passcode
-        </div>
+        <div x-show="validPasscode" class="mt-1 select-none text-center text-sm text-gray-500">Redirecting ...</div>
+        <div x-show="!validPasscode" class="mt-1 select-none text-center text-sm text-gray-500">Enter Passcode</div>
     </form>
 </div>

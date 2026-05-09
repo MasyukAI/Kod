@@ -5,7 +5,7 @@
 /*@import "../../vendor/filament/support/resources/css/utilities.css" layer(utilities);*/
 /*@import "../../vendor/filament/support/resources/css/components/modal.css" layer(components);*/
 
-@import "../../vendor/filament/support/resources/css/index.css";
+@import '../../vendor/filament/support/resources/css/index.css';
 @import 'tailwindcss';
 
 /*@import "../../vendor/filament/forms/resources/css/index.css";*/
@@ -20,7 +20,7 @@
     --color-kod-bg-light: #e8fff0;
     --color-kod-dark: #b8ff00;
     --color-kod-text: #737373;
-    --color-kod-text-dark: #D1D5DB;
+    --color-kod-text-dark: #d1d5db;
     --color-kod: #008000;
 }
 
@@ -36,15 +36,17 @@
 
 :root {
     font-family: Inter, sans-serif;
-    font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+    font-feature-settings:
+        'liga' 1,
+        'calt' 1; /* fix for Chrome */
 }
 
 input.not-focus {
     /*@apply dark:bg-[#202124] bg-[#202124];*/
-    @apply dark:bg-gray-900 bg-gray-100;
+    @apply bg-gray-100 dark:bg-gray-900;
     /*background: #202124 !important;*/
     /*border: 1px solid #5f6368 !important;*/
-    @apply border dark:border-gray-600 border-gray-900;
+    @apply border border-gray-900 dark:border-gray-600;
     outline: none !important;
 }
 
@@ -128,8 +130,8 @@ input.invalid-kod {
 }
 
 .fi-modal-window {
-    @apply dark:!bg-kod-bg-dark !bg-kod-bg bg-gradient-to-br from-green-300 via-kod-bg to-emerald-400 text-black subpixel-antialiased dark:bg-gradient-to-br dark:from-emerald-900 dark:via-kod-bg-dark dark:to-green-900 dark:text-white;
-    @apply dark:!text-white !text-black;
+    @apply dark:!bg-kod-bg-dark !bg-kod-bg via-kod-bg dark:via-kod-bg-dark bg-gradient-to-br from-green-300 to-emerald-400 text-black subpixel-antialiased dark:bg-gradient-to-br dark:from-emerald-900 dark:to-green-900 dark:text-white;
+    @apply !text-black dark:!text-white;
     @apply !rounded-lg !shadow-lg;
     @apply !border !border-gray-300 dark:!border-gray-700;
     @apply !p-4;
@@ -144,7 +146,7 @@ input.invalid-kod {
 } */
 
 input.filled {
-    @apply dark:bg-white bg-black;
+    @apply bg-black dark:bg-white;
     color: transparent;
 }
 
@@ -168,17 +170,18 @@ input.filled {
 @font-face {
     font-family: 'fontello';
     src: url('../font/fontello.eot?0000');
-    src: url('../font/fontello.eot?0000#iefix') format('embedded-opentype'),
-    url('../font/fontello.woff2?0000') format('woff2'),
-    url('../font/fontello.woff?0000') format('woff'),
-    url('../font/fontello.ttf?0000') format('truetype'),
-    url('../font/fontello.svg?0000#fontello') format('svg');
+    src:
+        url('../font/fontello.eot?0000#iefix') format('embedded-opentype'),
+        url('../font/fontello.woff2?0000') format('woff2'),
+        url('../font/fontello.woff?0000') format('woff'),
+        url('../font/fontello.ttf?0000') format('truetype'),
+        url('../font/fontello.svg?0000#fontello') format('svg');
     font-weight: normal;
     font-style: normal;
 }
 
-input[type="password"] {
-    font-family: "fontello", serif;
+input[type='password'] {
+    font-family: 'fontello', serif;
     -webkit-font-smoothing: antialiased;
     font-style: normal;
     font-variant: normal;
@@ -197,7 +200,7 @@ input[type="password"] {
     text-transform: none;
 }
 
-input[type="password"]::placeholder {
+input[type='password']::placeholder {
     @apply text-neutral-500! dark:text-gray-300!;
 }
 
@@ -205,8 +208,8 @@ input[type="password"]::placeholder {
     grid-template-columns: 1fr auto 1fr;
 }
 
-[contentEditable=true] {
-    @apply font-bold! border-none! outline-none! text-left!;
+[contentEditable='true'] {
+    @apply border-none! text-left! font-bold! outline-none!;
     font-family: 'Share Tech Mono', monospace !important; /* Replace font-inter with Share Tech Mono */
     position: relative;
     white-space: pre-wrap !important;
@@ -214,10 +217,10 @@ input[type="password"]::placeholder {
     overflow-wrap: break-word !important;
 }
 
-[contentEditable=true].empty {
+[contentEditable='true'].empty {
     padding-left: 20px;
     text-align: left !important;
-    @apply relative before:content-[attr(placeholder)] before:block before:text-kod-text dark:before:text-kod-text-dark before:left-1/2 before:pointer-events-none before:absolute before:!text-center before:translate-x-[-50%] before:w-full;
+    @apply before:text-kod-text dark:before:text-kod-text-dark relative before:pointer-events-none before:absolute before:left-1/2 before:block before:w-full before:translate-x-[-50%] before:!text-center before:content-[attr(placeholder)];
 }
 
 /*[contentEditable=true].empty:before {*/
@@ -232,13 +235,14 @@ input[type="password"]::placeholder {
 /*    width: 100%;*/
 /*}*/
 
-[contentEditable=true]:not(.empty) {
+[contentEditable='true']:not(.empty) {
     padding-left: 0;
     text-align: center !important;
 }
 
-.fi-modal-content, .fi-modal-heading {
-    @apply break-words overflow-auto box-border;
+.fi-modal-content,
+.fi-modal-heading {
+    @apply box-border overflow-auto break-words;
 }
 
 .sticky-bar {
@@ -253,7 +257,8 @@ input[type="password"]::placeholder {
     z-index: 10;
 }
 
-.left-side, .right-side {
+.left-side,
+.right-side {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -327,13 +332,21 @@ a {
   }
 */
 
-.chevron-r, .chevron-l { transition: transform 0.3s ease, filter 0.3s ease; }
-.chevron-r:hover { transform: translateX(5px); }
-.chevron-l:hover { transform: translateX(-5px); }
+.chevron-r,
+.chevron-l {
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+.chevron-r:hover {
+    transform: translateX(5px);
+}
+.chevron-l:hover {
+    transform: translateX(-5px);
+}
 
 .fi-modal {
     & > .fi-modal-window-ctn {
         @apply sm:grid-rows-[1fr_auto_1fr];
     }
 }
-

@@ -2,11 +2,14 @@
     x-data="kod"
     x-bind:dark="dark"
     @open-modal="displayClasses = 'inline-block'"
-    @close-modal="displayClasses = 'hidden'; $nextTick(() => closeModal())"
+    @close-modal="
+        displayClasses = 'hidden';
+        $nextTick(() => closeModal());
+    "
 >
     {{-- Image Upload Button Component --}}
     <div class="fixed left-0 top-0 m-4">
-        @livewire('ocr')
+        @livewire ('ocr')
     </div>
 
     {{-- User Menu Component --}}
@@ -27,7 +30,7 @@
     <div class="self-start">
         <div class="mt-10 grid h-[60px] w-dvw grid-cols-3" x-show="$wire.inputType === 'kod'" x-cloak>
             <x-app.main.left-angle-bracket />
-                @include('input.kod')
+            @include ('input.kod')
             <x-app.main.right-angle-bracket />
         </div>
 
@@ -39,7 +42,7 @@
             x-transition:enter-start="scale-50 transform opacity-0"
             x-transition:enter-end="scale-100 transform opacity-100"
         >
-            @include('input.passcode')
+            @include ('input.passcode')
         </div>
 
         <div
@@ -50,7 +53,7 @@
             x-transition:enter-start="scale-50 transform opacity-0"
             x-transition:enter-end="scale-100 transform opacity-100"
         >
-            @include('input.password')
+            @include ('input.password')
         </div>
 
         <div class="mt-6">

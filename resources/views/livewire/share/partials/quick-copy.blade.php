@@ -7,10 +7,12 @@
         <div class="space-y-6">
             {{-- KOD ANGLE BRACKETS --}}
             @php
-                $recordBracket = "< " . $record->kod . " >";
+                $recordBracket = '< ' . $record->kod . ' >';
             @endphp
             <div>
-                <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Kod in Angle Brackets</label>
+                <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
+                    >Kod in Angle Brackets</label
+                >
                 <div class="flex items-center space-x-3">
                     <div class="relative grow">
                         <input
@@ -20,7 +22,11 @@
                             value="{{ $recordBracket }}"
                         />
                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                            <span class="text-sm text-blue-500 dark:text-blue-400 font-medium" x-show="isCopied('kodBracket')">Copied!</span>
+                            <span
+                                class="text-sm text-blue-500 dark:text-blue-400 font-medium"
+                                x-show="isCopied('kodBracket')"
+                                >Copied!</span
+                            >
                         </div>
                     </div>
                     <x-filament::button
@@ -48,7 +54,11 @@
                             value="{{ $recordUrl }}"
                         />
                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                            <span class="text-sm text-blue-500 dark:text-blue-400 font-medium" x-show="isCopied('kodLink')">Copied!</span>
+                            <span
+                                class="text-sm text-blue-500 dark:text-blue-400 font-medium"
+                                x-show="isCopied('kodLink')"
+                                >Copied!</span
+                            >
                         </div>
                     </div>
                     <x-filament::button
@@ -61,10 +71,10 @@
                 </div>
             </div>
 
-            @if(!$record->parent_id)
+            @if (!$record->parent_id)
                 {{-- HUB ANGLE BRACKETS --}}
                 @php
-                    $hubBracket = "< @" . $record->kod . " >";
+                    $hubBracket = '< @' . $record->kod . ' >';
                 @endphp
                 <div>
                     <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Hub</label>
@@ -77,7 +87,11 @@
                                 value="{{ $hubBracket }}"
                             />
                             <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                                <span class="text-sm text-blue-500 dark:text-blue-400 font-medium" x-show="isCopied('hubBracket')">Copied!</span>
+                                <span
+                                    class="text-sm text-blue-500 dark:text-blue-400 font-medium"
+                                    x-show="isCopied('hubBracket')"
+                                    >Copied!</span
+                                >
                             </div>
                         </div>
                         <x-filament::button
@@ -89,10 +103,9 @@
                         </x-filament::button>
                     </div>
                 </div>
-
                 {{-- HUB LINK --}}
                 @php
-                    $hubUrl = "https://kod.to/@" . $record->kod;
+                    $hubUrl = 'https://kod.to/@' . $record->kod;
                 @endphp
                 <div>
                     <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Hub Link</label>
@@ -105,7 +118,11 @@
                                 value="{{ $hubUrl }}"
                             />
                             <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                                <span class="text-sm text-blue-500 dark:text-blue-400 font-medium" x-show="isCopied('hubLink')">Copied!</span>
+                                <span
+                                    class="text-sm text-blue-500 dark:text-blue-400 font-medium"
+                                    x-show="isCopied('hubLink')"
+                                    >Copied!</span
+                                >
                             </div>
                         </div>
                         <x-filament::button
@@ -122,12 +139,12 @@
             {{-- SUB KODS --}}
             @if ($record->relationLoaded('subs') && $record->subs->count() > 0)
                 <div>
-                    <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Sub Kod Links</label>
-                    <p class="text-base text-gray-600 dark:text-gray-400 mb-3">
-                        These are your Sub Kods (e.g. <code class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded font-mono">{{ $record->kod }}/location</code>).
-                    </p>
+                    <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
+                        >Sub Kod Links</label
+                    >
+                    <p class="text-base text-gray-600 dark:text-gray-400 mb-3">These are your Sub Kods (e.g. <code class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded font-mono">{{ $record->kod }}/location</code>).</p>
                     <div class="space-y-3">
-                        @foreach($record->subs as $sub)
+                        @foreach ($record->subs as $sub)
                             @php
                                 $subUrl = "https://kod.to/$record->kod/$sub->kod";
                                 $subId = "subLink$loop->index";
@@ -141,7 +158,11 @@
                                         value="{{ $subUrl }}"
                                     />
                                     <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                                        <span class="text-sm text-blue-500 dark:text-blue-400 font-medium" x-show="isCopied('{{ $subId }}')">Copied!</span>
+                                        <span
+                                            class="text-sm text-blue-500 dark:text-blue-400 font-medium"
+                                            x-show="isCopied('{{ $subId }}')"
+                                            >Copied!</span
+                                        >
                                     </div>
                                 </div>
                                 <x-filament::button

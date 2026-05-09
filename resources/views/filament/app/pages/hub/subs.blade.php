@@ -4,7 +4,7 @@
     if ($getRecord()->preset_id) {
         $image = $getRecord()->preset->sub;
     } else {
-        $classWithNamespace = (new ActionTypeParser($getRecord()->action->type->action))();
+        $classWithNamespace = new ActionTypeParser($getRecord()->action->type->action)();
         $image = $classWithNamespace::logo($getRecord());
     }
 

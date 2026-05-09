@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>{{ $title ?? 'Page Builder' }}</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  @stack('styles')
-  @vite('resources/js/builder.js')
+    <meta charset="UTF-8" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <title>{{ $title ?? 'Page Builder' }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    @stack ('styles')
+    @vite ('resources/js/builder.js')
 </head>
 <body>
-    @yield('content')
-    
+    @yield ('content')
+
     <!-- GrapesJS and plugins -->
     <script src="https://unpkg.com/grapesjs-preset-webpage"></script>
     <script src="https://unpkg.com/grapesjs-plugin-ckeditor"></script>
@@ -32,7 +32,7 @@
     <script src="https://unpkg.com/grapesjs-style-filter"></script>
     <script src="https://unpkg.com/grapesjs-touch"></script>
     <script src="https://unpkg.com/grapesjs-component-countdown"></script>
-    
-    @stack('scripts')
+
+    @stack ('scripts')
 </body>
 </html>

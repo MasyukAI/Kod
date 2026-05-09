@@ -108,15 +108,15 @@ export default () => ({
             if (text.match(/\//g).length > 2 || text.includes('//') || text.includes('/ /')) {
                 this.revertToPreviousState(caretPosition);
                 return;
-            } 
-            
-            if(caretPosition === 1) {
+            }
+
+            if (caretPosition === 1) {
                 this.$refs.inputKod.textContent = text + ' ';
                 this.setCaretPosition(this.$refs.inputKod, caretPosition + 2);
             } else {
                 this.$refs.inputKod.textContent = this.addLeftRightSpacing(text);
                 this.setCaretPosition(this.$refs.inputKod, caretPosition + 3);
-            } 
+            }
         }
 
         // Handle font size and line height adjustment
@@ -128,9 +128,10 @@ export default () => ({
     },
 
     addLeftRightSpacing(str) {
-        return str.replace(/([^ ])\/([^ ]|$)/g, '$1 / $2')       // no space left and right
-                  .replace(/([^ ])\/ /g, '$1 / ')                // no space left
-                  .replace(/ \/([^ ])/g, ' / $1');               // no space right
+        return str
+            .replace(/([^ ])\/([^ ]|$)/g, '$1 / $2') // no space left and right
+            .replace(/([^ ])\/ /g, '$1 / ') // no space left
+            .replace(/ \/([^ ])/g, ' / $1'); // no space right
     },
 
     isInvalidInput(event) {
@@ -215,12 +216,12 @@ export default () => ({
         this.prevText = event.target.innerText;
         this.deleteKey = false;
 
-        if(this.prevText.length === 70 && !this.isDeleteOrBackspaceKey(event)){
+        if (this.prevText.length === 70 && !this.isDeleteOrBackspaceKey(event)) {
             event.preventDefault();
             return;
         }
 
-        if(this.isShiftKey(event)){
+        if (this.isShiftKey(event)) {
             event.preventDefault();
             return;
         }
@@ -279,7 +280,7 @@ export default () => ({
         // Remove all disallowed characters
         pastedText = this.removeDisallowedCharacters(pastedText);
 
-        if(pastedText.length <= 70){
+        if (pastedText.length <= 70) {
             this.updateContent(pastedText);
         } else {
             this.revertToPreviousState(this.getCaretPosition(this.$refs.inputKod));

@@ -4,7 +4,7 @@
    Tailwind v4 Compatible with @apply
    ==================================== */
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Root Variables for Consistent Theming */
 :root {
@@ -26,7 +26,7 @@
 
 /* Dark Mode Variables */
 :root.dark,
-[class*="dark"] {
+[class*='dark'] {
     --fi-glass-bg: rgba(8, 28, 21, 0.8);
     --fi-glass-border: rgba(45, 106, 79, 0.3);
     --fi-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -79,7 +79,7 @@
 
 /* Dark Mode Variables */
 :root.dark,
-[class*="dark"] {
+[class*='dark'] {
     --fi-glass-bg: rgba(8, 28, 21, 0.8);
     --fi-glass-border: rgba(45, 106, 79, 0.3);
     --fi-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -133,7 +133,9 @@
 
 /* Modern Topbar */
 .fi-topbar {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
     border-bottom: 1px solid rgba(74, 222, 128, 0.1);
     backdrop-filter: blur(20px) saturate(180%);
     position: relative;
@@ -266,8 +268,12 @@
 }
 
 @keyframes shimmer {
-    0% { left: -100%; }
-    100% { left: 100%; }
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
 }
 
 /* Modern Dropdown */
@@ -566,6 +572,10 @@
 }
 
 @keyframes loading-shimmer {
-    0% { left: -100%; }
-    100% { left: 100%; }
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
 }

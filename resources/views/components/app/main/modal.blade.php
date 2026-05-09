@@ -7,9 +7,7 @@
         <x-slot name="heading">
             <span class="text-gray-700 dark:text-white">{{ $this->getMessage(true) }}</span>
         </x-slot>
-        <div class="text-black dark:text-white">
-            {!! $this->getMessage() !!}
-        </div>
+        <div class="text-black dark:text-white">{!! $this->getMessage() !!}</div>
     </x-filament::modal>
 
     <x-filament::modal
@@ -17,8 +15,7 @@
         displayClasses="displayClasses"
         id="action-unsupported"
     >
-        <x-slot name="heading">
-        </x-slot>
+        <x-slot name="heading"></x-slot>
         {!! $this->getMessageActionUnsupported() !!}
     </x-filament::modal>
 

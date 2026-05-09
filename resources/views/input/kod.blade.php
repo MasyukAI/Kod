@@ -5,18 +5,18 @@
             x-data="inputKod"
             x-resize.document="
                 if ($width >= 1024) {
-                    width = 896
+                    width = 896;
                 } else if ($width >= 768) {
-                    width = 576
+                    width = 576;
                 } else if ($width >= 640) {
-                    width = 512
+                    width = 512;
                 } else {
-                    width = $width - 104
+                    width = $width - 104;
                 }
             "
             :style="{
-                'width': width + 'px',
-                'font-size': fontSize + 'px'
+                width: width + 'px',
+                'font-size': fontSize + 'px',
             }"
             class="empty leading-6"
             x-ref="inputKod"
