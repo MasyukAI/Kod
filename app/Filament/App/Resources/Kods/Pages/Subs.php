@@ -547,20 +547,23 @@ final class Subs extends ManageRelatedRecords
             ->statePath('data')
             ->extraAttributes([
                 'x-data' => '{
-                        kodPreview: $wire.primary + "/",
+                        kodPreview: ($wire.primary ?? \'\') + \'/\',
                         sanitizeKod($event) {
-                            $wire.data[\'kod\'] = $event.target.value.replace(/[^A-Za-z0-9~._-]/g, "");
+                            if (! $wire.data) {
+                                $wire.data = {};
+                            }
+                            $wire.data[\'kod\'] = ($event.target.value ?? \'\').replace(/[^A-Za-z0-9~._-]/g, \'\');
                             let previousCheckAvailability = $wire.checkAvailability;
-                            $wire.checkAvailability = $wire.data[\'kod\'].length < 1 ? false : true;
+                            $wire.checkAvailability = $wire.data[\'kod\'].length > 0;
                             if (previousCheckAvailability !== $wire.checkAvailability || $wire.kodAvailability !== null) {
                                 $wire.kodAvailability = null;
                                 $wire.$refresh();
                             }
                         }
                     }',
-                'x-init' => '$wire.data[\'kod\'] = "";',
+                'x-init' => 'if (! $wire.data) { $wire.data = {}; } $wire.data[\'kod\'] = \'\';',
                 'x-effect' => '
-                        kodPreview = $wire.primary + "/" + ($wire.data[\'kod\'] ?? "");
+                        kodPreview = ($wire.primary ?? \'\') + \'/\' + (($wire.data && $wire.data[\'kod\']) ? $wire.data[\'kod\'] : \'\');
                     ',
             ])
             ->components([

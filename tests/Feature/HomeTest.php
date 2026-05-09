@@ -44,6 +44,16 @@ it('renders the homepage successfully', function (): void {
         ->and($html)->toContain('alt="KOD"');
 });
 
+it('loads filament scripts without referencing legacy static livewire assets', function (): void {
+    $response = $this->get('/');
+
+    $response
+        ->assertOk()
+        ->assertSee('/js/filament/support/support.js', false)
+        ->assertSee('/js/filament/schemas/schemas.js', false)
+        ->assertDontSee('/livewire/livewire.min.js', false);
+});
+
 it('loads page with invalid kod - link', function (): void {
     Livewire::test(Kod::class, ['inputKod' => 'invalidKod'])
         ->assertStatus(200)
