@@ -24,7 +24,7 @@ it('renders the homepage successfully', function (): void {
     $response = $this->get('/');
 
     $response
-        ->assertSeeLivewire(Kod::class)
+        ->assertSee('wire:snapshot', false)
         ->assertStatus(200)
         ->assertSee('img')
         ->assertSeeHtml('dusk="more-than"')

@@ -1,0 +1,11 @@
+{
+    "agents": [
+        "claude_code",
+        "codex",
+        "copilot",
+        "cursor",
+        "opencode",
+        "phpstorm"
+    ],
+    "guidelines": []
+}
