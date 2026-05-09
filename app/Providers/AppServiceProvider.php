@@ -28,6 +28,7 @@ use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\LazyLoadingViolationException;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
@@ -167,7 +168,7 @@ final class AppServiceProvider extends ServiceProvider
             info("Attempted to lazy load [$relation] on model [$class]");
 
             if (! $this->app->isProduction()) {
-                dd($model, $relation);
+                throw new LazyLoadingViolationException($model, $relation);
             }
         });
 

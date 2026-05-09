@@ -57,7 +57,6 @@ final class KodForm
                     ->hintAction(Action::make('Check Availability')
                         ->hidden(fn ($livewire): bool => ! $livewire->checkAvailability)
                         ->label('Check Availability')
-//                        ->color(fn ($livewire) => dd($livewire))
                         ->icon('tabler-checkup-list')
                         ->action(function (Get $get, $livewire, ?string $state): void {
                             $state ??= '';
@@ -134,7 +133,6 @@ final class KodForm
                     ->disabled(fn (): bool => ! auth()->user()?->country?->iso2)
                     ->live()
                     ->label(function (): string|HtmlString {
-                        ds(auth()->user()?->country?->iso2);
                         $country = auth()->user()?->country?->iso2;
 
                         if ($country) {
