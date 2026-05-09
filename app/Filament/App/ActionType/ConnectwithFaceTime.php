@@ -8,9 +8,8 @@ use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Get;
+use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -84,7 +83,7 @@ final class ConnectwithFaceTime implements ActionTypeInterface
                 ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['email' => $state],
-                        ['email' => 'email:rfc,dns']
+                        ['email' => ['email:rfc,dns']]
                     );
 
                     if ($validator->fails()) {

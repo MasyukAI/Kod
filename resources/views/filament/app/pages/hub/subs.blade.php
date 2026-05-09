@@ -18,13 +18,13 @@
         href="{{ config('app.url') . '/' . $getRecord()->fullKod }}"
     >
         <img
-            class="h-10 w-10 flex-shrink-0 rounded-[8px] object-cover"
+            class="h-10 w-10 shrink-0 rounded-[8px] object-cover"
             src="{{ Storage::url($imagePath) }}"
             alt="{{ strtolower($getRecord()->sub) }} Logo"
             loading="lazy"
         />
 
-        <span class="break-words min-w-0 flex-1 flex-shrink-0 whitespace-normal text-center">
+        <span class="break-words min-w-0 flex-1 shrink-0 whitespace-normal text-center">
             <div>{{ $getRecord()->name }}</div>
             <div><span class="text-gray-400 text-xs">< {{ $getRecord()->fullKod }} ></span></div>
         </span>

@@ -8,6 +8,7 @@ use App\Mail\EmailChangeRequest;
 use App\Models\User;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -18,7 +19,7 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
     /**
      * Validate and update the given user's profile information.
      *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      */
     public function update(User $user, array $input): void
     {
@@ -29,7 +30,7 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
             'country_id' => ['nullable', 'exists:countries,id'],
         ])->validateWithBag('updateProfileInformation');
 
-        if (isset($input['photo'])) {
+        if (($input['photo'] ?? null) instanceof UploadedFile) {
             $user->updateProfilePhoto($input['photo']);
         }
 
@@ -62,7 +63,7 @@ final class UpdateUserProfileInformation implements UpdatesUserProfileInformatio
     /**
      * Update the given verified user's profile information.
      *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      */
     private function updateVerifiedUser(User $user, array $input): void
     {

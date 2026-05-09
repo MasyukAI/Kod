@@ -6,6 +6,7 @@ namespace App\Filament\App\Pages;
 
 use App\Models\Kod;
 use App\Models\ReservedKod;
+use BackedEnum;
 use Cart;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -31,9 +32,9 @@ final class Search extends Page implements HasForms
 
     public ?bool $isKodCountryInCart = false;
 
-    protected static ?string $navigationIcon = 'lucide-search-code';
+    protected static string|BackedEnum|null $navigationIcon = 'lucide-search-code';
 
-    protected static string $view = 'filament.app.pages.search';
+    protected string $view = 'filament.app.pages.search';
 
     protected static ?int $navigationSort = 30;
 

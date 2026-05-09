@@ -4,46 +4,53 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use App\Filament\Hq\Resources\UserResource\Pages;
+use App\Filament\Hq\Resources\UserResource\Pages\CreateUser;
+use App\Filament\Hq\Resources\UserResource\Pages\EditUser;
+use App\Filament\Hq\Resources\UserResource\Pages\ListUsers;
+use App\Filament\Hq\Resources\UserResource\Pages\ViewUser;
 use App\Models\User;
-use Filament\Forms;
+use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 use Override;
-use STS\FilamentImpersonate\Tables\Actions\Impersonate;
 use Tapp\FilamentAuditing\RelationManagers\AuditsRelationManager;
 
 final class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('name')
+        return $schema
+            ->components([
+                TextInput::make('name')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('email')
+                TextInput::make('email')
                     ->email()
                     ->required()
                     ->maxLength(255),
-                Forms\Components\DateTimePicker::make('email_verified_at'),
+                DateTimePicker::make('email_verified_at'),
                 Select::make('country_id')
                     ->relationship('country', 'name'),
-                Forms\Components\TextInput::make('password')
+                TextInput::make('password')
                     ->password()
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\TextInput::make('profile_photo_path')
+                TextInput::make('profile_photo_path')
                     ->maxLength(2048)
                     ->default(null),
                 Select::make('roles')
@@ -68,16 +75,25 @@ final class UserResource extends Resource
     #[Override]
     public static function table(Table $table): Table
     {
+        $recordActions = [
+            EditAction::make(),
+        ];
+
+        if (class_exists('STS\\FilamentImpersonate\\Tables\\Actions\\Impersonate')) {
+            $impersonateAction = 'STS\\FilamentImpersonate\\Tables\\Actions\\Impersonate';
+            $recordActions[] = call_user_func([$impersonateAction, 'make']);
+        }
+
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('email')
+                TextColumn::make('email')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('email_verified_at')
+                TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('country.name')
+                TextColumn::make('country.name')
                     ->searchable(),
                 ImageColumn::make('profile_photo_path')
                     ->label('Profile Photo')
@@ -88,11 +104,11 @@ final class UserResource extends Resource
 
                         return Storage::url($record->profile_photo_path);
                     }),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -100,13 +116,10 @@ final class UserResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Impersonate::make(),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->recordActions($recordActions)
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -123,10 +136,10 @@ final class UserResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListUsers::route('/'),
-            'create' => Pages\CreateUser::route('/create'),
-            'edit' => Pages\EditUser::route('/{record}/edit'),
-            'view' => Pages\ViewUser::route('/{record}'),
+            'index' => ListUsers::route('/'),
+            'create' => CreateUser::route('/create'),
+            'edit' => EditUser::route('/{record}/edit'),
+            'view' => ViewUser::route('/{record}'),
         ];
     }
 }

@@ -15,12 +15,11 @@
         "ext-zip": "*",
         "aaronfrancis/fast-paginate": "^2.0",
         "andreiio/blade-iconoir": "^4.6",
-        "andrewdwallo/filament-companies": "^4.1.0",
-        "awcodes/filament-tiptap-editor": "^3.0",
-        "awcodes/light-switch": "^1.0",
+        "andrewdwallo/filament-companies": "^5.0",
+        "awcodes/light-switch": "^3",
         "aws/aws-sdk-php": "^3.340",
-        "bezhansalleh/filament-panel-switch": "^1.0.5",
-        "bezhansalleh/filament-shield": "^3.2",
+        "bezhansalleh/filament-panel-switch": "^3",
+        "bezhansalleh/filament-shield": "^4.2",
         "blade-ui-kit/blade-zondicons": "^1.6",
         "calebporzio/sushi": "^2.5",
         "codeat3/blade-carbon-icons": "^2.28",
@@ -35,28 +34,24 @@
         "codeat3/blade-simple-icons": "^6.0",
         "codeat3/blade-solar-icons": "^1.1",
         "codeat3/blade-vaadin-icons": "^1.5",
-        "codewithdennis/filament-simple-alert": "^3.0",
-        "codewithdennis/filament-theme-inspector": "^0.0.7",
+        "codewithdennis/filament-simple-alert": "^4.0",
         "davidhsianturi/blade-bootstrap-icons": "^2.0.0",
-        "dotswan/filament-laravel-pulse": "^1.1",
-        "dutchcodingcompany/filament-developer-logins": "^1.8.0",
         "eduard9969/blade-polaris-icons": "^2.7",
-        "filament/filament": "^3.3",
-        "filament/spatie-laravel-google-fonts-plugin": "^3.3",
-        "filament/spatie-laravel-media-library-plugin": "^3.3",
-        "filament/spatie-laravel-settings-plugin": "^3.2",
+        "filament/filament": "^5",
+        "filament/spatie-laravel-google-fonts-plugin": "^5",
+        "filament/spatie-laravel-media-library-plugin": "^5",
+        "filament/spatie-laravel-settings-plugin": "^5",
         "flowframe/laravel-trend": "^0.4.0",
         "google-gemini-php/laravel": "^2.0.1",
         "google/cloud-vision": "^2.0",
-        "guava/filament-knowledge-base": "^1.13",
+        "guava/filament-knowledge-base": "^3",
         "hisorange/browser-detect": "^5.0",
-        "hugomyb/filament-media-action": "^3.1",
+        "hugomyb/filament-media-action": "^5",
         "intervention/image-laravel": "^1.5",
         "ip2location/ip2location-laravel": "^1.3",
         "itsgoingd/clockwork": "^5.2",
-        "jaocero/radio-deck": "^1.2",
+        "jaocero/radio-deck": "^3.1",
         "joelwmale/laravel-cart": "^1.2.0",
-        "lab404/laravel-impersonate": "^1.7.7",
         "laravel/framework": "^12.7",
         "laravel/horizon": "^5.31",
         "laravel/octane": "^2.3",
@@ -65,11 +60,11 @@
         "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.10.1",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "leandrocfe/filament-apex-charts": "^3.2.0",
+        "leandrocfe/filament-apex-charts": "^5.1",
         "maestroerror/php-heic-to-jpg": "^1.0",
         "mallardduck/blade-boxicons": "^2.4",
         "mallardduck/blade-lucide-icons": "^1.23",
-        "malzariey/filament-daterangepicker-filter": "^3.1.2",
+        "malzariey/filament-daterangepicker-filter": "^4.0",
         "mckenziearts/blade-untitledui-icons": "^1.3",
         "mobiledetect/mobiledetectlib": "^4.8",
         "monicahq/laravel-cloudflare": "^3.7",
@@ -96,44 +91,49 @@
         "spatie/laravel-deleted-models": "^1.1",
         "spatie/laravel-markdown": "^2.5",
         "spatie/shiki-php": "^2.3",
-        "stechstudio/filament-impersonate": "^3.15",
         "stevebauman/location": "^7.5",
         "stevebauman/purify": "^6.2",
         "stripe/stripe-php": "^17.3",
-        "tapp/filament-auditing": "^3.0",
-        "ysfkaya/filament-phone-input": "^3.1"
+        "tapp/filament-auditing": "^4.0",
+        "ysfkaya/filament-phone-input": "^4.0"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.13",
+        "barryvdh/laravel-debugbar": "^4.2",
         "barryvdh/laravel-ide-helper": "^3.5",
         "driftingly/rector-laravel": "^2.0",
         "fakerphp/faker": "^1.23",
+        "filament/upgrade": "^5",
+        "laradumps/laradumps": "^5.3",
         "larastan/larastan": "^3.0",
+        "laravel/boost": "^2.4",
         "laravel/dusk": "^8.2",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.6",
-        "peckphp/peck": "^0.1.1",
-        "pestphp/pest": "^3.7",
-        "pestphp/pest-plugin-faker": "^3.0",
-        "pestphp/pest-plugin-laravel": "^3.1.0",
-        "pestphp/pest-plugin-livewire": "^3.0",
-        "pestphp/pest-plugin-stressless": "^3.1",
-        "pestphp/pest-plugin-type-coverage": "^3.2",
-        "psalm/plugin-laravel": "^3.0",
-        "rector/rector": "^2.0",
-        "symplify/phpstan-rules": "^14.2",
-        "wire-elements/wire-spy": "^0.0.12"
+        "nunomaduro/collision": "^8.9",
+        "peckphp/peck": "^0.3",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-browser": "^4.0",
+        "pestphp/pest-plugin-faker": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "pestphp/pest-plugin-livewire": "^4.0",
+        "pestphp/pest-plugin-stressless": "^4.0",
+        "pestphp/pest-plugin-type-coverage": "^4.0",
+        "psalm/plugin-laravel": "^4.9",
+        "rector/rector": "^2.1",
+        "symplify/phpstan-rules": "^14.2"
     },
-    "repositories": [
-        {
+    "repositories": {
+        "0": {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
         }
-    ],
+    },
     "autoload": {
+        "files": [
+            "app/Support/helpers.php"
+        ],
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
@@ -146,13 +146,22 @@
         }
     },
     "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "npm install",
+            "npm run build"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",
             "@php artisan filament:upgrade"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php artisan boost:update --ansi"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
@@ -164,11 +173,14 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
         ],
         "lint": "pint",
         "refactor": "rector",
-        "test:main": "@php artisan test",
+        "test:main": [
+            "@php artisan config:clear --ansi",
+            "@php artisan test"
+        ],
         "test:dusk": "@php artisan dusk",
         "test:type-coverage": "pest --type-coverage --min=90",
         "test:typos": "peck",
@@ -200,6 +212,6 @@
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true
 }

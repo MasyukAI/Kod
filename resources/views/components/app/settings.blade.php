@@ -1,13 +1,13 @@
-<div 
-    x-data="settingsMenu" 
-    class="relative inline-flex items-center mx-2"
-    @mouseenter="showMenu" 
+<div
+    x-data="settingsMenu"
+    class="relative inline-flex items-center ml-2"
+    @mouseenter="showMenu"
     @mouseleave="startCloseTimer"
 >
     <!-- Settings Gear Icon -->
     <button
         type="button"
-        class="settings-button hover:text-kod-dark dark:hover:text-kod transition-transform duration-300 ease-in-out hover:rotate-45 hover:scale-105"
+        class="settings-button hover:text-kod transition-transform duration-300 ease-in-out hover:rotate-45 hover:scale-105"
         aria-label="Settings"
     >
         <svg class="lg:h-5 lg:w-5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -17,10 +17,10 @@
     </button>
 
     <!-- Settings Menu - shown on hover -->
-    <div 
-        x-show="isOpen" 
-        x-cloak 
-        @mouseenter="keepMenuOpen" 
+    <div
+        x-show="isOpen"
+        x-cloak
+        @mouseenter="keepMenuOpen"
         @mouseleave="startCloseTimer"
         class="absolute bottom-8 right-0 mb-2 origin-bottom-right z-50 min-w-[220px]"
         x-transition:enter="transition ease-out duration-200"
@@ -31,43 +31,43 @@
         x-transition:leave-end="opacity-0 scale-95"
     >
         <!-- Settings Card -->
-        <div class="rounded-md shadow-xl ring-1 ring-black ring-opacity-5 backdrop-blur-md bg-kod-bg-dark dark:bg-kod-bg p-4 border dark:border-transparent border-slate-200 overflow-hidden">
-            <div class="text-center mb-3 pb-2 border-b dark:border-gray-700">
-                <h3 class="text-sm font-medium text-white dark:text-gray-900">Appearance</h3>
+        <div class="rounded-md shadow-xl ring-1 ring-black ring-opacity-5 backdrop-blur-md bg-kod-bg-dark dark:bg-kod-bg p-4 border overflow-hidden">
+            <div class="text-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
+                <h3 class="text-sm font-medium text-white dark:text-kod-bg-darker">Appearance</h3>
             </div>
-            
+
             <div class="space-y-3">
                 <!-- Dark Mode Toggle -->
                 <div class="flex items-center justify-between group">
                     <div class="flex items-center">
-                        <svg class="h-4 w-4 mr-2 text-white dark:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                                  x-bind:d="!isDarkMode 
+                        <svg class="h-4 w-4 mr-2 text-white dark:text-kod-bg-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  x-bind:d="!isDarkMode
                                     ? 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z'
                                     : 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z'">
                             </path>
                         </svg>
-                        <label class="text-sm font-medium text-white dark:text-gray-700 group-hover:text-kod-bg-light dark:group-hover:text-kod-bg-darker transition-colors">
+                        <label class="text-sm font-medium text-white dark:text-kod-bg-darker group-hover:text-kod-bg-light dark:group-hover:text-kod-bg-darker transition-colors">
                             <span>Dark Mode</span>
                         </label>
                     </div>
-                    <button 
-                        @click="toggleDarkMode" 
-                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
+                    <button
+                        @click="toggleDarkMode"
+                        class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
                         :class="isDarkMode ? 'bg-kod hover:bg-kod-dark' : 'bg-kod-dark hover:bg-kod'"
                     >
                         <span class="sr-only">Toggle Dark Mode</span>
-                        <span 
+                        <span
                             class="pointer-events-none relative inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
                             :class="isDarkMode ? 'translate-x-4' : 'translate-x-0'"
                         ></span>
                     </button>
                 </div>
-                
+
                 <!-- Matrix Animation Toggle -->
                 <div class="flex items-center justify-between group">
                     <div class="flex items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="h-4 w-4 mr-2 text-white dark:text-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="h-4 w-4 mr-2 text-white dark:text-kod-bg-darker">
                             <style>
                                 @keyframes fall {
                                     0% { transform: translateY(-50%); opacity: 0.1; }
@@ -92,17 +92,17 @@
                             <text x="18" y="0" class="matrix-char char3">0</text>
                             <text x="24" y="0" class="matrix-char char4">ナ</text>
                         </svg>
-                        <label class="text-sm font-medium text-white dark:text-gray-700 group-hover:text-kod-bg-light dark:group-hover:text-kod-bg-darker transition-colors">
+                        <label class="text-sm font-medium text-white dark:text-kod-bg-darker group-hover:text-kod-bg-light dark:group-hover:text-kod-bg-darker transition-colors">
                             Kod Effect
                         </label>
                     </div>
-                    <button 
-                        @click="toggleMatrix" 
-                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
+                    <button
+                        @click="toggleMatrix"
+                        class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ease-in-out duration-200 focus:outline-none"
                         :class="isMatrixEnabled ? 'bg-kod hover:bg-kod-dark' : 'bg-kod-dark hover:bg-kod'"
                     >
                         <span class="sr-only">Toggle Matrix Effect</span>
-                        <span 
+                        <span
                             class="pointer-events-none relative inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
                             :class="isMatrixEnabled ? 'translate-x-4' : 'translate-x-0'"
                         ></span>

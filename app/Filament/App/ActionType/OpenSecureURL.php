@@ -11,8 +11,8 @@ use App\Rules\ValidateUrlWithDomain;
 use App\Services\UrlParser;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -102,7 +102,7 @@ final class OpenSecureURL implements ActionTypeInterface
     {
         return [
             TextInput::make('secure_url')
-                ->extraInputAttributes(['name' => 'mountedTableActionsData.0.secure_url'])
+                ->extraInputAttributes(['name' => 'mountedActions.0.data.secure_url'])
                 ->extraAlpineAttributes(['@input' => 'event.target.value = event.target.value.replace(/\s+/g, "")'])
                 ->autocapitalize(false)
                 ->afterStateUpdated(function (Set $set, Get $get, $state) use ($ownerRecord): void {
@@ -175,22 +175,22 @@ final class OpenSecureURL implements ActionTypeInterface
             ($kod->preset->prefix ? $kod->preset->prefix.$kod->action->value : $kod->action->value.$kod->preset->suffix) :
             $kod->action->value;
         $hostName = UrlParser::urlToHost('https://'.$fullUrl);
-        
+
         // Check for preset's image first
         if ($kod->preset_id && $kod->preset->sub) {
-            $imagePath = 'ui/presets/' . strtolower($kod->preset->sub) . '.svg';
+            $imagePath = 'ui/presets/'.mb_strtolower((string) $kod->preset->sub).'.svg';
             if (Storage::exists($imagePath)) {
                 return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($imagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }
         }
-        
-        if ($hostName) {
-            $domainImagePath = 'ui/presets/' . strtolower($hostName) . '.svg';
+
+        if ($hostName !== '' && $hostName !== '0') {
+            $domainImagePath = 'ui/presets/'.mb_strtolower($hostName).'.svg';
             if (Storage::exists($domainImagePath)) {
                 return Blade::render('<span class="inline-flex items-center">Go to '.$hostName.' <img src="'.Storage::url($domainImagePath).'" alt="'.$hostName.'" class="ml-2 h-4 w-4" /></span>');
             }
         }
-        
+
         // Fallback to just text if no image is available
         return 'Go to '.$hostName;
     }

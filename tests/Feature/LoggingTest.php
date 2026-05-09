@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ActionType;
 use App\Livewire\Hub;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
@@ -181,7 +182,7 @@ it('record active kod/hub - link', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);
@@ -228,7 +229,7 @@ it('record active kod/hub with passcode/password - link', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);
@@ -258,7 +259,7 @@ it('record active kod/hub with passcode/password - search', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);
@@ -318,7 +319,7 @@ it('handles session based logging correctly', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'Session Action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);
@@ -357,7 +358,7 @@ it('logs authentication timestamps correctly', function (): void {
         'passcode' => Hash::make('1234'),
     ])->actions()->create([
         'name' => 'Secure Action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);

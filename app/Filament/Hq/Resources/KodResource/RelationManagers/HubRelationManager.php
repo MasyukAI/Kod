@@ -4,17 +4,27 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources\KodResource\RelationManagers;
 
+use App\Models\Kod;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 final class HubRelationManager extends RelationManager
 {
     protected static string $relationship = 'hub';
 
+    #[Override]
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
+        if (! $ownerRecord instanceof Kod) {
+            return false;
+        }
+
         return $ownerRecord->parent_id === null;
     }
 
@@ -22,19 +32,19 @@ final class HubRelationManager extends RelationManager
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('kod')->label('Kod'),
-                Tables\Columns\TextColumn::make('name')->label('Name'),
-                Tables\Columns\TextColumn::make('status')->label('Status'),
-                Tables\Columns\TextColumn::make('created_at')->dateTime()->label('Created At'),
+                TextColumn::make('kod')->label('Kod'),
+                TextColumn::make('name')->label('Name'),
+                TextColumn::make('status')->label('Status'),
+                TextColumn::make('created_at')->dateTime()->label('Created At'),
             ])
             ->filters([])
             ->headerActions([])
-            ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                ViewAction::make(),
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                DeleteBulkAction::make(),
             ]);
     }
 }

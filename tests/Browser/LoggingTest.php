@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ActionType;
 use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use Laravel\Dusk\Browser;
@@ -17,7 +18,7 @@ it('log update hub accessed_at/authenticated_at - link', function (): void {
 
     $action = $kod->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -66,7 +67,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - link', function ()
 
     $action = $kod->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -113,7 +114,7 @@ it('log update hub accessed_at/authenticated_at - search', function (): void {
 
     $action = $kod->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -171,7 +172,7 @@ it('log update kod searched_at/accessed_at/authenticated_at - search', function 
 
     $action = $kod->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);

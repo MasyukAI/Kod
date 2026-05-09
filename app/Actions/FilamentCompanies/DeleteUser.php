@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\FilamentCompanies;
 
+use App\Models\Company;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -46,7 +47,9 @@ final readonly class DeleteUser implements DeletesUsers
         $user->companies()->detach();
 
         $user->ownedCompanies->each(function ($company): void {
-            $this->deletesCompanies->delete($company);
+            if ($company instanceof Company) {
+                $this->deletesCompanies->delete($company);
+            }
         });
     }
 }

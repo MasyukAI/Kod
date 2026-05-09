@@ -1,9 +1,16 @@
-@import '/vendor/filament/filament/resources/css/theme.css';
-@import '../panel.css';
-@import '../../utilities.css';
+@import '../theme/index.css';
 @import url('https://rsms.me/inter/inter.css');
 
-@config 'tailwind.config.js';
+@import 'tailwindcss';
+
+@source '../../../../app/Filament/Directory';
+@source '../../../../resources/views/filament/directory';
+@source '../../../../resources/views/**/*.blade.php';
+@source '../../../../node_modules/flowbite/**/*.js';
+@source '../../../../vendor/filament/**/*.blade.php';
+@source '../../../../vendor/codewithdennis/filament-simple-alert/resources/**/*.blade.php';
+@source '../../../../vendor/guava/filament-knowledge-base/resources/**/*.blade.php';
+@source '../../../../vendor/guava/filament-knowledge-base/src/**/*.php';
 
 .sticky-bar {
     align-items: center;
@@ -15,7 +22,7 @@
     position: fixed;
     width: 100%;
     z-index: 10;
-    @apply lg:text-xs xl:text-sm text-[10px] !important;
+    @apply lg:text-xs! xl:text-sm! text-[10px]!;
 }
 
 .left-side, .right-side {

@@ -1,6 +1,6 @@
-<div class="bg-gradient-to-r from-blue-500 to-indigo-500 p-1 rounded-2xl shadow-xl mb-6">
+<div class="bg-linear-to-r from-blue-500 to-indigo-500 p-1 rounded-2xl shadow-xl mb-6">
     <x-filament::card class="bg-white dark:bg-gray-800 border-0 h-full">
-        <h3 class="text-xl font-bold bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent mb-6">
+        <h3 class="text-xl font-bold bg-linear-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent mb-6">
             1) Quick Copy &amp; Share Links
         </h3>
 
@@ -12,7 +12,7 @@
             <div>
                 <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Kod in Angle Brackets</label>
                 <div class="flex items-center space-x-3">
-                    <div class="relative flex-grow">
+                    <div class="relative grow">
                         <input
                             type="text"
                             class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border-2 border-gray-200 dark:border-gray-600 rounded-lg shadow-sm focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 font-mono text-gray-800 dark:text-gray-200"
@@ -40,7 +40,7 @@
             <div>
                 <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Kod Link</label>
                 <div class="flex items-center space-x-3">
-                    <div class="relative flex-grow group">
+                    <div class="relative grow group">
                         <input
                             type="text"
                             class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border-2 border-gray-200 dark:border-gray-600 rounded-lg shadow-sm focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 font-mono text-gray-800 dark:text-gray-200"
@@ -69,7 +69,7 @@
                 <div>
                     <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Hub</label>
                     <div class="flex items-center space-x-3">
-                        <div class="relative flex-grow">
+                        <div class="relative grow">
                             <input
                                 type="text"
                                 class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border-2 border-gray-200 dark:border-gray-600 rounded-lg shadow-sm focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 font-mono text-gray-800 dark:text-gray-200"
@@ -97,7 +97,7 @@
                 <div>
                     <label class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Hub Link</label>
                     <div class="flex items-center space-x-3">
-                        <div class="relative flex-grow">
+                        <div class="relative grow">
                             <input
                                 type="text"
                                 class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border-2 border-gray-200 dark:border-gray-600 rounded-lg shadow-sm focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 font-mono text-gray-800 dark:text-gray-200"
@@ -133,7 +133,7 @@
                                 $subId = "subLink$loop->index";
                             @endphp
                             <div class="flex items-center space-x-3">
-                                <div class="relative flex-grow">
+                                <div class="relative grow">
                                     <input
                                         type="text"
                                         class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border-2 border-gray-200 dark:border-gray-600 rounded-lg shadow-sm focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 font-mono text-gray-800 dark:text-gray-200"

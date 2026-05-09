@@ -16,7 +16,13 @@ final class ResolveSocialiteUser implements ResolvesSocialiteUsers
      */
     public function resolve(string $provider): User
     {
-        $user = Socialite::driver($provider)->with(['prompt' => 'select_account'])->user();
+        $driver = Socialite::driver($provider);
+
+        if (method_exists($driver, 'with')) {
+            $driver = $driver->with(['prompt' => 'select_account']);
+        }
+
+        $user = $driver->user();
 
         if (Feature::GenerateMissingEmails->isEnabled()) {
             $user->email = $user->getEmail() ?? ("{$user->id}@{$provider}".config('app.domain'));

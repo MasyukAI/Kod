@@ -22,7 +22,7 @@ final readonly class OcrService
     {
         $mime = $file->getMimeType();
 
-        throw_unless(in_array($mime, $this->getAcceptableMimes(), true), new RuntimeException('Unsupported file format : '.$mime));
+        throw_unless(in_array($mime, $this->getAcceptableMimes(), true), RuntimeException::class, 'Unsupported file format : '.$mime);
 
         try {
             $imageContent = $file->get();
@@ -85,7 +85,7 @@ final readonly class OcrService
 
     private function extractKodsFromText(?string $texts): array
     {
-        if ($texts === null || $texts === '' || $texts === '0') {
+        if (in_array($texts, [null, '', '0'], true)) {
             return [];
         }
 

@@ -1,9 +1,12 @@
-@import '/vendor/filament/filament/resources/css/theme.css';
-@import '../panel.css';
-@import '../../utilities.css';
+@import '../theme/index.css';
+@import url('https://rsms.me/inter/inter.css');
 @import '../app/app.css';
 
-@config 'tailwind.config.js';
+@source '../../../../app/Filament/Hq';
+@source '../../../../resources/views/filament/hq';
+@source '../../../../vendor/filament/**/*.blade.php';
+
+/* Custom panel styles */
 
 .qr-left .fi-fo-component-ctn {
     grid-template-columns: auto !important;

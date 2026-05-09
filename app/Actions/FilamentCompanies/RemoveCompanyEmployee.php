@@ -28,7 +28,7 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
 
         $company->removeUser($companyEmployee);
 
-        CompanyEmployeeRemoved::dispatch($company, $companyEmployee);
+        event(new CompanyEmployeeRemoved($company, $companyEmployee));
     }
 
     /**
@@ -39,7 +39,7 @@ final class RemoveCompanyEmployee implements RemovesCompanyEmployees
     private function authorize(User $user, Company $company, User $companyEmployee): void
     {
         throw_if(! Gate::forUser($user)->check('removeCompanyEmployee', $company) &&
-            $user->id !== $companyEmployee->id, new AuthorizationException);
+            $user->id !== $companyEmployee->id, AuthorizationException::class);
     }
 
     /**

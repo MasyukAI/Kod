@@ -7,15 +7,15 @@ namespace App\Services;
 use App\Models\Kod;
 use Illuminate\Support\Str;
 
-final class DirectoryBuilder
+final readonly class DirectoryBuilder
 {
     private const string HEADER_BASE = 'hubs-header';
 
     private const string FOOTER_BASE = 'hubs-footer';
 
     public function __construct(
-        protected Kod $kod,
-        protected string $type // 'header' or 'footer'
+        private Kod $kod,
+        private string $type // 'header' or 'footer'
     ) {}
 
     public function __invoke(): string

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
 	'AF' => 'আফগানিস্তান',
 	'AX' => 'এল্যান্ড দ্বীপপুঞ্জ',

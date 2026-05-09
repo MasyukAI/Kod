@@ -9,9 +9,9 @@ use InvalidArgumentException;
 use LogicException;
 use Throwable;
 
-final class ActionTypeParser
+final readonly class ActionTypeParser
 {
-    public function __construct(protected string $actionType) {}
+    public function __construct(private string $actionType) {}
 
     /**
      * @throws Throwable
@@ -20,11 +20,11 @@ final class ActionTypeParser
     {
         $className = 'App\\Filament\\App\\ActionType\\'.str_replace(' ', '', $this->actionType);
 
-        throw_unless(class_exists($className), new InvalidArgumentException("Class $className does not exist."));
+        throw_unless(class_exists($className), InvalidArgumentException::class, "Class $className does not exist.");
 
         $instance = new $className;
 
-        throw_unless($instance instanceof ActionTypeInterface, new LogicException("Class $className must implement ActionTypeInterface."));
+        throw_unless($instance instanceof ActionTypeInterface, LogicException::class, "Class $className must implement ActionTypeInterface.");
 
         return $instance;
     }

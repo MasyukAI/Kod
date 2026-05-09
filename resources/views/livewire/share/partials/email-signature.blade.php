@@ -1,6 +1,6 @@
-<div class="bg-gradient-to-r from-orange-500 to-amber-500 p-1 rounded-2xl shadow-xl mb-6">
+<div class="bg-linear-to-r from-orange-500 to-amber-500 p-1 rounded-2xl shadow-xl mb-6">
     <x-filament::card class="bg-white dark:bg-gray-800 border-0 h-full">
-        <h3 class="text-xl font-bold bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent mb-4">
+        <h3 class="text-xl font-bold bg-linear-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent mb-4">
             5) Email Signature
         </h3>
         <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">

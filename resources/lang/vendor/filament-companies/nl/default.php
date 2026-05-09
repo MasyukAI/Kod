@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 // Repository: filament-companies
 // Dutch language file
-
 return [
     'fields' => [
         'code' => 'Code',

@@ -20,8 +20,6 @@ final class VerifyNewEmail extends Mailable implements ShouldQueue
 
     /**
      * Create a new message instance.
-     *
-     * @return void
      */
     public function __construct(public PendingUserEmail $pendingUserEmail) {}
 

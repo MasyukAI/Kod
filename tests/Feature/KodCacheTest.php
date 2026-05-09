@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ActionType;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use App\Models\User;
@@ -28,7 +29,7 @@ it('caches kod queries correctly', function (): void {
 
     $kod->actions()->create([
         'name' => 'Cached Action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);
@@ -86,7 +87,7 @@ it('prefetches http urls correctly', function (): void {
 
     $action = $kod->actions()->create([
         'name' => 'Prefetch Action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);
@@ -112,7 +113,7 @@ it('handles cache for complex kods', function (): void {
 
     $kod->actions()->create([
         'name' => 'Complex Action',
-        'action_type_id' => App\Enums\ActionType::getId('Open Secure URL'),
+        'action_type_id' => ActionType::getId('Open Secure URL'),
         'is_active' => true,
         'value' => 'www.example.com',
     ]);

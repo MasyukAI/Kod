@@ -9,11 +9,10 @@ use App\Notifications\ResetPasswordNotification;
 use DanHarrin\LivewireRateLimiting\Exceptions\TooManyRequestsException;
 use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
-use Filament\Pages\Auth\PasswordReset\RequestPasswordReset as BaseRequestPasswordReset;
 use Illuminate\Support\Facades\Password;
 use Override;
 
-final class RequestPasswordReset extends BaseRequestPasswordReset
+final class RequestPasswordReset extends \Filament\Auth\Pages\PasswordReset\RequestPasswordReset
 {
     #[Override]
     public function request(): void

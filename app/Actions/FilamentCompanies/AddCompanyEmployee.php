@@ -32,14 +32,14 @@ final class AddCompanyEmployee implements AddsCompanyEmployees
 
         $newCompanyEmployee = FilamentCompanies::findUserByEmailOrFail($email);
 
-        AddingCompanyEmployee::dispatch($company, $newCompanyEmployee);
+        event(new AddingCompanyEmployee($company, $newCompanyEmployee));
 
         $company->users()->attach(
             $newCompanyEmployee,
             ['id' => Str::ulid(), 'role' => $role]
         );
 
-        CompanyEmployeeAdded::dispatch($company, $newCompanyEmployee);
+        event(new CompanyEmployeeAdded($company, $newCompanyEmployee));
     }
 
     /**

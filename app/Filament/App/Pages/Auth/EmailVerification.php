@@ -6,7 +6,7 @@ namespace App\Filament\App\Pages\Auth;
 
 use App\Notifications\VerifyEmailNotification;
 use Exception;
-use Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
+use Filament\Auth\Pages\EmailVerification\EmailVerificationPrompt;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Override;
 

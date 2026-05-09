@@ -74,10 +74,10 @@ final class DownloadIp2locationDatabaseDirect extends Command
     private function checkRequirements(): void
     {
         $this->components->task('Checking requirements', function (): true {
-            throw_unless(extension_loaded('zip'), new RuntimeException('PHP ZIP extension is not installed'));
+            throw_unless(extension_loaded('zip'), RuntimeException::class, 'PHP ZIP extension is not installed');
 
             $downloadUrl = Config::get('ip2location.download_url');
-            throw_if(empty($downloadUrl), new RuntimeException('IP2Location download URL is not configured'));
+            throw_if(empty($downloadUrl), RuntimeException::class, 'IP2Location download URL is not configured');
 
             return true;
         });
@@ -88,11 +88,11 @@ final class DownloadIp2locationDatabaseDirect extends Command
         $this->components->task('Downloading database', function (): true {
             $response = Http::get(Config::get('ip2location.download_url_direct'));
 
-            throw_if($response->failed(), new RuntimeException('Failed to download database'));
+            throw_if($response->failed(), RuntimeException::class, 'Failed to download database');
 
             $content = $response->body();
 
-            throw_if(mb_strlen($content) < 102400, new RuntimeException('Invalid database file size'));
+            throw_if(mb_strlen($content) < 102400, RuntimeException::class, 'Invalid database file size');
 
             File::put($this->tempPath.'/database.zip', $content);
 
@@ -105,14 +105,14 @@ final class DownloadIp2locationDatabaseDirect extends Command
         $this->components->task('Extracting database', function (): true {
             $zip = new ZipArchive;
 
-            throw_if($zip->open($this->tempPath.'/database.zip') !== true, new RuntimeException('Failed to open downloaded file'));
+            throw_if($zip->open($this->tempPath.'/database.zip') !== true, RuntimeException::class, 'Failed to open downloaded file');
 
             $zip->extractTo($this->tempPath);
             $zip->close();
 
             $binFiles = glob($this->tempPath.'/*.BIN');
 
-            throw_if($binFiles === [] || $binFiles === false, new RuntimeException('No BIN file found in archive'));
+            throw_if($binFiles === [] || $binFiles === false, RuntimeException::class, 'No BIN file found in archive');
 
             return true;
         });

@@ -21,6 +21,8 @@ final class UpdateConnectedAccount implements UpdatesConnectedAccounts
     {
         Gate::forUser($user)->authorize('update', $connectedAccount);
 
+        $providerUserData = get_object_vars($providerUser);
+
         $connectedAccount->forceFill([
             'provider' => mb_strtolower($provider),
             'provider_id' => $providerUser->getId(),
@@ -28,10 +30,10 @@ final class UpdateConnectedAccount implements UpdatesConnectedAccounts
             'nickname' => $providerUser->getNickname(),
             'email' => $providerUser->getEmail(),
             'avatar_path' => $providerUser->getAvatar(),
-            'token' => $providerUser->token,
-            'secret' => $providerUser->tokenSecret ?? null,
-            'refresh_token' => $providerUser->refreshToken ?? null,
-            'expires_at' => property_exists($providerUser, 'expiresIn') ? now()->addSeconds($providerUser->expiresIn) : null,
+            'token' => $providerUserData['token'] ?? null,
+            'secret' => $providerUserData['tokenSecret'] ?? null,
+            'refresh_token' => $providerUserData['refreshToken'] ?? null,
+            'expires_at' => isset($providerUserData['expiresIn']) ? now()->addSeconds((int) $providerUserData['expiresIn']) : null,
         ])->save();
 
         return $connectedAccount;

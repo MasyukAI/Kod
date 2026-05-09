@@ -92,6 +92,7 @@ final class Company extends FilamentCompaniesCompany implements AuditableContrac
      *
      * @return array<string, string>
      */
+    #[Override]
     protected function casts(): array
     {
         return [

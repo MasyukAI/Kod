@@ -2,12 +2,14 @@
 @import 'https://unpkg.com/grapesjs/dist/css/grapes.min.css';
 @import 'https://unpkg.com/grapick/dist/grapick.min.css';
 @import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css';
+@import './tw.css';
 
-/* Tailwind imports */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@tailwind variants;
+@source '/vendor/filament/**/*.blade.php';
+@source '/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '/storage/framework/views/*.php';
+@source '/resources/**/*.blade.php';
+@source '/resources/**/*.js';
+
 
 /* Base reset styles */
 *,::after,::before,::backdrop,::file-selector-button {

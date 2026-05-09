@@ -1,0 +1,87 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import './form/index.css';
+@import './notification/index.css';
+@import './panel/index.css';
+@import './support/index.css';
+@import './table/index.css';
+@import './widget/index.css';
+
+.fi-simple-main,
+.fi-topbar,
+.fi-sidebar,
+.fi-sidebar-header,
+.fi-modal-window,
+.fi-section-content-ctn,
+.fi-ta-header-ctn {
+    @apply dark:!bg-[#081c15] !bg-[#b7e4c7];
+}
+
+.fi-ta-record {
+    @apply bg-white dark:bg-[#081c15];
+}
+
+.fi-ta-content,
+.fi-ta-header-toolbar,
+.fi-pagination,
+.fi-ta-content-grid {
+    @apply dark:!bg-[#081c15] !bg-[#b7e4c7];
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-icon,
+.fi-topbar-item.fi-active .fi-topbar-item-label {
+    @apply dark:text-primary-400 text-primary-900;
+}
+
+.fi-ta-header {
+    @apply dark:!bg-[#081c15] !bg-[#95d5b2];
+}
+
+.fi-dropdown-panel {
+    @apply dark:!bg-[#1b4332];
+}
+
+.fi-ta-content > div:first-child {
+    @apply dark:!bg-[#1b4332];
+}
+
+.fi-ta-filter-indicators {
+    @apply dark:!bg-[#143109];
+}
+
+.fi-no-notification {
+    @apply dark:!bg-[#d8f3dc] !bg-[#1b4332];
+}
+
+.fi-no-notification-title {
+    @apply dark:!text-[#081c15] !text-white;
+}
+
+.fi-no-notification-body {
+    @apply dark:!text-[#1b4332] !text-gray-200;
+}
+
+.fi-no-notification-icon {
+    @apply dark:!text-[#2d6a4f];
+}
+
+.fi-body.fi-panel-app,
+.fi-main-ctn {
+    @apply dark:bg-[#002921] bg-[#d8f3dc];
+}
+
+.fi-modal-close-overlay {
+    @apply backdrop-blur-sm;
+}
+
+#qr-tabs .fi-tabs {
+    @apply dark:!bg-[#081c15] !bg-[#95d5b2];
+}
+
+.apexcharts-xaxis-label, .apexcharts-yaxis-label {
+    fill: currentColor !important;
+    @apply dark:!text-white !text-black;
+}
+
+.apexcharts-legend-text {
+    @apply !text-black dark:!text-white;
+}

@@ -2,7 +2,12 @@
 
 declare(strict_types=1);
 
-pest()->extend(Tests\DuskTestCase::class)
+use Tests\DuskTestCase;
+use Tests\TestCase;
+
+require_once __DIR__.'/Feature/TestHelpers.php';
+
+pest()->extend(DuskTestCase::class)
 //  ->use(Illuminate\Foundation\Testing\DatabaseMigrations::class)
     ->in('Browser');
 
@@ -17,7 +22,7 @@ pest()->extend(Tests\DuskTestCase::class)
 |
 */
 
-pest()->extend(Tests\TestCase::class)
+pest()->extend(TestCase::class)
     ->in('Feature', 'Unit');
 
 /*

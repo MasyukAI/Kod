@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
+use App\Livewire\App\QrKod;
 use App\Models\Kod;
 use App\Models\Qr;
 use Illuminate\View\View;
@@ -87,7 +88,7 @@ final class Share extends Component
     // Generate QR code for the Kod URL using QrKod component
     public function getKodQrCode()
     {
-        $qrComponent = new App\QrKod();
+        $qrComponent = new QrKod();
         $qrComponent->record = $this->record;
         $qrComponent->is_hub = false;
         $qrComponent->link = "https://kod.to/{$this->record->kod}";
@@ -126,7 +127,7 @@ final class Share extends Component
     // Generate QR code for the Hub URL using QrKod component
     public function getHubQrCode()
     {
-        $qrComponent = new App\QrKod();
+        $qrComponent = new QrKod();
         $qrComponent->record = $this->record;
         $qrComponent->is_hub = true;
         $qrComponent->link = "https://kod.to/@{$this->record->kod}";

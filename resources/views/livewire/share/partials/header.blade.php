@@ -1,7 +1,7 @@
-<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-1 rounded-2xl shadow-xl mb-6">
+<div class="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 p-1 rounded-2xl shadow-xl mb-6">
     <x-filament::card class="bg-white dark:bg-gray-800 border-0 h-full">
         <div class="space-y-3">
-            <h2 class="text-3xl font-black bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+            <h2 class="text-3xl font-black bg-linear-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
                 Share Your Kod: {{ $record->name }}
             </h2>
             <p class="text-lg text-gray-700 dark:text-gray-300">

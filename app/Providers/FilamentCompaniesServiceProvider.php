@@ -19,25 +19,27 @@ use App\Actions\FilamentCompanies\UpdateCompanyName;
 use App\Actions\FilamentCompanies\UpdateConnectedAccount;
 use App\Actions\FilamentCompanies\UpdateUserPassword;
 use App\Actions\FilamentCompanies\UpdateUserProfileInformation;
-use App\Filament\App\Resources\KodResource;
+use App\Filament\App\Resources\Kods\KodResource;
 use App\Livewire\Account\SetPassword;
 use App\Livewire\Account\UpdateProfileInformation;
 use App\Livewire\Account\UpdateUserSettings;
 use App\Models\Company;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use BezhanSalleh\FilamentShield\Middleware\SyncShieldTenant;
-use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Exception;
+use Filament\Actions\Action;
 use Filament\Enums\ThemeMode;
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Navigation\MenuItem;
+use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets;
+use Filament\Widgets\AccountWidget;
+use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -64,6 +66,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
     {
         return $panel
             ->id('company')
+            // ->default()
             ->domain(config('filament.team_domain'))
             ->path('')
             ->brandLogoHeight('2.5rem')
@@ -98,10 +101,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                     ->modals()
                     ->socialite(
                         providers: [
-                            //                            Provider::Github,
                             Provider::Google,
-                            //                            Provider::Facebook,
-                            //                            Provider::TwitterOAuth2,
                         ],
                         features: [
                             Feature::RememberSession,
@@ -112,13 +112,6 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                         ],
                     ),
                 FilamentShieldPlugin::make(),
-                FilamentDeveloperLoginsPlugin::make()
-                    ->switchable(false)
-                    ->enabled(app()->environment('local'))
-                    ->users([
-                        'Super' => 'super@kod.to',
-                        'User' => 'user@kod.to',
-                    ]),
             ])
             ->tenant(Company::class)
             ->tenantProfile(CompanySettings::class)
@@ -131,17 +124,19 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
             ->resources([
                 KodResource::class,
             ])
+            ->pages([
+                Dashboard::class,
+            ])
             ->userMenuItems([
-                'profile' => MenuItem::make()
-                    ->label('Profile')
+                'profile' => Action::make('Profile')
                     ->icon('heroicon-o-user-circle')
-                    ->url(static fn () => route(Profile::getRouteName(panel: 'app'))),
+                    ->url(static fn (): string => route(Profile::getRouteName(Filament::getPanel('app')))),
             ])
             ->authGuard('web')
             ->discoverWidgets(in: app_path('Filament/Company/Widgets'), for: 'App\\Filament\\Company\\Widgets')
             ->widgets([
-                Widgets\AccountWidget::class,
-                Widgets\FilamentInfoWidget::class,
+                AccountWidget::class,
+                FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -166,8 +161,7 @@ final class FilamentCompaniesServiceProvider extends PanelProvider
                 fn (): string => Blade::render("@vite('resources/js/app.js')")
             )
             ->databaseTransactions()
-            ->viteTheme('resources/css/filament/company/theme.css')
-            ->spa();
+            ->viteTheme('resources/css/filament/company/theme.css');
     }
 
     /**

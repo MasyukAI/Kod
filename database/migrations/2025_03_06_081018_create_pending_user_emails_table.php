@@ -6,7 +6,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-final class CreatePendingUserEmailsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -30,4 +30,4 @@ final class CreatePendingUserEmailsTable extends Migration
     {
         Schema::dropIfExists('pending_user_emails');
     }
-}
+};

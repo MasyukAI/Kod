@@ -6,7 +6,7 @@
     width="max-w-[90vw] sm:max-w-md md:max-w-prose"
 >
     <x-slot name="heading">
-        <span class="text-gray-700 dark:text-white">Upload Image / File</span>
+        <span class="text-black/80 dark:text-white font-semibold">Upload Image / File</span>
     </x-slot>
 
     <div class="space-y-6">

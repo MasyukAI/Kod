@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace App\Filament\Hq\Resources;
 
-use App\Filament\Hq\Resources\ReservedKodResource\Pages;
+use App\Filament\Hq\Resources\ReservedKodResource\Pages\CreateReservedKod;
+use App\Filament\Hq\Resources\ReservedKodResource\Pages\EditReservedKod;
+use App\Filament\Hq\Resources\ReservedKodResource\Pages\ListReservedKods;
 use App\Models\ReservedKod;
-use Filament\Forms;
-use Filament\Forms\Form;
+use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Override;
 
@@ -17,30 +23,30 @@ final class ReservedKodResource extends Resource
 {
     protected static ?string $model = ReservedKod::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     #[Override]
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('user_id')
+        return $schema
+            ->components([
+                TextInput::make('user_id')
                     ->numeric()
                     ->default(null),
-                Forms\Components\TextInput::make('kod')
+                TextInput::make('kod')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('country')
+                TextInput::make('country')
                     ->maxLength(2)
                     ->default(null),
-                Forms\Components\TextInput::make('reason')
+                TextInput::make('reason')
                     ->maxLength(255)
                     ->default(null),
-                Forms\Components\TextInput::make('price')
+                TextInput::make('price')
                     ->numeric()
                     ->default(null)
                     ->prefix('$'),
-                Forms\Components\TextInput::make('min_price')
+                TextInput::make('min_price')
                     ->numeric()
                     ->default(null),
             ]);
@@ -51,26 +57,26 @@ final class ReservedKodResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('user_id')
+                TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('kod')
+                TextColumn::make('kod')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('country')
+                TextColumn::make('country')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('reason')
+                TextColumn::make('reason')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('price')
+                TextColumn::make('price')
                     ->money()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('min_price')
+                TextColumn::make('min_price')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -78,12 +84,12 @@ final class ReservedKodResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -100,9 +106,9 @@ final class ReservedKodResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListReservedKods::route('/'),
-            'create' => Pages\CreateReservedKod::route('/create'),
-            'edit' => Pages\EditReservedKod::route('/{record}/edit'),
+            'index' => ListReservedKods::route('/'),
+            'create' => CreateReservedKod::route('/create'),
+            'edit' => EditReservedKod::route('/{record}/edit'),
         ];
     }
 }

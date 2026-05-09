@@ -7,7 +7,7 @@ namespace App\Filament\Hq\Resources\RoleResource\Pages;
 use App\Filament\Hq\Resources\RoleResource;
 use App\Models\Role;
 use BezhanSalleh\FilamentShield\Support\Utils;
-use Filament\Actions;
+use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -22,10 +22,11 @@ final class EditRole extends EditRecord
 
     protected static string $resource = RoleResource::class;
 
+    #[Override]
     protected function getActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 

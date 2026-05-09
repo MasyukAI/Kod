@@ -6,11 +6,10 @@ namespace App\Filament\App\ActionType;
 
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
-use Filament\Forms\Get;
-use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Storage;
 use FilamentTiptapEditor\Enums\TiptapOutput;
 use FilamentTiptapEditor\TiptapEditor;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Storage;
 
 final class DisplayMessage implements ActionTypeInterface
 {
@@ -24,14 +23,14 @@ final class DisplayMessage implements ActionTypeInterface
     public static function getFields($ownerRecord): array
     {
         return [
-            TiptapEditor::make('message')
-                ->directory("kods/$ownerRecord->id/actions")
-                ->output(TiptapOutput::Json)
-                ->extraInputAttributes(['style' => 'min-height: 12rem;'])
-                ->label('Message')
-                ->columnSpanFull()
-                ->required()
-                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
+            //            TiptapEditor::make('message')
+            //                ->directory("kods/$ownerRecord->id/actions")
+            //                ->output(TiptapOutput::Json)
+            //                ->extraInputAttributes(['style' => 'min-height: 12rem;'])
+            //                ->label('Message')
+            //                ->columnSpanFull()
+            //                ->required()
+            //                ->visible(fn (Get $get): bool => self::visibleTo($get('action_type'))),
         ];
     }
 

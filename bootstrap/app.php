@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\ApplyUserSettings;
+use Filament\Http\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,14 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: [
             '/',
         ]);
-        $middleware->append(App\Http\Middleware\ApplyUserSettings::class);
+        $middleware->append(ApplyUserSettings::class);
         $middleware->replace(
-            Illuminate\Http\Middleware\TrustProxies::class,
+            TrustProxies::class,
             Monicahq\Cloudflare\Http\Middleware\TrustProxies::class
         );
         $middleware->alias([
-            'apply.settings' => App\Http\Middleware\ApplyUserSettings::class,
-            'auth' => Filament\Http\Middleware\Authenticate::class,
+            'apply.settings' => ApplyUserSettings::class,
+            'auth' => Authenticate::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

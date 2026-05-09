@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Livewire\Charts;
 
-use App\Filament\App\Resources\KodResource\Widgets\BaseMatrixTheme;
+use App\Filament\App\Resources\Kods\Widgets\BaseMatrixTheme;
 use App\Models\Kod;
 use App\Models\KodLog;
 use Filament\Forms\Components\DatePicker;
+use Filament\Schemas\Schema;
 use Flowframe\Trend\Trend;
 use Flowframe\Trend\TrendValue;
-use Illuminate\Support\Carbon;
 
 final class HubDailyAccessed extends BaseMatrixTheme
 {
@@ -18,15 +18,18 @@ final class HubDailyAccessed extends BaseMatrixTheme
 
     public ?string $filter = null;
 
+    /** @var array{date_start?: string, date_end?: string} */
+    public array $filterFormData = [];
+
     protected static ?string $chartId = 'user-kod-accesses-chart';
 
     protected static ?string $heading = 'Hub Daily Accessed';
 
-    protected static ?string $pollingInterval = null;
+    //    protected static ?string $pollingInterval = null;
 
     public function defineChartData(): array
     {
-        $this->filter = (string) Carbon::now()->month;
+        $this->filter = (string) \Illuminate\Support\Facades\Date::now()->month;
 
         $data = Trend::query(
             KodLog::where('kod_id', $this->record->id)
@@ -34,8 +37,8 @@ final class HubDailyAccessed extends BaseMatrixTheme
                 ->where('is_hub', true)
         )
             ->between(
-                start: Carbon::parse($this->filterFormData['date_start'])->startOfDay(),
-                end: Carbon::parse($this->filterFormData['date_end'])->endOfDay(),
+                start: \Illuminate\Support\Facades\Date::parse($this->filterFormData['date_start'])->startOfDay(),
+                end: \Illuminate\Support\Facades\Date::parse($this->filterFormData['date_end'])->endOfDay(),
             )
             ->perDay()
             ->count('id');
@@ -52,9 +55,21 @@ final class HubDailyAccessed extends BaseMatrixTheme
                 ],
             ],
             'xaxis' => [
-                'categories' => $data->map(fn (TrendValue $value): string => Carbon::parse($value->date)->format('j M')),
+                'categories' => $data->map(fn (TrendValue $value): string => \Illuminate\Support\Facades\Date::parse($value->date)->format('j M')),
             ],
         ];
+    }
+
+    public function filtersSchema(Schema $schema): Schema
+    {
+        return $schema->components([
+            DatePicker::make('date_start')
+                ->default(now()->subWeek())
+                ->closeOnDateSelection(),
+            DatePicker::make('date_end')
+                ->default(now())
+                ->closeOnDateSelection(),
+        ]);
     }
 
     protected function getFormSchema(): array

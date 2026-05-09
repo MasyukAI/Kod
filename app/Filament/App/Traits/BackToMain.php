@@ -27,7 +27,7 @@ trait BackToMain
                 ->hidden(fn ($record): bool => $record->parent_id === null)
                 ->label(fn (): HtmlString => new HtmlString(Blade::render('<span class="inline-flex items-center"><span class="align-middle">Back to</span>
                         <x-gmdi-chevron-left-r class="w-6 h-6" /><span class="text-xl align-middle">'.$this->record->primary->fullKod.'</span><x-gmdi-chevron-right-r class="w-6 h-6" /></span>')))
-                ->url(fn ($record) => route('filament.'.Filament::getCurrentPanel()->getId().'.resources.kods.subs',
+                ->url(fn ($record): string => route('filament.'.Filament::getCurrentOrDefaultPanel()->getId().'.resources.kods.subs',
                     [
                         'record' => $record->primary->id,
                         'tenant' => $tenant?->id,

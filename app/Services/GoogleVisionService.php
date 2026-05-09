@@ -30,40 +30,40 @@ final class GoogleVisionService
 
         try {
             // Create image object
-            $image = (new Image())
+            $image = new Image()
                 ->setContent($imageResource);
-            
+
             // Create text detection feature
-            $feature = (new Feature())
+            $feature = new Feature()
                 ->setType(Type::DOCUMENT_TEXT_DETECTION);
-            
+
             // Create image request
-            $request = (new AnnotateImageRequest())
+            $request = new AnnotateImageRequest()
                 ->setImage($image)
                 ->setFeatures([$feature]);
-            
+
             // Create batch request
-            $batchRequest = (new BatchAnnotateImagesRequest())
+            $batchRequest = new BatchAnnotateImagesRequest()
                 ->setRequests([$request]);
 
             // Send request
             $batchResponse = $this->getClient()->batchAnnotateImages($batchRequest);
-            
+
             // Process response
             $responses = $batchResponse->getResponses();
-            if (empty($responses)) {
+            if (count($responses) === 0) {
                 return null;
             }
-            
+
             $response = $responses[0];
             if ($response->hasError()) {
                 $message = $response->getError()->getMessage();
                 Log::error('GoogleVisionService.php: API returned error', ['error' => $message]);
-                throw new RuntimeException('Text Detection Failed: ' . $message);
+                throw new RuntimeException('Text Detection Failed: '.$message);
             }
 
             $texts = $response->getTextAnnotations();
-            $fullText = !empty($texts) ? $texts[0]->getDescription() : '';
+            $fullText = count($texts) === 0 ? '' : $texts[0]->getDescription();
 
             if (! empty($fullText)) {
                 return $fullText;

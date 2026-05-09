@@ -60,7 +60,7 @@ final class DirectoryPanelProvider extends PanelProvider
             ->renderHook(
                 // PanelsRenderHook::BODY_END,
                 PanelsRenderHook::FOOTER,
-                fn () => view('filament.directory.footer')
+                fn (): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('filament.directory.footer')
             )
             ->databaseTransactions()
             ->renderHook(

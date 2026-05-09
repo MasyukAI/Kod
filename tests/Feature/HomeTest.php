@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ActionType;
 use App\Livewire\Kod;
 use App\Models\Kod as KodModel;
 use App\Models\User;
@@ -23,7 +24,7 @@ it('renders the homepage successfully', function (): void {
     $response = $this->get('/');
 
     $response
-        ->assertSeeLivewire(Kod::class)
+        ->assertSee('wire:snapshot', false)
         ->assertStatus(200)
         ->assertSee('img')
         ->assertSeeHtml('dusk="more-than"')
@@ -41,6 +42,16 @@ it('renders the homepage successfully', function (): void {
     expect($html)->toContain('contenteditable')
         ->and($html)->toContain('placeholder="enter kod"')
         ->and($html)->toContain('alt="KOD"');
+});
+
+it('loads filament scripts without referencing legacy static livewire assets', function (): void {
+    $response = $this->get('/');
+
+    $response
+        ->assertOk()
+        ->assertSee('/js/filament/support/support.js', false)
+        ->assertSee('/js/filament/schemas/schemas.js', false)
+        ->assertDontSee('/livewire/livewire.min.js', false);
 });
 
 it('loads page with invalid kod - link', function (): void {
@@ -323,7 +334,7 @@ it('shows green symbols & hint for active kod', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -348,7 +359,7 @@ it('shows green symbols & hint for my/active kod', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);
@@ -374,7 +385,7 @@ it('shows green symbols & hint for my/active/sub kod', function (): void {
         'is_active' => true,
     ])->actions()->create([
         'name' => 'action',
-        'action_type_id' => App\Enums\ActionType::getId('Open URL'),
+        'action_type_id' => ActionType::getId('Open URL'),
         'is_active' => true,
         'value' => 'www.google.com',
     ]);

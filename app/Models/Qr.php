@@ -9,12 +9,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
  * @property Kod $kod
  *
  * @method bool hasMedia(string $collectionName)
- * @method \Spatie\MediaLibrary\MediaCollections\Models\Media getFirstMedia(string $collectionName)
+ * @method Media getFirstMedia(string $collectionName)
  * @method string getFirstMediaUrl(string $collectionName)
  */
 final class Qr extends BaseModel implements HasMedia

@@ -7,9 +7,8 @@ namespace App\Filament\App\ActionType;
 use App\Filament\App\Contracts\ActionTypeInterface;
 use App\Filament\App\Traits\ActionTypeTrait;
 use Filament\Forms\Components\Radio;
-use Filament\Forms\Get;
+use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -71,7 +70,7 @@ final class MakeCall implements ActionTypeInterface
                 ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
-                        ['phone' => 'phone:AUTO,!toll_free'] // AUTO detects country from the phone number
+                        ['phone' => ['phone:AUTO,!toll_free']] // AUTO detects country from the phone number
                     );
 
                     if ($validator->fails()) {
@@ -103,7 +102,7 @@ final class MakeCall implements ActionTypeInterface
                 ->afterStateUpdated(function ($state): void {
                     $validator = Validator::make(
                         ['phone' => $state],
-                        ['phone' => 'phone:toll_free'] // AUTO detects country from the phone number
+                        ['phone' => ['phone:toll_free']] // AUTO detects country from the phone number
                     );
 
                     if ($validator->fails()) {

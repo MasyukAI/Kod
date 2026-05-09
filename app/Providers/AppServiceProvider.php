@@ -23,16 +23,16 @@ use BezhanSalleh\FilamentShield\FilamentShield;
 use BezhanSalleh\PanelSwitch\PanelSwitch;
 use Carbon\CarbonImmutable;
 use Filament\Forms\Components\TextInput;
-use Filament\Http\Responses\Auth\Contracts\LogoutResponse as LogoutResponseContract;
-use Guava\FilamentKnowledgeBase\Filament\Panels\KnowledgeBasePanel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Override;
@@ -45,13 +45,16 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Blade::anonymousComponentPath(resource_path('views/components/layouts'), 'layouts');
+        View::addNamespace('layouts', resource_path('views/components/layouts'));
+
         $this->configureCommands();
         $this->configureModels();
         $this->configureDates();
         $this->configureUrls();
         $this->configureVite();
 
-        app(PermissionRegistrar::class)
+        resolve(PermissionRegistrar::class)
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
@@ -62,14 +65,19 @@ final class AppServiceProvider extends ServiceProvider
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch
-                ->visible(fn (): bool => (bool) auth()->user()->hasAnyRole(['super', 'hq']))
                 ->simple()
-                ->excludes(function (): array {
-                    if (auth()->user()?->hasAnyRole(['super', 'hq'])) {
-                        return ['directory', 'knowledge-base'];
+                ->panels(function (): array {
+                    $user = auth()->user();
+
+                    if (! $user) {
+                        return [];
                     }
 
-                    return ['hq', 'directory', 'knowledge-base'];
+                    if ($user->hasAnyRole(['super', 'hq'])) {
+                        return ['app', 'company', 'hq'];
+                    }
+
+                    return ['app', 'company'];
                 })
                 ->labels([
                     'app' => 'Personal',
@@ -78,7 +86,7 @@ final class AppServiceProvider extends ServiceProvider
                 ]);
         });
 
-        FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
+        resolve(FilamentShield::class)->prohibitDestructiveCommands($this->app->isProduction());
 
         Pivot::unguard();
 
@@ -113,12 +121,12 @@ final class AppServiceProvider extends ServiceProvider
     {
         parent::register();
 
-        KnowledgeBasePanel::configureUsing(
-            fn (KnowledgeBasePanel $panel): KnowledgeBasePanel => $panel
-                ->viteTheme('resources/css/filament/app/theme.css')
-        );
+        //        KnowledgeBasePanel::configureUsing(
+        //            fn (KnowledgeBasePanel $panel): KnowledgeBasePanel => $panel
+        //                ->viteTheme('resources/css/filament/app/theme.css')
+        //        );
 
-        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
+        $this->app->bind(\Filament\Auth\Http\Responses\Contracts\LogoutResponse::class, LogoutResponse::class);
     }
 
     /**

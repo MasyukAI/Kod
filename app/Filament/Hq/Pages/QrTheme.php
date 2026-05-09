@@ -8,28 +8,28 @@ use App\Models\Kod;
 use App\Models\Qr;
 use App\Models\User;
 use App\Rules\CreateSub;
+use BackedEnum;
 use BezhanSalleh\FilamentShield\Traits\HasPageShield;
-use Filament\Actions\StaticAction;
-use Filament\Forms\Components\Actions;
-use Filament\Forms\Components\Actions\Action;
+use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Forms\Components\Split;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Flex;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Filament\Support\Colors\Color;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -37,7 +37,7 @@ use Illuminate\Support\HtmlString;
 use Livewire\Attributes\On;
 use SimpleSoftwareIO\QrCode\Generator;
 
-/** @property Form $form */
+/** @property Schema $form */
 final class QrTheme extends Page implements HasForms
 {
     use HasPageShield;
@@ -49,15 +49,15 @@ final class QrTheme extends Page implements HasForms
 
     public Kod $kod;
 
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string $view = 'filament.hq.pages.qr-theme';
+    protected string $view = 'filament.hq.pages.qr-theme';
 
     protected static ?string $navigationLabel = 'QR Theme';
 
     protected static ?string $title = 'QR Theme';
 
-    /** @property Form $form */
+    /** @property Schema $form */
     public function mount(): void
     {
         $this->kod = Kod::withoutGlobalScope('owner')->first();
@@ -70,13 +70,13 @@ final class QrTheme extends Page implements HasForms
         $this->tempLogo = null;
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->columns(1)
 //            ->extraAttributes(['class' => 'qr-main'])
-            ->schema([
-                Split::make([
+            ->components([
+                Flex::make([
                     Section::make([
                         Select::make('kod_id')
                             ->searchPrompt('Type to search...')
@@ -88,7 +88,7 @@ final class QrTheme extends Page implements HasForms
                                     $query->withoutGlobalScope('owner');
                                 }])->where('is_theme', 1)->get();
 
-                                return $qr->mapWithKeys(fn ($item) =>
+                                return $qr->mapWithKeys(fn ($item): array =>
                                     /** @var Qr $item */
                                     [$item->kod_id => $item->kod->name]);
                             })
@@ -346,21 +346,21 @@ final class QrTheme extends Page implements HasForms
                             ->preload()
                             ->searchable()
                             ->options(fn () => Cache::remember('qr_logos', now()->addWeek(), fn () => $this->kod->getMedia('qr-logos')
-                                ->mapWithKeys(fn ($item) => [
+                                ->mapWithKeys(fn ($item): array => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
                                         'name' => $item->name,
                                     ])->render(),
-                                ])->toArray()))
+                                ])->all()))
                             ->afterStateUpdated(fn (): null => $this->tempLogo = null)
                             ->getSearchResultsUsing(fn (string $search) => $this->kod->getMedia('qr-logos')
                                 ->filter(fn ($item): bool => str_contains($item->name, $search))
-                                ->mapWithKeys(fn ($item) => [
+                                ->mapWithKeys(fn ($item): array => [
                                     $item->file_name => view('filament.hq.pages.qr-theme-logo', [
                                         'filename' => $item->file_name,
                                         'name' => $item->name,
                                     ])->render(),
-                                ])->toArray())
+                                ])->all())
                             ->createOptionForm([
                                 SpatieMediaLibraryFileUpload::make('logo')
                                     ->extraFieldWrapperAttributes(['class' => 'qr-logo'])
@@ -397,7 +397,7 @@ final class QrTheme extends Page implements HasForms
                                     ->label('Upload Logo'),
                             ])
                             ->createOptionAction(function (Action $action): void {
-                                $action->modalSubmitAction(function (StaticAction $action): void {
+                                $action->modalSubmitAction(function (Action $action): void {
                                     $action->label('Save');
                                 });
                             })

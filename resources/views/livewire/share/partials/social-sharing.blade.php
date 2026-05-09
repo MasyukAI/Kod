@@ -1,6 +1,6 @@
-<div class="bg-gradient-to-r from-purple-500 to-pink-500 p-1 rounded-2xl shadow-xl mb-6">
+<div class="bg-linear-to-r from-purple-500 to-pink-500 p-1 rounded-2xl shadow-xl mb-6">
     <x-filament::card class="bg-white dark:bg-gray-800 border-0 h-full">
-        <h3 class="text-xl font-bold bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent mb-4">
+        <h3 class="text-xl font-bold bg-linear-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent mb-4">
             2) Social Sharing
         </h3>
         <div class="space-y-6">
@@ -46,7 +46,7 @@
                             aria-label="Share on {{ $config['name'] }}"
                             class="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg {{ $buttonClass }} text-white font-medium shadow-sm hover:shadow-md active:shadow-sm transition-all duration-200 transform hover:-translate-y-0.5"
                         >
-                            <x-social-icon :platform="$platform" class="flex-shrink-0 w-5 h-5" />
+                            <x-social-icon :platform="$platform" class="shrink-0 w-5 h-5" />
                             <span class="text-sm">{{ $config['name'] }}</span>
                         </a>
                     @endforeach

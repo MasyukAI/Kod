@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'knowledge-base' => 'Documentatie',
     'help' => 'Help',

@@ -5,12 +5,12 @@
     @close-modal="displayClasses = 'hidden'; $nextTick(() => closeModal())"
 >
     {{-- Image Upload Button Component --}}
-    <div class="fixed left-0 top-0 m-4 md:ml-6 lg:ml-8">
+    <div class="fixed left-0 top-0 m-4">
         @livewire('ocr')
     </div>
 
     {{-- User Menu Component --}}
-    <div class="fixed right-0 top-0 m-4 md:mr-6 lg:mr-8">
+    <div class="fixed right-0 top-0 m-4">
         @auth
             <x-app.user-menu :user="auth()->user()" />
         @else
