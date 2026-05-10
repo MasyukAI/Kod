@@ -6,8 +6,11 @@ namespace App\Console\Commands;
 
 use App\Support\UlidUuidMigrationPlan;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 final class ShowUlidUuidMigrationProgressCommand extends Command
@@ -261,15 +264,10 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
                 continue;
             }
 
-            $total = (int) DB::table($table)
-                ->whereNotNull($typeColumn)
-                ->whereNotNull($idColumn)
-                ->count();
-            $completed = (int) DB::table($table)
-                ->whereNotNull($typeColumn)
-                ->whereNotNull($idColumn)
-                ->whereNotNull($shadowColumn)
-                ->count();
+            $migratableTypes = $this->migratableTypes($tableColumn, $table, $typeColumn, $idColumn);
+
+            $total = $this->countPolymorphicRows($table, $typeColumn, $idColumn, $migratableTypes);
+            $completed = $this->countPolymorphicRows($table, $typeColumn, $idColumn, $migratableTypes, $shadowColumn);
             $pending = max(0, $total - $completed);
             $progress = $this->progress('backfill-polymorphic', $tableColumn);
 
@@ -286,6 +284,128 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
         }
 
         return $rows;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function migratableTypes(string $tableColumn, string $table, string $typeColumn, string $idColumn): array
+    {
+        $storedMorphTypes = DB::table($table)
+            ->whereNotNull($typeColumn)
+            ->whereNotNull($idColumn)
+            ->distinct()
+            ->orderBy($typeColumn)
+            ->pluck($typeColumn)
+            ->map(static fn (mixed $morphType): string => (string) $morphType)
+            ->all();
+
+        $migratableTypes = [];
+
+        foreach ($storedMorphTypes as $storedMorphType) {
+            if ($this->resolveSourceTableColumnForMorphType($tableColumn, $storedMorphType) !== null) {
+                $migratableTypes[] = $storedMorphType;
+            }
+        }
+
+        return $migratableTypes;
+    }
+
+    private function countPolymorphicRows(string $table, string $typeColumn, string $idColumn, array $migratableTypes, ?string $shadowColumn = null): int
+    {
+        if ($migratableTypes === []) {
+            return 0;
+        }
+
+        $query = DB::table($table)
+            ->whereNotNull($typeColumn)
+            ->whereNotNull($idColumn)
+            ->whereIn($typeColumn, $migratableTypes);
+
+        if ($shadowColumn !== null) {
+            $query->whereNotNull($shadowColumn);
+        }
+
+        return (int) $query->count();
+    }
+
+    private function resolveSourceTableColumnForMorphType(string $tableColumn, string $morphType): ?string
+    {
+        $sourceTableColumns = UlidUuidMigrationPlan::sourceTablesForPolymorphic($tableColumn);
+        $normalizedMorphType = mb_strtolower(mb_trim($morphType));
+
+        if (array_key_exists($normalizedMorphType, $sourceTableColumns)) {
+            return $sourceTableColumns[$normalizedMorphType];
+        }
+
+        $alias = array_search($morphType, Relation::morphMap(), true);
+
+        if (is_string($alias)) {
+            $normalizedAlias = mb_strtolower($alias);
+
+            if (array_key_exists($normalizedAlias, $sourceTableColumns)) {
+                return $sourceTableColumns[$normalizedAlias];
+            }
+        }
+
+        if (str_contains($morphType, '\\')) {
+            $derivedAlias = Str::snake(class_basename($morphType));
+
+            if (array_key_exists($derivedAlias, $sourceTableColumns)) {
+                return $sourceTableColumns[$derivedAlias];
+            }
+        }
+
+        $modelClass = $this->modelClassForMorphType($morphType, $normalizedMorphType);
+
+        throw_if(
+            $modelClass === null,
+            RuntimeException::class,
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}].",
+        );
+
+        /** @var Model $model */
+        $model = new $modelClass();
+        $modelTable = $model->getTable();
+        $modelKeyName = $model->getKeyName();
+
+        throw_unless(
+            Schema::hasTable($modelTable) && Schema::hasColumn($modelTable, $modelKeyName),
+            RuntimeException::class,
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}] because [{$modelTable}.{$modelKeyName}] does not exist in the current schema.",
+        );
+
+        $columnInfo = $this->columnInfo($modelTable, $modelKeyName);
+
+        if ($columnInfo === null || ! $this->isLegacyUlidColumn($columnInfo)) {
+            return null;
+        }
+
+        $dynamicSourceTableColumn = $modelTable.'.'.$modelKeyName;
+
+        if (UlidUuidMigrationPlan::isSupportedIdentityTableColumn($dynamicSourceTableColumn)) {
+            return $dynamicSourceTableColumn;
+        }
+
+        throw new RuntimeException(
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}] because the legacy ULID key [{$dynamicSourceTableColumn}] is not mapped in the staged ULID→UUID plan.",
+        );
+    }
+
+    private function modelClassForMorphType(string $morphType, string $normalizedMorphType): ?string
+    {
+        if (class_exists($morphType) && is_subclass_of($morphType, Model::class)) {
+            return $morphType;
+        }
+
+        $morphedModel = Relation::getMorphedModel($morphType)
+            ?? Relation::getMorphedModel($normalizedMorphType);
+
+        if (is_string($morphedModel) && is_subclass_of($morphedModel, Model::class)) {
+            return $morphedModel;
+        }
+
+        return null;
     }
 
     private function progress(string $step, string $tableColumn): ?object

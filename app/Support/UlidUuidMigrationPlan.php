@@ -107,6 +107,7 @@ final class UlidUuidMigrationPlan
         'qr' => 'qrs.id',
         'role' => 'roles.id',
         'user' => 'users.id',
+        'user_setting' => 'users.id',
         'user_payment_method' => 'user_payment_methods.id',
     ];
 

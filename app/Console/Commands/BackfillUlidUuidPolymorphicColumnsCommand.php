@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 
 use App\Support\UlidUuidMigrationPlan;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -124,6 +125,8 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
             "Missing [{$table}.{$shadowColumn}] shadow column. Run the polymorphic shadow-column migration first.",
         );
 
+        $migratableTypeSources = $this->migratableTypeSources($tableColumn, $table, $typeColumn, $idColumn);
+
         $progressKey = UlidUuidMigrationPlan::progressKey(self::PROGRESS_STEP, $tableColumn);
         $progress = $this->progress($progressKey);
         $lastKey = is_object($progress) ? $progress->last_key : null;
@@ -142,7 +145,14 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
 
         try {
             while (true) {
-                $pendingPairs = $this->pendingMorphPairs($table, $typeColumn, $idColumn, $shadowColumn, $chunkSize);
+                $pendingPairs = $this->pendingMorphPairs(
+                    $table,
+                    $typeColumn,
+                    $idColumn,
+                    $shadowColumn,
+                    array_keys($migratableTypeSources),
+                    $chunkSize,
+                );
 
                 if ($pendingPairs === []) {
                     break;
@@ -154,7 +164,7 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
                     $resolvedPairs[] = [
                         'type' => $pendingPair['type'],
                         'ulid' => $pendingPair['ulid'],
-                        'source_table_column' => $this->resolveSourceTableColumnForMorphType($tableColumn, $pendingPair['type']),
+                        'source_table_column' => $migratableTypeSources[$pendingPair['type']],
                     ];
                 }
 
@@ -238,8 +248,12 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
     /**
      * @return list<array{type: string, ulid: string}>
      */
-    private function pendingMorphPairs(string $table, string $typeColumn, string $idColumn, string $shadowColumn, int $chunkSize): array
+    private function pendingMorphPairs(string $table, string $typeColumn, string $idColumn, string $shadowColumn, array $migratableTypes, int $chunkSize): array
     {
+        if ($migratableTypes === []) {
+            return [];
+        }
+
         return DB::table($table.' as source')
             ->select([
                 'source.'.$typeColumn.' as morph_type',
@@ -249,6 +263,7 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
             ->whereNotNull('source.'.$typeColumn)
             ->whereNotNull('source.'.$idColumn)
             ->whereNull('source.'.$shadowColumn)
+            ->whereIn('source.'.$typeColumn, $migratableTypes)
             ->orderBy('source.'.$typeColumn)
             ->orderBy('source.'.$idColumn)
             ->limit($chunkSize)
@@ -345,7 +360,34 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
             ->first();
     }
 
-    private function resolveSourceTableColumnForMorphType(string $tableColumn, string $morphType): string
+    /**
+     * @return array<string, string> [stored_morph_type => source_table_column]
+     */
+    private function migratableTypeSources(string $tableColumn, string $table, string $typeColumn, string $idColumn): array
+    {
+        $storedMorphTypes = DB::table($table)
+            ->whereNotNull($typeColumn)
+            ->whereNotNull($idColumn)
+            ->distinct()
+            ->orderBy($typeColumn)
+            ->pluck($typeColumn)
+            ->map(static fn (mixed $morphType): string => (string) $morphType)
+            ->all();
+
+        $migratableTypeSources = [];
+
+        foreach ($storedMorphTypes as $storedMorphType) {
+            $sourceTableColumn = $this->resolveSourceTableColumnForMorphType($tableColumn, $storedMorphType);
+
+            if ($sourceTableColumn !== null) {
+                $migratableTypeSources[$storedMorphType] = $sourceTableColumn;
+            }
+        }
+
+        return $migratableTypeSources;
+    }
+
+    private function resolveSourceTableColumnForMorphType(string $tableColumn, string $morphType): ?string
     {
         $sourceTableColumns = UlidUuidMigrationPlan::sourceTablesForPolymorphic($tableColumn);
         $normalizedMorphType = mb_strtolower(mb_trim($morphType));
@@ -372,7 +414,56 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
             }
         }
 
-        throw new RuntimeException("Unsupported morph type [{$morphType}] for [{$tableColumn}].");
+        $modelClass = $this->modelClassForMorphType($morphType, $normalizedMorphType);
+
+        throw_if(
+            $modelClass === null,
+            RuntimeException::class,
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}].",
+        );
+
+        /** @var Model $model */
+        $model = new $modelClass();
+        $modelTable = $model->getTable();
+        $modelKeyName = $model->getKeyName();
+
+        throw_unless(
+            Schema::hasTable($modelTable) && Schema::hasColumn($modelTable, $modelKeyName),
+            RuntimeException::class,
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}] because [{$modelTable}.{$modelKeyName}] does not exist in the current schema.",
+        );
+
+        $columnInfo = $this->columnInfo($modelTable, $modelKeyName);
+
+        if ($columnInfo === null || ! $this->isLegacyUlidColumn($columnInfo)) {
+            return null;
+        }
+
+        $dynamicSourceTableColumn = $modelTable.'.'.$modelKeyName;
+
+        if (UlidUuidMigrationPlan::isSupportedIdentityTableColumn($dynamicSourceTableColumn)) {
+            return $dynamicSourceTableColumn;
+        }
+
+        throw new RuntimeException(
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}] because the legacy ULID key [{$dynamicSourceTableColumn}] is not mapped in the staged ULID→UUID plan.",
+        );
+    }
+
+    private function modelClassForMorphType(string $morphType, string $normalizedMorphType): ?string
+    {
+        if (class_exists($morphType) && is_subclass_of($morphType, Model::class)) {
+            return $morphType;
+        }
+
+        $morphedModel = Relation::getMorphedModel($morphType)
+            ?? Relation::getMorphedModel($normalizedMorphType);
+
+        if (is_string($morphedModel) && is_subclass_of($morphedModel, Model::class)) {
+            return $morphedModel;
+        }
+
+        return null;
     }
 
     private function columnInfo(string $table, string $column): ?object
