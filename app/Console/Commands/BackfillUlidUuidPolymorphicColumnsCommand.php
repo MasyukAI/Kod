@@ -126,7 +126,6 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
         );
 
         $migratableTypeSources = $this->migratableTypeSources($tableColumn, $table, $typeColumn, $idColumn);
-
         $progressKey = UlidUuidMigrationPlan::progressKey(self::PROGRESS_STEP, $tableColumn);
         $progress = $this->progress($progressKey);
         $lastKey = is_object($progress) ? $progress->last_key : null;
@@ -145,64 +144,35 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
 
         try {
             while (true) {
-                $pendingPairs = $this->pendingMorphPairs(
+                $pendingBatch = $this->pendingMorphBatch(
+                    $tableColumn,
                     $table,
                     $typeColumn,
                     $idColumn,
                     $shadowColumn,
-                    array_keys($migratableTypeSources),
+                    $migratableTypeSources,
                     $chunkSize,
                 );
 
-                if ($pendingPairs === []) {
+                throw_if(
+                    $pendingBatch['missingMappings'] !== [],
+                    RuntimeException::class,
+                    'Missing ULID → UUID mapping(s) for ['.$tableColumn.']: '.implode(', ', array_slice($pendingBatch['missingMappings'], 0, 5)).'.',
+                );
+
+                if ($pendingBatch['pairs'] === []) {
                     break;
                 }
-
-                $resolvedPairs = [];
-
-                foreach ($pendingPairs as $pendingPair) {
-                    $resolvedPairs[] = [
-                        'type' => $pendingPair['type'],
-                        'ulid' => $pendingPair['ulid'],
-                        'source_table_column' => $migratableTypeSources[$pendingPair['type']],
-                    ];
-                }
-
-                $mappedUuids = $this->mappedUuids($resolvedPairs);
-                $resolvedPairsWithUuids = [];
-                $missingMappings = [];
-
-                foreach ($resolvedPairs as $resolvedPair) {
-                    $mappingKey = $resolvedPair['source_table_column'].'|'.$resolvedPair['ulid'];
-                    $uuid = $mappedUuids[$mappingKey] ?? null;
-
-                    if ($uuid === null) {
-                        $missingMappings[] = $resolvedPair['ulid'].' via ['.$resolvedPair['source_table_column'].']';
-
-                        continue;
-                    }
-
-                    $resolvedPairsWithUuids[] = [
-                        ...$resolvedPair,
-                        'uuid' => $uuid,
-                    ];
-                }
-
-                throw_if(
-                    $missingMappings !== [],
-                    RuntimeException::class,
-                    'Missing ULID → UUID mapping(s) for ['.$tableColumn.']: '.implode(', ', array_slice($missingMappings, 0, 5)).'.',
-                );
 
                 $updatedRows = DB::transaction(fn (): int => $this->updateResolvedPairs(
                     $table,
                     $typeColumn,
                     $idColumn,
                     $shadowColumn,
-                    $resolvedPairsWithUuids,
+                    $pendingBatch['pairs'],
                 ));
 
-                $lastPair = $resolvedPairsWithUuids[array_key_last($resolvedPairsWithUuids)];
+                $lastPair = $pendingBatch['pairs'][array_key_last($pendingBatch['pairs'])];
                 $lastKey = $lastPair['type'].'|'.$lastPair['ulid'];
                 $rowsProcessed += $updatedRows;
                 $backfilledRows += $updatedRows;
@@ -246,72 +216,184 @@ final class BackfillUlidUuidPolymorphicColumnsCommand extends Command
     }
 
     /**
-     * @return list<array{type: string, ulid: string}>
+     * @param  array<string, string>  $migratableTypeSources
+     * @return array{pairs: list<array{type: string, ulid: string, uuid: string}>, missingMappings: list<string>}
      */
-    private function pendingMorphPairs(string $table, string $typeColumn, string $idColumn, string $shadowColumn, array $migratableTypes, int $chunkSize): array
-    {
-        if ($migratableTypes === []) {
-            return [];
+    private function pendingMorphBatch(
+        string $tableColumn,
+        string $table,
+        string $typeColumn,
+        string $idColumn,
+        string $shadowColumn,
+        array $migratableTypeSources,
+        int $chunkSize,
+    ): array {
+        if ($migratableTypeSources === []) {
+            return [
+                'pairs' => [],
+                'missingMappings' => [],
+            ];
         }
 
-        return DB::table($table.' as source')
+        $pairs = [];
+        $missingMappings = [];
+
+        foreach ($migratableTypeSources as $morphType => $sourceTableColumn) {
+            ['table' => $sourceTable, 'column' => $sourceColumn] = $this->validatedSourceTableColumn(
+                $tableColumn,
+                $morphType,
+                $sourceTableColumn,
+            );
+
+            $missingMappings = [
+                ...$missingMappings,
+                ...$this->missingMappingsForMorphType(
+                    $table,
+                    $typeColumn,
+                    $idColumn,
+                    $shadowColumn,
+                    $morphType,
+                    $sourceTable,
+                    $sourceColumn,
+                    $sourceTableColumn,
+                ),
+            ];
+
+            $pairs = [
+                ...$pairs,
+                ...$this->processablePairsForMorphType(
+                    $table,
+                    $typeColumn,
+                    $idColumn,
+                    $shadowColumn,
+                    $morphType,
+                    $sourceTable,
+                    $sourceColumn,
+                    $sourceTableColumn,
+                    $chunkSize,
+                ),
+            ];
+        }
+
+        usort(
+            $pairs,
+            static fn (array $left, array $right): int => [$left['type'], $left['ulid']] <=> [$right['type'], $right['ulid']],
+        );
+
+        return [
+            'pairs' => array_slice($pairs, 0, $chunkSize),
+            'missingMappings' => array_values(array_unique($missingMappings)),
+        ];
+    }
+
+    /**
+     * @return array{table: string, column: string}
+     */
+    private function validatedSourceTableColumn(string $tableColumn, string $morphType, string $sourceTableColumn): array
+    {
+        ['table' => $sourceTable, 'column' => $sourceColumn] = UlidUuidMigrationPlan::parseTableColumn($sourceTableColumn);
+
+        throw_unless(
+            Schema::hasTable($sourceTable) && Schema::hasColumn($sourceTable, $sourceColumn),
+            RuntimeException::class,
+            "Unsupported morph type [{$morphType}] for [{$tableColumn}] because [{$sourceTable}.{$sourceColumn}] does not exist in the current schema.",
+        );
+
+        return [
+            'table' => $sourceTable,
+            'column' => $sourceColumn,
+        ];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function missingMappingsForMorphType(
+        string $table,
+        string $typeColumn,
+        string $idColumn,
+        string $shadowColumn,
+        string $morphType,
+        string $sourceTable,
+        string $sourceColumn,
+        string $sourceTableColumn,
+    ): array {
+        return DB::table($table.' as target')
+            ->select('target.'.$idColumn)
+            ->distinct()
+            ->where('target.'.$typeColumn, $morphType)
+            ->whereNotNull('target.'.$typeColumn)
+            ->whereNotNull('target.'.$idColumn)
+            ->whereNull('target.'.$shadowColumn)
+            ->whereExists(function ($query) use ($idColumn, $sourceColumn, $sourceTable): void {
+                $query->selectRaw('1')
+                    ->from($sourceTable.' as source_model')
+                    ->whereRaw(
+                        'source_model.'.$this->quoteIdentifier($sourceColumn).'::text = target.'.$this->quoteIdentifier($idColumn).'::text',
+                    );
+            })
+            ->whereNotExists(function ($query) use ($idColumn, $sourceTableColumn): void {
+                $query->selectRaw('1')
+                    ->from(self::MAP_TABLE.' as map')
+                    ->where('map.table_column', $sourceTableColumn)
+                    ->whereRaw('map.ulid = target.'.$this->quoteIdentifier($idColumn).'::text');
+            })
+            ->orderBy('target.'.$idColumn)
+            ->limit(5)
+            ->pluck('target.'.$idColumn)
+            ->map(static fn (mixed $legacyUlid): string => (string) $legacyUlid.' via ['.$sourceTableColumn.']')
+            ->all();
+    }
+
+    /**
+     * @return list<array{type: string, ulid: string, uuid: string}>
+     */
+    private function processablePairsForMorphType(
+        string $table,
+        string $typeColumn,
+        string $idColumn,
+        string $shadowColumn,
+        string $morphType,
+        string $sourceTable,
+        string $sourceColumn,
+        string $sourceTableColumn,
+        int $chunkSize,
+    ): array {
+        return DB::table($table.' as target')
             ->select([
-                'source.'.$typeColumn.' as morph_type',
-                'source.'.$idColumn.' as legacy_ulid',
+                'target.'.$typeColumn.' as morph_type',
+                'target.'.$idColumn.' as legacy_ulid',
+                'map.uuid as mapped_uuid',
             ])
             ->distinct()
-            ->whereNotNull('source.'.$typeColumn)
-            ->whereNotNull('source.'.$idColumn)
-            ->whereNull('source.'.$shadowColumn)
-            ->whereIn('source.'.$typeColumn, $migratableTypes)
-            ->orderBy('source.'.$typeColumn)
-            ->orderBy('source.'.$idColumn)
+            ->join(self::MAP_TABLE.' as map', function ($join) use ($idColumn, $sourceTableColumn): void {
+                $join->where('map.table_column', '=', $sourceTableColumn)
+                    ->whereRaw('map.ulid = target.'.$this->quoteIdentifier($idColumn).'::text');
+            })
+            ->where('target.'.$typeColumn, $morphType)
+            ->whereNotNull('target.'.$typeColumn)
+            ->whereNotNull('target.'.$idColumn)
+            ->whereNull('target.'.$shadowColumn)
+            ->whereExists(function ($query) use ($idColumn, $sourceColumn, $sourceTable): void {
+                $query->selectRaw('1')
+                    ->from($sourceTable.' as source_model')
+                    ->whereRaw(
+                        'source_model.'.$this->quoteIdentifier($sourceColumn).'::text = target.'.$this->quoteIdentifier($idColumn).'::text',
+                    );
+            })
+            ->orderBy('target.'.$idColumn)
             ->limit($chunkSize)
             ->get()
             ->map(static fn (object $row): array => [
                 'type' => (string) $row->morph_type,
                 'ulid' => (string) $row->legacy_ulid,
+                'uuid' => (string) $row->mapped_uuid,
             ])
             ->all();
     }
 
     /**
-     * @param  list<array{type: string, ulid: string, source_table_column: string}>  $resolvedPairs
-     * @return array<string, string>
-     */
-    private function mappedUuids(array $resolvedPairs): array
-    {
-        if ($resolvedPairs === []) {
-            return [];
-        }
-
-        $ulidsBySourceTableColumn = [];
-
-        foreach ($resolvedPairs as $resolvedPair) {
-            $ulidsBySourceTableColumn[$resolvedPair['source_table_column']][] = $resolvedPair['ulid'];
-        }
-
-        $mappedUuids = [];
-
-        foreach ($ulidsBySourceTableColumn as $sourceTableColumn => $ulids) {
-            $uniqueUlids = array_values(array_unique($ulids));
-
-            $mappings = DB::table(self::MAP_TABLE)
-                ->select(['ulid', 'uuid'])
-                ->where('table_column', $sourceTableColumn)
-                ->whereIn('ulid', $uniqueUlids)
-                ->get();
-
-            foreach ($mappings as $mapping) {
-                $mappedUuids[$sourceTableColumn.'|'.(string) $mapping->ulid] = (string) $mapping->uuid;
-            }
-        }
-
-        return $mappedUuids;
-    }
-
-    /**
-     * @param  list<array{type: string, ulid: string, source_table_column: string, uuid: string}>  $resolvedPairs
+     * @param  list<array{type: string, ulid: string, uuid: string}>  $resolvedPairs
      */
     private function updateResolvedPairs(string $table, string $typeColumn, string $idColumn, string $shadowColumn, array $resolvedPairs): int
     {

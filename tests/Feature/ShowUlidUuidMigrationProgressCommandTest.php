@@ -290,3 +290,84 @@ it('excludes non-ulid audited morph targets from polymorphic progress totals', f
         DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
     }
 });
+
+it('excludes orphaned ulid-backed morph targets without map rows from polymorphic progress totals', function (): void {
+    $schema = 'ulid_uuid_progress_test_'.Str::lower(Str::random(8));
+
+    DB::statement("CREATE SCHEMA {$schema}");
+    DB::statement("SET search_path TO {$schema}");
+
+    try {
+        $foundationMigration = include database_path('migrations/2026_05_10_122526_create_ulid_uuid_migration_tables.php');
+        $foundationMigration->up();
+
+        $progressMigration = include database_path('migrations/2026_05_10_132628_drop_ulid_uuid_backfill_progress_source_uniqueness.php');
+        $progressMigration->up();
+
+        DB::statement('CREATE TABLE actions (id char(26) PRIMARY KEY, label text)');
+        DB::statement('CREATE TABLE audits (id bigserial PRIMARY KEY, user_type varchar(255), user_id char(26), event varchar(255), auditable_type varchar(255), auditable_id char(26), old_values json, new_values json, url text, ip_address inet, user_agent text, tags text, created_at timestamptz, updated_at timestamptz)');
+
+        $polymorphicShadowMigration = include database_path('migrations/2026_05_10_143414_add_ulid_uuid_polymorphic_shadow_columns.php');
+        $polymorphicShadowMigration->up();
+
+        DB::table('actions')->insert([
+            ['id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV', 'label' => 'Legacy Action A'],
+        ]);
+        DB::table('audits')->insert([
+            [
+                'user_type' => 'user',
+                'user_id' => '01URZ3NDEKTSV4RRFFQ69G5FAV',
+                'event' => 'created',
+                'auditable_type' => 'action',
+                'auditable_id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+                'old_values' => '{}',
+                'new_values' => '{}',
+                'url' => 'https://example.test',
+                'ip_address' => '127.0.0.1',
+                'user_agent' => 'Pest',
+                'tags' => 'audit',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'user_type' => 'user',
+                'user_id' => '01URZ3NDEKTSV4RRFFQ69G5FAW',
+                'event' => 'updated',
+                'auditable_type' => 'action',
+                'auditable_id' => '01BRZ3NDEKTSV4RRFFQ69G5FAX',
+                'old_values' => '{}',
+                'new_values' => '{}',
+                'url' => 'https://example.test',
+                'ip_address' => '127.0.0.1',
+                'user_agent' => 'Pest',
+                'tags' => 'audit',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+
+        DB::table('ulid_to_uuid')->insert([
+            'table_column' => 'actions.id',
+            'ulid' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+            'uuid' => Str::uuid7()->toString(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->artisan('ids:backfill-polymorphic-uuids', [
+            '--table-column' => ['audits.auditable'],
+            '--chunk' => 10,
+        ])->assertSuccessful();
+
+        $exitCode = Artisan::call('ids:progress', ['--step' => ['backfill-polymorphic']]);
+        $output = Artisan::output();
+
+        expect($exitCode)->toBe(0)
+            ->and($output)->toContain('audits.auditable')
+            ->and($output)->toContain('completed')
+            ->and($output)->toContain(' 1 ');
+    } finally {
+        DB::statement('SET search_path TO public');
+        DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
+    }
+});

@@ -204,7 +204,7 @@ it('backfills a non-audits morph target generically', function (): void {
     }
 });
 
-it('fails the polymorphic backfill when required map rows are missing', function (): void {
+it('fails the polymorphic backfill when a live ulid-backed morph target is missing from the map', function (): void {
     $schema = 'ulid_uuid_polymorphic_test_'.Str::lower(Str::random(8));
 
     DB::statement("CREATE SCHEMA {$schema}");
@@ -217,10 +217,16 @@ it('fails the polymorphic backfill when required map rows are missing', function
         $progressMigration = include database_path('migrations/2026_05_10_132628_drop_ulid_uuid_backfill_progress_source_uniqueness.php');
         $progressMigration->up();
 
+        DB::statement('CREATE TABLE users (id char(26) PRIMARY KEY, name text)');
         DB::statement('CREATE TABLE audits (id bigserial PRIMARY KEY, user_type varchar(255), user_id char(26), event varchar(255), auditable_type varchar(255), auditable_id char(26), old_values json, new_values json, url text, ip_address inet, user_agent text, tags text, created_at timestamptz, updated_at timestamptz)');
 
         $migration = include database_path('migrations/2026_05_10_143414_add_ulid_uuid_polymorphic_shadow_columns.php');
         $migration->up();
+
+        DB::table('users')->insert([
+            'id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+            'name' => 'Legacy User A',
+        ]);
 
         DB::table('audits')->insert([
             'user_type' => 'user',
@@ -338,6 +344,95 @@ it('skips non-ulid audited targets like presets while backfilling ulid-backed au
 
         expect($audits)->toHaveCount(2)
             ->and((string) $audits[0]->auditable_id_uuid)->toBe($userUuid)
+            ->and($audits[1]->auditable_id_uuid)->toBeNull()
+            ->and($progress?->status)->toBe('completed')
+            ->and((int) ($progress?->rows_processed ?? 0))->toBe(1);
+    } finally {
+        DB::statement('SET search_path TO public');
+        DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
+    }
+});
+
+it('skips orphaned ulid-backed auditable rows that no longer have a map entry', function (): void {
+    $schema = 'ulid_uuid_polymorphic_test_'.Str::lower(Str::random(8));
+
+    DB::statement("CREATE SCHEMA {$schema}");
+    DB::statement("SET search_path TO {$schema}");
+
+    try {
+        $foundationMigration = include database_path('migrations/2026_05_10_122526_create_ulid_uuid_migration_tables.php');
+        $foundationMigration->up();
+
+        $progressMigration = include database_path('migrations/2026_05_10_132628_drop_ulid_uuid_backfill_progress_source_uniqueness.php');
+        $progressMigration->up();
+
+        DB::statement('CREATE TABLE actions (id char(26) PRIMARY KEY, label text)');
+        DB::statement('CREATE TABLE audits (id bigserial PRIMARY KEY, user_type varchar(255), user_id char(26), event varchar(255), auditable_type varchar(255), auditable_id char(26), old_values json, new_values json, url text, ip_address inet, user_agent text, tags text, created_at timestamptz, updated_at timestamptz)');
+
+        $migration = include database_path('migrations/2026_05_10_143414_add_ulid_uuid_polymorphic_shadow_columns.php');
+        $migration->up();
+
+        DB::table('actions')->insert([
+            ['id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV', 'label' => 'Legacy Action A'],
+        ]);
+
+        $actionUuid = Str::uuid7()->toString();
+
+        DB::table('ulid_to_uuid')->insert([
+            'table_column' => 'actions.id',
+            'ulid' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+            'uuid' => $actionUuid,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        DB::table('audits')->insert([
+            [
+                'user_type' => 'user',
+                'user_id' => '01URZ3NDEKTSV4RRFFQ69G5FAV',
+                'event' => 'created',
+                'auditable_type' => 'action',
+                'auditable_id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+                'old_values' => '{}',
+                'new_values' => '{}',
+                'url' => 'https://example.test',
+                'ip_address' => '127.0.0.1',
+                'user_agent' => 'Pest',
+                'tags' => 'audit',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'user_type' => 'user',
+                'user_id' => '01URZ3NDEKTSV4RRFFQ69G5FAW',
+                'event' => 'updated',
+                'auditable_type' => 'action',
+                'auditable_id' => '01BRZ3NDEKTSV4RRFFQ69G5FAX',
+                'old_values' => '{}',
+                'new_values' => '{}',
+                'url' => 'https://example.test',
+                'ip_address' => '127.0.0.1',
+                'user_agent' => 'Pest',
+                'tags' => 'audit',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+
+        $this->artisan('ids:backfill-polymorphic-uuids', [
+            '--table-column' => ['audits.auditable'],
+            '--chunk' => 10,
+        ])->assertSuccessful();
+
+        $audits = DB::table('audits')->orderBy('id')->get();
+        $progress = DB::table('ulid_uuid_backfill_progress')
+            ->where('step', 'backfill-polymorphic')
+            ->where('target_table', 'audits')
+            ->where('target_column', 'auditable_id')
+            ->first();
+
+        expect($audits)->toHaveCount(2)
+            ->and((string) $audits[0]->auditable_id_uuid)->toBe($actionUuid)
             ->and($audits[1]->auditable_id_uuid)->toBeNull()
             ->and($progress?->status)->toBe('completed')
             ->and((int) ($progress?->rows_processed ?? 0))->toBe(1);

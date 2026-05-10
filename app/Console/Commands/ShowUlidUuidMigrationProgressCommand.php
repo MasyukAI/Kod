@@ -264,10 +264,10 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
                 continue;
             }
 
-            $migratableTypes = $this->migratableTypes($tableColumn, $table, $typeColumn, $idColumn);
+            $migratableTypeSources = $this->migratableTypeSources($tableColumn, $table, $typeColumn, $idColumn);
 
-            $total = $this->countPolymorphicRows($table, $typeColumn, $idColumn, $migratableTypes);
-            $completed = $this->countPolymorphicRows($table, $typeColumn, $idColumn, $migratableTypes, $shadowColumn);
+            $total = $this->countPolymorphicRows($table, $typeColumn, $idColumn, $migratableTypeSources);
+            $completed = $this->countPolymorphicRows($table, $typeColumn, $idColumn, $migratableTypeSources, $shadowColumn);
             $pending = max(0, $total - $completed);
             $progress = $this->progress('backfill-polymorphic', $tableColumn);
 
@@ -287,9 +287,9 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
     }
 
     /**
-     * @return list<string>
+     * @return array<string, string>
      */
-    private function migratableTypes(string $tableColumn, string $table, string $typeColumn, string $idColumn): array
+    private function migratableTypeSources(string $tableColumn, string $table, string $typeColumn, string $idColumn): array
     {
         $storedMorphTypes = DB::table($table)
             ->whereNotNull($typeColumn)
@@ -300,33 +300,59 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
             ->map(static fn (mixed $morphType): string => (string) $morphType)
             ->all();
 
-        $migratableTypes = [];
+        $migratableTypeSources = [];
 
         foreach ($storedMorphTypes as $storedMorphType) {
-            if ($this->resolveSourceTableColumnForMorphType($tableColumn, $storedMorphType) !== null) {
-                $migratableTypes[] = $storedMorphType;
+            $sourceTableColumn = $this->resolveSourceTableColumnForMorphType($tableColumn, $storedMorphType);
+
+            if ($sourceTableColumn !== null) {
+                $migratableTypeSources[$storedMorphType] = $sourceTableColumn;
             }
         }
 
-        return $migratableTypes;
+        return $migratableTypeSources;
     }
 
-    private function countPolymorphicRows(string $table, string $typeColumn, string $idColumn, array $migratableTypes, ?string $shadowColumn = null): int
+    /**
+     * @param  array<string, string>  $migratableTypeSources
+     */
+    private function countPolymorphicRows(string $table, string $typeColumn, string $idColumn, array $migratableTypeSources, ?string $shadowColumn = null): int
     {
-        if ($migratableTypes === []) {
+        if ($migratableTypeSources === []) {
             return 0;
         }
 
-        $query = DB::table($table)
-            ->whereNotNull($typeColumn)
-            ->whereNotNull($idColumn)
-            ->whereIn($typeColumn, $migratableTypes);
+        $count = 0;
 
-        if ($shadowColumn !== null) {
-            $query->whereNotNull($shadowColumn);
+        foreach ($migratableTypeSources as $morphType => $sourceTableColumn) {
+            ['table' => $sourceTable, 'column' => $sourceColumn] = UlidUuidMigrationPlan::parseTableColumn($sourceTableColumn);
+
+            if (! Schema::hasTable($sourceTable) || ! Schema::hasColumn($sourceTable, $sourceColumn)) {
+                continue;
+            }
+
+            $query = DB::table($table.' as source')
+                ->where('source.'.$typeColumn, $morphType)
+                ->whereNotNull('source.'.$typeColumn)
+                ->whereNotNull('source.'.$idColumn)
+                ->whereExists(function ($query) use ($idColumn, $sourceTableColumn): void {
+                    ['table' => $sourceTable, 'column' => $sourceColumn] = UlidUuidMigrationPlan::parseTableColumn($sourceTableColumn);
+
+                    $query->selectRaw('1')
+                        ->from($sourceTable.' as source_model')
+                        ->whereRaw(
+                            'source_model.'.$this->quoteIdentifier($sourceColumn).'::text = source.'.$this->quoteIdentifier($idColumn).'::text',
+                        );
+                });
+
+            if ($shadowColumn !== null) {
+                $query->whereNotNull('source.'.$shadowColumn);
+            }
+
+            $count += (int) $query->count();
         }
 
-        return (int) $query->count();
+        return $count;
     }
 
     private function resolveSourceTableColumnForMorphType(string $tableColumn, string $morphType): ?string
@@ -406,6 +432,11 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
         }
 
         return null;
+    }
+
+    private function quoteIdentifier(string $identifier): string
+    {
+        return '"'.str_replace('"', '""', $identifier).'"';
     }
 
     private function progress(string $step, string $tableColumn): ?object
