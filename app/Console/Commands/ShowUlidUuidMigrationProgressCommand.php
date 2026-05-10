@@ -20,10 +20,11 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
         'map',
         'backfill-identities',
         'backfill-references',
+        'backfill-polymorphic',
     ];
 
     protected $signature = 'ids:progress
-        {--step=* : Limit the progress report to map, backfill-identities, and/or backfill-references}';
+        {--step=* : Limit the progress report to map, backfill-identities, backfill-references, and/or backfill-polymorphic}';
 
     protected $description = 'Show live ULID-to-UUID migration progress before continuing to the next staged step.';
 
@@ -107,6 +108,7 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
             'map' => $this->mapRows(),
             'backfill-identities' => $this->identityRows(),
             'backfill-references' => $this->referenceRows(),
+            'backfill-polymorphic' => $this->polymorphicRows(),
             default => [],
         };
     }
@@ -222,6 +224,59 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
                 'Step' => 'backfill-references',
                 'Target' => $tableColumn,
                 'Source' => $sourceTableColumn,
+                'Status' => $this->resolveStatus($progress, $pending, $total),
+                'Completed' => $completed,
+                'Pending' => $pending,
+                'Total' => $total,
+                'Last Key' => is_object($progress) ? $progress->last_key : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return list<array<string, int|string|null>>
+     */
+    private function polymorphicRows(): array
+    {
+        $rows = [];
+
+        foreach (UlidUuidMigrationPlan::polymorphicTableColumns() as $tableColumn => $_sourceTableColumns) {
+            ['table' => $table] = UlidUuidMigrationPlan::parseTableColumn($tableColumn);
+            $typeColumn = UlidUuidMigrationPlan::polymorphicTypeColumnForTableColumn($tableColumn);
+            $idColumn = UlidUuidMigrationPlan::polymorphicIdColumnForTableColumn($tableColumn);
+            $shadowColumn = UlidUuidMigrationPlan::polymorphicShadowColumnForTableColumn($tableColumn);
+
+            if (! Schema::hasTable($table)
+                || ! Schema::hasColumn($table, $typeColumn)
+                || ! Schema::hasColumn($table, $idColumn)
+                || ! Schema::hasColumn($table, $shadowColumn)) {
+                continue;
+            }
+
+            $columnInfo = $this->columnInfo($table, $idColumn);
+
+            if ($columnInfo === null || ! $this->isLegacyUlidColumn($columnInfo)) {
+                continue;
+            }
+
+            $total = (int) DB::table($table)
+                ->whereNotNull($typeColumn)
+                ->whereNotNull($idColumn)
+                ->count();
+            $completed = (int) DB::table($table)
+                ->whereNotNull($typeColumn)
+                ->whereNotNull($idColumn)
+                ->whereNotNull($shadowColumn)
+                ->count();
+            $pending = max(0, $total - $completed);
+            $progress = $this->progress('backfill-polymorphic', $tableColumn);
+
+            $rows[] = [
+                'Step' => 'backfill-polymorphic',
+                'Target' => $tableColumn,
+                'Source' => 'polymorphic',
                 'Status' => $this->resolveStatus($progress, $pending, $total),
                 'Completed' => $completed,
                 'Pending' => $pending,

@@ -84,6 +84,45 @@ final class UlidUuidMigrationPlan
         'users.current_connected_account_id' => 'connected_accounts.id',
     ];
 
+    private const array ULID_POLYMORPHIC_SOURCE_TABLE_COLUMNS = [
+        'action' => 'actions.id',
+        'company' => 'companies.id',
+        'company_invitation' => 'company_invitations.id',
+        'company_user' => 'company_user.id',
+        'connected_account' => 'connected_accounts.id',
+        'earn_commission' => 'earn_commissions.id',
+        'earn_payment' => 'earn_payments.id',
+        'earn_referral' => 'earn_referrals.id',
+        'earner' => 'earners.id',
+        'hub' => 'hubs.id',
+        // Historically, the HubZone model used [hub_zones.kod_id] as its primary key.
+        'hub_zone' => 'kods.id',
+        'kod' => 'kods.id',
+        'kod_log' => 'kod_logs.id',
+        'kod_log_session' => 'kod_log_sessions.id',
+        'media' => 'media.id',
+        'ocr_log' => 'ocr_logs.id',
+        'permission' => 'permissions.id',
+        'personal_access_token' => 'personal_access_tokens.id',
+        'qr' => 'qrs.id',
+        'role' => 'roles.id',
+        'user' => 'users.id',
+        'user_payment_method' => 'user_payment_methods.id',
+    ];
+
+    // Historical pre-UUID polymorphic / morph-like ULID columns.
+    // Format: pseudo table.column => [morph_key => source_table.id]
+    private const array POLYMORPHIC_TABLE_COLUMNS = [
+        'audits.user' => [
+            'user' => 'users.id',
+        ],
+        'audits.auditable' => self::ULID_POLYMORPHIC_SOURCE_TABLE_COLUMNS,
+        'media.model' => self::ULID_POLYMORPHIC_SOURCE_TABLE_COLUMNS,
+        'model_has_permissions.model' => self::ULID_POLYMORPHIC_SOURCE_TABLE_COLUMNS,
+        'model_has_roles.model' => self::ULID_POLYMORPHIC_SOURCE_TABLE_COLUMNS,
+        'earn_commissions.source' => self::ULID_POLYMORPHIC_SOURCE_TABLE_COLUMNS,
+    ];
+
     public static function identityTableColumns(): array
     {
         return self::IDENTITY_TABLE_COLUMNS;
@@ -92,6 +131,11 @@ final class UlidUuidMigrationPlan
     public static function directReferenceTableColumns(): array
     {
         return self::DIRECT_REFERENCE_TABLE_COLUMNS;
+    }
+
+    public static function polymorphicTableColumns(): array
+    {
+        return self::POLYMORPHIC_TABLE_COLUMNS;
     }
 
     /**
@@ -139,6 +183,21 @@ final class UlidUuidMigrationPlan
         return self::shadowColumn(self::parseTableColumn($tableColumn)['column']);
     }
 
+    public static function polymorphicTypeColumnForTableColumn(string $tableColumn): string
+    {
+        return self::parseTableColumn($tableColumn)['column'].'_type';
+    }
+
+    public static function polymorphicIdColumnForTableColumn(string $tableColumn): string
+    {
+        return self::parseTableColumn($tableColumn)['column'].'_id';
+    }
+
+    public static function polymorphicShadowColumnForTableColumn(string $tableColumn): string
+    {
+        return self::polymorphicIdColumnForTableColumn($tableColumn).'_uuid';
+    }
+
     public static function sourceTableColumnForDirectReference(string $tableColumn): string
     {
         $normalizedTableColumn = mb_trim($tableColumn);
@@ -150,5 +209,26 @@ final class UlidUuidMigrationPlan
         );
 
         return self::DIRECT_REFERENCE_TABLE_COLUMNS[$normalizedTableColumn];
+    }
+
+    public static function isSupportedPolymorphicTableColumn(string $tableColumn): bool
+    {
+        return array_key_exists(mb_trim($tableColumn), self::POLYMORPHIC_TABLE_COLUMNS);
+    }
+
+    /**
+     * @return array<string, string> [morph_key => source_table.id]
+     */
+    public static function sourceTablesForPolymorphic(string $tableColumn): array
+    {
+        $normalizedTableColumn = mb_trim($tableColumn);
+
+        throw_unless(
+            array_key_exists($normalizedTableColumn, self::POLYMORPHIC_TABLE_COLUMNS),
+            RuntimeException::class,
+            "Unsupported polymorphic column [{$tableColumn}].",
+        );
+
+        return self::POLYMORPHIC_TABLE_COLUMNS[$normalizedTableColumn];
     }
 }

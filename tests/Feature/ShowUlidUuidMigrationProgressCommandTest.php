@@ -149,3 +149,65 @@ it('shows empty status for zero-row staged targets', function (): void {
         DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
     }
 });
+
+it('shows completed progress for the staged polymorphic backfill', function (): void {
+    $schema = 'ulid_uuid_progress_test_'.Str::lower(Str::random(8));
+
+    DB::statement("CREATE SCHEMA {$schema}");
+    DB::statement("SET search_path TO {$schema}");
+
+    try {
+        $foundationMigration = include database_path('migrations/2026_05_10_122526_create_ulid_uuid_migration_tables.php');
+        $foundationMigration->up();
+
+        $progressMigration = include database_path('migrations/2026_05_10_132628_drop_ulid_uuid_backfill_progress_source_uniqueness.php');
+        $progressMigration->up();
+
+        DB::statement('CREATE TABLE users (id char(26) PRIMARY KEY, name text)');
+        DB::statement('CREATE TABLE audits (id bigserial PRIMARY KEY, user_type varchar(255), user_id char(26), event varchar(255), auditable_type varchar(255), auditable_id char(26), old_values json, new_values json, url text, ip_address inet, user_agent text, tags text, created_at timestamptz, updated_at timestamptz)');
+
+        $polymorphicShadowMigration = include database_path('migrations/2026_05_10_143414_add_ulid_uuid_polymorphic_shadow_columns.php');
+        $polymorphicShadowMigration->up();
+
+        DB::table('users')->insert([
+            ['id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV', 'name' => 'Legacy User A'],
+        ]);
+        DB::table('audits')->insert([
+            'user_type' => 'user',
+            'user_id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+            'event' => 'created',
+            'auditable_type' => 'user',
+            'auditable_id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+            'old_values' => '{}',
+            'new_values' => '{}',
+            'url' => 'https://example.test',
+            'ip_address' => '127.0.0.1',
+            'user_agent' => 'Pest',
+            'tags' => 'audit',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->artisan('ids:map-ulids-to-uuids', [
+            '--table-column' => ['users.id'],
+            '--chunk' => 1,
+        ])->assertSuccessful();
+
+        $this->artisan('ids:backfill-polymorphic-uuids', [
+            '--table-column' => ['audits.user', 'audits.auditable'],
+            '--chunk' => 1,
+        ])->assertSuccessful();
+
+        $exitCode = Artisan::call('ids:progress', ['--step' => ['backfill-polymorphic']]);
+        $output = Artisan::output();
+
+        expect($exitCode)->toBe(0)
+            ->and($output)->toContain('backfill-polymorphic')
+            ->and($output)->toContain('audits.user')
+            ->and($output)->toContain('audits.auditable')
+            ->and($output)->toContain('completed');
+    } finally {
+        DB::statement('SET search_path TO public');
+        DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
+    }
+});
