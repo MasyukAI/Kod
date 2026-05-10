@@ -582,17 +582,41 @@ return new class extends Migration
         $this->validateDirectColumn($table, $column, $sourceTable);
 
         $temporaryColumn = $this->temporaryColumn($column);
+        $chunkSize = 10000;
 
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' DROP COLUMN IF EXISTS '.$this->quoteIdentifier($temporaryColumn));
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' ADD COLUMN '.$this->quoteIdentifier($temporaryColumn).' uuid');
-        DB::statement('
-            UPDATE '.$this->quoteIdentifier($table).' AS target
-            SET '.$this->quoteIdentifier($temporaryColumn).' = map.new_id
-            FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
-            WHERE target.'.$this->quoteIdentifier($column).' IS NOT NULL
-              AND map.source_table = ?
-              AND map.old_id = target.'.$this->quoteIdentifier($column).'::text
-        ', [$sourceTable]);
+
+        // Process in chunks to avoid long locks on large tables (e.g., kod_logs with 100k+ rows).
+        $offset = 0;
+        while (true) {
+            $chunk = DB::select('
+                SELECT DISTINCT old_id
+                FROM '.$this->quoteIdentifier(self::MAP_TABLE).'
+                WHERE source_table = ?
+                ORDER BY old_id
+                LIMIT ? OFFSET ?
+            ', [$sourceTable, $chunkSize, $offset]);
+
+            if (empty($chunk)) {
+                break;
+            }
+
+            $oldIds = array_map(static fn ($row) => $row->old_id, $chunk);
+            $placeholders = $this->placeholders($oldIds);
+
+            DB::statement('
+                UPDATE '.$this->quoteIdentifier($table).' AS target
+                SET '.$this->quoteIdentifier($temporaryColumn).' = map.new_id
+                FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
+                WHERE target.'.$this->quoteIdentifier($column).' IS NOT NULL
+                  AND map.source_table = ?
+                  AND map.old_id = target.'.$this->quoteIdentifier($column).'::text
+                  AND map.old_id IN ('.$placeholders.')
+            ', [$sourceTable, ...$oldIds]);
+
+            $offset += $chunkSize;
+        }
 
         if ($info->is_nullable === 'NO') {
             DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' ALTER COLUMN '.$this->quoteIdentifier($temporaryColumn).' SET NOT NULL');
@@ -613,6 +637,7 @@ return new class extends Migration
         $this->validateMorphColumn($table, $typeColumn, $idColumn);
 
         $temporaryColumn = $this->temporaryColumn($idColumn);
+        $chunkSize = 10000;
 
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' DROP COLUMN IF EXISTS '.$this->quoteIdentifier($temporaryColumn));
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' ADD COLUMN '.$this->quoteIdentifier($temporaryColumn).' uuid');
@@ -620,15 +645,37 @@ return new class extends Migration
         foreach (self::MORPH_TARGETS as $sourceTable => $aliases) {
             $aliases = $this->normalizedAliases($aliases);
 
-            DB::statement('
-                UPDATE '.$this->quoteIdentifier($table).' AS target
-                SET '.$this->quoteIdentifier($temporaryColumn).' = map.new_id
-                FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
-                WHERE target.'.$this->quoteIdentifier($idColumn).' IS NOT NULL
-                  AND map.source_table = ?
-                  AND map.old_id = target.'.$this->quoteIdentifier($idColumn).'::text
-                  AND lower(target.'.$this->quoteIdentifier($typeColumn).') IN ('.$this->placeholders($aliases).')
-            ', [$sourceTable, ...$aliases]);
+            // Process in chunks to avoid long locks.
+            $offset = 0;
+            while (true) {
+                $chunk = DB::select('
+                    SELECT DISTINCT old_id
+                    FROM '.$this->quoteIdentifier(self::MAP_TABLE).'
+                    WHERE source_table = ?
+                    ORDER BY old_id
+                    LIMIT ? OFFSET ?
+                ', [$sourceTable, $chunkSize, $offset]);
+
+                if (empty($chunk)) {
+                    break;
+                }
+
+                $oldIds = array_map(static fn ($row) => $row->old_id, $chunk);
+                $placeholders = $this->placeholders($oldIds);
+
+                DB::statement('
+                    UPDATE '.$this->quoteIdentifier($table).' AS target
+                    SET '.$this->quoteIdentifier($temporaryColumn).' = map.new_id
+                    FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
+                    WHERE target.'.$this->quoteIdentifier($idColumn).' IS NOT NULL
+                      AND map.source_table = ?
+                      AND map.old_id = target.'.$this->quoteIdentifier($idColumn).'::text
+                      AND lower(target.'.$this->quoteIdentifier($typeColumn).') IN ('.$this->placeholders($aliases).')
+                      AND map.old_id IN ('.$placeholders.')
+                ', [$sourceTable, ...$aliases, ...$oldIds]);
+
+                $offset += $chunkSize;
+            }
         }
 
         if ($info->is_nullable === 'NO') {
