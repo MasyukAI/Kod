@@ -191,9 +191,7 @@ final class AppServiceProvider extends ServiceProvider
 
             info("Attempted to lazy load [$relation] on model [$class]");
 
-            if (! $this->app->isProduction()) {
-                throw new LazyLoadingViolationException($model, $relation);
-            }
+            throw_unless($this->app->isProduction(), LazyLoadingViolationException::class, $model, $relation);
         });
 
         Model::automaticallyEagerLoadRelationships();

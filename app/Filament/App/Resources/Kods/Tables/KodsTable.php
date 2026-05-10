@@ -79,11 +79,11 @@ final class KodsTable
                                     ->lineClamp(1)
                                     ->weight(FontWeight::Black)
 //                                    ->sortable()
-                                    ->copyableState(fn ($record): string => '< '.KodResource::fullKod($record).' >')
+                                    ->copyableState(fn (\App\Models\Kod $record): string => '< '.KodResource::fullKod($record).' >')
                                     ->copyable()
 //                                    ->searchable()
                                     ->copyMessage('<> copied')
-                                    ->formatStateUsing(fn ($record): HtmlString => new HtmlString(
+                                    ->formatStateUsing(fn (\App\Models\Kod $record): HtmlString => new HtmlString(
                                         Blade::render('
                                             <span class="kod-style inline-flex items-center text-2xl">
                                                 <x-gmdi-chevron-left-r class="w-8 h-8" />
@@ -140,7 +140,7 @@ final class KodsTable
                                     ->tooltip(fn ($record): string => $record->action_active === null ? 'Activate an action to enable <>' : '')
                                     ->grow(false)
                                     ->label('Active Status')
-                                    ->afterStateUpdated(function ($record): void {
+                                    ->afterStateUpdated(function (\App\Models\Kod $record): void {
                                         KodResource::forgetCache($record);
                                     })
                                     ->disabled(fn ($record): bool => ! $record?->action_active),

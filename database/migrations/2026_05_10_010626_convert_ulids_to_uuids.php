@@ -98,27 +98,27 @@ return new class extends Migration
     ];
 
     private const array MORPH_TARGETS = [
-        'actions' => ['action', 'App\\Models\\Action'],
-        'companies' => ['company', 'App\\Models\\Company'],
-        'company_invitations' => ['company_invitation', 'App\\Models\\CompanyInvitation'],
-        'company_user' => ['company_user', 'employeeship', 'App\\Models\\CompanyUser', 'App\\Models\\Employeeship'],
-        'connected_accounts' => ['connected_account', 'App\\Models\\ConnectedAccount'],
-        'earn_commissions' => ['earn_commission', 'App\\Models\\EarnCommission'],
-        'earn_payments' => ['earn_payment', 'App\\Models\\EarnPayment'],
-        'earn_referrals' => ['earn_referral', 'App\\Models\\EarnReferral'],
-        'earners' => ['earner', 'App\\Models\\Earner'],
-        'hub_zones' => ['hub_zone', 'App\\Models\\HubZone'],
-        'hubs' => ['hub', 'App\\Models\\Hub'],
-        'kod_log_sessions' => ['kod_log_session', 'App\\Models\\KodLogSession'],
-        'kod_logs' => ['kod_log', 'App\\Models\\KodLog'],
-        'kods' => ['kod', 'App\\Models\\Kod'],
-        'media' => ['media', 'App\\Models\\Media', 'Spatie\\MediaLibrary\\MediaCollections\\Models\\Media'],
-        'ocr_logs' => ['ocr_log', 'App\\Models\\OcrLog'],
-        'permissions' => ['permission', 'App\\Models\\Permission', 'Spatie\\Permission\\Models\\Permission'],
-        'qrs' => ['qr', 'App\\Models\\Qr'],
-        'roles' => ['role', 'App\\Models\\Role', 'Spatie\\Permission\\Models\\Role'],
-        'user_payment_methods' => ['user_payment_method', 'App\\Models\\UserPaymentMethod'],
-        'users' => ['user', 'App\\Models\\User'],
+        'actions' => ['action', App\Models\Action::class],
+        'companies' => ['company', App\Models\Company::class],
+        'company_invitations' => ['company_invitation', App\Models\CompanyInvitation::class],
+        'company_user' => ['company_user', 'employeeship', App\Models\CompanyUser::class, App\Models\Employeeship::class],
+        'connected_accounts' => ['connected_account', App\Models\ConnectedAccount::class],
+        'earn_commissions' => ['earn_commission', App\Models\EarnCommission::class],
+        'earn_payments' => ['earn_payment', App\Models\EarnPayment::class],
+        'earn_referrals' => ['earn_referral', App\Models\EarnReferral::class],
+        'earners' => ['earner', App\Models\Earner::class],
+        'hub_zones' => ['hub_zone', App\Models\HubZone::class],
+        'hubs' => ['hub', App\Models\Hub::class],
+        'kod_log_sessions' => ['kod_log_session', App\Models\KodLogSession::class],
+        'kod_logs' => ['kod_log', App\Models\KodLog::class],
+        'kods' => ['kod', App\Models\Kod::class],
+        'media' => ['media', App\Models\Media::class, Spatie\MediaLibrary\MediaCollections\Models\Media::class],
+        'ocr_logs' => ['ocr_log', App\Models\OcrLog::class],
+        'permissions' => ['permission', App\Models\Permission::class, Spatie\Permission\Models\Permission::class],
+        'qrs' => ['qr', App\Models\Qr::class],
+        'roles' => ['role', App\Models\Role::class, Spatie\Permission\Models\Role::class],
+        'user_payment_methods' => ['user_payment_method', App\Models\UserPaymentMethod::class],
+        'users' => ['user', App\Models\User::class],
     ];
 
     private const array TEXT_COLUMNS_TO_REWRITE = [
@@ -146,9 +146,7 @@ return new class extends Migration
 
     public function up(): void
     {
-        if (DB::connection()->getDriverName() !== 'pgsql') {
-            throw new RuntimeException('The ULID to UUID migration is PostgreSQL-specific.');
-        }
+        throw_if(DB::connection()->getDriverName() !== 'pgsql', RuntimeException::class, 'The ULID to UUID migration is PostgreSQL-specific.');
 
         if (! $this->needsConversion()) {
             return;
@@ -191,7 +189,7 @@ return new class extends Migration
         cache()->forget(config('permission.cache.key'));
     }
 
-    public function down(): void
+    public function down(): never
     {
         throw new RuntimeException('The ULID to UUID migration is irreversible.');
     }
@@ -237,8 +235,10 @@ return new class extends Migration
     {
         foreach (self::IDENTITY_COLUMNS as $table => $identityColumn) {
             $info = $this->columnInfo($table, $identityColumn);
-
-            if ($info === null || ! $this->isLegacyUlidColumn($info)) {
+            if ($info === null) {
+                continue;
+            }
+            if (! $this->isLegacyUlidColumn($info)) {
                 continue;
             }
 
@@ -290,9 +290,7 @@ return new class extends Migration
             return;
         }
 
-        if (! $this->isLegacyUlidColumn($info)) {
-            throw new RuntimeException("Unexpected type for {$table}.{$column}; expected char(26) or uuid.");
-        }
+        throw_unless($this->isLegacyUlidColumn($info), RuntimeException::class, "Unexpected type for {$table}.{$column}; expected char(26) or uuid.");
 
         $unmappedCount = (int) DB::scalar('
             SELECT COUNT(*)
@@ -306,9 +304,7 @@ return new class extends Migration
               )
         ', [$sourceTable]);
 
-        if ($unmappedCount > 0) {
-            throw new RuntimeException("Found {$unmappedCount} unmapped value(s) in {$table}.{$column}.");
-        }
+        throw_if($unmappedCount > 0, RuntimeException::class, "Found {$unmappedCount} unmapped value(s) in {$table}.{$column}.");
     }
 
     private function validateMorphColumn(string $table, string $typeColumn, string $idColumn): void
@@ -319,13 +315,9 @@ return new class extends Migration
             return;
         }
 
-        if (! $this->isLegacyUlidColumn($info)) {
-            throw new RuntimeException("Unexpected type for {$table}.{$idColumn}; expected char(26) or uuid.");
-        }
+        throw_unless($this->isLegacyUlidColumn($info), RuntimeException::class, "Unexpected type for {$table}.{$idColumn}; expected char(26) or uuid.");
 
-        if (! $this->columnInfo($table, $typeColumn)) {
-            throw new RuntimeException("Missing morph type column {$table}.{$typeColumn}.");
-        }
+        throw_unless($this->columnInfo($table, $typeColumn), RuntimeException::class, "Missing morph type column {$table}.{$typeColumn}.");
 
         $allAliases = $this->allMorphAliases();
         $unknownTypeCount = (int) DB::scalar('
@@ -338,9 +330,7 @@ return new class extends Migration
               )
         ', $allAliases);
 
-        if ($unknownTypeCount > 0) {
-            throw new RuntimeException("Found {$unknownTypeCount} unmapped morph type value(s) in {$table}.{$typeColumn}.");
-        }
+        throw_if($unknownTypeCount > 0, RuntimeException::class, "Found {$unknownTypeCount} unmapped morph type value(s) in {$table}.{$typeColumn}.");
 
         foreach (self::MORPH_TARGETS as $sourceTable => $aliases) {
             $aliases = $this->normalizedAliases($aliases);
@@ -358,9 +348,7 @@ return new class extends Migration
                   )
             ', [...$aliases, $sourceTable]);
 
-            if ($unmappedCount > 0) {
-                throw new RuntimeException("Found {$unmappedCount} unmapped {$sourceTable} morph ID value(s) in {$table}.{$idColumn}.");
-            }
+            throw_if($unmappedCount > 0, RuntimeException::class, "Found {$unmappedCount} unmapped {$sourceTable} morph ID value(s) in {$table}.{$idColumn}.");
         }
     }
 
@@ -374,9 +362,7 @@ return new class extends Migration
 
         $tokenCount = (int) DB::table('personal_access_tokens')->count();
 
-        if ($tokenCount > 0) {
-            throw new RuntimeException('personal_access_tokens.tokenable_id is not ULID-backed, and existing token rows cannot be safely mapped to UUIDs.');
-        }
+        throw_if($tokenCount > 0, RuntimeException::class, 'personal_access_tokens.tokenable_id is not ULID-backed, and existing token rows cannot be safely mapped to UUIDs.');
     }
 
     private function validateDeletedModelKeys(): void
@@ -393,9 +379,7 @@ return new class extends Migration
               AND (model IS NULL OR lower(model) NOT IN ('.$this->placeholders($allAliases).'))
         ', ['^[0-9A-Za-z]{26}$', ...$allAliases]);
 
-        if ($unknownTypeCount > 0) {
-            throw new RuntimeException("Found {$unknownTypeCount} deleted_models key(s) with unknown model types.");
-        }
+        throw_if($unknownTypeCount > 0, RuntimeException::class, "Found {$unknownTypeCount} deleted_models key(s) with unknown model types.");
 
         foreach (self::MORPH_TARGETS as $sourceTable => $aliases) {
             $aliases = $this->normalizedAliases($aliases);
@@ -413,9 +397,7 @@ return new class extends Migration
                   )
             ', ['^[0-9A-Za-z]{26}$', ...$aliases, $sourceTable]);
 
-            if ($unmappedCount > 0) {
-                throw new RuntimeException("Found {$unmappedCount} unmapped deleted_models key(s) for {$sourceTable}.");
-            }
+            throw_if($unmappedCount > 0, RuntimeException::class, "Found {$unmappedCount} unmapped deleted_models key(s) for {$sourceTable}.");
         }
     }
 
@@ -611,7 +593,7 @@ return new class extends Migration
             $files = $disk->allFiles($oldDirectory);
         } catch (Throwable $exception) {
             if (app()->environment('production')) {
-                throw new RuntimeException("Failed to inspect {$diskName}:{$oldDirectory}.", previous: $exception);
+                throw new RuntimeException("Failed to inspect {$diskName}:{$oldDirectory}.", $exception->getCode(), previous: $exception);
             }
 
             return;
@@ -624,9 +606,7 @@ return new class extends Migration
         foreach ($files as $file) {
             $newFile = $newDirectory.'/'.Str::after($file, $oldDirectory.'/');
 
-            if (! $disk->copy($file, $newFile)) {
-                throw new RuntimeException("Failed to copy {$diskName}:{$file} to {$newFile}.");
-            }
+            throw_unless($disk->copy($file, $newFile), RuntimeException::class, "Failed to copy {$diskName}:{$file} to {$newFile}.");
         }
 
         $disk->delete($files);

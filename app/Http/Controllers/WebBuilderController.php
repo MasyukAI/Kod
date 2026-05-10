@@ -68,7 +68,7 @@ final class WebBuilderController
         throw_unless($extension !== null, RuntimeException::class, 'Unsupported file type.');
 
         $directory = 'actions/'.$action->id.'/'.now()->format('Y-m');
-        $filename = (string) Str::uuid7().'.'.$extension;
+        $filename = Str::uuid7().'.'.$extension;
         $path = Storage::disk($disk)->putFileAs($directory, $file, $filename);
 
         throw_unless(is_string($path), RuntimeException::class, 'Failed to store file.');
