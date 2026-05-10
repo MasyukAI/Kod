@@ -329,8 +329,10 @@ return new class extends Migration
             }
 
             $inList = $this->placeholders($allAliases);
+            $nullable = $info->is_nullable === 'YES';
 
-            if ($info->is_nullable === 'YES') {
+            // Phase 1: unknown type string — the class no longer exists at all.
+            if ($nullable) {
                 DB::statement('
                     UPDATE '.$this->quoteIdentifier($table).'
                     SET '.$this->quoteIdentifier($typeColumn).' = NULL,
@@ -350,6 +352,41 @@ return new class extends Migration
                           OR lower('.$this->quoteIdentifier($typeColumn).') NOT IN ('.$inList.')
                       )
                 ', $allAliases);
+            }
+
+            // Phase 2: known type, but the referenced row was deleted and is
+            // therefore absent from the identity map. Same NULL/delete strategy.
+            foreach (self::MORPH_TARGETS as $sourceTable => $aliases) {
+                $aliases = $this->normalizedAliases($aliases);
+                $sourceInList = $this->placeholders($aliases);
+
+                if ($nullable) {
+                    DB::statement('
+                        UPDATE '.$this->quoteIdentifier($table).' AS target
+                        SET '.$this->quoteIdentifier($typeColumn).' = NULL,
+                            '.$this->quoteIdentifier($idColumn).' = NULL
+                        WHERE target.'.$this->quoteIdentifier($idColumn).' IS NOT NULL
+                          AND lower(target.'.$this->quoteIdentifier($typeColumn).') IN ('.$sourceInList.')
+                          AND NOT EXISTS (
+                              SELECT 1
+                              FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
+                              WHERE map.source_table = ?
+                                AND map.old_id = target.'.$this->quoteIdentifier($idColumn).'::text
+                          )
+                    ', [...$aliases, $sourceTable]);
+                } else {
+                    DB::statement('
+                        DELETE FROM '.$this->quoteIdentifier($table).' AS target
+                        WHERE target.'.$this->quoteIdentifier($idColumn).' IS NOT NULL
+                          AND lower(target.'.$this->quoteIdentifier($typeColumn).') IN ('.$sourceInList.')
+                          AND NOT EXISTS (
+                              SELECT 1
+                              FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
+                              WHERE map.source_table = ?
+                                AND map.old_id = target.'.$this->quoteIdentifier($idColumn).'::text
+                          )
+                    ', [...$aliases, $sourceTable]);
+                }
             }
         }
     }
