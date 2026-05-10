@@ -12,6 +12,12 @@ return new class extends Migration
 {
     private const string MAP_TABLE = 'ulid_uuid_map';
 
+    private const int MAP_CHUNK_SIZE = 10000;
+
+    private const string ULID_PATTERN = '[0-9A-Za-z]{26}';
+
+    private const string ULID_CAPTURE_PATTERN = '([0-9A-Za-z]{26})';
+
     private const array IDENTITY_COLUMNS = [
         'actions' => 'id',
         'companies' => 'id',
@@ -232,6 +238,7 @@ return new class extends Migration
                 UNIQUE (source_table, new_id)
             ) ON COMMIT DROP
         ');
+        DB::statement('CREATE INDEX '.$this->quoteIdentifier(self::MAP_TABLE.'_old_id_index').' ON '.$this->quoteIdentifier(self::MAP_TABLE).' (old_id)');
     }
 
     private function generateIdentityMap(): void
@@ -582,29 +589,11 @@ return new class extends Migration
         $this->validateDirectColumn($table, $column, $sourceTable);
 
         $temporaryColumn = $this->temporaryColumn($column);
-        $chunkSize = 10000;
 
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' DROP COLUMN IF EXISTS '.$this->quoteIdentifier($temporaryColumn));
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' ADD COLUMN '.$this->quoteIdentifier($temporaryColumn).' uuid');
 
-        // Process in chunks to avoid long locks on large tables (e.g., kod_logs with 100k+ rows).
-        $offset = 0;
-        while (true) {
-            $chunk = DB::select('
-                SELECT DISTINCT old_id
-                FROM '.$this->quoteIdentifier(self::MAP_TABLE).'
-                WHERE source_table = ?
-                ORDER BY old_id
-                LIMIT ? OFFSET ?
-            ', [$sourceTable, $chunkSize, $offset]);
-
-            if (empty($chunk)) {
-                break;
-            }
-
-            $oldIds = array_map(static fn ($row) => $row->old_id, $chunk);
-            $placeholders = $this->placeholders($oldIds);
-
+        $this->eachMappedOldIdChunk($sourceTable, function (array $oldIds) use ($table, $column, $temporaryColumn, $sourceTable): void {
             DB::statement('
                 UPDATE '.$this->quoteIdentifier($table).' AS target
                 SET '.$this->quoteIdentifier($temporaryColumn).' = map.new_id
@@ -612,11 +601,9 @@ return new class extends Migration
                 WHERE target.'.$this->quoteIdentifier($column).' IS NOT NULL
                   AND map.source_table = ?
                   AND map.old_id = target.'.$this->quoteIdentifier($column).'::text
-                  AND map.old_id IN ('.$placeholders.')
+                  AND map.old_id IN ('.$this->placeholders($oldIds).')
             ', [$sourceTable, ...$oldIds]);
-
-            $offset += $chunkSize;
-        }
+        });
 
         if ($info->is_nullable === 'NO') {
             DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' ALTER COLUMN '.$this->quoteIdentifier($temporaryColumn).' SET NOT NULL');
@@ -637,7 +624,6 @@ return new class extends Migration
         $this->validateMorphColumn($table, $typeColumn, $idColumn);
 
         $temporaryColumn = $this->temporaryColumn($idColumn);
-        $chunkSize = 10000;
 
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' DROP COLUMN IF EXISTS '.$this->quoteIdentifier($temporaryColumn));
         DB::statement('ALTER TABLE '.$this->quoteIdentifier($table).' ADD COLUMN '.$this->quoteIdentifier($temporaryColumn).' uuid');
@@ -645,24 +631,7 @@ return new class extends Migration
         foreach (self::MORPH_TARGETS as $sourceTable => $aliases) {
             $aliases = $this->normalizedAliases($aliases);
 
-            // Process in chunks to avoid long locks.
-            $offset = 0;
-            while (true) {
-                $chunk = DB::select('
-                    SELECT DISTINCT old_id
-                    FROM '.$this->quoteIdentifier(self::MAP_TABLE).'
-                    WHERE source_table = ?
-                    ORDER BY old_id
-                    LIMIT ? OFFSET ?
-                ', [$sourceTable, $chunkSize, $offset]);
-
-                if (empty($chunk)) {
-                    break;
-                }
-
-                $oldIds = array_map(static fn ($row) => $row->old_id, $chunk);
-                $placeholders = $this->placeholders($oldIds);
-
+            $this->eachMappedOldIdChunk($sourceTable, function (array $oldIds) use ($aliases, $idColumn, $sourceTable, $table, $temporaryColumn, $typeColumn): void {
                 DB::statement('
                     UPDATE '.$this->quoteIdentifier($table).' AS target
                     SET '.$this->quoteIdentifier($temporaryColumn).' = map.new_id
@@ -671,11 +640,9 @@ return new class extends Migration
                       AND map.source_table = ?
                       AND map.old_id = target.'.$this->quoteIdentifier($idColumn).'::text
                       AND lower(target.'.$this->quoteIdentifier($typeColumn).') IN ('.$this->placeholders($aliases).')
-                      AND map.old_id IN ('.$placeholders.')
+                      AND map.old_id IN ('.$this->placeholders($oldIds).')
                 ', [$sourceTable, ...$aliases, ...$oldIds]);
-
-                $offset += $chunkSize;
-            }
+            });
         }
 
         if ($info->is_nullable === 'NO') {
@@ -832,39 +799,70 @@ return new class extends Migration
 
     private function rewriteKnownTextColumns(): void
     {
+        $this->createTextRewriteFunction();
+
         foreach (self::TEXT_COLUMNS_TO_REWRITE as [$table, $column, $cast]) {
             if (! $this->columnInfo($table, $column)) {
                 continue;
             }
 
-            DB::table(self::MAP_TABLE)
-                ->select(['old_id', 'new_id'])
-                ->orderBy('source_table')
-                ->orderBy('old_id')
-                ->chunk(1000, function (Collection $rows) use ($table, $column, $cast): void {
-                    foreach ($rows as $row) {
-                        $columnSql = $this->quoteIdentifier($column);
+            $columnSql = $this->quoteIdentifier($column);
+            $sourceExpression = in_array($cast, ['json', 'jsonb'], true) ? $columnSql.'::text' : $columnSql;
+            $rewrittenExpression = 'pg_temp.rewrite_ulid_references('.$sourceExpression.')';
 
-                        if (in_array($cast, ['json', 'jsonb'], true)) {
-                            DB::statement('
-                                UPDATE '.$this->quoteIdentifier($table).'
-                                SET '.$columnSql.' = replace('.$columnSql.'::text, ?, ?)::'.$cast.'
-                                WHERE '.$columnSql.' IS NOT NULL
-                                  AND '.$columnSql.'::text LIKE ?
-                            ', [(string) $row->old_id, (string) $row->new_id, '%'.$row->old_id.'%']);
+            if (in_array($cast, ['json', 'jsonb'], true)) {
+                $rewrittenExpression .= '::'.$cast;
+            }
 
-                            continue;
-                        }
-
-                        DB::statement('
-                            UPDATE '.$this->quoteIdentifier($table).'
-                            SET '.$columnSql.' = replace('.$columnSql.', ?, ?)
-                            WHERE '.$columnSql.' IS NOT NULL
-                              AND '.$columnSql.' LIKE ?
-                        ', [(string) $row->old_id, (string) $row->new_id, '%'.$row->old_id.'%']);
-                    }
-                });
+            DB::statement('
+                UPDATE '.$this->quoteIdentifier($table).'
+                SET '.$columnSql.' = '.$rewrittenExpression.'
+                WHERE '.$columnSql.' IS NOT NULL
+                  AND '.$sourceExpression.' ~ ?
+            ', [self::ULID_PATTERN]);
         }
+    }
+
+    private function createTextRewriteFunction(): void
+    {
+        DB::unprepared(sprintf(<<<'SQL'
+            CREATE OR REPLACE FUNCTION pg_temp.rewrite_ulid_references(input_text text)
+            RETURNS text
+            LANGUAGE plpgsql
+            AS $function$
+            DECLARE
+                rewritten text := input_text;
+                matched_token text;
+                replacement text;
+            BEGIN
+                IF input_text IS NULL OR input_text !~ '%s' THEN
+                    RETURN input_text;
+                END IF;
+
+                FOR matched_token IN
+                    SELECT DISTINCT matches[1]
+                    FROM regexp_matches(input_text, '%s', 'g') AS matches
+                LOOP
+                    SELECT map.new_id::text
+                    INTO replacement
+                    FROM %s AS map
+                    WHERE map.old_id = matched_token
+                    ORDER BY map.source_table
+                    LIMIT 1;
+
+                    IF replacement IS NOT NULL THEN
+                        rewritten := replace(rewritten, matched_token, replacement);
+                    END IF;
+                END LOOP;
+
+                RETURN rewritten;
+            END;
+            $function$;
+            SQL,
+            self::ULID_PATTERN,
+            self::ULID_CAPTURE_PATTERN,
+            $this->quoteIdentifier(self::MAP_TABLE),
+        ));
     }
 
     private function constraintsForTables(array $tables): array
@@ -1097,6 +1095,39 @@ return new class extends Migration
     private function temporaryColumn(string $column): string
     {
         return $column.'_uuid_tmp';
+    }
+
+    private function eachMappedOldIdChunk(string $sourceTable, callable $callback): void
+    {
+        $lastOldId = null;
+
+        while (true) {
+            $query = DB::table(self::MAP_TABLE)
+                ->select('old_id')
+                ->where('source_table', $sourceTable)
+                ->orderBy('old_id')
+                ->limit(self::MAP_CHUNK_SIZE);
+
+            if ($lastOldId !== null) {
+                $query->where('old_id', '>', $lastOldId);
+            }
+
+            $oldIds = $query
+                ->pluck('old_id')
+                ->map(static fn (mixed $oldId): string => (string) $oldId)
+                ->all();
+
+            if ($oldIds === []) {
+                return;
+            }
+
+            $callback($oldIds);
+            $lastOldId = $oldIds[array_key_last($oldIds)];
+
+            if (count($oldIds) < self::MAP_CHUNK_SIZE) {
+                return;
+            }
+        }
     }
 
     private function placeholders(array $values): string
