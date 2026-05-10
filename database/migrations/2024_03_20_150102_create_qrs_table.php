@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('qrs', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('qr_id')->nullable()->index();
-            $table->foreignUlid('kod_id')->nullable()->index();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('qr_id')->nullable()->index();
+            $table->foreignUuid('kod_id')->nullable()->index();
             $table->boolean('is_hub')->default(false);
             $table->boolean('is_theme')->default(false);
             $table->unsignedSmallInteger('size')->nullable();
@@ -229,7 +229,7 @@ return new class extends Migration
         // Assign real Kod IDs to the `kod_id` field in $qrs
         foreach (array_keys($qrs) as $index) {
             // Assign the next available Kod ID from the collection
-            $qrs[$index]['id'] = Str::lower(Str::ulid());
+            $qrs[$index]['id'] = (string) Str::uuid7();
             $qrs[$index]['kod_id'] = $kodIds[$index] ?? null; // Ensure no out-of-bounds error
             $qrs[$index]['is_theme'] = 1;
             $qrs[$index]['published_at'] = now();

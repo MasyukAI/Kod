@@ -14,7 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('user_settings', function (Blueprint $table): void {
-            $table->foreignUlid('user_id')->primary();
+            $table->foreignUuid('user_id')->primary();
             $table->string('timezone')->nullable();
             $table->string('locale', 2)->nullable();
             $table->timestampsTz();

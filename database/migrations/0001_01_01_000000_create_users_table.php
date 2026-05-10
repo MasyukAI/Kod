@@ -14,13 +14,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
+            $table->uuid('id')->primary();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestampTz('email_verified_at')->nullable();
             $table->foreignId('country_id')->nullable()->index();
-            $table->foreignUlid('current_company_id')->nullable();
-            $table->foreignUlid('current_connected_account_id')->nullable();
+            $table->foreignUuid('current_company_id')->nullable();
+            $table->foreignUuid('current_connected_account_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
             $table->string('password')->nullable();
             $table->rememberToken();
@@ -34,7 +34,7 @@ return new class extends Migration
         });
 
         DB::table('users')->insert([
-            'id' => Str::lower(Str::ulid()),
+            'id' => (string) Str::uuid7(),
             'name' => 'System',
             'email' => 'system@kod.to',
             'email_verified_at' => now(),

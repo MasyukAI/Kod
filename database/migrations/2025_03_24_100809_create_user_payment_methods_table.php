@@ -14,8 +14,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('user_payment_methods', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('user_id');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id');
             $table->string('method_type');
             $table->jsonb('details');
             $table->boolean('is_preferred')->default(false);

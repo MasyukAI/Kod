@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('actions', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
+            $table->uuid('id')->primary();
             $table->foreignId('action_type_id')->nullable()->index();
-            $table->foreignUlid('kod_id')->index();
+            $table->foreignUuid('kod_id')->index();
             $table->string('name');
             $table->text('value')->nullable();
             $table->jsonb('message')->nullable();

@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('pending_user_emails', function (Blueprint $table): void {
             $table->bigIncrements('id');
-            $table->foreignUlid('user_id');
+            $table->foreignUuid('user_id');
             $table->string('user_type');
             $table->string('email')->index();
             $table->string('token');

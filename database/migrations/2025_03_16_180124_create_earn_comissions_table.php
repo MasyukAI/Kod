@@ -14,14 +14,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('earn_commissions', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('referral_id');
-            $table->foreignUlid('user_id');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('referral_id');
+            $table->foreignUuid('user_id');
             $table->unsignedTinyInteger('level')->default(1);
             $table->unsignedBigInteger('amount');
-            $table->ulidMorphs('source');
+            $table->uuidMorphs('source');
             $table->string('status')->default('pending');
-            $table->foreignUlid('payment_id')->nullable();
+            $table->foreignUuid('payment_id')->nullable();
             $table->timestampsTz();
         });
     }

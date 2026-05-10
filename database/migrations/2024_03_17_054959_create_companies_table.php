@@ -14,8 +14,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('companies', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('user_id')->index();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id')->index();
             $table->string('name');
             $table->boolean('personal_company');
             $table->timestampsTz();
@@ -24,7 +24,7 @@ return new class extends Migration
         $user = DB::table('users')->first();
 
         DB::table('companies')->insert([
-            'id' => Str::lower(Str::lower(Str::ulid())),
+            'id' => (string) Str::uuid7(),
             'user_id' => $user->id,
             'name' => 'Kod',
             'personal_company' => true,

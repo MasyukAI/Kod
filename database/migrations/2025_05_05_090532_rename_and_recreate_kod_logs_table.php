@@ -39,19 +39,19 @@ return new class extends Migration
 
         // Step 2: Create a new kod_logs table with the additional action_id field
         Schema::create('kod_logs', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('session_id')->index();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('session_id')->index();
             $table->string('kod', 70);
-            $table->foreignUlid('kod_id')->nullable()->index();
+            $table->foreignUuid('kod_id')->nullable()->index();
             $table->boolean('is_active')->nullable();
             $table->string('is_secure')->nullable();
             $table->string('method');
             $table->string('referer')->nullable();
             $table->boolean('is_hub')->default(false);
-            $table->foreignUlid('action_id')->nullable()->index();
-            $table->foreignUlid('first_kod_id')->nullable()->index();
+            $table->foreignUuid('action_id')->nullable()->index();
+            $table->foreignUuid('first_kod_id')->nullable()->index();
             $table->timestampTz('first_kod_at')->nullable();
-            $table->foreignUlid('last_kod_id')->nullable()->index();
+            $table->foreignUuid('last_kod_id')->nullable()->index();
             $table->timestampTz('last_kod_at')->nullable();
             $table->timestampTz('searched_at')->nullable();
             $table->timestampTz('accessed_at')->nullable();

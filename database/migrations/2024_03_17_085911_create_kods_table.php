@@ -22,10 +22,10 @@ return new class extends Migration
         // 2. Create the table using standard Blueprint methods
         // Define 'kod', 'sub', and 'country' as standard string types initially.
         Schema::create('kods', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('parent_id')->nullable();
-            $table->foreignUlid('user_id')->nullable()->index();
-            $table->foreignUlid('company_id')->nullable()->index();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('parent_id')->nullable();
+            $table->foreignUuid('user_id')->nullable()->index();
+            $table->foreignUuid('company_id')->nullable()->index();
             $table->foreignId('preset_id')->nullable();
 
             // Define columns that will become citext as string first

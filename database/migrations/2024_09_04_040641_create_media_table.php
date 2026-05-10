@@ -11,9 +11,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('media', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
+            $table->uuid('id')->primary();
 
-            $table->ulidMorphs('model');
+            $table->uuidMorphs('model');
             $table->uuid()->nullable()->unique();
             $table->string('collection_name');
             $table->string('name');
@@ -35,7 +35,7 @@ return new class extends Migration
 
         $mediaData = [
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => '7895ae82-685d-4fa0-bcdd-354b98ccb776',
@@ -55,7 +55,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:44:30',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => '8eed06f3-94d2-423b-a8e2-072fe7b116de',
@@ -75,7 +75,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:46:27',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => 'c043d2ce-0bb4-4d7a-be39-b24b7d94c5d0',
@@ -95,7 +95,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:46:38',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => 'f23aaa2b-d61c-4890-a883-20d4b6fbbf2a',
@@ -115,7 +115,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:46:53',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => '545b4e98-9c89-458f-ad50-0bace1cfcd6c',
@@ -135,7 +135,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:47:03',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => '40ffadf5-f938-4850-8b65-81828a63d443',
@@ -155,7 +155,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:47:15',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => 'bef1d811-a51a-47a0-817e-11dbaef8efd8',
@@ -175,7 +175,7 @@ return new class extends Migration
                 'updated_at' => '2024-12-17 06:47:27',
             ],
             [
-                'id' => Str::lower(Str::ulid()),
+                'id' => (string) Str::uuid7(),
                 'model_type' => 'kod',
                 'model_id' => $kod->id,
                 'uuid' => '3b10a8cb-5c63-498a-8dcb-7c159abd2d7f',

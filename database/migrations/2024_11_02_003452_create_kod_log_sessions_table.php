@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kod_log_sessions', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
+            $table->uuid('id')->primary();
             $table->string('session_id')->index();
-            $table->foreignUlid('user_id')->nullable()->index();
+            $table->foreignUuid('user_id')->nullable()->index();
             $table->string('ip', 45);
             $table->string('ref_url', 2048)->nullable();
             $table->text('location'); // Store city, country, etc.

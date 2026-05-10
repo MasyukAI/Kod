@@ -14,8 +14,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ocr_logs', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('user_id')->nullable()->index(); // User ID
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id')->nullable()->index(); // User ID
             $table->longText('text')->nullable(); // Detected text content
             $table->text('kods')->nullable()->index(); // Detected KODs (array or JSON)
             $table->string('service')->nullable(); // Service used for detection (e.g., tesseract, google-vision)

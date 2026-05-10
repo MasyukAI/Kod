@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('company_user', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('company_id');
-            $table->foreignUlid('user_id');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('company_id');
+            $table->foreignUuid('user_id');
             $table->string('role')->nullable();
             $table->timestampsTz();
 

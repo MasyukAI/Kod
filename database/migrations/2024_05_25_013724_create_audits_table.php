@@ -22,10 +22,10 @@ return new class extends Migration
 
             $table->bigIncrements('id');
             $table->string($morphPrefix.'_type')->nullable();
-            $table->ulid($morphPrefix.'_id')->nullable();
+            $table->uuid($morphPrefix.'_id')->nullable();
             $table->string('event');
             $table->string('auditable_type');
-            $table->ulid('auditable_id');
+            $table->uuid('auditable_id');
             $table->index([
                 'auditable_type',
                 'auditable_id',

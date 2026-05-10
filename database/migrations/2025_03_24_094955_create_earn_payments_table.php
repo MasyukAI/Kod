@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('earn_payments', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('user_id');
-            $table->foreignUlid('payment_method_id')->nullable();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id');
+            $table->foreignUuid('payment_method_id')->nullable();
             $table->unsignedBigInteger('amount');
             $table->timestampTz('paid_at');
             $table->timestampsTz();

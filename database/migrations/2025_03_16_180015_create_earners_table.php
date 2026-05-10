@@ -14,9 +14,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('earners', function (Blueprint $table): void {
-            $table->ulid('id')->primary();
+            $table->uuid('id')->primary();
             $table->foreignId('plan_id');
-            $table->foreignUlid('kod_id');
+            $table->foreignUuid('kod_id');
             $table->boolean('is_current')->default(false);
             $table->timestampsTz();
             $table->index(['kod_id', 'is_current']);

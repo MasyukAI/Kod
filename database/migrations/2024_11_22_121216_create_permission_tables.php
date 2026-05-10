@@ -24,7 +24,7 @@ return new class extends Migration
 
         Schema::create($tableNames['permissions'], function (Blueprint $table): void {
             // $table->engine('InnoDB');
-            $table->ulid('id')->primary()->unique(); // permission id
+            $table->uuid('id')->primary()->unique(); // permission id
             $table->string('name');       // For MyISAM use string('name', 225); // (or 166 for InnoDB with Redundant/Compact row format)
             $table->string('guard_name'); // For MyISAM use string('guard_name', 25);
             $table->timestampsTz();
@@ -34,9 +34,9 @@ return new class extends Migration
 
         Schema::create($tableNames['roles'], function (Blueprint $table) use ($teams, $columnNames): void {
             // $table->engine('InnoDB');
-            $table->ulid('id')->primary()->unique(); // role id
+            $table->uuid('id')->primary()->unique(); // role id
             if ($teams || config('permission.testing')) { // permission.testing is a fix for sqlite testing
-                $table->foreignUlid($columnNames['team_foreign_key'])->nullable()->constrained('companies');
+                $table->foreignUuid($columnNames['team_foreign_key'])->nullable()->constrained('companies');
                 $table->index($columnNames['team_foreign_key'], 'roles_team_foreign_key_index');
             }
             $table->string('name');       // For MyISAM use string('name', 225); // (or 166 for InnoDB with Redundant/Compact row format)
@@ -50,10 +50,10 @@ return new class extends Migration
         });
 
         Schema::create($tableNames['model_has_permissions'], function (Blueprint $table) use ($tableNames, $columnNames, $pivotPermission, $teams): void {
-            $table->ulid($pivotPermission);
+            $table->uuid($pivotPermission);
 
             $table->string('model_type');
-            $table->ulid($columnNames['model_morph_key']);
+            $table->uuid($columnNames['model_morph_key']);
             $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_model_id_model_type_index');
 
             $table->foreign($pivotPermission)
@@ -61,7 +61,7 @@ return new class extends Migration
                 ->on($tableNames['permissions'])
                 ->onDelete('cascade');
             if ($teams) {
-                $table->foreignUlid($columnNames['team_foreign_key'])->constrained('companies');
+                $table->foreignUuid($columnNames['team_foreign_key'])->constrained('companies');
                 $table->index($columnNames['team_foreign_key'], 'model_has_permissions_team_foreign_key_index');
 
                 $table->primary([$columnNames['team_foreign_key'], $pivotPermission, $columnNames['model_morph_key'], 'model_type'],
@@ -74,10 +74,10 @@ return new class extends Migration
         });
 
         Schema::create($tableNames['model_has_roles'], function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams): void {
-            $table->ulid($pivotRole);
+            $table->uuid($pivotRole);
 
             $table->string('model_type');
-            $table->ulid($columnNames['model_morph_key']);
+            $table->uuid($columnNames['model_morph_key']);
             $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_roles_model_id_model_type_index');
 
             $table->foreign($pivotRole)
@@ -85,7 +85,7 @@ return new class extends Migration
                 ->on($tableNames['roles'])
                 ->onDelete('cascade');
             if ($teams) {
-                $table->foreignUlid($columnNames['team_foreign_key'])->constrained('companies');
+                $table->foreignUuid($columnNames['team_foreign_key'])->constrained('companies');
                 $table->index($columnNames['team_foreign_key'], 'model_has_roles_team_foreign_key_index');
 
                 $table->primary([$columnNames['team_foreign_key'], $pivotRole, $columnNames['model_morph_key'], 'model_type'],
@@ -97,8 +97,8 @@ return new class extends Migration
         });
 
         Schema::create($tableNames['role_has_permissions'], function (Blueprint $table) use ($tableNames, $pivotRole, $pivotPermission): void {
-            $table->ulid($pivotPermission);
-            $table->ulid($pivotRole);
+            $table->uuid($pivotPermission);
+            $table->uuid($pivotRole);
 
             $table->foreign($pivotPermission)
                 ->references('id') // permission id
@@ -122,11 +122,11 @@ return new class extends Migration
         $company = DB::table('companies')->first();
 
         DB::table('roles')->insert([
-            ['id' => Str::lower(Str::ulid()), 'name' => 'system', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => Str::lower(Str::ulid()), 'name' => 'super', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => Str::lower(Str::ulid()), 'name' => 'hq', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => Str::lower(Str::ulid()), 'name' => 'admin', 'guard_name' => 'web', 'team_id' => $company->id],
-            ['id' => Str::lower(Str::ulid()), 'name' => 'earner', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::uuid7(), 'name' => 'system', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::uuid7(), 'name' => 'super', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::uuid7(), 'name' => 'hq', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::uuid7(), 'name' => 'admin', 'guard_name' => 'web', 'team_id' => $company->id],
+            ['id' => (string) Str::uuid7(), 'name' => 'earner', 'guard_name' => 'web', 'team_id' => $company->id],
         ]);
 
         setPermissionsTeamId($company->id);
@@ -139,7 +139,7 @@ return new class extends Migration
         ]);
 
         DB::table('users')->insert([
-            'id' => Str::lower(Str::ulid()),
+            'id' => (string) Str::uuid7(),
             'name' => 'Super',
             'email' => 'super@kod.to',
             'email_verified_at' => now(),
