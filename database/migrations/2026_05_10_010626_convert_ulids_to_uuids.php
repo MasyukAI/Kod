@@ -154,6 +154,7 @@ return new class extends Migration
 
         $this->createMappingTable();
         $this->generateIdentityMap();
+        $this->nullifyOrphanedDirectReferences();
         $this->validateAllMappings();
 
         $affectedTables = $this->existingAffectedTables();
@@ -261,6 +262,46 @@ return new class extends Migration
                         DB::table(self::MAP_TABLE)->insert($records);
                     }
                 });
+        }
+    }
+
+    /**
+     * NULL out any FK reference values that point to rows which no longer exist
+     * in the source table and therefore have no entry in the identity map.
+     * This handles orphaned references (e.g. kod_logs.action_id pointing to a
+     * deleted action) that would otherwise cause validation to abort.
+     */
+    private function nullifyOrphanedDirectReferences(): void
+    {
+        foreach (self::DIRECT_REFERENCE_COLUMNS as [$table, $column, $sourceTable]) {
+            $info = $this->columnInfo($table, $column);
+
+            if ($info === null || $this->isUuidColumn($info)) {
+                continue;
+            }
+
+            if (! $this->isLegacyUlidColumn($info)) {
+                continue;
+            }
+
+            // A nullable column can have orphaned FKs; non-nullable columns
+            // that are truly orphaned represent data integrity bugs that the
+            // caller should fix manually rather than silently discarding.
+            if ($info->is_nullable !== 'YES') {
+                continue;
+            }
+
+            DB::statement('
+                UPDATE '.$this->quoteIdentifier($table).' AS target
+                SET '.$this->quoteIdentifier($column).' = NULL
+                WHERE target.'.$this->quoteIdentifier($column).' IS NOT NULL
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
+                      WHERE map.source_table = ?
+                        AND map.old_id = target.'.$this->quoteIdentifier($column).'::text
+                  )
+            ', [$sourceTable]);
         }
     }
 

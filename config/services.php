@@ -22,7 +22,7 @@ return [
     'ses' => [
         'key' => env('AWS_SES_ACCESS_KEY_ID'),
         'secret' => env('AWS_SES_SECRET_ACCESS_KEY'),
-        'region' => env('AWS_SES_DEFAULT_REGION') ?: env('AWS_DEFAULT_REGION', 'ap-southeast-1'),
+        'region' => env('AWS_SES_DEFAULT_REGION', 'ap-southeast-5'),
     ],
 
     'github' => [
