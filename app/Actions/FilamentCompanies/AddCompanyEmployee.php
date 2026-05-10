@@ -36,7 +36,7 @@ final class AddCompanyEmployee implements AddsCompanyEmployees
 
         $company->users()->attach(
             $newCompanyEmployee,
-            ['id' => Str::ulid(), 'role' => $role]
+            ['id' => (string) Str::uuid7(), 'role' => $role]
         );
 
         event(new CompanyEmployeeAdded($company, $newCompanyEmployee));

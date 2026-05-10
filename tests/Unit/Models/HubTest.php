@@ -6,6 +6,7 @@ use App\Models\Hub;
 use App\Models\Kod;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Str;
 
 uses(DatabaseTransactions::class);
 
@@ -142,8 +143,8 @@ describe('Sortable Functionality Tests', function (): void {
     });
 });
 
-describe('ULID Generation Tests', function (): void {
-    it('uses ulids for ids', function (): void {
+describe('UUID Generation Tests', function (): void {
+    it('uses uuid v7 for ids', function (): void {
         $parentKod = Kod::factory()->create();
         $subKod = Kod::factory()->create();
 
@@ -153,8 +154,7 @@ describe('ULID Generation Tests', function (): void {
             'sort' => 1,
         ]);
 
-        // ULID format: 26 characters, allows both uppercase and lowercase
-        expect($hub->id)->toMatch('/^[0-9A-Za-z]{26}$/');
+        expect(Str::isUuid($hub->id, version: 7))->toBeTrue();
     });
 });
 

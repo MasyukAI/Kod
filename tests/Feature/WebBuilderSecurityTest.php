@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 
 uses(DatabaseTransactions::class);
 
@@ -142,12 +143,14 @@ it('stores builder uploads with generated image-only filenames', function (): vo
         ...Storage::disk('public')->allFiles($directory),
         ...Storage::disk('cloud')->allFiles($directory),
     ];
+    $filename = pathinfo($storedFiles[0], PATHINFO_FILENAME);
 
     expect($storedFiles)
         ->toHaveCount(1)
         ->and($storedFiles[0])->toStartWith($directory.'/')
         ->and($storedFiles[0])->toEndWith('.png')
-        ->and($storedFiles[0])->not->toContain('shell.php');
+        ->and($storedFiles[0])->not->toContain('shell.php')
+        ->and(Str::isUuid($filename, version: 7))->toBeTrue();
 });
 
 it('rejects non-image builder uploads', function (): void {

@@ -7,6 +7,7 @@ use App\Models\ActionType;
 use App\Models\Kod;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 uses(DatabaseTransactions::class);
 
@@ -97,15 +98,14 @@ describe('Attribute Tests', function (): void {
 });
 
 describe('Trait Tests', function (): void {
-    it('uses ulids for ids', function (): void {
+    it('uses uuid v7 for ids', function (): void {
         $kod = Kod::factory()->create();
 
         $action = Action::factory()->create([
             'kod_id' => $kod->id,
         ]);
 
-        // ULID format: 26 characters, can include lowercase letters
-        expect($action->id)->toMatch('/^[0-9A-Za-z]{26}$/');
+        expect(Str::isUuid($action->id, version: 7))->toBeTrue();
     });
 
     it('handles model deletion', function (): void {

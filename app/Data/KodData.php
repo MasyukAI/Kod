@@ -28,7 +28,7 @@ final class KodData extends Data
      * @param  string|null  $passcode  Hashed passcode if is_secure is 'passcode'
      * @param  string|null  $user_id  The owner of the Kod
      * @param  int|null  $preset_id  The ID of the associated preset (integer)
-     * @param  string|null  $parent_id  The ID of the parent Kod if this is a sub (ULID)
+     * @param  string|null  $parent_id  The ID of the parent Kod if this is a sub (UUID)
      * @param  string|null  $url  The canonical URL for the Kod
      * @param  object|null  $preset  The preset information if available
      * @param  object|null  $action  The action data (type, value, message)

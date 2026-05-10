@@ -9,7 +9,7 @@ use App\Models\Kod as KodModel;
 use App\Models\KodLog;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Symfony\Component\Uid\Ulid;
+use Illuminate\Support\Str;
 
 uses(DatabaseTransactions::class);
 
@@ -26,7 +26,7 @@ it('record invalid kod/hub - link', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('invalidKod')
         ->and($log->kod_id)->toBeNull()
         ->and($log->is_active)->toBeNull()
@@ -42,7 +42,7 @@ it('record invalid kod/hub - link', function (): void {
     $log2 = KodLog::latest('id')->first();
 
     expect($all2->count())->toBe(2)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log2->id, version: 7))->toBeTrue()
         ->and($log2->kod)->toBe('@invalidKod')
         ->and($log2->kod_id)->toBeNull()
         ->and($log2->is_active)->toBeNull()
@@ -62,7 +62,7 @@ it('record invalid kod/hub - search', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('invalidKod')
         ->and($log->kod_id)->toBeNull()
         ->and($log->is_active)->toBeNull()
@@ -80,7 +80,7 @@ it('record invalid kod/hub - search', function (): void {
     $log2 = KodLog::latest('id')->first();
 
     expect($all2->count())->toBe(2)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log2->id, version: 7))->toBeTrue()
         ->and($log2->kod)->toBe('@invalidKod')
         ->and($log2->kod_id)->toBeNull()
         ->and($log2->is_active)->toBeNull()
@@ -103,9 +103,9 @@ it('record inactive kod/hub - link', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('inactiveKod')
-        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and(Str::isUuid((string) $log->kod_id, version: 7))->toBeTrue()
         ->and($log->is_active)->toBeFalsy()
         ->and($log->is_secure)->toBeFalsy()
         ->and($log->method)->toBe('link')
@@ -119,7 +119,7 @@ it('record inactive kod/hub - link', function (): void {
     $log2 = KodLog::latest('id')->first();
 
     expect($all2->count())->toBe(2)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log2->id, version: 7))->toBeTrue()
 
         ->and($log2->kod)->toBe('@inactiveKod')
         ->and($log2->kod_id)->toBe($log->kod_id)
@@ -145,9 +145,9 @@ it('record inactive kod/hub - search', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('inactiveKod')
-        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and(Str::isUuid((string) $log->kod_id, version: 7))->toBeTrue()
         ->and($log->is_active)->toBeFalsy()
         ->and($log->is_secure)->toBeFalsy()
         ->and($log->method)->toBe('search')
@@ -163,7 +163,7 @@ it('record inactive kod/hub - search', function (): void {
     $log2 = KodLog::latest('id')->first();
 
     expect($all2->count())->toBe(2)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log2->id, version: 7))->toBeTrue()
 
         ->and($log2->kod)->toBe('@inactiveKod')
         ->and($log2->kod_id)->toBe($log->kod_id)
@@ -193,15 +193,15 @@ it('record active kod/hub - link', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('active')
-        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and(Str::isUuid((string) $log->kod_id, version: 7))->toBeTrue()
         ->and($log->is_active)->toBeTruthy()
         ->and($log->is_secure)->toBeFalsy()
         ->and($log->method)->toBe('link')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_id)->toBeTruthy(Ulid::isValid($log->action_id));
+        ->and(Str::isUuid((string) $log->action_id, version: 7))->toBeTrue();
 
     Livewire::test(Hub::class, ['inputKod' => 'active']);
 
@@ -210,7 +210,7 @@ it('record active kod/hub - link', function (): void {
 
     expect($all2->count())->toBe(2)
         ->and($log2->kod_id)->toEqual($log->kod_id)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log2->id, version: 7))->toBeTrue()
         ->and($log2->kod)->toBe('@active')
         ->and($log2->kod_id)->toBe($log->kod_id)
         ->and($log2->is_active)->toBeTruthy()
@@ -240,15 +240,15 @@ it('record active kod/hub with passcode/password - link', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('active')
-        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and(Str::isUuid((string) $log->kod_id, version: 7))->toBeTrue()
         ->and($log->is_active)->toBeTruthy()
         ->and($log->is_secure)->toBe('passcode')
         ->and($log->method)->toBe('link')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_id)->toBeTruthy(Ulid::isValid($log->action_id));
+        ->and(Str::isUuid((string) $log->action_id, version: 7))->toBeTrue();
 });
 
 it('record active kod/hub with passcode/password - search', function (): void {
@@ -272,15 +272,15 @@ it('record active kod/hub with passcode/password - search', function (): void {
     $log = KodLog::first();
 
     expect($all->count())->toBe(1)
-        ->and($log->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log->id, version: 7))->toBeTrue()
         ->and($log->kod)->toBe('active')
-        ->and($log->kod_id)->toBeTruthy(Ulid::isValid($log->kod_id))
+        ->and(Str::isUuid((string) $log->kod_id, version: 7))->toBeTrue()
         ->and($log->is_active)->toBeTruthy()
         ->and($log->is_secure)->toBe('passcode')
         ->and($log->method)->toBe('search')
         ->and($log->referer)->toBeNull()
         ->and($log->is_hub)->toBeFalsy()
-        ->and($log->action_id)->toBeTruthy(Ulid::isValid($log->action_id));
+        ->and(Str::isUuid((string) $log->action_id, version: 7))->toBeTrue();
 
     Livewire::test(Kod::class)
         ->set('inputKod', '@active')
@@ -291,7 +291,7 @@ it('record active kod/hub with passcode/password - search', function (): void {
 
     expect($all2->count())->toBe(2)
         ->and($log2->kod_id)->toEqual($log->kod_id)
-        ->and($log2->id)->toBeTruthy(Ulid::isValid($log->id))
+        ->and(Str::isUuid((string) $log2->id, version: 7))->toBeTrue()
         ->and($log2->kod)->toBe('@active')
         ->and($log2->kod_id)->toBe($log->kod_id)
         ->and($log2->is_active)->toBeTruthy()

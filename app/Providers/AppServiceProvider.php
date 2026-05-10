@@ -16,6 +16,7 @@ use App\Models\Kod;
 use App\Models\KodLog;
 use App\Models\KodLogSession;
 use App\Models\Permission;
+use App\Models\PersonalAccessToken;
 use App\Models\Qr;
 use App\Models\Role;
 use App\Models\Timezone;
@@ -38,8 +39,10 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\Sanctum;
 use Override;
 use Spatie\Permission\PermissionRegistrar;
+use Throwable;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -57,14 +60,13 @@ final class AppServiceProvider extends ServiceProvider
         $this->configureUrls();
         $this->configureVite();
 
+        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+
         resolve(PermissionRegistrar::class)
             ->setPermissionClass(Permission::class)
             ->setRoleClass(Role::class);
 
-        if (Schema::hasTable('companies')) {
-            $companyId = Config::get('filament-shield.default_company_id') ?? Company::first()?->id;
-            setPermissionsTeamId($companyId);
-        }
+        $this->configurePermissionTeams();
 
         PanelSwitch::configureUsing(function (PanelSwitch $panelSwitch): void {
             $panelSwitch
@@ -141,6 +143,28 @@ final class AppServiceProvider extends ServiceProvider
         DB::prohibitDestructiveCommands(
             $this->app->isProduction(),
         );
+    }
+
+    /**
+     * Configure the active permission team when the database is available.
+     */
+    private function configurePermissionTeams(): void
+    {
+        try {
+            if (! Schema::hasTable('companies')) {
+                return;
+            }
+
+            $companyId = Config::get('filament-shield.default_company_id') ?? Company::query()->first()?->id;
+
+            setPermissionsTeamId($companyId);
+        } catch (Throwable $exception) {
+            if ($this->app->runningInConsole() || $this->app->runningUnitTests()) {
+                return;
+            }
+
+            throw $exception;
+        }
     }
 
     /**

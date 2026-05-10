@@ -7,7 +7,6 @@ namespace App\Actions\Earn;
 use App\Models\EarnReferral;
 use App\Models\User;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Str;
 
 final readonly class CreateReferral
 {
@@ -27,7 +26,6 @@ final readonly class CreateReferral
 
         // Create the referral record
         $referral = EarnReferral::create([
-            'id' => (string) Str::ulid(),
             'referred_user_id' => $user->id,
             'first_kod_id' => $cookieData['first_kod_id'],
             'first_kod_at' => $cookieData['first_kod_at'],
