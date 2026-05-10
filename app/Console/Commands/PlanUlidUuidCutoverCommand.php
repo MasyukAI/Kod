@@ -108,6 +108,14 @@ final class PlanUlidUuidCutoverCommand extends Command
                 'Guidance' => 'Immediately before the maintenance window rerun the staged map/backfill commands and [ids:verify-readiness] to catch live writes since the last backfill pass.',
             ];
 
+            $planRows[] = [
+                'Area' => 'Final cutover command',
+                'Status' => $blockingRows !== [] ? 'blocked' : 'action',
+                'Guidance' => $blockingRows !== []
+                    ? 'Do not run [ids:run-cutover] until blocking staged readiness targets are cleared.'
+                    : 'Run [ids:run-cutover] during the maintenance window after the final catch-up pass.',
+            ];
+
             $this->table(['Area', 'Status', 'Guidance'], $planRows);
 
             if ($blockingRows !== []) {

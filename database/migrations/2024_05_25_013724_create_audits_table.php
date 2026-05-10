@@ -25,7 +25,7 @@ return new class extends Migration
             $table->uuid($morphPrefix.'_id')->nullable();
             $table->string('event');
             $table->string('auditable_type');
-            $table->uuid('auditable_id');
+            $table->string('auditable_id');
             $table->index([
                 'auditable_type',
                 'auditable_id',

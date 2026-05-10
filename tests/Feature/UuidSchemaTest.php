@@ -66,6 +66,39 @@ it('uses uuid database columns for application identifiers', function (): void {
     expect($legacyColumns)->toBeEmpty();
 });
 
+it('stores audit auditable ids in a text-compatible column while keeping audit user ids as uuid', function (): void {
+    $schema = 'audit_schema_test_'.Str::lower(Str::random(8));
+
+    DB::statement("CREATE SCHEMA {$schema}");
+    DB::statement("SET search_path TO {$schema}");
+
+    try {
+        $auditMigration = include database_path('migrations/2024_05_25_013724_create_audits_table.php');
+        $auditMigration->up();
+
+        $columns = DB::select(
+            "
+            SELECT column_name, data_type, character_maximum_length
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+              AND table_name = 'audits'
+              AND column_name IN ('user_id', 'auditable_id')
+            ORDER BY column_name
+            "
+        );
+
+        expect($columns)->toHaveCount(2)
+            ->and($columns[0]->column_name)->toBe('auditable_id')
+            ->and($columns[0]->data_type)->toBe('character varying')
+            ->and((int) $columns[0]->character_maximum_length)->toBe(255)
+            ->and($columns[1]->column_name)->toBe('user_id')
+            ->and($columns[1]->data_type)->toBe('uuid');
+    } finally {
+        DB::statement('SET search_path TO public');
+        DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
+    }
+});
+
 it('creates sanctum tokens with uuid identifiers', function (): void {
     $user = User::factory()->create();
 
