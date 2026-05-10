@@ -156,6 +156,7 @@ return new class extends Migration
         $this->generateIdentityMap();
         $this->nullifyOrphanedDirectReferences();
         $this->pruneOrphanedMorphRows();
+        $this->pruneOrphanedDeletedModelKeys();
         $this->validateAllMappings();
 
         $affectedTables = $this->existingAffectedTables();
@@ -388,6 +389,48 @@ return new class extends Migration
                     ', [...$aliases, $sourceTable]);
                 }
             }
+        }
+    }
+
+    /**
+     * Remove deleted_models rows that would fail validation:
+     * - rows whose model type is not a known alias (removed class)
+     * - rows whose key (ULID) has no entry in the identity map (deleted source row)
+     */
+    private function pruneOrphanedDeletedModelKeys(): void
+    {
+        if (! $this->tableExists('deleted_models') || ! $this->columnInfo('deleted_models', 'model') || ! $this->columnInfo('deleted_models', 'key')) {
+            return;
+        }
+
+        $allAliases = $this->allMorphAliases();
+
+        // Phase 1: unknown model type.
+        DB::statement('
+            DELETE FROM deleted_models
+            WHERE key ~ ?
+              AND (
+                  model IS NULL
+                  OR lower(model) NOT IN ('.$this->placeholders($allAliases).')
+              )
+        ', ['^[0-9A-Za-z]{26}$', ...$allAliases]);
+
+        // Phase 2: known model type but source row was hard-deleted and is
+        // absent from the identity map.
+        foreach (self::MORPH_TARGETS as $sourceTable => $aliases) {
+            $aliases = $this->normalizedAliases($aliases);
+
+            DB::statement('
+                DELETE FROM deleted_models AS deleted
+                WHERE deleted.key ~ ?
+                  AND lower(deleted.model) IN ('.$this->placeholders($aliases).')
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
+                      WHERE map.source_table = ?
+                        AND map.old_id = deleted.key
+                  )
+            ', ['^[0-9A-Za-z]{26}$', ...$aliases, $sourceTable]);
         }
     }
 
