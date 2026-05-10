@@ -1,0 +1,299 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use App\Support\UlidUuidMigrationPlan;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use RuntimeException;
+
+final class ShowUlidUuidMigrationProgressCommand extends Command
+{
+    private const string MAP_TABLE = 'ulid_to_uuid';
+
+    private const string PROGRESS_TABLE = 'ulid_uuid_backfill_progress';
+
+    private const array ALLOWED_STEPS = [
+        'map',
+        'backfill-identities',
+        'backfill-references',
+    ];
+
+    protected $signature = 'ids:progress
+        {--step=* : Limit the progress report to map, backfill-identities, and/or backfill-references}';
+
+    protected $description = 'Show live ULID-to-UUID migration progress before continuing to the next staged step.';
+
+    public function handle(): int
+    {
+        try {
+            $this->guardInfrastructure();
+
+            $rows = [];
+
+            foreach ($this->resolveSteps() as $step) {
+                $rows = [...$rows, ...$this->rowsForStep($step)];
+            }
+
+            if ($rows === []) {
+                $this->info('No applicable staged ULID → UUID progress rows were found for the current schema.');
+
+                return self::SUCCESS;
+            }
+
+            $this->table([
+                'Step',
+                'Target',
+                'Source',
+                'Status',
+                'Completed',
+                'Pending',
+                'Total',
+                'Last Key',
+            ], $rows);
+
+            return self::SUCCESS;
+        } catch (RuntimeException $exception) {
+            $this->error($exception->getMessage());
+
+            return self::FAILURE;
+        }
+    }
+
+    private function guardInfrastructure(): void
+    {
+        throw_unless(Schema::hasTable(self::MAP_TABLE), RuntimeException::class, 'Missing [ulid_to_uuid] table. Run the migration foundation first.');
+        throw_unless(Schema::hasTable(self::PROGRESS_TABLE), RuntimeException::class, 'Missing [ulid_uuid_backfill_progress] table. Run the migration foundation first.');
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function resolveSteps(): array
+    {
+        $requestedSteps = collect($this->option('step'))
+            ->map(static fn (mixed $step): string => mb_trim((string) $step))
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($requestedSteps->isEmpty()) {
+            return self::ALLOWED_STEPS;
+        }
+
+        $invalidSteps = $requestedSteps
+            ->reject(static fn (string $step): bool => in_array($step, self::ALLOWED_STEPS, true))
+            ->values()
+            ->all();
+
+        throw_if(
+            $invalidSteps !== [],
+            RuntimeException::class,
+            'Unsupported step option(s): '.implode(', ', $invalidSteps).'.',
+        );
+
+        return $requestedSteps->all();
+    }
+
+    /**
+     * @return list<array<string, int|string|null>>
+     */
+    private function rowsForStep(string $step): array
+    {
+        return match ($step) {
+            'map' => $this->mapRows(),
+            'backfill-identities' => $this->identityRows(),
+            'backfill-references' => $this->referenceRows(),
+            default => [],
+        };
+    }
+
+    /**
+     * @return list<array<string, int|string|null>>
+     */
+    private function mapRows(): array
+    {
+        $rows = [];
+
+        foreach (UlidUuidMigrationPlan::identityTableColumns() as $tableColumn) {
+            ['table' => $table, 'column' => $column] = UlidUuidMigrationPlan::parseTableColumn($tableColumn);
+
+            if (! Schema::hasTable($table)) {
+                continue;
+            }
+
+            $columnInfo = $this->columnInfo($table, $column);
+
+            if ($columnInfo === null || ! $this->isLegacyUlidColumn($columnInfo)) {
+                continue;
+            }
+
+            $total = $this->countWhereNotNull($table, $column);
+            $completed = (int) DB::table(self::MAP_TABLE)->where('table_column', $tableColumn)->count();
+            $pending = max(0, $total - $completed);
+            $progress = $this->progress('map', $tableColumn);
+
+            $rows[] = [
+                'Step' => 'map',
+                'Target' => $tableColumn,
+                'Source' => $tableColumn,
+                'Status' => $this->resolveStatus($progress, $pending),
+                'Completed' => $completed,
+                'Pending' => $pending,
+                'Total' => $total,
+                'Last Key' => is_object($progress) ? $progress->last_key : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return list<array<string, int|string|null>>
+     */
+    private function identityRows(): array
+    {
+        $rows = [];
+
+        foreach (UlidUuidMigrationPlan::identityTableColumns() as $tableColumn) {
+            ['table' => $table, 'column' => $column] = UlidUuidMigrationPlan::parseTableColumn($tableColumn);
+            $shadowColumn = UlidUuidMigrationPlan::shadowColumnForTableColumn($tableColumn);
+
+            if (! Schema::hasTable($table) || ! Schema::hasColumn($table, $shadowColumn)) {
+                continue;
+            }
+
+            $columnInfo = $this->columnInfo($table, $column);
+
+            if ($columnInfo === null || ! $this->isLegacyUlidColumn($columnInfo)) {
+                continue;
+            }
+
+            $total = $this->countWhereNotNull($table, $column);
+            $completed = $this->countShadowCompleted($table, $column, $shadowColumn);
+            $pending = max(0, $total - $completed);
+            $progress = $this->progress('backfill-identities', $tableColumn);
+
+            $rows[] = [
+                'Step' => 'backfill-identities',
+                'Target' => $tableColumn,
+                'Source' => $tableColumn,
+                'Status' => $this->resolveStatus($progress, $pending),
+                'Completed' => $completed,
+                'Pending' => $pending,
+                'Total' => $total,
+                'Last Key' => is_object($progress) ? $progress->last_key : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return list<array<string, int|string|null>>
+     */
+    private function referenceRows(): array
+    {
+        $rows = [];
+
+        foreach (UlidUuidMigrationPlan::directReferenceTableColumns() as $tableColumn => $sourceTableColumn) {
+            ['table' => $table, 'column' => $column] = UlidUuidMigrationPlan::parseTableColumn($tableColumn);
+            $shadowColumn = UlidUuidMigrationPlan::shadowColumnForTableColumn($tableColumn);
+
+            if (! Schema::hasTable($table) || ! Schema::hasColumn($table, $shadowColumn)) {
+                continue;
+            }
+
+            $columnInfo = $this->columnInfo($table, $column);
+
+            if ($columnInfo === null || ! $this->isLegacyUlidColumn($columnInfo)) {
+                continue;
+            }
+
+            $total = $this->countWhereNotNull($table, $column);
+            $completed = $this->countShadowCompleted($table, $column, $shadowColumn);
+            $pending = max(0, $total - $completed);
+            $progress = $this->progress('backfill-references', $tableColumn);
+
+            $rows[] = [
+                'Step' => 'backfill-references',
+                'Target' => $tableColumn,
+                'Source' => $sourceTableColumn,
+                'Status' => $this->resolveStatus($progress, $pending),
+                'Completed' => $completed,
+                'Pending' => $pending,
+                'Total' => $total,
+                'Last Key' => is_object($progress) ? $progress->last_key : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    private function progress(string $step, string $tableColumn): ?object
+    {
+        return DB::table(self::PROGRESS_TABLE)
+            ->where('key', UlidUuidMigrationPlan::progressKey($step, $tableColumn))
+            ->first();
+    }
+
+    private function resolveStatus(?object $progress, int $pending): string
+    {
+        if (is_object($progress) && $progress->status === 'failed') {
+            return 'failed';
+        }
+
+        if ($pending === 0) {
+            return 'completed';
+        }
+
+        if (is_object($progress) && $progress->status === 'running') {
+            return 'running';
+        }
+
+        if (is_object($progress) && (int) $progress->rows_processed > 0) {
+            return 'partial';
+        }
+
+        return 'pending';
+    }
+
+    private function countWhereNotNull(string $table, string $column): int
+    {
+        return (int) DB::table($table)
+            ->whereNotNull($column)
+            ->count();
+    }
+
+    private function countShadowCompleted(string $table, string $column, string $shadowColumn): int
+    {
+        return (int) DB::table($table)
+            ->whereNotNull($column)
+            ->whereNotNull($shadowColumn)
+            ->count();
+    }
+
+    private function columnInfo(string $table, string $column): ?object
+    {
+        $columns = DB::select(
+            'SELECT data_type, character_maximum_length
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+              AND table_name = ?
+              AND column_name = ?
+            LIMIT 1',
+            [$table, $column],
+        );
+
+        return $columns[0] ?? null;
+    }
+
+    private function isLegacyUlidColumn(object $columnInfo): bool
+    {
+        return in_array($columnInfo->data_type, ['character', 'character varying'], true)
+            && (int) $columnInfo->character_maximum_length === 26;
+    }
+}

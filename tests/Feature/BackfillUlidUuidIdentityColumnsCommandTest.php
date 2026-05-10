@@ -149,3 +149,61 @@ it('fails the backfill when required map rows are missing', function (): void {
         DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
     }
 });
+
+it('backfills newly inserted lower-sorting legacy IDs on rerun', function (): void {
+    $schema = 'ulid_uuid_backfill_test_'.Str::lower(Str::random(8));
+
+    DB::statement("CREATE SCHEMA {$schema}");
+    DB::statement("SET search_path TO {$schema}");
+
+    try {
+        $foundationMigration = include database_path('migrations/2026_05_10_122526_create_ulid_uuid_migration_tables.php');
+        $foundationMigration->up();
+
+        DB::statement('CREATE TABLE users (id char(26) PRIMARY KEY, name text)');
+
+        $shadowMigration = include database_path('migrations/2026_05_10_130916_add_ulid_uuid_identity_shadow_columns.php');
+        $shadowMigration->up();
+
+        DB::table('users')->insert([
+            ['id' => '01BRZ3NDEKTSV4RRFFQ69G5FAX', 'name' => 'Legacy User B'],
+        ]);
+
+        $this->artisan('ids:map-ulids-to-uuids', [
+            '--table-column' => ['users.id'],
+            '--chunk' => 1,
+        ])->assertSuccessful();
+
+        $this->artisan('ids:backfill-identities', [
+            '--table-column' => ['users.id'],
+            '--chunk' => 1,
+        ])->assertSuccessful();
+
+        DB::table('users')->insert([
+            ['id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV', 'name' => 'Legacy User A'],
+        ]);
+
+        DB::table('ulid_to_uuid')->insert([
+            'table_column' => 'users.id',
+            'ulid' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
+            'uuid' => (string) Str::uuid7(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->artisan('ids:backfill-identities', [
+            '--table-column' => ['users.id'],
+            '--chunk' => 1,
+        ])->assertSuccessful();
+
+        $users = DB::table('users')->orderBy('id')->get();
+        $userMappings = DB::table('ulid_to_uuid')->where('table_column', 'users.id')->pluck('uuid', 'ulid');
+
+        expect($users)->toHaveCount(2)
+            ->and((string) $users[0]->id_uuid)->toBe((string) $userMappings[$users[0]->id])
+            ->and((string) $users[1]->id_uuid)->toBe((string) $userMappings[$users[1]->id]);
+    } finally {
+        DB::statement('SET search_path TO public');
+        DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
+    }
+});

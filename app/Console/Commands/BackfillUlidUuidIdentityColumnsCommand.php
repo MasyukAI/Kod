@@ -132,7 +132,7 @@ final class BackfillUlidUuidIdentityColumnsCommand extends Command
 
         try {
             while (true) {
-                $legacyUlids = $this->pendingLegacyUlids($table, $column, $shadowColumn, $lastKey, $chunkSize);
+                $legacyUlids = $this->pendingLegacyUlids($table, $column, $shadowColumn, $chunkSize);
 
                 if ($legacyUlids === []) {
                     break;
@@ -147,8 +147,8 @@ final class BackfillUlidUuidIdentityColumnsCommand extends Command
                     'Missing ULID → UUID mapping(s) for ['.$tableColumn.']: '.implode(', ', array_slice($missingLegacyUlids, 0, 5)).'.',
                 );
 
-                DB::transaction(function () use ($column, $legacyUlids, $shadowColumn, $table, $tableColumn): void {
-                    DB::statement(
+                $updatedRows = DB::transaction(function () use ($column, $legacyUlids, $shadowColumn, $table, $tableColumn): int {
+                    return DB::affectingStatement(
                         'UPDATE '.$this->quoteIdentifier($table).' AS target
                         SET '.$this->quoteIdentifier($shadowColumn).' = map.uuid
                         FROM '.$this->quoteIdentifier(self::MAP_TABLE).' AS map
@@ -161,8 +161,8 @@ final class BackfillUlidUuidIdentityColumnsCommand extends Command
                 });
 
                 $lastKey = $legacyUlids[array_key_last($legacyUlids)];
-                $rowsProcessed += count($legacyUlids);
-                $backfilledRows += count($legacyUlids);
+                $rowsProcessed += $updatedRows;
+                $backfilledRows += $updatedRows;
 
                 $this->upsertProgress($progressKey, $table, $column, $tableColumn, [
                     'last_key' => $lastKey,
@@ -173,7 +173,7 @@ final class BackfillUlidUuidIdentityColumnsCommand extends Command
                     'finished_at' => null,
                 ]);
 
-                $this->line('Backfilled '.count($legacyUlids)." shadow UUID value(s) for [{$tableColumn}] through [{$lastKey}].");
+                $this->line('Backfilled '.$updatedRows." shadow UUID value(s) for [{$tableColumn}] through [{$lastKey}].");
             }
         } catch (Throwable $exception) {
             $this->upsertProgress($progressKey, $table, $column, $tableColumn, [
@@ -205,15 +205,12 @@ final class BackfillUlidUuidIdentityColumnsCommand extends Command
     /**
      * @return list<string>
      */
-    private function pendingLegacyUlids(string $table, string $column, string $shadowColumn, ?string $lastKey, int $chunkSize): array
+    private function pendingLegacyUlids(string $table, string $column, string $shadowColumn, int $chunkSize): array
     {
         return DB::table($table.' as source')
             ->select('source.'.$column)
             ->whereNotNull('source.'.$column)
             ->whereNull('source.'.$shadowColumn)
-            ->when($lastKey !== null, function ($query) use ($column, $lastKey): void {
-                $query->where('source.'.$column, '>', $lastKey);
-            })
             ->orderBy('source.'.$column)
             ->limit($chunkSize)
             ->pluck('source.'.$column)

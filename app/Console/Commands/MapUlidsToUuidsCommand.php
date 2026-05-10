@@ -126,7 +126,7 @@ final class MapUlidsToUuidsCommand extends Command
 
         try {
             while (true) {
-                $legacyUlids = $this->legacyUlidsToMap($table, $column, $tableColumn, $lastKey, $chunkSize);
+                $legacyUlids = $this->legacyUlidsToMap($table, $column, $tableColumn, $chunkSize);
 
                 if ($legacyUlids === []) {
                     break;
@@ -141,13 +141,13 @@ final class MapUlidsToUuidsCommand extends Command
                     'updated_at' => $timestamp,
                 ], $legacyUlids);
 
-                DB::transaction(function () use ($records): void {
-                    DB::table(self::MAP_TABLE)->insertOrIgnore($records);
+                $insertedRows = DB::transaction(function () use ($records): int {
+                    return DB::table(self::MAP_TABLE)->insertOrIgnore($records);
                 });
 
                 $lastKey = $legacyUlids[array_key_last($legacyUlids)];
-                $rowsProcessed += count($legacyUlids);
-                $newMappings += count($legacyUlids);
+                $rowsProcessed += $insertedRows;
+                $newMappings += $insertedRows;
 
                 $this->upsertProgress($progressKey, $table, $column, $tableColumn, [
                     'last_key' => $lastKey,
@@ -158,7 +158,7 @@ final class MapUlidsToUuidsCommand extends Command
                     'finished_at' => null,
                 ]);
 
-                $this->line('Mapped '.count($legacyUlids)." row(s) for [{$tableColumn}] through [{$lastKey}].");
+                $this->line('Mapped '.$insertedRows." row(s) for [{$tableColumn}] through [{$lastKey}].");
             }
         } catch (Throwable $exception) {
             $this->upsertProgress($progressKey, $table, $column, $tableColumn, [
@@ -190,14 +190,11 @@ final class MapUlidsToUuidsCommand extends Command
     /**
      * @return list<string>
      */
-    private function legacyUlidsToMap(string $table, string $column, string $tableColumn, ?string $lastKey, int $chunkSize): array
+    private function legacyUlidsToMap(string $table, string $column, string $tableColumn, int $chunkSize): array
     {
         return DB::table($table.' as source')
             ->select('source.'.$column)
             ->whereNotNull('source.'.$column)
-            ->when($lastKey !== null, function ($query) use ($column, $lastKey): void {
-                $query->where('source.'.$column, '>', $lastKey);
-            })
             ->whereNotExists(function ($query) use ($column, $tableColumn): void {
                 $query->selectRaw('1')
                     ->from(self::MAP_TABLE.' as map')
