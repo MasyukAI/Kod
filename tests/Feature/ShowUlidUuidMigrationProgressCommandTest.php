@@ -119,3 +119,33 @@ it('shows failed progress when a staged reference backfill failed', function ():
         DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
     }
 });
+
+it('shows empty status for zero-row staged targets', function (): void {
+    $schema = 'ulid_uuid_progress_test_'.Str::lower(Str::random(8));
+
+    DB::statement("CREATE SCHEMA {$schema}");
+    DB::statement("SET search_path TO {$schema}");
+
+    try {
+        $foundationMigration = include database_path('migrations/2026_05_10_122526_create_ulid_uuid_migration_tables.php');
+        $foundationMigration->up();
+
+        $progressMigration = include database_path('migrations/2026_05_10_132628_drop_ulid_uuid_backfill_progress_source_uniqueness.php');
+        $progressMigration->up();
+
+        DB::statement('CREATE TABLE users (id char(26) PRIMARY KEY, name text)');
+
+        $identityShadowMigration = include database_path('migrations/2026_05_10_130916_add_ulid_uuid_identity_shadow_columns.php');
+        $identityShadowMigration->up();
+
+        $exitCode = Artisan::call('ids:progress', ['--step' => ['map', 'backfill-identities']]);
+        $output = Artisan::output();
+
+        expect($exitCode)->toBe(0)
+            ->and($output)->toContain('users.id')
+            ->and($output)->toContain('empty');
+    } finally {
+        DB::statement('SET search_path TO public');
+        DB::statement("DROP SCHEMA IF EXISTS {$schema} CASCADE");
+    }
+});

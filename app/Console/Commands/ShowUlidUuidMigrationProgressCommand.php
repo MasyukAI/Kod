@@ -140,7 +140,7 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
                 'Step' => 'map',
                 'Target' => $tableColumn,
                 'Source' => $tableColumn,
-                'Status' => $this->resolveStatus($progress, $pending),
+                'Status' => $this->resolveStatus($progress, $pending, $total),
                 'Completed' => $completed,
                 'Pending' => $pending,
                 'Total' => $total,
@@ -181,7 +181,7 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
                 'Step' => 'backfill-identities',
                 'Target' => $tableColumn,
                 'Source' => $tableColumn,
-                'Status' => $this->resolveStatus($progress, $pending),
+                'Status' => $this->resolveStatus($progress, $pending, $total),
                 'Completed' => $completed,
                 'Pending' => $pending,
                 'Total' => $total,
@@ -222,7 +222,7 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
                 'Step' => 'backfill-references',
                 'Target' => $tableColumn,
                 'Source' => $sourceTableColumn,
-                'Status' => $this->resolveStatus($progress, $pending),
+                'Status' => $this->resolveStatus($progress, $pending, $total),
                 'Completed' => $completed,
                 'Pending' => $pending,
                 'Total' => $total,
@@ -240,10 +240,14 @@ final class ShowUlidUuidMigrationProgressCommand extends Command
             ->first();
     }
 
-    private function resolveStatus(?object $progress, int $pending): string
+    private function resolveStatus(?object $progress, int $pending, int $total): string
     {
         if (is_object($progress) && $progress->status === 'failed') {
             return 'failed';
+        }
+
+        if ($total === 0) {
+            return 'empty';
         }
 
         if ($pending === 0) {
