@@ -155,6 +155,7 @@ return new class extends Migration
         $this->createMappingTable();
         $this->generateIdentityMap();
         $this->nullifyOrphanedDirectReferences();
+        $this->pruneOrphanedMorphRows();
         $this->validateAllMappings();
 
         $affectedTables = $this->existingAffectedTables();
@@ -302,6 +303,54 @@ return new class extends Migration
                         AND map.old_id = target.'.$this->quoteIdentifier($column).'::text
                   )
             ', [$sourceTable]);
+        }
+    }
+
+    /**
+     * Delete or NULL out morph rows whose type string is not in MORPH_TARGETS.
+     * These are orphaned records (referencing removed/renamed models) that
+     * cannot be mapped and would cause validation to abort.
+     * - If the id column is nullable  → NULL out both type and id columns.
+     * - If the id column is NOT NULL  → delete the rows entirely.
+     */
+    private function pruneOrphanedMorphRows(): void
+    {
+        $allAliases = $this->allMorphAliases();
+
+        foreach (self::MORPH_COLUMNS as [$table, $typeColumn, $idColumn]) {
+            $info = $this->columnInfo($table, $idColumn);
+
+            if ($info === null || $this->isUuidColumn($info)) {
+                continue;
+            }
+
+            if (! $this->isLegacyUlidColumn($info)) {
+                continue;
+            }
+
+            $inList = $this->placeholders($allAliases);
+
+            if ($info->is_nullable === 'YES') {
+                DB::statement('
+                    UPDATE '.$this->quoteIdentifier($table).'
+                    SET '.$this->quoteIdentifier($typeColumn).' = NULL,
+                        '.$this->quoteIdentifier($idColumn).' = NULL
+                    WHERE '.$this->quoteIdentifier($idColumn).' IS NOT NULL
+                      AND (
+                          '.$this->quoteIdentifier($typeColumn).' IS NULL
+                          OR lower('.$this->quoteIdentifier($typeColumn).') NOT IN ('.$inList.')
+                      )
+                ', $allAliases);
+            } else {
+                DB::statement('
+                    DELETE FROM '.$this->quoteIdentifier($table).'
+                    WHERE '.$this->quoteIdentifier($idColumn).' IS NOT NULL
+                      AND (
+                          '.$this->quoteIdentifier($typeColumn).' IS NULL
+                          OR lower('.$this->quoteIdentifier($typeColumn).') NOT IN ('.$inList.')
+                      )
+                ', $allAliases);
+            }
         }
     }
 
