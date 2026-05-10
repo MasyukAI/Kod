@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Filament\Models\Contracts\HasAvatar;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,7 +24,7 @@ final class Company extends FilamentCompaniesCompany implements AuditableContrac
 {
     use Auditable;
     use HasFactory;
-    use HasUlids;
+    use HasUuids;
     use InteractsWithMedia;
     use KeepsDeletedModels;
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use OwenIt\Auditing\Auditable;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 use Wallo\FilamentCompanies\ConnectedAccount as SocialiteConnectedAccount;
@@ -17,7 +17,7 @@ final class ConnectedAccount extends SocialiteConnectedAccount implements Audita
 {
     use Auditable;
     use HasTimestamps;
-    use HasUlids;
+    use HasUuids;
 
     /**
      * The event map for the model.

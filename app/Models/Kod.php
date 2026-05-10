@@ -8,7 +8,7 @@ use DateTime;
 use Exception;
 use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -36,7 +36,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 final class Kod extends BaseModel implements HasMedia
 {
     use HasFactory;
-    use HasUlids;
+    use HasUuids;
     use InteractsWithMedia;
 
     protected $hidden = [

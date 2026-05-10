@@ -17,7 +17,7 @@ use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentColor;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -57,7 +57,7 @@ final class User extends Authenticatable implements AuditableContract, FilamentU
     use HasPanelShield;
     use HasProfilePhoto;
     use HasRoles;
-    use HasUlids;
+    use HasUuids;
     use InteractsWithMedia;
     use MustVerifyNewEmail;
     use Notifiable;
