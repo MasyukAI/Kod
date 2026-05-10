@@ -97,6 +97,11 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => 'prefer',
+            'dump' => [
+                'dump_binary_path' => env('PG_DUMP_BINARY_PATH'),
+                'timeout' => (int) env('PG_DUMP_TIMEOUT', 300),
+                'add_extra_option' => '--format=c',
+            ],
         ],
 
         'sqlsrv' => [

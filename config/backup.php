@@ -127,7 +127,7 @@ return [
          * If not specified, the file extension will be .archive for MongoDB and .sql for all other databases
          * The file extension should be specified without a leading .
          */
-        'database_dump_file_extension' => '',
+        'database_dump_file_extension' => 'backup',
 
         'destination' => [
             /*
@@ -165,8 +165,7 @@ return [
              * The disk names on which the backups will be stored.
              */
             'disks' => [
-                'local',
-                'cloud',
+                env('BACKUP_DISK', 'cloud'),
             ],
         ],
 
@@ -270,7 +269,7 @@ return [
     'monitor_backups' => [
         [
             'name' => env('APP_NAME', 'laravel-backup'),
-            'disks' => ['local'],
+            'disks' => [env('BACKUP_DISK', 'cloud')],
             'health_checks' => [
                 MaximumAgeInDays::class => 1,
                 MaximumStorageInMegabytes::class => 5000,

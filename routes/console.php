@@ -17,4 +17,4 @@ Schedule::command('ip2location:download')->monthlyOn(1, '05:30');
 Schedule::command('kods:update-expiry')->daily();
 
 Schedule::command('backup:clean')->daily()->at('01:00');
-Schedule::command('backup:run')->hourly();
+Schedule::command('backup:run --only-db')->hourly();
