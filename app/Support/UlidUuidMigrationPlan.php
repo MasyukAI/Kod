@@ -67,4 +67,14 @@ final class UlidUuidMigrationPlan
     {
         return mb_strtolower(mb_trim($step).':'.mb_trim($tableColumn));
     }
+
+    public static function shadowColumn(string $column): string
+    {
+        return $column.'_uuid';
+    }
+
+    public static function shadowColumnForTableColumn(string $tableColumn): string
+    {
+        return self::shadowColumn(self::parseTableColumn($tableColumn)['column']);
+    }
 }

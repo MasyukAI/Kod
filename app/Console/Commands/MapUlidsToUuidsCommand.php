@@ -110,9 +110,9 @@ final class MapUlidsToUuidsCommand extends Command
 
         $progressKey = UlidUuidMigrationPlan::progressKey(self::PROGRESS_STEP, $tableColumn);
         $progress = $this->progress($progressKey);
-        $lastKey = $progress?->last_key;
-        $rowsProcessed = (int) ($progress->rows_processed ?? 0);
-        $startedAt = $progress?->started_at ?? now();
+        $lastKey = is_object($progress) ? $progress->last_key : null;
+        $rowsProcessed = (int) (is_object($progress) ? $progress->rows_processed : 0);
+        $startedAt = is_object($progress) ? $progress->started_at : now();
         $newMappings = 0;
 
         $this->upsertProgress($progressKey, $table, $column, $tableColumn, [
