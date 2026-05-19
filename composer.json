@@ -13,9 +13,9 @@
         "ext-imagick": "*",
         "ext-pdo": "*",
         "ext-zip": "*",
-        "aaronfrancis/fast-paginate": "^2.0",
+        "aaronfrancis/fast-paginate": "dev-main#3147cbbcb81e1270d1037b8d8c93de13a8adb540",
         "andreiio/blade-iconoir": "^4.6",
-        "andrewdwallo/filament-companies": "^5.0",
+        "andrewdwallo/filament-companies": "dev-l13-compatibility",
         "awcodes/light-switch": "^3",
         "aws/aws-sdk-php": "^3.340",
         "bezhansalleh/filament-panel-switch": "^3",
@@ -52,7 +52,7 @@
         "itsgoingd/clockwork": "^5.2",
         "jaocero/radio-deck": "^3.1",
         "joelwmale/laravel-cart": "^2.0",
-        "laravel/framework": "^12.7",
+        "laravel/framework": "^13.0",
         "laravel/horizon": "^5.31",
         "laravel/octane": "^2.3",
         "laravel/pulse": "^1.4",
@@ -71,9 +71,9 @@
         "nnjeim/world": "^1.1.35",
         "owen-it/laravel-auditing": "^14.0.0",
         "owenvoke/blade-fontawesome": "^3.2",
-        "postare/blade-mdi": "^1.1.2",
+        "postare/blade-mdi": "dev-master#d9dcd923a08bd14f5f7ea3f97f59b8d5bee78dd2",
         "posthog/posthog-php": "^3.3",
-        "protonemedia/laravel-verify-new-email": "^1.13.0",
+        "protonemedia/laravel-verify-new-email": "dev-master#82ba6c02009856a32853519005b85539b3d14936",
         "qodenl/laravel-posthog": "^1.2",
         "saade/blade-iconsax": "^1.2",
         "secondnetwork/blade-tabler-icons": "^3.28",
@@ -128,6 +128,22 @@
         "0": {
             "type": "vcs",
             "url": "https://github.com/sairiz/simple-qrcode"
+        },
+        "1": {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/fast-paginate"
+        },
+        "2": {
+            "type": "vcs",
+            "url": "https://github.com/laravel-shift/filament-companies.git"
+        },
+        "3": {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/laravel-verify-new-email"
+        },
+        "4": {
+            "type": "vcs",
+            "url": "https://github.com/sairiz/blade-mdi"
         }
     },
     "autoload": {
