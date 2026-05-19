@@ -13,14 +13,13 @@
         "ext-imagick": "*",
         "ext-pdo": "*",
         "ext-zip": "*",
-        "aaronfrancis/fast-paginate": "dev-main#3147cbbcb81e1270d1037b8d8c93de13a8adb540",
+        "aaronfrancis/fast-paginate": "dev-l13-compatibility",
         "andreiio/blade-iconoir": "^4.6",
         "andrewdwallo/filament-companies": "dev-l13-compatibility",
         "awcodes/light-switch": "^3",
         "aws/aws-sdk-php": "^3.340",
         "bezhansalleh/filament-panel-switch": "^3",
         "bezhansalleh/filament-shield": "^4.2",
-        "blade-ui-kit/blade-zondicons": "^1.6",
         "calebporzio/sushi": "^2.5",
         "codeat3/blade-carbon-icons": "^2.28",
         "codeat3/blade-clarity-icons": "^1.9",
@@ -131,19 +130,44 @@
         },
         "1": {
             "type": "vcs",
-            "url": "https://github.com/sairiz/fast-paginate"
+            "url": "https://github.com/laravel-shift/filament-companies.git"
         },
         "2": {
             "type": "vcs",
-            "url": "https://github.com/laravel-shift/filament-companies.git"
+            "url": "https://github.com/sairiz/laravel-verify-new-email"
         },
         "3": {
             "type": "vcs",
-            "url": "https://github.com/sairiz/laravel-verify-new-email"
+            "url": "https://github.com/sairiz/blade-mdi"
         },
         "4": {
-            "type": "vcs",
-            "url": "https://github.com/sairiz/blade-mdi"
+            "type": "package",
+            "package": {
+                "name": "aaronfrancis/fast-paginate",
+                "version": "dev-l13-compatibility",
+                "type": "library",
+                "source": {
+                    "type": "git",
+                    "url": "https://github.com/laravel-shift/fast-paginate.git",
+                    "reference": "9d4e02697d029d2894e0ff410084744b1d34f3cf"
+                },
+                "require": {
+                    "php": "^8.2",
+                    "illuminate/database": "^10.0|^11.0|^12.0|^13.0"
+                },
+                "autoload": {
+                    "psr-4": {
+                        "AaronFrancis\\FastPaginate\\": "src/"
+                    }
+                },
+                "extra": {
+                    "laravel": {
+                        "providers": [
+                            "AaronFrancis\\FastPaginate\\FastPaginateProvider"
+                        ]
+                    }
+                }
+            }
         }
     },
     "autoload": {
