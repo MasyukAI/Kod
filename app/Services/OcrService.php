@@ -13,6 +13,32 @@ use Throwable;
 
 final readonly class OcrService
 {
+    /**
+     * Single source of truth for OCR upload types. Mirrored literally in
+     * config/livewire.php temporary_file_upload.rules (the global gate).
+     */
+    public const ACCEPTABLE_MIMES = [
+        'image/jpg',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/gif',
+        'image/bmp',
+        'image/x-ms-bmp',
+        'image/x-icon',
+        'image/vnd.microsoft.icon',
+        'image/heic',
+        'image/heif',
+        'image/svg+xml',      // SVG format
+        'image/x-canon-cr2',  // Canon RAW
+        'image/x-nikon-nef',  // Nikon RAW
+        'image/x-sony-arw',   // Sony RAW
+        'image/x-fuji-raf',   // Fuji RAW
+        'image/x-panasonic-rw2', // Panasonic RAW
+        'image/x-adobe-dng',  // Adobe RAW
+        'application/pdf',
+    ];
+
     public function __construct(private OcrLoggerService $logger, private GeminiVisionService $geminiService, private GoogleVisionService $googleVisionService) {}
 
     /**
@@ -60,27 +86,7 @@ final readonly class OcrService
 
     public function getAcceptableMimes(): array
     {
-        return [
-            'image/jpg',
-            'image/jpeg',
-            'image/png',
-            'image/webp',
-            'image/gif',
-            'image/bmp',
-            'image/x-ms-bmp',
-            'image/x-icon',
-            'image/ico',
-            'image/heic',
-            'image/heif',
-            'image/svg+xml',      // SVG format
-            'image/x-canon-cr2',  // Canon RAW
-            'image/x-nikon-nef',   // Nikon RAW
-            'image/x-sony-arw',    // Sony RAW
-            'image/x-fuji-raf',    // Fuji film RAW
-            'image/x-panasonic-rw2', // Panasonic RAW
-            'image/x-adobe-dng',   // Adobe RAW
-            'application/pdf',
-        ];
+        return self::ACCEPTABLE_MIMES;
     }
 
     private function extractKodsFromText(?string $texts): array

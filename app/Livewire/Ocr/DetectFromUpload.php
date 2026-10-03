@@ -6,7 +6,6 @@ namespace App\Livewire\Ocr;
 
 use App\Services\OcrService;
 use Livewire\Attributes\On;
-use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
@@ -16,7 +15,7 @@ final class DetectFromUpload extends Component
 {
     use WithFileUploads;
 
-    #[Validate('required|max:20480')] // max 20MB
+    // max 20MB; mime list mirrors OcrService (jpg/png/webp/gif/bmp/ico/heic/svg/RAW/pdf)
     public ?TemporaryUploadedFile $image = null;  // Bound to file input
 
     public bool $processing = false;
@@ -40,6 +39,16 @@ final class DetectFromUpload extends Component
     public function boot(OcrService $ocrService): void
     {
         $this->ocrService = $ocrService;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function rules(): array
+    {
+        return [
+            'image' => 'required|file|max:20480|mimetypes:'.implode(',', OcrService::ACCEPTABLE_MIMES),
+        ];
     }
 
     public function startProcessing(): void

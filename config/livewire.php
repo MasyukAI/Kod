@@ -67,11 +67,33 @@ return [
 
     'temporary_file_upload' => [
         'disk' => env('LIVEWIRE_DISK', 'local'),        // Example: 'local', 's3'              | Default: 'default'
-        // Blocklist-kill switch for the May 2026 webshell vector: Livewire stores temp
-        // uploads as <md5>.<original extension>, so a bare extension whitelist is the
-        // choke point that keeps .php from ever hitting the temp disk. Extend the list
-        // if a legit upload gets rejected.
-        'rules' => ['required', 'file', 'max:12288', 'extensions:jpg,jpeg,png,webp,gif,svg,heic,heif,avif,pdf,mp4,mov,mp3,wav,zip,csv,txt,md,json,ico,doc,docx,xls,xlsx'],
+        // Global choke point for the May 2026 webshell vector: Livewire stores temp
+        // uploads as <md5>.<original extension>, so whatever lands here is web-servable
+        // if the disk is ever misconfigured. Content-checked mimetype allowlist (stricter
+        // than extension rules). MUST mirror OcrService::ACCEPTABLE_MIMES (svg/RAW/heic are
+        // real OCR inputs; svg also feeds HQ logo uploads). Note: HQ MediaResource accepts
+        // arbitrary mimetypes — widen here or restrict that resource before storing docs.
+        'rules' => ['required', 'file', 'max:20480', 'mimetypes:'.implode(',', [
+            'image/jpg',
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+            'image/gif',
+            'image/bmp',
+            'image/x-ms-bmp',
+            'image/x-icon',
+            'image/vnd.microsoft.icon',
+            'image/heic',
+            'image/heif',
+            'image/svg+xml',
+            'image/x-canon-cr2',
+            'image/x-nikon-nef',
+            'image/x-sony-arw',
+            'image/x-fuji-raf',
+            'image/x-panasonic-rw2',
+            'image/x-adobe-dng',
+            'application/pdf',
+        ])],
         'directory' => null,   // Example: 'tmp'                      | Default: 'livewire-tmp'
         'middleware' => null,  // Example: 'throttle:5,1'             | Default: 'throttle:60,1'
         'preview_mimes' => [   // Supported file types for temporary pre-signed file URLs...
